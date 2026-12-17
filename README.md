@@ -6,6 +6,16 @@ One integer tensor has rank **12 over the complex numbers** and **17 over the re
 
 > This is an expository connection between Hermite's theorem and known multiplication and tensor rank formulas. No priority is claimed. References to earlier explicit statements of the signature identity are welcome.
 
+## Degrees before solving
+
+These follow-up research drafts explore how arithmetic tensor geometry relates to BKK, real roots, and critical-point counts. They include proofs and reproducible examples. No priority is claimed.
+
+- **[Two-page overview](degrees-before-solving/first-reading.pdf)** introduces the main conclusions with two examples.
+- [Degrees Before Solving](degrees-before-solving/degrees-before-solving.pdf) develops the connection between mixed volume, tensor ranks, and likelihood, distance, optimization, and polar degrees.
+- [When Mixed Critical Degrees Change](degrees-before-solving/mixed-critical-degrees.pdf) follows solutions that escape to infinity as the data vary and counts the real branches.
+
+The [reading guide and code](degrees-before-solving/) include the LaTeX sources, Python checks, and [recorded results](degrees-before-solving/verification.txt).
+
 ## One tensor, two ranks
 
 Let $A$ be a finite-dimensional commutative real algebra with unit, such as the coordinate algebra of a zero-dimensional polynomial system. Let $M_a$ denote multiplication by $a$. The Hermite matrix is the slice at $1$ of a symmetric cubic tensor.

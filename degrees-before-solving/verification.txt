@@ -1,0 +1,60 @@
+1. Exponent sums and BKK
+  Ranks [20, 36, 35, 63]    mixed difference 12
+2. Coupled sparse equations at fixed coefficient magnitudes
+  Cell volumes [2, 4]
+  All 128 sign assignments checked independently by elimination
+  Number of real roots -> frequency {0: 64, 2: 32, 6: 32}
+  Mean 2, variance 6, third moment 56
+3. Likelihood, distance and cubic optimization on one surface
+  Base rank 356   first ranks [426, 468, 545]
+  Mixed counts [[6, 10, 16], [10, 15, 25], [16, 25, 40]] checked by three methods
+  Complex, real, positive in (x,y) (6, 2, 1)
+  Complex, real, positive in (x,y) (15, 9, 3)
+  Complex, real, positive in (x,y) (40, 2, 1)
+4. Affine and projective conormal slices
+  Affine [2, 7, 6]   projective [5, 10, 6]
+5. Toric boundary and Smith factors
+  Lines (15, 30)    Smith factors 1 (14 times), 210
+  Quadratic (2, 3)  boundary j=1 (1, 4)
+  Quadratic (4, 5)  boundary j=2 (1, 1, 2, 8)
+  Quadratic (7, 8)  smoothness test (1, 1, 1, 1, 1, 4, 48)
+  Mixed system, j 1 (34, 67)   29-adic orders -> frequencies {0: 26, 1: 8}
+  Mixed system, j 2 (76, 125)   29-adic orders -> frequencies {0: 67, 1: 2, 2: 7}
+  Mixed system, j 3 (126, 199)   29-adic orders -> frequencies {0: 117, 2: 3, 3: 6}
+6. Escape under a change of likelihood coordinates
+  (trace, spectral radius, rank mod 2) by m [(15, 15, 1), (19, 10, 1), (6, 6, 0)]
+  Second iterates by resultants    separate poles 181, shared poles 100
+  Powers 3,5,7 with m=2    complex escaping 364, real escaping 2 per side
+  Uniform plane certificate for |h| <= 1/10000 excluding 0
+  Maximum relative tail 0.10486682 < 1/8, circle at 30 gives 0.29863140 < 3/10
+  Full, central, real escaping (+), real escaping (-) (19, 10, 1, 1)
+    I (2,) weight 9 rates ('5/9', '1/3')
+  Full, central, real escaping (+), real escaping (-) (118, 42, 2, 4)
+    I (1, 3) weight 40 rates ('1/2', '7/20', '1/4')
+    I (2, 3) weight 36 rates ('7/12', '1/3', '1/4')
+  plane h=                  0   complex  10    real 2
+  plane h=                 29   complex  19    real 3
+  plane h=         29/1000000   complex  19    real 3
+  plane h=        -29/1000000   complex  19    real 3
+  Reversed Newton polygon at 29 [(0, 5), (9, 0), (19, 0)]
+  space h=                  0   complex  42    real 4
+  space h=        -29/1000000   complex 118    real 4
+  space h= 29/100000000000000   complex 118    real 6
+  space h=-29/100000000000000   complex 118    real 8
+  Reversed Newton polygon at 29 [(0, 76), (76, 0), (118, 0)]
+7. Equal escape rates
+  Powers (2, 2) total 12 central 6 escape groups [6]
+    h=                  0   complex   6    real 0
+    h=              1/100   complex  12    real 0
+    h=             -1/100   complex  12    real 2
+  Powers (2, 3, 3) total 87 central 30 escape groups [27, 30]
+    h=                  0   complex  30    real 2
+    h= 29/100000000000000   complex  87    real 5
+    h=-29/100000000000000   complex  87    real 3
+8. Three sites and a limit, numerical illustration only
+  N= 1   local mass / N = 2.00000000
+  N= 8   local mass / N = 1.50609746
+  N=32   local mass / N = 1.45837645
+  N=64   local mass / N = 1.45052164
+  Limit 1/log(2) = 1.44269504
+All requested checks passed.

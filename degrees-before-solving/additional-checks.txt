@@ -1,0 +1,5 @@
+Verified 300 univariate tests including Laurent powers and partial certificates, complete 204
+Verified 70 random sparse support pairs via independent mixed-volume calculations
+Verified 120 local Smith order calculations against integral Smith forms
+Verified 300 rational upper bounds with various radical denominators
+Verified 168 degree profiles with subset enumeration, including ties
