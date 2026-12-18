@@ -1,0 +1,888 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{Evaluation tensors}
+\input{style}
+\newcommand{\NS}{\mathcal N_s}
+\newcommand{\MS}{\mathcal M_{s,a}}
+\newcommand{\CS}{\mathcal P_{s,a}}
+\newcommand{\Sa}{\mathscr S}
+\hypersetup{pdftitle={Evaluation tensors at three sites},
+ pdfsubject={A forced value formula and an inverse problem for ramification}}
+\begin{document}
+\color{ink}
+
+\page{The result}{Research draft \quad / \quad \mydate}{Evaluation tensors at three sites}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}Can a tensor tell which sheets belong together?\par}
+
+A matrix records the evaluations of functions on the sheets of a
+finite cover. Integral row and column operations give one pooled list
+of Smith orders. The solution algebra has extra structure. Each
+evaluation acts on \emph{its own} sheet. Retaining this action gives a
+three-index tensor with an exact value in arithmetic tensor geometry.
+
+\band{\HH{The main formula}
+Group the sheets by geometric points of the normalized special fiber.
+For each group \(B\) let \(n_B\) be its size and
+\(\alpha_{B,0},\ldots,\alpha_{B,n_B-1}\) its evaluation orders.
+Place the input function at \(0\) and the input and output sheet
+indices at \(a,1\). At valuation scale \(s>0\), \(0<a\le1\), one gets
+\[
+ \boxed{\displaystyle
+  \exp\Pi_s(T_{0,a,1})=
+    \sum_B n_B^{1-a}
+           \left(\sum_j \exp(-s\alpha_{B,j}/a)\right)^a .}
+\]
+Every functional satisfying the stated axioms gives this value.
+At \(a=1\) the groups merge into one list. At \(a=1/2\) the grouping
+can be recovered.}
+
+\head{An inverse result, including wild ramification}
+Normalize the valuation so a base uniformizer has value one.
+Whenever the functional exists, the
+\textbf{single exact value} at \(a=1/2,\ s=1\) determines the multiset
+of lists of orders, one per geometric center. They in turn recover
+the nested partitions of the sheets by their orders of contact.
+Page 9 gives two covers with identical ordinary Smith data and different
+groupings. Exact equality matters. At the usual prime scale a collision
+occurs at \(2\), while a uniform large-prime bound holds on page 17.
+
+\head{Where the ordinary degree appears}
+At \(a=0\) the exponential value is the degree \(N\). At large \(s\)
+with \(a>0\) fixed, the limit is \(\sum_B n_B^{1-a}\).
+In characteristic zero over a complex parameter, the \(n_B\) are the
+cycle lengths of a loop around the special point.
+
+\foot{Pages 2--6 prove the formula. Pages 7--10 treat recovery, and
+pages 16--17 explain the choice of scale. The ingredients include
+classical results on Vandermonde matrices and radicals. No priority
+claim is made.}
+
+\page{The object}{01 \quad The evaluation action}{Where the third index comes from}
+Let \(R\) be a complete discrete valuation ring with perfect residue
+field, fraction field \(K\) and valuation \(v(\pi_K)=1\). Let \(E/K\)
+be a finite \'etale algebra of degree \(N\) and \(\cA\) its integral
+closure over \(R\). Fix a finite Galois splitting field \(L/K\) with
+valuation ring \(O\), uniformizer \(\pi\) and the extended valuation \(v\).
+The set of sheets is \(S=\operatorname{Hom}_{K\text{-alg}}(E,L)\).
+Evaluation defines an integral map
+\[
+      \cA\otimes_R O\longrightarrow O^S,\qquad
+                  f\longmapsto (\xi(f))_{\xi\in S}.
+\]
+In an integral basis \(b_i\) let \(v_\xi=(\xi(b_i))_i\).
+Thus \(V=[v_\xi]\) is the transpose of the evaluation matrix.
+The trace pairing has matrix \(VV^{\mathsf T}\), without conjugation.
+
+\band{\HH{Keep multiplication by functions on the split sheets}
+The map \((f,m)\mapsto(\xi(f)m_\xi)_\xi\) has tensor
+\[
+                C(V)=\sum_{\xi\in S} v_\xi\otimes e_\xi\otimes e_\xi .
+\]
+The two copies of the sheet label are the input and output of a diagonal
+action. This construction is defined before computing the orders of \(V\).
+Integral basis changes and relabelings preserve every value below.}
+
+\head{Which sheets form a block?}
+Extend the residue field so that all residue embeddings split, by an
+unramified extension inside \(L\). The normalization then decomposes
+as a product, one totally ramified factor for each geometric center
+\(B\). Equivalently \(B\) is an orbit of inertia on \(S\). Indeed,
+unramified base change is \'etale and preserves normality, and the
+Galois group over the maximal unramified subextension is inertia.
+The row basis can now be chosen separately in each factor.
+
+Thus \(V\) is integrally equivalent by row operations and column
+permutation to a block matrix. Each square block \(V_B\) has \(n_B\)
+columns and Smith orders \(\alpha_{B,j}\) in the base normalization.
+The corresponding sum of \(C(V_B)\) has disjoint blocks on all legs.
+
+\foot{In the equal characteristic zero example \(t=u^e\), there is a
+single block, with columns obtained from \(1,u,\ldots,u^{e-1}\).
+The later proof permits residue characteristic dividing \(e\).
+See the \stacks{0EXW}{Stacks Project} for valuation background.}
+
+\page{Axioms}{02 \quad The three rules used in the proof}{How the placed value is measured}
+Place the legs of a tensor at points of a line. Legs at one site
+are grouped. Use \(\Pi_s\) for a functional with scalar valuation
+\(s v\), including the trivial case for a geometric functional.
+The rules below are the collinear case of Definitions 1.1--1.2 in
+OpenAI's \SAC{}.
+\begin{enumerate}
+\item \(\Pi_s(c)=-s v(c)\) on nonzero scalars, and tensor products
+add values. A zero tensor has value \(-\infty\).
+\item Linear maps with integral entries applied separately at the
+sites cannot increase value. Integral isomorphisms preserve it.
+\item For a direct sum in disjoint blocks at every site, the value
+is \(w\log\sum_i\exp(\Pi_s(T_i)/w)\), where \(w\) is the distance
+between the extremes. At width zero the rule is maximum.
+\end{enumerate}
+
+\head{Two useful consequences}
+Write \(\MS(V)\) for the value of a nonzero matrix with indices at
+distance \(a>0\). By Smith reduction with nonzero diagonal orders
+\(\alpha_i\),
+\[
+       \MS(V)=a\log\sum_i\exp(-s\alpha_i/a).
+\]
+In particular an identity wire of dimension \(q\) has value \(a\log q\).
+For ordinary addition of tensors at width one,
+\[
+             \exp\Pi_s(T+U)\le\exp\Pi_s(T)+\exp\Pi_s(U).
+\]
+Indeed the sum is a restriction of the direct sum. The same estimate
+with \(T+U\) and \(-U\) gives the reverse bound on differences.
+
+\band{\HH{Fields and existence}
+We prove implications of the three axioms. The OpenAI existence
+statement uses \(\qc\) with trivial or scaled finite-place valuations.
+Its Gauss extension supplies the formal parameter case.
+At a \(p\)-adic place, approximation extends values to the completion.
+At width one the estimate
+\[
+ \big|\exp\Pi_s(T)-\exp\Pi_s(U)\big|
+           \le \sum_{\nu}\exp(-s v(T_\nu-U_\nu))
+\]
+follows by summing single entries. A nonzero entry gives a positive
+lower bound by extraction. The same proof at other widths uses the
+scaled exponential, and at width zero uses a maximum.}
+
+\foot{Approximating tensors and integral maps preserves the rules by
+continuity. For \(t\)-series over \(\qc\) use \(t^{1/e}\) with Gauss weight
+\(s/e\) and complete. For other valued fields the formulas are forced
+whenever a functional exists. We do not assume a general existence theorem.}
+
+\page{A transitive block}{03 \quad The upper bound}{One block with a transitive symmetry}
+Let \(V\) be an integral matrix with \(n\) nonzero columns, any number
+of rows and rank \(r\). Write its nonzero Smith factors as \(\pi^{h_i}\)
+up to units, with \(\alpha_i=h_i v(\pi)\).
+Up to an integral row isomorphism and dropping zero rows,
+\[
+            V=\diag(\pi^{h_1},\ldots,\pi^{h_r})U
+\]
+where the rows of \(U\) are independent modulo \(\pi\).
+Indeed absorb the inverse column operation of Smith reduction into
+\(U\). No column change is applied to the two sheet indices.
+
+Let \(M\subseteq O^n\) be the row module of \(V\). At threshold \(b\ge0\)
+form the residue subspace
+\[
+        D_b(V)=\big(\pi^{-b}(M\cap\pi^b O^n)\big)\bmod\pi.
+\]
+It is spanned by the reductions of \(U_i\) with \(h_i\le b\),
+since the rows of \(U\) form part of a basis of \(O^n\).
+
+\band{\HH{Theorem 1 \quad A forced value for a symmetric block}
+Suppose one transitive permutation group on the \(n\) columns
+preserves every \(D_b(V)\). Then for \(0<a\le1\),
+\[
+      \Pi_s(C(V)_{0,a,1})=(1-a)\log n+\MS(V).
+\]
+With trivial valuation it suffices that the row space is preserved,
+and \(\MS(V)=a\log r\).}
+
+\head{An upper bound valid without symmetry}
+Use the product of the diagonal matrix at sites \(0,a\) and an identity
+wire of size \(n\) at \(a,1\). At the middle site make the integral map
+\[
+        e_i\otimes e_j\longmapsto U_{ij}e_j .
+\]
+The resulting tensor is exactly \(C(V)\) in the row basis above.
+This proves the upper bound. At \(a=1\) the two labels of a column
+are at the same site. The diagonal embedding and projection there
+identify the value with the matrix value directly.
+
+\foot{Monotonicity under restriction and the product rule suffice for this
+bound. A general column configuration can give strict inequality.
+The lower bound must exploit transitivity at every threshold.}
+
+\page{The lower bound}{04 \quad Recovering a shared label}{Use independent columns many times}
+Assume \(0<a<1\). Take \(k\) copies of the tensor and group the legs at
+each site. The resulting tensor is \(C(V^{\otimes k})\), with
+\(N=n^k\) columns indexed by words. Its row exponents are sums
+\(H_{\boldsymbol i}=\sum_j h_{i_j}\).
+The threshold space for the power is
+\[
+ D_b(V^{\otimes k})=
+     \sum_{b_1+\cdots+b_k\le b}D_{b_1}(V)\otimes\cdots\otimes D_{b_k}(V).
+\]
+This follows from the indicated basis of products of the rows of \(U\).
+The product permutation group preserves this space and is transitive
+on the \(N\) columns.
+
+\head{Use every translate of a basis}
+Let \(r_b>0\) be the dimension of this space. Choose \(r_b\)
+independent columns \(B\) of a basis matrix modulo \(\pi\). Every
+translate \(gB\) by the finite transitive product group \(G\) is
+still independent, since its action on the row space is invertible.
+Count incidences \((g,j)\) with \(j\in gB\). Each column occurs in
+\(m=|G|r_b/N\) translates, counting group labels separately. For
+each \(j\) number those labels bijectively by \(1,\ldots,m\).
+
+\band{\HH{The integral restriction}
+At site \(0\) keep rows with \(H_{\boldsymbol i}\le b\), multiplying
+by \(\pi^{b-H_{\boldsymbol i}}\). The columns become
+\(\pi^b u_j\) with the reductions of \(u_j\) independent on each
+translate. Supply a wire of dimension \(|G|\) between \(0\) and \(a\).
+
+At \(a\) discard \((j,g)\) unless \(j\in gB\). In the remaining case
+return \((j,l)\), where \(l\) numbers \(g\) at \(j\).
+At \(0\), in the copy labeled by \(g\), send \(u_j\) to \(e_{(j,l)}\)
+for each \(j\in gB\). These assignments extend integrally by inverting
+a unit minor on the selected columns.}
+
+The output is
+\(\pi^b\sum_{j,l} e_{(j,l)}\otimes e_{(j,l)}\otimes e_j\),
+the product of a common diagonal on \(N\) labels, a wire of size
+\(m\) between \(0,a\), and the scalar \(\pi^b\).
+Each surviving \((j,l)\) occurs exactly once. Consequently
+\[
+ k\Pi_s(C(V))+a\log |G|\ \ge\ \log N+a\log m-s b\,v(\pi).
+\]
+In the trivially valued case take every exponent zero and use ordinary
+linear independence in the ground field.
+
+\foot{The third site always keeps \(j\). The auxiliary index \(l\) is
+shared only between the first two sites, so it contributes \(a\log m\).
+Keeping this output wire removes the loss from a random covering argument.}
+
+\page{Application to a cover}{05 \quad The lower bound and the formula}{From thresholds to an exact value}
+Since \(Nm=|G|r_b\), the last inequality gives exactly
+\[
+ k\Pi_s(C(V))\ge (1-a)\log N+a\log r_b
+                   -s b\,v(\pi).
+\]
+
+There are at most \(1+k\max_i h_i\) possible row exponents. If \(m_b\)
+is the number exactly equal to \(b\), then \(r_b\ge m_b\) and
+\[
+       \left(\sum_i \exp(-s\alpha_i/a)\right)^k
+                    =\sum_b m_b\exp(-s b\,v(\pi)/a).
+\]
+Choose the largest summand, whose logarithm differs from the logarithm
+of the sum by at most \(\log(1+k\max_i h_i)\). Divide by \(k\) and let
+\(k\to\infty\). This proves the lower bound of Theorem 1.\emptyend
+
+\head{Why a normalized evaluation block satisfies the hypothesis}
+Inertia permutes the embeddings over a fixed residue embedding
+transitively and acts trivially on the residue field. Choose the
+integral basis of the block over the unramified base. On the row
+module, applying inertia to the entries permutes the columns.
+When a row divisible by \(\pi^b\) is divided and reduced, the change of
+uniformizer gives just a common nonzero residue scalar. Thus all
+\(D_b(V_B)\) are invariant under the same transitive group.
+The argument works with wild inertia as part of the inertia group.
+
+\band{\HH{Corollary 2 \quad The evaluation action}
+Use Theorem 1 on each block of page 2 and add exponentials at width one.
+\[
+ \exp\Pi_s(C(V)_{0,a,1})=
+       \sum_B n_B^{\,1-a}
+                  \left(\sum_j\exp(-s\alpha_{B,j}/a)\right)^a .
+\]
+At \(a=0\), each column has a unit entry after including the constant
+function in an integral basis. The leg grouped with it has a different
+label for each column. The resulting matrix has an integral left
+inverse, so the exponential value is \(N\).}
+
+On a block every column reduces to the same residue evaluation.
+The residue matrix has rank one. Exactly one order on the block
+is zero, and letting \(s\to\infty\) gives \(\sum_B n_B^{1-a}\).
+
+\foot{For a tame block of size \(e\) the orders are \(j/e\), \(0\le j<e\),
+by the Fourier basis. This gives the formula in \mainpaper, page 8.
+The next pages prove what replaces that computation in wild ramification.}
+
+\page{Recovering contacts}{06 \quad One normalized branch}{What the Smith orders measure}
+After unramified splitting fix one totally ramified block of size \(n\).
+Choose a uniformizer \(\theta\) of its field. Its powers up to
+\(n-1\) form an integral basis, by their distinct orders modulo the
+base value group. Denote the conjugates by \(\theta_i\).
+The contact of \(i\ne j\) is \(v(\theta_i-\theta_j)\).
+This is independent of the chosen uniformizer. Indeed each is an
+integral polynomial in the other, giving both inequalities.
+For the Galois case see \chaiind{} on induced tori. The forward
+calculation uses the minimal ordering rule of \kw{} and the
+generalized Legendre formula of \vordering. We include the argument
+for the finite transitive case.
+
+Let \(0=u_0<u_1<\cdots<u_h\) list the distinct positive contacts
+after the initial zero. At level \(u_l\) group conjugates with contact
+at least \(u_l\) and write \(m_l\) for the number of classes.
+Transitivity and the ultrametric inequality imply equal class sizes
+at each level and \(1=m_1\mid m_2\mid\cdots\mid m_h\mid n\)
+for \(n>1\). All the increases are strict.
+
+\band{\HH{Proposition 3 \quad Direct and inverse formulas}
+The increasing evaluation orders for \(j=0,\ldots,n-1\) are
+\[
+       \alpha_j=\sum_{l=1}^h (u_l-u_{l-1})\lfloor j/m_l\rfloor .
+\]
+For \(n>1\) they increase strictly. Their consecutive differences
+determine every \(m_l,u_l\).}
+
+\lead{Proof.} Label the conjugates \(0,\ldots,n-1\) so that the
+level \(l\) classes are residue classes modulo \(m_l\). This is possible
+by assigning the same number of child labels to each parent at each
+step. Use the monic Newton polynomials
+\(\prod_{i<j}(X-\theta_i)\) in place of \(X^j\) over \(O\).
+At \(\theta_k\) for \(k\ge j\) the order is at least the displayed sum,
+since at least \(\lfloor j/m_l\rfloor\) earlier labels match modulo
+\(m_l\). Equality holds at \(k=j\). Earlier evaluations vanish.
+Dividing each row by its diagonal entry gives an integral triangular
+matrix with unit diagonal, proving the Smith formula.
+
+Now
+\(\alpha_j-\alpha_{j-1}=\sum_{m_l\mid j}(u_l-u_{l-1})\).
+Starting at \(j=1\), subtract the contributions already found at
+proper divisors. Positive remainders give the levels in order.\emptyend
+
+\foot{A singleton has just order zero and no contacts. For larger blocks
+the term \(m_1=1\) gives strict increase. The data recover the nested
+classes up to relabeling. They do not specify a Galois action on the labels.}
+
+\page{Recovery at the midpoint}{07 \quad An inverse theorem}{One exact value separates the blocks}
+The orders in each normalized block are distinct nonnegative rationals,
+one of which is zero. These two properties make the midpoint especially
+useful.
+
+\band{\HH{Theorem 4 \quad Exact recovery from one placement and scale}
+For a normalized cover in the setting of page 2 define
+\[
+              M(V)=\exp\Pi_1(C(V)_{0,1/2,1})
+                 =\sum_B\sqrt{n_B\sum_j\exp(-2\alpha_{B,j})}
+\]
+whenever the functional exists. Two such values agree exactly when
+the multisets of blockwise Smith lists agree. Thus \(M(V)\) determines
+the contact partitions and their depths, with repetition, up to relabeling.}
+
+\lead{Proof.} Compare two lists of blocks. Choose a common denominator
+\(d\) of all their orders and put \(X=\exp(-2/d)\), transcendental by
+the transcendence of \(\exp(1)\). Each block gives the polynomial
+\[
+        P_B(T)=\sum_j T^{d\alpha_{B,j}}\in\Z[T],
+           \qquad P_B(0)=1,\qquad P_B(1)=n_B.
+\]
+All coefficients are zero or one by Proposition 3.
+
+\head{Different blocks give distinct square classes, including the weights}
+For distinct \(P,Q\) above and \(0\ne c\in\Z\), \(cP Q\) is not a
+square in \(\Q(T)\). Indeed a square root belongs to \(\Z[T]\) by
+integral closedness. Its constant term squares to \(c\).
+Divide by that term and use integral closedness again to get
+\(A\in\Z[T]\) with \(A^2=P Q\) and \(A(0)=1\). Now
+\[
+                  (A-P)(A+P)=(Q-P)P .
+\]
+The first nonzero coefficient on the left is even because \(A+P\)
+starts at two. On the right it is \(1\) or \(-1\). This is impossible.
+
+\head{Linear independence}
+Evaluation at \(X\) identifies \(\Q(T)\) with \(\Q(X)\). Take
+\(c=P(1)Q(1)\). Two distinct weighted radicals therefore have product
+outside \(\Q(X)\). A Galois automorphism over \(\Q(X)\) changes
+the sign of exactly one of that pair. In a shortest nontrivial
+relation, adding its transform leaves a shorter nonempty relation,
+a contradiction. Thus the multiplicity of each block agrees on both
+sides. This is also a direct application of the radical independence
+theorem of \href{https://arxiv.org/pdf/math/0703522\#page=2}{Carr
+and O'Sullivan, Theorem 1.1}.\emptyend
+
+\foot{The comparison uses a common denominator only in the proof.
+No denominator, block size or choice of branch-specific weight is supplied to
+the measurement. Equality is meant exactly. A decimal approximation alone
+cannot certify the lists without additional bounds.}
+
+\page{A strict separation}{08 \quad An example at the prime two}{Two matrices with the same Smith form}
+Work over \(K=\Q_2(\pi)\), \(\pi^6=2\), with \(v(\pi)=1\).
+Let \(P_r,Q_j\) denote the totally ramified fields generated by roots
+of the following Eisenstein polynomials
+\[
+             P_r:\ X^4+\pi^{3r}X+\pi,\qquad
+             Q_j:\ X^2+\pi^jX+\pi .
+\]
+Use \(r=1,2\) and \(j=1,3,4,6\). In \(Q_j\) the contact is
+\(v(2\theta+\pi^j)=j\). In \(P_r\) all contacts equal \(r\).
+Indeed, expanding at a root \(\theta\) and dividing by the increment
+gives
+\[
+   H^3+4\theta H^2+6\theta^2 H+4\theta^3+\pi^{3r}.
+\]
+The constant term has valuation \(3r\). The two interior coefficients
+have orders \(6+1/2\) and \(12+1/4\), above the line from
+\((0,3r)\) to \((3,0)\). The Newton polygon gives the claim.
+
+\band{\HH{Three field factors on each side}
+\[
+\begin{array}{l|lll}
+ &\text{quartic orders}&\text{quadratic}&\text{quadratic}\\\hline
+ P_1\times Q_4\times Q_6 &(0,1,2,3)&(0,4)&(0,6)\\
+ P_2\times Q_1\times Q_3 &(0,2,4,6)&(0,1)&(0,3)
+\end{array}
+\]
+Both pooled lists are \((0,0,0,1,2,3,4,6)\).
+Every two-site evaluation value agrees at every scale.
+Both also have geometric block sizes \(4,2,2\).
+Theorem 4 separates them at the midpoint.}
+
+\head{A check by hand at a finite scale}
+At \(s=1\) put \(X=\exp(-2)\).
+The two values are respectively
+\[
+\begin{aligned}
+  &2\sqrt{1+X+X^2+X^3}+\sqrt{2+2X^4}+\sqrt{2+2X^6},\\
+  &2\sqrt{1+X^2+X^4+X^6}+\sqrt{2+2X}+\sqrt{2+2X^3}.
+\end{aligned}
+\]
+The difference is already visible in the first-order terms near
+\(X=0\), whose coefficients are \(1\) and \(1/\sqrt2\). The exact
+separation at this particular \(X\) follows from page 8.
+
+\foot{Here \(v=6v_2\), so \(s=1\) corresponds to scale \(6/\log 2\)
+in the normalization of OpenAI's local functionals. Working over
+a ramified base allows a small example with integral orders.}
+
+\page{Wild and real data}{09 \quad Limits and another computation}{What the local numbers leave out}
+Take \(X^4-2\) over \(\Q_2\). A root \(\theta=2^{1/4}\) is a uniformizer.
+The four conjugates are \(\theta,i\theta,-\theta,-i\theta\).
+Two neighbors have contact \(1/4+1/2=3/4\), since
+\(v_2(1-i)=1/2\). Opposite roots have contact \(1/4+1=5/4\).
+
+\band{\HH{Applying Proposition 3}
+Here the two levels have \((m_1,m_2)=(1,2)\), so
+\[
+    \alpha_j=\tfrac34 j+\tfrac12\lfloor j/2\rfloor,\qquad
+       (\alpha_0,\alpha_1,\alpha_2,\alpha_3)
+                       =(0,3/4,2,11/4).
+\]
+Conversely the successive differences \(3/4,5/4,3/4\) give the
+increment \(3/4\) at one, the extra \(1/2\) at two and nothing at
+three. The sum of the four orders is \(11/2\), half the discriminant
+order, as is also clear from \(VV^{\mathsf T}\).}
+
+\head{A check using the entire curve}
+If an exact midpoint is inconvenient, write \(s=ab\) with fixed
+\(b>0\). The value becomes
+\[
+       \sum_B n_B \left(\frac{1}{n_B}
+              \sum_j\exp(-b\alpha_{B,j})\right)^a .
+\]
+For distinct parenthesized values the exponentials in \(a\) are
+linearly independent by a Vandermonde derivative test.
+As \(b\) varies the functions are analytic and distinct ones separate
+on an interval. Equality on such an interval extends by analyticity.
+Their limits at infinity are \(1/n_B\), and their finite exponential
+sums then determine the orders. This is a second uniqueness proof
+from the full curve.
+
+\head{Real descent is extra information}
+The polynomials \(X^2-2\) and \(X^2+2\) have different real root
+counts. Their integer rings have the displayed power bases.
+At every finite place their evaluation matrices become equivalent
+over algebraic integers by multiplying the root row by \(i\).
+Their action tensors consequently agree in all the values above.
+To distinguish the real forms one needs the real algebra or its
+conjugation data, as in \oldnote.
+
+\foot{The recovered contact partitions do not determine a local field up to
+isomorphism. Even over \(\Q_2\) these two quadratic extensions differ,
+since their defining square classes differ by \(-1\), a nonsquare.}
+
+\page{Arbitrary columns}{10 \quad Removing the symmetry assumption}{A formula for every column matrix}
+Let \(V\) be any matrix with \(n\) nonzero columns over a discretely
+valued field with a functional as on page 3, or a trivially valued
+field. Use \(0<a<1\). We can clear all denominators simultaneously
+by the scalar rule. For a word of length \(k\) on \(n\) letters let
+\(\beta\) count its letters. Write
+\(N_\beta=k!/\prod_j\beta_j!\) and let \(V_{k,\beta}\) retain just
+the columns of \(V^{\otimes k}\) of type \(\beta\).
+
+\band{\HH{Theorem 5 \quad A finite estimate with an explicit error}
+Put
+\[
+ L_k=\frac1k\max_{\beta}
+     \left((1-a)\log N_\beta+\MS(V_{k,\beta})\right).
+\]
+Then
+\[
+    L_k\le\Pi_s(C(V)_{0,a,1})\le
+               L_k+\frac1k\log\binom{k+n-1}{n-1}.
+\]
+In particular the value is independent of the choice of functional.}
+
+\lead{Proof.}
+Permutations of the \(k\) slots act transitively on columns of a
+given type. They induce the corresponding permutations of rows and
+therefore preserve every threshold subspace. Theorem 1 gives the
+value of \(C(V_{k,\beta})\).
+Restricting a sheet leg to one type gives the lower bound.
+All types together sum to the tensor power. Ordinary subadditivity
+of the exponential value at width one gives the upper bound after
+counting the types.\emptyend
+
+\head{A compact convex set for the limit}
+Let \(P\) be the closed convex hull of the points
+\[
+       (p,b)=\big(\beta/k,\ \MS(V_{k,\beta})/k\big),
+                      \qquad k\ge1.
+\]
+This is compact. One nonzero entry bounds \(b\) below uniformly after
+division by \(k\), by choosing a maximal entry in each participating
+column with respect to the absolute value. The full matrix power
+bounds it above. Any finite convex combination can be approached
+with the same limiting frequencies and values at least as large in
+the limit. Indeed concatenate sufficiently many copies of each type.
+The product of the restricted matrices is a column restriction of
+the combined type, and matrix values add under products.
+
+\foot{A real-valued height \(b\) records the matrix value per copy.
+The coordinates \(p\) are ordinary relative frequencies. Only the upper
+boundary of this convex set will be used.}
+
+\page{A variational formula}{11 \quad Eliminate the tensor powers}{Reduce the value to matrix calculations}
+Let \(u\in\R^n\) be a list of column prices. Define
+\(\MS(V;u)\) by scaling column \(j\) with a scalar of value \(u_j\)
+and taking the matrix value. For formal prices use the same Smith
+calculation. The sum of the first \(i\) ordered valuations multiplied
+by \(s\) is the minimum, over nonzero \(i\)-minors, of
+\(s v(\det)-\sum_{j\ {\rm used}}u_j\). This defines a continuous
+function and is realized by a weighted Gauss valuation.
+
+\band{\HH{Theorem 6 \quad One matrix optimization}
+For every nonzero-column matrix as on page 11,
+\[
+ \Pi_s(C(V)_{0,a,1})=
+    \inf_{u\in\R^n}
+       \left\{\MS(V;u)+(1-a)\log\sum_j\exp(-u_j/(1-a))\right\}.
+\]}
+
+\lead{Proof.} With \(\mathcal H(p)=-\sum_j p_j\log p_j\)
+and \(0\log 0=0\), the type estimates give
+\[
+ \begin{aligned}
+ \Pi_s(C(V)) &=\max_{(p,b)\in P}\{b+(1-a)\mathcal H(p)\},\\
+ \MS(V;u)&=\max_{(p,b)\in P}\{b+p\cdot u\}.
+ \end{aligned}
+\]
+For the first equality use the uniform Stirling estimate
+\(\log N_\beta=k\mathcal H(\beta/k)+O_n(\log(k+1))\)
+and the concatenation argument. For the second, split the scaled
+matrix power into its types. Each type gains exactly \(\beta\cdot u\),
+and recombining them costs at most \(a\) times the log of the number
+of types. For formal prices one can first use rational multiples
+of a common step in a discretely valued extension and pass to limits.
+Only the matrix Smith rule is required for that step.
+
+The entropy inequality
+\((1-a)\mathcal H(p)\le p\cdot u+(1-a)\log\sum_j\exp(-u_j/(1-a))\)
+gives one direction. At a maximizer \((p^*,b^*)\) in the first
+line, every \(p_j^*>0\). Mixing in an available pure frequency would
+otherwise gain order \(-\epsilon\log\epsilon\) at linear cost.
+The first-order inequality on \(P\) says that
+\(u_j=-(1-a)\log p_j^*\) maximizes \(b+p\cdot u\) at that same point.
+It also gives equality in the entropy inequality.\emptyend
+
+\foot{The second maximum uses only scaled matrix values. The conclusion
+therefore gives a formula using determinants of the original input,
+without the large word matrices in Theorem 5.}
+
+\page{A geometric application}{12 \quad Trivial valuation}{An invariant of a point configuration}
+For the trivial valuation write \(\cB\) for the convex hull of the
+indicator vectors of column bases of \(V\). This is the matroid base
+polytope of the columns. Delete zero columns, which contribute nothing
+to the tensor.
+
+\band{\HH{Corollary 7 \quad The geometric value}
+\[
+             \boxed{\displaystyle
+              \exp H(C(V)_{0,a,1})=\max_{x\in\cB}\sum_j x_j^a .}
+\]
+At the endpoints take limits from \(0<a<1\).
+They give the number of nonzero columns and the rank, respectively.}
+
+\lead{Proof.}
+With trivial valuation, choosing a basis greedily in order of decreasing
+price maximizes the sum of prices at every prefix size among independent
+sets. This follows by comparing the rank of each price prefix.
+Hence the scaled Smith rule gives
+\[
+      \MS(V;u)=a\log\max_{x\in\cB}\sum_j x_j\exp(u_j/a).
+\]
+For any \(x\in\cB\), H\"older's inequality bounds \(\sum_j x_j^a\)
+above by
+\[
+       \left(\sum_j x_j\exp(u_j/a)\right)^a
+       \left(\sum_j\exp(-u_j/(1-a))\right)^{1-a}.
+\]
+At a maximizer \(x^*\) of \(\sum_j x_j^a\) every coordinate is positive,
+by mixing toward a basis containing that column. The derivative gives
+\(\sum_j x_j (x_j^*)^{a-1}\le\sum_j(x_j^*)^a\).
+Choosing \(u_j=-a(1-a)\log x_j^*\) therefore achieves equality in
+both bounds. Apply Theorem 6.\emptyend
+
+\head{Five points in the plane}
+Let the columns be \((1,x_j,y_j)\) at five distinct points.
+If no three are collinear the uniform vector \(x_j=3/5\) is feasible,
+and at \(a=1/2\) the value after exponentiation is \(\sqrt{15}\).
+If four are collinear and the fifth is off that line, the fifth belongs
+to every basis. The average over bases gives \(1/2\) on each of the
+first four, so the midpoint gives \(1+2\sqrt2\).
+The matrix rank is three in both cases.
+
+\foot{The vector space of functions used for evaluation matters here.
+Taking all functions on five simple points would make the evaluation
+matrix invertible and remove this dependence on the embedding.}
+
+\page{An integral limit}{13 \quad Tensor products of orders}{How much does normalization change?}
+Let \(\cA\) be the normalized order in \(E\) from page 2.
+Consider the integral inclusion
+\[
+ I_k\colon\cA^{\otimes_R k}\longrightarrow \cA_k,\qquad
+ \cA_k=\text{integral closure of }R\text{ in } E^{\otimes_K k}.
+\]
+Write \(M_s\) for the width-one matrix value, the logarithm of the
+Smith exponential sum. Use the untransposed evaluation \(V^{\mathsf T}\)
+and write \(W_k\) for evaluation on an integral basis of \(\cA_k\).
+Over the fixed splitting field, with a consistent ordering of sheets,
+\[
+                 (V^{\mathsf T})^{\otimes k}= W_k I_k .
+\]
+
+\band{\HH{Proposition 8 \quad A limit using only integral multiplication}
+There is a constant \(C\) depending on \(E/K\) and its splitting field
+such that
+\[
+           0\le M_s(I_k)-k M_s(V)\le s C .
+\]
+In particular \(M_s(V)=\lim_k M_s(I_k)/k\).}
+
+\lead{Proof.}
+Since \(W_k\) is integral the product has value at most \(M_s(I_k)\).
+Every simple field factor of \(E^{\otimes_K k}\) embeds over \(K\) into
+the same finite Galois extension \(L\). There are only finitely many
+intermediate fields. Choose one integral basis in each.
+In the corresponding product bases \(W_k\) is a direct sum of their
+evaluation matrices. A common nonzero scalar of valuation \(C\)
+makes all their inverses integral. Applying these inverses after that
+scaling proves the other inequality. Products add and transposition
+preserves Smith orders.\emptyend
+
+\head{A related exact check using discriminants}
+Put \(L_k=\length_R\operatorname{coker}I_k\).
+The trace matrix in the power basis is a Kronecker product of
+\(k\) copies of the original trace matrix. The inclusion changes
+its determinant by the square of the index determinant. Therefore
+\[
+      2L_k=k N^{k-1}v(\disc\cA)-v(\disc\cA_k).
+\]
+This holds with wild ramification as well. It uses only the sum of
+the Smith orders, whereas the preceding limit uses every order.
+
+\foot{The notation \(L_k\) here refers to an index length only.
+No choice of a primitive element of the full algebra is needed.
+The bound is uniform in the power, and the degree of the power is \(N^k\).}
+
+\page{A tame formula}{14 \quad Recovering the whole index}{The integer parts of order sums}
+Assume tame ramification. After an unramified extension, each normalized
+factor is \(R[u]/(u^e-\pi_K)\) with the relevant roots of unity in
+the base. Such extension preserves Smith orders and commutes with
+normalization. Collect the \(N\) fractions \(j/e\), one complete
+list per geometric factor, and denote them by \(\alpha_1,\ldots,\alpha_N\).
+
+\band{\HH{Proposition 9 \quad Exact Smith exponents of the inclusion}
+The Smith orders of \(I_k\), with repetition, are
+\[
+       \left\{\left\lfloor\alpha_{i_1}+\cdots+\alpha_{i_k}\right\rfloor
+                    :1\le i_1,\ldots,i_k\le N\right\}.
+\]}
+
+\lead{Proof.}
+Fix a product of factors of degrees \(e_1,\ldots,e_k\).
+Its integral tensor basis consists of monomials \(m=\prod_j u_j^{a_j}\)
+with \(0\le a_j<e_j\). The product group \(\prod_j\mu_{e_j}\)
+scales each \(u_j\) independently. All its character projectors
+are integral since its order is a unit. They preserve both lattices
+and split the generic product algebra into one-dimensional character
+lines, one per monomial.
+
+Every embedding evaluates \(m\) at order \(\sum_j a_j/e_j\).
+A scalar multiple is integral exactly when all its evaluations are.
+Hence on that character line the normalization has basis
+\(\pi_K^{-\lfloor\sum_j a_j/e_j\rfloor}m\).
+Summing these one-dimensional inclusions gives the formula.\emptyend
+
+\head{A finite calculation distinguishes the quartics}
+In the second power the cycles \((1,3)\) give thirteen orders zero
+and three orders one. The cycles \((2,2)\) give twelve orders zero
+and four orders one. In a single block \(t=u^2\), \(t=v^3\),
+the image basis in a common parameter \(w\) is
+\(1,w^2,w^4,w^3,w^5,w^7\). Since \(tw\) replaces \(w\),
+the unique positive order is one.
+
+\head{A direct formula for the ordinary rank}
+When \(K=k((t))\) with \(k\) algebraically closed of characteristic
+zero, \(v(\disc\cA_k)=N^k-r_k\) with \(r_k\) the number of field
+factors. Let \(r=r_1\). Formula (3) in \mainpaper{} gives
+\[
+    \cp_K(\mu_E^{\boxtimes k})
+             =N^k+k N^{k-1}(N-r)-2L_k .
+\]
+
+\foot{This last equality is special to the indicated field. In general
+residue degrees can join distinct geometric centers into one field factor,
+and wild differents have additional terms.}
+
+\page{The scale matters}{15 \quad A generalization and a limitation}{How special is the midpoint?}
+For any rational \(a=p/q\) in lowest terms with \(0<p<q\), the
+same conclusion holds at any fixed real \(s>0\) for which
+\(\exp(-s/a)\) is transcendental. In particular any positive
+algebraic \(s\) works by the Hermite--Lindemann theorem.
+
+\head{The same obstruction for higher powers}
+Given two profiles, choose a common denominator \(d\) as on page 8,
+now taking \(X=\exp(-s/(ad))\). The block expression is
+\[
+          P(1)^{1-a}P(X)^{p/q}.
+\]
+If \(P\ne Q\), their ratio \(P/Q\) cannot be a \(q\)-th power
+in \(\qc(T)\). After canceling their monic gcd, each remaining
+irreducible factor over \(\Q\) would have multiplicity divisible by
+\(q\), since it has distinct roots. By Gauss's lemma this gives a
+\(q\)-th root \(A/B\) with integer numerator and denominator, both
+having constant term one after sign normalization. Its Taylor series
+has integer coefficients. Raising to the \(q\)-th power makes the
+first nonconstant coefficient divisible by \(q\). In \(P/Q\) this
+coefficient is \(1\) or \(-1\).
+
+The field \(\qc(X)\) contains all \(q\)-th roots of unity. Since
+\(\gcd(p,q)=1\), the powers \(P(X)^p\) are also in distinct classes
+modulo \(q\)-th powers. Their radicals have distinct Galois characters,
+and hence are linearly independent over \(\qc(X)\). Apply
+\href{https://arxiv.org/pdf/math/0703522\#page=2}{Carr and O'Sullivan,
+Theorem 1.3} or subtract a suitable character multiple of a transformed
+shortest relation. The factors \(P(1)^{1-a}\) are nonzero algebraic
+constants.
+
+\band[stripe]{\HH{A scale at which recovery fails}
+Use the quadratic fields \(Q_j\) of page 9, also allowing \(j=2\).
+At the midpoint the difference between \(Q_1\times Q_4\) and
+\(Q_2\times Q_2\) is
+\[
+    F(s)=f_1(s)+f_4(s)-2f_2(s),\qquad
+    f_j(s)=\sqrt{2+2\exp(-2js)} .
+\]
+Put \(t=\exp(-2s)\). Squaring twice is reversible on \(0<t<1\)
+since \(2-t+4t^2-t^4>0\). Removing the factors \(t(t-1)\) gives
+\[
+             t^6+t^5-7t^4-9t^3-t^2-9t+8=0 .
+\]
+The left side decreases strictly there, since \(6t^5+5t^4<28t^3\).
+It changes sign between \(57/100\) and \(58/100\).
+Hence there is exactly one positive scale giving equality.}
+
+\foot{The extension and equal-degree counterexample on this page are
+pen-and-paper arguments. The companion Lean proofs treat the midpoint
+at \(s=1\) and the prime-scale results on page 17.}
+
+\page{Prime normalization}{16 \quad A uniform bound}{What if the prime fixes the scale?}
+Let \(K/\Q_p\) be finite with \(e=v(p)\) and \(v(\pi_K)=1\).
+OpenAI's local scale \(\lambda=1\) uses \(-\log|\cdot|_p\), so our
+parameter is \(s=(\log p)/e\). Theorem 4 instead uses \(\lambda=e/\log p\).
+The distinction has a measurable consequence.
+
+\band{\HH{A collision at \(p=2\)}
+For \(\Q_2(\sqrt2)/\Q_2\) the two conjugates differ by
+\(2\sqrt2\). The orders are \(0,3/2\). At \(s=\log 2\) the block
+contributes \(\sqrt{2(1+2^{-3})}=3/2\). Two copies and three split
+singletons both give \(3\), even though their degrees are \(4\) and \(3\).}
+
+\head{Corollary 10 \quad Only finitely many exceptional primes at bounded size}
+Compare any two lists of blocks of total size at most \(N\) each, with
+the same \(e\). At the midpoint with \(s=(\log p)/e\), equality implies
+identical multisets whenever
+\[
+                    p>(2N)^{\,2^N}.
+\]
+The bound uses only distinct nonnegative rational orders, including
+zero in each block. It makes no restriction on denominators or depths.
+
+\lead{Proof.}
+Choose a common denominator \(d\). With \(x=p^{-1/(ed)}\) use the
+binary polynomials \(P_i(T)=\sum_j T^{2d\alpha_{i,j}}\).
+Cancel equal blocks. If any remain, write \(c_i\ne0\) for their
+signed multiplicities and \(n_i=P_i(1)\). Then
+\(\sum_i |c_i| n_i\le 2N\). There are \(m\le N\) distinct remaining
+types, since at most one is a singleton. Consider the product
+\[
+ R(T)=\prod_{\epsilon\in\{\pm1\}^m}
+              \left(\sum_i\epsilon_i c_i\sqrt{n_iP_i(T)}\right).
+\]
+Independent sign changes permute the factors, so only even powers of
+each formal radical survive. Thus \(R\in\Z[T]\). Page 8 applied at a
+positive transcendental argument shows \(R\ne0\).
+Expand the product. Each surviving choice of terms uses type \(i\)
+an even number \(k_i\) of times. Its sum of absolute coefficients is
+\(\prod_i(|c_i|n_i)^{k_i}\). Summing over all choices bounds each
+coefficient by \((\sum_i |c_i|n_i)^{2^m}\).
+
+A collision gives \(R(x)=0\). Put \(y=1/x\). Then \(y^{ed}=p\), so
+\(y\) is integral and vanishes modulo every prime above \(p\).
+Reducing \(y^{\deg R}R(1/y)=0\) there shows that \(p\) divides the
+nonzero leading coefficient of \(R\), contradicting the bound.\emptyend
+
+\foot{This sufficient bound is very large. In the local-field application
+it lies in the tame range \(p>N\). The polynomial argument applies to
+arbitrary admissible rational lists. Page 16 gives a collision at equal
+degree for a variable scale.}
+
+\page{Interpretation}{17 \quad Scope, verification and sources}{What is intrinsic to the algebra?}
+\head{Which choices disappear?}
+An integral basis of a normalized order and a numbering of its
+embeddings are auxiliary. Enlarging the splitting field leaves the
+base-normalized orders unchanged. An invertible integral transformation
+of the first leg preserves the three-site value. Relabeling or scaling
+the sheet basis by units is harmless. Arbitrarily mixing the sheets
+before copying their labels can change the action tensor. The primitive
+idempotents of the split algebra specify those labels up to permutation.
+
+\head{Where normalization enters}
+If one uses another order \(A\subseteq\cA\), the evaluated columns are
+still integral. At large scale the residue columns suffice.
+In the split residue field they agree precisely in groups of sheets
+with the same center on \(\Spec(A/\pi_K A)\). Distinct centers give
+independent columns, by evaluation on the reduced algebra.
+Choose integral row coordinates lifting their reduction to distinct
+standard vectors. Subtracting the matrix of those standard columns
+leaves entries of positive valuation, so the continuity estimate
+on page 3 gives the limit
+\[
+                       \sum_\xi m_\xi^{1-a},
+\]
+where \(m_\xi\) counts the sheets above that center. These counts
+are its special lengths, by lifting idempotents over a complete
+unramified base and using freeness of each summand.
+The individual lists for the normalized centers can be lost.
+
+\band[stripe]{\HH{Example}\quad
+The order of \(X^2-t^2\) has one residue center of length two and
+evaluation orders for its given basis \(1,X\) equal to
+\(0,1\) in residue characteristic zero. Its normalization has two
+residue centers of length one and orders \(0,0\).}
+
+\head{Sources and what is being proposed}
+OpenAI's \ATG{} and \SAC{} supply the functional rules.
+For induced tori see \chai{} and \chaiind. Pages 7--8 identify the
+earlier ordering and radical results.
+
+For two-site recovery see
+\href{https://hexagonmath.org/pdf/2612.01557v1\#page=24}{Le Blanc,
+Theorem 10.2 and the following observation}. A sufficiently large
+exact sample at a finite place can already separate a pooled matrix
+list at known rank. The example on page 9 has identical pooled lists
+at every scale. Theorems 1 and 4 ask what the action on individual
+sheets adds. Corollary 10 gives a sufficient bound at the usual prime scale.
+
+\foot{In the companion Lean project \texttt{Assembly.lean} starts from
+the integral block presentation and explicit instances of the placed
+axioms. It proves the two midpoint recovery statements. Construction
+of the normalization and existence of the functional are external inputs.}
+\end{document}

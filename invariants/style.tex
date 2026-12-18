@@ -1,0 +1,102 @@
+% Shared typography and notation. Compile with pdfLaTeX.
+% Keep copies built in different directories free of path/time-dependent IDs.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,mathtools,newpxtext,newpxmath}
+\usepackage[scaled=1.03]{sourcesans}
+\usepackage{inconsolata,microtype,booktabs,array,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{182D42}
+\definecolor{teal}{HTML}{00655D}
+\definecolor{mute}{HTML}{465D70}
+\definecolor{copper}{HTML}{994516}
+\definecolor{wash}{HTML}{E9F4F1}
+\definecolor{stripe}{HTML}{F7EFE5}
+\definecolor{lightline}{HTML}{B6CCCC}
+\usepackage[unicode,colorlinks=true,allcolors=teal]{hyperref}
+\usepackage{bookmark}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist{itemsep=3pt,topsep=3pt,parsep=1pt,leftmargin=1.5em}
+\setlist[itemize]{label=\textcolor{teal}{\footnotesize$\blacktriangleright$}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{mute}\runningtitle}
+\fancyhead[R]{\sffamily\small\color{teal}\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\small\color{mute}Nonlinear algebra \quad / \quad Arithmetic tensor geometry}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\raggedbottom
+\AtBeginDocument{\setlength{\abovedisplayskip}{7.5pt plus 1pt minus 2pt}\setlength{\belowdisplayskip}{7.5pt plus 1pt minus 2pt}}
+\newcommand{\partmark}[1]{\markboth{#1}{}}
+\newcommand{\page}[3]{\clearpage\partmark{#1}\pdfbookmark[1]{#3}{pg.\thepage}%
+ {\sffamily\bfseries\small\textcolor{teal}{\textls[85]{\MakeUppercase{#2}}}\par}%
+ {\sffamily\bfseries\color{ink}\fontsize{23.5}{26}\selectfont\raggedright #3\par}%
+ \vspace{5pt}{\color{lightline}\hrule height .6pt}\vspace{4pt}}
+\newcommand{\head}[1]{\par\smallskip{\sffamily\bfseries\large\color{ink}#1\par}\nobreak}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\HH}[1]{\textcolor{teal}{\sffamily\bfseries #1}}
+\newcommand{\band}[2][wash]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}%
+ \colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+ \setlength{\parskip}{3pt}#2\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\tip}[1]{\par\smallskip{\sffamily\small\color{mute}#1\par}}
+\newcommand{\foot}[1]{\par\vfill{\color{lightline}\hrule height .55pt}\tip{#1}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ML}{\mathrm{ML}}
+\newcommand{\ED}{\mathrm{ED}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ATG}{\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry}}
+\newcommand{\SAC}{\href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{Simultaneous adelic comparison and arithmetic tensor geometry}}
+\newcommand{\SACref}{\href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex}{OpenAI's December 14 preprint}}
+\newcommand{\BKK}{\href{https://www.mathnet.ru/eng/faa2258}{Bernstein's theorem}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\sig}{\operatorname{sig}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\qc}{\overline{\mathbb Q}}
+\newcommand{\emptyend}{\hfill\textcolor{teal}{\(\square\)}}
+\newcommand{\AW}{\href{https://www-math.nsysu.edu.tw/~pjwong/stuff/moments.pdf\#page=5}{Akbary and Wong, Theorem 1.7}}
+\newcommand{\Esta}{\href{https://arxiv.org/pdf/1801.08260\#page=2}{Esterov, Theorem 1.5}}
+\newcommand{\Hermite}{\href{https://arxiv.org/pdf/1901.08364v2\#page=14}{Patil and Verma, Theorem 4.5}}
+\newcommand{\stacks}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\bms}{\href{https://drops.dagstuhl.de/storage/00lipics/lipics-vol254-stacs2023/LIPIcs.STACS.2023.12/LIPIcs.STACS.2023.12.pdf\#page=8}{Bl\"aser, Mayer and Shringi, Theorem 8}}
+\newcommand{\li}{\href{https://arxiv.org/pdf/2611.13823v1\#page=7}{Li, Proposition 3.5}}
+\newcommand{\oldnote}{\href{https://github.com/parsifal-wang-1995/hermite-trace-rank}{Can tensor rank count real roots?}}
+\newcommand{\chai}{\href{https://archive.intlpress.com/site/pub/files/_fulltext/journals/ajm/2000/0004/0004/AJM-2000-0004-0004-a001.pdf\#page=20}{Chai, \S 8.5(a)}}
+\newcommand{\chaiind}{\href{https://www2.math.upenn.edu/~chai/papers_pdf/elem_div.pdf}{Chai, Proposition 4.1}}
+\newcommand{\vordering}{\href{https://doi.org/10.1007/s00209-012-1069-x}{Chabert, Evrard and Fares, (5.4)}}
+\newcommand{\kw}{\href{https://pnp.mathematik.uni-stuttgart.de/lexmath/kuenzer/dedekind.pdf\#page=9}{K\"unzer and Weber, Lemma 1.12}}
+\newcommand{\tac}{\textit{Evaluation tensors at three sites}}
+\newcommand{\normalnote}{\textit{One normal or two?}}
+\newcommand{\memoir}{\textit{Beyond degree}}
+\newcommand{\mydate}{18 December 2026}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Lsat}{\Lambda^{\mathrm{sat}}}
+\newcommand{\cp}{\operatorname{R}}
+\newcommand{\mainpaper}{\textit{Can tensor rank recover the exponents?}}
+\newcommand{\sympaper}{\textit{Symmetries of real root counts}}
+\newcommand{\el}{\href{https://arxiv.org/abs/1812.07912}{Esterov and Lang}}
+\newcommand{\mmd}{\href{https://arxiv.org/abs/1112.1012}{Cattani, Cueto, Dickenstein, Di Rocco and Sturmfels}}
+\newcommand{\RH}{\stacks{0C1B}{Riemann--Hurwitz formula}}

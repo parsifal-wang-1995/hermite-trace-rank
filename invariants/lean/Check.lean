@@ -1,0 +1,29 @@
+import DegreeInvariants
+
+#print axioms DegreeInvariants.multiplication_lower
+#print axioms DegreeInvariants.multiplication_exact
+#print axioms DegreeInvariants.rank_of_components
+#print axioms DegreeInvariants.inverse_support
+#print axioms DegreeInvariants.recover_supports
+#print axioms DegreeInvariants.Sheets.vary_independent
+#print axioms DegreeInvariants.Sheets.Data.cleared.same_multiplicity
+#print axioms DegreeInvariants.Sheets.Data.point.rational
+#print axioms DegreeInvariants.Sheets.Generated.etale
+#print axioms DegreeInvariants.Sheets.Data.lift_size
+#print axioms DegreeInvariants.Sheets.Data.rank_tests
+#print axioms DegreeInvariants.Sheets.Data.recover_marked
+#print axioms DegreeInvariants.Three.block_price
+#print axioms DegreeInvariants.Three.inertia_filtered
+#print axioms DegreeInvariants.midpoint_injective
+#print axioms DegreeInvariants.Contacts.contact_recovery
+#print axioms DegreeInvariants.Three.recover_from_evaluations
+#print axioms DegreeInvariants.Three.newton_rows
+#print axioms DegreeInvariants.Three.Branch.representative
+#print axioms DegreeInvariants.Three.Branch.observed
+#print axioms DegreeInvariants.Three.recover_blocks
+#print axioms DegreeInvariants.Three.reading_value
+#print axioms DegreeInvariants.Three.three_site_recovery
+#print axioms DegreeInvariants.SignProduct.collision_bound
+#print axioms DegreeInvariants.prime_recovery
+#print axioms DegreeInvariants.Three.prime_three_site_recovery
+#print axioms DegreeInvariants.small_prime_collision

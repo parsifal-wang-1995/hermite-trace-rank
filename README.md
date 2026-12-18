@@ -6,6 +6,16 @@ One integer tensor has rank **12 over the complex numbers** and **17 over the re
 
 > This is an expository connection between Hermite's theorem and known multiplication and tensor rank formulas. No priority is claimed. References to earlier explicit statements of the signature identity are welcome.
 
+## Two inverse questions about polynomial systems
+
+**[Start with two pages](invariants/start-here.pdf)** · [Reading guide](invariants/) · [Proof and literature review](invariants/AUDIT.md) · [Lean proofs](invariants/lean/) · [Exact examples](invariants/verification.txt)
+
+**[Can tensor rank recover the exponents?](invariants/recovering-supports.pdf)** For a generic sparse system of positive mixed volume, a family of ordinary multiplication ranks detects exactly which coefficient changes can be undone by integral rescaling. A basis of the resulting lattice recovers the marked exponent differences. In characteristic zero this follows from [Khovanskii's component theorem](https://www.mathnet.ru/eng/im8307) and the classical multiplication-rank formula. A direct proof is also formalized in Lean.
+
+**[Evaluation tensors at three sites](invariants/three-sites.pdf)** Two covers can have the same pooled Smith orders and the same block sizes. Keeping the action on each sheet distinguishes them. Under the stated arithmetic tensor rules, one exact midpoint value at normalized scale one determines the grouped contact profiles. The note gives a small-prime counterexample at another normalization and a sufficient large-prime bound.
+
+These are research drafts for discussion. The literature review identifies published ingredients and states the remaining question about priority. Corrections and earlier references are welcome.
+
 ## Degrees before solving
 
 These follow-up research drafts explore how arithmetic tensor geometry relates to BKK, real roots, and critical-point counts. They include proofs and reproducible examples. No priority is claimed.

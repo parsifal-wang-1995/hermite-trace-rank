@@ -1,0 +1,1290 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{Recovering sparse supports}
+\input{style}
+\hypersetup{pdftitle={Can tensor rank recover the exponents?},
+ pdfsubject={A rank criterion for torus rescaling, mixed volume and ramification}}
+\ifdefined\ShortReading\hypersetup{pdftitle={Can tensor rank recover the exponents? A first reading}}\fi
+\begin{document}
+\color{ink}
+
+\page{Conclusion}{Research draft \quad / \quad \mydate}{Can tensor rank recover the exponents?}
+\thispagestyle{empty}
+
+\textbf{Yes, from a family of rank measurements.}
+\BKK{} takes the exponents of a generic sparse system
+and predicts its number of complex torus roots. We ask an inverse question.
+Can ranks associated with the solutions recover the original supports?
+For every square system of positive mixed volume the following test
+recovers them up to the natural lattice symmetries.
+
+\head{Change a coefficient by a power of a parameter}
+Start with \(n\) Laurent polynomials
+\(f_i(x)=\sum_{\alpha\in A_i}c_{i\alpha}x^\alpha\)
+with independent generic coefficients. Choose integer powers
+\(w_{i\alpha}\). Some changes \(c_{i\alpha}\mapsto c_{i\alpha}z^{w_{i\alpha}}\)
+can be undone just by rescaling the variables and the equations.
+Their exponents satisfy
+\[
+       w_{i\alpha}=b_i+\langle v,\alpha\rangle,\qquad
+       b\in\Z^n,\quad v\in\Z^n .                         \tag{1}
+\]
+
+\band{\HH{The rank test}
+Take square roots of the variables and of the parameter. This gives
+\[
+          \sum_{\alpha\in A_i} c_{i\alpha}
+                z^{2w_{i\alpha}}y^{2\alpha}=0,\quad 1\le i\le n .
+\]
+If the original mixed volume is \(D\), the new degree is \(N=2^nD\).
+Work over the rational function field \(\overline{\Q(c)}(z)\).
+For multiplication in this solution algebra, ordinary tensor rank is
+\[
+ \boxed{\qquad
+ \begin{cases}
+ N&\text{if (1) holds},\\
+ \text{at least }3N/2&\text{otherwise}.
+ \end{cases}\qquad}
+\]
+Equivalently, (1) holds exactly when the normalized cover has no
+ramification anywhere on the parameter line, including infinity.}
+
+\head{Why this is an invariant}
+The weights that pass the test form an integer lattice.
+After subtracting one weight per equation, \emph{any basis of this
+lattice gives the exponent differences}. The ambiguities are exactly
+a common invertible integral monomial change of variables and one
+translation of each support. Coefficient slots are labeled.
+
+\band[stripe]{\HH{The bridge to arithmetic tensor geometry}\quad
+At each parameter value evaluate integral functions on the sheets.
+The sum of the local losses from full degree equals twice the excess
+of rank over degree plus twice the total genus. Thus the same lattice
+is detected by a global rank or by the local evaluation tensors.
+For the class on page 18 of the full paper the square substitution can be omitted.}
+
+\foot{The input is a family of ranks with labeled coefficient slots.
+In characteristic zero the rank test follows from
+\href{https://www.mathnet.ru/eng/im8307}{Khovanskii's component theorem}.
+Pages 22--24 of the full paper give the deduction and an exact formula.
+Page 25 explains the direct Lean proof. No priority claim is made.}
+
+\page{An example}{First reading \quad / \quad Two lines}{Why take square roots of the variables?}
+Two general lines in the torus have a single intersection. Move just
+one coefficient, replacing the first constant \(a\) by \(at\).
+\[
+              at+bx+cy=0,\qquad d+ex+fy=0 .
+\]
+Both coordinates are rational in \(t\). The generic solution algebra
+has dimension and multiplication rank one, whether the point moves
+or stays still. The change in the first equation cannot be undone by
+a common variable rescaling that preserves the second line.
+
+\head{Take \(t=z^2,\ x=u^2,\ y=v^2\)}
+Solving the same two linear equations gives
+\[
+       u^2=\frac{cd-afz^2}{bf-ce},\qquad
+       v^2=\frac{aez^2-bd}{bf-ce}.
+\]
+The four zeros of the two numerators are simple and pairwise distinct
+for generic coefficients. A loop around a zero of the first numerator
+reverses the sign of \(u\) alone. A loop around a zero of the second
+reverses \(v\) alone. The four sheets therefore form \emph{one} orbit.
+
+\band{\HH{Compare three coefficient changes}
+\[
+\begin{array}{lccc}
+\text{Original change}&\text{Lifted degree}&\text{Orbits}&
+ \text{Multiplication rank}\\ \hline
+ b,e\mapsto tb,te &4&4&4\\
+ a\mapsto ta      &4&1&7\\
+ b,f\mapsto tb,tf &4&1&7
+\end{array}
+\]
+The first change is absorbed by \(x\mapsto tx\). The second creates
+four branch values and the third creates eight. At each branch value
+there are two cycles of length two.
+The rank in each row is twice the degree minus the number of orbits.}
+
+\head{The arithmetic tensor measurement}
+At a branch value, evaluate integral functions on the four sheets.
+The normalized evaluation matrix has orders \(0,0,1/2,1/2\).
+At valuation scale \(s>0\) its exponential tensor value is
+\(2+2\exp(-s/2)\). At an unramified value it is \(4\).
+Thus the same change is visible locally in the evaluation tensor
+and globally in ordinary multiplication rank.
+
+In the third row the Cramer denominator \(bfz^4-ce\) adds four
+simple poles shared by the two coordinates. Its two numerators each
+have two simple nonzero zeros. The last two rows have equal rank
+but their total genera are \(1\) and \(5\). The local values explain
+what this single rank misses.
+
+\foot{Pages 3--6 prove the inverse result. Pages 7--9 explain the local
+measurements and the global identity. Later pages give smaller tests,
+a comparison over the coefficient field and the precise arithmetic meaning
+of a prime.}
+\newcommand{\finishreading}{}
+\ifdefined\ShortReading\renewcommand{\finishreading}{\end{document}}\fi
+\finishreading
+
+\page{Statement}{01 \quad The marked coefficient space}{A precise inverse problem}
+Let \(A_i=\{\alpha_{i0},\ldots,\alpha_{im_i}\}\subset\Z^n\) have
+distinct entries, \(1\le i\le n\). Coefficient slots \((i,j)\) and their
+grouping by equation are marked. Put \(m=\sum_i m_i\). Translate each
+support separately so that \(\alpha_{i0}=0\). Write \(\beta_{ij}\)
+for the translated exponents and let \(M\) be the \(m\times n\)
+matrix with rows \(\beta_{ij}\) for \(j>0\).
+
+Let \(k_0=\qc(c_{ij})\) with all \(c_{ij}\) algebraically independent,
+\(k=\overline{k_0}\), \(K=k(z)\). Roots are taken in a torus.
+Our only hypothesis on the supports is
+\[
+ D=[t_1\cdots t_n]\,\Vol_n\big(\textstyle\sum_i t_i\conv A_i\big)>0 ,
+\]
+where a unit cube has volume one. By \BKK{}, \(D\) is the degree of
+the generically reduced system. Positivity implies \(\rank M=n\).
+Subtract \(w_{i0}\) from each weight in row \(i\). Thus
+\(w_{i0}=0\) and \(w\in\Z^m\).
+
+\band{\HH{Theorem A \quad The rescaling lattice}
+Let \(E_w\) be the following \(K\)-algebra and \(\mu_w\) its multiplication.
+\[
+ E_w=K[y_1^{\pm1},\ldots,y_n^{\pm1}]
+     \big/\left(\sum_{j=0}^{m_i} c_{ij}z^{2w_{ij}}y^{2\beta_{ij}}
+                    \ \bigg|\ 1\le i\le n\right).
+\]
+It is finite \'etale of dimension \(N=2^nD\). The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.9em]
+\item \(w\) belongs to the lattice \(\Lambda=M\Z^n\).
+\item At least one solution has all its coordinates in \(K\).
+\item \(E_w\simeq K^N\).
+\item \(\cp_K(\mu_w)=N\).
+\end{enumerate}
+If these fail then \(\cp_K(\mu_w)\ge3N/2\).
+The parameter \(z\) is transcendental over \(k\).}
+
+\lead{Dimension.} Rescaling the independent coefficients by powers
+of \(z\) is an automorphism of \(k_0(z)\).
+The torus map \(y\mapsto y^2\) is finite \'etale of degree \(2^n\).
+This proves the assertion on \(E_w\). The remaining proof follows.
+
+\foot{The weights parameterize one-parameter subgroups of the coefficient
+torus modulo rescaling each equation. The proof on pages 4--5 uses
+first-order equations. Pages 22--23 give a second characteristic-zero
+proof using known component counts.}
+
+\page{Proof of Theorem A}{02 \quad The key rigidity step}{A rational sheet can only be monomial}
+Suppose \(y(z)\in K^{*n}\) solves the lifted equations. We prove that
+no coordinate has a zero or pole at a finite nonzero \(z_0\in k\).
+If one does, put \(h=z-z_0\), write \(y_j=h^{u_j}a_j(h)\)
+with \(a_j(0)\ne0\), and take \(u\in\Z^n\setminus\{0\}\).
+In equation \(i\) let
+\[
+ d_i=\min_j\langle u,\beta_{ij}\rangle,\qquad
+ F_i=\{j:\langle u,\beta_{ij}\rangle=d_i\}.
+\]
+
+\head{The initial equations have a nonsingular Jacobian}
+Choose \(j_i\in F_i\). The differences
+\(\beta_{ij}-\beta_{ij_i}\) for \(j\in F_i\) belong to the
+rank \(n-1\) character lattice orthogonal to \(u\).
+Use the saturated lattice \(u^\perp\cap\Z^n\), even if \(u\) is not
+primitive. A basis gives a quotient torus with coordinates
+\(b\in\Gm^{n-1}\). On \(\Gm\times\Gm^{n-1}\) consider the \(n\) equations
+\[
+ L_i(z,b)=\sum_{j\in F_i} c_{ij} z^{2w_{ij}}
+               b^{\,2(\beta_{ij}-\beta_{ij_i})}=0.                  \tag{2}
+\]
+Here the exponents of \(b\) are in the chosen lattice basis.
+
+For fixed \((z,b)\), each equation solves for its own coefficient
+\(c_{ij_i}\). The universal incidence is smooth and irreducible of
+dimension equal to the number of coefficients. Its projection to
+coefficient space either misses the generic point or has generic
+fiber the spectrum of a finite separable field, by equality of
+dimensions in characteristic zero. After extension to \(k\) this
+fiber is finite and reduced. Thus the square Jacobian at every
+solution of (2) is invertible. The \(c_{ij}\) are indeterminates, so
+the argument applies even though the face is selected by a solution.
+
+\band{\HH{Where the square matters}
+Divide the \(i\)-th equation by \(h^{2d_i}a(h)^{2\beta_{ij_i}}\).
+Writing \(b(h)\) for the image of \(a(h)\) on the quotient torus gives
+\[
+              L_i(z_0+h,b(h))=O(h^2).
+\]
+Every omitted term has gained at least two powers of \(h\). Hence the
+Jacobian at \((z_0,b(0))\) kills the vector \((1,b'(0))\), contradicting
+simplicity.}
+
+A rational function on the projective line with divisor supported on
+\(0,\infty\) is a constant times an integral power of \(z\).
+Therefore \(y_j(z)=a_j z^{v_j}\), \(a_j\in k^*,\ v_j\in\Z\).
+
+\foot{The argument concerns a rational sheet, so the local parameter
+is \(z-z_0\). On a ramified sheet the derivative of \(z\) can vanish.
+This is the precise way that ramification evades the contradiction.}
+
+\page{Proof of Theorem A}{03 \quad The rank calculation}{From a single sheet to all sheets}
+Substituting \(y=a z^v\) from page 4 gives identities
+\[
+       \sum_j c_{ij} a^{2\beta_{ij}}
+           z^{2(w_{ij}+\langle v,\beta_{ij}\rangle)}=0.
+\]
+At \(z=1\) the point \(a\) solves the generic lifted system. No nonempty
+proper subsum in one of its equations can vanish at such a point.
+Indeed, over any fixed point of the torus this extra relation is
+independent of the original \(n\) linear conditions on the coefficients.
+The incidence with the extra relation has dimension at most the coefficient
+dimension minus one. There are finitely many possible subsums.
+
+It follows that all powers in each equation agree. The reference
+power is zero. Hence \(w=-Mv\in\Lambda\). Conversely if \(w=Mv\),
+the change \(y\mapsto z^v y\) removes all powers of \(z\).
+The constant field \(k\) is algebraically closed, so the algebra splits.
+
+\head{The rank of a finite separable algebra}
+For a bilinear map \(\mu\), \(\cp_K(\mu)\) is the least number of terms
+\(\ell_j(a)m_j(b)v_j\) over \(K\) needed to compute it. If \(E\)
+is a product of \(r\) finite separable fields of total dimension \(N\)
+over an infinite field \(K\), then
+\[
+                     \cp_K(\mu_E)=2N-r .                             \tag{3}
+\]
+For the upper bound use a primitive element for each field of degree
+\(d\), interpolate the product at \(2d-1\) points and reduce. For the
+lower bound a rank \(R\) algorithm writes the action matrix as
+\(X\diag(\ell_j(a))Y\), with \(X,Y\) of rank \(N\) by setting \(a=1\).
+Discard zero terms. Over an algebraic closure choose one embedding
+coordinate per field and let \(a\) be generic on those \(r\) coordinates.
+Each nonzero \(K\)-form is a sum of field traces against scalars, so its
+restriction to the chosen coordinates is nonzero. The diagonal is
+invertible, giving \(r=\rank M_a\ge 2N-R\).
+
+\band{\HH{Conclusion}\quad
+A rational sheet is a degree-one field factor. If there is none,
+every factor has dimension at least two, hence \(r\le N/2\).
+Equation (3) gives the asserted gap. This completes Theorem A.\emptyend}
+
+\foot{Formula (3) is classical. See the Alder--Strassen lower bound,
+\bms{} for a modern account. The argument here includes both bounds.
+All ranks here are ordinary ranks over the indicated field.}
+
+\page{Reconstruction}{04 \quad What the ranks determine}{Recover the integer exponents}
+Suppose the coefficient slots and their equation labels are known.
+For each integral choice of powers we can query the rank in Theorem A.
+The query at zero gives \(N\), hence also \(D=N/2^n\).
+A query returning \(N\) is exactly a membership test for \(\Lambda\).
+
+\band{\HH{Corollary B \quad Labeled-support reconstruction}
+The function \(w\mapsto\cp_{k(z)}(\mu_w)\), even just its minimum
+locus, determines the supports up to translation in each equation
+and a common transformation in \(\GL_n(\Z)\). Conversely these changes
+preserve the whole rank function.}
+
+\lead{Proof.}
+The columns of \(M\) are linearly independent and form a basis of
+the image lattice by definition. Therefore any other basis matrix is
+\(MU\) with \(U\in\GL_n(\Z)\). Its rows recover the translated
+supports, including the zero row restored in each equation.
+Conversely such a matrix change is an invertible monomial change of
+torus coordinates. Translation multiplies an equation by a unit.
+These give isomorphic solution algebras for every choice of powers.
+\emptyend
+
+\head{A terminating reconstruction procedure}
+Enumerate integer vectors in growing boxes until \(n\) independent
+passing vectors \(v_1,\ldots,v_n\) have been found. They span
+\(\Lambda\) over \(\Q\). Query the finitely many integer points of
+\(\{\sum_i t_i v_i:0\le t_i<1\}\). Those passing, together with the
+\(v_i\), generate \(\Lambda\) by subtracting integral parts of the
+coordinates. Integer column operations give a basis.
+
+\head{Why a rational subspace would lose information}
+Take \(c_0+c_1x^2+c_2x^6=0\).
+The passing lattice is \(\Z(2,6)\). The weights \((1,3)\)
+lie in its rational span. They would require a square root of \(z\)
+in the original rescaling. In the lifted system one has
+\(z^2y^4=\rho\) for each of three distinct nonzero constants \(\rho\).
+Each quartic gives two quadratic field factors. The dimension is
+\(12\) and the rank \(18\), attaining the bound in Theorem A.
+The weights \((2,6)\) instead have rank \(12\).
+
+\foot{This is an identifiability statement. It gives a finite procedure
+with access to a rank oracle and no polynomial-time assertion.
+When the exponents are given, testing \(Mv=w\) directly is much cheaper.}
+
+\page{A local measurement}{05 \quad Arithmetic tensor geometry}{What does a collision cost locally?}
+Let \(E/k(z)\) be finite \'etale of degree \(N\) over an algebraically
+closed constant field of characteristic zero. Normalize the projective
+parameter line in \(E\). Above a point \(P\), with parameter \(t\),
+the completed integral algebra is
+\[
+       \cA_P=\prod_{\ell=1}^{r_P} k[[u_\ell]],\qquad
+          t=u_\ell^{e_\ell},\qquad \sum_{\ell} e_\ell=N.
+\]
+A unit multiplying a power of a uniformizer can be absorbed by taking
+a root of the unit. An inertia generator acts on each block by one
+cycle of length \(e_\ell\), realized over \(\C\) by a small loop.
+Normalization separates branches before reduction.
+This distinction matters even for \(x^2=t^2\), which has two sections.
+
+\head{Use the evaluation map itself}
+Over a splitting extension evaluate an integral basis at all \(N\)
+embeddings. Write \(V_P\) for the resulting matrix. Integral basis
+changes and relabelings of the embeddings preserve its Smith orders,
+the valuations of its invariant factors, normalized by \(v(t)=1\).
+
+A block of size \(e\) uses the basis \(1,u,\ldots,u^{e-1}\) evaluated
+at \(\zeta^i t^{1/e}\), for \(\zeta\) a primitive \(e\)-th root.
+Its matrix is the product of a diagonal of powers of \(t^{1/e}\) and
+an invertible constant Fourier matrix. Its orders are
+\(0,1/e,\ldots,(e-1)/e\).
+
+\band{\HH{The two-site value at distance one}
+For the valuation \(s v\) with \(s>0\), the direct-sum rule of arithmetic
+tensor geometry gives
+\[
+       U_P(s)=\exp\Pi_s(V_P)
+          =\sum_{\ell=1}^{r_P}\sum_{j=0}^{e_\ell-1}
+                                  \exp(-s j/e_\ell).
+\]
+It is \(N\) for an unramified point and strictly smaller otherwise.
+Its limit as \(s\to\infty\) is \(r_P\).}
+
+\lead{Scope.} This calculation uses only integral row and column
+equivalence and the value of a diagonal matrix. For existence in
+the OpenAI setup, use the displayed normal forms over
+\(\qc(t^{1/L})\), \(L=\lcm_\ell e_\ell\), with Gauss weight \(s/L\)
+on \(t^{1/L}\). The same sum of Smith weights is intrinsic over \(k\).
+
+\foot{See \SAC{}, Definitions 1.1--1.2 and the Gauss extension
+proposition. The formula uses a local functional at the parameter \(P\).
+No choice of a rational prime enters this part of the argument.}
+
+\page{Three sites}{06 \quad Multiplication on a special fiber}{A geometric value for every cycle length}
+There is also a measurement on the normalized special fiber
+\(A=\cA_P/t\cA_P\). Put \(J=\sqrt0\), \(B=A/J\) and
+\(V=\bigoplus_{j\ge0}J^j/J^{j+1}\). The action of \(B\) on \(V\)
+comes directly from multiplication. Its split tensor is
+\[
+          \Theta=\sum_{\ell=1}^{r_P}\sum_{i=1}^{e_\ell}
+             b_\ell^\vee\otimes v_{\ell i}^\vee\otimes v_{\ell i}.
+\]
+An idempotent of \(B\) selects one branch and acts as the identity
+on a space whose dimension is precisely its ramification index.
+
+\band{\HH{The three-site value}
+Place the legs at \(0,a,1\) on a line with \(0\le a\le1\).
+For every geometric functional of \SACref{} on this split form,
+\[
+ Z_P(a)=\exp H(\Theta_{0,a,1})
+           =\sum_{\ell=1}^{r_P} e_\ell^{\,1-a},\qquad
+          Z_P(0)=N,\quad Z_P(1)=r_P .
+\]
+Indeed the identity at distance \(1-a\) has value
+\((1-a)\log e_\ell\). The blocks are disjoint at every site.
+The width of the extreme sites is one, so their exponential values add.
+Group coincident legs at the endpoints.}
+
+For any fixed \(0<a\le1\), \(Z_P(a)=N\) precisely for unramified
+\(P\). The whole curve recovers the numbers of cycles of each length
+by interpolation at \(1-a=j/(N-1)\) when \(N>1\). For example the
+partitions \((1,3)\) and \((2,2)\) both give endpoint values \(4,2\).
+Their midpoint values are \(1+\sqrt3\) and \(2\sqrt2\).
+
+\head{How the two measurements meet}
+The integral action before reduction is a three-site tensor with
+columns of \(V_P\) on its first leg and a shared sheet label on its
+other two. Its exponential local value, for \(0<a\le1\), is
+\[
+    \sum_\ell e_\ell^{\,1-a}
+       \left(\sum_{j=0}^{e_\ell-1}
+                   \exp\!\left(-\frac{s j}{a e_\ell}\right)\right)^a .
+\]
+At \(a=1\) this is \(U_P(s)\). At infinite valuation scale it tends
+to \(Z_P(a)\). The proof, including the case of wild finite primes,
+is given separately in \tac.
+
+\foot{The two-site calculation and the geometric three-site calculation
+above suffice for the inverse theorem. Its proof is independent of the
+additional interpolation formula for the integral action.}
+
+\page{A global identity}{07 \quad Why the two tests agree}{Rank, local losses and genus}
+Let \(X\) be the disjoint union of the smooth projective curves obtained
+by normalizing \(\PP^1_k\) in the field factors of \(E\). Write \(r\)
+for their number and \(g\) for the sum of their genera. Put
+\(R=\cp_{k(z)}(\mu_E)\). In the notation of the two preceding pages,
+\[
+ \begin{aligned}
+ \mathcal L(E)&=\sum_{P\in\PP^1(k)}(N-Z_P(1))\\
+               &=\lim_{s\to\infty}\sum_{P\in\PP^1(k)}(N-U_P(s)).
+ \end{aligned}
+\]
+Only finitely many terms are nonzero. Include poles of the original
+coordinates, boundary points of the torus and \(P=\infty\).
+
+\band{\HH{Theorem C \quad Local and global measurements of a cover}
+\[
+       \boxed{\displaystyle\mathcal L(E)=2(R-N)+2g.}
+\]
+For the family \(E_w\) of Theorem A,
+\[
+ \begin{array}{rcl}
+ w\in\Lambda &\Longleftrightarrow& \mathcal L(E_w)=0,\\
+ w\notin\Lambda &\Longrightarrow& \mathcal L(E_w)\ge N.
+ \end{array}
+\]
+In the first line one may equally require \(U_P(s)=N\) for every
+\(P\) at one fixed scale \(s>0\), or \(Z_P(a)=N\) for every \(P\)
+at one fixed \(0<a\le1\).}
+
+\lead{Proof.}
+At \(P\) the ramification contribution in characteristic zero is
+\(\sum_\ell(e_\ell-1)=N-r_P\).
+The \RH{} on every connected component gives
+\(2g-2r=-2N+\mathcal L(E)\). Substitute \(r=2N-R\) from (3).
+Both \(R-N\) and \(g\) are nonnegative. A split algebra gives a
+union of projective lines, so both vanish. Theorem A gives the gap.
+\emptyend
+
+\head{Check the two lines}
+In the second row on page 2 there are four branch values, each with
+two transpositions. Thus \(\mathcal L=4(4-2)=8\). Since \(R=7\),
+the genus is \(g=1\). In the first row the loss and genus are zero.
+The example on page 6 attains \(\mathcal L=N\), since each quadratic
+component is rational and branched only at zero and infinity.
+
+\foot{The identity combines the classical rank formula and Riemann--Hurwitz.
+Its use here is to give the same integer lattice by a global rank test
+and by normalized local tensor values.}
+
+\page{Smaller covers}{08 \quad Reducing the size of the test}{One square root at a time}
+The simultaneous lift in Theorem A has degree \(2^nD\).
+There is an equivalent test using \(n\) algebras of degree \(2D\)
+each. Continue to use algebraically closed coefficients \(k\) and
+a rational parameter \(z\).
+
+Let \(F\) be the degree \(D\) algebra of the equations with coefficients
+\(c_{ij}z^{2w_{ij}}\) in the original variables \(x\).
+For \(1\le j\le n\), let
+\(F_j=F[u]/(u^2-x_j)\).
+These are \'etale quadratic extensions of algebras since the \(x_j\)
+are units.
+
+\band{\HH{Proposition D \quad Coordinate tests}
+\[
+ w\in\Lambda\quad\Longleftrightarrow\quad
+          \cp_{k(z)}(\mu_{F_j})=2D\quad\text{for every }j .
+\]
+Every failed coordinate test has rank at least \(3D\).
+For a single random parity vector \(\eta\in\{0,1\}^n\), test
+\(F_\eta=F[u]/(u^2-x^\eta)\). For \(w\notin\Lambda\) the probability
+of failure of this splitting test is at least \(1/2\).}
+
+\lead{Proof.} The lifted algebra is \(\bigotimes_{F,j} F_j\).
+If every \(F_j\) is split over \(k(z)\), then \(F\) is split and
+each of its points has every coordinate square. The converse follows
+by projection. Formula (3) proves the equivalence.
+
+A single rational section of \(F_j\) forces all its sections to be
+rational. Indeed, the fiber at \(z=1\) is \'etale and the Galois
+group of \(k/k_0\) acts transitively on its \(2D\) points.
+To see transitivity, eliminate \(x_j=u^2\). The universal incidence
+is irreducible since one constant coefficient per equation can be
+solved for over the lifted torus. The generic algebra is therefore a
+field over \(k_0\). Each section specializes uniquely in the finite
+\'etale neighborhood of \(1\) and its conjugates cover that fiber.
+This gives the gap by (3).
+
+If \(F\) is nonsplit, no \(F_\eta\) can split. Otherwise a failing
+point of \(F\) defines a nonzero linear map
+\(\F_2^n\to k(z)^*/k(z)^{*2}\) by \(\eta\mapsto[x^\eta]\).
+At most half the vectors are in its kernel.\emptyend
+
+\foot{Independent trials have probability at most \(2^{-b}\) of missing a
+given nonpassing weight after \(b\) trials. Testing all coordinate directions
+is deterministic. The cost of computing each rank is a separate question.}
+
+\page{The coefficient field}{09 \quad A comparison of two systems}{Avoiding an algebraic closure of constants}
+It is also possible to leave the independent coefficients in the
+rational function field. Use \(L=k_0(z)\) with \(k_0=\Q(c_{ij})\)
+or \(\qc(c_{ij})\) on this page. Let \(A,B\) be the constant and
+moving lifted algebras over \(L\), both of dimension \(N\).
+The two systems share the \emph{same} coefficients.
+
+For tensors let \(\boxtimes\) denote tensor product with corresponding
+legs grouped. Then \(\mu_A\boxtimes\mu_B=\mu_{A\otimes_L B}\).
+Write \(R_{AB}\) for its ordinary rank over \(L\).
+
+\band{\HH{Proposition E \quad A comparison by three ranks}
+\[
+  2R_{AB}-R_{AA}-R_{BB}
+       =\frac1{|G|}\sum_{g\in G}(\chi_A(g)-\chi_B(g))^2 .
+\]
+Here \(G\) is a common finite Galois group splitting the two algebras,
+and \(\chi_A(g)\) counts the geometric points fixed by \(g\).
+For the coefficient changes in Theorem A, \(R_{AA}=R_{BB}\) and
+\[
+                  w\in\Lambda\quad\Longleftrightarrow\quad
+                              R_{AB}=R_{AA}.
+\]}
+
+\lead{Proof.} The field factors of \(A\otimes B\) correspond to the
+\(G\)-orbits on ordered pairs. By the orbit counting lemma their number
+is the average of \(\chi_A\chi_B\). Apply (3) to the three products.
+The coefficient automorphism \(c_{ij}\mapsto c_{ij}z^{2w_{ij}}\)
+preserves rank and gives \(R_{AA}=R_{BB}\).
+
+Equality forces the two permutation characters to agree on every
+group element. Any automorphism fixing the algebraic closure of the
+constant field and fixing \(z\) acts trivially on the points of \(A\).
+It must therefore fix all \(N\) points of \(B\).
+Consequently \(B\) splits over \(\overline{k_0}(z)\), and Theorem A
+applies. The converse follows from the explicit variable rescaling.
+\emptyend
+
+\head{Why equality is strong in this situation}
+Two arbitrary finite sets with a Galois action can have identical
+characters without being isomorphic. Here one system is constant in
+\(z\). That forces the other to have trivial geometric monodromy,
+and the square substitution turns this into an integral rescaling.
+
+\foot{For the Klein four group compare its regular action plus two fixed
+points with the disjoint union of the three two-point coset actions.
+Both characters are \(6,2,2,2\). For the algebra correspondence see the
+\stacks{03QR}{Stacks Project}.}
+
+\page{Arithmetic meaning}{10 \quad Good primes and Frobenius}{A rank difference is a mean square}
+Take any two finite \'etale \(\Q\)-algebras \(A,B\) of dimension \(N\).
+These can be nonsingular rational specializations of the preceding
+families. For all but finitely many primes choose their good finite
+\'etale models and let \(n_p(A),n_p(B)\) count \(\F_p\)-rational
+points. Different integral presentations agree outside a finite set.
+
+\band{\HH{The arithmetic form of the comparison}
+\[
+ \boxed{\displaystyle
+  2R_{AB}-R_{AA}-R_{BB}
+  =\lim_{X\to\infty}\frac{1}{\pi(X)}
+     \sum_{\substack{p\le X\\p\ {\rm good}}}
+                       \big(n_p(A)-n_p(B)\big)^2 .}
+\]
+Here all three ranks are over \(\Q\).
+At a good unramified prime the count is the value of the permutation
+character on Frobenius. Chebotarev equidistribution of conjugacy classes
+and Proposition E give the formula.}
+
+For example the two algebras of \(x^2=2\) and \(x^2=3\) have a common
+Klein four splitting group. The two independent sign changes give
+\(R_{AA}=R_{BB}=6\) and \(R_{AB}=7\). Half the primes in density
+distinguish the two counts by two. The mean square is two.
+
+\head{The inverse theorem can use rational specializations}
+Suppose \(w\notin\Lambda\). Apply Proposition E over \(\Q(c_{ij},z)\).
+A finite common Galois splitting field has a specialization, off the
+discriminants and denominator loci, retaining its full Galois action
+on the roots by Hilbert irreducibility. Thus for some rational data
+and parameter the mean square is positive. Conversely, an integral
+rescaling gives identical counts for all good specializations with
+nonzero parameter and at all common good primes outside finitely many
+denominators.
+
+\head{What the limit decides}
+A single good prime supplies one conjugacy class. Averaging measures
+how often the two systems differ, weighted by the square of the
+difference. Equality of all these local counts need not imply equality
+of the rational point sets. The special structure in Proposition E is
+essential for the inverse conclusion.
+
+\foot{For the classical moment identity compare \AW.
+Hilbert irreducibility is applied to a primitive element of the common
+Galois extension, excluding a proper closed set. The result asserts existence
+of good specializations. A single preselected rational specialization may fail.}
+
+\page{Positive characteristic}{11 \quad A second proof}{The same lattice in different characteristics}
+The derivative argument on page 4 used characteristic zero.
+In characteristic \(p\) the same initial equations may be inseparable
+for some weights. A valuation argument handles all weights at once.
+
+\band{\HH{Theorem F \quad A uniform statement at good characteristics}
+Take independent coefficients over \(\overline{\F}_p\). Suppose the
+original generic torus algebra is finite \'etale of positive dimension
+\(D_p\). Choose any integer \(h\ge2\) prime to \(p\). In Theorem A use
+\[
+       \sum_j c_{ij} z^{h w_{ij}} y^{h\beta_{ij}}=0,\qquad
+       N=h^n D_p,\qquad K=\overline{\F_p(c_{ij})}(z).
+\]
+All four equivalences and the same rank gap hold for \emph{every}
+integral weight vector. In particular one may take \(h=2\) for odd
+\(p\) and \(h=3\) for \(p=2\).}
+
+\head{How to check the hypothesis}
+At a fixed torus point \(x\), solving for the constant coefficient
+in each equation leaves the remaining coefficients free. Row \(i\)
+of the logarithmic Jacobian at \(x\) is
+\(\sum_{j>0}c_{ij} x^{\beta_{ij}}\beta_{ij}\).
+Its determinant is a nonzero polynomial in these free coefficients
+exactly when there is a choice \(j_i>0\) with
+\[
+                  \det(\beta_{i j_i})_{i=1}^n\not\equiv0\pmod p.
+\]
+Such a point makes the projection from the smooth universal incidence
+to coefficient space \'etale there, hence dominant and generically
+finite separable. Conversely generic simplicity requires a nonzero
+Jacobian. This proves the criterion.
+
+In characteristic zero such a determinant exists by positive mixed
+volume and generic simplicity. Thus only finitely many primes can be
+excluded. Also \(D_p=D\) away from finitely many primes by spreading
+out a basis and multiplication table of the finite generic algebra,
+or by a Gr\"obner basis with denominators cleared.
+
+\head{A necessary distinction}
+The field \(K\) in the theorem still contains a transcendental
+parameter. Ordinary rank over a small finite field may have different
+interpolation bounds. Counting \(\F_p\)-rational roots of a fixed
+specialization is the separate Frobenius question on page 12.
+
+\foot{For example \(x^p-c\) has zero derivative in characteristic \(p\).
+The theorem excludes this inseparable input. The auxiliary exponent \(h\)
+must also be prime to the characteristic so that the covering is \'etale.}
+
+\page{Proof in any good characteristic}{12 \quad A boundary valuation}{A generic boundary order is primitive}
+Write \(k_0=\overline{\F}_p(c)\). Suppose a lifted solution \(y(z)\)
+is rational over \(\bar k_0(z)\). Its coordinates are separable over
+\(k_0(z)\) by the hypothesis and the choice of \(h\). They therefore
+belong to \(L(z)\) for some finite separable constant extension
+\(L/k_0\). Indeed, \(\bar k_0(z)\) is purely inseparable over
+\(k_0^{\rm sep}(z)\). Set \(x_j=y_j^h\) and
+\(F=k_0(z,x_1,\ldots,x_n)\subseteq L(z)\).
+
+Suppose some \(x_j\) has a zero or pole at a point over \(z\ne0,\infty\).
+Restrict its valuation to \(F\) and normalize to value group \(\Z\).
+Let \(u\) be the primitive integral vector pointing along
+\((\ord x_1,\ldots,\ord x_n)\).
+
+\head{A chart over the independent coefficients}
+Choose Laurent monomial coordinates \(\rho,b_1,\ldots,b_{n-1}\) on
+the \(x\)-torus using a lattice basis pairing with \(u\) as
+\(1,0,\ldots,0\). Thus \(\rho\) has positive order and each \(b_j\)
+is a unit. Write \(x^{\beta_{ij}}=\rho^{d_{ij}} b^{\gamma_{ij}}\).
+With \(d_i=\min_j d_{ij}\), consider the chart \(\rho\in\mathbb A^1\),
+\(z,b_j\ne0\), with equations
+\[
+        \sum_j c_{ij}z^{hw_{ij}}\rho^{d_{ij}-d_i} b^{\gamma_{ij}}=0 .
+\]
+Before passing to \(k_0\) eliminate in each row one \(c_{ij}\) with
+\(d_{ij}=d_i\). Its multiplier is a unit. The chart is a polynomial
+ring with Laurent variables over \(\overline{\F}_p\), and \(\rho\)
+is prime. Localize at all nonzero polynomials in the \(c_{ij}\).
+The resulting ring is a regular curve with fraction field \(F\).
+Indeed the open \(\rho\ne0\) is the generic marked incidence, a domain
+by the same elimination, finite over \(k_0(z)\) at the generic point.
+Our valuation has center on the chart, so \(\rho\) remains a nonunit
+prime. It generates the maximal ideal at that center.
+
+\band{\HH{The contradiction}\quad
+Thus \(\ord_F\rho=1\). The extension \(L(z)=FL\) is obtained by
+separable extension of constants, hence is unramified at this point.
+But \(\rho\) is a Laurent monomial in the \(x_j=y_j^h\), so its
+order upstairs is divisible by \(h\).}
+
+\foot{It follows that the \(y_j\) are monomials in \(z\). The subsum and
+rank arguments on page 5 apply verbatim with \(h\) replacing 2. This proof
+also works in characteristic zero.}
+
+\page{The BKK decomposition}{13 \quad Reading the fiber at zero}{Which mixed cells give ramification?}
+Return to characteristic zero. Keep the same supports and integral
+weights, and first use the original family
+\[
+            f_i(t,x)=\sum_j c_{ij}t^{w_{ij}}x^{\beta_{ij}} .
+\]
+Suppose the weights give a fine regular mixed subdivision. At a fully
+mixed cell \(C\) the minimum of \(w_{ij}+\langle q,\beta_{ij}\rangle\)
+is attained at just two slots \(a_i,b_i\) in each equation. Write
+\[
+ E_i=\beta_{i b_i}-\beta_{i a_i},\qquad
+ d_i=w_{i a_i}-w_{i b_i},\qquad E q_C=d ,
+\]
+where the \(E_i\) are rows of an invertible matrix \(E\).
+Set \(V_C=|\det E|\) and
+\(e_C=\min\{e>0:e q_C\in\Z^n\}\).
+
+\band{\HH{The local measurement from the input}
+The cell contributes \(V_C/e_C\) cycles of length \(e_C\).
+In particular, for the original cover at \(t=0\),
+\[
+       D=\sum_C V_C,\qquad
+       Z_0(a)=\sum_C V_C e_C^{-a},\qquad
+       U_0(s)=\sum_C\frac{V_C}{e_C}
+                      \sum_{j=0}^{e_C-1}\exp(-sj/e_C).
+\]
+For the lifted cover at \(z=0\) multiply both values by \(2^n\).
+The cycle lengths are unchanged.}
+
+\lead{Proof.} The initial binomials after rescaling by \(t^{q_C}\)
+have \(V_C\) simple torus solutions by Smith form of \(E\).
+Each lifts uniquely over \(t^{1/e_C}\) by the implicit function theorem.
+One turn multiplies the leading coordinates by
+\(\exp(2\pi i q_C)\), of exact order \(e_C\).
+The sum of mixed-cell volumes is \(D\) by mixed-volume subdivision,
+so all sheets have been accounted for. Doubling both weights and
+exponents leaves \(q_C\) unchanged and multiplies determinants by
+\(2^n\).\emptyend
+
+\head{Why one local test is insufficient}
+The line example on page 2 has no branch over zero even in the
+second row. Its four branch values are nonzero. An integral valuation
+for all sheets in a single degeneration leaves the other parameters
+unexamined.
+
+\foot{For the mixed volume convention and sparse critical systems,
+see \href{https://arxiv.org/abs/2105.07449}{Lindberg, Nicholson,
+Rodriguez and Wang}. For real polyhedral lifting see
+\href{https://arxiv.org/abs/1910.01957}{Erg\"ur and de Wolff}.}
+
+\page{The original twelve roots}{14 \quad The motivating likelihood problem}{A special family can hide a symmetry}
+Take the curve \(2x^4+3y^3=5\) studied by
+\href{https://arxiv.org/pdf/2105.07449v2\#page=5}{Lindberg,
+Nicholson, Rodriguez and Wang}. For likelihood data \(u,v\), the
+logarithmic critical equations on the torus give
+\[
+        u=8\lambda x^4,\qquad v=9\lambda y^3,\qquad
+        \lambda=(3u+4v)/60 .
+\]
+Thus the actual critical cover has the particularly simple form
+\[
+           x^4=\frac{15u}{2(3u+4v)},\qquad
+           y^3=\frac{20v}{3(3u+4v)} .
+\]
+The degree is \(12\). Over complex constants the fourth and third
+roots are independent. This follows from the simple zeros at \(u=0\)
+and \(v=0\), and the coprimality of the extensions.
+
+\head{Two changes with different behavior}
+Fix generic \(u,v\), replace \(u\) by \(tu\) and consider the original
+cover of the \(t\)-line. Near \(0\) there are three cycles of length four.
+At infinity there are four cycles of length three. At
+\(t=-4v/(3u)\) there is one cycle of length twelve. These are all
+the branch points, by taking roots of units elsewhere.
+\[
+ \begin{array}{c|c|c}
+     P & Z_P(a)&12-Z_P(1)\\\hline
+     0&3\cdot4^{1-a}&9\\
+     \infty&4\cdot3^{1-a}&8\\
+     -4v/(3u)&12^{1-a}&11
+ \end{array}
+\]
+The cycle of length twelve makes the cover connected.
+Multiplication rank over \(k(t)\) is \(23\) and Theorem C gives
+\(g=(9+8+11)/2-11=3\).
+Simultaneously scaling \(u,v\) leaves both right sides constant,
+so the same degree now has multiplication rank \(12\) and zero loss.
+
+\band[stripe]{\HH{Which theorem applies?}\quad
+These computations use the actual likelihood map and Theorem C.
+Theorem A assumes independent coefficient slots. In a critical
+system several coefficients can be algebraically linked. Eliminating
+\(\lambda\) here allows the comparison to be made directly.}
+
+\foot{For \(u,v>0\) the original system has two real roots, one with
+positive \(x\) and one with negative \(x\). A positivity constraint changes
+the counting question. The simple data \((8,9)\) give \(x^4=y^3=1\).}
+
+\page{The discriminant}{15 \quad The locations of the nonzero losses}{Reading widths of a Newton polytope}
+One part of the local measurement has a convex-geometric description.
+Use the original family on page 15. Suppose the generic discriminant
+in the coefficient torus is an irreducible hypersurface \(\Delta=0\)
+and a general point on it has exactly one ordinary double root in
+the torus, with all other torus roots simple. Work here with an
+irreducible defining polynomial \(\Delta\), without repeated factors.
+For example these hypotheses on torus singularities hold for reduced
+irreducible support tuples of mixed volume \(>1\) by
+\href{https://arxiv.org/pdf/1801.08260\#page=12}{Esterov, Corollary 3.23}.
+
+Let \(Q\) be the Newton polytope of \(\Delta\) in coefficient space.
+At \(P\ne0,\infty\) retain just those normalized branches where the
+original root coordinates are units. Let \(N_P^\circ\) be the sum of
+their lengths and \(U_P^\circ(s)\) their contribution to the matrix
+value on page 7. Keeping track of the coordinate units requires the
+marked solution coordinates.
+
+\band{\HH{A width identity}
+\[
+ \sum_{P\in k^*}\!\big(N_P^\circ-U_P^\circ(s)\big)
+    =(1-\exp(-s/2))
+       \left(\max_{q\in Q}\langle w,q\rangle
+                  -\min_{q\in Q}\langle w,q\rangle\right).
+\]
+Thus the losses for all integral directions determine \(Q-Q\),
+the difference body. Translating \(Q\) has no effect.}
+
+\lead{Proof.}
+Substitution in \(\Delta(c_{ij}t^{w_{ij}})\) gives a Laurent polynomial
+whose extreme exponents are the indicated extrema. Generic coefficients
+prevent cancellation. If its width is positive, its nonzero roots are
+simple. Indeed the pullback in coefficient and parameter space is
+irreducible by the torus automorphism \((c,t)\mapsto(c t^w,t)\).
+Over the coefficient function field it is separable in characteristic
+zero. A generic one-parameter translate misses all exceptional subsets
+of codimension at least two, by dimension. At each transverse ordinary
+double root the normalized local model has one block of length two.
+Its loss is \(1-\exp(-s/2)\). All other unit branches contribute zero.
+For width zero there are no nonzero roots. The widths form the support
+function of \(Q-Q\).\emptyend
+
+\foot{For the square lift the interior sum is multiplied by \(2^{n+1}\),
+from the variable cover and the parameter cover. Boundary ramification,
+as in the two-line example, is deliberately excluded from this formula
+and included in Theorem C. See also \mmd{} on mixed discriminants.}
+
+\page{The original cover}{16 \quad A version without auxiliary roots}{When can we omit the square substitution?}
+Assume every nonempty proper set of rows spans more independent
+exponent differences than its size, and \(D>1\).
+Put \(\Lsat=(\Lambda\otimes\Q)\cap\Z^m\),
+\(\kappa=[\Lsat:\Lambda]\) and \(d=D/\kappa\). The monomial map
+\(\phi(x)=(x^{\beta_{ij}})_{ij}\) has kernel of size \(\kappa\),
+and \(d\) is the degree in its image torus.
+
+\band{\HH{Proposition G \quad A rank test on the original family}
+Use the original equations with coefficients \(c_{ij}z^{w_{ij}}\)
+over \(\qc(c)(z)\). Compare their multiplication tensor with that of
+the constant system by the grouped product on page 11. If \(R(w)\)
+is this joint rank and \(w\in\Lsat\) has order \(o(w)\) modulo
+\(\Lambda\), then
+\[
+ 2D^2-R(w)=
+ \begin{cases}
+    1 & w\notin\Lsat,\\
+    \mathbf1_{d>1}+\kappa/o(w)&w\in\Lsat .
+ \end{cases}
+\]
+Consequently \(R(w)=R(0)\) precisely for \(w\in\Lambda\).
+Equivalently the original moving algebra splits over \(k(z)\).}
+
+\lead{Proof.}
+For a pair of roots \(x,y\), the two equations in coefficient row
+\(i\) become proportional exactly when
+\((x/y)^{\beta_{ij}}=z^{w_{ij}}\) for every slot of that row.
+For a proper nonempty set \(I\) of proportional rows, the incidence
+gains \(|I|\) free coefficient slots but imposes
+\(\dim\langle\beta_{ij}:i\in I\rangle_\Q>|I|\) conditions on \(x/y\).
+Thus no such pair is generic. The locus with none
+proportional is a vector bundle over an open pair torus and gives one
+field factor whenever it occurs.
+
+All rows are proportional exactly over \(\phi^{-1}(z^w)\).
+By Smith form this is empty outside \(\Lsat\). Otherwise there are
+\(\kappa\) choices over a splitting field. The rational solution of
+\(Mv=w\) has least denominator \(o(w)\). The solutions \(z^v\) times
+kernel elements therefore form \(\kappa/o(w)\) Galois orbits, each
+giving one marked-root factor. They account for \(\kappa D\) pairs.
+The open stratum occurs precisely when pairs remain. This proves the
+formula. If the moving algebra splits geometrically, its rational
+sheets specialize equivariantly and bijectively at the good point
+\(z=1\). Its permutation action is then the constant one, giving
+\(R(w)=R(0)\). The converse follows by rescaling.\emptyend
+
+\tip{For support \(\{0,2,6\}\) the joint ranks are \(69,70,71\).
+The first occurs on \(\Z(2,6)\), the second on odd multiples of
+\((1,3)\), and the third off the line. Here \(D=6\), \(\kappa=2\).}
+
+\foot{Degree one really is exceptional on page 2. Taking the direct product
+there with an independent quadratic equation also shows why the proper
+subfamily hypothesis matters. Theorem A works without either restriction.}
+
+\page{Linked coefficients}{17 \quad A result for arbitrary torus covers}{What does the power substitution see?}
+Coefficient independence is essential for Theorem A. There is a more
+general answer about the geometry of the actual family.
+Work over an algebraically closed field \(k\) of characteristic zero.
+Let \(X\subseteq\Gm^m\) be reduced, all its components dominating
+the first \(b\) coordinates and generically finite over them.
+Write \(D\) for the total degree of this projection.
+For \(h\ge1\) take the preimage of \(X\) under the coordinatewise
+\(h\)-th power map on \(\Gm^m\). Over the new base function field
+its degree is \(N_h=D h^{m-b}\). Denote the ordinary multiplication
+rank of this generic algebra by \(R_h\).
+
+For each irreducible component \(Y\), let \(\Gamma_Y\) be the subgroup
+of \(k(Y)^*/k^*\) generated by the \(m\) coordinate functions.
+Write \(r_Y=\rank_\Z\Gamma_Y\). Let \(a_{Y,1},\ldots,a_{Y,r_Y}\)
+be the invariant factors of its inclusion in its saturation, the
+group of elements some positive power of which belongs to \(\Gamma_Y\).
+These are finite. On a normal projective model the divisor map modulo
+constants is injective. The saturation has support in the same finite
+list of prime divisors, so it is a lattice of the same rank.
+
+\band{\HH{Theorem H \quad The component count from ordinary rank}
+\[
+          \boxed{\displaystyle
+           2N_h-R_h=\sum_{Y} h^{m-r_Y}
+                         \prod_{j=1}^{r_Y}\gcd(h,a_{Y,j}).}
+\]
+The assumptions concern the actual cover and its marked coordinates.
+Its coefficients may satisfy relations.}
+
+\lead{Proof.}
+Over \(F=k(Y)\), adjoining \(h\)-th roots of all coordinates gives
+a Galois group in \(\mu_h^m\) acting by translations on the \(h^m\)
+choices of roots. A character annihilates the group precisely when
+its coordinate monomial is an \(h\)-th power in \(F\). Thus the
+group order is the size of the image of \(\Gamma_Y\) modulo
+\(h\)-th powers, namely
+\(\prod_j h/\gcd(h,a_{Y,j})\) by Smith form and saturation.
+Each orbit corresponds to one component above \(Y\).
+Divide \(h^m\) by this order, sum over \(Y\), and use (3).
+The degree formula follows by first changing the base and then
+taking the \(m-b\) remaining roots.\emptyend
+
+\foot{This is the torus case of classical Kummer theory combined with (3).
+For uniform boundedness of component counts in the absence of relations
+see \href{https://arxiv.org/abs/1112.6012}{Bays, Gavrilovich and Hils}.}
+
+\page{Component dimensions}{18 \quad What a prime exponent detects}{Read dimensions from a rank}
+The integer \(r_Y\) is the dimension of the smallest translate of a
+subtorus containing \(Y\). Indeed the monomials constant on \(Y\)
+give exactly the kernel of \(\Z^m\to\Gamma_Y\). This kernel is
+saturated, since an element of a function field with a power in \(k^*\)
+is constant. Its equations cut out the required translate.
+Thus \(b\le r_Y\le m\), with equality at \(b\) precisely when the
+closure of \(Y\) in the torus is itself a translate.
+
+\band{\HH{Corollary I \quad A single sufficiently large prime exponent}
+Let \(c_r\) count components with \(r_Y=r\).
+Choose a prime \(\ell>D\) avoiding all the invariant factors in
+Theorem H. Then
+\[
+                 2N_\ell-R_\ell=\sum_{r=b}^m c_r\,\ell^{m-r}.
+\]
+This is the base-\(\ell\) expansion, including any zero digits.
+Each coefficient is at most \(D\), so there are no carries.}
+
+For example, over the parameter \(t\) take the union of the three
+graphs \((x,y)=(t,2),(t,t-1),(t-1,t-2)\) in the three-dimensional
+torus. The coordinate orders at \(0,1,2\) give saturated ranks \(1,2,3\).
+At \(\ell=5\) the degree is \(75\), the multiplication rank is \(119\),
+and \(150-119=31=(111)_5\). There is one component of each dimension
+of the containing torus translate.
+
+The choice is existential unless one controls the exceptional factors.
+On curves one can bound their prime divisors using any nonzero
+\(r_Y\)-rowed maximal-rank minor of the matrix of orders of the
+coordinates. Indeed the inclusion in the divisor lattice factors
+through the above saturation, so the product of the invariant factors
+divides every such minor.
+
+\head{A limit with no good-prime choice}
+On a torus translate the coordinate characters generate its full
+character lattice, saturated even in the function field modulo
+constants. An \(h\)-th root of a Laurent monomial has zero divisor
+on the torus and so is a Laurent unit. For all other components
+the gcd factors stay bounded. Therefore
+\[
+       \lim_{h\to\infty}\frac{2N_h-R_h}{h^{m-b}}=c_b .
+\]
+
+\head{An exceptional prime can be arbitrarily large}
+For the graph \(x=(t-1)^a\) in the two-dimensional torus, the
+orders at \(0,1\) give invariant factors \(1,a\). The pullback
+satisfies \(y^h=(z^h-1)^a\), and \(R_h=2h-\gcd(h,a)\).
+Here \(D=1\) for every \(a\). A prime exceeding the degree alone
+need not be sufficient.
+
+\foot{The prime \(\ell\) in this statement is the exponent of a power
+map in characteristic zero. On page 12 the prime describes a residue field.
+Those are two different operations.}
+
+\page{A constrained family}{19 \quad Returning to the rescaling problem}{A converse for fixed coefficients}
+Let \(f_i(t,x)=\sum_j c_{ij}t^{w_{ij}}x^{\beta_{ij}}\) with fixed
+nonzero constants. Assume the torus solution family is finite \'etale
+of degree \(D>0\) near \(t=1\). Discard components supported over
+single parameters. Apply Theorem H with \(m=n+1,\ b=1\).
+
+\band{\HH{Corollary J \quad One point can certify a common rescaling}
+Suppose at least one solution at \(t=1\) has no nonempty proper
+vanishing subsum in any equation. Then
+\[
+    w\in\Lambda\quad\Longleftrightarrow\quad
+             \lim_{h\to\infty}R_h/(Dh^n)=1
+       \quad\Longleftrightarrow\quad R_\ell=D\ell^n
+\]
+for any prime \(\ell\) as in Corollary I. As usual the reference
+weight in each row is subtracted.}
+
+\lead{Proof.}
+The limit condition says \(c_1=D\). The equality at one good exponent
+says the same thing by the digit formula. Since the component degrees
+sum to \(D\), all components must then be one-dimensional torus
+translates of projection degree one. Every such component is a graph
+\(x_j=\xi_j t^{v_j}\) with \(v_j\in\Z\), since a degree-one torus
+character in dimension one is an isomorphism.
+Use the graph through the stipulated point. Grouping powers of \(t\)
+in each equation as on page 5 forces \(w=-Mv\). Conversely an
+integral rescaling produces \(D\) such graphs.\emptyend
+
+\head{What if one only tries a square?}
+For a rational graph \(x_j=f_j(t)\), the square test passes exactly
+when every zero and pole of every \(f_j\) away from \(0,\infty\) has
+even order. Indeed \(f_j(z^2)\) then has even divisor on \(\PP^1\),
+so is a square. Thus \(x=(t-1)^2\) passes this test despite having
+a zero away from the two distinguished points.
+
+\head{A computation for the original likelihood family}
+In the twelve-root example on page 16, use marked coordinates
+\((t,x,y)\). The relation \(t=(8v/9u)x^4/y^3\) follows from the
+critical equations. The classes of \(x,y\) generate \(\Gamma\).
+At a point above zero their orders are \((1,0)\) and at a point
+above infinity they are \((0,1)\). Thus the rank is two and their
+lattice is saturated. There is one component, so Theorem H gives
+\[
+                   N_h=12h^2,\qquad R_h=24h^2-h .
+\]
+Scaling both data together instead yields twelve constant sections
+and \(R_h=12h^2\). The original degree is identical. The power tests
+detect the difference between the two coefficient families.
+
+\foot{Theorem H is intrinsic to a cover with its marked multiplicative
+coordinates. Deleting or adjoining a coordinate can change the subgroup
+it measures. The no-subsum condition in Corollary J is sufficient.}
+
+\page{A second derivation}{20 \quad The published component theorem}{Lift the supports by one coordinate}
+There is a shorter path to Theorem A if one takes a result of
+\href{https://www.mathnet.ru/eng/im8307}{A.\,G.~Khovanskii (2016)}
+as input. It also gives the exact rank away from the minimum.
+In this section we use only the characteristic-zero case. A convenient
+formulation is \href{https://arxiv.org/pdf/2409.00188\#page=15}{Zhizhin,
+Theorem 4.4}. All supports below contain the origin.
+
+\band{\HH{The component theorem, in the form needed here}
+For a generic system of Laurent equations consider each subfamily
+\(I\). Its defect is the dimension of the combined exponent span
+minus \(|I|\). If all defects are nonnegative, there is a largest
+subfamily of defect zero, allowing the empty one. The number of
+geometric irreducible components is the mixed volume of that
+subfamily in the saturated lattice of its span, with value one for
+the empty family.}
+
+\head{The variety to which the theorem applies}
+For any integer \(h\ge1\), count solutions to
+\[
+       \sum_j c_{ij}z^{h w_{ij}}y^{h\beta_{ij}}=0
+                           \quad(1\le i\le n).
+\]
+Treat \(z\) as a torus coordinate alongside \(y\). This is a generic
+system in \(n+1\) variables with supports
+\(h\{(\beta_{ij},w_{ij}):0\le j\le m_i\}\). Different slots give
+different monomials. No coefficient independence is lost. Call the
+generic algebra over \(k(z)\) of degree \(h^nD\) the algebra \(E_{h,w}\).
+
+\head{All components dominate the parameter line}
+Over \(\qc\) and with the coefficients variable, eliminate the \(n\)
+reference coefficients. This gives an integral incidence, a product of
+a torus with an affine space. Over \(k_0=\qc(c)\) the coordinate ring
+is still a domain by localization, and \(z\) is transcendental there
+since the generic fiber over \(k_0(z)\) is nonempty.
+Every nonzero polynomial in \(z\) over \(k_0\) is a nonzero divisor
+even after the flat extension to \(k\). A vertical component over \(k\)
+would put a minimal polynomial of its constant \(z\)-value in a minimal
+prime, contradicting this. Hence the component count equals the number
+of field factors of \(E_{h,w}\).
+
+\foot{Positive mixed volume implies the span inequality on the original
+supports. Projection to the old coordinates therefore ensures nonnegative
+defects after lifting. The property of defect zero is preserved under
+unions in this situation, by submodularity of dimension.}
+
+\page{The rank formula}{21 \quad An exact consequence}{Compute the rank for every weight}
+Let \(I=I(w)\) be the largest subfamily of the lifted supports with
+defect zero, and \(s=|I|\). The lifted span projects isomorphically
+onto the original subspace \(U=\langle\beta_{ij}:i\in I\rangle_\Q\),
+since the latter has dimension at least \(s\). Thus the lifted span
+is the graph of a rational linear functional \(\lambda:U\to\Q\).
+Let \(L=U\cap\Z^n\) and let \(D_I\) be the mixed volume of the
+original subfamily in \(L\). Write
+\[
+    L'=\{u\in L:\lambda(u)\in\Z\},\qquad q=[L:L'] .
+\]
+This index is the least common denominator of the values of
+\(\lambda\) on a basis of \(L\), by mapping into \(\Q/\Z\).
+Use \(D_\varnothing=q_\varnothing=1\).
+
+\band{\HH{Corollary K \quad The full ordinary rank in characteristic zero}
+\[
+       \boxed{\displaystyle
+        \cp_{k(z)}(\mu_{E_{h,w}})=2h^n D-h^s D_I/q .}
+\]
+Indeed the saturated lattice in the graph projects onto \(L'\).
+Normalizing volume by its fundamental domain divides the old mixed
+volume by \(q\). Dilation multiplies it by \(h^s\). Page 22 now counts
+the factors. Apply the classical rank formula (3).}
+
+\head{Why the test works}
+One has \(1\le D_I\le D\). In coordinates adapted to the saturated
+lattice \(L\), the first \(s\) equations of the original subsystem
+have \(D_I\) solutions in the first \(s\) variables. Over each, the
+remaining equations have the projected mixed volume \(D'\ge1\).
+Indeed grouping terms with the same projected exponent preserves
+genericity, since the coefficient groups are disjoint and the fixed
+monomial factors are nonzero. The projected span inequalities follow
+by adjoining \(I\) to each remaining subfamily. Thus \(D=D_I D'\).
+
+The condition \(w\in M\Z^n\) is equivalent to \(s=n\) and \(q=1\).
+Then \(D_I=D\) and the algebra splits. A weight outside the lattice
+has either \(s=n,\ q\ge2\), or \(s<n\). For \(h\ge2\) the number
+of factors in both cases is at most
+\(h^nD/2\). The field before extension of constants on page 22 has
+conjugate factors of equal degree afterwards, so one rational point
+would imply splitting. This recovers all the assertions of Theorem A.
+
+\foot{For the last assertion one can take a finite Galois constant
+extension defining all the factors. Any proper union of orbits would
+give a nontrivial invariant idempotent in the original field.}
+
+\page{A boundary case}{22 \quad Exactly when one power suffices}{Which supports need the square?}
+The ordinary moving rank over \(k(z)\) and the joint rank over
+\(\qc(c)(z)\) on page 18 have different definitions. The following
+criterion uses only the moving rank. It includes reducible tuples.
+
+Call an original subfamily \(J\) tight if its combined exponent span
+has dimension \(|J|\), including \(J=\varnothing\). As on page 23,
+\(D_J\) uses the saturated lattice. Recall that \(m_i=|A_i|-1\).
+
+\band{\HH{Corollary L \quad Criterion for using the original system}
+The equivalence
+\[
+        \cp_{k(z)}(\mu_{E_{1,w}})=D
+               \quad\Longleftrightarrow\quad w\in M\Z^n
+\]
+holds for every \(w\) if and only if, for every proper tight \(J\)
+with \(D_J=D\), each equation outside \(J\) is a binomial.}
+
+\lead{Necessity.}
+Suppose a proper tight \(J\) has \(D_J=D\) and some outside row
+has more than two terms. Set the weights on \(J\) to zero. The
+subsystem gives \(D\) constant solutions in its own coordinates.
+Over each one the quotient system has degree one by the factorization
+on page 23, so is rational over \(k(z)\) for every choice of the
+remaining weights. This forces splitting. But the space of rational
+rescalings leaving the rows in \(J\) fixed has dimension \(n-|J|\).
+There are \(\sum_{i\notin J}m_i>n-|J|\) freely chosen weights.
+Some integral choice is outside that rational subspace.
+
+\lead{Sufficiency.}
+If the original algebra splits, Corollary K gives \(D_I/q=D\).
+Hence \(D_I=D\) and \(q=1\). For \(I\) full this already proves the
+claim. Otherwise the assumed criterion makes each outside row a
+binomial. Extend the integral functional on \(L\) arbitrarily to
+\(\Z^n\), possible by saturation. The projected binomial exponents
+form an integral basis of the quotient lattice, since their absolute
+determinant is \(D/D_I=1\). Correct the extension by a functional on
+this quotient to match every remaining weight. The converse follows
+by rescaling.\emptyend
+
+\foot{For two lines take \(J=\varnothing\). Their degree is one and
+both rows have three terms. For one primitive binomial the same empty
+subfamily causes no obstruction. These are different degree-one cases.}
+
+\page{Proof in Lean}{23 \quad A second first-order argument}{Vary coefficients at a fixed parameter}
+The Lean proof of Theorem A works directly with the polynomial quotient,
+using a second variable for the inverse of each torus coordinate.
+We outline its local argument. It avoids choosing a basis of a quotient
+torus. Take any lift power \(h\ge2\) in characteristic zero.
+
+\head{Why the coefficients can move independently}
+For any proposed increments \(d_{ij}\in k\) we can send
+\(c_{ij}\) to \(c_{ij}+\epsilon d_{ij}\), where \(\epsilon^2=0\).
+This defines a homomorphism on the polynomial ring, then on its
+fraction field, since nonzero denominators remain units. It extends
+to the algebraic closure, with the identity as its reduction, by
+separability. Thus any constants in a proposed rational sheet move too.
+
+\head{A contradiction at a finite nonzero point}
+At \(r\ne0\) write \(y_v=(z-r)^{u_v}a_v(z)\), where each \(a_v\)
+is a unit at \(r\). Remove the common lowest power of \(z-r\) in
+each equation. Let \(F_i\) index its lowest terms, and put
+\[
+    T_{ij}=c_{ij} r^{h w_{ij}}a(r)^{h\beta_{ij}},\qquad
+    J_{iv}=\sum_{j\in F_i}T_{ij}\beta_{ij,v}.
+\]
+We have \(\sum_{j\in F_i}T_{ij}=0\). Moreover \(Ju=0\), since the
+pairing of each exponent on \(F_i\) with \(u\) is constant.
+
+\band{\HH{The same matrix is onto}
+Apply the infinitesimal change of constants to the divided equations,
+then evaluate \(z\) at the \emph{old} value \(r\). Every discarded term
+contains \((z-r)^h\) and goes to zero even if \(r\) moves.
+Write \(\xi_v\) for the relative first-order change of \(a_v\) there.
+The coefficient of \(\epsilon\) gives
+\[
+       h(J\xi)_i=-\sum_{j\in F_i}T_{ij}d_{ij}/c_{ij}.
+\]
+One independent nonzero term in each row makes the right side arbitrary.
+The matrix is square, so its kernel is zero and \(u=0\).}
+
+For the monomial sheet, suppose a proper nonempty group of terms
+vanishes. Change one coefficient inside and one outside that group
+so that their first-order contributions cancel in the full row.
+All other rows are unchanged. The full Jacobian is invertible by
+the same argument at \(z=1\), so the point cannot move.
+The selected group now has a nonzero first-order change, a contradiction.
+
+\foot{The files \texttt{Profile.lean} and \texttt{Marked.lean} prove
+the rank tests and reconstruction. The size \(h^n D\) is proved with
+\(D\) the generic torus root count. The identification of \(D\) with
+mixed volume uses \BKK{} outside Lean.}
+
+\page{Scope and sources}{24 \quad What can be concluded}{What has been recovered?}
+\band{\HH{The logical core}\quad
+A rational sheet of the lifted family has no zeros or poles away from
+zero and infinity. It must be monomial. Genericity forbids proper
+vanishing subsums, so all weights in each equation come from the
+same integral rescaling. The rank formula recognizes exactly this
+condition. The known component-count method on pages 22--23 gives
+the same conclusion and the rank for every input weight.}
+
+\head{What is fixed, and what is allowed to vary}
+The test requires a generic marked coefficient family. An abstract finite
+algebra does not specify its monomial presentation. Nor does the theorem
+say that arbitrary combinations of fixed likelihood data are independent
+coefficient slots. If \(c_{ij}\) satisfy relations, the initial Jacobian
+or the proper-subsum argument can fail. Indeed
+\((1-x)(1-t^2x^2)=1-x-t^2x^2+t^2x^3\) has weights
+\((0,0,2,2)\), which are not affine in the exponent. Its lifted roots
+are \(y=\pm1\) and \(y=\zeta z^{-1}\) with \(\zeta^4=1\).
+All six sheets are rational. The four coefficients satisfy a relation.
+Theorem C applies to any generically \'etale one-parameter cover in
+characteristic zero.
+
+\head{Published inputs and points of comparison}
+\begin{itemize}
+\item \href{https://doi.org/10.1070/IM8307}{Khovanskii's component theorem}
+and the classical rank formula (3) imply the inverse criterion in
+characteristic zero. Corollaries K and L spell out this reduction
+and isolate the role of the power map.
+\item \BKK{} and \href{https://arxiv.org/abs/2105.07449}{The maximum
+likelihood degree of sparse polynomial systems} motivate the forward
+count. \el{} study sparse solution covers with finite monomial symmetries.
+\item \href{https://arxiv.org/abs/2312.12685}{Duff, Korotynskiy, Pajdla
+and Regan} recover symmetries of parametric solutions using monodromy.
+The inverse data here are the ranks along marked coefficient directions.
+\item The rank of separable multiplication, orbit counting,
+\href{https://www.ms.uky.edu/~sohum/ma561/notes/workspace/books/serre_galois_theory.pdf\#page=34}{Hilbert irreducibility},
+Chebotarev and Riemann--Hurwitz are classical. Their combination
+is made explicit on pages 5 and 9--12.
+\item The local functional rules come from OpenAI's \ATG{} and
+\SAC{} preprints. We use the definitions and explicit forms,
+with the distinction between placed values and ordinary rank maintained.
+\end{itemize}
+
+\head{An open direction for this approach}
+Corollary J uses one point without proper vanishing subsums and a
+sufficiently large power. For a given constrained family, can one read
+off directly from its coefficient relations whether the square
+substitution alone suffices for every weight direction? In particular
+it would be useful to have a criterion for critical-point systems.
+
+\foot{Research note for discussion. The inverse question, the two direct
+proofs and the companion formal calculations are offered as ways to use
+these results. No assertion of priority is made.}
+\end{document}
