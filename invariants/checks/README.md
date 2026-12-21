@@ -7,6 +7,7 @@ These runs used Lean 4.37.0 on Linux AArch64 with Mathlib v4.37.0 at commit `b19
 | [Project and kernel checks](lean.txt) | Lake built the project. All 560 selected declarations use only subsets of the permitted axioms. Both kernels replayed 401 project modules, including the library entry point. Nanoda checked 75,717 declarations including dependencies. |
 | [Standalone files](standalone.txt) | Each of 33 [generated Lean files](../lean/verify_standalone.py) compiled separately with only Lean, Mathlib and Mathlib's dependencies on the import path. |
 | [Positive statistical samples](ade-centers.txt) | Integer interval enclosures for 35 centers, positivity, first-order contraction and full unfolding ranks. Run `python3 -B lab/exceptional_centers.py --samples` from the manuscripts directory. |
+| [Exceptional inverse](../lab/exceptional_heights.py) | Recompute the 4,865 representative boxes from the [seeds](../lab/data/exceptional_heights.txt.gz) with the [pinned paper environment](../../paper-requirements.txt). The classical component count is an input as specified on [page 222](../../applications/statistics/indices.pdf#page=222). |
 | [Core run](core.txt) | 21 commands covering the primary examples, decoders and proof inputs. |
 | [Standard run](standard.txt) | 51 commands using Python 3.11.18, SymPy 1.14.0 and NetworkX 3.6.1, without python-flint or Singular. |
 | [Extended command status](commands.txt) and [full calculations](examples.txt) | 53 commands with the larger instances, optional python-flint 0.9.0, and Singular 4.4.1. |
@@ -27,5 +28,6 @@ The following SHA-256 digests refer to paths relative to the manuscripts directo
 
 ```text
 e6b1181bac82f200df986d83b5ccf899eb00e488e282bdaa8db2a1b3d23df587  lab/data/covariance_6_17.txt.gz
+3716f7e937b2e2fd897da4cbfc52fda776ab46af5faf992b707fc12b19d651c6  lab/data/exceptional_heights.txt.gz
 ee757cd0807f3f0a89f900edf8ecb0cbe25f0d0d8aa79ee702bd3d9269938177  lab/data/five-points.json
 ```

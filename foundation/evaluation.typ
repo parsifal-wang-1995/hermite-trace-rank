@@ -2910,3 +2910,42 @@ Equivalently every selected generator on the full set must have constant parity 
 For the initial *linear spaces* with zero constraints the same test works over $CC$ with congruence modulo $d$ for rotation by a primitive $d$th root of unity. A successful pair gives a changed line. If every test fails, the selected normalized lines agree. The lifted bases on page 148 recover the same initial spaces. The proof of that basis statement only uses linear algebra over the residue field.
 
 The criterion need not recognize equality of the full integral orders. In the four-point example on page 154 take $t u+t^2 u^3$ and its reversal. All conditional orders on each support are constant. Yet after negating the second generator to align the first directions, the quadratic coefficients differ by $2u^3$, outside the span of $bold(1),u,u^2$. In the statistics chapter a prescribed even height mark removes this ambiguity for the real $D_n$ inverse.
+
+#pagebreak()
+#tag[DUALITY OF THE PROBES   /   157]
+= Comparing two complementary tests
+Return to a full real order $A$ with invertible trace dual, with every sheet through the same real point. Identify its dual by the ordinary dot product on the split algebra. Write $A^"∨"=lambda A$, $lambda_i=t^(-c_i) L_i$ with $L_i$ a unit, as on page 27. In particular $c_i$ is the deletion cost on the full set.
+
+Fix $i,j$ and split the other labels as $J$ and $K$. For $T=J,K$ put
+$ gamma_T=delta(T i j)+delta(T)-delta(T i)-delta(T j). $
+When positive, write $xi_T$ for the unit modulo $t^(gamma_T)$ in the normalized pair on page 151, taking $i$ first and $j$ second.
+
+#band[*Complementary test identity.*
+$ gamma_J=gamma_K=gamma, quad
+ L_i/L_j equiv -xi_J xi_K mod t^gamma quad (gamma>0). $]
+
+Indeed for a subset $S$ and its complement $S'$ one has
+$ delta(S)=delta(S')-delta(E)+sum_(a in S)c_a. $
+The projection of the dual is the dual of the lattice of rows supported on $S$, considered inside its coordinate space. A functional there extends to $A$ since the quotient is the free module $A_(S')$. The supported lattice has colength $delta(E)-delta(S')$. Taking the determinant order of the projected dual gives the identity. It implies equality of the two differences and
+$ m_i (J)+m_i (K)=c_i-gamma, $
+with the analogous formula for $j$.
+
+In $M_J$ lift a normalized pair with first entry one, and do the same in $M_K$. The product is supported on the pair. Taking its dot product with $lambda$ gives an integral result, since $A$ is an order. Multiplication by $t^gamma$ now gives the congruence. #h(1fr) □
+
+On a gradient scheme the ratio on the left is the ratio of inverse Hessian determinants after removal of their orders. Thus two smaller projected tests can give a sign relation at the full conductor, and even several leading coefficients if the actual pair congruences are known.
+
+#pagebreak()
+#tag[REDUCING THE NUMBER OF LABELS   /   158]
+= A graph on the sheets
+Give the full scalar table and allow the binary tests on at most $k$ labels. Join $i$ and $j$ if the other labels can be split into $J,K$ with $gamma_J>0$, $abs(J)+2<=k$ and $abs(K)+2<=k$. The graph is read from the scalar table alone.
+
+#band[If the graph is connected, the tests recover all relative signs of the trace dual. For $k>=ceil((n+2)/2)$, $n=abs(E)$, they then recover the whole signed valuation set.]
+
+Use a spanning tree and page 157 for the first assertion. For any pair of complementary tests, at least one now uses at most $k$ labels. The identity supplies the other sign whenever the difference is positive. This includes every bit on page 146.
+
+== A uniform flag
+Suppose the hypotheses of page 153 hold with strictly increasing exponents. For $abs(J)=j$ each difference $gamma_J=d_(j+2)-d_(j+1)$ is positive. The graph is complete at the displayed bound. More generally for uniform projected lists, any strict step admitting both sizes gives the complete graph.
+
+One can also see the complementary minor rule directly in a uniform flag of a self-dual order. Let $U_j$ be the real span of the first $j$ unscaled leading rows. The full conductors are all $c=d_n$, and the complement identity gives $d_i+d_(n+1-i)=c$. Pairing any of the first $j$ rows with any of the first $n-j$ gives total weight below $c$, using strict increase. The negative-order coefficient in the trace must vanish. Thus
+$ U_j^perp=op("diag")(L_i (0)) U_(n-j). $
+In this last argument it already suffices that the ordered leading rows are independent and the exponents strictly increasing with the stated symmetry. Uniformity of all the projected lists follows if the initial maximal minors through rank $floor(n/2)$ are nonzero. Indeed the complementary minors of a subspace and its orthogonal complement agree up to a common factor and the permutation signs. This cuts down the checks in the exceptional height inverse in the statistics chapter.

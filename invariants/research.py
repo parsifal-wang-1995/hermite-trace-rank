@@ -523,6 +523,7 @@ The proof map specifies the boundary of the formalization. The midpoint price fo
         "lab/requirements.txt",
         "lab/data/five-points.json",
         "lab/data/covariance_6_17.txt.gz",
+        "lab/data/exceptional_heights.txt.gz",
         "research.py",
         "research-requirements.txt",
         "style.tex",

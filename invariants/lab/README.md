@@ -14,6 +14,17 @@ python3 -B lab/copy_descent.py
 
 The first script checks all 32 restrictions on each of two configurations. The rank and critical-degree comparison is on [guide pages 3–6](../research-guide.pdf#page=3). The other three exercise the algorithms in [How many copies recover a curve?](../repetition-bounds.pdf). Charges are computed using an oracle whose inputs are integers. No expanded tensor with millions of columns is allocated.
 
+## Check the exceptional real inverses
+
+Use the pinned [paper environment](../../paper-requirements.txt) for the [exceptional height inverse](../../applications/statistics/indices.pdf#page=219). From the repository root run
+
+```sh
+python3 -B invariants/lab/exceptional_heights.py --csv charts.csv
+python3 -B invariants/lab/exceptional_heights.py 8 --chart 643
+```
+
+The [compressed proposals](data/exceptional_heights.txt.gz) give one row per chart, with rank followed by the first and second coordinates in increasing height order. They were found by continuing real simple critical points, including swaps of consecutive values at distinct critical points. They are untrusted inputs for the verified contractions on [page 224](../../applications/statistics/indices.pdf#page=224). The CSV labels start at 1. The Python query labels start at 0. The second command recovers a single parameter and position vector with enclosures.
+
 ## Audit the covariance count
 
 The [current statistics chapter](../../applications/statistics/indices.pdf#page=146) contains a second derivation of the disputed covariance count. From this directory's parent run the following checks.

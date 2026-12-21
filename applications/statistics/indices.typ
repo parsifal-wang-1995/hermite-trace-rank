@@ -27,27 +27,28 @@ Four is sharp for the labelled indices with these marking conventions. Without a
 For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9. Both tests detect rectangles in a sign cube. For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch.
 
 == From the evaluation action to statistical questions
-#table(columns: (16%, 84%), stroke: none, inset: 2.35pt,
+#table(columns: (16%, 84%), stroke: none, inset: 2.95pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
- [#link(<readings>)[2–16]], [Recovering the real indices. A classical implementation uses projected colengths and the Hessian.],
- [#link(<realization>)[17–27]], [Realizing any analytic isolated germ within fixed bounds, with unfoldings and one positive scale square.],
+ [#link(<readings>)[2–16]], [Recovering real indices by projected colengths and the Hessian.],
+ [#link(<realization>)[17–27]], [Realization within fixed bounds, with unfoldings and a scale square.],
  [#link(<moving>)[28–40]], [Moving pencils. Two global inverses from positions and likelihood gaps.],
  [#link(<designs>)[41–46]], [Moment designs for the realization theorem.],
  [#link(<ambiguity>)[47–62]], [Equal heights with different indices. The complete four-value inverse at $D_4$.],
  [#link(<sizes>)[63–89]], [Minimum model sizes and positive samples for the simple types.],
  [#link(<uniform>)[90–101]], [One model per Milnor bound through nine, including the quartic modulus.],
  [#link(<product>)[102–109]], [Unbounded ambiguity with identical heights and stationary scalar tables.],
- [#link(<fixed>)[110–120]], [Fixed pencils. Sharp real counts, a local height inverse and the information carried by nonreal points.],
+ [#link(<fixed>)[110–120]], [Fixed pencils, sharp counts and the local height inverse.],
  [#link(<bifurcations>)[121–125]], [Caustic, Maxwell and Stokes multiplicities in the fixed sample space.],
  [#link(<sparse>)[126–139]], [Uniform realization by matching an entire hyperbolic cross.],
  [#link(<quintic>)[140–145]], [Exact minimum for quintic jets in every dimension.],
- [#link(<adjugate>)[146–154]], [General symmetric models. Global degree by smoothing the trace of the adjugate and the disputed count at size six.],
+ [#link(<adjugate>)[146–154]], [General symmetric models and the disputed count at size six.],
  [#link(<ten>)[155–172]], [The sharp size at ten and the first nonzero central height class.],
- [#link(<lower>)[173–183]], [One logarithm in every dimension and its necessity for independent sampling.],
+ [#link(<lower>)[173–183]], [A single logarithm and its necessity for independent sampling.],
  [#link(<sextic>)[184–191]], [The exact minimum for sextic jets in every dimension.],
  [#link(<dinverse>)[192–202]], [All real $D_n$ height inverses at one center. A sharp triple test.],
  [#link(<darcs>)[203–210]], [Unequal rates. Contacts, descent and the opposite real side.],
- [#link(<fourtest>)[211–218]], [A sharp fourth-label test for the full real inverse.])
+ [#link(<fourtest>)[211–218]], [A sharp fourth-label test for the full real inverse.],
+ [#link(<einverse>)[219–229]], [The exceptional real inverses. Certified four-label comparisons.])
 
 The common input is the evaluation action in *Evaluation actions on finite fibers*. For the fixed pencil the last inverse recovers its full restriction table from real height gaps at the maximal real count, with a mean position in one parity.
 
@@ -1546,7 +1547,7 @@ Write $mu$ for the local dimension of the complex critical algebra of the centra
 $ (0,2), (7,2), (6,4), (-1,-2), (-5,4), (0,-7). $
 At positive samples near suitable positive centers, this one model realizes every real analytic germ in two state variables with an isolated complex critical point of $mu<=6$, together with all its analytic unfoldings. The equivalence is analytic over the parameter base up to an additive parameter function and the scale square. Six entries are necessary for the stated unfolding control.]
 
-The center and the sample may depend on the germ. This is a sharper instance of page 17, where we used a full jet space. Here it suffices to obtain the right classes and to span their critical algebras. The proof includes a finite interval calculation, specified on pages 86–88.
+The center and the sample may depend on the germ. This is a sharper instance of page 17, where we used a full jet space. Here it suffices to obtain the right classes and to span their critical algebras. The proof includes a finite interval calculation on pages 86–88. Page 219 gives the corresponding inverse for exceptional types.
 
 == Exceptional forms at the minimum size
 The following cases complete the size results for the simple plane singularities in the usual real list [G]. Each form with $mu=6,7,8$ is realized with $mu$ entries, which is minimal for arbitrary unfoldings.
@@ -4120,3 +4121,228 @@ Thus a question comparing two real problems can have a purely unsigned answer ev
 The decoder #raw("invariants/lab/d_orientation.py") uses only comparisons of the heights, projected colengths and the indicated binary answers. It chooses the fourth-label test only in the three-point case and skips it for known sign in even rank. The script #raw("check_d_orientation.py") checks the inverse on 7884 contact patterns, including the vertical case, and checks the exterior reversal whenever the block has size three. On seven rational arcs it computes probe answers directly by elimination and augmentation of minors. It also checks the sharp examples through fifteen sheets.
 
 The binary observations are existence tests over positive real coefficients as on page~28 of the foundation paper. This cost counts answers, with no assumption that finite numerical sampling detects the successful coefficient.
+
+#pagebreak()
+#part[XVII   /   The exceptional real inverses][219   /   AN INVERSE FOR THE THREE EXCEPTIONAL TYPES]
+= How many index lists fit the heights? <einverse>
+Fix a positive central sample of type $E_6^+,E_7$ or $E_8$ as on page 82. Remove the positive scale square. Prescribe the $n$ real analytic critical heights of the local family, distinct as germs, tending to the central value. Use increasing heights to label the sheets for positive parameter. Count the real right classes after allowing finite ramification.
+
+#band[*Exceptional inverse.* The two counts in the middle are independent of how quickly different heights meet. In the last column the relative Hessian determinant signs are also given. It reports the maximum remaining number of index lists.]
+#table(columns:(20%,26%,26%,28%), stroke:none, inset:6pt,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [Type],[Right classes],[Index lists],[With relative signs],
+ [$E_6^+$],[41],[7],[1],
+ [$E_7$],[768],[24],[2],
+ [$E_8$],[4056],[70],[4])
+
+Under a condition on the leading heights we can do more. Write the heights as $C(t)+t^D h_j (t)$ with analytic $h_j$ and $D=12,9,15$ respectively. For each type take the first $n$ entries of
+$ H=(0,7,11,12,13,14,17,18). $
+Require $abs(h_j (0)-H_j)<=epsilon$ for all labels, with $epsilon=2^(-14),2^(-19),2^(-23)$ respectively.
+
+#band[In these boxes all classes occur without ramification. After the signed projections on triples are known, at most *one* additional four-label bit recovers the index list. For the complete right class the respective sharp costs are *one, one and two* bits.]
+
+In all three cases triples can leave the number of local minima ambiguous. We give exact examples and a decoder. The four-label assertion uses the displayed boxes. The first table and the conductor test on page 227 apply to arbitrary distinct height germs.
+
+For $E_6^-$ replace the height list by its negative in reverse order, solve for $E_6^+$, then reverse the indices and replace $i$ by $2-i$. The function change is $F(X,Y) mapsto -F(-X,Y)$. Each central type and sign uses one sample fixed before varying the heights.
+
+#pagebreak()
+#tag[220   /   NORMAL FORMS AND WEIGHTS]
+= Three finite polynomial maps
+Write the real normal forms, including the constant parameter, as
+$ F(X,Y)=X^3/3+X A(Y)+P(Y). $
+In the following table each $a_j$ or $p_j$ stands for an arbitrary polynomial of degree at most $j$.
+#table(columns:(14%,23%,24%,20%,19%),stroke:none,inset:5pt,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [Type],[$A$],[$P$],[Weights of $X,Y$],[$D$],
+ [$E_6^+$],[$a_2$],[$Y^4/4+p_2$],[$4,3$],[12],
+ [$E_7$],[$Y^3+a_1$],[$p_4$],[$3,2$],[9],
+ [$E_8$],[$a_3$],[$Y^5/5+p_3$],[$5,3$],[15])
+
+At zero parameters the gradient equations form a weighted homogeneous regular sequence. The bases of the central algebra are precisely the monomials with variable coefficients in the table. In the first and third cases this follows by quotienting by two pure powers. In the second case use $X^2=-Y^3$, $X Y^2=0$ and $Y^5=0$. The resulting seven monomials are independent by the Hilbert series. Their weights in increasing order, and the analogous weights in the other cases, are
+$ (0,3,4,6,7,10), quad (0,2,3,4,5,6,8), $
+$ (0,3,5,6,8,9,11,14). $
+
+These bases work for arbitrary coefficients. Reduction by the highest weighted parts spans, since every lower term decreases the weight. For a direct dimension check put
+$ R(Y)=P'(Y)^2+A(Y) A'(Y)^2. $
+After quotienting by $X^2+A$ the second equation is multiplication by $X A'+P'$ in a free module of rank two over the polynomial ring in $Y$. Its determinant $R$ has degree $n$ with fixed nonzero leading coefficient. This proves the dimension and also counts multiplicities over each $Y$ by its root order.
+
+Thus the table is a miniversal family by the argument on page 21. Take the monic characteristic polynomial of multiplication by $F$ in the indicated basis. Its coefficients are polynomial in the $n$ independent parameters. This is the Lyashko–Looijenga map $L$ with the common height retained.
+
+#pagebreak()
+#tag[221   /   PROPERNESS IN THE EXCEPTIONAL SERIES]
+= An elementary zero fiber calculation
+We check properness directly to apply the classical covering argument to our particular coordinates. Assume all complex critical values vanish. If both $A$ and $P$ are nonzero consider
+$ T=2A P'-3A' P, quad deg T<= n-1. $
+
+#band[At every root of $R$ the order of $T$ is at least the order of $R$.]
+
+Indeed on $X^2=-A$ the two values of $F$ as functions of $Y$ are
+$ f_(plus.minus)=P plus.minus (2/3)A sqrt(-A). $
+They satisfy
+$ f'_+ f'_-=R, quad 2A f'_±-3A' f_(plus.minus)=T. $
+Use local Puiseux orders in $Y$.
+
+Where $A$ is a unit, only one of the two derivatives can vanish, since otherwise both values would have to vanish at distinct points over the same $Y$. At the vanishing derivative the corresponding value is zero, giving the required inequality.
+
+At a common zero of $A$ and $R$ the state $X=0$ is critical, so $P=P'=0$. Write $a$ for the order of $A$ and $b_+,b_-$ for the orders of the two values. They are finite since $R$ is nonzero. We have
+$ v(R)=b_+ + b_- - 2, quad v(T)>=a+max(b_+,b_-)-1. $
+Here $min(b_+,b_-)<=3a/2$ and $a<=3$. The lower bound on $v(T)$ is at worst $1/2$ below $v(R)$, and both orders are integral. This proves the claim. #h(1fr) □
+
+Consequently $T=0$. This would make $P^2/A^3$ constant, impossible by the degrees on page 220. If $A=0$ identically then every root of $P'$ has value zero. The pure power argument on page 194 and the missing next coefficient give the central polynomial. If $P=0$ identically we are in $E_7$. Every root of $A'$ must be a root of $A$, since otherwise the two values above it would be nonzero at critical points. Hence $A=Y^3$.
+
+This proves the zero fiber assertion. The positive parameter weights $D$ minus the respective monomial weights give properness and finiteness as on page 194.
+
+#pagebreak()
+#tag[222   /   COUNTING CLASSES OVER A DISK]
+= Using the classical component counts
+At distinct critical values the differential of the ordered values is the evaluation of the basis of page 220 at the critical points. It is invertible. For real coefficients and distinct real values every point is real, since conjugation must preserve each value. Thus the real map on such parameters to the open convex region of increasing values is a proper local diffeomorphism, and each connected component maps diffeomorphically onto the region.
+
+#band[Goryunov's #link("https://pcwww.liv.ac.uk/~goryunov/mors.pdf#page=10")[*Morsifications of Rational Functions*, Appendix, Corollary A6] gives $82,768,4056$ connected components of real morsifications with all values real and distinct, in the respective miniversal bases.]
+
+A free constant is a product factor and changes no component count. Weighted dilations identify the count for our polynomial bases with the local one. Indeed they preserve the locus, and any compact path in it can be scaled into an arbitrarily small weighted ball, with the endpoints joined to their scaled versions by dilation. This use of the classical result supplies the exhaustion in the finite certificate below.
+
+== Real right equivalence
+The proof on page 195 applies to $L$ here. The ordinary cubic forces the linear part of the first coordinate to be $a X$. The second coordinate has leading weighted term $d Y$. There is no pure power of $Y$ of weight equal to that of $X$, and $2 "wt"(Y)>"wt"(X)$. Thus $a=1$ over the reals. The conditions on $d$ are $d^4=1,d^3=1,d^5=1$ respectively. Only in $E_6$ is there a nontrivial real symmetry on the weighted leading forms, reflection of $Y$. After removing this symmetry the induced map on the central algebra is unipotent, so the finite order argument on page 195 applies.
+
+Reflection acts freely in the six-point problem. A fixed parameter would force every critical point onto $Y=0$ by distinctness of heights. There are at most two there. This proves the right class counts on page 219. For arbitrary analytic height germs use the Puiseux lifting argument of page 203 in each component. The order of the values is fixed on the positive side. The index list is constant on a component, so one target suffices to compute every list for all distinct germs.
+
+#pagebreak()
+#tag[223   /   FROM HEIGHTS TO FLAGS]
+= The leading evaluation matrix
+Within the boxes on page 219 solve first at $h(0)$. The analytic inverse in each component continues the solution at $h(t)$. For weights $u,v$ on page 220 the potential
+$ C(t)+t^D F_(h(t)) (x/t^u,y/t^v) $
+is analytic. Every variable coefficient has a positive weight, so at zero we get the central form apart from the prescribed constant. The argument of page 196 gives every inverse in this way.
+
+Order the monomial columns on page 220 by increasing weight. The first three are $1,Y,X$. Write $M$ for evaluation of this ordered basis at the unscaled points over $h(0)$, in height order. An initial minor of size $j$ uses the first $j$ columns and any $j$ labels.
+
+#band[For the stated boxes every initial minor is nonzero. Hence every ordinary projected Smith list is the corresponding prefix of the weights on page 220.]
+
+To see the implication, the displayed monomials in the original state variables lift a basis of the local critical algebra. Their evaluation rows are $t$ to their respective weights times the corresponding rows of an analytic matrix with constant term $M^t$. The least minor orders therefore use the successive first rows. Each sheet determinant of the Hessian has order $c=2(D-u-v)$, the last weight, with leading coefficient the nonzero determinant at the unscaled point. This gives the centered lists as well.
+
+== Which minors need checking
+The weights $d_i$ satisfy $d_i+d_(n+1-i)=c$ and strictly increase. The residue pairing on page~158 of the foundation paper makes the first $n-j$ columns orthogonal to the first $j$ with respect to the diagonal of inverse Hessian determinants. Consequently it suffices to check initial minors through size $floor(n/2)$, along with the full evaluation rank and the Hessian signs. This argument does not assume the initial minor assertion to obtain the duality.
+
+The full rank follows already from distinct critical values. Page 224 gives simultaneous interval tests for all the smaller minors. The resulting order signs and triangle signs will distinguish the classes.
+
+#pagebreak()
+#tag[224   /   THE FINITE CERTIFICATE]
+= A uniform contraction around every root
+The file #raw("invariants/lab/data/exceptional_heights.txt.gz") gives 4865 numerical starting points, one for each proposed right class. Each line contains $n$, then the $n$ coordinates $X_i$ followed by the $n$ coordinates $Y_i$, in order of the heights. In $E_6$ we require $Y_1<Y_2$, choosing one member of the reflection pair.
+
+For each row solve for $z$, comprising the $n$ parameters in the order of the lower coefficients of $P$ and $A$, then the coordinates in the file order. The equations $G(z,h)=0$ have three entries per label,
+$ F(X_i,Y_i)-h_i, quad F_X (X_i,Y_i), quad F_Y (X_i,Y_i). $
+The height equations alone at the starting positions are linear in the parameters. Solve them and use four Newton steps in all variables at the central target $H$. Retain a dyadic center $z_0$ and a dyadic approximate inverse $C$ of the derivative there.
+
+#band[With radii $r_j$ given by three times $epsilon$ times the larger of one and the sum of the absolute entries in row $j$ of $C$ in the height columns, use the closed box $B$ about $z_0$. The verified bounds are
+$ abs((C G(z_0,h))_j)< 2 r_j/5, $
+$ sum_l abs((I-C D_z G(z,h))_(j l)) r_l < r_j/4. $
+The first holds throughout the target box and the second also throughout $B$.]
+
+The map $z mapsto z-C G(z,h)$ is a strict contraction of $B$ into itself in the weighted maximum norm. The derivative bound also implies invertibility of $C$. Each box therefore contains a solution. The signs on page 225 distinguish the solutions across boxes, and reflection supplies the other 41 at rank six. Page 222 proves exhaustion.
+
+The script #raw("invariants/lab/exceptional_heights.py") uses #link("https://python-flint.readthedocs.io/en/latest/arb.html")[Arb ball arithmetic] at 310 bits, including outward bounds for the radii. It checks the signs of the Hessian determinants and, at positive determinants, $2X_i$. For a small initial minor it can translate the coordinates by exact constants to narrow the interval. The columns through size four are $1,Y,X,Y^2$, so these translations have determinant one on every prefix.
+
+#pagebreak()
+#tag[225   /   THE SIGNED DECODER]
+= Which answers separate the charts?
+Use the binary test on page 211. On a set $S$ of $j+1$ labels its two exponents are both $d_(j+1)-1$. On the layer just below $d_(j+1)$ the attainable coefficient vectors are the span of the first $j$ evaluation columns. This follows by elimination using an invertible leading minor. All higher coefficients are free by the conductor. Thus the sign comparison uses the unique relation among these restricted rows of $M$.
+
+#band[For $i in S$ the relation coefficient is proportional to
+$ (-1)^("position of "i" in "S) det M_(S without {i},1 dots j). $
+The positive test succeeds for two opposite signs. Three labels give the order of the $Y$ coordinates up to reversal. Four labels compare the orientations of two triangles sharing an edge.]
+
+Record every triangle sign up to a common reversal, which can be done by such comparisons since the exchange graph of triples is connected. The script checks that this record together with the $Y$ order distinguishes all the representatives on page 224. In fact the groups left after sorting just the $Y$ coordinates are very small.
+
+#table(columns:(1fr,1fr,1fr,1fr,1.7fr),inset:5pt,stroke:none,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [Type],[Size 1],[Size 2],[Size 3],[Different counts of minima],
+ [$E_6^+$],[39],[1],[0],[1],
+ [$E_7$],[764],[2],[0],[2],
+ [$E_8$],[3587],[233],[1],[227])
+
+Entries count groups. The last column counts groups with at least two different minimum counts. Each size-two group needs one separating bit for its class. The size-three group needs two in the worst case, and only one for its index list. The script checks the decision on every representative. The lower bounds follow from the group sizes and the count changes.
+
+Here the *entire* signed table on triples is equivalent to that order. All scalar data on these subsets are fixed by page 223. The only conditional signs on triples are comparisons of the two differences at a common label. On pairs the unit fixes the sign. Apply the signed comparison on pages~145–149 of the foundation paper.
+
+#pagebreak()
+#tag[226   /   A WORKED INVERSE]
+= A group with three different classes
+For $E_8$ in the certified box, suppose the order of heights as labels read along increasing $Y$, up to reversal, is
+$ (5,6,3,4,7,8,1,2). $
+There are exactly three classes. Each label has the same critical height across these three solutions of the inverse problem.
+
+#table(columns:(20%,54%,26%),stroke:none,inset:6pt,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [Chart],[Indices in order of height],[Minima],
+ [643],[1, 2, 0, 1, 1, 2, 1, 2],[1],
+ [1507],[0, 1, 0, 1, 0, 1, 1, 2],[3],
+ [1775],[0, 1, 0, 1, 0, 1, 1, 2],[3])
+
+#band[In $S={1,2,3,5}$ compare labels 1 and 3. A positive answer gives chart 643. Otherwise the index list is known. For the class, compare 1 and 2 in $S={1,2,4,7}$. A positive answer now gives 1775 and a negative one gives 1507.]
+
+For both tests the fourth weight is six. The row adjoined on the chosen set is $t^5(e_i+z e_j)$ with $z>0$. All orders here use the parameter in the displayed height model, before any optional extension.
+
+== Reproducing the calculation
+Run #raw("python3 -B invariants/lab/exceptional_heights.py") at the repository root. The optional argument #raw("--csv charts.csv") exports the verified order, triangle signs and index list of every chart. The triangle signs are in lexicographic order of increasing triples relative to the first one. With #raw("8 --chart 643") the script instead encloses the parameters and the sixteen state coordinates at the stated height center, using a second contraction of radius $2^(-150)$. Chart numbers start at one in each type and refer to the order of the corresponding lines in the compressed file.
+
+The numerical proposals came from continuation of real simple points, including paths interchanging consecutive heights at distinct critical points. The proof uses the inequalities, distinctness and the classical count. No correctness assumption on numerical continuation or the starting digits is required.
+
+#pagebreak()
+#tag[227   /   NO CONDITION ON LEADING COEFFICIENTS]
+= What the conductor alone decides
+Consider the relative signs of the Hessian determinants on all the real sheets. The full conductor tests on page~28 of the foundation paper give these signs up to simultaneous reversal. They can be measured on any common splitting disk using the positive real side. In order of increasing critical height, an index word determines the signs by $(-1)^("index")$.
+
+The certificate on page 224 groups the index words by relative signs. The following entries count relative sign patterns with the indicated number of distinct index words.
+#table(columns:(1.2fr,1fr,1fr,1fr,1fr,1.2fr),stroke:none,inset:5pt,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [Type],[1 word],[2 words],[3 words],[4 words],[All words],
+ [$E_6^+$],[7],[0],[0],[0],[7],
+ [$E_7$],[14],[5],[0],[0],[24],
+ [$E_8$],[7],[17],[7],[2],[70])
+
+#band[For $E_6^+$ the seven possible index words are
+$ "000111", quad "001011", quad "001101", quad "001112", $
+$ "010011", quad "010101", quad "010112". $
+Their relative parity patterns are distinct. Thus the height order and full conductor signs always recover every index in this type.]
+
+These counts hold over the entire cone of distinct real values by page 222. They also hold for any prescribed distinct analytic height germs after allowing finite ramification. The upper bound at $E_6$ even persists for real simple points with height ties. Break ties in any specified order by small variations, possible since evaluation at simple points is invertible. This does not change their indices.
+
+== How many classes give the same number of minima?
+In increasing order of the possible counts, the multiplicities of right classes are
+$ E_6^+: (8,33) quad "for two and three", $
+$ E_7: (298,86,86,298) quad "for zero through three", $
+$ E_8: (1511,410,214,410,1511) quad "for zero through four". $
+They account for every class. Pages 228–229 explain why all these counts can occur with the same scalar observations, and how the statements transfer to fixed samples.
+
+#pagebreak()
+#tag[228   /   GENERIC RESTRICTION RANKS]
+= Ordering the critical points algebraically
+We show that even all the separate stationary scalar tables can agree across the inverse classes. We first need irreducibility of the complex cover obtained by ordering the simple points of each family on page 220.
+
+#band[On a nonempty Zariski open set the $n$ critical points have full symmetric monodromy.]
+
+Take the open set with simple points and distinct $Y$ coordinates. The certificate provides examples. As on page 107, prescribe two ordered positions with different $Y$. Their gradient equations impose four independent linear conditions on the parameters, using $X,X Y,Y,Y^2$. Hence the incidence before open restriction is a bundle of affine spaces over an irreducible base. The nonempty open restriction is irreducible, proving double transitivity.
+
+For a transposition at $E_6^+$ or $E_8$ take
+$ A=Y^2, quad P'=Y+Y^l, quad l=3 " or " 4. $
+Then $R=Y^2 ((1+Y^(l-1))^2+4Y^2)$. The factor in parentheses has simple nonzero roots, by taking the gcd with its derivative. At $E_7$ take $A=Y^3$, $P'=Y$, with $R=Y^2 (1+9Y^5)$. In every case the origin is a double critical point and all others are simple. At zero the second state derivative in $Y$ is one, so eliminate $Y$. The remaining function starts with $X^3/3$. Adding a small multiple of $X$ and circling zero interchanges just the pair.
+
+In these examples the two nearby points can have equal $Y$ coordinates along that particular loop. Compute the transposition first on the open set of simple points alone. The two-point incidence over that larger set is still connected, since a finite étale cover over an irreducible base has each component dominant, and its restriction was irreducible. Thus the monodromy there is symmetric. Its ordered cover is smooth and connected, hence irreducible, and stays irreducible under nonempty open restriction. #h(1fr) □
+
+Consequently a rational polynomial condition on the coefficients and ordered positions holds generically unless it is identically obstructed. Algebraic independence of the $n$ heights suffices for simultaneous avoidance of every proper algebraic subset over $QQ$ on this cover. Indeed it has dimension $n$, and the heights are polynomial functions on it.
+
+#pagebreak()
+#tag[229   /   ALL JET ORDERS AND ONE SAMPLE]
+= Explicit common observations
+Choose a point strictly inside the corresponding box on page 219 by taking
+$ h_j=H_j+epsilon/16 exp(2^((j-1)/n)), quad 1<=j<=n. $
+As on page 198 these numbers are algebraically independent. Keep any analytic higher terms in $h(t)$ with this leading vector. The heights of the actual family are $C(t)+t^D h_j (t)$.
+
+#band[All labelled scalar tables of the ordinary order and, separately, of every stationary order $P_m$ agree across the full set of inverse classes. So do the Hessian-centered ordinary tables. The extra four-label answers in the certified inverse remain necessary.]
+
+For a fixed $m$ evaluate monomials with both exponents less than $n(m+1)$ on every sheet with all state derivatives of orders one through $m$, together with the values on the requested subset. These rows span the Taylor image by division in each state variable by the product over all labels of the corresponding linear factor to power $m+1$. The divisors are distinguished and kill every jet through order $m$. The matrix has full column rank over the fraction field by ordinary interpolation at distinct points with multiplicities.
+
+A monomial of weight $d$ contributes a row factor $t^d$, and each derivative column has the inverse power corresponding to the weight of the derivative. The remaining entries are polynomial in the unscaled positions. Every maximal minor therefore has a fixed monomial factor in $t$. The remaining determinant either vanishes identically on the ordered cover or is a unit by page 228. Thus the orders of all minors are independent of the inverse branch. The same argument applies with just the derivative columns. Subtracting the latter colength from the former gives the projected colength of $P_m$, by taking the kernel of the derivative projection on the image lattice. Page 2 now applies. Centering was addressed on page 223.
+
+== Statistical realization
+Use the fixed centers and spanning tests on pages 82–88 and the analytic argument on page 197. One choice of sign and type uses a single central sample in a rational model of size $n$. Absolute heights use the common rescaling of the sample, equal to one at the center. In particular $C(t)$ can have any prescribed variation with the actual central value at zero. All index counts include the additional positive scale direction, which does not alter the indices.
