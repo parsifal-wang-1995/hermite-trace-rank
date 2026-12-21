@@ -22,6 +22,9 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [Sensitivity, pp. 39–40](statistics/indices.pdf#page=39) | Both inverse Jacobians are strictly totally positive for simple feasible configurations. |
 | [Size bounds, pp. 41–46](statistics/indices.pdf#page=41) | For fixed dimension the required number of entries grows like the monomial count. The exact quartic construction uses a correction on each pair of axes. |
 | [Identical heights, pp. 47–49](statistics/indices.pdf#page=47) | The lowest stationary point changes from a strict local minimum to a saddle despite identical critical values, separate restriction tables and separate trace tables. [Exact test](../invariants/lab/marked_critical.py). |
+| [Four real heights, pp. 50–54](statistics/indices.pdf#page=50) | Three real affine classes and an explicit projective equation of degree nine for four distinct values at a $D_4$ singularity. |
+| [Analytic descent and recovery, pp. 55–59](statistics/indices.pdf#page=55) | The exact ramification for each class divides twelve. All projected colengths follow from consecutive height orders and the choice of extrema. |
+| [Covariance realization and ambiguity, pp. 60–62](statistics/indices.pdf#page=60) | A single ten-variance model realizes all these classes. Even the full stationary height order can coincide. [Calculator](../invariants/lab/four_heights.py) and [independent checks](../invariants/lab/check_four_heights.py). |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 

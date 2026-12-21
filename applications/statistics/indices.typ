@@ -37,7 +37,7 @@ For $p=5$ there are sixteen local branches. A pair containing the mark belongs t
 For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch. Pages 6–10 give the inverse including the residual ambiguity in the choice of lifts.
 
 == What the full action sees
-Pages 11–13 connect the full action to the discriminant and a sharp bound on the alternating Morse count. The proof uses the evaluation action of the foundation paper. The classical route uses projected colengths and the Hessian. Pages 14–15 show why the family matters. Two sample paths in a single product model have identical scalar hierarchies but different absolute alternating counts. Pages 47–49 keep even the exact critical values fixed. A joint measurement of the two orders detects the difference.
+Pages 11–13 connect the full action to the discriminant and a sharp bound on the alternating Morse count. The proof uses the evaluation action of the foundation paper. The classical route uses projected colengths and the Hessian. Pages 14–15 show why the family matters. Two sample paths in a single product model have identical scalar hierarchies but different absolute alternating counts. Pages 47–49 keep even the exact critical values fixed. Pages 50–62 classify the four-value inverse for $D_4$ and identify precisely which classes these observations separate.
 
 #pagebreak()
 #tag[02   /   THE GENERAL COMPARISON]
@@ -918,3 +918,236 @@ The full Vandermonde adds one order after column scaling. Before scaling its ord
 
 == Choosing a scale
 At the midpoint put $r=exp(-2s)$. The ordinary orders and their sum have colengths depending only on subset size. The sum has Smith list $(0,1,1,1)$. Thus the distance on page 35 of the foundation paper equals $4(sqrt(1+3r)-1-r)$ by the uniform optimizer. It reaches $1/3$ at $r=5/12$ by differentiation. A threshold of $1/6$ distinguishes this pair from equality if each of the three readings has absolute error below $1/24$.
+
+#pagebreak()
+#tag[50   /   THE FOUR-VALUE INVERSE]
+= Three answers to one inverse problem
+The example on page 47 is part of a classification. Fix four real analytic height germs $h_1<=h_2<=h_3<=h_4$, ordered for small $t>0$, with common value at zero. Require a single central critical point of complex Milnor number four and Hessian corank two, and four simple real points for $t>0$. Remove the nonsingular quadratic part, remembering its inertia. This is the $D_4$ case. Identify families by analytic changes of state coordinates over the parameter. We fix the additive parameter term by prescribing the actual values.
+
+#band[*Four-value inverse.* For distinct height germs there are exactly three real classes after allowing finite ramification. The three index lists, in increasing height order on the positive side, are
+$ (0,1,1,1), quad (1,1,1,2), quad (0,1,1,2). $
+With permanent ties retain exactly the lists in which each extremum has a unique value. The rules on pages 56–59 determine the least ramification separately for each class and recover every labelled restriction reading.]
+
+More precisely, for $t=tau^L$ with any prescribed positive integer $L$, keep the classes whose required index of ramification divides $L$. They are pairwise inequivalent already over the positive parameter side. Taking $L=12$ suffices for all the classes and for the individual sheets. Page 60 transfers the classification to positive data in one fixed ten-variance model.
+
+== The origin of the ambiguity
+At one simple fiber, the four points of a plane cubic have an affine dependence $rho$. Except for a parallelogram the four values have the form
+$ h_i=eta+K/rho_i^2. $
+The squares obscure the signs that determine which points are saddles. Inverting this formula gives an equation of degree nine over $CC$ with three real solutions for distinct real heights, counting a possible root at infinity. It also gives a constructive choice of the point configuration.
+
+For the classical real $D_4$ Morse counts see Vassiliev [G]. Here we prescribe the entire functions of the parameter and compare the resulting integral orders. The count by itself cannot decide analytic descent, nor which of the classes a scalar hierarchy will distinguish.
+
+#pagebreak()
+#tag[51   /   NORMAL FORM]
+= From an analytic family to a cubic
+In minimal coordinates the central function starts in degree three after subtracting its constant. Its two quadratic leading derivatives are independent and have no common projective zero. Indeed the special algebra of length four has Hilbert function $(1,2,1)$, since there are at most two quadratic relations. If the quadratics shared a factor, their four linear multiples would span at most three cubic monomials in dimension four. Independence of the quadratics precludes additional cubic relations by cancellation at degree two. This would contradict the length.
+
+Write $D$ for the central homogeneous cubic. It has three distinct projective roots. Over $RR$ it is linearly equivalent to either
+$ (x^3+y^3)/3 quad "or" quad x^3/3-x y^2, $
+according to whether it has one or three real roots. Indeed a projective map matching the triples compatibly with conjugation is real, and real scalars have cube roots. One may remove all higher central terms by the flow argument of page 20. Explicitly, if they form $R$, then $R in (x,y)^2(nabla D)$ since the quadratics generate all cubics. Also $nabla R$ is a matrix vanishing at zero times $nabla D$. The segment $D+s R$ therefore admits a trivializing vector field vanishing to second order.
+
+== Keeping the parameters
+A basis of the central critical algebra is $1,x,y,Q$, with $Q=x y$ in the first normal form and $Q=x^2+y^2$ in the second. Apply the finite-generation and flow argument on page 33 of the foundation paper. Every family is equivalent over the base to
+$ D+a(t)Q+b(t)x+c(t)y+d(t), $
+with $a,b,c$ zero at the origin. On complexification both cases have coordinates in which the cubic part is $(X^3+Y^3)/3$ and the quadratic part a multiple of $X Y$. In the second case use constant multiples of $x plus.minus i y$.
+
+The two quadratic derivatives have no common zero at infinity, so the critical scheme has length four on every fiber. In complex coordinates the equations reduce $X^2$ and $Y^2$ to lower degrees, with independent standard monomials $1,X,Y,X Y$. These basis elements also justify the real basis above. They remain a basis over the parameter ring, even at multiple points.
+
+#pagebreak()
+#tag[52   /   THE AFFINE RELATION]
+= Recovering a cubic from four points
+Consider a cubic with four distinct simple critical points. No three are collinear, since two quadratics vanishing at three points on a line vanish along the line. Take the points to
+$ (0,0), (1,0), (0,1), (a,b), quad
+ rho=(a+b-1,-a,-b,1). $
+Here $a b(a+b-1) != 0$. The affine relation $rho$ determines the labelled configuration up to affine equivalence. A parallel pair of opposite edges corresponds to a pair of relation coefficients summing to zero.
+
+Up to addition of a constant, stationarity at the first three points forces
+$ F=A(x^3/3-x^2/2)+B(y^3/3-y^2/2)+C x y (x+y-1). $
+The fourth point requires
+$ A a(a-1)=-C b(2a+b-1), quad
+ B b(b-1)=-C a(a+2b-1). $
+With no parallel pair take $C=1$ initially. Then $a,b != 1$, $a+b != 0$, and the first Hessian determinant is
+$ A B-1=frac(2(a+b)(a+b-1),(a-1)(b-1)). $
+Thus the two partials are independent quadratics through the four points. They have no common component, since a common line would contain at least three points or the quadratics would be proportional. They already meet in four distinct points, so all are simple and there is no intersection at infinity.
+
+#band[Direct substitution, with $J_i$ the Hessian determinants, gives
+$ rho_i J_i=rho_1 J_1, quad
+ F_i-F_1=frac(a b(a+b-1)^2,6(a-1)(b-1))
+ (rho_i^(-2)-rho_1^(-2)). $
+Restoring the scale and constant gives the formula on page 50.]
+
+If a parallel pair exists, relabel so $a=1$. Unless $b=plus.minus 1$, the equations force $C=B=0$, which is impossible. For $b=plus.minus 1$ the points form a parallelogram. Use the unit square and $C=0$. Then $A B != 0$ and the values are additive across the square, with equal sums on opposite diagonals. The two opposite pairs have opposite determinant signs.
+
+#pagebreak()
+#tag[53   /   REAL INVERSION]
+= Solving for the missing scalar
+First take four distinct real heights. In the nonparallel case the offset $eta$ lies outside their interval. Suppose $eta<h_1$ and put $r_i=(h_i-eta)^(-1/2)$, in decreasing order. Up to simultaneous reversal, the relation must be one of
+$ r_1=r_2+r_3+r_4, quad r_1-r_2=r_3-r_4. $
+In the first equation divide by $r_1$. The right side decreases strictly from three to zero as $eta$ increases from $-infinity$ to $h_1$. There is exactly one solution.
+
+For the second equation the ratio of the two differences increases strictly from $(h_2-h_1)/(h_4-h_3)$ to infinity. Indeed each difference is half the integral of $(x-eta)^(-3/2)$ on its interval. The logarithmic derivative is a weighted average of $3/(2(x-eta))$, larger on the left. Thus this solution exists precisely when the first gap is smaller than the last. Reverse the heights and negate to treat $eta>h_4$.
+
+If the two outer gaps are equal the missing solution is the parallelogram, with labels one and four opposite. No other parallelogram can give these values. All solutions obtained this way are realizable by page 52, since the scale and constant there are free and no two unequal magnitudes cancel.
+
+== Assigning the indices
+A cubic restricted to a line segment between stationary points has derivative of degree at most two vanishing at both ends. If one end is a nondegenerate extremum the restriction is strictly monotone between them. Therefore a minimum is uniquely lowest and a maximum uniquely highest. In particular there cannot be three extrema. The determinant relation on page 52 then makes the singleton in the first equation the only extremum. The two-against-two case has both extrema.
+
+The same arguments allow ties. A singleton extremum requires a strict gap at its end. The second equation requires both outer gaps positive, and permits $h_2=h_3$. In that case the two equal magnitudes have the same sign. The square is possible precisely for equal positive outer gaps. A square with an extra equality of adjacent vertices would force $A B=0$. This proves the list on page 50, including impossibility when both extreme values repeat.
+
+#pagebreak()
+#tag[54   /   THE DEGREE-NINE EQUATION]
+= A projective inverse over the complex field
+Assume four distinct complex values and subtract their mean. Write
+$ P(z)=product_i(z-h_i)=z^4+p z^2+q z+r. $
+#band[The affine chart of the equation for the centered offset is
+$ (2 P P''-(P')^2)^2-64 P^3=0. $
+It has nine simple projective solutions when counted as a binary form of degree nine. Each gives exactly one affine class of cubics with the specified values.]
+
+*Proof.* For finite $z$ outside the four roots choose square roots $u_i$ of $1/(z-h_i)$. There is a signed sum equal to zero exactly when
+$ ((sum_i u_i^2)^2-4sum_(i<j) u_i^2 u_j^2)^2=64 product_i u_i^2. $
+Indeed subtract the two squared pair sums and square again, or expand the product of all eight signed sums with the first sign fixed. Substitute the logarithmic derivative of $P$ and clear denominators. No root of $P$ solves the resulting equation.
+
+At a solution the sign pattern is unique up to reversal. Two different ones would give a vanishing proper subsum and hence a pair of equal heights. The derivative of the vanishing signed sum is proportional to the sum of the cubes of its signed entries. For four numbers of sum zero this is minus three times the product of the three pair sums among the first three, hence nonzero. Thus every finite root is simple.
+
+The leading terms are $64q z^9+48(4r-p^2)z^8$. If $q=0$, the heights are opposite pairs and $4r != p^2$. The one root at infinity accounts for the square of page 52. Finite solutions give the relation $rho$ and then the unique scale and additive constant. For real data a conjugation-invariant relation can be rescaled to a real vector by uniqueness. Its inverse squares force the finite offset outside the interval. Page 53 counts all real solutions. #h(1fr) □
+
+In the complex normal form each class gives $18$ coefficient choices. The homogeneous cubic admits six projective permutations of its roots and three scalar lifts of each. Translation removes the two pure quadratic terms uniquely. The action on a fiber with distinct values is free, since a symmetry fixes all four points. Thus $9 dot 18=162$, in agreement with the classical Lyashko–Looijenga degree [H].
+
+#pagebreak()
+#tag[55   /   NORMALIZING THE SCALE]
+= Why the cubic extends across the origin
+Return to the analytic height germs of page 50. Up to finite ramification the real constructions on pages 52–53 give cubics over the field of convergent real Puiseux series. Indeed the sign equations are algebraic and determine isolated choices. The square requires no inversion. For algebraic branches one can remove repeated factors over the meromorphic field, avoid the discriminant on a punctured disk, and kill the finite monodromy by a power substitution. The monic root bound gives at most poles. Choose the branches real on the positive side. The same argument applies when normalizing the leading cubic by its three roots and a scalar cube root.
+
+In the complex coordinates of page 51 write
+$ F=(X^3+Y^3)/3+a X Y+b X+c Y+d. $
+The homogeneous part is fixed. Let $w=min(v(a),v(b)/2,v(c)/2)$ in units of $t$ and substitute $(X,Y)=t^w (U,V)$. Divide $F-d$ by $t^(3w)$. The new coefficients are integral and at least one is a unit. All critical coordinates of the scaled family are integral by finiteness.
+
+#band[*Scale lemma.* Put $r=min_(i<j) v(h_i-h_j)$, taking $v(0)=+infinity$. Then $w=r/3$. In particular the constructed normalized cubic is analytic after a finite power substitution and has the required central singularity.]
+
+*Proof.* It suffices to show that the limiting scaled cubic has at least two distinct critical values. Use $a,b,c$ temporarily for its coefficients. If $a=0$, independent square roots in $X^2=-b$, $Y^2=-c$ give the assertion. If $a != 0$, eliminate $Y=-(X^2+b)/a$. The remaining equation is
+$ W(X)=(X^2+b)^2+a^2(a X+c)=0. $
+The derivative of the substituted function is divisible by $W$. Thus at each root of multiplicity $m$ its difference from the value there vanishes through order $m$. If all values agreed the function would be constant modulo $W$. Yet its class in the critical algebra is $(a X Y+2b X+2c Y)/3$ up to a constant, contradicting the basis on page 51. This proves the lemma since the four points specialize with multiplicity. The original constant term also extends by evaluating at one critical point. #h(1fr) □
+
+#pagebreak()
+#tag[56   /   DESCENT RULE]
+= Computing the required ramification
+Fix one admissible list from page 50. All numbers below are orders in units of $t$. Put
+$ g_j=v(h_(j+1)-h_j), quad r=min_j g_j, quad d=r/3. $
+Break the labels into consecutive groups by cutting wherever $g_j=r$. These are the equal-value groups of the scaled limit. Start with extra contacts $c_(i j)=0$ for every pair and a list of required exponents containing $d$.
+
+== Only groups containing an extremum can collide
+Ignore singleton groups and groups containing only saddles. For a remaining group read from its extremum inward, reversing the labels at the upper end.
+
++ *Pair.* For a first gap of order $A$, set its extra contact to $(A-r)/3$. Require this exponent.
++ *Triple.* Let the gap orders in this order be $A,B$. Put
+  $ u=min(A,B), quad e=(u-r)/4, quad f=e+(A-u)/3. $
+  Set all three extra contacts to $e$ and change that of the first pair to $f$. Require $e,f$ for separate analytic sheets. For an analytic potential alone the same rule applies except when $B=+infinity$, in which case require only $2e$ from this group.
+
+#band[The least ramification is the least common multiple of the denominators of the required exponents. In particular both answers divide twelve. The contact of points $i,j$ is $d+c_(i j)$.]
+
+The denominator for the potential can be twelve already for gap orders $(2,2,1)$ and the first list on page 50. The base depth is $1/3$, and an additional depth $1/4$ is needed. For $(5,+infinity,3)$ and the same list the potential is analytic over the original base while its sheets need a square root. The two saddle heights in the triple are identical as analytic functions.
+
+We prove the rule on pages 57–58. If a potential exists after $t=tau^L$, the scale lemma gives $L d$ integral. Indeed in analytic normal form $L w$ is half-integral, whereas $3L w=L r$ is integral. Thus we may carry out the scaling over the very base on which we are testing existence.
+
+#pagebreak()
+#tag[57   /   WHICH POINTS MEET]
+= The local collision types
+Work in the scaled cubic of page 55. Distinct limiting points give independent local critical algebras. Every limiting point is real, being a limit of real points, and the local multiplicity equals the number approaching it. This follows by the finite free decomposition near disjoint points, or by conservation of local intersection multiplicity.
+
+Two points approaching the same point must have the same limiting value. A group of saddles cannot contain a collision. At any such limiting critical point all colliding determinants would be negative and tend to zero. The sum of their reciprocals in that neighborhood stays bounded by the local residue pairing, a contradiction.
+
+== A group containing an extremum
+Let $p$ be the limit of its extremum. The Hessian there is semidefinite. If a different point $q$ had the same limiting critical value, the cubic along $p q$ would be constant. Indeed its derivative has both endpoints as roots and zero integral. Thus $q-p$ is a kernel direction by semidefiniteness.
+
+The Hessian cannot have rank zero. The Taylor expansion would then be a homogeneous cubic plus a constant, with no second critical point. In rank one use coordinates $(x,y)$ with the line as $y=0$. After subtracting the constant the function has the form
+$ lambda y^2/2 + a x^2 y+b x y^2+c y^3. $
+Here $a != 0$, since otherwise the line would be critical. On the line the $y$-partial is $a x^2$. It cannot vanish at a second point. This proves that the entire group meets at $p$.
+
+A proper collision is therefore of size two or three and has Hessian corank one. Remove the nonsingular square and use the univariate normal form with derivative monic up to sign, of degree equal to the local length, with the next-to-leading coefficient zero. This follows by rescaling the leading univariate term by an analytic root of a unit and applying the flow argument on page 33 of the foundation paper to the classes $1,x,dots,x^(m-1)$ at length $m$. On a real split fiber the critical points in a triple alternate in index, with the extremum in the middle. The two outer points are the two saddles.
+
+#pagebreak()
+#tag[58   /   PROOF OF DESCENT]
+= Lifting the separate collisions together
+For a pair of univariate roots at distance $l$ the absolute height gap is $l^3/6$. For a triple let $l<=m$ be the adjacent distances, one on each side of the middle extremum. Integrating the monic cubic derivative gives the two absolute differences from the middle height
+$ l^3(l+2m)/12, quad m^3(m+2l)/12. $
+They have scaled orders $A-r$ and $u-r$ on page 56. This proves the asserted contacts. A coordinate change with invertible state derivative preserves the order of a point difference, since both it and its inverse preserve coordinate congruences.
+
+== Necessity and sufficiency locally
+Distinct critical heights label the points inside a cluster. If the potential is analytic, each uniquely labelled point is analytic by trivial monodromy and boundedness. Conversely the ratio of the two displayed gaps is $z^3(z+2)/(1+2z)$, $z=l/m$. It has positive derivative for $z>0$ and is a cube times a positive unit at zero. Invert it, then extract the fourth root for $m$. These operations give analytic distances when the specified orders are integral, by taking analytic roots of the remaining positive units. Center the roots to sum zero, integrate the derivative with the required sign and prescribe the additive term. The pair case is immediate.
+
+For a permanent tie of the two outer heights the distances agree. The centered roots are $-m,0,m$. The derivative is $plus.minus x(x^2-m^2)$, so the potential needs exactly $m^2$ analytic. Individual roots need $m$ analytic. This gives the two different tests.
+
+== A single cubic realizes the local lifts
+Vary the four coefficients of $1,x,y,Q$ near the scaled limiting real cubic. The map to all local normal-form parameters, including constants, is analytic by the same flow argument. Its derivative is restriction of these four functions to the direct sum of the local critical algebras, expressed in the chosen bases. Differentiation kills the infinitesimal coordinate changes there. This derivative is invertible by page 51 and the Chinese remainder theorem. Apply local analytic inversion, choosing the original side and order of the Puiseux lifts. Undoing the scaling preserves analyticity since the cubic part is fixed and lower terms gain nonnegative powers. This proves the rule.
+
+#pagebreak()
+#tag[59   /   THE EVALUATION TABLE]
+= Which classes can the scalars tell apart?
+Two solutions of the same class are analytically equivalent over any common base of existence. Normalize both by page 51. Their affine match on a Puiseux extension follows from pages 52–53, with equal saddle labels permuted if necessary. Its linear part matches fixed homogeneous cubics. There are only finitely many such maps, so it is constant. Its translation extends analytically on the original common base, since it matches the means of the critical coordinates, which are traces divided by four. This proves uniqueness over the base.
+
+#band[For $S$ among the four labels, $m=abs(S)$, let $b=(0,0,1,2,4)$ indexed from zero. Then
+$ delta(S)=b_m d+sum_(i<j, i comma j in S) c_(i j). $
+The Hessian order at $i$ is $2d+sum_(j!=i)c_(i j)$. Thus every ordinary and centered restriction reading follows from the descent rule.]
+
+*Proof.* In scaled coordinates split the limiting groups into local factors. The local orders of the colliding factors are univariate, so the Vandermonde formula gives the sum of extra contacts, and differentiation gives the incident sum at a point. Undoing the scaling multiplies the four evaluation rows of the basis on page 51 by powers with exponents $0,d,d,2d$. It adds $4d$ to the full colength and $2d$ to each Hessian determinant order. Pairs use the order of the coordinate difference. Triples follow by deleting the complementary point and subtracting its Hessian order, by the conductor formula on page 19 of the foundation paper. #h(1fr) □
+
+For distinct germs, after a common splitting the number of different scalar tables is one plus the number of outer gap orders strictly greater than $r$. Indeed an extra contact at an end occurs exactly when that end is an extremum and its gap has higher order. If only one end has higher order, only that choice is detected. If both do, the two groups are disjoint and the three possibilities separate.
+
+On the negative side of a split analytic base, reverse the determinant sign exactly at the sheets with odd integral Hessian order in that base. The positive determinants indicate extrema. The ordering of actual heights distinguishes minimum from maximum by the segment argument. Restore the known extra quadratic inertia last.
+
+#pagebreak()
+#tag[60   /   STATISTICAL REALIZATION]
+= All three classes in the same model
+The inverse just proved is intrinsic to a critical point with two residual variables and Milnor number four. It has an exact statistical realization in the ten-variance model on page 22.
+
+#band[Every admissible class for the given parameter disk occurs in that fixed model with strictly positive analytic samples, up to the additional positive scale square and a common additive parameter function. With sample normalization released one may match all four numerical values exactly, including the common term.]
+
+*Proof.* Take the normal cubic on page 51. First make its coefficients small by a fixed linear contraction of the state coordinates. This preserves all values. Use the ten-node jet criterion to give the profile this very cubic as its central jet. The higher terms can be removed analytically by page 51. Weight derivatives on the mass-one hyperplane span the nonconstant jets through degree three by page 18. Together with one they therefore span the central critical algebra, which has no terms beyond degree two in its maximal-ideal filtration.
+
+Apply the unfolding argument on page 21 to the given family, using this central coordinate change. There is no need to rescale the objective because we contracted the state coordinates at the start. This gives strictly positive weights and the desired family up to an additive term and the scale square. Multiplying every sample by $exp(b(t))$ adds $b(t)$ to the profiled negative log likelihood on page 18, so one can choose the missing common term. #h(1fr) □
+
+== What has been classified
+The three classes refer to right equivalence of local shape potentials over a fixed base. Different sample paths can realize the same class. The construction uses no external placement rules. The integral order and the restrictions on page 59 describe the corresponding observations. A given sample path still has to satisfy the hypotheses on page 50 for this inverse to apply.
+
+[G] V. A. Vassiliev, #link("https://journalofsing.org/volume27/vassiliev.pdf#page=5")[*Complements of caustics of real function singularities*], §§2.2–2.3 for the real Morse counts of the two even $D$ types.
+
+[H] C. Hertling, #link("https://indico.sissa.it/event/41/contributions/712/attachments/295/385/Hertling-Dubrovin-2021.pdf#page=19")[*The universal unfolding is an atlas of Stokes data for the simple and the simple elliptic singularities*], slide 19, for the classical covering degree. The calculation on page 54 is an explicit inverse in affine classes.
+
+#pagebreak()
+#tag[61   /   THE SAME STATIONARY ORDER]
+= Three orders, one space of heights
+Assume the four heights differ first in degree three. Write them up to a common term as $t^3 q_i+O(t^4)$ with $q_1<q_2<q_3<q_4$. Suppose $q_2-q_1 != q_4-q_3$. These conditions hold, for example, for $q=(0,1,3,7)$. The three answers are already analytic without ramification. Let $O$ be the real analytic base ring.
+
+#band[*A common differential kernel.* The three distinct labelled critical orders in $O^4$ share the same stationary height order of Theorem O,
+$ P=O bold(1)+t^3 O q+t^4 O^4. $
+Their absolute alternating counts are two, two and zero. Thus even the entire algebra $P$ and the marked height vector, together with the ordinary and centered scalar hierarchies of the critical order, do not suffice.]
+
+*Proof.* After scaling, the limiting points are all distinct. Page 53 gives three nonparallel configurations whose relations $rho$ are different even up to scaling. In each case write $H=rho^⊥$. The original order is exactly $O bold(1)+t H+t^2 O^4$ as on page 23, using $H$ over the residue field. It is therefore the same order as the one obtained by keeping the directions fixed. The stationary order is intrinsic, so compute it on these four straight lines.
+
+Take Taylor terms in total degree in the two state variables and $t$. On inserting the four fixed directions multiplied by $t$, each homogeneous term gives a polynomial on the directions stationary at all four, of degree at most that total degree. Up through degree two such a polynomial is constant, since its affine derivatives vanish at four points spanning the plane. In degree three the only possibilities modulo constants are multiples of the cubic on page 52. Conversely that cubic lifts by homogenization. All orders at least four are available by the bound on page 43 of the foundation paper, since the ordinary conductors are two and the largest Jacobian Smith exponent is one. This proves the claim. #h(1fr) □
+
+The three pairwise distances are equal at every placement and scale, since any two distinct hyperplanes span the entire first-order space. The midpoint formula and the noise tolerance on page 49 apply to every pair.
+
+#pagebreak()
+#tag[62   /   READING THE INVERSE]
+= Four worked patterns
+Write a class by its set of extremum labels, $1$ for the minimum, $4$ for the maximum and $14$ for both. In the table, $L$ is the least ramification for the potential, $L'$ that for the individual points, and $delta$ uses the original units. A dash in the gaps denotes an identical pair of height germs.
+
+#table(columns: (24%, 15%, 16%, 14%, 31%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Gap orders], [Class], [$(L,L')$], [$delta$], [Extra contacts],
+ [$(3,3,3)$], [all], [$(1,1)$], [4], [none],
+ [$(6,3,6)$], [1], [$(1,1)$], [5], [$c_(12)=1$],
+ [$(6,3,6)$], [4], [$(1,1)$], [5], [$c_(34)=1$],
+ [$(6,3,6)$], [14], [$(1,1)$], [6], [both of these],
+ [$(2,2,1)$], [1, 14], [$(12,12)$], [$25/12$], [$1/4$ within $123$],
+ [$(2,2,1)$], [4], [$(3,3)$], [$4/3$], [none],
+ [$(5,"–",3)$], [1, 14], [$(1,2)$], [$11/2$], [$1/2$ within $123$],
+ [$(5,"–",3)$], [4], [$(1,1)$], [4], [none])
+
+In the second pattern the first two classes have the same full colength, yet pairs distinguish them. In the last pattern the two equal saddle heights cannot label the points individually. An analytic potential with those values can have nonreal points on the opposite side. The separate sheet test records this distinction.
+
+== Reproducible checks
+The script #text(font: "DejaVu Sans Mono", size: 9pt)[four_heights.py] evaluates the rules, returns every projected colength and forms the inverse polynomial. Its companion #text(font: "DejaVu Sans Mono", size: 9pt)[check_four_heights.py] checks the affine cubic identities symbolically and counts roots by exact arithmetic for $125$ height quadruples. It also checks parameter reversal on $3000$ classes from ordered gap exponents between one and ten.
+
+For a separate test the script constructs $204$ rational families from the slopes of the three other critical points seen from a fourth. It computes the gradient, Jacobian and the entire colength table from coordinates. These checks use no numerical tolerance. The existence and classification for general analytic germs use the proofs on pages 51–59.

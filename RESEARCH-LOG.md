@@ -66,3 +66,11 @@ The [updated verification](invariants/checks/README.md) covers all 560 selected 
 The conductor itself becomes invisible to all indices at rank five and higher. The rank-four counterexample has four real sheets with distinct critical values and exchanges the minimum and maximum. The proof uses the symmetric residue pairing to show that a conductor change acts nilpotently on the central equations. The final real criterion keeps only the determinant factors that change a requested index. It presupposes the mark generates. The product theorem is conditional on knowing the factor labels and the real root orders.
 
 [Exact checks](foundation/check_heights.py) compare 64 univariate conductors with independent Hermite interpolation through jet degree three, compute column deletions on multivariate cones up to 16 sheets, and compare the mixed Smith calculation with eight Sturm counts. These tests are separate from the Lean material on the metric.
+
+### The four-value inverse at a real D4 point
+
+The [four-point calculation](applications/statistics/indices.pdf#page=50) identifies the affine relation from a reciprocal-square equation. The affine inverse over the complex numbers is projective of degree nine. The count after choosing cubic coordinates agrees with the classical degree 162 of the Lyashko–Looijenga covering. The possible Morse counts are classical. Here the additional questions concern prescribed analytic heights, the least ramification, exact orders and statistical realization.
+
+The [descent test](applications/statistics/indices.pdf#page=56) permits identical saddle heights. It separates the analytic potential from its individual sheets. When all three consecutive gaps have order three, the ordinary and centered scalar tables coincide across the three real answers. Even the entire stationary height order coincides when the leading heights are distinct and the outside gaps differ.
+
+The [independent check](invariants/lab/check_four_heights.py) covers the symbolic cubic identities, 125 ninth-degree inverse fibers, 3,000 classes under parameter reversal, and all projected minors of 204 rational families. The proofs for arbitrary analytic arcs and the statistical realization are written arguments. This calculation assumes an isolated four-point collision of corank two with all four points simple and real on the specified side.

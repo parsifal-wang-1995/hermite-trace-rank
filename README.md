@@ -26,6 +26,12 @@ The first ambiguity occurs on three sheets. The families with roots `(0,t,2t)` a
 
 The [same-height example](applications/statistics/indices.pdf#page=47) explains why a joint comparison matters. Two positive sample paths in one model have exactly the same four distinct critical values and the same separate scalar tables. On one side of the collision the lowest stationary point is a strict local minimum for one path and a saddle for the other.
 
+## The four-value inverse
+
+[Four real critical values of a $D_4$ family](applications/statistics/indices.pdf#page=50) give three real classes after finite ramification when the values are generically distinct. The possible index lists in increasing height order are $(0,1,1,1)$, $(1,1,1,2)$ and $(0,1,1,2)$ after removal of the nonsingular quadratic part. A [degree-nine equation](applications/statistics/indices.pdf#page=54) gives the affine configurations. The [descent rule](applications/statistics/indices.pdf#page=56) computes the least ramification and every projected colength from consecutive gap orders, also allowing permanent ties.
+
+[One fixed ten-variance model](applications/statistics/indices.pdf#page=60) realizes all these local classes. The three can even have the same entire order of stationary heights as well as the same scalar tables. The [calculator](invariants/lab/four_heights.py) implements the inverse and the [examples](applications/statistics/indices.pdf#page=62) show how it distinguishes ramification of the potential from ramification of its points.
+
 ## From heights to Morse indices
 
 The [relative differential kernel](foundation/evaluation.pdf#page=40) gives all value vectors of functions stationary on a specified complete intersection. A [determinant test](foundation/evaluation.pdf#page=44) selects precisely the functions with that gradient ideal. Smith reduction then gives a symmetric form on each exponent block and recovers every labelled real Morse index.
@@ -69,6 +75,8 @@ python3 -B invariants/lab/anchored_indices.py
 python3 -B invariants/lab/morse_separation.py
 python3 -B invariants/lab/covariance_jets.py
 python3 -B invariants/lab/marked_critical.py
+python3 -B invariants/lab/four_heights.py
+python3 -B invariants/lab/check_four_heights.py
 python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
 python3 -B invariants/lab/quartic_design.py
