@@ -27,7 +27,7 @@ Four is sharp for the labelled indices with these marking conventions. Without a
 For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9. Both tests detect rectangles in a sign cube. For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch.
 
 == From the evaluation action to statistical questions
-#table(columns: (16%, 84%), stroke: none, inset: 2.05pt,
+#table(columns: (16%, 84%), stroke: none, inset: 1.75pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<readings>)[2–16]], [Recovering real indices by projected colengths and the Hessian.],
  [#link(<realization>)[17–27]], [Realization within fixed bounds, with unfoldings and a scale square.],
@@ -52,7 +52,8 @@ For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale 
  [#link(<esix>)[230–232]], [Four labels for arbitrary real height germs at $E_6$.],
  [#link(<coefficients>)[233–249]], [Numerical probes at the first weighted separation.],
  [#link(<exceptional-full>)[250–272]], [All exceptional arcs. Four labels for indices, five for the class.],
- [#link(<simple>)[273–279]], [Sharp cutoffs for all real simple types with and without the real form.])
+ [#link(<simple>)[273–279]], [Sharp cutoffs for all real simple types with and without the real form.],
+ [#link(<quartic-inverse>)[280–296]], [The first continuous quartic family and its sharp inverse.])
 
 For the general real inverse start with the last entry. The common input is the evaluation action in *Evaluation actions on finite fibers*.
 
@@ -3749,7 +3750,7 @@ Only individual scalar tables have been kept. The integral actions in the common
 #tag[199   /   THE MISSING REAL TEST]
 = Three labels recover the full inverse
 Assume the scaled family of page 196, with $n>=5$ and distinct given heights. On a triple $i,j,k$ ask whether the ordinary reading at one fixed scale and interior placement stays unchanged on adjoining
-$ t^2(e_i+z e_j) quad "for some real" z>0. $
+$ t^2 (e_i+z e_j) quad "for some real" z>0. $
 This is the same open cone test as on page~28 of the foundation paper, now at the first nonconstant layer.
 
 #band[The answer is yes if and only if $k$ does *not* lie between $i$ and $j$ in position order. These binary answers and the heights recover the sign, every labelled index, and the real right class. Three labels are necessary for these extra tests, even given the entire separate scalar data of page 192.]
@@ -3760,7 +3761,7 @@ The equivalence follows on page~143 of the foundation paper. The first two label
 In the correct orientation there are consecutive descents and no consecutive ascents. Reversal interchanges these properties. The unique longer descending run consists of the pole edge and its immediate neighbors where present. For three descending edges take the middle one. For two take the edge at the end of the whole list. Page 193 then gives the indices and page 194 gives the coefficients. On a pair the projected order always consists of the two entries congruent modulo $t^2$, so even arbitrary extra membership tests confined to ordinary pairs cannot separate the examples on page 198.
 
 == Cost for full reconstruction
-The procedure uses at most $n log_2 n+O(n)$ binary tests. The leading constant is sharp. For a fixed allowed $p$ the comparisons on page 193 give a partial order of height at most four, since the longest monotone run has at most three edges. Group positions by longest increasing chain ending there. Assign successive height ranges to these groups, permuting inside each one. This gives at least $n! slash 4^n$ assignments by the multinomial theorem. On page 198 all other supplied observations agree. Distinguishing their classes costs at least $log_2(n!)-2n$ binary answers.
+The procedure uses at most $n log_2 n+O(n)$ binary tests. The leading constant is sharp. For a fixed allowed $p$ the comparisons on page 193 give a partial order of height at most four, since the longest monotone run has at most three edges. Group positions by longest increasing chain ending there. Assign successive height ranges to these groups, permuting inside each one. This gives at least $n! slash 4^n$ assignments by the multinomial theorem. On page 198 all other supplied observations agree. Distinguishing their classes costs at least $log_2 (n!)-2n$ binary answers.
 
 #pagebreak()
 #tag[200   /   COUNTING LABELLED INDEX LISTS]
@@ -3822,7 +3823,7 @@ Here are the six $u_i$ on each row, rounded to five decimal places.
 
 == The certificate
 The script #raw("invariants/lab/d_inverse.py") solves for the lower coefficients of $P$, $beta$ and the $u_i$. For the height $v_i$ assigned at position $i$ use both equations
-$ u_i(P(u_i)-v_i)-beta=0, quad u_i^2 P'(u_i)+beta=0. $
+$ u_i (P(u_i)-v_i)-beta=0, quad u_i^2 P'(u_i)+beta=0. $
 Numerical continuation proposes the centers. The script then uses rational boxes of radius $10^(-40)$ and encloses the exponential constants by a Taylor sum through degree 140 with a geometric tail. For a rational approximate inverse of the derivative, the residual after multiplication is below $10^(-63)$ in maximum norm. The corresponding fixed point map has derivative norm below $10^(-35)$ throughout each box. This certifies existence, the root ordering, the sign of $beta$ and both Hessian signs.
 
 == Independent counting checks
@@ -4102,7 +4103,7 @@ On $B union {a}$ the three inner deletion costs are $N+1$ and the exterior delet
 
 == A seven-sheet example
 For $N=4$ the heights in position order for $t>0$ are
-$ t^6(3t^6,2t^6,t^6,-5,-1,-6,-2). $
+$ t^6 (3t^6,2t^6,t^6,-5,-1,-6,-2). $
 The numbers of minima, saddles and residual maxima are $(2,4,1)$ and $(0,4,3)$. The heights distinguish all seven sheets on either side. The ordinary order on all three inner labels is constant modulo $t^4$ and contains every multiple of $t^4$. The four-label comparison uses order four on the inner entry and order one on the exterior one.
 
 Thus the support size of an appended row and the number of labels retained in the projection play different roles. The final row has only two nonzero entries.
@@ -4284,7 +4285,7 @@ There are exactly three classes. Each label has the same critical height across 
 
 #band[In $S={1,2,3,5}$ compare labels 1 and 3. A positive answer gives chart 643. Otherwise the index list is known. For the class, compare 1 and 2 in $S={1,2,4,7}$. A positive answer now gives 1775 and a negative one gives 1507.]
 
-For both tests the fourth weight is six. The row adjoined on the chosen set is $t^5(e_i+z e_j)$ with $z>0$. All orders here use the parameter in the displayed height model, before any optional extension.
+For both tests the fourth weight is six. The row adjoined on the chosen set is $t^5 (e_i+z e_j)$ with $z>0$. All orders here use the parameter in the displayed height model, before any optional extension.
 
 == Reproducing the calculation
 Run #raw("python3 -B invariants/lab/exceptional_heights.py") at the repository root. The optional argument #raw("--csv charts.csv") exports the verified order, triangle signs and index list of every chart. The triangle signs are in lexicographic order of increasing triples relative to the first one. With #raw("8 --chart 643") the script instead encloses the parameters and the sixteen state coordinates at the stated height center, using a second contraction of radius $2^(-150)$. Chart numbers start at one in each type and refer to the order of the corresponding lines in the compressed file.
@@ -4448,7 +4449,7 @@ At least one difference is nonzero by page 221. Take $s$ integral by ramificatio
 
 This gives an analytic arc in the polynomial family on page 220. Indeed its heights stay bounded, so properness on page 221 bounds the coefficients, which were Laurent series. Its points stay bounded by the elimination polynomial and $X^2=-A(Y)$. Call the limiting polynomial $F$.
 
-Two labels belong to the same limiting position precisely when $H_i(0)=H_j(0)$ and $delta(i j)>s v$. The second condition says that the limiting $Y$ coordinates coincide. Two distinct critical points above the same $Y$ must have opposite nonzero $X$ and different values. This proves the rule. Each cluster size is the local length by flatness.
+Two labels belong to the same limiting position precisely when $H_i (0)=H_j (0)$ and $delta(i j)>s v$. The second condition says that the limiting $Y$ coordinates coincide. Two distinct critical points above the same $Y$ must have opposite nonzero $X$ and different values. This proves the rule. Each cluster size is the local length by flatness.
 
 == A correction for the contacts
 For a pair in different clusters set $c_(i j)=0$. Within a cluster of size two use $c_(i j)=nu(H_i-H_j)/3$. Within one of size at least three use $c_(i j)=delta(i j)-s v$. Put $c(S)=sum_({i,j} subset.eq S)c_(i j)$. With $w_j$ the ordered monomial weights on page 220 the criterion is
@@ -4472,14 +4473,14 @@ Assume the test succeeds from now on. For $m>=3$ even the order of the scaled $Y
 #pagebreak()
 #tag[236   /   MINORS WITH REPEATED POSITIONS]
 = The leading determinants
-Take the ordered monomials of page 220. For $j$ labels $S$ write $M_j(S)$ for the first $j$ monomials evaluated on the *scaled* sheets, with labels as columns in a specified order. Define
-$ r_j(S)=[t^(c(S))] det M_j(S). $
+Take the ordered monomials of page 220. For $j$ labels $S$ write $M_j (S)$ for the first $j$ monomials evaluated on the *scaled* sheets, with labels as columns in a specified order. Define
+$ r_j (S)=[t^(c(S))] det M_j (S). $
 
 In each cluster write the two coordinates of its scaled points as analytic functions of the local variable on page 235 and of the parameter. This uses the analytic critical graph. Replace repeated columns of the cluster by successive divided differences in that variable, starting at order zero. The determinant loses the Vandermonde product within the cluster, of valuation exactly its contribution to $c(S)$. The resulting columns tend to the successive Taylor coefficients of the evaluated functions. This follows for powers by polynomial division, or for analytic functions by Cauchy integration on a fixed small circle.
 
 #band[For every $j$-set one has
 $ delta(S)>=s sum_(l<=j)w_l+c(S), $
-with equality precisely when $r_j(S)!=0$.]
+with equality precisely when $r_j (S)!=0$.]
 
 Indeed every other minor has the same contact lower bound after the row factors are removed. Its total row weight is strictly higher. This proves the claim, allowing arbitrary coincidences and vanishing minors.
 
@@ -4487,7 +4488,7 @@ Indeed every other minor has the same contact lower bound after the row factors 
 Let $S=J i,T=J k$ give equality with $abs(J)=j-1$. Use the same order on $J$ in the two determinants, then append the distinguished column. Since $c$ is a sum of nonnegative pair contributions,
 $ gamma_J>=s(w_(j+1)-w_j)+c_(i k)>0. $
 Here $j<n$. The coefficient in the test on $J i k$ with $i$ first and $k$ second is
-$ r_j(T) slash r_j(S). $
+$ r_j (T) slash r_j (S). $
 To see this take the first $j$ original rows and expand their determinant on $J$ and a variable last label along that column. Divide by $t^(delta(J))$. This is an integral combination of rows, zero on $J$, attaining both coordinate minima of page~146 of the foundation paper. Their normalized ratio is the stated one, hence also the coefficient by page~151 there.
 
 #pagebreak()
@@ -4501,7 +4502,7 @@ The $r_3$ on distinct centers are affine area determinants in coordinates $(Y,X)
 $ Y mapsto d Y+e, quad X mapsto a X+b Y+c, quad a d!=0. $]
 
 For an internal pair $i,j$ at a center $P$ and a label at another center $Q$, the determinant in that order is
-$ r_3(i,j,k)=theta_Y (X_Q-X_P)-theta_X (Y_Q-Y_P), $
+$ r_3 (i,j,k)=theta_Y (X_Q-X_P)-theta_X (Y_Q-Y_P), $
 where $theta=[t^(c_(i j))]((Y_j,X_j)-(Y_i,X_i))$. In the spanning case every nonzero determinant of this form can be compared with a base triangle containing $i,k$. With $theta_Y$ known, any $Q$ at a different $Y$ recovers $theta_X$, including when the determinant vanishes.
 
 If the centers are collinear, their $Y$ coordinates are pairwise distinct. Nonzero determinants for a given internal pair are connected by changing the outside label. For pairs at different centers compare $i,j,k$ and $i,k,l$ with $k,l$ the second pair. This puts all nonzero transverse components in common units. If none occur, the tangent lines are already known. This proves the assertion in every case.
@@ -4510,9 +4511,9 @@ If the centers are collinear, their $Y$ coordinates are pairwise distinct. Nonze
 #tag[238   /   ONE MORE COEFFICIENT]
 = Reading the quadratic term of a graph
 At a cluster of size at least three write the scaled critical graph for $F_X=0$ locally as
-$ X=X_P+q_1(Y-Y_P)+q_2(Y-Y_P)^2+dots. $
+$ X=X_P+q_1 (Y-Y_P)+q_2 (Y-Y_P)^2+dots. $
 The first coefficient specifies the tangent on page 237. For three labels at that center the confluent determinant on page 236 is
-$ r_3(i,j,k)=q_2 product_(alpha<beta) [t^(c_(alpha beta))](Y_beta-Y_alpha), $
+$ r_3 (i,j,k)=q_2 product_(alpha<beta) [t^(c_(alpha beta))](Y_beta-Y_alpha), $
 in the order of those labels. The product is nonzero. If one other center lies off the tangent, the triple can be compared with a triple using that center and the first two labels. This recovers $q_2$ in the same affine coordinates. A zero is detected by the colength test alone.
 
 #band[In particular two possible first polynomials can be compared in coordinates with identical positions, tangent lines and, wherever this argument applies, second coefficients.]
@@ -4567,7 +4568,7 @@ We justify the comparison used on page 239. Suppose a cluster of length at least
 $ F=k z^3/3+L(Y)z^2+U(Y)z+R(Y), $
 where $L$ is affine, $L(0)!=0$, and $deg U<=3$. We have $U=O(Y^2)$ by tangency. The critical graph has $z=O(Y^2)$, so the restriction $R$ is constant through degree three. Also $R'$ vanishes at every other center. It cannot be identically zero since some first heights differ.
 
-This excludes $E_6,E_7$ by $deg R<=4$. At $E_8$ there are just two positions. Take the second at one, so $R'$ is a nonzero multiple of $Y^3(Y-1)$. Now $U$ is a multiple of $Y^2(Y-1)$, necessarily nonzero since the quartic of $R$ must cancel on the critical graph. Rescale the polynomial and $z$ to make both multiples one.
+This excludes $E_6,E_7$ by $deg R<=4$. At $E_8$ there are just two positions. Take the second at one, so $R'$ is a nonzero multiple of $Y^3 (Y-1)$. Now $U$ is a multiple of $Y^2 (Y-1)$, necessarily nonzero since the quartic of $R$ must cancel on the critical graph. Rescale the polynomial and $z$ to make both multiples one.
 
 #band[If both lengths are at least two, this configuration is impossible.]
 
@@ -4602,8 +4603,8 @@ Indeed $U$ and the truncation $Q$ determine $F$ up to an additive constant, the 
 For $E_8$ with $m=6$ rescale the coordinate $z$ on page 242 by $f slash e$, so that $e=f=3$. Denote the new $d$ by $k$. Then
 $ U=1+2k z+(k^2+6)z^2+6(k+1)z^3, $
 and $Q$ is the quartic truncation of $sqrt(U)U'$. The elimination polynomial in these coordinates is
-$ Q^2-U(U')^2=z^6 R_2(z), $
-$ R_2(z)=&2025(k+2)^2 z^2+216(k^3+3k^2+8k+21) z \
+$ Q^2-U(U')^2=z^6 R_2 (z), $
+$ R_2 (z)=&2025(k+2)^2 z^2+216(k^3+3k^2+8k+21) z \
  &+252 k(k+3). $
 Here $k!=-2$ by the nonzero quartic coefficient. Page 241 and its proof show that a center off the tangent is available. With three centers the bound on $deg R'$ there already gives this. Thus page 238 applies.
 
@@ -4693,7 +4694,7 @@ Assume two distinct first $Y$ coordinates occur and every local length is at mos
 Choose scales for the nonzero $r_2$ and $r_3$ separately. Use single exchanges starting from a minor with at least two different centers. Within a multiple cluster, internal edges with a nonzero tangent component can be changed one endpoint at a time. This gives the links between different internal pairs in the collinear argument on page 237. At least one nonzero area involving two centers exists. Otherwise all centers and all tangents are on one line, excluded by the line argument on page 240, including its horizontal double-line case.
 
 Using one representative per center, take $i,j$ at different $Y$. Set $Y_i=X_i=X_j=0$. For the other coordinates use
-$ Y_k=r_2(i,k), quad X_k=r_3(i,j,k) slash Y_j. $
+$ Y_k=r_2 (i,k), quad X_k=r_3 (i,j,k) slash Y_j. $
 These choices are compatible because the scaling of the $X$ row remains free after fixing the units of $Y$. Form a parametrized polynomial graph $b(z)$ at each cluster of length $m$, with Taylor terms through degree $l=floor(m/2)$. Use the position alone at a simple point, the tangent at length two or three and also the quadratic term at four or five. At a horizontal length-two point use $X$ as parameter.
 
 #band[For the unknown polynomial $L$ of weight at most $D$, impose
@@ -4712,9 +4713,9 @@ $ -11,-7,-2,7,13. $
 Use labels 1 through 5 in that order. The second cluster has $X$ tending to negative one and $Y slash t=-7,7$ on labels 6 and 7. On the original disk the full colength is $28+10+1=39$ by page 234. The indices in this label order are $1,0,1,0,1,1,2$, by the two Hessian entries on $Y=plus.minus 7t$ and the negative determinant on $X=1$.
 
 For the distinguished pair $4,6$ consider $J={1,2,3}$ and $K={5,7}$. With the determinant orientations of page 236 the coefficient on $J$ is
-$ frac(r_4(1,2,3,6),r_4(1,2,3,4))=frac(4,18 dot 14 dot 9)=1/567. $
+$ frac(r_4 (1,2,3,6),r_4 (1,2,3,4))=frac(4,18 dot 14 dot 9)=1/567. $
 Indeed the cubic graph coefficient is $-1/2$ and the $X$ gap is $-2$. The complementary coefficient is
-$ frac(r_3(5,7,6),r_3(5,7,4))=7/3. $
+$ frac(r_3 (5,7,6),r_3 (5,7,4))=7/3. $
 Its positive sign and the opposite index parities determine the first sign. Three of the labels have the identical height $-2/3$ in scaled units.
 
 == Reproduction
@@ -4842,7 +4843,7 @@ A local right equivalence need not extend to the original exceptional germ. Even
 = The index list and the local symmetry
 Restrict the scaled order $B$ to the four labels. On any triple the three rows $1,hat(Y),hat(X)$ are a basis of the projected scaled order. Indeed in the special local algebra the kernel of a triple projection has dimension one, hence is the socle, the square of the maximal ideal by page 51. Reduction gives the claim.
 
-Thus for a triple $T$ the original colength is $a+b+delta_B(T)$. On the four-set and on pairs the corresponding lower bounds add $3a+b$ and $a$ to the scaled colengths. In particular a complementary test with a common pair has conditional difference at least $2a-b$ plus the scaled one. The ratio of the leading triple minors is measured by the original four-label test and gives the same sign as the scaled test by cofactor expansion. By the trace dual identity with empty complementary set, this gives every relative Hessian determinant sign inside the cluster.
+Thus for a triple $T$ the original colength is $a+b+delta_B (T)$. On the four-set and on pairs the corresponding lower bounds add $3a+b$ and $a$ to the scaled colengths. In particular a complementary test with a common pair has conditional difference at least $2a-b$ plus the scaled one. The ratio of the leading triple minors is measured by the original four-label test and gives the same sign as the scaled test by cofactor expansion. By the trace dual identity with empty complementary set, this gives every relative Hessian determinant sign inside the cluster.
 
 The three lists on page 50 are distinct under relative parity. Hence all indices are recovered even with ties. Weight scalings on the positive side and the state changes preserve these indices.
 
@@ -4922,7 +4923,7 @@ by $2T<=C+4w_4$ and $w_4<=C<=D$.
 
 == A divided difference rule
 In the selected set of size $j=3$ or 4 all lower divided differences of $V$ vanish at the center. Denote the divided difference on this whole set by brackets. For any analytic function $f(U,V,t)$ we have
-#band[$ f[1,dots,j]=(f_V(0)+o(1)) W + [U^(j-1)] f(U,0,0)+o(1). $]
+#band[$ f[1,dots,j]=(f_V (0)+o(1)) W + [U^(j-1)] f(U,0,0)+o(1). $]
 Here $o(1)$ means positive order. To see this, interpolate $V$ by a polynomial $p$ on the first $j-1$ nodes. Its coefficients vanish at zero by Newton interpolation. Apply ordinary analytic divided differences to $f(U,p(U),t)$. The change at the last node is a first derivative factor times $V_j-p(U_j)$, which equals $W$ times the product of the differences from the preceding nodes. Division gives the formula. On any proper subset just use the Taylor coefficients of $f(U,0,0)$ on reduction.
 
 #pagebreak()
@@ -5028,7 +5029,7 @@ In the last statement coefficients in $QQ[[t]]$ are allowed, with no bound on su
 
 == The internal choice
 Use the cubic family
-$ C_q(U,V)=U^3/3-U V^2+q V^2-U, quad q=plus.minus sqrt(3). $
+$ C_q (U,V)=U^3/3-U V^2+q V^2-U, quad q=plus.minus sqrt(3). $
 In the indicated order its critical points and values are
 #table(columns:(13%,27%,20%,20%,20%),stroke:none,inset:5pt,
  fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
@@ -5055,8 +5056,8 @@ Use the following choices. Constant translations of $Y$ remove the next coeffici
  [$E_8$],[$1/100$],[3],[1],[$(-4,-3),(-2,-1.5),$ $(-1.5,-1),(0,1)$])
 
 The origin has type $D_4$ with cubic as on page 267. The remaining positions satisfy
-$ S(Y)=Y^2(D+E Y)^2+(B Y-1)(2-3B Y)^2=0, $
-$ X=Y^2(D+E Y) slash (2-3B Y). $
+$ S(Y)=Y^2 (D+E Y)^2+(B Y-1)(2-3B Y)^2=0, $
+$ X=Y^2 (D+E Y) slash (2-3B Y). $
 They are simple, real, nonzero in both coordinates and have distinct projections. Use the sign changes at the indicated endpoints in rank eight. At rank seven,
 $ S=(9Y-8)(16Y^2-23Y+8)/16. $
 
@@ -5224,11 +5225,11 @@ One explicit choice is $v_j=M^(2j)$ with the last multiplied by three, for a suf
 Define
 $ L(Z)=t^(-4N)G(t^N Z), quad M(W)=t^(-n)G(t W). $
 These are polynomial in $tau$ with the positions as parameters. In the inner calculation use $Z-z_i$ and $tau Z-v_j$ as factors. In the exterior calculation use $W-tau z_i$ and $W-v_j$. Both linear coefficients are zero. For a polynomial $R$ of this kind define
-$ f_R(X)=integral_0^X (R(s)-R(0)) slash s^2 thin d s-R(0) slash X. $
-The scaled inner heights are $r+f_L(z_i)$ and the scaled exterior heights are $tau^2 r+f_M(v_j)$, by substitution. They are analytic near our data.
+$ f_R (X)=integral_0^X (R(s)-R(0)) slash s^2 thin d s-R(0) slash X. $
+The scaled inner heights are $r+f_L (z_i)$ and the scaled exterior heights are $tau^2 r+f_M (v_j)$, by substitution. They are analytic near our data.
 
 At zero parameter $M$ gives exactly the exterior primitive on page 277. On the reciprocal constraint write $s=sum z_i$, $p=product z_i$ at zero. The inner polynomial is $L=-V(Z^3-s Z^2-p)$. Hence
-$ f_L(Z)=-V(Z^2/2-s Z+p slash Z). $
+$ f_L (Z)=-V(Z^2/2-s Z+p slash Z). $
 Substitution gives the displayed inner targets on page 277 for both signs of $c$.
 
 == The derivative is invertible
@@ -5255,3 +5256,278 @@ Even an arbitrary choice of a countable coefficient field in advance permits thi
 
 == A rational check
 For computation set $z_i=c w_i$, $r=c^2 h$ and use $T=c tau$. Divide the inner equations by $c^2$. Then the whole system on page 278 is rational in $T$. In particular in the scaled exterior polynomial the inner factors are $W-T w_i$. The script #raw("invariants/lab/check_simple.py") lifts this system modulo $T^6$ for ranks five through thirteen, verifies both position orders and tests the leading minors on every triple. It also checks the univariate alternating examples through rank one hundred.
+
+#pagebreak()
+#part[XXI   /   The first continuous quartic family][280   /   THE MODULUS AT NINE]
+= Four labels at a real $X_9$ point <quartic-inverse>
+Does the cutoff for simple points survive a continuous central parameter? We take the first such family in two residual variables. The central germ after splitting starts with a homogeneous quartic with four distinct complex projective roots. All nine nearby critical points are simple and real on the specified side. The central quartic itself is hidden.
+
+#band[*Quartic inverse theorem.* In the observation model of page 273, four labels suffice for all indices and for the real analytic right class on the original disk. This includes recovery of the central real quartic up to linear equivalence. Four are necessary even at one fixed positive definite central quartic.]
+
+The indices again require only the leading terms of the height differences, including their signs and exact ties. The right class uses the full height germs. The split quadratic ranks are given. For the statistical realization one can use the nine-variance model of page 96. No extra sample directions are required.
+
+== Strategy
+The two coordinates now have the same weight. The first accessible determinants give affine areas. A ratio of two such areas compares positions, including infinitesimal directions when the leading positions repeat. The limiting polynomial has total critical length nine. All its individual singularities are simple after this first separation, in the sense of the $A,D,E$ classification.
+
+For noncollinear centers we will use the affine field argument on page 239 and a separate calculation for a point of corank two. When all centers lie on one line, the area data can leave a relative slope undetermined. We solve that problem directly with quartic equations. In the case of two positions of lengths five and four, a sign from the real height order enters even after the position and tangent calculations.
+
+The recognition of the complex type also extends. At length nine and corank at most two the alternatives are $A_9,D_9,X_9$ by page 96. The ratio on page 274 takes values $10,8,4$, respectively, by page 282 below.
+
+#pagebreak()
+#tag[281   /   THE QUARTIC FAMILY]
+= Why a first separation exists
+Let $f$ be the squarefree quartic and let $F$ be any polynomial with highest part $f$. Since $f_x,f_y$ have no common projective zero, the critical algebra has length nine. Choose homogeneous representatives of a basis modulo these two cubics, with degrees $0,1,1,2,2,2,3,3,4$ by page 96. Reduction by highest degree gives a basis also for $F$. Indeed cancellation of the highest parts of multiples of the two derivatives comes from their single Koszul relation, which lifts using the derivatives of $F$. Subtracting that relation lowers the proposed maximum degree.
+
+#band[Unless $F$ is a translate of $f$ plus a constant, every local length is at most seven. At least two positions and at least two values occur.]
+
+First we justify the length bound. At a point with zero Hessian translate to zero and remove its constant. Write $F=C+f$ with $C$ cubic. A zero cubic gives the stated exception. At nonzero $C$ with distinct lines we have $D_4$. With a double line take coordinates with $C=x^2 y$. In the quartic let $a,b$ be the coefficients of $y^4,x y^3$. At least one is nonzero by squarefreeness. Page 94 gives $D_5$ if $a!=0$ and $D_6$ otherwise, since the first residual coefficient then is $-b^2/4$ at degree five. A triple line gives $E_6$ or $E_7$ by the same two coefficients and page 95. The corank-one bound is on page 282.
+
+Thus every local germ is simple or nonsingular as a critical point. Its centered function belongs to the local maximal ideal times the gradient ideal by the Euler identity of its normal form and the chain rule. If all critical values agreed at $h$, global reduction in degree at most four would give
+$ F-h=V dot nabla F $
+with $V$ affine and vanishing at every center, as on page 239. Its linear part must be one fourth of the identity, by the homogeneous Euler identity and the absence of linear syzygies of $f_x,f_y$. It cannot vanish at two positions. This proves the claim.
+
+#pagebreak()
+#tag[282   /   LOCAL LENGTH AND GLOBAL SCALE]
+= Completing a square at a long cluster
+At a corank-one point translate to zero, remove the constant and take $x=0$ as Hessian kernel. Let $m$ be the length. The critical graph of $F_x$ starts with $x=k y^2+O(y^3)$. At $m>=4$ the terms of weight through four for weights $2,1$ are exactly $A(x-k y^2)^2$ with $A!=0$, since the residual function vanishes through degree four.
+
+If $k=0$, the term $x y^3$ must be present, or the polynomial is divisible by $x^2$. Its nonzero coefficient gives residual order six by completing the square in $x$. Thus $m=5$. If $k!=0$ and $m>=5$, the coefficients of $x^2 y,x y^3$ have ratio $1:-k$ when nonzero, by cancellation in weight five. Matching those terms and the coefficient of $x^2 y^2$ gives
+$ F slash A=(x-k y^2+b x y+c x^2)^2+f_3 x^3+f_4 x^3 y+f_5 x^4. $
+The first nonzero one of $f_3,f_4,f_5$ gives residual order six, seven or eight. Indeed solve the expression inside the square first. Adjusting that graph to kill $F_x$ changes the value only in higher order. All three cannot vanish. This proves the bound on page 281.
+
+== Rescaling an arbitrary analytic arc
+Use the central quartic and the nine basis parameters of page 281 as a miniversal family by pages 21 and 96. Remove the constant term. Among nonzero coefficients of degrees $j=1,2,3$ take the least ratio of order to $4-j$ and call it $s$. Some such coefficient must occur by simplicity off zero. Substitute $(t^s X,t^s Y)$ and divide by $t^(4s)$, ramifying as needed.
+
+The limiting polynomial has highest part $f$ and a nonzero lower part in the chosen complement. It cannot be a translate of $f$, since the cubic of such a translate lies in the span of the partials. The scaled points are bounded, as unbounded points would give a common direction annihilating both leading cubics. Apply page 281. Hence $s$ is the least pair colength, and $4s$ is the least height difference order.
+
+#pagebreak()
+#tag[283   /   THE FIRST TWO COORDINATES]
+= Reading directions from the original order
+After rescaling, denote the polynomial at zero by $F$. Call the positions at zero centers. Subtract any one scaled height throughout. The original order is generated on the labelled points by $t^s X,t^s Y$. For every pair let
+$ c_(i j)=delta(i j)-s. $
+This is exactly the lesser order of the scaled coordinate differences. Its positivity groups the labels into centers. By flatness each center has local length its group size. The height gap orders within a group after subtracting $4s$ and the least $c_(i j)$ there determine the local type by page 274.
+
+#band[On three labels a scaled area of order $d$ contributes determinant order $2s+d$. If $d$ is a lower bound for every normalized minor, equality of the colength with $2s+d$ detects a nonzero area coefficient there.]
+
+Indeed the first three rows are the unit and the two coordinates. Any other choice costs at least $3s$ before the normalized determinant. We compare two such leading areas with two labels in common by page 236. Here the row weight increases by $s$ after three rows.
+
+== Noncollinear centers
+At distinct centers use $d=0$. The nonzero areas determine all positions up to a common affine change. For two labels at a center $P$ put
+$ theta_(i j)=[t^(c_(i j))] ((X_j,Y_j)-(X_i,Y_i)). $
+With a label at a different center $Q$ take $d=c_(i j)$ by subtraction of columns. The coefficient is the determinant of $theta_(i j)$ and $Q-P$. If nonzero, compare to a triangle of centers using one of the pair and the label at $Q$. Subtracting the internal columns gives the same contact lower bound on the union, so the conditional difference is at least $s$. Thus in a common affine frame the two components are known using two independent chords. Zeros are detected by the table.
+
+These leading vectors are retained at every internal contact order. There is no requirement that a pair which splits late also be at the least depth in its cluster.
+
+#pagebreak()
+#tag[284   /   THE MISSING SLOPE]
+= What is known on a line
+On any line the two cubic gradient equations cannot both vanish identically. At most three centers are collinear. A multiple point at which the line is tangent to the critical scheme counts at least twice, by taking first differences of the equations.
+
+Suppose all centers lie on $y=0$. Some internal leading vector has nonzero $y$ component. Otherwise when there are three positions one multiple position would give four zeros. When there are two positions both are multiple by page 281, giving the same contradiction.
+
+#band[Up to common translation and scaling of $x$ we know all the positions on the line. Up to a single further scaling we know the $y$ component of *every* leading vector.]
+
+Use a transverse internal pair at one center and change the exterior label in the area on page 283. This gives ratios of the separations along the line. Then compare transverse pairs at different centers by a single exchange between $i,j,k$ and $i,k,l$ with the first pair $i,j$ and the other $k,l$. The union has the sum of the two contacts as a lower bound before the row weights. At the same center we can compare transverse edges sharing an endpoint by page 255, now with $a=b=s$ in the determinant bounds.
+
+For clarity, there is no connectivity assumption about transverse edges at a point of corank two. If such a point occurs, there can only be two centers. The line has a double zero at the point of corank two, so the other point has corank one and tangent off the line. Its edges compare with every transverse edge at the first point. In the remaining cases all clusters are curvilinear and all internal leading vectors in each are parallel. This proves the assertion.
+
+== How much freedom remains?
+With three centers the tangents at all multiple points are parallel. Indeed the two derivatives on the line are proportional cubics. The derivative along the line is nonzero as a polynomial since some values differ. A shear $x mapsto x+c y$ makes $F_y (x,0)=0$. Then $F_(x x)!=0$ at each center by the three distinct roots, giving the claimed common tangent. With two centers the same shear can fix one transverse tangent. It need not fix a second one.
+
+#pagebreak()
+#tag[285   /   CURVILINEAR DATA]
+= The residual coefficient in a chosen direction
+At a cluster of length $m>=2$ and corank one choose a coordinate $y$ nonconstant to first order on the tangent. When the centers are collinear and the tangent is transverse, use the coordinate vanishing on their line. Translate to the cluster origin. In scaled coordinates $F_x=0$ defines the critical graph $x=g(y)$, since $F_(x x)!=0$. Its tangent is known when the frame of page 283 is known. On the line of page 284 there may still be an unknown linear term of $g$.
+
+#band[For $m>=3$ the coefficient $[y^2]g$ is determined in this frame if one exterior position lies off the tangent. In either case the leading residual coefficient is determined from the first height differences.]
+
+For the quadratic coefficient use three labels at this center, dividing by their Vandermonde in $y$ as on page 238. The three leading pair coefficients in $y$ are known. Compare the area to the one obtained by exchanging the third label for the exterior position. The same Vandermonde order is a lower bound on the four-label determinant before restoring row weights. The increase after three rows is strict. This works even with the unknown linear term when the exterior chord is in $y=0$, since the area against that chord only uses the $y$ difference.
+
+For the residual calculation let $l$ be the least internal contact and $z_i$ the leading positions in $y$ at that scale, up to translation. Thus differences at higher orders are set to zero. Locally the derivative on the graph is an analytic unit times the product of all $m$ linear factors. Denote the value of that unit at the center by $C$. Choose labels at adjacent distinct $z_i<z_j$. For scaled heights $H$,
+$ [t^((m+1)l)] (H_j-H_i)
+ = C integral_(z_i)^(z_j) product_(a=1)^m (Z-z_a) thin d Z. $
+The integral is nonzero by constant sign in the interior. Hence the coefficient of degree $m+1$ in $F(g(y),y)$ is $C slash (m+1)$. This argument needs the transverse components, even if the tangent slope is unknown. The full order of the internal positions is determined by the signs of their leading $y$ differences.
+
+#pagebreak()
+#tag[286   /   MANY CURVILINEAR CENTERS]
+= When the affine field vanishes
+Suppose all centers are curvilinear or simple, at least three occur and no length exceeds six. Compare $F$ with a second polynomial $G$ in the frame of pages 283–284. If the centers are collinear use the shear there on both polynomials. The positions, heights and tangent lines agree. At lengths four and higher the quadratic terms of the graphs agree by page 285. Indeed in the noncollinear case one other center is off the tangent and in the collinear case every other center is.
+
+As on page 239, $G-F$ belongs to the maximal ideal times the gradient ideal at every center of length at most five. At length six the discrepancy still vanishes through degree five on the critical graph because the transverse error has order at least three and is squared. Thus $G-F$ belongs to the gradient ideal everywhere and
+$ G-F=V dot nabla F $
+for an affine vector field $V$, by page 281. It vanishes at every center except possibly the one of length six.
+
+== Noncollinear support
+If the field is nonzero it vanishes on a line containing all the shorter clusters. Thus it has fixed direction, and does not vanish at the large center. That direction is tangent there by differentiating the identity. Choose the local coordinates of page 282. On $x=g(y)$ the gradient of $G-F$ vanishes to order at least three by the graph agreement. As on page 243 the first component forces $V_x-g' V_y$ to vanish to order at least three on this graph, since $F_(x x)$ is a unit. This contradicts the nonzero quadratic coefficient at length six. Hence $G=F$.
+
+== Collinear support
+The field vanishes on the full line since it vanishes at two centers. By the Hessian calculation on page 240 and the common transverse tangent it is of the form $(0,c y)$. Write
+$ F=P(x)+y^2 L(x)+y^3 M(x)+a y^4. $
+The other polynomial has coefficients $(1+2c)L,(1+3c)M,(1+4c)a$. If some length is at least four with nonzero quadratic coefficient of the critical graph, comparison of $-L'(x_i) slash P''(x_i)$ forces $c=0$. Page 287 deals with the zero coefficient and with length seven.
+
+#pagebreak()
+#tag[287   /   SEVEN OR THREE ON A LINE]
+= The remaining collinear arguments
+Continue in the collinear setting of page 286. If the graph coefficient vanishes at a cluster of length at least four, $L$ has a double zero there. If $L$ is nonzero, the other two positions are simple since $deg L<=2$. This would give length seven, excluded on page 286. If $L=0$, all three have length at least two. A length at least four requires $M$ to vanish there. In fact $a$ must also vanish by the zero graph coefficient and the residual order. Then the polynomial is at most linear in $x$ in its terms involving $y$. The coefficient of the leading $y^3$ term in the residual at either other point is $M(x_j)$. It is nonzero since $deg M<=1$ and $M$ cannot be identically zero with $a=0$. Page 285 therefore fixes $c$ in these cases too.
+
+If all lengths are at most three they must be three each. Both $L$ and $M$ vanish at the three positions, hence identically. Comparing the residual quartic coefficient at any one position fixes $a$ by page 285. This proves equality in all cases of page 286.
+
+== A point of length seven
+Use the form on page 282 in coordinates with the large position at zero and $x=0$ its tangent. In that notation $k!=0$, $f_3=f_4=0$, $f_5!=0$. No exterior point is on the tangent since $F(0,y)=A k^2 y^4$. Put $u=y slash x$, $w=1 slash x$ at any exterior point. Then
+$ w^4 F slash A=(w-k u^2+b u+c)^2+f_5. $
+The expression in parentheses cannot vanish at a critical point, by differentiation in $w$. The $u$ derivative forces $2k u=b$. Thus all exterior positions lie on a single line through zero.
+
+Take this line to be $y=0$ by a shear, so $b=0$. The coefficient $k$ is then measured by page 285. The gradient in the $y$ direction is simple transversely at the exterior points since the expression in parentheses is nonzero. Hence the two exterior roots counted with multiplicity and zero account for the cubic derivative on the line. Their positions and some nonzero height difference fix $F(x,0)$, determining $A,c,f_5$. In case of a double exterior position its two heights fix its local order as on page 247.
+
+#pagebreak()
+#tag[288   /   TWO CURVILINEAR POSITIONS]
+= The two remaining partitions
+With just two curvilinear positions and no length seven the only possibilities are $6+3$ and $5+4$. Place the larger at zero and the other at $(1,0)$. The first tangent cannot be the line through the two points. Indeed a corank-one point of length at least three on its tangent line contributes at least three to the degree of the restricted derivative. A second position would force this derivative to vanish identically, contradicting different heights. Thus both tangents are transverse. Use the shear to make the first tangent $x=0$.
+
+Let $r=3$ or $4$ denote the second length. First take $k!=0$ in the formula on page 282. With $w=1 slash x,u=y slash x$, put
+$ J=w^4 F slash A=(w-k u^2+b u+a-1)^2+p w+q u+h, $
+where $a=1+c$ and $(p,q,h)=(f_3,f_4,f_5)$. At the second position $w=1,u=0$, the two critical equations are
+$ J_u=w J_w-4J=0. $
+They give $q=-2a b$ and $h=a/2-a^2-3p/4$. Also $J(1,0)=a/2+p/4!=0$ after subtracting the first height.
+
+#band[In both partitions $a b!=0$.]
+
+If $a b=0$ then $q=0$ and $p!=0$, since otherwise the length at zero is seven. Thus $r=4$. The equation $J_u=0$ is the product of the linear factor $b-2k u$ and $w-k u^2+b u+a-1$. On the first factor through the second position the other equation has order at most two since it is a nonzero quadratic in $w$. On the second factor the other equation becomes $-3p w-4h$, of order at most two after substitution. If both factors pass through this position, $a=b=0$ and the first order in $w$ must be simple by corank one. The sum is then at most three. Here the lengths add by intersection with a product, equivalently by the orders after restricting to the two smooth graphs. This proves the assertion.
+
+#pagebreak()
+#tag[289   /   A PURE POWER CALCULATION]
+= Fixing the last slope
+In the first case of page 288 put $B=b^2 slash (4k)$ and $z=1-2k u slash b$. On $J_u=0$ we have
+$ w=a slash z+1-a-B+B z^2. $
+Substitute into $z^2 (w J_w-4J)$. The resulting polynomial has constant term $-2a^2$ and degree at most $r$. Here $p=0$ for $r=3$. Since the local length at $z=1$ is $r$, the polynomial is $-2a^2 (1-z)^r$. Its coefficients of degrees one, three and four before comparison are
+$ a(2-2a-2B-3p), quad -14a B, quad -3B p. $
+Consequently the possibilities are
+#table(columns:(1fr,1fr,1fr,1fr),stroke:none,inset:5pt,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [$r$],[$a$],[$B$],[$p$],
+ [3],[$7 slash 27$],[$-1 slash 27$],[0],
+ [4],[$28 slash 75$],[$-16 slash 75$],[$-98 slash 225$])
+The measured $k$ determines $b^2$ and the height at $(1,0)$ gives $A$. The choices of $b$ are interchanged by reversing $y$. The residual coefficient of odd degree at the even-length point changes sign. Page 285 selects it.
+
+== Zero quadratic coefficient
+Here the lengths are $5+4$. Instead write
+$ J=w^2+(b+c u)w+d+e u+g u^2+h u^3, quad h!=0. $
+Then $d=(-2-3b) slash 4$, $e=-c$. If $c=0$, $J_u$ depends only on $u$ and has order at most two. Corank one or direct substitution gives length at most two. Thus $c!=0$. Solve $J_u=0$ as $w=1+p u+q u^2$. Vanishing of the first three coefficients above the constant in $w J_w-4J$ gives
+$ b=-32/15, quad p=-5c/12, quad q=-25c^2/864. $
+Now $A$ is fixed by the height and $h=-c q/3$. The leading residual coefficient at zero is $-A h^2/4$, fixing $abs(c)$. Reversal of $y$ is again decided by the length-four point. This completes the curvilinear classification.
+
+#pagebreak()
+#tag[290   /   ONE POINT OF CORANK TWO]
+= The exterior data determine the cubic
+There is at most one center of corank two. The two derivatives restricted to a line through two such centers would have double zeros at both. Let the center be zero and subtract its height, so
+$ F=C+Q $
+with $C,Q$ homogeneous of degrees three and four. First take at least two exterior centers. All centers cannot be collinear. Moreover no exterior points lie in the same projective direction. For a nonzero vector $v$ the critical equation along its line reduces to $nabla C(v)+t nabla Q(v)=0$ at $t v$ for $t!=0$, and $nabla Q(v)!=0$. The same computation shows that at any multiple exterior center the tangent is never radial.
+
+#band[At an exterior center $P$ one has $C(P)=4 F(P)$. This identity extends along the critical graph through any order below the local length, with the right side held constant.]
+
+Indeed $C=4F-(X,Y) dot nabla F$ by Euler. Along the critical graph the gradient vanishes to the local length and the height difference to one higher order. Thus Taylor data on each graph give Hermite interpolation conditions on $C$ in distinct projective directions. Page 285 recovers the quadratic graph terms when needed, since zero is off each tangent.
+
+== How many conditions?
+At a point of type $D_4$ or $D_5$ at zero the total exterior length is five or four. Use up to three conditions at each exterior position. This gives at least four in total. They fix a binary cubic, since a difference would have at least four projective zeros counted with multiplicity.
+
+At type $D_6$ the exterior length is three. We also know the double line by the largest differences at the origin, using page 253 and both components on page 283. This is a further double zero of the difference, distinct from the exterior directions since $nabla C$ vanishes there. At $E_6$ or $E_7$ the cubic is a cube of a linear form. Its two values in independent directions determine that form by real cube roots.
+
+Finally, with $C$ fixed, the quartic difference has a double projective zero at every exterior position by the gradient equations, improved to a triple zero at any multiple position by the tangent. That gives at least five zeros unless there are just two simple exterior points. Page 291 addresses that case.
+
+#pagebreak()
+#tag[291   /   THE TRIPLE LINE AND A SINGLE EXTERIOR POINT]
+= Completing the exterior calculation
+Two simple exterior positions force length seven at the origin, hence $E_7$. The quartic must vanish along the triple line of the cubic, or the length would be six. That direction is distinct from the two exterior ones and supplies the fifth zero needed on page 290.
+
+Now assume one exterior position $P=(1,0)$, of length $r$. Its tangent is not radial, by page 290. Use the shear of page 284 to make it $x=1$. Along $y=0$ the derivative $F_y$ then vanishes doubly at both ends and so vanishes identically. The derivative along the line has a double zero at zero and a simple zero at one. The height at one fixes $A!=0$ in the representation
+$ F=A(x^4/4-x^3/3)+C x(x-1)y^2+(D+E x)y^3+H y^4. $
+The quadratic term in the graph at $P$ is $-C slash A$. It is measured whenever $r>=3$. On that graph the residual coefficients in degrees three, four and five are
+$ D+E, quad H-C^2 slash (2A), quad -C E slash A. $
+This follows by substituting $x=1-(C slash A)y^2$ since any further correction changes the value only from degree six.
+
+#band[All coefficients are determined from the data, apart from two sign checks on page 292.]
+
++ If $r=2$, the origin has type $E_7$. Its cubic forces $C=D=0$ and its length forces $H=0$. The residual cubic fixes $E$ by page 285.
++ If $r>=3$, $D=-E$. At $r=3$ the known residual quartic fixes $H$. If $C=0$ the length six at zero forces $D=0$. Otherwise the cubic has a double line.
++ At $r=4,5$ we have $H=C^2 slash (2A)$. For nonzero $C$ the fifth coefficient determines $E$ even if that coefficient vanishes. For $C=0$ the remaining polynomial has the term $D(1-x)y^3$, $D!=0$, so $r=5$ and the origin has type $D_4$.
+
+#pagebreak()
+#tag[292   /   THE TRANSVERSE SIGNS]
+= Two local comparisons at the origin
+First consider $r=3$ on page 291 with $C!=0$. The double line is $x=w y$ with
+$ w^2=-C slash A, quad D=-2A w^3/3. $
+Write $Z=x-w y$. The cubic becomes $Z^2 (-A Z/3-A w y)$. The quartic vanishes along the double line, since the length is six. Its coefficient $b$ on $Z y^3$ is nonzero by squarefreeness. With $L=-A w$ the coefficient in degree five after solving out $Z$ along this line is $-b^2 slash (4L)$ as on page 281. The oriented long coordinate $U$ has linear term $L y$ times a positive constant along the line. Thus the local type is $D_6^-$ independently of the sign choice.
+
+The local orientation algorithm on pages 211–213 therefore gives the absolute order of the long coordinate, including the orientation outside the exceptional block. Indeed the original leading edge directions are those of the scaled points: both original coordinates have weight $s$. Parallelism is detected by strict inequality in the triple test and the relative sign on any parallel pair is unchanged. Use any nonexceptional edge. Its leading $y$ component is calibrated on page 284. Its sign relative to $U$ gives the sign of $L$, which determines $w$ and $D$.
+
+== The other sign
+At $r=5$, $C=0$ the local cubic at zero is $-A x^3/3+D y^3$. On the graph at one the residual coefficient at degree six is $-D^2 slash (2A)$, so we know $abs(D)$. To fix the sign, apply page 257 to the local four-point cluster. The triple bases and the strictly higher weight of the fourth row apply with both first-coordinate weights equal to $s$. The relative index signs therefore match, and the affine comparison gives a linear map between the two central cubics.
+
+In the physical coordinates at zero this map preserves the differential of $y$, since the leading differences span the plane and their $y$ components are calibrated. Comparing $x^3$ and $x^2 y$ then fixes the first coordinate, forcing equality of $D$. This determines the first polynomial in the last case of page 291.
+
+#pagebreak()
+#tag[293   /   FITTING THE LOCAL CHARTS]
+= Why the frames suffice
+We now have the same first polynomial for both arcs after a real affine change. At each corank-one center of length at least three we also have the same order in a local coordinate. Indeed either page 283 gives both components or the transverse order on page 284 suffices. In the two-center cases the line cannot be tangent at length at least three by the argument on page 288. At length two use the two heights. This settles the local univariate parameters by page 247.
+
+#band[At a remaining center of corank two the original four-label probes still recover all local parameters in one common chart.]
+
+For $D_4$ apply page 257 with the equal weights. If both components of leading differences are calibrated, the cubic symmetry is fixed immediately. In the two-center case the calibrated transverse component suffices since the cubic in page 291 has nonzero $x^3$ coefficient and no $x^2 y$ term. For $D_5,D_6$ the local triple comparisons of parallel directions are unchanged by the equal weights, as on page 292. The repeated line is transverse to every exterior chord, since the cubic gradient vanishes on it and the quartic gradient does not. Use the known orientation on that line for the argument of page 260.
+
+When the exceptional block there is nonempty, reflection of the short coordinate changes some leading vector. If only the transverse component is known, it still changes. Indeed in the two-center case the simple line of the cubic cannot contain the other center, since the cubic takes four times its nonzero height difference there. The short coordinate direction is this simple line. If all leading edges are horizontal in local normal form, use pages 261–262 with $j=3$. The weight increase after the third row remains strict.
+
+At $E_6,E_7$ rescale again by page 251 starting with equal previous weights. The new weights satisfy the strict inequalities there. The calibrated transverse component fixes the orientation of the new $Y$ direction by page 264, since no exterior chord is on the triple line. Thus the smaller exceptional inverse uses at most four labels. All index decisions in this paragraph and above use only first differences of heights. In the second case on page 292 the sign of $D$ itself need only be fixed for the class, since the cubic indices and the transverse sign at the other position are already known.
+
+#pagebreak()
+#tag[294   /   RETURN TO THE ORIGINAL DISK]
+= The parameter of degree four
+For the miniversal family of the central quartic one basis coefficient has degree four in the states. It can vary even when all lower coefficients vanish. We explain why the local parameter calculation still determines it.
+
+Use the vector space of all real polynomials of degree at most four near the common first polynomial $F$. Its dimension is fifteen. Evaluation in the local critical algebras of $F$ is surjective by page 281. The kernel has dimension six and consists exactly of the polynomials
+$ V dot nabla F quad "for affine fields" V. $
+Indeed these give six independent polynomials by the highest degree argument on page 281. They are the tangent space of the action by affine changes of the two variables.
+
+#band[Take a common affine slice with complementary tangent space of dimension nine. Every nearby polynomial is taken into the slice by a unique affine change close to the identity.]
+
+This is the inverse function theorem on the slice times the affine group. Apply these changes to the scaled arcs. They preserve the original order since both coordinate weights are the same. They also preserve all calibrated leading differences since the changes specialize to the identity. Now choose the same local charts on this slice for both families. As on page 247 the map to the product of the local miniversal bases has invertible derivative. The parameter equalities on page 293 give equality of the two parameter germs in this slice. Thus the scaled polynomial arcs are affinely equivalent.
+
+Undoing the scaling preserves analyticity of this affine change on the splitting disk. Its translation is multiplied by $t^s$. The equivalence descends to the original parameter even if we used ramification. Indeed compare the two original quartic normal forms, retaining the matrix and translation as six unknowns. At the limiting matrix the derivative of polynomial comparison in these variables has rank six, again by absence of affine syzygies. Select six coefficient equations with invertible derivative. Their unique analytic solution on the base gives the change already found after ramification. The other equations then hold by injection.
+
+This proves the upper bound on page 280. It also explains the role of the modulus. The nine-dimensional slice carries all local critical values and deformation directions simultaneously. No choice of a central modulus from a list of real representatives is needed.
+
+#pagebreak()
+#tag[295   /   A POSITIVE DEFINITE LOWER EXAMPLE]
+= Five exterior critical points
+For the other direction start at a scaled quartic $F=C+Q$ with
+$ C=x^3/3-x y^2, $
+$ Q=x^4/4-x^3 y/10-3x^2 y^2/2+3 x y^3/10+4y^4. $
+The quartic is positive definite and squarefree. For example $Q(1,z)$ has positive leading coefficient, no real root by Sturm division and discriminant $189976957/4000000$. The direction at infinity is nonzero.
+
+The origin is a $D_4$ point. For every nonzero critical point write $z=y slash x$. The direction $x=0$ is excluded by the gradient equations. Equating the two directions of the gradients of $C$ and $Q$ gives
+$ S(z)=160z^5+3z^4-130z^3-4z^2+10z+1=0, $
+$ x=2z slash Q_y (1,z), quad y=z x. $
+There are five simple real roots by the consecutive intervals with endpoints
+$ -1, quad -1/2, quad -1/4, quad -1/5, quad 0, quad 1/2, quad 1, $
+omitting the interval from $-1/2$ to $-1/4$. Substitution or a gcd excludes zeros of $Q_y (1,z)$ on them. These five positions are simple by the total length.
+
+== The two incidence checks
+Modulo three the quintic is irreducible. Thus the exterior positions are transitive under the Galois group and adjoining their coordinates and $sqrt(2)$ does not give $sqrt(3)$ by the argument on page 268. No three exterior points are collinear. Otherwise an orbit of collinear triples would use each of the five points equally often, hence contain at least five triples. Two must share a pair, since five triples use fifteen pairs with repetitions. That would give four collinear points, impossible on two cubics without a common component.
+
+The chords from the origin have distinct directions. None is parallel to an internal edge in the two configurations on page 267. Indeed their slopes $y slash x$ are nonzero and cannot have square $2 plus.minus sqrt(3)$, since the field does not contain $sqrt(3)$. The set of those two squares is closed under reciprocation.
+
+#pagebreak()
+#tag[296   /   SHARPNESS AT THE FIRST MODULUS]
+= Lifting the quartic example
+Vary the polynomial of page 295 on a nine-dimensional affine slice as on page 294, defined over the rationals by choosing a complement to the affine fields. Use the moving center and four coefficients on page 269. The implicit parameter map has the same invertible derivative, now with five exterior values. We again obtain the two internal configurations, even with the fourth height perturbed to break its tie. Both solutions have distinct labelled heights in common and are interchanged by conjugation over the exterior splitting field with $sqrt(2)$ adjoined.
+
+On the original disk take weight one for both coordinates and multiply the scaled height by $t^4$. All varying terms of degree below four acquire positive powers in the original variables. Terms of degree four vary analytically and reduce to $Q$ at zero. Thus the two central germs agree, including their modulus.
+
+#band[All ordinary integral triples agree. All separate stationary scalar tables agree, also with any fixed rational series rows appended. The number of minima differs by one.]
+
+Indeed use the height and conjugation argument on page 271. For the integral comparison put $tau=t^3$ as before. A triple of internal positions gives the rows agreeing modulo $t^4$ by the nonzero internal areas. A triple with at most one internal point gives the rows agreeing modulo $t$, since the limiting area is nonzero. With two internal points the order consists of the rows agreeing modulo $t$ with the two internal entries also agreeing modulo $t^4$. The nonparallelism on page 295 gives equality by the determinant order. The four-label comparison of page 271 still has coefficient $1+q$ by page 257 with equal weights.
+
+The statistical realization is available in one fixed nine-entry model by pages 96–101. The center is fixed before the signs of $q$ are chosen. This proves sharpness for both claims on page 280. #h(1fr) □
+
+
+== Verification
+#raw("invariants/lab/check_quartic_inverse.py") verifies the graph substitutions on pages 291–292, the pure power and zero-curvature calculations on page 289 and the exterior polynomial on page 295. A second check encloses all five exterior positions by rational intervals and excludes zero from each of the ten area determinants. The classification of the limiting configurations, analytic parameter recovery and descent are written arguments.

@@ -2630,7 +2630,7 @@ We match the first three by choosing $R$. In particular $R_0=binom(a,2)c$, $R_1=
 = The last forced coefficients
 For $h=3$, $s>=2$, the first two formulas on page 140 give
 $ q_0 [3]=a s H_3 c/(a-3), quad q_1 [3]=a s H_3 c. $
-At $j=3$ subtract the available coefficient $R_0(s-1)H_3$ from the forced coefficient. The difference is $-a s H_3 c/2$. Its vanishing gives the second row of the matrix. The remaining coefficients are free, and evaluation of $q_0$ is injective in this weight range. Thus the dimension is $1+c_3$.
+At $j=3$ subtract the available coefficient $R_0 (s-1)H_3$ from the forced coefficient. The difference is $-a s H_3 c/2$. Its vanishing gives the second row of the matrix. The remaining coefficients are free, and evaluation of $q_0$ is injective in this weight range. Thus the dimension is $1+c_3$.
 
 == The weight with $h=2$
 Now take $a=2s-1$ and index the brackets from $-a$ again. As on page 137 we need
@@ -2677,7 +2677,7 @@ Indeed use all triples first to recover the affine chart. Fix two labels at zero
 For sharpness, fix any distinct real $v_i$. In each successive gap there is one $c$ with $sum_i 1/(v_i-c)=0$, by strict increase and the endpoint limits. Each choice gives $u=v-c$ as on page 134. Below weight $r$ the coefficient spaces are ordinary polynomial evaluations, which ignore the translation. At weight $r$ every projection through size $p+2$ is already full. The projected orders agree since each weighted piece lifts independently as on page 135.
 
 == Less information from a positive test
-On three labels $i,j,k$ the row $t^2(e_i+z e_j)$ belongs to the projected order for some $z>0$ exactly when $u_i,u_j$ are on the same side of $u_k$. The required number is $(u_j-u_k)/(u_i-u_k)$. Theorem C implements this test as on page 28. Thus the binary answers recover betweenness, hence the linear order up to reversal, without the magnitudes.
+On three labels $i,j,k$ the row $t^2 (e_i+z e_j)$ belongs to the projected order for some $z>0$ exactly when $u_i,u_j$ are on the same side of $u_k$. The required number is $(u_j-u_k)/(u_i-u_k)$. Theorem C implements this test as on page 28. Thus the binary answers recover betweenness, hence the linear order up to reversal, without the magnitudes.
 
 #pagebreak()
 #tag[PROJECTED STATIONARY RANKS   /   144]
@@ -3002,11 +3002,11 @@ For complex homogeneous maps compare #link("https://arxiv.org/pdf/1203.5549#page
 #pagebreak()
 #tag[THE FLAG OF LEADING SPACES   /   161]
 = Two possibilities for the first extra row
-Let $U_j$ be the residue space of $t^(-j)(A inter t^j O^n)$ in the split coordinates. The dimension is the number of exponents through $j$ and $U_i U_j subset.eq U_(i+j)$. Write $V_l(u)$ for the values of polynomials of degree at most $l$ on a vector $u$ of residue constants. We use coordinatewise powers.
+Let $U_j$ be the residue space of $t^(-j)(A inter t^j O^n)$ in the split coordinates. The dimension is the number of exponents through $j$ and $U_i U_j subset.eq U_(i+j)$. Write $V_l (u)$ for the values of polynomials of degree at most $l$ on a vector $u$ of residue constants. We use coordinatewise powers.
 
 Take $x in A$ with leading row $t^a u$ independent of the unit. All $u_i$ are distinct. Indeed $U_a$ has dimension two and projects onto each pair by the pair hypothesis. The same argument shows that $U_b$ projects onto any $p+2$ labels. For detail, choose a row basis with the given exponents and independent normalized reductions by Smith reduction. At a strict step the minors of least order through that step use exactly the prefix of this basis. The assumed colengths make their leading minors nonzero.
 
-Take $y$ with leading row $t^b v$ completing $V_p(u)$ to $U_b$. Both $V_(p+1)(u)$ and $u v$ lie in $U_(a+b)$, of dimension $p+3$.
+Take $y$ with leading row $t^b v$ completing $V_p (u)$ to $U_b$. Both $V_(p+1)(u)$ and $u v$ lie in $U_(a+b)$, of dimension $p+3$.
 
 #band[After translations and rescaling, the leading pair can be taken as
 $ (u,u^(p+1)) quad "or" quad (u,1/u), $
@@ -3024,7 +3024,7 @@ In the reciprocal case the rows $1,x,dots,x^r,y$ form an integral basis. Their l
 For reciprocal leading directions expand $x y$ in the preceding basis as $L(x)+c y$, with $deg L<=r$. Every term in that expansion has order at least $a+b$, by independence of normalized leading rows. At exactly that order the product is the unit vector after scaling, so $v(c)>a$, and $L(c)$ has order $a+b$. Replace $x$ by $x-c$ and $y$ by
 $ y-(L(x)-L(c)) slash (x-c) $
 using the old $x$. The correction to $y$ has order greater than $b$. Rescale by a unit to obtain
-$ x_i=t^a u_i(t), quad y_i=t^b slash u_i(t), quad u_i(0)=u_i. $
+$ x_i=t^a u_i (t), quad y_i=t^b slash u_i (t), quad u_i (0)=u_i. $
 Define $H(Z)=product_i (1-Z slash u_i (t))$ with coefficients $H_j$. Put
 $ C=t^(a+b), quad B=t^b H_1, quad
  D(x)=sum_(j=2)^n t^(2b-(j-2)a) H_j x^(j-2). $
@@ -3068,7 +3068,7 @@ Continue the test on page 163 with $v_i=1/u_i$. Multiplication by $X$ in the equ
 $ 2(lambda X+mu)+X R(X)=0 $
 identically by degree. Hence $mu=0$, $R=-2lambda$. In $f_X$ multiply by $X^2$. A polynomial of degree at most $r+2=n$ vanishes on the $n$ distinct nodes. Thus
 $ lambda+X^2 Q'(X)=lambda H(X)|_(t=0). $
-Here $lambda!=0$ since $f$ is nonconstant. The term $X Y^2$ forces $l=d_*$. In particular $H_1(0)=0$.
+Here $lambda!=0$ since $f$ is nonconstant. The term $X Y^2$ forces $l=d_*$. In particular $H_1 (0)=0$.
 
 The values of $f$ cannot all coincide. Otherwise $X(Q(X)-c)-lambda$ would have a double root at each $u_i$ for the common value $c$, by differentiation along $Y=1/X$. The polynomial has degree at most $n$ and nonzero constant. This proves that the least order of the differences is $d_*$ whenever this term occurs.
 
@@ -3092,7 +3092,7 @@ The intervals for the possible integers $e$ are disjoint.]
 
 The upper bound uses uniform probabilities on page 7, with every exponent except the first at least $e$. For the lower bound take any trial and put $m=min p_i$. The first summand in that formula is $1/m$. Take a pair $i,j$ of colength $e$. The second summand is at least $q^e m slash (p_i p_j)$, so the first two together are at least
 $ 1/m + 4 q^e m slash (1-(n-2)m)^2. $
-This function is convex on $0<m<=1/n$, for instance by the power series of the second term. At the right endpoint its derivative is $n^2((n-1)q^e-1)<0$. Its minimum is therefore $n(1+q^e)$. Take the infimum over trials. #h(1fr) □
+This function is convex on $0<m<=1/n$, for instance by the power series of the second term. At the right endpoint its derivative is $n^2 ((n-1)q^e-1)<0$. Its minimum is therefore $n(1+q^e)$. Take the infimum over trials. #h(1fr) □
 
 == Recognizing a gradient order
 For $M=P$ from page 160, use $q=1/(2(n-1))$. The normalized excess $Z^2/n-1$ is at least $q^(d_*)$ in the gradient case and at most $q^(d_*)/2$ otherwise. This permits absolute error strictly below $q^(d_*)/4$ on that excess. The error tolerance can be exponentially small in the order of contact.
@@ -3112,7 +3112,7 @@ Use page 162 and let $D_j$ denote the coefficients of $D(x)$.
 #band[*Integral criterion.* The reciprocal order admits a potential exactly when
 $ B in (C,D_1), quad "equivalently" quad
  H_1 in (t^a,t^(b-a)H_3). $
-For $n>=6$ this just means $sum_i 1/u_i(t) equiv 0 mod t^a$.]
+For $n>=6$ this just means $sum_i 1/u_i (t) equiv 0 mod t^a$.]
 
 To prove necessity write the two derivatives of a stationary lift as
 $ F_x=A L+M G, quad F_y=N L+T G. $
