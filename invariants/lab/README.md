@@ -14,6 +14,18 @@ python3 -B lab/copy_descent.py
 
 The first script checks all 32 restrictions on each of two configurations. The rank and critical-degree comparison is on [guide pages 3–6](../research-guide.pdf#page=3). The other three exercise the algorithms in [How many copies recover a curve?](../repetition-bounds.pdf). Charges are computed using an oracle whose inputs are integers. No expanded tensor with millions of columns is allocated.
 
+## Audit the covariance count
+
+The [current statistics chapter](../../applications/statistics/indices.pdf#page=146) contains a second derivation of the disputed covariance count. From this directory's parent run the following checks.
+
+```sh
+python3 -B lab/adjugate_smoothing.py
+python3 -B lab/kernel_polynomial.py
+python3 -B lab/certify_scores.py --workers 4
+```
+
+The first computes the global degree by smoothing and two torus actions. The second compares the binomial Pfaffian in the polynomiality proof with Grassmannian localization. The last proves the lower bound for an explicit sample by integer inequalities.
+
 ## Compute a reading from a matrix
 
 Run the following commands to reproduce the direct iteration, exact principal partition and examples where a smaller interval of levels changes the answer.

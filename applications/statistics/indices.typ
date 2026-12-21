@@ -1,4 +1,4 @@
-#set document(title: "Real critical points of diagonal covariance models")
+#set document(title: "Critical points of linear covariance models")
 #let ink = rgb("#162e43")
 #let teal = rgb("#00665f")
 #set page(paper: "a4", margin: (x: 22mm, top: 23mm, bottom: 22mm),
@@ -14,7 +14,7 @@
 #let band(body) = block(width: 100%, fill: rgb("#eaf5f2"), inset: 11pt, radius: 3pt, body)
 #let tag(body) = text(font: "Libertinus Serif", size: 10pt, weight: "bold", fill: teal, body)
 #tag[01   /   MAIN QUESTION]
-= Real critical points of diagonal covariance models
+= Critical points of linear covariance models
 When real critical points meet, how much of their Morse theory can we read from the lattice of functions on the solutions? We study a variance hyperplane with $p$ equal sample entries on one side and $q$ on the other. The sample sum on the second side crosses a critical value. We ask for the indices of the individual solutions, with their labels retained but their coordinates hidden.
 
 #band[*Recovery theorem.* At the symmetric collision on page 3, let $q>=1$ and $p>=4$. Specify the real side. The following three-site observations determine which sheets are real, their Morse indices and every restricted Smith list.
@@ -40,7 +40,8 @@ For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale 
  [#link(<fixed>)[110–120]], [Fixed pencils. Sharp real counts, a local height inverse and the information carried by nonreal points.],
  [#link(<bifurcations>)[121–125]], [Caustic, Maxwell and Stokes multiplicities in the fixed sample space.],
  [#link(<sparse>)[126–139]], [Uniform realization in $k$ variables with $O_k (M log^k (2M))$ variances.],
- [#link(<quintic>)[140–145]], [Exact minimum for quintic jets in every dimension.])
+ [#link(<quintic>)[140–145]], [Exact minimum for quintic jets in every dimension.],
+ [#link(<adjugate>)[146–154]], [General symmetric models. Global degree by smoothing the trace of the adjugate and the disputed count at size six.])
 
 The common input is the evaluation action in *Evaluation actions on finite fibers*. For the fixed pencil the last inverse recovers its full restriction table from real height gaps at the maximal real count, with a mean position in one parity.
 
@@ -2712,3 +2713,172 @@ The full evaluation matrix is now invertible by its support blocks. All correcti
 
 == Reproducible checks
 The program #raw("invariants/lab/quintic_design.py") verifies the local determinants, cancellations, velocities and size inequalities. It also constructs examples in dimensions two through six with $21,56,126,252,462$ nodes respectively. The numerical proposals use $h=1/8$, $delta=10^(-5)$ and $eta=10^(-10)$. After rounding the nodes to rationals, the program recomputes every target moment and solves the full system by exact triangular blocks. It checks the original equations and strict positivity. The proof for arbitrary $k$ uses the successive limits and does not assume these particular scales suffice in every dimension.
+
+#pagebreak()
+#tag[146   /   GENERAL SYMMETRIC MODELS]
+= The global degree at size six <adjugate>
+Now allow an arbitrary general complex linear subspace $L$ of the symmetric $n$ by $n$ matrices, of dimension $m=s+1$. We count all complex critical points at a general symmetric sample $S$. This changes the question from local realization on a diagonal model to the generic maximum likelihood degree $g_m(n)$ of a linear *covariance* model.
+
+#band[*Degree theorem.* For fixed $m$ the generic degree is polynomial in $n$ of degree exactly $m-1$ throughout $binom(n+1,2)>=m$. In particular
+$ g_17(6)=5289. $
+The calculation here uses a smoothing of the trace of the adjugate. It gives a separate check on the proposed correction to [N, Table 1], which reports 5341.]
+
+The two earlier calculations in *Polynomiality of covariance degrees* used a common logarithmic integral on complete quadrics. We bypass that integral and all inverse-map resolutions. The local correction at a covariance matrix uses only two ranks. A positive-scale evaluation action detects both at once on page 147. The proof by ranks alone is classical in its inputs.
+
+== The topological input
+Put $K=X^(-1)$. The score equations are $X in L$ and $K S K-K in L^perp$ for the trace pairing. On the projective reciprocal variety the objective after eliminating scale uses $det K/"tr"(S K)^n$. The equation in the radial direction is $"tr"(S K)=n$, giving a unique scale whenever the trace is nonzero. The smooth invertible part is isomorphic by inversion to the invertible part of $PP(L)$. Thus [O] gives
+$ (-1)^s g_m(n) = chi_c { [X] in PP(L): det X !=0, F(X)!=0}, quad F(X)="tr"(S "adj"(X)). $
+Here $chi_c$ denotes Euler characteristic with compact supports. Write $chi$ for it below. Take $n>=2$, the scalar case being immediate.
+
+[N] B. Sturmfels, S. Timme and P. Zwiernik, #link("https://msp.org/astat/2020/11-1/astat-v11-n1-p03-s.pdf#page=9")[*Estimating linear covariance models with numerical nonlinear algebra*], also #link("https://arxiv.org/pdf/1909.00566#page=9")[preprint].
+
+[O] S. Di Rocco, L. Gustafsson and L. Schaffler, #link("https://arxiv.org/pdf/2208.12560#page=2")[*Gaussian likelihood geometry of projective varieties*], Corollary 1.2 and Theorem 1.3(1).
+
+#pagebreak()
+#tag[147   /   TWO RANKS AT THE BOUNDARY]
+= The smoothing formula
+Stratify the singular matrices in $PP(L)$ by $j=dim ker X$ and $b=dim "rad"(S|_(ker X))$. Denote the strata by $Z_(j,b)$. Put $d=n-1$ and choose a general hypersurface $W$ of degree $d$ in this projective space. For $j>=2$ write $v_(j,b)$ for the Euler characteristic of the local Milnor fiber of $F$ there.
+
+#band[$ (-1)^s g_m(n) = frac(1-(1-d)^(s+1),d) - chi(Z_(1,0))
+ + sum_(j>=2,b) (v_(j,b)-1) chi(Z_(j,b) without W). $
+The required values are
+$ v_(j,0)=(j-1)((-1)^(binom(j+1,2)-1)+bold(1)_(j=3)), $
+$ v_(2,1)=1, quad v_(3,2)=2, $
+and zero in the remaining cases with $b>0$.]
+
+Indeed $F$ vanishes on every corank at least two. At corank one its nonvanishing is exactly $b=0$. On invertible matrices the hyperplane in inverse coordinates is smooth before restriction and meets a general linear section transversely. At $(1,1)$ the kernel condition is transverse. The remaining strata have codimension at least three. Thus the projective hypersurface is reduced. A general point section with $s=0$ is immediate. The Euler characteristic of the smooth complement is the first term by adjunction. Apply the projective smoothing formula [P] to a Whitney refinement and subtract $chi(Z_(1,0))$. Pages 148–149 justify the local values, which are constant across the refinement.
+
+== A scalar implementation
+Over $CC[[t]]$ take the row lattice of the vertical stack of $X+t^n S$ and $t^(n+1) I$. Its Smith orders are zero $n-j$ times, $n$ repeated $j-b$ times, and $n+1$ repeated $b$ times by elimination of the invertible block. Thus the colength $n j+b$ encodes both ranks. As on page 84 of the foundation paper, with interior site $a$ and scale $sigma=a/(4n(n+1)^2)$ round $(n-Z_sigma)/sigma$ to the nearest integer. This supplies the local input before Euler integration.
+
+[P] L. Maxim, #link("https://people.math.wisc.edu/~lmaxim/vanishing.pdf#page=23")[*Notes on vanishing cycles and applications*], Theorem 5.4.
+
+#pagebreak()
+#tag[148   /   A NORMAL SLICE]
+= Why only the restriction to the kernel enters
+Work near $X$ of corank $j$ in a projective chart, choosing its first $n-j$ coordinates to give an invertible block. Use the Schur complement $Y$ as a coordinate,
+$ X=mat(B,C;C^T,Y+C^T B^(-1)C), quad
+ P=binom(-B^(-1) C,I_j). $
+At $Y=0$ the columns of $P$ span the kernel. Set $h="tr"(S_(11) B^(-1))$. Block inversion gives, by polynomial continuation,
+$ F(X)=det B dot "tr"((P^T S P+(h/j)Y) "adj"(Y)). $
+
+Reduce the symmetric first factor inside the trace by an analytic congruence near our point, to diagonal blocks $I_(j-b)$ and $Z$, with $Z$ symmetric of size $b$ and zero at the point. Apply the same congruence to $Y$. The mixed determinant changes by a unit, since the trace is the first derivative of the determinant in the indicated matrix direction.
+
+#band[Up to a unit, extra smooth coordinates and an analytic change of variables the local equation is
+$ F_(j,b)(Y,Z)="tr"("diag"(I_(j-b),Z) "adj"(Y)). $]
+
+To check the coordinates, vary the kernel in the rank stratum. On its radical the derivative of the restriction of $S$ gives arbitrary symmetric entries. Indeed pairing by the nonsingular $S$ maps the ambient quotient by the kernel onto the dual of that radical. Choose the variation there to produce half the prescribed matrix and use symmetry. Thus $Z$ gives independent transverse entries within $Y=0$. The congruence on $Y$ has invertible differential in the $Y$ directions there. These smooth rank strata meet a general $PP(L)$ transversely, so the transverse coordinates survive restriction. The argument also shows smoothness of the equation at $(1,1)$.
+
+For $j>=2$ the equation is weighted homogeneous with positive weights. Give the first $j-b$ basis vectors weight one and the last $b$ weight two, use their pair sums on $Y$ and weight two on $Z$. Hence its local Milnor fiber has the homotopy type of $F_(j,b)=1$ by [P, Example 2.10]. This remains true for a nonisolated singularity.
+
+#pagebreak()
+#tag[149   /   LOCAL EULER NUMBERS]
+= Fixed loci on the Milnor fibers
+For a diagonal torus action on an invariant affine set the Euler characteristic equals that of the fixed part. Indeed take a generic one-parameter subgroup preserving the same fixed subspace. On each stratum with a specified first nonzero coordinate of nonzero weight one can set it equal to one after a finite covering. A factor $CC^*$ then gives Euler characteristic zero. The same argument works in invariant projective charts.
+
+== Nondegenerate restriction
+For $b=0$ projectivize $F_(j,0)=1$ to its nonvanishing set. This is a covering of degree $j-1$. On invertible matrices invert and normalize the trace to one. In a split basis the orthogonal torus fixes matrices with one variable per hyperbolic pair in the paired entries and one additional diagonal variable for odd $j$. This means matrices invariant as forms in the affine trace-one slice. Each variable must be nonzero. The trace equation has nonzero coefficients in all $l=ceil(j/2)$ variables. Its Euler characteristic is $(-1)^(l-1)$ by inclusion and exclusion, the sign on page 147.
+
+The other nonvanishing matrices have corank one and nonisotropic kernel line. For each such line the remaining matrix is a projective invertible symmetric form of size $j-1$. This space has Euler characteristic zero for size at least three, by the diagonal torus on projective forms whose fixed points are single entries of rank at most two. In size two the characteristic is one, by removing a smooth conic from the plane. In size one it is one, but for $j=2$ the base of nonisotropic lines has characteristic zero. For $j=3$ that base has characteristic one. This proves the first formula.
+
+== Degenerate restriction
+Write $r=j-b$. For $b>0$ use a different diagonal action. Give the two blocks weights $b$ and $1-r$, using pair sums on $Y$ and weight $-2(j-1)$ on $Z$. It preserves $F_(j,b)$. If $r=1$, only the last symmetric block survives and its determinant is one. In sizes one and two its Euler characteristics are one and two, respectively, and in higher sizes zero by the preceding projective calculation. If $r=b+1$ only the rectangular block $C$ survives, giving $(-1)^b det(C^T C)=1$. A determinant-one column torus gives zero for $b>=2$. For $b=1$ the affine conic has characteristic zero. Otherwise the fixed locus is empty.
+
+#pagebreak()
+#tag[150   /   COMPACT INCIDENCES]
+= Computing the strata without a resolution
+Write $V=CC^n$ and $N=binom(n+1,2)-1$. For $i<=j<=p<n$ form a flag
+$ D subset.eq U subset.eq T subset V, quad
+ (dim D,dim U,dim T)=(i,j,p). $
+Require $S(D,U)=0$ and $T subset.eq ker X$, with $[X] in PP(L)$. Write $Y_(p,j,i)$ for this incidence. Write $E_(p,j,i)(a)$ for its Euler characteristic after removing the pullback of a general hypersurface of degree $a$, with no removal for $a=0$.
+
+#band[For $j=1$ put $a=0$ and for $j>=2$ put $a=n-1$. The stratum characteristic used on page 147 is
+$ sum_(p>=j) sum_(i>=b) (-1)^(p-j+i-b) binom(i,b) E_(p,j,i)(a). $]
+
+Indeed summing over $T$ with the sign forces $U=ker X$, by the binomial theorem and the Grassmannian cell decomposition. Then the choices of $D$ have Euler characteristic $binom(l,i)$ for radical dimension $l$. The remaining sum is one if $l=b$ and zero otherwise. Impossible incidences are empty.
+
+== A compact formula for the computation
+Over the ordinary flag take the projective bundle of lines in $cal(E)="Sym"^2(V/T)^*$, with hyperplane class $H$. Write $Z$ for this smooth space. The restrictions $S(D,U)$ are a section of the bundle $B$ of symmetric restrictions, of rank $i j-binom(i,2)$. Its roots are the pair sums from $U^*$ with at least one member in $D^*$, allowing doubled entries in that block. This is the quotient of $"Sym"^2 U^*$ by $"Sym"^2(U/D)^*$.
+
+The section and the $c=N-s$ hyperplanes cutting out $L$ are general in generated systems. Successive sections are smooth of expected dimension or empty. The auxiliary hypersurface also pulls back from a generated system. Adjunction and Gauss–Bonnet therefore give
+$ E_(p,j,i)(a)=integral_Z c(T Z) frac(c_"top"(B),c(B)) frac(H^c,(1+H)^c(1+a H)). $
+
+#pagebreak()
+#tag[151   /   TWO LOCALIZATION CALCULATIONS]
+= The same compact numbers by different actions
+The program #raw("invariants/lab/adjugate_smoothing.py") evaluates the integral on page 150 using the fixed point formula [Q]. These instructions specify both sums. All arithmetic is rational.
+
+== First sum
+Give the basis of $V$ weights $1,2,4,dots,2^(n-1)$. At every coordinate flag take the differences later minus earlier across its four successive blocks. These are the flag tangent weights. Put $h_l$ equal to the pair sums of the complementary block $V/T$, including doubles. For every choice $h=h_l$, append $h-h_j$ for $j!=l$ to the tangent weights. This list $P$ accounts for the entire projective bundle. Write $B'$ for the weights of $B$, the negatives of the indicated pair sums. Put $m=abs(P)-abs(B')-c$. Add
+$ frac(h^c product B', product P) [z^m]
+ frac(product_(u in P)(1+u z),(1+h z)^c(1+a h z) product_(v in B')(1+v z)). $
+Negative coefficient indices give zero. Only the characteristic classes need equivariant lifts.
+
+== Second sum
+First impose the isotropy equations. Use weights $plus.minus 3^l$ for $0<=l<floor(n/2)$ with one additional zero for odd $n$, and pair opposite weights by $S$. Keep the flags in which no weight of $D$ has its opposite in $U$. Their tangent list $P$ omits the normal weights $B'$ from the flag tangent list.
+
+Integrate the projective fiber first. The relative Euler sequence gives the factor $product_l(1+H-h_l)$ where the $h_l$ may now repeat. Replace $H^j$ by the complete homogeneous symmetric polynomial of degree $j-f+1$ in those $h_l$, with $f=$ rank of $cal(E)$ and negative degrees zero. This is the projective bundle formula. Take the component of degree $abs(P)$ after including the other factors on page 150 except $B$, and divide by $product P$.
+
+[Q] L. W. Tu, #link("https://arxiv.org/abs/math/0102013")[*Computing characteristic numbers using fixed points*], for localization of characteristic numbers.
+
+#pagebreak()
+#tag[152   /   THE DISPUTED ENTRY]
+= All contributions at size six
+For $n=6,m=17$ the starting term is $(1+4^17)/5=3435973837$. The nonzero contributions are as follows. The characteristic in the first row has no auxiliary cut. The remaining ones remove a general quintic.
+
+#table(columns: (12%, 12%, 37%, 39%), stroke: none, inset: 4pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [$j$], [$b$], [Characteristic], [Contribution],
+ [1], [0], [−916], [916],
+ [2], [2], [2939272084], [−2939272084],
+ [3], [0], [929510540], [−929510540],
+ [3], [1], [−479659932], [479659932],
+ [3], [2], [−38597080], [−38597080],
+ [3], [3], [156008], [−156008],
+ [4], [0], [2241358], [−8965432],
+ [4], [1], [−849092], [849092],
+ [4], [2], [−23360], [23360],
+ [5], [0], [−224], [−672],
+ [5], [1], [32], [−32])
+
+#band[Adding to the starting term gives $5289$. The two localization methods agree on every compact input to these sums. The same methods agree for every model dimension in sizes two through six. The covariance column of [N] agrees at 49 of its 50 entries.]
+
+== A consequence for a real sample
+In the archive, *A direct check of 5289 critical points* gives 5289 distinct simple complex solutions for a particular rational model and positive definite rational sample. The integer checker is #raw("invariants/lab/certify_scores.py"). There is one real positive definite solution. The certificate alone is a lower bound.
+
+Together with the generic count this exhausts that fiber. Indeed over the Grassmannian the incidence has coordinates $(L,X,A)$ with $X in L$ invertible, $A in L^perp$ and $S=X+X A X$. It is smooth and irreducible. The 5289 simple branches persist locally. Any additional point would have a disjoint neighborhood meeting the inverse image of the generic open set, giving a larger generic fiber. Thus there is just one stationary point in the positive definite domain. It is the global likelihood maximum by the boundary estimate in the archived note. The cause of the numerical discrepancy in [N] is not determined here.
+
+#pagebreak()
+#tag[153   /   POLYNOMIALITY]
+= Keeping the projective dimension fixed
+For polynomiality compute the compact inputs to page 150 in the other order. Set $c_p=binom(p+1,2)$. Over $PP^s times "Gr"(p,n)$ the condition $T subset.eq ker X$ cuts out $Y_p$ of dimension $s-c_p$. It is a general section of the bundle with class
+$ (n T^* - Λ^2 T^*) ⊗ cal(O)(H) $
+by restricting the symmetric form to $T times V$. Here $H$ is pulled back from the projective factor. Only $p$ with $c_p<=s$ enter, so $p<n$ for every allowed size.
+
+Use roots $x_i$ of $T^*$. Dividing the ambient tangent class by the class of the displayed bundle gives
+$ c(T Y_p)=(1+H)^(s+1)
+product_i(1+H/(1+x_i))^(-n)
+product_(i<j) frac(1+x_i+x_j+H,1-(x_i-x_j)^2). $
+The still smaller flags $D subset.eq U subset.eq T$ and the restriction bundle $B$ have fixed sizes. Their relative tangent class times $c_"top"(B)/c(B)$ pushes down to a series symmetric in $x$, independent of $n$, by the flag bundle formula. Include $1/(1+a H)$ for the cut on page 150. Here $a$ is zero or $n-1$.
+
+#band[For $H^h P(x)$ of total degree $s-c_p$ with $P$ homogeneous, the multiplying coefficient has degree at most $h$ in $n$. The integral of $H^h P$ over $Y_p$ has degree at most $s-h$.]
+
+The first bound follows by expanding the displayed negative powers and the cut factor. For the second bound multiply by the top class of the section defining $Y_p$. After taking the projective coefficient, set $H=1$ by homogeneity. The Grassmannian coefficient formula gives
+$ [x_1^(n-1) dots x_p^(n-p)]
+ P(x) product_i (1+x_i)^n product_(i<j) frac(x_i-x_j,1+x_i+x_j). $
+Indeed integration of a symmetric top class multiplies by the Vandermonde and takes the indicated coefficient, as one sees on Schur polynomials by the alternant formula. In the ratio for the section one expands in the $x$ after putting $H=1$.
+
+#pagebreak()
+#tag[154   /   A BINOMIAL PFAFFIAN]
+= An elementary bound on that coefficient
+Substitute $x_i=y_i/(1-y_i)$ in the coefficient on page 153, using formal residues. The factors $(1+x_i)^n$ and the Jacobians leave $(1-y_i)^(-i-1)$, with the same coefficient indices $n-i$. The last product becomes
+$ product_(i<j) (y_i-y_j)/(1-y_i y_j). $
+This is Schur's Pfaffian with the indicated pair entries. For odd $p$ append one last column of ones with the corresponding negative row. To verify the identity in even size clear denominators. The resulting polynomial is alternating of degree at most $p-1$ in each variable, hence a constant times the Vandermonde. Setting $y_1 y_2=1$ gives the constant one by induction, since $(1-y_1 z)(1-y_2 z)=(y_1-z)(y_2-z)$ there. Append $-1$ for odd size.
+
+For each monomial $x^alpha$ in $P$, put $w_i=i+alpha_i$. Expand the Pfaffian by pairings. A singleton supplies $binom(n,w_i)$. A paired entry with $u=w_i,v=w_j$ supplies
+#band[$ sum_(l=1)^n (binom(l-1,u) binom(l-1,v-1)-binom(l-1,u-1) binom(l-1,v)). $]
+This follows by expanding $1/(1-y_i y_j)$ and using Pascal's identity. Its degree in $n$ is at most $u+v$ by polynomial summation. The binomials vanish at all the required small indices. Summing degrees over a pairing gives at most $sum w_i=c_p+abs(alpha)=s-h$, as claimed. The program #raw("invariants/lab/kernel_polynomial.py") compares 277 instances with ordinary Grassmannian localization.
+
+Thus every correction on page 147 is polynomial of degree at most $s$, and the smooth term is too. Sharpness follows by specialization to a general diagonal model for $n>=m$. By [R] its degree has leading term $2^(m-1)n^(m-1)/(m-1)!$. The simple solutions persist under perturbation as on page 152. This proves the theorem on page 146. #h(1fr) □
+
+[R] C. Eur, T. Fife, J. A. Samper and T. Seynnaeve, #link("https://arxiv.org/pdf/2011.14182#page=2")[*Reciprocal maximum likelihood degrees of diagonal linear concentration models*], Theorem 1.1 for the uniform matroid.

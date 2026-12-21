@@ -320,7 +320,7 @@ $ D=n d/2, quad K_a=n/4 (d^2 + d/a). $]
 For $p=5$ the sixteen local sheets give $D=32$ and $K_(1/2)=96$. This is the whole collision at one placement. It is insensitive to the second group size and to the designation of the symmetric sheet. Even knowing the entire curve in $s$ does not identify that sheet.
 
 == From an aggregate to a labelled question
-A marked branch changes the statistical problem. As proved in *Real critical points of diagonal covariance models*, the four-point colengths through the mark distinguish rectangles. They give folded Hamming distances and hence labelled indices once the real side is chosen. In contrast, the full reading here is forced by the Smith list because the sign directions are transitive. Theorem F shows why the same simplification cannot be expected from a general collision.
+A marked branch changes the statistical problem. As proved in *Critical points of linear covariance models*, the four-point colengths through the mark distinguish rectangles. They give folded Hamming distances and hence labelled indices once the real side is chosen. In contrast, the full reading here is forced by the Smith list because the sign directions are transitive. Theorem F shows why the same simplification cannot be expected from a general collision.
 
 #pagebreak()
 #tag[APPLICATIONS   /   17]

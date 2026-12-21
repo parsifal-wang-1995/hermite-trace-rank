@@ -106,6 +106,10 @@ With fewer real points even their exact positions and heights can lose informati
 
 The [pencil inverse](applications/statistics/indices.pdf#page=28) allows the pencil and the sample to vary together. After normalization, one may specify either the complete feasible critical divisor or all consecutive critical height gaps. A prescribed list of gaps near a collision also gives a [test for analytic descent](applications/statistics/indices.pdf#page=36). The [solver](invariants/lab/pencil_solver.py) works numerically on the interior. The paper treats boundary multiplicities.
 
+## The degree of a general symmetric model
+
+For a general 17-dimensional subspace of symmetric six-by-six covariance matrices, [Sturmfels, Timme and Zwiernik, Table 1](https://arxiv.org/pdf/1909.00566#page=9) report 5,341. The [smoothing calculation](applications/statistics/indices.pdf#page=146) gives **5,289**, agreeing with the two archived computations and a separate [Newton certificate](invariants/score-certificate.pdf#page=1) for the lower bound. The proof computes local Milnor fibers from two ranks and gives a binomial Pfaffian proof of polynomiality. The proposed correction is subject to external review.
+
 ## Reading order
 
 1. **[Foundation](foundation/README.md)** develops the construction, comparison theorem, and limits of recovery. The central object is a finite algebra over a valued base with a chosen order. The placement rules come from arithmetic tensor geometry.
@@ -154,6 +158,9 @@ python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
 python3 -B invariants/lab/quartic_design.py
 python3 -B invariants/lab/quintic_design.py
+python3 -B invariants/lab/adjugate_smoothing.py
+python3 -B invariants/lab/kernel_polynomial.py
+python3 -B invariants/lab/certify_scores.py --workers 4
 python3 -B invariants/lab/pencil_inverse.py
 python3 -B invariants/lab/check_pencil_solver.py
 ```

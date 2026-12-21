@@ -4,7 +4,7 @@
 
 ## 1. Real critical points and statistical models
 
-**[Real critical points of diagonal covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ)
+**[Critical points of linear covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ)
 
 The score equations supply a finite algebra. The first variation of its evaluation action gives projected colengths. For a symmetric variance hyperplane collision these detect rectangles among sign directions. Folded Hamming distance then determines the inertia on each real side.
 
@@ -39,6 +39,7 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [Fixed-sample multiplicities, pp. 121–125](statistics/indices.pdf#page=121) | The reduced caustic, Maxwell and both Stokes loci of the fixed pencil have the versal multiplicities, even when there are too few parameters for versality. [Finite certificates](../invariants/lab/pencil_divisors.py). |
 | [Uniform growth, pp. 126–139](statistics/indices.pdf#page=126) | One rational model with $O_k(M\log^k(2M))$ entries realizes all isolated germs of Milnor number at most $M$ in $k$ state variables and all their unfoldings. [Rational moment checks](../invariants/lab/cross_design.py). |
 | [Quintic jets, pp. 140–145](statistics/indices.pdf#page=140) | The monomial dimension is attained with positive rational baseline samples for every number of variables. [Exact rank tests and rational examples](../invariants/lab/quintic_design.py). |
+| [General symmetric models, pp. 146–154](statistics/indices.pdf#page=146) | A separate proof of polynomiality and a calculation of 5,289 at size six and dimension seventeen via the trace of the adjugate. [Two torus actions](../invariants/lab/adjugate_smoothing.py) and [binomial Pfaffians](../invariants/lab/kernel_polynomial.py). |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 
