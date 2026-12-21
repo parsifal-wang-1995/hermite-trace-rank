@@ -27,7 +27,7 @@ Four is sharp for the labelled indices with these marking conventions. Without a
 For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9. Both tests detect rectangles in a sign cube. For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch.
 
 == From the evaluation action to statistical questions
-#table(columns: (16%, 84%), stroke: none, inset: 3.65pt,
+#table(columns: (16%, 84%), stroke: none, inset: 3.0pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<readings>)[2–16]], [Recovering the real indices. A classical implementation uses projected colengths and the Hessian.],
  [#link(<realization>)[17–27]], [Realizing any analytic isolated germ within fixed bounds, with unfoldings and one positive scale square.],
@@ -43,7 +43,8 @@ For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale 
  [#link(<quintic>)[140–145]], [Exact minimum for quintic jets in every dimension.],
  [#link(<adjugate>)[146–154]], [General symmetric models. Global degree by smoothing the trace of the adjugate and the disputed count at size six.],
  [#link(<ten>)[155–172]], [The sharp size at ten and the first nonzero central height class.],
- [#link(<lower>)[173–183]], [One logarithm in every dimension and its necessity for independent sampling.])
+ [#link(<lower>)[173–183]], [One logarithm in every dimension and its necessity for independent sampling.],
+ [#link(<sextic>)[184–191]], [The exact minimum for sextic jets in every dimension.])
 
 The common input is the evaluation action in *Evaluation actions on finite fibers*. For the fixed pencil the last inverse recovers its full restriction table from real height gaps at the maximal real count, with a mean position in one parity.
 
@@ -513,9 +514,9 @@ The Lean module #raw("CovarianceJets.lean") proves the homogeneous identities th
 = How many variances are needed?
 Here we ask for full local control of degree-$d$ jets of the profiled objective in the fixed coordinates of page 18, with constant term zero. This is a stronger requirement than realizing one specified singularity up to a change of coordinates.
 
-#band[*Sharp size in low degrees.* For all $k>=1$ and $d=1,2,3,4,5$ the least possible number of variances is $n=binom(k+d,d)$. Rational directions and positive rational baseline samples suffice. The same conclusion holds for $k=1$ in every degree.]
+#band[*Sharp size in low degrees.* For all $k>=1$ and $1<=d<=6$ the least possible number of variances is $n=binom(k+d,d)$. Rational directions and positive rational baseline samples suffice. The same conclusion holds for $k=1$ in every degree.]
 
-The lower bound was proved on page 18. Pages 44–46 treat degree four and pages 140–145 degree five. Affinely independent nodes handle degree one. For mean-zero nodes write $m_j$ for the uniform average of $(v_i · x)^j$. Comparing coefficients as on page 22, the required weighted moments through degree three are $0,m_2/2,m_3/3$.
+The lower bound was proved on page 18. Pages 44–46, pages 140–145 and pages 184–191 treat degrees four through six. Affinely independent nodes handle degree one. For mean-zero nodes write $m_j$ for the uniform average of $(v_i · x)^j$. Comparing coefficients as on page 22, the required weighted moments through degree three are $0,m_2/2,m_3/3$.
 
 == Quadratic jets
 Include the origin, the $2k$ points $e_i,-k e_i$ and all the $e_i+e_j$ with $i<j$. Their sum is zero. Put half the probability on the origin and distribute the other half uniformly among all nodes, including the origin. This gives the required moments. Evaluation is invertible since vanishing at the axis points and the origin removes the pure terms and evaluation on the pairs then removes the mixed terms.
@@ -2613,7 +2614,7 @@ Set $epsilon=2^(-24)$, $X=epsilon^2 x$ and $Y=epsilon y$. In coordinates $u=x$, 
 #pagebreak()
 #tag[140   /   EXACT SIZE IN DEGREE FIVE]
 = A quintic design in every dimension <quintic>
-The size problem for full jets in specified coordinates differs from the realization problem on page 126. Here the parameter count is sharp through degree five.
+The size problem for full jets in specified coordinates differs from the realization problem on page 126. Page 184 extends the construction to degree six.
 
 #band[*Quintic theorem.* For every $k>=1$,
 $ N_k (5)=binom(k+5,5). $
@@ -3441,3 +3442,178 @@ For fixed $x$ let $Y=log(1/abs(x-X_1))$. Uniformly, $Y>=-log 2$ and $Pr(Y>t)<=C 
 By Cauchy–Schwarz on the covariances, the integral of $H$ against $(x-a)^2 R_m$ has variance $O(m^(-6)/n)$. Thus except with conditional probability $O(1/n)$,
 $ integral ((x-a)^2-K^2/m^2) R_m (x) q_n (x) dif x < 0 $
 for sufficiently large fixed $K$, since $q_n<=H/pi$. The polynomial multiplying $q_n$ is nonnegative on the nodes and has degree at most $N-1$. The expected number of failed gap tests among empty intervals is $O(𝔼 Z/n)$. Markov's inequality gives a successful obstruction with probability tending to one. #h(1fr) □
+
+#pagebreak()
+#part[XIV   /   Minimal designs for sextic jets][184   /   EXACT SIZE IN DEGREE SIX]
+= The first correction on triples <sextic>
+Minimize the size $N_k (d)$ on page 41 over rational linear covariance models. Require an open neighborhood of the zero jet in all coefficients of the profiled objective, using the $k$ prescribed local coordinates of page 18.
+
+#band[*Sextic theorem.* For every $k>=1$,
+$ N_k (6)=binom(k+6,6). $
+The baseline sample and model can both be rational. In particular every small rational jet of degree six admits positive rational data in that model.]
+
+The proof uses polynomial interpolation and the implicit function theorem. The size theorem itself is classical in method. It lets us build finite critical algebras for testing the evaluation action. For instance a small nonzero multiple of $sum_i x_i^6$ as the leading form gives a critical point of multiplicity $5^k$ by the regular sequence of initial derivatives. The model requires only $binom(k+6,6)$ diagonal entries.
+
+== Reducing the moment equations
+Page 27 treats $k=1$. Let $k>=2$, $n=binom(k+6,6)$ and $m_j$ be the empirical average of $(v dot x)^j$ over our $n$ points. We shall make $m_1=m_3=0$, with only even exponents in $m_2,m_4$. In $m_5$ we eliminate every term using four or five variables and the permutations of $(3,1,1)$ on any triple.
+
+Start each node at weight $1/(6n)$. For a correction $c_v$ to these weights the required polynomials $sum_v c_v (v dot x)^j$ for $j=0,...,6$ are
+$ 5/6, quad 0, quad m_2/3, quad 0, quad m_4/12+m_2^2/8, quad
+ m_5/30, quad m_2 m_4/8+m_2^3/48. $
+Indeed expand $B(-x)=exp(sum_(j>=1) m_j/j)$ on page 18. Divide an individual coefficient by its multinomial factor to get the correction to that monomial moment.
+
+On each support of size $a$ use $binom(6,a)$ points, including one at the empty support. This gives $n$ by Vandermonde's identity. By page 44 the diagonal interpolation block tests degree at most $6-a$ on the active variables. No correction is needed on supports of size at least four. The triple moment with exponents $(2,2,2)$ is now positive and requires a new block.
+
+#pagebreak()
+#tag[185   /   CHOOSING THE RADII]
+= A limit with strictly positive weights
+The following are *squared* coordinates. Use
+$ r=k^2/6, quad t=k/6, quad s=n/(4k), quad R=s sqrt(k+2). $
+At each location in the list include every choice of signs on the square roots. Place all still unused nodes at zero for now.
+#table(columns: (1.5fr, 2.6fr, 1.8fr, 1.6fr), inset: 5pt, stroke: none,
+ fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
+ [Support], [Squared coordinates], [Active nodes], [Extra zeros],
+ [Axis], [$r,s,R$], [6], [0],
+ [Pair], [$(r,r),(t,s),(s,t)$], [12], [3],
+ [Triple], [$(r,r,r)$], [8], [12])
+
+For distinct coordinates take the empirical moments $A=𝔼 X^2$, $B=𝔼 X^4$ and $D=𝔼 X^2 Y^2$. Here $B$ is a number. Put $i=k-1$, $j=k-2$, $u=i j/2$. Counting the signs gives
+$ n A=2(r+s+R)+4i(r+t+s)+8u r, $
+$ n B=2(r^2+s^2+R^2)+4i(r^2+t^2+s^2)+8u r^2, $
+$ n D=4r^2+8t s+8j r^2. $
+
+== Triangular equations for the corrections
+Write $H$ for the total correction per triple. On a pair write $P,Q,Q$ for the totals in the displayed order. Split each total equally among its signs. Page 184 gives the moment targets for $(2,2,2),(2,2),(4,2)$ respectively as
+$ G=A D/40+A^3/720, quad T=D/12+A^2/24, $
+$ U=A(B+6D)/120+A^3/240. $
+The three equations are
+$ r^3 H=G, quad r^2 P+2t s Q=T-j G/r, $
+$ r^3 P+t s(t+s) Q=U-j G. $
+In particular $Q=(U-r T)/(t s(t+s-2r))$. For $k=2$ there are no triples and their contributions vanish. All moments with an odd exponent vanish by symmetry.
+
+#pagebreak()
+#tag[186   /   A UNIFORM SIGN CHECK]
+= Seven inequalities in one variable
+Use total corrections $a,b,c$ on the three axis pairs at squared radii $r,s,R$. For $p=1,2,3$ take the targets
+$ (C_1,C_2,C_3)=(A/3, B/12+A^2/8, A B/8+A^3/48). $
+After the larger supports the remaining equations are
+$ r^p a+s^p b+R^p c=L_p, $
+$ L_p=C_p-i(r^p P+(t^p+s^p) Q)-u r^p H. $
+Thus $a=(L_3-(s+R)L_2+s R L_1)/(r(r-s)(r-R))$, and similarly by permutation. At the unique node of empty support put the correction
+$ o=5/6-k(a+b+c)-binom(k,2)(P+2Q)-binom(k,3)H. $
+The extra zeros retain their starting weights.
+
+#band[*Positivity certificate.* Substitute $k=(z+2)^2-2$, $sqrt(k+2)=z+2$ for $z>=0$. The following seven ratios of final weight to starting weight are positive. The degree pairs in the same order are for the reduced numerator and denominator.
+$ 1+6n o, quad 1+3n a, quad 1+3n b, quad 1+3n c, $
+$ 1+3n P/2, quad 1+3n Q/2, quad 1+3n H/4. $
+$ (101,89), quad (99,91), quad (91,89), quad (87,87), $
+$ (58,54), quad (52,52), quad (42,42). $]
+
+Here is a finite coefficient check. In $QQ(z)$ form $A,B,D$, then $G,T,U$, then $H,Q,P$, then $a,b,c,o$, in that order. For each ratio divide out the polynomial gcd and choose a positive leading denominator coefficient. In both polynomials all coefficients from the constant to the leading one are strictly positive. The same test works for $s-2r,s-t,R-s$. These expansions are reproduced by #raw("symmetric_limit") in the script on page 191. This also proves the distinctness used above and affine independence of the three squared locations in each pair.
+
+#pagebreak()
+#tag[187   /   BREAKING EXCHANGE SYMMETRY]
+= Three free corrections on each pair
+Allow the three squared locations $(a_l,b_l)$ on each pair to vary independently, retaining the four signs. Also vary the three squared axis radii separately on each axis. Keep the triple corners fixed. The even equations still have a unique solution. On a pair $i,j$, the three totals $C_l$ contribute the columns $a_l b_l (1,a_l,b_l)^t$. The triple totals come first and the axes last. Positivity persists.
+
+== Dependence on the axis data
+Let $A_i,B_i$ be the empirical second and fourth moments of coordinate $i$ and $D_(i j)$ the empirical mixed square moment. These $A_i,B_i$ vary independently near the starting values since any two distinct squared radii give a nonsingular derivative. This variation leaves all $D_(i j)$ fixed.
+
+For a triple of distinct indices write
+$ G_(i j h)=(A_i D_(j h)+A_j D_(i h)+A_h D_(i j))/120+A_i A_j A_h/720, $
+and put $V=sum_(h != i,j) G_(i j h)$ for the given pair. Its moment targets after the triples are
+$ D_(i j)/12+A_i A_j/24-V/r, $
+$ (A_j B_i+6A_i D_(i j))/120+A_i^2 A_j/240-V $
+and the second expression with $i,j$ exchanged.
+
+#band[For a given pair, the three totals and the six squared entries together range over an open set in nine variables, in every sufficiently small neighborhood of the symmetric limit.]
+
+Indeed the last two targets are independent in $B_i,B_j$. The first is nonconstant in the second moments. The coefficient of $A_i A_j$ is $1/24-sum_(h != i,j) A_h/(720r)$, which cannot vanish identically. Thus the derivative has full rank on a dense open set. We need this argument separately for each pair. Finitely many nonzero polynomial conditions on their data then hold simultaneously after arbitrarily small variations, by clearing the nonzero denominators. Fix such a variation for the test on page 188.
+
+== Why an asymmetry is useful
+At the original locations the exchange of the coordinates swaps the last two locations and their totals agree. On the nine equations of page 188 the invariant subspace then has dimension six, with two unweighted rows and four weighted rows after symmetrizing. On the nine variables it has dimension five. The fixed location gives two invariant variables, and the exchanged pair gives three. Hence the derivative at that configuration is necessarily singular.
+
+#pagebreak()
+#tag[188   /   THE MIXED EQUATIONS]
+= A nonsingular nine by nine derivative
+Use $X,Y$ for the two coordinates. Enforce the five unweighted sums of
+$ X Y, quad X Y^3, quad X^3 Y, quad X Y^2, quad X^2 Y $
+to be zero, including all larger supports. Also solve the fifteen correction equations for mixed monomials through degree six. The three extra points on this pair will have zero correction. We have twenty equations and will vary twelve active weights and eight position variables.
+
+For now keep the extra points at zero. Split weight variations on the four signs $sigma,tau$ into the characters $1,sigma,tau,sigma tau$. Each of the first three characters controls three correction equations with matching parity. After nonzero column factors their matrices evaluate $1,X^2,Y^2$ at the three squared locations. All are invertible.
+
+== The six remaining correction equations
+These concern $X^(2i+1)Y^(2j+1)$ with $i+j<=2$. Their targets are zero. Include the first three unweighted equations above, for $i+j<=1$. On a location $(a,b)$ with total correction $C$, so the four individual corrections are $C/4$, use variables $v,p,q$ with
+$ delta c_(sigma tau)=frac(sigma tau v,4 sqrt(a b)), quad
+ (delta X,delta Y)=frac(sigma tau,sqrt(a b))(X p,Y q). $
+In the three unweighted rows divided by four, then in the six correction rows, the corresponding columns are
+$ a^i b^j (0,2i+1,2j+1), quad
+ a^i b^j (1,C(2i+1),C(2j+1)). $
+
+#band[Order each set of rows by increasing $i+j$ and then $i$. For $(a,b,C)$ equal in turn to $(1,2,3),(3,4,2),(1,3,1)$ the determinant is $262656$. Hence by page 187 it can be made nonzero on every pair.]
+
+For the other two position variables translate all four points of the first location horizontally and vertically. They give diagonal derivatives $4b,4a$ in the last two unweighted rows. They contribute zero in the nine rows just tested. The nine variables contribute zero in the last two unweighted rows. This proves the required invertibility by blocks.
+
+#pagebreak()
+#tag[189   /   RESTORING INTERPOLATION]
+= Why the extra points give full rank
+First keep the extra triple and larger points at zero. Treat all pairs together. In the correction targets use page 184 with the even parts of $m_2,m_4$ and the actual $m_5$. Adjust two common shifts on each axis to cancel the sums of first and third powers. The derivative has rows $(2,2),(6a,6b)$ for distinct squared radii $a,b$. Use the triple totals $G_(i j h)/r^3$ from page 187. These operations depend analytically on all the positions.
+
+In the nine rows on each pair the target and triple contributions vanish identically. Thus the dependence of moments across pairs does not affect the block on page 188. In the other correction rows the remaining weight variables have the invertible matrices there. The implicit function theorem solves the simultaneous system.
+
+== A second order interpolation test
+On every pair now take the three extra points
+$ epsilon (1,1), quad epsilon (2,1), quad epsilon (1,-3). $
+Their sum of products is zero. Hence the five unweighted equations change by $O(epsilon^3)$. Changes in the active weights may be larger. The nine equations and the last two unweighted rows still force all active pair positions to change by only $O(epsilon^3)$. Indeed with positions fixed at the limit, sign-symmetric weight changes and changes with a single odd character give zero in all six correction rows with both exponents odd. Their first and second derivatives alone cannot force any position change.
+
+#band[After stripping the column factors $X Y$, the pair block is invertible for sufficiently small $epsilon>0$.]
+
+The twelve original points impose twelve independent conditions on quartics by splitting into sign characters. Their kernel consists of quadratics in $X^2,Y^2$ vanishing at the three squared locations. The value and both first derivatives at zero in these squared variables are independent on this kernel. A homogeneous binary quadratic vanishing on three distinct directions must be zero.
+
+Keep the first extra evaluation and subtract it from each of the other two, dividing the differences by $epsilon^2$. On the kernel the three limiting tests are the stated value and derivatives up to an invertible matrix of determinant 24. For general quartics the subtracted rows can grow as $O(1/epsilon)$. Elimination against the twelve perturbed columns changes the kernel tests by only $O(epsilon^2)$, since their entries on the kernel are $O(epsilon^3)$. This proves invertibility.
+
+#pagebreak()
+#tag[190   /   CANCELLATIONS ON LARGE SUPPORTS]
+= Restoring the remaining points
+Fix the pair parameter sufficiently small and use a second small parameter $eta>0$. On six variables put one point with all entries $eta^4$. On five variables use $eta^3$ times
+$ (5-(k-5)eta^5,1,1,1,1), quad bold(1)-2e_i quad (1<=i<=5). $
+The sum of the fivefold products including larger supports is zero. At $eta=0$ the unscaled affine determinant is $-96$.
+
+Write $C(p)$ for the three cyclic permutations of the first three entries of a tuple, in order beginning with $p$. On four variables use $eta^2$ times the following fifteen points, subject to small changes.
+$ C(-1,1,2,-1), quad C(-2,1,-1,2), $
+$ C(-1,1,1,-1), quad C(-1,2,2,1), $
+$ (1,1,1,1), quad (1,1,1,-2), quad (-2,-2,-2,1). $
+On each triple retain the eight original corners and use $eta$ times the twelve points
+$ C(-1,1,2), quad C(-1,2,2), quad C(1,2,2), quad C(-2,1,-1), $
+again subject to small changes.
+
+#band[For the two lists respectively, direct summation gives
+$ sum X Y Z W (1,X,Y,Z,W)=0, $
+$ sum X Y Z (1,X,Y,Z,X^2,Y^2,Z^2)=0. $
+The derivative determinants in the first five and first seven entries in row order are $144$ and $15168$.]
+
+Enforce the four-variable conditions first, including all larger contributions. Divide the coordinates by $eta^2$ before computing the sums. The added terms are analytic and vanish at zero, so we can correct those five entries by the implicit function theorem. Now enforce the three-variable conditions in the same way after division by $eta$. The original corners contribute identically zero. This supplies the cancellations of page 184 on all these supports.
+
+The four-variable quadratic evaluation determinant is $1920116016$ at the displayed list. Use increasing degree and lexicographic order of the nondecreasing index tuples. Invertibility persists. The cubic test on the triple requires one more argument.
+
+#pagebreak()
+#tag[191   /   THE CUBIC BLOCK AND COMPLETION]
+= Separating twelve conditions near zero
+The eight triple corners impose independent conditions on cubics by their sign characters. A basis of the kernel consists of
+$ (X^2-r,Y^2-r,Z^2-r) times (1,X,Y,Z), $
+where all twelve pairwise products are taken. Replace the first factor list by $X^2-r, X^2-Y^2,Y^2-Z^2$. On the extra points divide the last two factors by $eta^2$, the nonconstant linear factors by $eta$, and the first factor by $-r$. The limiting evaluation matrix on the twelve unscaled rows of page 190 has columns
+$ (1,X^2-Y^2,Y^2-Z^2) times (1,X,Y,Z). $
+Its determinant is $-2902376448$. Thus the cubic block too is invertible.
+
+== Completing the moment equations
+Only the permutations of $(2,2,1)$ in degree five and $(2,2,2)$ in degree six can require triple corrections. Use only the original eight corners. The constant sign character gives their required total $G_(i j h)/r^3$. For each fifth degree moment use the sign character of its odd coordinate. Its multiplier is nonzero since the coordinates have magnitude $sqrt(r)$. These four characters contribute zero on every other mixed triple row through degree six. The three new coefficients tend to zero with $eta$.
+
+Use these analytic corrections in the pair equations and restore the axis and pair cancellations by page 189. The derivative remains invertible for the fixed small $epsilon$. Solve the six pure moments on each axis by the six nonzero distinct nodes there and use the origin for the total. At $epsilon=eta=0$ the corrections tend to the perturbed sign-symmetric solution of page 187. First choose $epsilon$, then choose $eta$ with $epsilon$ fixed. The resulting weights stay positive by continuity. Interpolation on the complete set follows by descending supports. Perturb to rational coordinates and solve the original equations on page 18 anew. Invertibility and positivity persist. This proves the sextic theorem. #h(1fr) □
+
+== Exact checks
+The program #raw("invariants/lab/sextic_design.py") checks the coefficient signs and all local tests. For the finite examples it replaces $(s,t)$ by $(s,1.02t)$, takes $epsilon=10^(-2)$, $eta=epsilon^2$ and solves for approximate locations. It rounds the entries to multiples of $10^(-70)$, computes $B$ without symmetry assumptions and checks every equation and weight over $QQ$. The table gives rounded minimum weights.
+#table(columns: (1.6fr,1fr,1fr,1fr,1fr,1fr), inset: 4pt, stroke: none,
+ fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
+ [$k$], [2], [3], [4], [5], [6],
+ [Nodes], [28], [84], [210], [462], [924],
+ [$10^6 min w$], [2715.46], [1006.33], [391.25], [109.99], [54.53])

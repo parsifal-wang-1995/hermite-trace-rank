@@ -12,7 +12,7 @@ The score equations supply a finite algebra. The first variation of its evaluati
 
 * For **real recovery**, start with the [variance hyperplane](statistics/indices.pdf#page=3), compare the [four-height inverse](statistics/indices.pdf#page=50), then see why the ambiguity can [grow in products](statistics/indices.pdf#page=102).
 * For **covariance pencils**, first decide what can vary. The [global inverse](statistics/indices.pdf#page=28) moves both slopes and masses. The [local inverse](statistics/indices.pdf#page=110) holds slopes fixed. The latter recovers the nonreal contacts at the maximal real count.
-* For **model construction**, start with [one model for a bounded family](statistics/indices.pdf#page=17). The [single-logarithm bound](statistics/indices.pdf#page=173) applies a weighted sampling theorem to the [gradient quotient](statistics/indices.pdf#page=127). The [quintic construction](statistics/indices.pdf#page=140) treats the stronger requirement of controlling all coefficients in fixed coordinates.
+* For **model construction**, start with [one model for a bounded family](statistics/indices.pdf#page=17). The [single-logarithm bound](statistics/indices.pdf#page=173) applies a weighted sampling theorem to the [gradient quotient](statistics/indices.pdf#page=127). The [sextic construction](statistics/indices.pdf#page=184) treats the stronger requirement of controlling all coefficients in fixed coordinates.
 * For **global enumeration**, the [adjugate calculation](statistics/indices.pdf#page=146) uses general symmetric matrices and a generic sample. Its local corrections only need two ranks at each matrix.
 
 ### Results and proof sources
@@ -25,7 +25,7 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [Two positive sample paths, pp. 14–15](statistics/indices.pdf#page=14) | In one product model the local scalar hierarchies agree but the absolute alternating counts are 2 and 0. The affine relations in the integral tensors recover the distinction. |
 | [Local realization, pp. 17–21](statistics/indices.pdf#page=17) | A fixed rational linear model realizes all analytic unfoldings with prescribed variable and Milnor number bounds, up to a positive square, rescaling and a parameter function. |
 | [Ten-coordinate model, pp. 22–24](statistics/indices.pdf#page=22) | A positive rational sample family changes its alternating count from 0 to −2. An adaptive procedure based only on valuation data after rational preprocessing cannot detect the chamber on every input. |
-| [Optimal jet designs, pp. 26–27](statistics/indices.pdf#page=26) | The monomial count suffices in every dimension for degrees up to five (proofs on pp. 44–46 and 140–145) and in every degree for one state variable. |
+| [Optimal jet designs, pp. 26–27](statistics/indices.pdf#page=26) | The monomial count suffices in every dimension for degrees up to six (proofs on pp. 44–46, 140–145 and 184–191) and in every degree for one state variable. |
 | [Pencil inverse, pp. 28–33](statistics/indices.pdf#page=28) | Normalized inverse from all feasible critical directions or from the whole ordered list of height gaps. |
 | [Collisions, pp. 34–37](statistics/indices.pdf#page=34) | Gap orders recover the oriented sequence of contacts. A separate equality test on the gaps decides analytic descent. |
 | [Sensitivity, pp. 39–40](statistics/indices.pdf#page=39) | Both inverse Jacobians are strictly totally positive for simple feasible configurations. |
@@ -52,6 +52,7 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [Reflection construction at ten, pp. 155–163](statistics/indices.pdf#page=155) | Eleven rational rows suffice for all analytic unfoldings, including the complete $X_{10}$ and $J_{10}$ families. [Exact intervals and inverse](../invariants/lab/length_ten.py). |
 | [Sharp minimum at ten, pp. 164–172](statistics/indices.pdf#page=164) | Ten rational rows suffice. The weighted cubic family needs centers off the reflection axis. [Validated arcs and sample reconstruction](../invariants/lab/weighted_cubic.py). |
 | [Separate positive rules, pp. 173–183](statistics/indices.pdf#page=173) | $O_k(M\log(2M))$ variances in every fixed dimension. The weights adapt to the monomial basis. [Exact examples](../invariants/lab/lower_sets.py) show why separate weights can be essential. The logarithm is necessary for the stated independent sampling problem. |
+| [Sextic jets, pp. 184–191](statistics/indices.pdf#page=184) | The full monomial count suffices in every dimension. An asymmetric perturbation restores the mixed derivatives. [Exact inequalities and examples](../invariants/lab/sextic_design.py) include the complete 924-node system in dimension six. |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 
