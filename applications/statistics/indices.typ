@@ -27,7 +27,7 @@ Four is sharp for the labelled indices with these marking conventions. Without a
 For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9. Both tests detect rectangles in a sign cube. For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch.
 
 == From the evaluation action to statistical questions
-#table(columns: (16%, 84%), stroke: none, inset: 2.35pt,
+#table(columns: (16%, 84%), stroke: none, inset: 2.05pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<readings>)[2–16]], [Recovering real indices by projected colengths and the Hessian.],
  [#link(<realization>)[17–27]], [Realization within fixed bounds, with unfoldings and a scale square.],
@@ -51,9 +51,10 @@ For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale 
  [#link(<einverse>)[219–229]], [The exceptional real inverses. Certified four-label comparisons.],
  [#link(<esix>)[230–232]], [Four labels for arbitrary real height germs at $E_6$.],
  [#link(<coefficients>)[233–249]], [Numerical probes at the first weighted separation.],
- [#link(<exceptional-full>)[250–272]], [All exceptional arcs. Four labels for indices, five for the class.])
+ [#link(<exceptional-full>)[250–272]], [All exceptional arcs. Four labels for indices, five for the class.],
+ [#link(<simple>)[273–279]], [Sharp cutoffs for all real simple types with and without the real form.])
 
-The common input is the evaluation action in *Evaluation actions on finite fibers*. For the fixed pencil the last inverse recovers its full restriction table from real height gaps at the maximal real count, with a mean position in one parity.
+For the general real inverse start with the last entry. The common input is the evaluation action in *Evaluation actions on finite fibers*.
 
 #pagebreak()
 #set heading(offset: 1)
@@ -5123,3 +5124,134 @@ There are six parameters and twelve coordinates, with three equations per label 
 All these tests use the monomial rows from page 220 with the original weights. Translation of $Y$ preserves the row modules. Each tested minimum is below the truncation order, so reduction to this precision suffices. The checks include the two exact coefficients of page 271. They test the finite calculation separately from the proof for all orders and all jet levels.
 
 Use the additional argument #raw("--csv families.csv") to export the parameters and positions in the displayed coordinates before the final state rescaling. The last four entries in each row are exact rational coordinates in the indicated basis. The series for the original height is obtained by multiplying its scaled value by $t^12$.
+
+#pagebreak()
+#part[XX   /   The simple real inverse][273   /   ALL SIMPLE TYPES]
+= Sharp cutoffs for the real inverse <simple>
+Suppose the central germ after splitting has simple type $A_n,D_n$ or $E_n$. Its $n>=2$ critical points are real and simple on the chosen side of an analytic disk. Retain the labels after splitting, including at height ties, and give the positive and negative ranks of the split quadratic part. The parameter is fixed. Work with the ordinary evaluation action. On subsets through size $k$ read the scalar table and retain the successful real coefficients of the two-entry tests on page 233. At $k=0$ give no readings.
+
+#band[*Simple inverse theorem.* With the labelled height germs given, the entries below are the least $k$ for all labelled Morse indices and for the real analytic right class on the original disk. For the indices the first nonzero term of each height difference suffices, marking exact ties.]
+#table(columns:(36%,16%,16%,16%,16%),stroke:none,inset:4.6pt,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [Type],[Known],[Known],[Hidden],[Hidden],
+ [Central real form],[Indices],[Class],[Indices],[Class],
+ [$A_2$],[0],[0],[0],[0],
+ [$A_3$],[0],[0],[3],[3],
+ [$A_n$, $n>=4$],[3],[3],[3],[3],
+ [$D_4$, one real line],[0],[0],[4],[4],
+ [$D_4$, three real lines],[4],[4],[4],[4],
+ [$D_n$, odd $n>=5$],[4],[4],[4],[4],
+ [$D_n$, even $n>=6$],[3],[3],[4],[4],
+ [$E_6,E_7$],[4],[4],[4],[4],
+ [$E_8$],[4],[5],[4],[5])
+
+“Known” supplies the signed real normal form. “Hidden” supplies only the complex type, and the bound is for the whole complex type over the reals. The lines at $D_4$ count distinct real lines of the binary cubic. At four or more labels the underlying complex type itself need not be supplied, by page 274.
+
+The results concern simple singularities of the potential. Simple *generic points* alone would not imply this hypothesis on the central germ. The statistical applications use analytic right equivalence, which preserves both the critical orders and the indices. The split directions add their negative rank to every index.
+
+#pagebreak()
+#tag[274   /   WHAT THE DATA MEAN]
+= Deciding the central type
+Put $g=min_(i!=j)nu(h_i-h_j)$ for the actual critical heights, and $l=min_(i!=j)delta(i j)$ for the ordinary order, using common units on any splitting disk. For a simple central germ the ratio $g slash l$ obeys the following rules.
+#table(columns:(32%,68%),stroke:none,inset:6pt,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [$A_n$],[$n+1$],
+ [$D_n$],[$n-1$, including $D_4$],
+ [$E_6,E_7,E_8$],[At most $4,9/2,5$, respectively])
+
+The first two equalities follow by the arguments on pages 252–253 without the initial anisotropic scaling. The ordinary pair colength is the minimum order of a coordinate difference. For the last row use the lower weight times $g slash D$ from page 234. The alternatives for each $n$ are disjoint. Thus even the hidden columns of page 273 can be used with only the promise of simplicity and the rank, at the cost of at least a pair test to perform this preliminary classification when needed.
+
+== Returning from the splitting disk
+Use one analytic normal form over the actual parameter disk for each of the two germs under comparison. Its existence follows from the splitting and versality arguments on pages 20–21. On a common ramification the inverses in this chapter give equality of the normal form parameters up to a constant central symmetry. At $A_n$ use page 275, at $D_n$ with $n>=5$ use page 195, and at the exceptional types use pages 222 and 264. For $D_4$ the affine comparison on page 257 gives a fixed linear symmetry. Use the invariant quadratic complement of page 51, so translation must vanish also here.
+
+The equality of parameter germs under this same symmetry holds before ramification by injectivity of substitution of a power. This proves descent of the right class. The indices are computed on the indicated real side. This argument makes no assertion about extending an arbitrary permutation of labels at a permanent tie. If the height germs are distinct, every right equivalence matching the actual values automatically matches their labels. The resulting integral order and all its stationary orders are then determined in that labelling.
+
+#pagebreak()
+#tag[275   /   ONE RESIDUAL VARIABLE]
+= When heights alone suffice
+Remove the split squares. In type $A_n$ the centered derivative is $epsilon product_i (x-u_i)$ with $sum u_i=0$, $epsilon=plus.minus 1$. Choose the positive sign when $n$ is even by changing the orientation. Each adjacent height comparison in position order is strict, with sign $epsilon (-1)^(n-i)$ between positions $i,i+1$. A lower endpoint relative to its neighbor is a minimum and the indices alternate.
+
+On triples the leading differences are all proportional, so the sign test on page 211 recovers betweenness, hence the order up to reversal. For even $n$ the first height comparison resolves the orientation. For odd $n$ it gives $epsilon$ independently of reversal, and reversal is allowed. The ordered inverse on page 247 recovers the parameters. At length two the lower height itself specifies the minimum. At length three with known sign the central position has the unique highest or lowest value, and the two endpoint assignments differ by reflection.
+
+#band[For $n>=4$ even a known sign and all integral pair projections need not determine the labelled indices.]
+
+For four successive positions starting at a maximum prescribe the two sequences of ranks
+$ 2,1,4,3 quad "and" quad 3,1,4,2. $
+At a minimum negate all four heights instead. Extend in the same way by strict alternation at the remaining positions, taking successive new highs and lows as needed. Use the ordered inverse with simple constant nodes. Scale every position by $t$ and every height by $t^(n+1)$. All pair projections are just pairs agreeing modulo $t$. Labels two and three switch indices. The real right classes are therefore different. For $n=3$ with the sign hidden, the position ranks $1,3,2$ and $2,1,3$ give the corresponding obstruction.
+
+== The four-point cubic
+For the one-real-line cubic the affine relation has a two-against-two sign pattern, and for three real lines a singleton pattern. Indeed the two gradients on page 51, a pair of squares and the conjugate square in complex notation, have local degrees zero and $-2$. Each saddle counts negatively. Hence the one-real-line inverse has just the list with both extrema on page 50. With the sign hidden full relative parity distinguishes the lists. The example on page 267 by itself, with the fourth height perturbed as on page 269 and scaled by a cubic power, gives identical integral triples and different extrema at the three-real-line form.
+
+#pagebreak()
+#tag[276   /   THE TWO LONG SERIES]
+= What the sign saves in the $D$ series
+For $n>=5$ the recovery on page 211 applies. It gives the central real sign when it was not supplied, since the cut determines it by page 193, also for a tied vertical pair. For even $n$ with known sign, two labels cannot suffice. Choose two valid counts $q$ on the right of the pole giving different numbers of minima. The choices $2,4$ work at positive sign and $1,3$ at negative sign. Assign the same set of distinct heights in an order satisfying the successive comparisons of each cell, possible since the inequalities form an oriented path. Apply the inverse and scaling on pages 193–196. In both cases every integral pair consists of entries agreeing modulo $t^2$.
+
+For odd $n$ the lower bound of page 216 uses the negative sign. Negate both potentials and reflect the long coordinate to give the positive form, with identical negated heights and reversed indices. Pages 277–278 give an obstruction for every $n>=5$ when the real form is hidden, covering the change from three to four labels in even rank.
+
+== Real forms at the exceptional points
+At rank six allow either sign of the pure quartic in the two candidates. All weighted and colength tests are unchanged. In the triangular comparison the leading coefficient of $X^3$ fixes the real scale of $X$ and then the sign of the quartic is unchanged by any admissible change of $Y$. This applies also after the extra pure cube normalization on page 240. In the double-line proof the first polynomials agree by the height scale on page 259. On a single projection the $5+1$ case gives the sign by $a^2=sigma w$ on page 245. In the $3+3$ case the sign factor of either residual cubic derivative is the quartic sign, recovered by page 246.
+
+It follows that no assumed real form is needed for the exceptional bounds. The lower bounds hold with that form fixed by pages 265–271.
+
+== How much of the heights enters the indices?
+The ordinary one-variable and pole inverses use just comparisons for the indices. At an exceptional separation use leading terms of all pair differences to determine the first heights relative to a common height, then use the same data inside each cluster after dividing by the known power. Pages 252–264 need no further terms to determine the indices. In particular the final test between the two local signs on page 262 is only for the class.
+
+#pagebreak()
+#tag[277   /   A CONJUGATE PAIR IN EVERY RANK]
+= Varying the hidden real form
+Let $K$ be any countable subfield of $RR$. Choose $d>0$ in $K$ with no square root there, or first adjoin a positive transcendental $d$ over $K$ and use $K(d)$ as ground field. Denote that field by $k$ and take $c=plus.minus sqrt(d)$. For rational probes one can take $k=QQ,d=2$.
+
+Put $N=n-3>=2$, $C=(-1)^(N+1)$. Use the potential
+$ c X Y^2-2b Y+P(X), quad P(0)=t^(3N) r. $
+Prescribe three inner positions $t^N z_i$ and $N$ exterior positions $t v_j$ in $X$. Write $tau=t^(N-1)$ and impose
+$ sum_i 1/z_i+tau sum_j 1/v_j=0. $
+For $G(X)$ equal to $C$ times the monic polynomial of all the positions, set
+$ X^2 P'(X)=G(X)-G(0), quad b^2=c G(0). $
+The reciprocal condition makes the division exact. The other coordinate is $b slash (c X)$, with critical height $P(X)-G(0) slash X$.
+
+== A nonsingular limit
+Choose initial $z_i=c w_i$, $w=(-2,-1,2/3)$, $r=0$, and distinct positive rational exterior positions $v_j$ as below. Put $V=product_j v_j$. The leading coefficient of $b^2$ at $t^(4N)$ is $d^2 V product_i w_i$. Make it a square in $k$ and choose the positive root.
+
+#band[The inner height targets are $t^(3N) V d$ times $(10/3,19/6,-34/9)$. The exterior targets are $t^(N+2)$ times the critical values at $v_j$ of the primitive with zero constant and derivative
+$ C X product_j (X-v_j). $]
+
+One explicit choice is $v_j=M^(2j)$ with the last multiplied by three, for a sufficiently large positive integer $M$. Then $V product w_i$ is a square. Consecutive absolute height gaps starting at zero grow in successive orders of $M$. Indeed the gap ending at $v_j$ is asymptotic in magnitude to $v_j^(j+2) product_(l>j)v_l slash ((j+1)(j+2))$ by rescaling the interval. Thus all these targets are distinct.
+
+#pagebreak()
+#tag[278   /   THE TWO SCALED INVERSES]
+= Solving for the same heights
+Define
+$ L(Z)=t^(-4N)G(t^N Z), quad M(W)=t^(-n)G(t W). $
+These are polynomial in $tau$ with the positions as parameters. In the inner calculation use $Z-z_i$ and $tau Z-v_j$ as factors. In the exterior calculation use $W-tau z_i$ and $W-v_j$. Both linear coefficients are zero. For a polynomial $R$ of this kind define
+$ f_R(X)=integral_0^X (R(s)-R(0)) slash s^2 thin d s-R(0) slash X. $
+The scaled inner heights are $r+f_L(z_i)$ and the scaled exterior heights are $tau^2 r+f_M(v_j)$, by substitution. They are analytic near our data.
+
+At zero parameter $M$ gives exactly the exterior primitive on page 277. On the reciprocal constraint write $s=sum z_i$, $p=product z_i$ at zero. The inner polynomial is $L=-V(Z^3-s Z^2-p)$. Hence
+$ f_L(Z)=-V(Z^2/2-s Z+p slash Z). $
+Substitution gives the displayed inner targets on page 277 for both signs of $c$.
+
+== The derivative is invertible
+Use $s,p$ as local coordinates on the constrained triple, since the remaining elementary symmetric function is fixed by the reciprocal equation and all three roots are distinct and nonzero. The exterior map at zero depends only on the $v_j$. Varying them gives all variations of the primitive spanned by $X^2,dots,X^(N+1)$ by differentiation of the product. Evaluation on the exterior positions is invertible. The remaining three columns from $r,s,p$ reduce, up to units, to evaluation of $1,Z,1 slash Z$. Here too the arguments of evaluation contribute no derivatives by stationarity.
+
+This proves analytic lifting in $tau$. The two solutions are interchanged by conjugation over $k$, since the scaled height targets are in $k$. The choice of the leading square root on page 277 makes the coefficients of $b$ conjugate as well. Thus every stationary scalar table agrees, even with any common additional rows over $K[[t]]$, by the proof on page 271.
+
+#pagebreak()
+#tag[279   /   THE EXACT CUTOFF WITHOUT A SIGN]
+= What changes in the hidden form
+The two arcs on pages 277–278 have identical integral projections on triples. Indeed all exterior $Y$ coordinates have order $2N-1$ and the inner ones have order $N$. On the inner block the normalized leading positions have the form $(c w_i,h slash w_i)$ for a fixed nonzero $h$. No three are collinear. For a triple the projected order is therefore
+#table(columns:(34%,66%),stroke:none,inset:6pt,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [Inner labels],[Projected order on $S$],
+ [At most one],[$O bold(1)+t O v_S+t^2 O^S$],
+ [Two],[$O bold(1)+t O e_j+t^N O^S$ with exterior $j$],
+ [Three],[$O bold(1)+t^N O^S$])
+Use zero on the inner labels in the row $v$. For the first row of the table take $1,X,X^2$. For the other two use $1,X,Y$. In the middle case the leading $Y$ difference within the inner pair is nonzero. Subtraction of a constant and the orders of the coordinates give containment, and these determinants give equality.
+
+Normalize the long coordinate to point in the direction of $c X$. The central sign on page 193 is $C "sign"(c)^(n-1)$. On the positive choice two positions are negative. On the other choice all the exterior positions become negative in this orientation, leaving just one positive position. Thus the numbers of minima are $floor((N+1)/2)$ and zero. In odd rank the central sign is unchanged. In even rank the two signs differ. This proves the remaining lower bound of page 273.
+
+== Scope of the arithmetic obstruction
+Even an arbitrary choice of a countable coefficient field in advance permits this example. The height germs can be included in the common coefficient data since their coefficients lie in $k$. On the other hand, a positive real test can decide the missing sign by page 214. It allows a coefficient chosen by feasibility, which may be outside the common field. The lower bound is about fixed rows and their scalar readings. The integral action together with the mark has the stronger equivalence property on page~30 of the foundation paper.
+
+== A rational check
+For computation set $z_i=c w_i$, $r=c^2 h$ and use $T=c tau$. Divide the inner equations by $c^2$. Then the whole system on page 278 is rational in $T$. In particular in the scaled exterior polynomial the inner factors are $W-T w_i$. The script #raw("invariants/lab/check_simple.py") lifts this system modulo $T^6$ for ranks five through thirteen, verifies both position orders and tests the leading minors on every triple. It also checks the univariate alternating examples through rank one hundred.

@@ -55,6 +55,8 @@ The [caustic proof](foundation/evaluation.pdf#page=54) addresses the inequality 
 
 **[Critical points of linear covariance models](applications/statistics/indices.pdf)** applies the foundation to likelihoods. The [application guide](applications/README.md) links the proofs, solvers and exact examples.
 
+**[Sharp cutoffs across all real simple types](applications/statistics/indices.pdf#page=273)**. With all sheets real and simple on the chosen side, the original scalar readings and numerical two-entry tests through four labels recover the labelled Morse indices. Only the first nonzero term of each height difference is needed, with ties marked and the split quadratic ranks specified. With the whole height germs the same observations recover the analytic right class on the original disk, except that $E_8$ can require a fifth label. The table separates known and hidden real forms. The first height and pair orders already [identify the complex type](applications/statistics/indices.pdf#page=274) under the simplicity hypothesis.
+
 | Question | Result |
 | --- | --- |
 | Can the readings determine real Morse indices? | [Four-sheet recovery](applications/statistics/indices.pdf#page=3) at a symmetric collision. In general [exact labelled heights and the separate scalar tables for every stationary jet order](applications/statistics/indices.pdf#page=102) allow unbounded ambiguity in the number of local minima. |

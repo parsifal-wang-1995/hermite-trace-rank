@@ -8,6 +8,8 @@
 
 The score equations supply a finite algebra. The first variation of its evaluation action gives projected colengths. For a symmetric variance hyperplane collision these detect rectangles among sign directions. Folded Hamming distance then determines the inertia on each real side.
 
+For a simple central singularity, the [table of sharp label cutoffs](statistics/indices.pdf#page=273) gives a common result across all $A,D,E$ types. It separates Morse indices from analytic right equivalence and states exactly when knowing the real form saves a measurement. The observations are defined by the [comparison theorem](../foundation/evaluation.pdf#page=7) and the [conditional coefficient](../foundation/evaluation.pdf#page=151).
+
 ### Choose a question
 
 * For **real recovery**, start with the [variance hyperplane](statistics/indices.pdf#page=3), compare the [four-height inverse](statistics/indices.pdf#page=50), then compare ambiguity [in products](statistics/indices.pdf#page=102) and [at one fixed positive sample](statistics/indices.pdf#page=192). For the sharp cutoff with arbitrary height germs see [signed recovery](statistics/indices.pdf#page=211).
@@ -62,6 +64,7 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [First weighted separation, pp. 233–249](statistics/indices.pdf#page=233) | A colength criterion for curvilinear clusters. Under this condition numerical coefficients on at most four labels, the scalar table and the heights recover the full real right class. [Reconstruction and linear interpolation](../invariants/lab/exceptional_coefficients.py) and [checks](../invariants/lab/check_exceptional_coefficients.py). |
 | [All real exceptional arcs, pp. 250–266](statistics/indices.pdf#page=250) | With numerical probe coefficients four labels recover all indices, also at points of corank two on later scales. Four suffice for the real right class through rank seven. At rank eight five are sharp. [Type test](../invariants/lab/exceptional_coefficients.py) and [checks](../invariants/lab/check_exceptional_clusters.py). |
 | [Sharpness for all three types, pp. 267–272](statistics/indices.pdf#page=267) | The Morse indices require four labels, even with all integral triples, identical heights and arbitrary rational row probes on every stationary order. [Exact conjugate series](../invariants/lab/check_exceptional_triples.py) through order 47 at $E_6$. |
+| [The simple real inverse, pp. 273–279](statistics/indices.pdf#page=273) | Exact cutoffs for all real simple singularities and descent to the original parameter. The hidden-form obstruction in every $D_n$ rank from five onward survives a preassigned countable coefficient field. [Rational checks](../invariants/lab/check_simple.py). |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 
