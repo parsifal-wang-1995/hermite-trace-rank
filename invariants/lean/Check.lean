@@ -596,3 +596,21 @@ import DegreeInvariants
 #print axioms DegreeInvariants.Jets.circuit
 #print axioms DegreeInvariants.Jets.jac_signs
 #print axioms DegreeInvariants.Jets.one_probe
+
+#print axioms DegreeInvariants.JointMetric.kernel
+#print axioms DegreeInvariants.JointMetric.projected_dimension
+#print axioms DegreeInvariants.JointMetric.Joint.pull
+#print axioms DegreeInvariants.JointMetric.aggregate
+#print axioms DegreeInvariants.JointMetric.kernel_sum
+#print axioms DegreeInvariants.JointMetric.Joint.charge
+#print axioms DegreeInvariants.JointMetric.Joint.infimum
+#print axioms DegreeInvariants.JointMetric.Joint.prices
+#print axioms DegreeInvariants.JointMetric.Joint.increment
+#print axioms DegreeInvariants.JointMetric.Joint.squeeze
+#print axioms DegreeInvariants.JointMetric.joint_bounds
+#print axioms DegreeInvariants.JointMetric.metric_bounds
+#print axioms DegreeInvariants.JointMetric.gap_nonneg
+#print axioms DegreeInvariants.JointMetric.gap_symm
+#print axioms DegreeInvariants.JointMetric.gap_zero
+#print axioms DegreeInvariants.JointMetric.triangle
+#print axioms DegreeInvariants.JointMetric.contraction

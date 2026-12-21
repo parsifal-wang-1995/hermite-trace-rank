@@ -52,3 +52,9 @@ The [ten-variance counterexample](applications/statistics/indices.pdf#page=47) g
 [Theorem N](foundation/evaluation.pdf#page=35) develops the joint comparison into a metric on row modules. Its proof uses the interaction between row inclusion and the moving coordinate kernels, distinct from the earlier comparison of column subsets. The ordinary upper-valuation metric construction is classical. The Smith comparison gives sharp uniform constants and identifies the completion of the space of split orders.
 
 The [exhaustive test](foundation/check_metric.py) uses all submodules containing the unit at depth three on three labels over the residue fields of sizes two and three. It checks 666 and 2,850 unordered pairs at each of three scales. The optimizer comes from the permutation formula reduced to a triangle by symmetry. Rational square-root enclosures and exact cancellation certify the comparisons. The [same-height example](applications/statistics/indices.pdf#page=49) has maximum midpoint distance one third at a specified scale.
+
+### Formal checks of the metric argument
+
+[JointMetric.lean](invariants/lean/DegreeInvariants/JointMetric.lean) adds 17 selected declarations. They include joint submodularity at a finite-dimensional threshold, sums with nonnegative weights, passage to the infimum, comparison of optimal prices, estimates from the two constant-price slices, the metric properties and contraction under a common join. The identification with the analytic price expression and the large-scale asymptotic remain written arguments.
+
+The [updated verification](invariants/checks/README.md) covers all 560 selected declarations, 401 modules for each of the two replays, 75,717 declarations in the Nanoda dependency closure, and all 33 Mathlib-only files. A [reproduction script](invariants/lean/verify_standalone.py) excludes the compiled project library from the import path for each standalone check.

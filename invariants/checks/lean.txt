@@ -1,4 +1,5 @@
-Build completed successfully (7973 jobs).
+✔ [7973/7975] Built DegreeInvariants (879ms)
+Build completed successfully (7975 jobs).
 'DegreeInvariants.multiplication_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DegreeInvariants.multiplication_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DegreeInvariants.rank_of_components' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -542,7 +543,24 @@ Build completed successfully (7973 jobs).
 'DegreeInvariants.Jets.circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DegreeInvariants.Jets.jac_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DegreeInvariants.Jets.one_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified axiom lists for 543 declarations.
+'DegreeInvariants.JointMetric.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.projected_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.Joint.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.kernel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.Joint.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.Joint.infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.Joint.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.Joint.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.Joint.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.joint_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.metric_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.gap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.gap_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified axiom lists for 560 declarations.
 replaying DegreeInvariants.MorsePowers
 replaying DegreeInvariants.FlatWeights
 replaying DegreeInvariants.AffineScore
@@ -937,6 +955,7 @@ replaying DegreeInvariants.PivotBounds
 replaying DegreeInvariants.MorseSidon
 replaying DegreeInvariants.OrbitProfiles
 replaying DegreeInvariants.GenusData
+replaying DegreeInvariants.JointMetric
 replaying DegreeInvariants.FlagCancellation
 replaying DegreeInvariants.SmallRows
 replaying DegreeInvariants.Threshold
@@ -1337,6 +1356,7 @@ replaying DegreeInvariants.PivotBounds
 replaying DegreeInvariants.MorseSidon
 replaying DegreeInvariants.OrbitProfiles
 replaying DegreeInvariants.GenusData
+replaying DegreeInvariants.JointMetric
 replaying DegreeInvariants.FlagCancellation
 replaying DegreeInvariants.SmallRows
 replaying DegreeInvariants.Threshold
@@ -1349,4 +1369,4 @@ axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
 
-Checked 75696 declarations with no errors
+Checked 75717 declarations with no errors

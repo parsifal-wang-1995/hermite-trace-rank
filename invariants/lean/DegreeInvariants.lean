@@ -79,3 +79,5 @@ public import DegreeInvariants.VarianceProducts
 public import DegreeInvariants.CubeRecovery
 
 public import DegreeInvariants.CovarianceJets
+
+public import DegreeInvariants.JointMetric

@@ -2,6 +2,10 @@
 
 This is a standalone Lake project. It pins Lean and mathlib to **v4.37.0**. All names below are in `DegreeInvariants`. The [project entry point](DegreeInvariants.lean) imports the proof modules for both original questions and the subsequent research collection. The [axiom audit](Check.lean) lists the results selected for a second check.
 
+## Comparing orders
+
+[JointMetric.lean](DegreeInvariants/JointMetric.lean) proves the joint submodularity of the finite-dimensional image size as both the input subspace and the kernel change. It covers modular lengths, finite weighted sums, passage to an infimum, monotonicity of unique minimizing prices, the comparison between two constant-price slices, the induced metric axioms and contraction under joining a common submodule. The [paper](../../foundation/evaluation.pdf#page=35) supplies the Smith integral, the price formula and boundary estimates required to apply these abstract results to evaluation actions.
+
 ## Positive probes and the ten-coordinate model
 
 [PositiveProbes.lean](DegreeInvariants/PositiveProbes.lean) proves the scalar relation test and reconstruction up to reversal from comparisons with one reference. The reduction of the conductor calculation to this relation is in [the foundation paper](../../foundation/evaluation.pdf#page=27).
@@ -41,9 +45,9 @@ The expanded project was built on Linux AArch64 with Lean 4.37.0 (`8ace68f13a4e7
 
 | Check | Result |
 | --- | --- |
-| Lake and `Check.lean` | All 543 selected declarations passed the axiom check |
-| Kernel replay | 400 project modules passed in each of `leanchecker` and `leanchecker-paranoid`, including the entry point |
-| Nanoda from the pinned toolchain | 75,696 declarations in the dependency closure of the selected results checked without error |
+| Lake and `Check.lean` | All 560 selected declarations passed the axiom check |
+| Kernel replay | 401 project modules passed in each of `leanchecker` and `leanchecker-paranoid`, including the entry point |
+| Nanoda from the pinned toolchain | 75,717 declarations in the dependency closure of the selected results checked without error |
 
 This run used the two Lean kernel replay executables and Nanoda. No result from the separate `lean4lean` executable is claimed.
 
@@ -91,6 +95,8 @@ The all-site formula, bit complexity, performance of the example solver and lowe
 python3 -B standalone.py ThreeSiteHierarchy > ThreeSiteHierarchy.lean
 lake env lean -DautoImplicit=false ThreeSiteHierarchy.lean
 ```
+
+To check all packages from scratch with the compiled project library excluded, run `lake env python3 -B verify_standalone.py`. This requires the pinned dependencies. Each generated package is checked in its own Lean process.
 
 The files are separate alternatives to using the project as a library. They declare overlapping names. Check them individually. For the full project just import `DegreeInvariants` and open the namespace of the same name. The [record](../checks/standalone.txt) is from checks with only Mathlib and its dependencies on the import path.
 

@@ -71,4 +71,4 @@ python3 -B invariants/lab/check_pencil_solver.py
 
 The build checks bookmarks and pagination. The examples use exact arithmetic except for the separate high-precision solver tests. [Typst source of the main paper](foundation/evaluation.typ) · [Typst source of the statistics chapter](applications/statistics/indices.typ). The earlier TeX and Lean projects have their own build instructions.
 
-The [Lean verification record](invariants/checks/README.md) covers 543 selected declarations, 400 modules replayed by each kernel checker and 75,696 declarations checked by Nanoda including dependencies. The 32 standalone packages also compiled separately. These counts apply to the formal results listed in the [proof map](invariants/lean/README.md), not to every written theorem.
+The [Lean verification record](invariants/checks/README.md) covers 560 selected declarations, 401 modules replayed by each kernel checker and 75,717 declarations checked by Nanoda including dependencies. The 33 standalone packages also compiled separately. These counts apply to the formal results listed in the [proof map](invariants/lean/README.md), not to every written theorem.

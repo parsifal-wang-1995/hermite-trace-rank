@@ -228,6 +228,24 @@
 'DegreeInvariants.FiberRank.real_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DegreeInvariants.FiberPowers.exact_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DegreeInvariants.FiberPowers.midpoint_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+== JointMetric.lean ==
+'DegreeInvariants.JointMetric.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.projected_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.Joint.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.kernel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.Joint.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.Joint.infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.Joint.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.Joint.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.Joint.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.joint_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.metric_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.gap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.gap_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.JointMetric.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
 == LatticeRecovery.lean ==
 'DegreeInvariants.Dictionaries.rank_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DegreeInvariants.Dictionaries.SmithTests.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -334,7 +352,7 @@
 == SparseProjections.lean ==
 'DegreeInvariants.Projected.Coordinates.restrict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DegreeInvariants.Projected.PositiveTuple.least_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DegreeInvariants.Projected.Catalogue.Supports.all_projections' depends on axioms: [propext,
+'DegreeInvariants.Projected.Catalogue.Supports.all_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
 == StableReadings.lean ==
 'DegreeInvariants.Noise.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DegreeInvariants.Noise.at_mean' depends on axioms: [propext, Classical.choice, Quot.sound]

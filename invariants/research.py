@@ -177,7 +177,7 @@ def verify_proof_index():
     thms = re.findall(
         r"^#print axioms (\S+)$", (HERE / "lean/Check.lean").read_text(), re.MULTILINE
     )
-    assert len(set(thms)) == len(thms) == 543
+    assert len(set(thms)) == len(thms) == 560
     assert f"Verified axiom lists for {len(thms)} declarations." in log
     for thm in thms:
         assert (
@@ -441,6 +441,7 @@ def bundle(papers, groups, out):
         "lean/*.json",
         "lean/README.md",
         "lean/standalone.py",
+        "lean/verify_standalone.py",
         "lean/verify.sh",
         "lean/.gitignore",
         "checks/lean.txt",
@@ -471,7 +472,7 @@ lake exe cache get
 bash verify.sh
 ```
 
-The external checker run is `bash verify.sh --full`. The 32 files in `standalone/` are alternative single-file presentations. With the project's dependencies installed, check one at a time. For example, from `lean/` run `lake env lean -DautoImplicit=false ../standalone/ThreeSiteHierarchy.lean`.
+The external checker run is `bash verify.sh --full`. The 33 files in `standalone/` are alternative single-file presentations. With the project's dependencies installed, check one at a time. For example, from `lean/` run `lake env lean -DautoImplicit=false ../standalone/ThreeSiteHierarchy.lean`.
 
 The proof map specifies the boundary of the formalization. The midpoint price formula and hierarchy follow from explicit tensor laws in Lean. Existence of the functional is an external input. The proof map lists the assumptions of the principal partition theorem, the geometric inputs and the applications with written proofs.
 """

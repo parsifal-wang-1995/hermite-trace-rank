@@ -12,6 +12,28 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PACKAGES = {
+    "JointMetric": (
+        ["JointMetric"],
+        [
+            "JointMetric.kernel",
+            "JointMetric.projected_dimension",
+            "JointMetric.Joint.pull",
+            "JointMetric.aggregate",
+            "JointMetric.kernel_sum",
+            "JointMetric.Joint.charge",
+            "JointMetric.Joint.infimum",
+            "JointMetric.Joint.prices",
+            "JointMetric.Joint.increment",
+            "JointMetric.Joint.squeeze",
+            "JointMetric.joint_bounds",
+            "JointMetric.metric_bounds",
+            "JointMetric.gap_nonneg",
+            "JointMetric.gap_symm",
+            "JointMetric.gap_zero",
+            "JointMetric.triangle",
+            "JointMetric.contraction",
+        ],
+    ),
     "CovarianceJets": (
         ["CovarianceJets"],
         [
