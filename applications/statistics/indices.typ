@@ -29,7 +29,7 @@ Four is sharp for the labelled indices with these marking conventions. Without a
 
 *The global inverse, pages 28–40.* For pencils, prescribing all feasible critical locations determines the normalized slopes and group masses. A second inverse uses their likelihood gaps. The valuations of the gaps recover the evaluation hierarchy through a contact tree.
 
-*Sharp size bounds, pages 63–73.* Five variances suffice for all three four-value classes with moving centers. Pages 74–89 cover all simple types. One fixed six-entry model realizes all plane germs and unfoldings through Milnor number six.
+*Sharp size bounds, pages 63–73.* Five variances suffice for all three four-value classes with moving centers. Pages 74–89 cover all simple types. Pages 90–95 give the sharp uniform count through Milnor number eight.
 
 == What changes with parity?
 For odd $p$, the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9 respectively. Both tests detect rectangles in a sign cube. Their counts recover the distances that control inertia.
@@ -1651,7 +1651,7 @@ The table reports the approximate positive center parameters. The signs for $A_6
  [$E_7$], [near zero], [near zero], [7],
  [$E_8$], [near zero], [near zero], [8])
 
-For the square system $H$ on page 87 the script takes four rational Newton updates, rounding the point to 62 decimal places. These merely select a box. With $z$ the resulting center and $B$ the closed maximum-norm box of radius $10^(-36)$ about it, let $C$ be the rational inverse of the midpoint of the derivative enclosure at $z$. In every case outward interval operations give
+For the square system $H$ on page 87 the script takes seven rational Newton updates, rounding the point to 77 decimal places. These merely select a box. With $z$ the resulting center and $B$ the closed maximum-norm box of radius $10^(-36)$ about it, let $C$ be the rational inverse of the midpoint of the derivative enclosure at $z$. In every case outward interval operations give
 #band[$ norm(C H(z))_infinity < 10^(-61), quad
  sup_(w in B) norm(1-C D H(w))_infinity < 10^(-26). $]
 Thus $w mapsto w-C H(w)$ maps $B$ strictly into itself and is a contraction. Its fixed point is an actual solution, with invertible derivative of the equations. Since the system is rational it is an isolated algebraic point. The displayed approximate coordinates are not inputs to the proof.
@@ -1673,3 +1673,119 @@ If the cubic vanishes, the two gradient equations have order at least three. Thr
 In the double-root case, if the fifth coefficient also vanishes, the transformed function is $x^2 y$ plus terms of weight at least six for weights $(2,1)$. Through weight five the leading gradient monomials are $x y$ and $x^2$. Their first common multiple has weight five, and cancellation of that multiple introduces only terms of higher weight. Thus $1,y,dots,y^5,x$ survive independently. This again excludes length at most six.
 
 The two $D_6$ forms supply both lower $D$ types with both signs by the deformation on page 74. The two $E_6$ forms occur separately. All arguments preserve the base and the nonsingular quadratic data. The lower bound is page 74 applied to any one of the length-six cases. This proves the uniform theorem. #h(1fr) □
+
+#pagebreak()
+#tag[90   /   A SHARP UNIFORM COUNT]
+= One model for every germ up to a bound
+Fix $M>=1$. Let $N(M)$ be the least number of diagonal entries in one rational three-dimensional linear covariance model that realizes *all* two-variable real analytic germs of complex Milnor number at most $M$ with all their analytic unfoldings. We require a single isolated central critical point locally. As on page 82 use strictly positive data, allow the center to vary, and keep both original state variables with their quadratic signs. The statistical model adds one positive scale square.
+
+#band[*Uniform size theorem.* The exact initial values are
+#table(columns: (22%, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+ stroke: none, inset: 5pt,
+ [$M$], [1], [2], [3], [4], [5], [6], [7], [8],
+ [*$N(M)$*], [*4*], [*4*], [*5*], [*5*], [*6*], [*6*], [*7*], [*8*])
+For $M=6,7,8$, the upper bounds use computer-assisted proofs by rational interval arithmetic. The lower bound at five uses the exact sign certificate on pages 68–72.]
+
+== What is uniform
+Only the linear model is fixed. Different centers can have different normalized node sets after diagonal division. The theorem controls actual unfoldings rather than just a list of critical algebras. In particular, the two transverse quadratic signs of a corank-one germ must both be available. Removing these signs changes the question.
+
+By the sample parameter count on page 74 one always has $N(M)>=M$. Three variances in dimension three give the full model, with only positive nonsingular Hessians at critical points. This rules out $N(1)=3$. The rank-five sign obstruction gives $N(5)>=6$. Page 82 supplies the matching upper bound for five and six. The remaining small lower bound is page 91.
+
+== How to use the witnesses
+Take the four-entry hyperplane on page 91 for bounds one and two, the five-entry model on page 92 for three and four, and the six-entry model on page 82 for five and six. Two further rational spaces on page 93 handle seven and eight. The extra sign tests and the exhaustion argument occupy pages 94–95.
+
+#pagebreak()
+#tag[91   /   THE FIRST JUMP]
+= Four entries miss a real form of $A_3$
+Normalize at the critical point as on page 64. A three-dimensional model on four entries is a hyperplane. Write $beta_i=2s_i-1$, so $sum beta_i=4$ and $beta_i> -1$. Its normal can be taken to be $d_i=1-s_i$ in the singular case. We show that a negative transverse square together with a negative fourth power, a real form of $A_3$, is impossible.
+
+== Invertible ambient Hessian
+A null direction of the restriction is proportional to $(d_i/beta_i)$. Setting $r_i=1/beta_i$, the constraint $sum d_i^2/beta_i=0$ gives $sum r_i=4$. The cubic term along that direction vanishes only if $sum r_i^3=4$, by expanding $sum (1+3beta_i)(r_i-1)^3$.
+
+The ambient form has two negative directions if the transverse square is negative. Indeed a null vector of the restriction and a partner span a hyperbolic plane, and the remaining directions have the signs of the transverse square and the positive scale. Write the two negative $r_i$ as $-p,-q$, with $p,q>1$, and the two positive ones as $a<=b$. Then $1/a+1/b>4$, so $a<1/2$ and $b>p+q+7/2$. Their cubic sum cannot be four.
+
+== Singular ambient Hessian
+By page 64 exactly two $beta_i$ vanish. Write the other two as $B,C$ with $B+C=4$. Use deviations $(z+h,z-h,u,v)$ with $z=-d_3 u-d_4 v$. The transverse condition implies $B C<0$. Solving out $u,v$ gives fourth coefficient in $h$ equal to
+$ 1/2-1/2 (d_3^2/B+d_4^2/C)=1/2 (1-1/(B C))>0. $
+Indeed the terms needed are the quadratic form $(B u^2+C v^2)/2$, the mixed term $-z h^2$ and $h^4/2$. This proves $N(3)>=5$.
+
+For the upper bound at two take the hyperplane with normal $(5,4,3,-12)$ and samples $1-t d_i$ using this fixed normal. The restricted determinant is proportional to $5760t^2-1512t+97$. Its roots lie in $(1/10,1/8)$ and $(1/8,1/6)$, giving opposite transverse signs. The cubic is nonzero at both by the coprimality test on page 92.
+
+#pagebreak()
+#tag[92   /   THE SMALL WITNESSES]
+= Keeping both transverse signs
+At the two roots on page 91 the ambient entries are $beta_i=1-2t d_i$. Substitute $r_i=1/beta_i$ in $sum_i r_i^3-4$. The numerator is coprime to the determinant polynomial. Thus both germs are $A_2$. A sample variation supplies the linear class in the null variable, since at least one reciprocal coordinate has nonzero derivative along it. Their unfoldings give all nonsingular quadratic signatures by adding a small quadratic term of either sign.
+
+== Five entries for all germs through four
+Use the line construction on page 66 with line coordinates $(-3,-1,1)$ and off-axis pair $(3/2,plus.minus 1)$. The following two centers in this one model suffice.
+
+*First center.* With the weights of page 66 the cubic coefficient $A$ has a simple zero in $(1/9,1/8)$, the mixed coefficient is negative and the pure fourth coefficient is positive there. Both the center and sample are strictly positive throughout this interval. The same unfolding test as on page 67 gives $D_5^+$ with all its unfoldings, hence both $D_4$ forms.
+
+This also supplies the fifth power with a positive transverse square. To see it start from $x y^2+x^4$. For small $e>0$ use
+$ (x+e)y^2+2e^(5/2)y + sum_(j=0)^4 (-1)^j e^(4-j)x^j. $
+Completing the square in $y$ leaves the difference between the fourth Taylor polynomial of $e^5/(x+e)$ and that function. This has order five. The new point $(0,-e^(3/2))$ tends to the original one. Include the first three nonconstant powers of $x$ to unfold the fifth power. One can use $sqrt(e)$ as the analytic parameter.
+
+*Second center.* Use page 75 with the four distinct first coordinates and group fractions $(1,1,1,2)/5$. The function $C_4 (u)$ has a simple zero in $(-1/60,-1/65)$. The four masses are positive and the last is less than $1/5$. Divide it equally on the pair. The axis is stationary in $y$ by reflection and the transverse square is negative. The profile on the axis has order five, with all lower classes available from the four distinct slopes. This covers the other transverse sign and proves the small upper bounds. The script #text(font: "DejaVu Sans Mono", size: 9pt)[small_universal.py] checks the interval and coprimality assertions by exact polynomials.
+
+#pagebreak()
+#tag[93   /   TWO LARGER MODELS]
+= Seven and eight variances
+Use rows $(1,a_i,b_i)$ as on page 86. The two rational models below are specified by their pairs $(8a_i,8b_i)$, in the order used by the verifier.
+#band[*Seven entries* $ (-6,2),(1,1),(-5,-7),(8,2),(1,8),(-8,-3),(1,6). $
+*Eight entries* $ (-1,-1),(7,3),(6,-7),(1,6),(-7,-5),(8,-2),(3,6),(3,-4). $]
+
+The centers below are approximate. The signs on $A_7$ give the transverse square first and the residual eighth power second. On $A_8$ only the transverse sign is needed. All signs on $D$ use the convention of page 63.
+
+#table(columns: (17%, 24%, 23%, 36%), stroke: none, inset: 4pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Type], [$u$], [$v$], [Rank check],
+ [$A_7^(- -)$], [−0.168938], [−0.171389], [7 in the quotient],
+ [$A_7^(+ -)$], [0.249054], [−0.235597], [7 in the quotient],
+ [$A_7^(- +)$], [−0.202660], [−0.535558], [7 in the quotient],
+ [$A_7^(+ +)$], [0.369479], [−0.423013], [7 in the quotient],
+ [$D_7^-$], [−0.172641], [−0.169044], [21 through degree five],
+ [$D_7^+$], [−0.114947], [−0.559960], [21 through degree five],
+ [$E_7$], [−0.259766], [−0.046242], [15 through degree four],
+ [$A_8^-$], [0.316860], [0.450943], [8 in the quotient],
+ [$A_8^+$], [0.075656], [0.146347], [8 in the quotient],
+ [$D_8^-$], [0.224173], [0.162724], [28 through degree six],
+ [$D_8^+$], [0.359596], [0.051695], [28 through degree six],
+ [$E_8$], [0.401774], [−0.033402], [15 through degree four])
+
+These are joint ranks, including the gradient columns for the two-variable tests. Each row is certified by #text(font: "DejaVu Sans Mono", size: 9pt)[exceptional_centers.py] with the rational chart on page 86, using the free signed coefficients as additional unknowns. The twelve boxes have the same radius as on page 88, with derivative bound $10^(-22)$ and displacement below $10^(-70)$. All positive signs for the center coordinates and the sample inequalities are checked on the boxes. The command-line option #raw("--samples") prints outward intervals for the original variances and the observed diagonal entries.
+
+#pagebreak()
+#tag[94   /   HIGHER-DERIVATIVE CERTIFICATES]
+= Two one-variable eliminations
+For the table on page 93, take $n=7$ or $8$. The exceptional tests are exactly those of page 87. For the other types use the following finite equations. All transformations involve convergent germs.
+
+== Corank one
+Take $rho != 0$. Compute the critical graph in the first variable through degree $n-1$ as on page 87. Require $F(g(y),y)$ to vanish in degrees three through $n$ and check a nonzero coefficient at $n+1$, with prescribed sign for even degree. Corrections to the graph in order $n$ cannot affect these coefficients. For unfolding control use the reciprocals restricted to this graph modulo $y^n$.
+
+== A double line in the cubic
+Here $rho=0$. Impose $F_(0 3)=F_(1 2)=0$, $b=F_(2 1) != 0$. The cubic then has a double tangent. Substitute $x=y^2 z$ in $partial_x F$ and divide by $y^3$. At zero the result is $2b z+F_(1 3)$. Thus a unique analytic graph $x=g(y)=O(y^2)$ makes the first partial vanish. The equations of the verifier for the other coefficients use the two imposed zero coefficients as exact identities.
+
+Write $H(y)=F(g(y),y)$, after removing the constant. The form at $x=g(y)+X$ is
+$ H(y)+X^2 (b y+a X+O((X,y)^2)). $
+If $H$ starts with $c y^d$, $d>=4$, weights $(d-1,2)$ on $(X,y)$ give precisely $b X^2 y+c y^d$ at weight $2d$. Higher terms can be removed by page 83 since the quotient has basis $1,y,dots,y^(d-1),X$ of maximum weight $2d-2$. Thus this is $D_(d+1)$ with sign $"sign"(c b^d)$.
+
+Impose vanishing in degrees four through $n-2$ of $H$ and test the sign at $d=n-1$. Computing $g$ through degree $n-3$ suffices, since its coefficients are solved by dividing by $2b$ one degree later. For the unfolding test the ideal contains the $(n-1)$st power of the maximal ideal, by the displayed basis and relations $X y=0$, $X^2$ proportional to $y^(d-1)$ in normal form. This justifies the two degree cutoffs for $D$ on page 93.
+
+#pagebreak()
+#tag[95   /   THROUGH THE SIMPLE TYPES]
+= Exhaustion through length eight
+The argument on page 89 extends as follows. After splitting, a germ in two variables has at most a univariate problem unless the Hessian is zero. In corank two, a vanishing cubic leaves length at least nine. Through degree four the two partials then supply at most six multiples in a space of dimension fifteen.
+
+If the cubic has distinct lines we obtain $D_4$. For a double line, page 94 applies. A zero function $H$ would give a curve of critical points. For a finite critical point the length fixes the order of the first term of $H$ and gives the indicated $D$ form.
+
+== The triple line
+Write the cubic as $x^3$ after a linear change. A pure fourth power of $y$ with nonzero coefficient gives $E_6$. In its absence a nonzero $x y^3$ coefficient gives $E_7$. With both absent a nonzero $y^5$ coefficient gives $E_8$. These implications follow from the weights on page 83.
+
+If all three coefficients vanish, the partials have weights at least ten and thirteen for weights $(5,3)$. There are thirteen monomials of weight through fifteen. The first partial has at most three multiples there, from $1,y,x$. The other has at most one. Hence the length is at least nine.
+
+== Realizing the lower types
+The $A$ and $D$ entries at each length cover the corresponding lower series by adding small powers, as on pages 74 and 89. For $E_7$ add either sign of a small $y^4$ term to obtain both $E_6$ forms. From $E_8$ one can also add a small $x y^3$ term to obtain $E_7$. To include an arbitrary unfolding of a lower germ, insert its basis parameters in the higher family before applying the lifting argument. The required bases can be taken from the displayed normal forms by the weight filtration and Nakayama.
+
+Together with the center certificates this proves both large upper bounds and completes the uniform size theorem. #h(1fr) □
+
+The uniform size table here stops at eight. At length nine an isolated binary quartic can have four distinct tangent lines. Their projective configuration already has a continuous parameter, so a finite list of normal forms of the kind used on pages 89 and 95 can no longer give an exhaustion.

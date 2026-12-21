@@ -446,6 +446,7 @@ def bundle(papers, groups, out):
         "lean/.gitignore",
         "checks/lean.txt",
         "checks/standalone.txt",
+        "checks/ade-centers.txt",
         "checks/covariance-jets.txt",
         "hierarchy.pdf",
         "central-level.pdf",

@@ -34,7 +34,13 @@ The [same-height example](applications/statistics/indices.pdf#page=47) explains 
 
 ## How many variances are needed?
 
-**[One rational model with six variances](applications/statistics/indices.pdf#page=82)** realizes every real analytic germ in two state variables with an isolated complex critical point of Milnor number at most six and all its analytic unfoldings. The positive center and sample can vary. The realization preserves parameters and permits an additive parameter function and one positive scale square. Six is optimal for this guarantee. The [exact exceptional forms](invariants/lab/exceptional_models.py) and the [interval certificates for rational models](invariants/lab/exceptional_centers.py) also cover $E_7$ and $E_8$ at their individual minima.
+For a [fixed rational model covering all two-variable germs up to a bound](applications/statistics/indices.pdf#page=90), the sharp initial counts are
+
+| Complex Milnor number bound | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Minimum diagonal entries | 4 | 4 | 5 | 5 | 6 | 6 | 7 | 8 |
+
+Each column uses one three-dimensional linear diagonal covariance model for all real analytic germs under that bound, including arbitrary analytic unfoldings. The positive center and sample may vary. Realization preserves parameters up to an additive parameter function and an extra positive scale square. See the [six-entry model](applications/statistics/indices.pdf#page=82) and the [seven- and eight-entry models](applications/statistics/indices.pdf#page=93). The proofs include [computer-assisted interval certificates](invariants/lab/exceptional_centers.py). The [sample enclosures](invariants/checks/ade-centers.txt) are reproducible with `python3 -B invariants/lab/exceptional_centers.py --samples`.
 
 For **arbitrary analytic unfoldings**, the [optimal size theorem](applications/statistics/indices.pdf#page=74) gives a single rational model of $m$ variances for both real forms $xy^2\pm x^{m-1}$ of $D_m$ for every $m\ge 6$. Its construction uses the pencil inverse. The [one-variable result](applications/statistics/indices.pdf#page=81) gives the same optimal count for $A_m$ when $m\ge4$. The minimum here concerns unfolding control. The choice of center can depend on the form.
 
@@ -92,6 +98,7 @@ python3 -B invariants/lab/check_four_heights.py
 python3 -B invariants/lab/minimal_models.py
 python3 -B invariants/lab/quartic_obstruction.py
 python3 -B invariants/lab/d_models.py
+python3 -B invariants/lab/small_universal.py
 python3 -B invariants/lab/exceptional_models.py
 python3 -B invariants/lab/exceptional_centers.py
 python3 -B invariants/lab/oriented_probes.py

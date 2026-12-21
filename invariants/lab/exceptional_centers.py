@@ -1,9 +1,12 @@
 """Certify rational covariance models at algebraic centers by a box contraction.
 
+Use --samples to print certified intervals for the center and observed
+diagonal entries. A7 signs give the transverse and residual signs in order.
 The displayed seeds need no accuracy guarantee. A few rational Newton updates
 choose the center of a box. Every final assertion uses outward integer interval
 bounds, including the derivative of the equations and the unfolding test.
 """
+from argparse import ArgumentParser
 from fractions import Fraction as Q
 from math import comb
 
@@ -21,6 +24,30 @@ START = {
     "D6+": ("0.0808351308455724", "-0.0558544985370405", "0.594698253969072"),
     "D6-": ("0.0951860923227731", "-0.0336733040345854", "0.8695378090189511"),
 }
+
+
+SHAPE7 = [(-6, 2), (1, 1), (-5, -7), (8, 2), (1, 8), (-8, -3), (1, 6)]
+SEEDS7 = {
+    "E7": ("-0.25976629874962776", "-0.04624232438499786", "-0.5267963715033004", "0.36152429867655816"),
+    "D7-": ("-0.17264127010465868", "-0.1690441107967524", "-0.24783785634149255", "0.4575597429021065"),
+    "D7+": ("-0.11494734783759399", "-0.5599604488521661", "-0.9058947200421343", "1.1824861426200803"),
+    "A7--": ("-0.1689380603251547", "-0.17138909595552065", "-0.26510155096038995", "0.4583641423905252", "-0.0002364664143397129"),
+    "A7+-": ("0.2490535629963956", "-0.23559707992465864", "-0.7994180846496248", "0.6131193676203875", "0.23712335182801797"),
+    "A7-+": ("-0.20265957105892324", "-0.5355582354500475", "-0.34434593826777465", "1.2427791974780427", "-0.044722062810010454"),
+    "A7++": ("0.36947909356421554", "-0.42301272533856155", "-0.11286368025715222", "0.5367025106871551", "0.34946597525111067"),
+}
+
+SHAPE8 = [(-1, -1), (7, 3), (6, -7), (1, 6), (-7, -5), (8, -2), (3, 6), (3, -4)]
+SEEDS8 = {
+    "E8": ("0.40177376486327065", "-0.03340208283761449", "-1.2020734704580636", "0.026835673048283583", "0.24407824359083535"),
+    "D8-": ("0.22417324065586167", "0.16272402710807712", "-0.6871920963020568", "0.02479578515685499", "0.3809124397710712"),
+    "D8+": ("0.3595955733081922", "0.051695238172332486", "-0.838181594460094", "0.031167902712378084", "0.29320020222473936"),
+    "A8-": ("0.3168599415851334", "0.4509426351146204", "-0.4551053648445319", "-0.04683629037838169", "0.6496014025659389", "-2.841590546180345e-05"),
+    "A8+": ("0.07565618082342246", "0.14634720011774302", "-0.19217380678497326", "0.05668139136286081", "0.23839491559735865", "0.10836647348152871"),
+}
+
+
+RADIUS = Q(1, 10**36)
 
 
 class Dual:
@@ -104,10 +131,15 @@ def round_to(z, digits):
 def rational_data(case):
     if case in START:
         return [(Q(a), Q(b)) for a, b in SIX], list(map(Q, START[case]))
-    if case not in ("E7", "E8"):
+    if case in SEEDS7 or case in SEEDS8:
+        shape, seeds = (SHAPE7, SEEDS7) if case in SEEDS7 else (SHAPE8, SEEDS8)
+        return [(Q(a, 8), Q(b, 8)) for a, b in shape], list(map(Q, seeds[case]))
+    if case not in ("E7-near", "E8-near"):
         raise ValueError(case)
-    data = algebraic_nodes(case)
-    rounded = lambda v: Q(int(floor(v*10**18)), 10**18)
+    data = algebraic_nodes(case[:2])
+    def rounded(v):
+        return Q(int(floor(v*10**18)), 10**18)
+
     shape = [(rounded(a), rounded(b)) for a, b, _ in data]
     return shape, [Q(0), Q(0), Q(0)]+[rounded(data[i][2]) for i in free_indices(shape)]
 
@@ -138,11 +170,11 @@ def chart(shape):
         rhs = veronese(*mean)
         if len(coords) > 3+len(free):
             # The extra parameter prescribes the sole nonzero Hessian entry.
-            assert not free and len(coords) == 4
+            assert len(coords) == 4+len(free)
             direction = veronese(v*slope-u, 1, -slope)
             rhs = [a+coords[-1]*b for a, b in zip(rhs, direction)]
         signed = [None]*n
-        for i, coefficient in zip(free, coords[3:]):
+        for i, coefficient in zip(free, coords[3:3+len(free)]):
             signed[i] = coefficient*den[i]**2
             rhs = [p-coefficient*f for p, f in zip(rhs, vectors[i])]
         for i, row in zip(fixed, inv):
@@ -153,14 +185,14 @@ def chart(shape):
     return centered
 
 
-def univariate_coefficients(data, rho):
-    """Eliminate the transverse variable from the A6 chart, through degree 7."""
+def expansion(data, degree):
+    """A bivariate profile jet, usable with interval or dual coefficients."""
     xs, ys, signed = data
     n = len(xs)
     uniform = [Q(1, n)]*n
-    mass = [(Q(1, n)+l)/2 for l in signed]
+    mass = [(Q(1, n)+e)/2 for e in signed]
     S, jet = {}, {}
-    for k in range(2, 8):
+    for k in range(2, degree+1):
         for i in range(k+1):
             j = k-i
             values = [comb(k, i)*x**i*y**j for x, y in zip(xs, ys)]
@@ -171,25 +203,47 @@ def univariate_coefficients(data, rho):
         result = {}
         for (i, j), c in a.items():
             for (r, s), e in b.items():
-                if i+j+r+s <= 7:
+                if i+j+r+s <= degree:
                     key = i+r, j+s
                     result[key] = result.get(key, 0)+c*e
         return result
 
-    square = multiply(S, S)
-    for key, c in square.items():
-        jet[key] -= c/2
-    for key, c in multiply(square, S).items():
-        jet[key] += c/3
-    # The chart imposes the Hessian symbolically. Use those identities to
-    # prevent cancellation in the interval evaluation of low coefficients.
+    power = S
+    for k in range(2, degree//2+1):
+        power = multiply(power, S)
+        for key, c in power.items():
+            jet[key] += (-1)**(k+1)*c/k
+    return jet
+
+
+def univariate_coefficients(data, rho):
+    """Eliminate the transverse variable from an A_n chart, through degree n+1."""
+    n = len(data[0])
+    jet = expansion(data, n+1)
+    # Impose the identities supplied by the center chart.
     jet[2, 0], jet[1, 1], jet[0, 2] = rho/2, rho.constant(0), rho.constant(0)
     gradient = {(i-1, j): i*c for (i, j), c in jet.items() if i}
-    # Solve dF/dx=0 modulo y^6. Its linear coefficient in x is rho.
     curve = {}
-    for k in range(2, 6):
+    for k in range(2, n):
         curve[k] = -compose(gradient, curve, k)/rho
-    return [compose(jet, curve, j) for j in range(3, 8)], curve
+    return [compose(jet, curve, j) for j in range(3, n+2)], curve
+
+
+def double_direction(data):
+    """The second branch of the x-derivative equation at a double tangent."""
+    n = len(data[0])
+    jet = expansion(data, n-1)
+    eq = [jet[0, 3], jet[1, 2]]
+    b = jet[2, 1]
+    for key in [(2, 0), (1, 1), (0, 2), (0, 3), (1, 2)]:
+        jet[key] = b.constant(0)
+    grad = {(i-1, j): i*c for (i, j), c in jet.items() if i}
+    curve = {}
+    for k in range(2, n-2):
+        # The term 2b*x*y contributes to degree k+1.
+        curve[k] = -compose(grad, curve, k+1)/(2*b)
+    eq += [compose(jet, curve, j) for j in range(4, n-1)]
+    return eq, [b, compose(jet, curve, n-1) * b**(n-1)]
 
 
 def compose(poly, curve, degree):
@@ -212,6 +266,7 @@ def compose(poly, curve, degree):
 def invariants(case, data):
     x, y, lam = data
     n = len(x)
+
     def moment(i, j, multiplier):
         return sum((Q(1, n)+multiplier*l)*a**i*b**j for l, a, b in zip(lam, x, y))
     cubic = [-Q(comb(3, j), 6)*moment(3-j, j, 3) for j in range(4)]
@@ -221,10 +276,10 @@ def invariants(case, data):
     mixed = moment(1, 3, 2)-xy*yy/2
     q5 = -3*moment(0, 5, Q(5, 3))/10+yy*moment(0, 3, 0)/6
     if case.startswith("D"):
-        return [*cubic[2:], q4], [cubic[1], cubic[1]*q5-mixed**2/4]
+        return double_direction(data)
     if case.startswith("E6"):
         return cubic[1:], [cubic[0], q4]
-    if case == "E7":
+    if case.startswith("E7"):
         return [*cubic[1:], q4], [cubic[0], mixed]
     return [*cubic[1:], q4, mixed], [cubic[0], q5]
 
@@ -237,9 +292,9 @@ def certificate(case, shape, seed):
         data = center([Dual(Box.bound(z-radius, z+radius), [int(i == j) for j in range(n)])
                        for i, z in enumerate(p)])
         if case.startswith("A"):
-            rho = Dual(Box.bound(p[-1]-radius, p[-1]+radius), [0, 0, 0, 1])
+            rho = Dual(Box.bound(p[-1]-radius, p[-1]+radius), [0]*(n-1)+[1])
             terms, _ = univariate_coefficients(data, rho)
-            equations, signs = terms[:4], [terms[4], rho]
+            equations, signs = terms[:-1], [terms[-1], rho]
         else:
             equations, signs = invariants(case, data)
         assert len(equations) == n
@@ -247,12 +302,12 @@ def certificate(case, shape, seed):
 
     # Choose a box with rational arithmetic. No convergence assumption is needed.
     point = seed
-    for _ in range(4):
+    for _ in range(7):
         values, jac, _, _ = system(point)
         inverse_jac = inverse([[middle(z) for z in row] for row in jac])
-        point = [round_to(u-dot(row, list(map(middle, values))), 62)
+        point = [round_to(u-dot(row, list(map(middle, values))), 77)
                  for u, row in zip(point, inverse_jac)]
-    radius = Q(1, 10**36)
+    radius = RADIUS
     values, jac, _, _ = system(point)
     inv = inverse([[middle(z) for z in row] for row in jac])
     _, deriv, signs, data = system(point, radius)
@@ -260,10 +315,16 @@ def certificate(case, shape, seed):
     contraction = max(sum(absolute(a-int(i == j)) for j, a in enumerate(row))
                       for i, row in enumerate(matmul(inv, deriv)))
     assert error+radius*contraction < radius
-    assert contraction < Q(1, 10**26) and error < Q(1, 10**61)
-    assert all((l.value+Q(1, len(shape))-Q(1, 100)).sign() > 0 for l in data[-1])
+    assert contraction < Q(1, 10**22) and error < Q(1, 10**70)
+    if case in START or case.endswith("-near"):
+        assert contraction < Q(1, 10**26) and error < Q(1, 10**61)
+        assert all((l.value+Q(1, len(shape))-Q(1, 100)).sign() > 0 for l in data[-1])
+    assert all((l.value+Q(1, len(shape))).sign() > 0 for l in data[-1])
     leading, final = [a.value.sign() for a in signs]
-    if case.endswith(("+", "-")):
+    if case.startswith("A7"):
+        assert final == (1 if case[2] == "+" else -1)
+        assert leading == (1 if case[3] == "+" else -1)
+    elif case.endswith(("+", "-")):
         assert final == (1 if case.endswith("+") else -1)
     else:
         assert leading and final
@@ -272,42 +333,29 @@ def certificate(case, shape, seed):
         mat = []
         for a, b in zip(data[0], data[1]):
             reciprocal = [Box.bound(1)]
-            for j in range(1, 6):
+            for j in range(1, len(shape)):
                 reciprocal.append(-b.value*reciprocal[j-1]-sum(
                     a.value*curve[k].value*reciprocal[j-k] for k in range(2, j+1)))
             mat.append(reciprocal)
         full_rank(mat)
     else:
-        check_unfolding([[v.value for v in row] for row in data])
+        check_unfolding([[v.value for v in row] for row in data], len(shape)-2 if case.startswith("D") else 4)
     return point, contraction, error
 
 
-def check_unfolding(data):
-    """Compute an interval minor modulo the fifth power of the maximal ideal."""
+def check_unfolding(data, degree):
+    """An interval minor modulo the indicated total degree cutoff."""
     x, y, lam = data
-    n = len(x)
-    exps = [(j-i, i) for j in range(5) for i in range(j+1)]
-    def moment(i, j, w):
-        return sum(c*a**i*b**j for c, a, b in zip(w, x, y))*comb(i+j, i)
-    sample = [(l+Q(1, n))/2 for l in lam]
-    mu = {(i, j): moment(i, j, [Q(1, n)]*n)
-          for d in range(2, 6) for i, j in [(d-j, j) for j in range(d+1)]}
-    mass = {(i, j): moment(i, j, sample) for i, j in mu}
-    jet = {}
-    for i, j in mu:
-        d = i+j
-        if d < 3:
-            continue
-        value = (-1)**d*(mass[i, j]-mu[i, j]/d)
-        if d in (4, 5):
-            convolution = sum(mass[a, 2-a]*mass[i-a, j-2+a] for a in range(3)
-                              if i >= a and j >= 2-a)
-            value += (-convolution/2 if d == 4 else convolution)
-        jet[i, j] = value
+    exps = [(j-i, i) for j in range(degree+1) for i in range(j+1)]
+    jet = expansion(data, degree+1)
+    for idx in [(0, 2), (1, 1), (2, 0)]:
+        del jet[idx]
 
     columns = []
     for dx, dy in [(1, 0), (0, 1)]:
-        for r, s in exps[:6]:
+        for r, s in exps:
+            if r+s > degree-2:
+                continue
             col = {}
             for (i, j), c in jet.items():
                 if i >= dx and j >= dy:
@@ -336,8 +384,40 @@ def full_rank(mat):
     assert rank == count, rank
 
 
+def decimal_box(z, digits=18):
+    """Outward decimal enclosure, rounded from the integer interval."""
+    scale = 10**digits
+    lo, hi = z.lo*scale//Box.unit, -(-z.hi*scale//Box.unit)
+    def show(a):
+        sign = "-" if a < 0 else ""
+        a = abs(a)
+        return f"{sign}{a//scale}.{a%scale:0{digits}d}"
+    return f"[{show(lo)}, {show(hi)}]"
+
+
+def display_samples(shape, point):
+    coords = [Dual(Box.bound(z-RADIUS, z+RADIUS), []) for z in point]
+    signed = chart(shape)(coords)[2]
+    u, v = coords[0].value, coords[1].value
+    print("  row | slopes | center variance | observed variance")
+    for i, ((a, b), coefficient) in enumerate(zip(shape, signed), 1):
+        den = 1+a*u+b*v
+        sample = den*(1+len(shape)*coefficient.value)/2
+        assert den.sign() == sample.sign() == 1
+        print(f"  {i} | ({a}, {b}) | {decimal_box(den)} | {decimal_box(sample)}")
+
+
 if __name__ == "__main__":
-    for case in [*START, "E7", "E8"]:
-        point, norm, error = certificate(case, *rational_data(case))
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--samples", action="store_true")
+    parser.add_argument("cases", nargs="*", help="e.g. D6+ A7-- E8")
+    args = parser.parse_args()
+    if not __debug__:
+        raise SystemExit("Verification requires Python assertions.")
+    for case in args.cases or [*START, "E7-near", "E8-near", *SEEDS7, *SEEDS8]:
+        model, initial = rational_data(case)
+        point, norm, error = certificate(case, model, initial)
         print(case, "certified positive center, contraction and full unfolding rank",
               "at", *(str(float(x)) for x in point[:2]))
+        if args.samples:
+            display_samples(model, point)

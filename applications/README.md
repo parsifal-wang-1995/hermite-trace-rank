@@ -31,6 +31,7 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [The A series, p. 81](statistics/indices.pdf#page=81) | A rational pencil with $m$ variances is optimal for unfolding control of $A_m$ for $m\ge4$. The smaller types have explicit exceptions. |
 | [Exceptional forms, pp. 82–85](statistics/indices.pdf#page=82) | Exact positive samples for the remaining simple types with 6, 7 and 8 entries. [Rational rank tests](../invariants/lab/exceptional_models.py). |
 | [One six-entry model, pp. 86–89](statistics/indices.pdf#page=86) | A single rational linear space realizes every two-variable isolated analytic germ with complex Milnor number at most six, with all its unfoldings. [Interval verification](../invariants/lab/exceptional_centers.py). |
+| [Uniform size through eight, pp. 90–95](statistics/indices.pdf#page=90) | One rational model per bound, with sharp minima $4,4,5,5,6,6,7,8$. [Small cases](../invariants/lab/small_universal.py), [larger certificates](../invariants/lab/exceptional_centers.py) and [sample intervals](../invariants/checks/ade-centers.txt). |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 
