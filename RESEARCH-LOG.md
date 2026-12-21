@@ -58,3 +58,11 @@ The [exhaustive test](foundation/check_metric.py) uses all submodules containing
 [JointMetric.lean](invariants/lean/DegreeInvariants/JointMetric.lean) adds 17 selected declarations. They include joint submodularity at a finite-dimensional threshold, sums with nonnegative weights, passage to the infimum, comparison of optimal prices, estimates from the two constant-price slices, the metric properties and contraction under a common join. The identification with the analytic price expression and the large-scale asymptotic remain written arguments.
 
 The [updated verification](invariants/checks/README.md) covers all 560 selected declarations, 401 modules for each of the two replays, 75,717 declarations in the Nanoda dependency closure, and all 33 Mathlib-only files. A [reproduction script](invariants/lean/verify_standalone.py) excludes the compiled project library from the import path for each standalone check.
+
+### Finite height data and full Morse indices
+
+[Pages 40–53](foundation/evaluation.pdf#page=40) treat the critical order as input. The kernel of relative differentiation supplies all stationary values. The inverse Jacobian gives the exact conductor at any jet order. A linear matrix in the residue of the mark tests whether the state gradient generates the entire ideal. Its signed Smith blocks recover the integer Morse indices, including on ramified real branches.
+
+The conductor itself becomes invisible to all indices at rank five and higher. The rank-four counterexample has four real sheets with distinct critical values and exchanges the minimum and maximum. The proof uses the symmetric residue pairing to show that a conductor change acts nilpotently on the central equations. The final real criterion keeps only the determinant factors that change a requested index. It presupposes the mark generates. The product theorem is conditional on knowing the factor labels and the real root orders.
+
+[Exact checks](foundation/check_heights.py) compare 64 univariate conductors with independent Hermite interpolation through jet degree three, compute column deletions on multivariate cones up to 16 sheets, and compare the mixed Smith calculation with eight Sturm counts. These tests are separate from the Lean material on the metric.

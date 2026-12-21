@@ -26,6 +26,12 @@ The first ambiguity occurs on three sheets. The families with roots `(0,t,2t)` a
 
 The [same-height example](applications/statistics/indices.pdf#page=47) explains why a joint comparison matters. Two positive sample paths in one model have exactly the same four distinct critical values and the same separate scalar tables. On one side of the collision the lowest stationary point is a strict local minimum for one path and a saddle for the other.
 
+## From heights to Morse indices
+
+The [relative differential kernel](foundation/evaluation.pdf#page=40) gives all value vectors of functions stationary on a specified complete intersection. A [determinant test](foundation/evaluation.pdf#page=44) selects precisely the functions with that gradient ideal. Smith reduction then gives a symmetric form on each exponent block and recovers every labelled real Morse index.
+
+At a single collision of rank at least five, [heights modulo the conductor](foundation/evaluation.pdf#page=46) of the differential kernel suffice. A four-point example shows where this fails. [Real determinant factors](foundation/evaluation.pdf#page=52) give the exact smallest linear quotient when the mark is known to generate. For [products of real one-variable orders](foundation/evaluation.pdf#page=50), one adjacent height comparison per factor suffices even for coupled potentials.
+
 ## Real orientation and statistical realization
 
 [Positive row tests](foundation/evaluation.pdf#page=27) recover the relative signs at the conductor of a real Gorenstein curve. These are sign-sensitive tests with a real feasibility condition. Sampling a fixed list of rows cannot replace that condition in general.
@@ -55,6 +61,7 @@ python3 -m pip install -r paper-requirements.txt
 python3 -B build_papers.py
 python3 -B foundation/check_orders.py
 python3 -B foundation/check_metric.py
+python3 -B foundation/check_heights.py
 python3 -B invariants/lab/second_variation.py
 python3 -B invariants/lab/centered_orders.py
 python3 -B invariants/lab/centered_collision.py

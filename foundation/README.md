@@ -20,6 +20,12 @@
 | [M, pp. 32–33](evaluation.pdf#page=32) | A common generically separable critical-value polynomial, equal quadratic data and a joint test on one good arc | Equivalence over the entire smooth parameter germ |
 | [Trace test, p. 34](evaluation.pdf#page=34) | Images of the moment differential | The joint test over the original disk without finding roots |
 | [N, pp. 35–39](evaluation.pdf#page=35) | Two full readings and the reading after stacking their generators | A positive-scale metric, with sharp Smith bounds and the first precision of disagreement at large scales |
+| [O, pp. 40–41](evaluation.pdf#page=40) | Relative differentials and first jets | The lattice of stationary heights and its colength |
+| [P, pp. 42–43](evaluation.pdf#page=42) | Inverse branches of the equations through degree $m$ | Exact conductor for jets through degree $m$, with two sharp bounds |
+| [Q, pp. 44–45](evaluation.pdf#page=44) | A residue mark and Smith bases of the equations | Generation of the entire gradient ideal and the integer Morse indices on real half-branches |
+| [R, pp. 46–48](evaluation.pdf#page=46) | Heights modulo the conductor of the differential kernel | Every labelled index at a single collision of rank at least five, sharp at rank four |
+| [S and U, pp. 49, 52–53](evaluation.pdf#page=52) | The determinant of the gradient test and the real crossings where indices change | The smallest linear quotient for real index recovery among generating marks |
+| [T, pp. 50–51](evaluation.pdf#page=50) | A product presentation and one adjacent comparison per factor | All indices, also for coupled potentials, and the optimal height precision |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 
