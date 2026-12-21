@@ -24,24 +24,26 @@ When real critical points meet, how much of their Morse theory can we read from 
 
 Four is sharp for the labelled indices with these marking conventions. Without a mark in the odd case even the full hierarchy cannot assign them.]
 
-== A converse in a larger class
-*Local realization, pages 17–25.* Given bounds on the number of variables and the Milnor number, a single rational linear covariance model realizes every real analytic isolated critical germ within those bounds, with all analytic unfoldings, up to positive scaling, a parameter function, a change of coordinates and one positive square. Isolation is required after complexification.
+For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9. Both tests detect rectangles in a sign cube. For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch.
 
-*The global inverse, pages 28–40.* For pencils, prescribing all feasible critical locations determines the normalized slopes and group masses. A second inverse uses their likelihood gaps. The valuations of the gaps recover the evaluation hierarchy through a contact tree.
+== From the evaluation action to statistical questions
+#table(columns: (16%, 84%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
+ [#link(<readings>)[2–16]], [Recovering the real indices. A classical implementation uses projected colengths and the Hessian.],
+ [#link(<realization>)[17–27]], [Realizing any analytic isolated germ within fixed bounds, with unfoldings and one positive scale square.],
+ [#link(<moving>)[28–40]], [Moving pencils. Two global inverses from positions and likelihood gaps.],
+ [#link(<designs>)[41–46]], [Moment designs for the realization theorem.],
+ [#link(<ambiguity>)[47–62]], [Equal heights with different indices. The complete four-value inverse at $D_4$.],
+ [#link(<sizes>)[63–89]], [Minimum model sizes and positive samples for the simple types.],
+ [#link(<uniform>)[90–101]], [One model per Milnor bound through nine, including the quartic modulus.],
+ [#link(<product>)[102–109]], [Unbounded ambiguity with identical heights and stationary scalar tables.],
+ [#link(<fixed>)[110–120]], [Fixed pencils. Sharp real counts, a local height inverse and the information carried by nonreal points.])
 
-*Sharp size bounds, pages 63–73.* Five variances suffice for all three four-value classes with moving centers. Pages 74–89 cover all simple types. Pages 90–101 give the sharp uniform count through Milnor number nine, including a continuous family of quartics.
-
-== What changes with parity?
-For odd $p$, the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9 respectively. Both tests detect rectangles in a sign cube. Their counts recover the distances that control inertia.
-
-For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch. Pages 6–10 give the inverse including the residual ambiguity in the choice of lifts.
-
-== What the full action sees
-Pages 11–13 connect the full action to the discriminant and a sharp bound on the alternating Morse count. The proof uses the evaluation action of the foundation paper. The classical route uses projected colengths and the Hessian. Pages 14–15 show why the family matters. Two sample paths in a single product model have identical scalar hierarchies but different absolute alternating counts. Pages 47–49 keep even the exact critical values fixed. Pages 50–62 classify the four-value inverse for $D_4$. Pages 102–109 give unbounded ambiguity even with exact heights and every stationary order read separately.
+The common input is the evaluation action in *Evaluation actions on finite fibers*. For the fixed pencil the last inverse recovers its full restriction table from real height gaps at the maximal real count, with a mean position in one parity.
 
 #pagebreak()
 #tag[02   /   THE GENERAL COMPARISON]
-= The lattice behind an action
+= The lattice behind an action <readings>
 Let $O$ be a discrete valuation ring with uniformizer $tau$, $v(tau)=1$, and fraction field $K$. Split a finite generically étale algebra over $K$ and label its sheets by $E$. Choose an order in $O^E$ of full rank. Evaluate generators as the rows of $V$ and denote its columns by $v_i$. For $S subset.eq E$ let $M_S$ be the projected row module. Then
 $ delta(S) = "length"_O (O^S slash M_S) = min_(abs(I)=abs(S)) v(det V_(I,S)). $
 The second equality follows by Smith reduction. These are the lattice entropy coordinates of El Maazouz, equation (5), up to transposition. Changing generators or the uniformizer preserves them. Replacing the order by its normalization can erase all of them.
@@ -317,7 +319,7 @@ Run #raw("anchored_indices.py") and #raw("centered_collision.py") in #raw("invar
 
 #pagebreak()
 #tag[17   /   LOCAL REALIZATION]
-= How general are critical collisions?
+= How general are critical collisions? <realization>
 The hyperplane model has strong symmetries. To decide how far to generalize its inverse, we need to know which critical point configurations are possible in a linear covariance model. Here we allow more diagonal entries, keeping the dimension of the model fixed.
 
 #band[*Local realization theorem.* Fix $k,M>=1$. There exists a single rational linear subspace of diagonal covariances, of dimension $k+1$ and containing the identity, with the following property.
@@ -526,7 +528,7 @@ The script #raw("optimal_jets.py") checks exact moment systems, including a spar
 
 #pagebreak()
 #tag[28   /   A GLOBAL INVERSE IN DIMENSION TWO]
-= Prescribing the whole critical fiber
+= Prescribing the whole critical fiber <moving>
 In a two-dimensional covariance model one can go beyond a local realization. Here the pencil and sample are both allowed to vary. We specify the normalizations carefully because uniqueness depends on them.
 
 Fix $m>=2$ distinct diagonal groups of multiplicities $n_i>0$, total $n$ and $gamma_i=n_i/n$. Use variances $r(1-x_i v)$ in group $i$ with
@@ -748,7 +750,7 @@ The script #raw("pencil_solver.py") implements both inverses by continuation and
 
 #pagebreak()
 #tag[41   /   APPENDIX TO THE REALIZATION THEOREM]
-= An asymptotically sharp bound
+= An asymptotically sharp bound <designs>
 Let $N_k (d)$ be the smallest number of diagonal entries for the open jet property of page 18, with rational directions and positive rational baseline weights. The explicit grid on page 19 is much larger than the dimension lower bound.
 
 #band[*Size theorem.* For every fixed $k>=1$ there is a constant $C_k$ independent of $d$ such that
@@ -857,7 +859,7 @@ The script #raw("quartic_design.py") checks the polynomial inequalities and solv
 
 #pagebreak()
 #tag[47   /   MATCHING THE CRITICAL VALUES]
-= Identical critical values in two chambers
+= Identical critical values in two chambers <ambiguity>
 Can the actual critical values supply the real information missing on page 23? Keep the same ten variances and the same normalization of the samples. Put
 $ c_- = 9/14, quad c_+ = 9/7, quad b=-81/686, quad
  q=(0,-1/6,b+t,b-t). $
@@ -1154,7 +1156,7 @@ For a separate test the script constructs $204$ rational families from the slope
 
 #pagebreak()
 #tag[63   /   MINIMUM MODEL SIZE]
-= How many variances does a singularity need?
+= How many variances does a singularity need? <sizes>
 Ten entries on page 22 control the entire cubic jet. The inverse problem of page 50 only needs control up to analytic changes of coordinates. That distinction changes the minimum. We allow linear spaces of diagonal covariance matrices, strictly positive samples and an interior critical point. Count the number $n$ of diagonal entries. Remove nonsingular squares and allow positive rescaling and an additive parameter function, as on page 17.
 
 #band[*Size theorem.* In the table, $D_m^sigma$ denotes the real residual form $x y^2+sigma x^(m-1)$ with $sigma=plus.minus 1$. The numbers are sharp for a local realization and also for realizing arbitrary analytic unfoldings of the indicated forms.]
@@ -1676,7 +1678,7 @@ The two $D_6$ forms supply both lower $D$ types with both signs by the deformati
 
 #pagebreak()
 #tag[90   /   A SHARP UNIFORM COUNT]
-= One model for every germ up to a bound
+= One model for every germ up to a bound <uniform>
 Fix $M>=1$. Let $N(M)$ be the least number of diagonal entries in one rational three-dimensional linear covariance model that realizes *all* two-variable real analytic germs of complex Milnor number at most $M$ with all their analytic unfoldings. We require a single isolated central critical point locally. As on page 82 use strictly positive data, allow the center to vary, and keep both original state variables with their quadratic signs. The statistical model adds one positive scale square.
 
 #band[*Uniform size theorem.* The exact initial values are
@@ -1909,7 +1911,7 @@ Choose the chart and parameter on page 97. The command #raw("python3 -B invarian
 
 #pagebreak()
 #tag[102   /   UNBOUNDED AMBIGUITY]
-= What all separate readings can miss
+= What all separate readings can miss <product>
 The one-model theorem at nine lets us return to the inverse problem of the opening pages. Fix the exact critical values, including their labels. Keep the ordinary and centered scalar hierarchies and all the analogous hierarchies of stationary values of any jet order, as defined on page 41 of the foundation paper. Can we at least count the local minima?
 
 #band[*Product theorem.* For each $r>=1$, one fixed rational model of $9r$ diagonal entries has positive analytic sample paths with $9^r$ simple real critical points near their respective centers. The following data can be made identical along all these paths.
@@ -2050,3 +2052,202 @@ These dimensions for every $k$ determine every projected Smith list by successiv
 Finally page 96 realizes each factor in the same rational model. Invertible analytic state changes preserve all $P_m$ by composition. A scale square also preserves them by restriction to zero and extension independent of that variable. Rescale positive samples as on page 60 to match constants exactly. The Morse polynomial of the full model, including the positive scale directions, is
 $ (1+6z+2z^2)^j(2+5z+2z^2)^(r-j). $
 Evaluation at zero and minus one proves the product theorem. #h(1fr) □
+
+#pagebreak()
+#tag[110   /   A FIXED COVARIANCE PENCIL]
+= How many critical points can stay real? <fixed>
+In the two global inverses on pages 28–37 the slopes move. Now fix all $m$ distinct slopes and their multiplicities. Vary only the positive group masses of sum one. Suppose the central profile has a critical point of multiplicity $mu>=2$ in the feasible interval. Work locally there with coordinate $x=v-v_0$. In particular $mu<=2m-3$. Put
+$ r=min(mu,m-1), quad nu=mu-r, quad
+ k=r+(nu mod 2), quad e=mu-k. $
+
+#band[*Fixed pencil theorem.* Near the collision the possible numbers of real points in a simple local fiber are exactly the nonnegative integers at most $k$ of the same parity as $mu$. They are attained by analytic sample paths. The indices alternate in increasing order between zero and one. The first index is zero exactly when the leading score coefficient has sign $(-1)^(mu-1)$.]
+
+For a full collision $mu=2m-3$ the maximum is $m$ for odd $m$ and $m-1$ for even $m$. The center exists by page 31. For instance at seven slopes only seven of eleven points can stay real locally in a simple fiber of this fixed pencil. With moving slopes all eleven can stay real.
+
+== The inverse at this maximum
+When $r=m-1$ we recover the normalized sample. If $r<m-1$, fix the remaining parameters by taking a transverse $r$-dimensional affine slice as on page 111. For $k$ ordered real critical points, the following are local coordinates with zero gaps allowed on the boundary.
+
++ If $k=r+1$, use just the $k-1$ consecutive absolute height gaps.
++ If $k=r$, use those gaps and the mean of the $k$ critical positions.
+
+All sufficiently small such lists occur uniquely, with the all-zero list denoting the original collision. On analytic arcs with positive gaps the orders of these data determine the entire evaluation hierarchy, including the $e$ nonreal points. Pages 111–117 prove these assertions. The seven-slope example on page 119 shows what can happen with fewer real points.
+
+#pagebreak()
+#tag[111   /   THE SAMPLE DIRECTIONS]
+= Low jets in a fixed family
+Put $D(v)=product_i (1-x_i v)$ and
+$ C(v)=sum_i w_i product_(j!=i)(1-x_j v). $
+Thus $C(0)=1$ and the profile on page 28 is
+$ F=log C-sum_i (1-gamma_i) log(1-x_i v). $
+The group polynomials form a basis through degree $m-1$, by taking reciprocals and evaluating at the slopes. Unnormalized changes of $C$ therefore give all these polynomials. At the base point the parameter derivatives of $F$ are the quotients $dot(C)/C_0$. Normalizing omits just the constant direction, so the first $m-1$ nonconstant Taylor coefficients vary independently.
+
+Choose $r$ sample directions giving independent coefficients through degree $r$. The score times $C$ equals
+$ C'+C sum_i (1-gamma_i)x_i/(1-x_i v), $
+linear in the sample. The term from varying the multiplier $C$ vanishes through degree $r-1$ at the center because the central score vanishes to order $mu$. Thus in linear sample coordinates $u=(u_0,dots,u_(r-1))$ we can write
+#band[$ F_x=V(x,u) N(x,u), quad
+ N=A(x)+sum_(j=0)^(r-1)u_j Q_j (x), $
+$ V(0,0)!=0, quad A=x^mu+O(x^(mu+1)), quad Q_j=x^j+O(x^r). $]
+The sign of $V$ is fixed. Only its absolute value matters in the height gaps.
+
+== Interpolation at any $r$ real positions
+Let $p_1,dots,p_r$ be small, possibly repeated. Impose zeros of $N$ at these points with multiplicities. The divided differences on the consecutive prefixes of lengths one through $r$ give an analytic linear system even at coincidences. At zero the coefficient matrix is the identity. Thus the sample is unique and analytic, still positive. If $R=max abs(p_i)$ then
+$ u_j=O(R^(mu-j)). $
+Indeed substitute $p_i=R z_i$ and $u_j=R^(mu-j) b_j$, divide the score numerator at $R z$ by $R^mu$ and use the same interpolation system in $z$. At $R=0$ its determinant is one uniformly on the compact set of the normalized positions.
+
+#pagebreak()
+#tag[112   /   TRANSLATION AND PARITY]
+= When is there one more real point?
+For an ordered list $p$ of length $r+1$, fit the first $r$ points by page 111. The extra divided difference of order $r$ of the fitted numerator must vanish. It is an analytic function
+$ B(p)=h_nu(p)+O(norm(p)^(nu+1)), $
+where $h_j$ is the complete homogeneous symmetric polynomial of degree $j$. Indeed the divided difference of $x^mu$ is $h_nu$. Lower powers in the $Q_j$ drop out, and the coefficient estimate on page 111 controls the rest. The expansion is a Taylor expansion, so one can also differentiate the remainder.
+
+For $l$ arguments use the simplex identity
+$ h_d (p)=binom(d+l-1,d) 𝔼 (sum_i theta_i p_i)^d $
+with $theta$ uniform on the probability simplex. It follows by integrating monomials.
+
+#band[For even $nu$, $B$ is positive on sufficiently small nonzero real configurations. For odd $nu$, each partial derivative of $B$ is positive there.]
+
+For even degrees the moment is positive on the unit sphere of positions. For odd degrees each differentiated moment is positive there by the same argument with positive factor $theta_i$. Compactness and homogeneity control the errors.
+
+Thus for even $nu$ a noncentral sample has at most $r$ real zeros, counting multiplicities. For odd $nu$ the last position with the first $r$ fixed is unique when it exists, and is simple as a root of the divided difference. This excludes $r+2$ real zeros even with repetitions. In fact the divided difference in the last argument is the quotient by the first $r$ linear factors. The only fitted sample with all $r$ prescribed zeros at zero is the center.
+
+For odd $nu$ prescribe any small nonnegative spacings between $r+1$ positions, at least one positive. Translate from the configuration ending at zero to the one starting at zero. The signs of $B$ at the endpoints are negative and positive by the moment formula, uniformly after scaling by the span. There is exactly one translation, analytic off the collapse. The positions straddle zero. For even $nu$ the $r$ positions can already be prescribed freely.
+
+#pagebreak()
+#tag[113   /   THE HIDDEN ROOTS]
+= Every remaining leading root is simple
+Write $p=(p_1,dots,p_k)$ for a nonzero maximal real configuration, with multiplicities. Divide the analytic score numerator by $product_j (x-p_j)$ on the fitted sample. The quotient is the divided difference of order $k$ at the positions and the variable $x$. It has expansion
+$ W(x,p)=h_e (x,p)+O((abs(x)+norm(p))^(e+1)). $
+This follows as on page 112 using the bound for $u_j$. Since $e$ is even the quotient is positive for small real arguments and comparable to $(abs(x)+norm(p))^e$, with the constant interpretation for $e=0$.
+
+#band[Scale by $R=max_j abs(p_j)$ and take any limiting normalized tuple $z$. The $e$ remaining roots have distinct nonreal leading positions, the simple roots of $h_e (X,z)$.]
+
+*Proof.* The scaled monic limit is
+$ P(X)=X^mu+sum_(j=0)^(r-1) b_j X^j
+ = h_e (X,z) product_j (X-z_j). $
+The coefficients on the left follow by interpolation and those on the right by the quotient formula. The power sums of all roots vanish in degrees $1,dots,e$ by Newton identities. If there were a repeated nonreal root, take $T$ to be the product of the distinct nonreal linear factors. It is strictly positive on the real line and of degree at most $e-2$ by conjugation. The sum of $X^2 T(X)$ over all roots with multiplicities must be zero. Yet it is positive because the real tuple contains a nonzero entry. This contradiction proves simplicity. The scaled auxiliary roots persist by the implicit function theorem. #h(1fr) □
+
+The preceding argument applies up to all real merging faces away from the origin. On a family with $k$ distinct real points the nonreal points are therefore also simple near the collision. The profile second derivative has alternating signs at the ordered real points, starting with $"sign"(V) (-1)^(k-1)$. The scale square is positive. This gives the indices on page 110.
+
+#pagebreak()
+#tag[114   /   ATTAINABLE COUNTS]
+= Filling the smaller real counts
+Every nonreal point has a conjugate. Pages 111–113 give the maximum in the theorem. For its lower counts use the same scaled numerator with $u_j=t^(mu-j)b_j$. As $t$ tends to zero, $N(t X,u)/t^mu$ tends to
+$ P(X)=X^mu+sum_(j=0)^(r-1)b_j X^j. $
+Any choice of this polynomial with simple roots gives the same number of real roots for all sufficiently small positive $t$, by analytic continuation. These are all $mu$ roots near the collision.
+
+#band[Take $d=mu-r+1$. For any monic real polynomial $Q$ of degree $r-1$ with simple nonzero roots, set
+$ P(X)=X^mu plus.minus epsilon^(r-1) Q(X/epsilon). $
+At small fixed $epsilon>0$ it has $r-1$ inner roots asymptotic to $epsilon$ times the roots of $Q$, and $d$ outer roots tending to the roots of $X^d plus.minus 1$.]
+
+This follows by scaling near zero and by the nonzero roots of the limiting polynomial. All are simple. The inner group admits every count of the appropriate parity. An even $d$ gives either zero or two real outer roots. An odd $d$ gives exactly one. Thus all required positive counts occur, and when $mu$ is even the count zero also follows by taking $X^mu+1$. This completes the root count proof. #h(1fr) □
+
+== Meaning of the local restriction
+The center and the slopes stay fixed during the construction. Positivity of the sample is open. If $r<m-1$, all counts already occur on the chosen transverse slice, and no fiber off that slice can exceed $mu=k$. For larger collisions the slice is the entire normalized sample space.
+
+For the full collision with equal group multiplicities the slopes may be taken as the Chebyshev nodes of page 31 before endpoint normalization. The profiled central score then has positive leading coefficient. The maximum number of local likelihood maxima is $(k+1)/2$ since $mu=2m-3$ is odd.
+
+#pagebreak()
+#tag[115   /   THE FIXED PENCIL INVERSE]
+= From positions to absolute gaps
+Use all $k$ real positions with repetitions. The source coordinates are their spacings and, for $k=r$, their mean $b$. For $k=r+1$ use the unique translation on page 112. Send the spacings to the corresponding absolute gaps of $F$ and retain $b$ when present. Merged positions give zero gaps. Between two consecutive distinct positions the score has constant nonzero sign by page 113.
+
+#band[On each fixed merging face away from total collapse at the center the differential is invertible in the face coordinates.]
+
+*Proof.* Write $z_i$ for the distinct positions and $m_i$ for their multiplicities. A variation fixing the gaps has $H=dot(F)$ constant at all these points, since state derivatives vanish. Preserving the multiplicities gives
+$ H^((l))(z_i)=0 quad (1<=l<m_i), quad
+ H^((m_i))(z_i)=-dot(z)_i F^((m_i+1))(z_i). $
+Subtract the constant. The resulting function has at least $k$ zeros counted with multiplicities. The parameter derivatives together with one are independent through degree $r$ by page 111. Every nonzero linear combination has at most $r$ zeros sufficiently near zero, uniformly in the sample. Indeed normalized coefficients have compact limits, and the order of any limiting combination is at most $r$. Use a small complex circle and continuity of the zero count.
+
+For $k=r+1$ the combination must vanish identically. For $k=r$ a nonzero combination must have precisely the specified zeros. After division by the common real-root polynomial the two functions $H-"constant"$ and $F_x$ therefore have quotients of constant nonzero sign. The displayed formula forces all $dot(z)_i$ to have the same strict sign, contrary to fixed mean. In both cases independence gives zero sample variation, and then zero position variations. #h(1fr) □
+
+The same proof holds for the limiting polynomial family with derivative $X^mu+sum_(j<r)b_j X^j$. Its parameter derivatives as a potential span the powers one through $r$. In that family there is no smallness restriction.
+
+#pagebreak()
+#tag[116   /   SURJECTIVITY AND UNIQUENESS]
+= The entire small cone of gap lists
+Use radial coordinates $lambda>0$ on the source, normalizing the sum of spacings plus $abs(b)$ to one, with $b$ omitted when absent. The normalized directions form a compact set. Positions divided by $lambda$ extend analytically in that radial parameter locally in each direction. For odd $nu$ divide the translation equation of page 112 by $lambda^nu$ and use the strictly positive derivative of the limiting equation. Its normalized span is one, even at a merger.
+
+Write $g_j$ for the absolute height gaps. Set
+$ T=sum_j g_j + abs(b)^(mu+1) $
+again omitting the mean term when absent. Integration of the scaled numerator on page 113 gives
+#band[$ T=lambda^(mu+1) B(lambda,"direction"), quad B(0,"direction")>0. $]
+The coefficient and its radial derivative are continuous and uniformly bounded near the normalized compact set. The limiting coefficient uses the scaled polynomial and the fixed absolute value of $V(0,0)$. A nonzero span supplies a strictly positive integral. At zero span the mean is nonzero. Thus $T$ increases strictly on every sufficiently short radial segment, uniformly.
+
+== Properness on each face
+Restrict to $T<epsilon$ for a sufficiently small positive $epsilon$. On each nonzero face with prescribed positive gaps the source is connected by the radial description. When all gaps vanish and a mean is used, the position list is already fixed by that mean. A compact set in any open target face has compact inverse image there. Indeed a sequence has a convergent subsequence in the closed small neighborhood. A positive gap cannot have a limiting zero spacing or conversely, and the outer radial boundary has been excluded.
+
+Page 115 now gives a proper local diffeomorphism onto the corresponding connected target face, which is convex. Hence it is a diffeomorphism. Including the smaller faces gives a continuous inverse by the same compactness argument and uniqueness on each face. The zero data correspond to the center. This proves the local inverse of page 110. For the homogeneous limiting map the identical proof works globally by scaling. #h(1fr) □
+
+#pagebreak()
+#tag[117   /   REAL DATA FOR THE WHOLE ALGEBRA]
+= Recovering the nonreal contacts
+Take a positive parameter with convergent real Puiseux data tending to the collision and $k$ distinct real points. Write $c_i$ for the orders of real spacings and $h_i$ for the orders of the corresponding height gaps. Use $B$ for the order of the mean displacement when supplied, infinity for zero or absent mean. Put $lambda=min(B,min_i c_i)$. This is the order of the largest absolute real position since the positions straddle zero in the case without a mean.
+
+#band[Every contact involving a nonreal sheet has order $lambda$. The remaining contacts are the interval minima of the $c_i$. For real gaps,
+$ h_i=e lambda+c_i+sum_(j=1)^k min_(min(i,j)<=l<=max(i,j-1)) c_l, quad
+ lambda=min(B,frac(min_i h_i,mu+1)). $]
+
+The first assertion follows by the distinct nonreal limits on page 113. Their distances supply the first term of the gap formula. The other factors integrate exactly as on page 34. Thus the smallest height order is $e lambda+(k+1) min c_i$, giving the second formula. Subtract $e lambda$ from every height order and use page 34 to recover the real contacts. Vandermonde and the unit scale elimination give all projected colengths. The Hessian determinant order at a simple point is the sum of its contacts with the other points, giving the centered data too.
+
+== Analytic lifting
+For analytic positive gaps vanishing at zero and analytic mean when required, let $L$ clear the contact denominators minimally. The inverse positions and sample are analytic in $s=t^(1/L)$ from the right. To see this, write each spacing as $s^(L c_i) a_i$, with unknown positive $a_i$. At scale $lambda$ use the translated limit and the limiting gap map of page 116 for the first split. If every spacing is smaller than this scale, the scaled positions all tend to the given nonzero leading mean. In that case no equation is needed at this level.
+
+At deeper splits the nonreal factor is a fixed positive unit after division by $s^(L e lambda)$, by page 113. Thus the divided equations are analytic and have exactly the invertible triangular blocks on pages 35–36. The implicit function theorem gives the lifts, including the nonreal roots by simplicity after scaling. The real spacings force the stated denominator for ordered positions.
+
+#pagebreak()
+#tag[118   /   JACOBIAN AND INFORMATION LOSS]
+= What changes off the maximal real locus?
+Suppose $r=m-1$ and the $k$ real points are simple. Let $D_R=sum_(i<j<=k) v(p_i-p_j)$ along a Puiseux arc and let $J$ be the Jacobian from independent normalized group masses to the measurements on page 110.
+
+#band[$ v(det J)=cases(D_R & "if " k=r+1, D_R-e lambda & "if " k=r). $]
+
+Indeed the vector $B(x)$ consisting of one and all independent mass derivatives of $F$ is a basis of polynomials of degree at most $r$ divided by $C$, with change of basis a unit. At $r+1$ positions the row determinant is a Vandermonde times a unit. Subtract consecutive rows and expand in the constant column to get the first result. Absolute gaps only change signs.
+
+For $r$ positions append the mean derivative row
+$ -frac(1,k) sum_i B'(p_i) / F''(p_i). $
+The first slot is zero. For term $i$ the extra confluent evaluation multiplies the Vandermonde expression by $product_(j!=i)(p_i-p_j)/C(p_i)$, by differentiating one more row. By page 113 the denominator $F''(p_i)$ is that same product times $V(p_i,u)W(p_i,p)$. The remaining terms have one sign and order $-e lambda$. This proves the second formula.
+
+== A different inverse with fewer real points
+If both the positions and the heights up to translation are known for $l$ distinct real points, two samples in the same pencil have proportional $C$-values there by page 111. Stationarity makes their derivatives proportional with the very same factor. Thus a linear combination of the two numerator polynomials has $l$ double roots.
+
+If $2l>m-1$, degree forces proportionality everywhere. Normalization makes the samples equal. Conversely if $2l<=m-1$, adding a small multiple of the squared real-root polynomial preserves all these observations after normalization. For a simple fiber this can be done without changing the real count. The next example shows that even the colength of the full order can vary at this threshold.
+
+#pagebreak()
+#tag[119   /   THREE VISIBLE POINTS]
+= The same real solutions at two colengths
+Take seven equal-size groups at the roots of the Chebyshev polynomial $T_7$ before endpoint normalization. Use $x$ for the state variable and set $D_j=x^j T_j (1/x)/2^(j-1)$. The central sample has $C_0=D_6$ and $D=D_7$, as on page 31. Put
+$ N(C)=7 D C'-6D' C, quad N(C_0)=c x^11, quad c>0. $
+The score is $N(C)/(7 D C)$. Write $phi_1=N(x^2/14)$ and $phi_3=N(x^4/28)$, with leading terms $x$ and $x^3$. For a small positive parameter set
+$ a=t^6, quad gamma=-frac(a^11+t^16 phi_3 (a),phi_1 (a)), $
+$ C_A=C_0+c(t^16 x^4/28+gamma x^2/14), quad
+ C_B=C_A+frac(c t^6,42)x^2 (x^2-a^2)^2. $
+Both are analytic with positive masses near zero. The denominator of $gamma$ cancels after taking out $a$. The three real positions $-a,0,a$ have identical values and scale coordinates. Their indices are $0,1,0$.
+
+#band[The projected orders on all real labels coincide. Each real Hessian determinant has order 28 in both families. Yet the full colengths are 122 and 98.]
+
+*Proof.* Substitute $x=t^s X$ in the two numerators and divide by the leading scalar. The successive limiting polynomials at the nonzero root scales are
+#table(columns: (18%, 20%, 62%), stroke: none, inset: 4pt,
+ [$A$], [$2,6$], [$X^11+X^3$, $X^3-X$],
+ [$B$], [$1,5,6$], [$X^11+X^5$, $X^5+X^3$, $X^3-X$])
+Each nonzero root is simple. The origin is the remaining real root. Thus the pair orders in $A$ are two on 52 pairs and six on three. In $B$ they are one on 45 pairs, five on seven and six on three. Summation proves the claims by Vandermonde, including the sums at each real label. #h(1fr) □
+
+The program #raw("invariants/lab/fixed_pencil.py") checks the limits exactly and verifies positivity and the real counts also at $t=1/4$.
+
+#pagebreak()
+#tag[120   /   ARBITRARY ODD REAL COUNTS]
+= A sharp threshold with fixed real positions
+For each odd $l>=3$ and $m>=2l+1$ take the same Chebyshev construction with $m$ groups. Put $n=2m-3$, $d=n-l$, $b=n-2l+1$ and $q=(n-1)/(l-1)$. The residual counts $d,b,l-1$ are even and $1<2<q$. Fix an integer $L>q$ and any $l$ distinct real numbers $z_i$, including zero. Put $p_i=t^L z_i$.
+
+#band[Two analytic positive sample paths have precisely these real solutions with identical heights, scale coordinates, indices and real restriction tables, ordinary and centered. The difference of their full colengths is $d b/2$.]
+
+Normalize the linear numerator $m D C'-(m-1)D' C$ by its positive central leading coefficient to get $x^n$ at the center. Take the basis $Q_j$ of changes on page 111. Define the first sample by fitting $p_i$ with
+$ x^n+t^(2d) Q_l (x)+sum_(j<l) u_j Q_j (x). $
+Interpolation gives $u_j=O(t^(2d+L(l-j)))$ by scaling at $L$ as on page 111. The scaled limits at orders two and $L$ are $X^n+X^l$ and $product_i (X-z_i)$.
+
+Add to $C$ a positive multiple of $t^b product_i (x-p_i)^2$, chosen so the added normalized numerator starts with $t^b x^(2l-1)$ on scales below $L$. This is allowed by degree, and normalization is unchanged since one $p_i$ is zero. The inner limit is unchanged because $b+L(l-1)>2d$. The new outer limits at orders one and $q$ are $X^n+X^(2l-1)$ and $X^(2l-1)+X^l$, respectively, since $b+q(l-1)=2d$.
+
+All nonzero outer roots are simple and nonreal. The real contacts are $L$ and their extra contributions from the nonreal points are $2d=b+q(l-1)$ in both samples. The two full colengths are
+$ 2 binom(n,2)+(L-2) binom(l,2), $
+$ binom(n,2)+(q-1) binom(2l-1,2)+(L-q) binom(l,2). $
+Their difference gives the claim. #h(1fr) □

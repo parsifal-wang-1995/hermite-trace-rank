@@ -88,6 +88,10 @@ The [design bounds](applications/statistics/indices.pdf#page=41) give optimal gr
 
 ## Inverting a two-dimensional model
 
+For a [fixed pencil](applications/statistics/indices.pdf#page=110) with $m$ distinct slopes the full $2m-3$ collision can split into at most $m$ real points for odd $m$, or $m-1$ for even $m$. Every permitted count is attained locally. At the maximum, the ordered real height gaps determine the normalized group masses, with the mean position in one parity. The [contact inverse](applications/statistics/indices.pdf#page=117) also recovers every evaluation colength involving the nonreal points.
+
+With fewer real points even their exact positions and heights can lose information. In the [seven-slope example](applications/statistics/indices.pdf#page=119) the same three real solutions with the same heights, indices and centered readings allow full colengths 122 and 98. The [test program](invariants/lab/fixed_pencil.py) checks all limiting factors and a positive rational-function sample on each path.
+
 The [pencil inverse](applications/statistics/indices.pdf#page=28) allows the pencil and the sample to vary together. After normalization, one may specify either the complete feasible critical divisor or all consecutive critical height gaps. A prescribed list of gaps near a collision also gives a [test for analytic descent](applications/statistics/indices.pdf#page=36). The [solver](invariants/lab/pencil_solver.py) works numerically on the interior. The paper treats boundary multiplicities.
 
 ## Reading order
@@ -130,6 +134,7 @@ python3 -B invariants/lab/pham_stokes.py
 python3 -B invariants/lab/stokes_resultants.py
 python3 -B invariants/lab/four_readings.py
 python3 -B invariants/lab/newton_bifurcation.py
+python3 -B invariants/lab/fixed_pencil.py
 python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
 python3 -B invariants/lab/quartic_design.py

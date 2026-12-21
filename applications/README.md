@@ -34,6 +34,8 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [Uniform size through eight, pp. 90–95](statistics/indices.pdf#page=90) | One rational model per bound, with sharp minima $4,4,5,5,6,6,7,8$. [Small cases](../invariants/lab/small_universal.py), [larger certificates](../invariants/lab/exceptional_centers.py) and [sample intervals](../invariants/checks/ade-centers.txt). |
 | [The first continuous family, pp. 96–101](statistics/indices.pdf#page=96) | A single nine-entry model covers every plane germ of complex Milnor number at most nine, with unfoldings. [Exact path and inverse calculator](../invariants/lab/quartic_family.py). |
 | [Unbounded ambiguity, pp. 102–109](statistics/indices.pdf#page=102) | Exact heights and all separate stationary restriction tables allow exponentially different minimum counts in products. [Two certified quartics](../invariants/lab/matched_quartics.py) and a simultaneous generic-rank proof. |
+| [Fixed-pencil inverse, pp. 110–118](statistics/indices.pdf#page=110) | A sharp local real count with fixed slopes. At the maximum, real height gaps and a mean in one parity recover the sample on the indicated slice, including the contact tree of the nonreal sheets. |
+| [Hidden contacts, pp. 119–120](statistics/indices.pdf#page=119) | Exact real critical positions and heights identify the sample if $2l>m-1$ for $l$ real points and $m$ slopes. [A seven-slope example](../invariants/lab/fixed_pencil.py) attains the obstruction at equality. |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 

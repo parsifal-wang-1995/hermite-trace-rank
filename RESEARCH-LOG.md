@@ -134,3 +134,9 @@ The [calculator](invariants/lab/pham_stokes.py) reproduced 199 one-variable and 
 The [trace implementation](invariants/lab/four_readings.py) lifts the state multiplication matrices one coefficient at a time. It checks the same formulas in several presentations and detects the exceptional case of a linear probe on a rectangle. Direct rational-function elimination on the largest symbolic matrix was slow. Extracting powers according to the entry orders before the determinant expansion made the full five-parameter test at length four feasible.
 
 [Pages 80–83](foundation/evaluation.pdf#page=80) address the [Newton diagram question on page 3](https://arxiv.org/pdf/1701.03909#page=3) by a finite rank formula over a rational function field. A separate argument gives a closed formula on the homogeneous simplex. The [diagram program](invariants/lab/newton_bifurcation.py) checks five Hilbert function plateaus and four exact pair-sum eliminations. These tests cover small examples. Large symbolic inputs can be costly.
+
+### Local inverses with the slopes fixed
+
+[Pages 110–120](applications/statistics/indices.pdf#page=110) hold the pencil fixed and vary only the normalized sample. For a collision of multiplicity $\mu$ let $r=\min(m-1,\mu)$ with $m$ slopes. The maximum real count is $r+((\mu-r)\bmod 2)$. A complete homogeneous polynomial controls the last interpolation constraint. A power sum argument rules out multiple nonreal leading roots at the maximum.
+
+Real gaps, with the mean position when the maximum is $r$, give a local inverse on a transverse sample slice. This is the whole normalized space for $\mu\ge m-1$. Gap orders also recover the nonreal contacts. At lower counts a Hermite interpolation threshold determines when the real positions and heights specify the sample. [Exact checks](invariants/lab/fixed_pencil.py) include 78,696 contact inversions, 1,353 residual polynomials and the seven-slope obstruction at the threshold.

@@ -6,7 +6,11 @@ import pymupdf
 import typst
 
 ROOT = Path(__file__).resolve().parent
-PAPERS = {"foundation/evaluation": 83, "applications/statistics/indices": 109}
+PAPERS = {"foundation/evaluation": 83, "applications/statistics/indices": 120}
+GUIDES = {
+    "foundation/evaluation": (2, 10, 18, 27, 30, 35, 40, 44, 54, 59, 63, 68, 73, 80),
+    "applications/statistics/indices": (2, 17, 28, 41, 47, 63, 90, 102, 110),
+}
 
 
 # Both drafts carry this release date. Pin the metadata to make rebuilds
@@ -24,6 +28,9 @@ def build(stem, pages):
     with pymupdf.open(stream=data, filetype="pdf") as doc:
         if len(doc) != pages or len(doc.get_toc()) < pages:
             raise ValueError(f"Check pagination and bookmarks in {stem}")
+        guide = tuple(link["page"]+1 for link in doc[0].get_links() if "page" in link)
+        if guide != GUIDES[stem]:
+            raise ValueError(f"Check reading guide destinations in {stem}: {guide}")
         for i, page in enumerate(doc, start=1):
             if len(page.get_text()) < 1100 or not any(
                 level == 1 and number == i for level, _, number in doc.get_toc()
