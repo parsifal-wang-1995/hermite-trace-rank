@@ -199,17 +199,22 @@ def values(p, q, labels):
     ]
 
 
-def pivots(points, precision):
+def pivots(points, precision, *, column_shifts=None):
     """Generate the kernel of evaluation at the chosen pivot after each step.
 
     Its generators are the eliminated rows and the products of the pivot
-    row by coordinate differences. All divisors after taking out the pivot
+    row by coordinate differences. Optional nonnegative shifts multiply
+    every evaluation on a sheet by the same power of t.
+    All divisors after taking out the pivot
     order are units, so no precision loss occurs.
     """
     if not points:
         return ()
     n = len(points)
-    rows = [[O.one] * n]
+    if column_shifts is None:
+        column_shifts = [0] * n
+    assert len(column_shifts) == n and min(column_shifts) >= 0
+    rows = [[t**w for w in column_shifts]]
     out = []
 
     def order(w):
