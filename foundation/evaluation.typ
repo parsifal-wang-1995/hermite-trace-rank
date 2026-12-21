@@ -24,18 +24,20 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
 == The route through the paper
 #table(columns: (13%, 29%, 58%), stroke: none, inset: 5pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
- [#link(<action>)[2–9]], [Action and scalar], [Restriction, the placement rules, inversion and the first ambiguity.],
- [#link(<scale>)[10–17]], [Scale variation], [A finite optimization, the second variation and a statistical application.],
- [#link(<curves>)[18–26]], [Critical curves], [Discriminants, Hilbert functions and a bound for real critical points.],
+ [#link(<action>)[2–9]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
+ [#link(<scale>)[10–17]], [Scale variation], [Second variation and statistical examples.],
+ [#link(<curves>)[18–26]], [Critical curves], [Hilbert functions and a real index bound.],
  [#link(<orientation>)[27–29]], [Real orientation], [Positive probes recover sign data at a sharp binary cost.],
- [#link(<families>)[30–34]], [Analytic equivalence], [A joint comparison resolves a family with given critical-value polynomial.],
+ [#link(<families>)[30–34]], [Analytic equivalence], [A joint comparison with given critical values.],
  [#link(<metric>)[35–39]], [A distance on orders], [Submodularity and the first order of disagreement.],
  [#link(<stationary>)[40–43]], [Stationary heights], [The relative differential kernel, interpolation by jets and conductor exponents.],
  [#link(<inertia>)[44–53]], [Real Morse indices], [Generation of a gradient ideal, precision, minimal data and product orders.],
  [#link(<caustic>)[54–58]], [Caustic], [A bound for the multiplicity in a versal deformation and its equality case.],
  [#link(<maxwell>)[59–62]], [Maxwell and Stokes], [Heights on generic lines, pair readings and linear relations.],
  [#link(<polar>)[63–67]], [The polar curve], [A sharp Maxwell minimum and a contact estimate on every subset.],
- [#link(<pham>)[68–72]], [Pham singularities], [All four multiplicities from a product of roots of unity.])
+ [#link(<pham>)[68–72]], [Pham singularities], [All four multiplicities from a product of roots of unity.],
+ [#link(<four>)[73–79]], [The Milnor algebra], [Four full readings on a generic line from the abstract special algebra.],
+ [#link(<newton>)[80–83]], [Newton diagrams], [Symbolic ranks and a closed homogeneous formula.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
@@ -1363,3 +1365,191 @@ $ -t(2x+3y+5x^2/2+7y^2/2+11x y). $
 It eliminates $y$ from the first critical equation over the punctured disk and obtains $P$ by a resultant. For three univariate examples it uses $-t(2x+3x^2/2)$. It then computes the orders above for seven examples through nine sheets. At a singular constant Sylvester matrix, replace the dependent rows by their relations with the independent rows and divide each by its largest common power of the parameter. This records the determinant order exactly and terminates for a nonzero determinant.
 
 These checks compare particular lines with the generic answers. The proof of the general counts is on pages 59 and 62 and 68–71.
+
+#pagebreak()
+#tag[FROM THE SPECIAL FIBER   /   73]
+= Four measurements of the Milnor algebra <four>
+An input on page 59 still involved a whole versal deformation. We can remove it for the four principal bifurcation loci. Let $A_0$ be the abstract complex Milnor algebra of length $mu$. We do not specify a class of the potential in it. Use any minimal analytic complete intersection presentation with equations $G$ and take the generic line $G(x)=t a$.
+
+Choose a generic polynomial $g$ of degree at most two in the state variables. Write $A$ for the finite algebra on the line and $T$ for multiplication by $g$. On the exterior and symmetric squares of $A$ use the endomorphism induced by $T ⊗ 1+1 ⊗ T$. Denote these by $T_-$ and $T_+$. With valuations in base units measure the full colengths
+$ D=delta(A), quad S=delta(O[T]), quad
+ L_-=delta(O[T_-]), quad L_+=delta(O[T_+]). $
+Each is a negative first variation of a full evaluation reading. Take zero for a space of dimension zero. The powers of each endomorphism are evaluated on its eigenvalues, including each unordered pair once in the two squares.
+
+#band[*Four measurements theorem.* The numbers are intrinsic to $A_0$. In a versal deformation of any germ with that Milnor algebra, the caustic, Maxwell, mixed and pure Stokes multiplicities are respectively
+$ 2D, quad binom(mu,2)+S-3D, $
+$ 3 binom(mu,3)+L_+-L_- -3S, quad
+3 binom(mu,4)+L_- -(mu-2)S. $
+Conversely these four multiplicities and $mu$ determine the four colengths.]
+
+The last two formulas use a generic quadratic probe even if the original perturbation is linear. The special fiber by itself is usually nonreduced. We first form a generic deformation of its *equations*, then use the actions on that deformation. This is an invariant of the special algebra, with no claim that this algebra classifies analytic functions.
+
+#pagebreak()
+#tag[GENERIC EVALUATION   /   74]
+= Independence of the equations
+More generally let $A_0$ be any finite local analytic complete intersection over $CC$. In minimal coordinates $x$ use a minimal system of equations $G$. Consider $G(x)=t a$ with $a$ generic. For a subset $J$ of the geometric sheets split with $t=pi^e$ and keep the labels. In the projected evaluation lattice $A_J$ define
+$ F_d (J)={pi^(-d) u mod pi : u in A_J, u in pi^d O'^J}, $
+where $O'=CC\{pi\}$. Its dimension counts the Smith orders at most $d$ in split units.
+
+#band[*Invariance of the generic readings.* Replace the equations by
+$ G(x)=t(a+R(t,a,x)), quad R(0,a,0)=0. $
+For matched generic directions the spaces $F_d (J)$ are unchanged for every $J,d$ under the implicit matching of page 56. In particular every projected Smith list and every ordinary collinear scalar table is unchanged.]
+
+*Proof.* Write $X_i(t,a)$ for the original sheets and $Y_i=X_i(t,a+R(t,a,Y_i))$ for the new ones. The branch construction on page 56 uses only finiteness. Choose rows adapted to the Smith filtration of a projection of the original lattice. They can be taken as evaluations of functions $P(pi,a,x)$ analytic jointly near a generic direction. Indeed a finite monomial generating list exists by Nakayama. Perform the finitely many Smith operations with the direction variable, shrinking around a general point to make all leading divisors units after removal of the required powers of $pi$.
+
+If a row starts at degree $d$ with leading vector $v(a)$, use $P(pi,a+R(t,a,x),x)$ on the new sheets. Entry $i$ is obtained from the old series by substituting $a+R(t,a,Y_i)$ for $a$. It has the same coefficient through its first possible degree $d$. Thus all the old leading spaces are contained in the new ones. For fixed $(t,x)$ the substitution $a arrow.r a+R(t,a,x)$ is analytically invertible with the same initial identity. Use its inverse in the reverse argument. #h(1fr) □
+
+The spaces may depend on direction. Their numerical ranks are generic up to permutations. One may equivalently perform Smith reduction at the generic point in the direction variables and then specialize the finitely many nonvanishing leading minors.
+
+#pagebreak()
+#tag[CONTRACTIONS ON FOUR LABELS   /   75]
+= The second moments that matter
+A leading space alone need not specify the order of every contraction. For the following three patterns we can control the contractions directly. Use the signed tuples
+$ (i,j;k,l) quad "with signs" quad (+,+,-,-), $
+allowing $i=j$ for a mixed relation. First take either four distinct labels or $i=j$ with $i,k,l$ distinct. The two sides have disjoint supports. Use $c_(u v)=v(X_u-X_v)$ for the contact of two sheets.
+
+Write $[A]=A_i+A_j-A_k-A_l$ for any list. Put $m_X=v([X])$ and
+$ kappa=min_(u) sum_(v " opposite " u) c_(u v), $
+where $u$ runs through the four slots, counting the opposite slots with multiplicity. Then for the corresponding weight $w$,
+#band[$ lambda_X (w)=min(m_X,kappa). $
+A general quadratic polynomial $g$ realizes this order by $v([g(X)])$. A general linear polynomial suffices for a pair.]
+
+*Proof.* For two lists of scalar values the identity
+$ [A B]= A_i [B]+B_j [A]-(A_k-A_i)(B_k-B_j)-(A_l-A_i)(B_l-B_j) $
+is immediate by expansion. For lists of analytic functions on the positions the last two terms have order at least $kappa$. By induction on monomials this bounds every signed evaluation below by the claimed minimum. Passage to convergent series follows by truncation since the positions vanish at zero.
+
+Coordinates attain $m_X$. Choose a general linear coordinate $u$ separating at the pair orders. Permute the two sides and their entries so the minimum in $kappa$ occurs at $i$. Then
+$ [u^2]=(u_j+u_k+u_l-u_i)[u]+2(u_i-u_k)(u_i-u_l). $
+If $kappa<m_X$ this attains $kappa$. The degree-two space therefore suffices, and a general linear combination avoids cancellation simultaneously on finitely many tuples. #h(1fr) □
+
+For a repeated positive slot the same proof applies. The mixed and pure orders are at most one when the pair orders are at most $1/2$. This will give a finite precision bound for all four readings.
+
+#pagebreak()
+#tag[CHANGE OF GENERATORS   /   76]
+= Preserving the contracted orders
+We show that $lambda(w)$ on page 75 is also unchanged under the perturbations of page 74. Write $m_Y=v([Y])$. Pair contacts are unchanged, so $kappa$ is common. Let $eta>0$ be a lower bound for all position orders and for the order of $t$.
+
+Taylor expansion in the direction gives
+$ Y_i-X_i=sum_(abs(alpha)>0) A_i^alpha B_i^alpha, quad
+ A_i^alpha=frac(partial_a^alpha X_i,alpha!), quad B_i^alpha=R(t,a,Y_i)^alpha. $
+Here $A_i^alpha$ is a vector, and the remaining factor is a monomial in the components of the direction change. These series converge in the split parameter, since the latter factor has order at least $eta abs(alpha)$.
+
+Every entry of both lists has order at least $eta$. Their pair differences have at least the original contacts. For $A$ this follows by differentiation in generic directions, and for $B$ by analytic substitution. Also $v([A])>=m_X$ and $v([B])>=lambda_Y(w)$. Apply the product identity on page 75 componentwise.
+#band[$ v([Y]-[X])>=min(m_X+eta, lambda_Y(w)+eta, kappa). $]
+If $lambda_X(w)$ and $lambda_Y(w)$ differed, the smaller would be strictly below $kappa$ and would equal the order of the left side. This contradicts the inequality. Thus the contractions agree, including their leading coefficients when the common order is below $kappa$.
+
+== Why the input is an abstract algebra
+An isomorphism between minimal presentations lifts by choosing representatives of the coordinates. Its derivative on the cotangent spaces is invertible, hence the lift is an analytic coordinate isomorphism. Two minimal generating lists of the same ideal differ by an invertible analytic matrix $U(x)$ by Nakayama. The equations $U(x)G(x)=t U(0)a$ have exactly the form on page 74. The preceding arguments therefore apply. State coordinate changes also preserve every evaluation order and its contractions by composition. A general direction is carried to a general direction by $U(0)$.
+
+#pagebreak()
+#tag[THE FOUR FORMULAS   /   77]
+= Removing the versal family
+We now prove the theorem on page 73. First take the minimal gradient presentation after splitting off nonsingular quadratic directions. Page 56 matches a generic line of the large versal family to $G(x)=t a$. Pages 74–76 preserve its pair, mixed and pure contraction orders, as well as its full colength. Consequently the orders needed on page 59 may all be read on this one gradient line. The same conclusions hold for any minimal presentation by page 76. For $mu=1$ take the constant one-point family.
+
+Write $u_i=g(X_i)$ for the probe values. All relevant differences are nonzero over the fraction field by page 75. The three power orders are monogenic, with colengths given by the Vandermonde formula. Thus
+$ S=sum_(i<j)c_(i j), quad
+ L_-=sum_(A<B) v(u_A-u_B), quad u_({i,j})=u_i+u_j, $
+where $A,B$ are two-element subsets with an arbitrary ordering. In $L_+$ also include the doubled indices with values $2u_i$.
+
+#band[The sum of the contraction orders for pure relations is $L_- -(mu-2) S$. The corresponding sum for mixed relations is $L_+-L_- -3S$.]
+
+Indeed the overlapping pairs in $L_-$ contribute exactly $(mu-2) S$, leaving the disjoint pairs. Among the extra comparisons in $L_+$, two doubled indices contribute $S$ in total. A doubled index against a pair containing that index contributes $2S$ in total. The rest are the mixed relations. Adding one per distinct relation as on page 59 gives the formulas. V and W give the other two. All operations are reversible at fixed $mu$. #h(1fr) □
+
+== What is actually measured
+This is a comparison of four constructed actions. One ordinary full reading on the original action is not asserted to suffice. A classical computation takes trace determinants instead of derivatives at scale zero. The constructions work on the original disk. Splitting was used in the proof to explain the answer and to establish invariance.
+
+#pagebreak()
+#tag[FINITE PRECISION   /   78]
+= Trace matrices on the original disk
+Let $r=mu(mu+1)/2$. With a generic direction and probe as above, set $K=2r-1$. For a matrix $B$ over the parameter disk put $q(B)=dim_CC "coker"(B mod t^K)$, as a map of truncated free modules. Use the trace pairing $B_A$ of $A$. For $T,T_-,T_+$ take the Hankel matrices of their power traces $(p_(i+j))_(0<=i,j<d)$, where $d$ is the dimension of the space acted upon and $p_0=d$.
+
+#band[In the order on page 73 the four numbers are $q(B)/2$. Thus all four multiplicities can be computed with coefficients through degree $mu(mu+1)-2$.]
+
+*Proof.* For a matrix of powers $V$ on $d$ distinct integral eigenvalues, $B=V V^("T")$. Every difference has order at most one by pages 60 and 75, including all comparisons with doubled labels. The entries of $V^(-1)$ are coefficients of Lagrange interpolation polynomials and have order at least $-(d-1)$. Hence $B^(-1)$ has entries of order at least $-2(d-1)$, so every Smith order of $B$ is at most $K-1$. For $B_A$ the same bound follows from the inclusion of $O[T]$ in $A$. The inverse of an evaluation matrix for $A$ is the inverse of the powers matrix times an integral matrix. Truncation therefore retains the full determinant order, which is twice the colength. #h(1fr) □
+
+No exterior powers need be constructed. If $p_j="Tr"(T^j)$ then the traces of the two squares are
+$ p_k^plus.minus = frac(1,2) (sum_(j=0)^k binom(k,j)p_j p_(k-j) plus.minus 2^k p_k). $
+The plus sign includes doubled labels. The same identity at $k=0$ gives the two ranks.
+
+A computation may terminate earlier when all four residue reductions have reached full rank. The stated precision is a uniform sufficient bound. It does not assume that the determinant order itself is smaller than $K$.
+
+#pagebreak()
+#tag[COMPUTATION IN A FIXED BASIS   /   79]
+= Lifting the multiplication matrices
+Here is an implementation of page 78 with no root finding. Choose a monomial basis $m_1=1,dots,m_mu$ of $A_0$. The same monomials form a basis on the generic line over the local base by freeness and Nakayama. Let $X_i$ be the unknown matrix of multiplication by coordinate $x_i$ in this basis and $e_j$ the coordinate columns. Impose
+$ X_i X_j=X_j X_i, quad G_i (X)e_1=t a_i e_1, quad
+ m_j (X)e_1=e_j. $
+Use any fixed word order in each monomial.
+
+#band[Starting from the known special matrices, lifting from one precision to the next uses a consistent linear system with the same injective coefficient matrix at each step.]
+
+*Proof.* Existence follows from the actual algebra. By commutation the relations on $e_1$ hold as operator identities for the equations, since $e_1$ is cyclic. A solution therefore gives the regular module of the truncated quotient, with the basis already specified. This proves uniqueness at every precision. For injectivity of the linearization apply the same argument over dual numbers at fixed $t=0$. A vector in the kernel would be a first-order change of the matrices of multiplication in a fixed basis of the unchanged quotient. It must be zero. #h(1fr) □
+
+One can retain extra smooth equations in a presentation. Eliminate them by the implicit function theorem and subtract their multiples from the other equations. The product with equations $y_i=0$ adds only common coordinates $y_i=t a_i$ to the sheets. The invariance proof applies before elimination as well.
+
+== Exact examples
+The program #raw("invariants/lab/four_readings.py") returns the following tuples in the order $D,S,L_-,L_+$.
+$ A_4: (3/2,3/2,4,23/2), quad D_4: (2,3,8,23), $
+$ D_5: (5/2,7/2,31/2,36), quad E_6: (7/2,11/2,39,151/2). $
+It tests symbolic and rational specializations and changes of generators. For the product of two squares, a linear probe alone forces a repeated pair sum on the rectangle. The quadratic term separates the diagonals.
+
+#pagebreak()
+#tag[NEWTON DIAGRAMS   /   80]
+= A finite formula from the allowed exponents <newton>
+On p. 3 of [15] Vassiliev asks for computations for generic functions with specified Newton diagrams. We give a rank formula. Its inputs are the exponent vectors. It uses symbolic linear algebra and can be more expensive than a closed formula on a particular class.
+
+Specify the Newton polyhedron $P$ as the convex hull of a finite list of nonnegative integer vertices plus the positive orthant, with total degrees at least two. Take all lattice points in $P$ as allowed, with generic coefficients including the vertices. The genericity conditions below involve only a finite jet.
+
+#band[*Isolation test.* For each nonempty set $J$ of variables, either a vertex is supported on $J$, or there are at least $abs(J)$ different indices $i$ outside $J$ with a vertex $alpha+e_i$ supported off $J$ only by the single factor $x_i$. Here $alpha$ is supported on $J$. The generic critical point is isolated exactly when every test succeeds.]
+
+Indeed in the absence of a monomial supported on $J$, only those outside derivatives can survive on the coordinate subspace. The vertex condition detects every possible such derivative since the total degree outside $J$ is then at least one everywhere in $P$. Fewer than $abs(J)$ equations cannot cut out the origin alone there.
+
+Conversely use a finite support through degree $B=1+max abs(alpha)$ over the vertices. On the stratum of points with exactly $J$ nonzero, the differential in coefficients of the gradient has rank at least $abs(J)$. For an inside vertex $alpha$ use its products with $x_j$ for $j in J$. After scaling rows and columns their exponent matrix is a rank-one update of the identity of determinant $1+abs(alpha)$. In the other case use the distinct outside derivatives. Thus the critical incidence has dimension at most that of the coefficient space on each stratum. A generic polynomial has finite critical locus and local length at most $(B-1)^n$ by Bézout.
+
+[19] G. Oleksik, #link("https://doi.org/10.1007/s00025-020-1183-8")[*On a Generic Dimension of the Critical Locus*], Definitions 2.1–2.2 and Theorem 3.1 for the Kouchnirenko support condition in the nondegenerate setting. The argument here uses upward closure.
+
+#pagebreak()
+#tag[SYMBOLIC RANKS   /   81]
+= How much of the diagram is needed?
+For an isolated diagram on page 80 give each allowed monomial an independent indeterminate as coefficient. Compute over the rational function field. Put $h_0=1$ and for $s>=1$ let $h_s$ be the dimension of the local polynomial quotient by the gradient and the $(s+1)$-st power of the maximal ideal $frak(m)$. This is the number of monomials through degree $s$ minus the rank of the truncated rows $x^beta partial_i f$. Only coefficients through degree $s+1$ occur.
+
+#band[*Newton rank formula.* Stop at the first $h_s=h_(s-1)$. Set $mu=h_s$ and form the four trace matrices of pages 78–79 from the gradient of this jet, using independent direction and probe coefficients. For each matrix $B$ of size $d$, form the lower triangular block matrix $L_K (B)$ with block $(i,j)$ the coefficient of $t^(i-j)$ in $B$ for $0<=j<=i<K$. Insert
+$ (K d-"rank" L_K (B))/2 $
+in the corresponding slot of page 73. This gives the four generic multiplicities from the diagram.]
+
+*Proof.* The finite example on page 80 bounds all generic $h_s$ by $(B-1)^n$ with $B$ there denoting the degree cutoff, since specialization can only lower matrix rank. A plateau therefore occurs by that step. At the first plateau, Nakayama gives $frak(m)^s subset.eq I$ for the gradient ideal of the truncated function. Higher terms change the gradient by elements of $frak(m)^(s+1) subset.eq frak(m) I$. Hence the ideal is unchanged. This also shows why higher coefficients required to keep the specified vertices do not invalidate the stopping rule.
+
+Page 73 now applies, including with redundant smooth variables by page 79. The rank is that of multiplication by the trace matrix modulo $t^K$ in coefficient coordinates. This proves the formula by page 78. Only finitely many ranks, pivot choices and leading coefficients were used. Their generic values hold on a nonempty Zariski open set of the corresponding finite jet space. #h(1fr) □
+
+A rational specialization gives a test instance. Equality to the generic ranks requires a separate justification whenever parameters are specialized.
+
+#pagebreak()
+#tag[AN ISOLATED INITIAL FORM   /   82]
+= Which leading coefficients matter?
+Suppose the lowest homogeneous part $F$ has degree $p+1>=3$ and isolated gradient zero. Put $mu=p^n$. For a generic direction $a$ let $Z$ be the $mu$ solutions of $nabla F(z)=a$. Let $R$ count the partitions of four distinct points into two pairs of equal *vector* sum. Count all choices of the four points and the partition. Then
+
+#band[$ C=n(p-1)p^(n-1), quad M=(1+1/p) binom(mu,2)-3C/2, $
+$ "mixed"=3(1+1/p) binom(mu,3), quad
+"pure"=3(1+1/p) binom(mu,4)+R/p. $]
+
+*Proof.* The scaling on page 58 makes all pair contacts $1/p$. Each sheet has expansion $t^(1/p) z+O(t^(2/p))$. All mixed and pure contractions on page 75 therefore have order $1/p$ unless the linear vector sum vanishes, in which case the order is exactly $2/p$ by the quadratic test.
+
+No mixed relation can persist on an open set of directions. The finite homogeneous gradient map has connected simple covering over the complement of its discriminant. Indeed the preimage is a nonempty Zariski open subset of affine space. Thus the solution germs $z_i(a)$ form one orbit under analytic continuation. Their finite-dimensional complex span as vector-valued germs is acted on by a finite group, since continuation permutes the generators. Average a positive definite Hermitian form over that group. The distinct germs now have the same norm, so one cannot be the midpoint of two others. Shrink to generic directions to exclude all nonidentical equalities.
+
+Every leading pure relation contributes one extra unit of $1/p$ to X. This proves the formulas by pages 60 and 77. #h(1fr) □
+
+The directions $a$ are generic throughout. The integer $R$ measures special features of the initial homogeneous polynomial. All higher terms of the potential disappear from these four formulas.
+
+#pagebreak()
+#tag[THE HOMOGENEOUS SIMPLEX   /   83]
+= A closed Newton formula
+For the polyhedron of all exponents of total degree at least $p+1$, take a generic initial form $F$. With the notation of page 82,
+#band[$ R=cases(0 & "if " p " is odd", binom(mu/2,2) & "if " p " is even"). $]
+This determines all four multiplicities without symbolic elimination.
+
+*Proof.* If a pure relation persists under variation of $F$ and $a$, the corresponding signed sum of critical values of $F(z)-a dot z$ is identically zero. Indeed its value at a critical point is $-p a dot z/(p+1)$ by Euler's identity. Differentiate in an arbitrary homogeneous coefficient direction $B$ of degree $p+1$. The same signed sum of $B(z)$ must vanish.
+
+There are at most four different projective directions in the relation. Forms of degree $p+1>=3$ separate these directions by products of linear forms. Within a direction the points are multiples by $p$-th roots of unity, on which the degree $p+1$ power is the identity. Hence the signed sum of the roots of unity must vanish separately on each direction. A direction occupied only once is impossible. In a direction occupied twice with opposite signs the points would coincide. With equal signs the two must be antipodal. For all four in one direction use the chord argument on page 69. Thus the only persistent relations are pairs of antipodal pairs. These occur exactly as counted above. The argument applies on the finite étale space of labelled simple solutions. Relations not identically satisfied on a component disappear generically. #h(1fr) □
+
+== Two checks with the same diagram
+In two variables take $(x^4+y^4)/4+b x^2 y^2$. At $b=0,1$ one gets $R=9,0$ and pure counts $507,504$. For $(x^3+y^3+z^3)/3+b x y z$ the counts are $R=12,6$ and $321,318$. The program #raw("invariants/lab/newton_bifurcation.py") eliminates at directions $(2,3)$ and $(2,3,7)$ using the projection by the direction itself. It counts equal projected sums by squarefree factorization. At $b=0$ the grid supplies that many vector relations. At $b=1$ the mandatory relations already exhaust the projected count. Thus the specializations certify both extremes in these comparisons.

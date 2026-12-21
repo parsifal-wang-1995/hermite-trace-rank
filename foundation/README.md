@@ -31,6 +31,8 @@
 | [X, p. 62](evaluation.pdf#page=62) | Linear combinations of evaluation columns on a generic versal line | Multiplicities of generalized Stokes sets |
 | [Y, pp. 63–67](evaluation.pdf#page=63) | Two projections of the polar curve and a stationary contact bound | The sharp Maxwell minimum at fixed Milnor number, with equality cases |
 | [Z, pp. 68–72](evaluation.pdf#page=68) | The derivative exponents of a Pham germ | All four bifurcation multiplicities, including pure Stokes relations in arbitrary dimension and parity |
+| [Four measurements, pp. 73–79](evaluation.pdf#page=73) | An abstract Milnor algebra, a generic deformation of its equations and a quadratic probe | Four intrinsic full first variations equivalent at fixed length to the four multiplicities |
+| [Newton diagrams, pp. 80–83](evaluation.pdf#page=80) | The exponent vectors of a Newton polyhedron | A symbolic rank formula for generic coefficients and a closed formula for the homogeneous simplex |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 
@@ -157,3 +159,19 @@ For $\mu>1$ the [minimum Maxwell multiplicity](evaluation.pdf#page=63) is $\bino
 For a general linear relation between heights the [contracted column formula](evaluation.pdf#page=62) uses the full versal line. This distinction matters when a perturbation by linear functions preserves extra cancellations.
 
 For a Pham germ the order on that line is a product of univariate orders. The [counting formula](evaluation.pdf#page=70) handles the exceptional cancellation when two antipodal pairs have equal sum. The [calculator](../invariants/lab/pham_stokes.py) tests its counts against character sums in cyclotomic fields. A [second check](../invariants/lab/stokes_resultants.py) uses the discriminant of the polynomial of pair sums. Both inputs and outputs are exact.
+
+## 9. Removing the versal family
+
+The [four measurements theorem](evaluation.pdf#page=73) needs only the isomorphism class of the Milnor algebra. On a generic deformation of its equations let $T$ multiply by a generic quadratic probe. Form $T\otimes 1+1\otimes T$ on the exterior and symmetric squares, denoted by $T_-$ and $T_+$. Use $D$ for the colength of the original evaluation order and $S,L_-,L_+$ for the power orders of $T,T_-,T_+$. All are negative first variations. Then
+
+$$
+\begin{aligned}
+C &=2D, & M &=\binom{\mu}{2}+S-3D,\\
+\mathrm{mixed} &=3\binom{\mu}{3}+L_+-L_--3S, &
+\mathrm{pure} &=3\binom{\mu}{4}+L_--(\mu-2)S.
+\end{aligned}
+$$
+
+The [change of generators argument](evaluation.pdf#page=74) preserves all projected leading spaces under matched generic perturbations. The few contracted orders needed for these formulas require an additional quadratic identity. A linear probe alone can fail already for the four vertices of a rectangle.
+
+The [trace implementation](../invariants/lab/four_readings.py) lifts multiplication matrices in a fixed basis. Coefficients through degree $\mu(\mu+1)-2$ suffice. The [Newton calculation](../invariants/lab/newton_bifurcation.py) stops adding terms to the function at the first plateau of the truncated quotient length. It uses independent coefficients for the allowed monomials. The general symbolic ranks can be expensive. The homogeneous simplex, corank one and length four at corank two have shortcuts.

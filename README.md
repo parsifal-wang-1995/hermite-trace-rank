@@ -6,6 +6,8 @@ A polynomial family gives a finite algebra near a generic sample. Which features
 
 ## A geometric consequence
 
+The [four measurements theorem](foundation/evaluation.pdf#page=73) starts with the **abstract Milnor algebra** of an isolated complex critical germ. Deform a set of equations for this algebra along a generic line. Measure the full evaluation order and the three power orders of a quadratic probe on the original space, its exterior square and its symmetric square. These four first variations recover four classical bifurcation multiplicities. The proof shows why changing the presentation does not affect the answer. A [trace computation](invariants/lab/four_readings.py) works over the original disk without finding any roots.
+
 For a complex analytic germ with an isolated critical point, let $\mu$ be its Milnor number. The [caustic](foundation/evaluation.pdf#page=54) records a degenerate critical point in a versal deformation. The [Maxwell set](foundation/evaluation.pdf#page=60) records two distinct Morse points of equal value. Their multiplicities can be measured on **one generic gradient line**. The full first variation gives the caustic multiplicity. Adding all pair first variations gives the Maxwell multiplicity.
 
 In $n$ variables the resulting bounds are
@@ -17,6 +19,8 @@ $$
 The first answers the inequality asked on [page 2 of Vassiliev’s paper](https://arxiv.org/pdf/1701.03909#page=2). The second is sharp for every $\mu$. [Pages 63–67](foundation/evaluation.pdf#page=63) characterize equality by comparing two projections of the same polar curve. [Exact eliminations](invariants/lab/bifurcation.py) test the formulas. The proofs also give classical computations using discriminants and colengths.
 
 For [Pham singularities](foundation/evaluation.pdf#page=68), a change of coordinates turns the entire evaluation order into a product of grids of roots of unity. [The calculator](invariants/lab/pham_stokes.py) computes the caustic, Maxwell, mixed and pure Stokes multiplicities in any dimension, including even derivative exponents. For $x^4/4+y^5/5+z^7/7$, run `python3 -B invariants/lab/pham_stokes.py 3 4 6`.
+
+[Newton diagrams](foundation/evaluation.pdf#page=80) give a finite symbolic rank calculation for generic coefficients and a closed formula for the homogeneous simplex. For example a generic plane quartic has pure Stokes multiplicity 504. The sum of fourth powers has the same diagram and gives 507. The [diagram calculator](invariants/lab/newton_bifurcation.py) includes exact checks by elimination.
 
 ## What the tensor remembers
 
@@ -124,6 +128,8 @@ python3 -B invariants/lab/matched_quartics.py
 python3 -B invariants/lab/bifurcation.py
 python3 -B invariants/lab/pham_stokes.py
 python3 -B invariants/lab/stokes_resultants.py
+python3 -B invariants/lab/four_readings.py
+python3 -B invariants/lab/newton_bifurcation.py
 python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
 python3 -B invariants/lab/quartic_design.py
