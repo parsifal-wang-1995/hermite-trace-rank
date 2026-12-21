@@ -11,6 +11,10 @@
 | [E, pp. 10–13](evaluation.pdf#page=10) | A single full reading as the scale varies near zero | Colength at first order and a quadratic optimization over permutations at second order |
 | [F, pp. 14–15](evaluation.pdf#page=14) | The full scale dependence of two families of cones | A sharp separation threshold invisible to their common Smith list |
 | [Symmetric collision, p. 16](evaluation.pdf#page=16) | The local variance model in odd group size | A closed formula from the Hilbert function of the sign cube |
+| [G, p. 18](evaluation.pdf#page=18) | First variation for a reduced curve over a disk | Discriminant valuation and the curve Milnor number |
+| [H, pp. 19–20](evaluation.pdf#page=19) | Second variation after centering by the relative Jacobian | An integral of the multibranch Hilbert function |
+| [I, pp. 21–23](evaluation.pdf#page=21) | Centered analytic germ at an irrational site | The normalized Smith distributions of the residue flag components, merging identical distributions |
+| [J, p. 24](evaluation.pdf#page=24) | Multiplicity of zero in the centered Smith list | A bound and parity for the alternating sum of Morse counts |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 
@@ -95,3 +99,23 @@ The second term records how evenly interpolation degrees can be distributed amon
 For every $k\ge3$, two cones on $k+3$ sheets have the same full Smith list and agree on every restriction through size $k$. The difference in their second derivatives is $(1-a)/(a(k+2)(k+3))$. Their full readings agree exactly for $s\ge a\log 2$ among positive scales. This separates what is visible from one whole-set reading from what is available with unrestricted subset access.
 
 [Exact checks](../invariants/lab/second_variation.py) include certificates on both sides of the threshold, symbolic differentiation and the symmetric collision examples.
+
+## 6. From critical curves to real indices
+
+For a reduced complex curve germ finite over a parameter $t$, use the original curve ring before normalization. Use the valuation with $v(t)=1$ on a common splitting extension. Write $N$ for the generic degree and $Z_s$ for the unweighted reading. Then
+
+$$
+-2Z'_0=v(\operatorname{disc} A)=\mu_C+N-1.
+$$
+
+Here $\mu_C$ belongs to the total curve. A critical locus also has a special critical algebra of length $N$. The two invariants need not coincide. The equality uses the [Buchweitz–Greuel formula](https://arxiv.org/pdf/1903.03661#page=52).
+
+In the complete intersection case, let $J_j$ be the relative Jacobian determinant on sheet $j$. For gradient equations it is the Hessian determinant in model coordinates. Multiply each evaluation column by a scalar of valuation $-v(J_j)/2$. These weights can also be recovered from the change of the first variation on deleting the sheet. The resulting reading $Y_s$ is a separate measurement. The [different formula](https://stacks.math.columbia.edu/tag/0BWB) explains why this normalization gives a self-dual lattice up to units.
+
+Let $\beta$ be the centered Smith list. If $H$ is the multibranch Hilbert function, $c_i$ the conductor exponents and $e_i$ the ramification indices, put $\ell_i(x)=\lceil(c_i+e_i-1)/2-e_i x\rceil$. With negative precisions treated as zero,
+
+$$
+aY''_0=\sum_j\beta_j^2=4\int_0^\infty\min(x,1)H(\ell(x))\,dx.
+$$
+
+The small-scale germ is even. The [block formula and its inverse](evaluation.pdf#page=22) explain why the entire germ can contain more than the pooled centered list, and the fourth-order example demonstrates strict separation. On a real critical locus, the multiplicity of zero in that list bounds the absolute local degree of the gradient. This still leaves sign information undetermined. [Exact checks](../invariants/lab/centered_orders.py) include 88 critical curves of the form $x^m=t^d$.

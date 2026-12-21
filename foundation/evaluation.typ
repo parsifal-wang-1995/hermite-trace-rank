@@ -22,7 +22,7 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
 #band[*The distinction.* The tensor determines the order up to relabelling. Its table of readings on labelled subsets at one interior placement determines precisely the colengths of the projected orders. These two answers differ already on three sheets. If we may append a specified row of function values, equality of one scalar before and after tests whether that function belongs to the order.]
 
 == The route through the paper
-#table(columns: (10%, 32%, 58%), stroke: none, inset: 5.5pt,
+#table(columns: (10%, 32%, 58%), stroke: none, inset: 4.5pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [2–3], [The action], [Integral restriction between equally large actions is inclusion of orders up to permutation.],
  [4–6], [The functional], [Three local rules force a variational formula. We give the proof to isolate the tensor input.],
@@ -32,9 +32,12 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
  [10–12], [Scale variation], [A finite optimization gives the second variation and an analytic germ at zero.],
  [13–15], [A sharp threshold], [Small restrictions and the full Smith list can agree while second variations differ.],
  [16–17], [Applications], [The variance model, projection and repeated branches.],
- [18], [Scope and sources], [Dependencies, classical results and formal coverage.])
+ [18–20], [The different], [The discriminant and a Hilbert function integral control two variations.],
+ [21–23], [The centered germ], [Residue flags give an exact formula and an inverse at irrational sites.],
+ [24], [Real critical loci], [An index bound and a limit on recovery.],
+ [25–26], [Scope and sources], [Dependencies, classical results and formal coverage.])
 
-The comparison concerns exact values at fixed sites. It is conditional on the local functional rules. The determinant formulas also make sense over a discrete valuation ring independently of existence of such a functional.
+The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
 #pagebreak()
 #tag[CONSTRUCTION   /   02]
@@ -334,7 +337,140 @@ On four lines the colength is three or four. The second case detects a rectangle
 Repeating a column leaves its span unchanged. In the action each copy occupies a new coordinate in both sheet legs. Even one primitive column repeated $m$ times has reading $m^(1-a)$ by the identity wire rule. Thus the choice of allowed measurements matters. The branch filtration study uses repeated observations with the same multiplicity on all sheets of one branch to recover a multibranch Hilbert function. It needs the grouping and the branch indices as additional inputs.
 
 #pagebreak()
-#tag[DEPENDENCIES   /   18]
+#tag[CURVE SINGULARITIES   /   18]
+= First variation and the discriminant
+Let $A$ be the complete local ring of a reduced complex curve germ, finite flat of rank $N$ over $O=CC[[t]]$. Write its normalization as $B=⨁_i CC[[u_i]]$ with $t=u_i^(e_i)$ on branch $i$. There are $r$ branches and $sum_i e_i=N$. Set $Delta=dim_CC (B slash A)$ and let $mu_C$ denote the Milnor number of the curve germ.
+
+Split by $t=pi^L$ with every $e_i$ dividing $L$. Evaluate an $O$-basis of $A$ on the $N$ geometric sheets and take its span over $CC[[pi]]$. Keep $v(t)=1$, so orders may be fractional. Use $Z_s$ for this evaluation action. All discriminants on this page use the trace pairing over the original base.
+
+#band[*Theorem G.* The full reading has first variation
+$ -2 Z'_0 = v("disc" A) = 2 Delta + N-r = mu_C + N-1. $
+If $A$ is the relative complete intersection of a critical locus, the same integer is the sum of the orders of the Hessian determinants on its generic sheets, under the hypotheses below.]
+
+*Proof.* The split trace matrix is $V V^("T")$. Page 7 identifies $-Z'_0$ with $v(det V)$. A basis inclusion into $B$ has determinant of order $Delta$. The normalized branch $u_i^(e_i)=t$ contributes $e_i-1$ to the discriminant by differentiating the defining polynomial. Now apply $mu_C=2 Delta-r+1$ [5]. #h(1fr) □
+
+== Critical loci and relative duality
+Suppose the family is cut out in smooth relative coordinates by as many equations as variables, a finite flat local complete intersection with generically simple solutions. Write $J$ for its relative Jacobian determinant. We use the classical different identity [6]
+$ A^∨ = {f : "Tr"(f A) subset.eq O} = J^(-1) A $
+in the generic algebra. One may work with a finite algebraic presentation and complete at the point. For critical equations $(partial f)/(partial x_i)=0$ in local model coordinates, $J=det "Hess"(f)$ along the critical locus. Invertible equation changes or coordinate changes multiply $J$ by a unit. Logarithmic examples use the regular score equations after clearing unit denominators.
+
+The trace dual has determinant order opposite to that of $A$ after splitting. Taking determinants proves the last assertion. Here $mu_C$ belongs to the total curve. The length $N$ of the special critical algebra is a different invariant.
+
+#pagebreak()
+#tag[DUALITY   /   19]
+= A normalization forced by the different
+Let $b_j=v(J_j)$ on sheet $j$, and $w_j=b_j/2$. In the split order the conductor on sheet $j$ has exponent $b_j$ in base units. Indeed $A^∨=J^(-1)A$ still holds after flat base change. Projection of the dual to $j$ is the dual of the lattice supported at $j$ in the order, by extension of a basis of this saturated submodule. The projected dual is $J_j^(-1) O'$ where $O'=CC[[pi]]$. Equivalently, deleting the sheet gives an exact sequence with kernel the quotient by the supported lattice, so
+$ b_j=delta(E)-delta(E without {j})=-Z'_0 (E)+ Z'_0 (E without {j}). $
+
+Increase $L$ if necessary. Lower the order of column $j$ by $w_j$, using the scalar $pi^(-L w_j)$. Write $W$ for this matrix and $Y_s$ for its action. Up to column units this divides each evaluation by a square root of $J_j$. Only valuations enter. The matrix may be fractional. Multiplying all entries by $t^c$ to clear denominators multiplies $Y_s$ by $exp(-s c)$, so the earlier formulas extend by translation.
+
+#band[*Theorem H.* Let $beta_1<=dots<=beta_N$ be the Smith orders of $W$. Then $beta_j=-beta_(N+1-j)$ and
+$ Y_0=N, quad Y'_0=0, quad Y''_0 = 1/a sum_j beta_j^2 . $
+The centered reading has an even analytic germ at zero. Pages 21–22 give the stronger formula that proves evenness.]
+
+*Proof of the derivative formulas.* The row lattice of $W$ is its trace dual up to coordinate units by the choice of the half shift. Its dual matrix is $W^(-"T")$, proving symmetry. Complementary minors of the inverse give $delta_W (S)=delta_W (E without S)$ since $v(det W)=0$. Reversing a permutation therefore negates its vector of increments.
+
+Page 10 shows that the sorted increments are majorized by the Smith list, with equality attained by Smith pivoting. Thus their squared norm is at most $sum_j beta_j^2$. A maximizing vector and its negative, each with probability one half, have mean zero and attain the upper bound in Theorem E. #h(1fr) □
+
+This is a second measurement with prescribed column weights. Unweighted readings on the full set alone have not been assumed to supply the individual weights. The labelled hierarchy supplies them by deletion.
+
+#pagebreak()
+#tag[THE HILBERT FUNCTION   /   20]
+= A formula in branch coordinates
+On the original normalization let $c_i$ be the conductor exponent on branch $i$ in units of $u_i$. Since $A:B=J B^∨$ and $B_i^∨=u_i^(1-e_i) B_i$, the common weight on this branch is
+$ w_i=(c_i+e_i-1)/(2e_i). $
+Indeed $z B subset.eq A$ is equivalent to $J^(-1) z B subset.eq A^∨$, hence to $J^(-1) z in B^∨$ by the trace condition and $1 in A subset.eq B$.
+
+For an integer vector $l$, let $H(l)$ be the dimension of the image of $A$ in the sum of the branch rings modulo $u_i^(max(0,l_i))$. Define
+$ l_i (x)=ceil((c_i+e_i-1)/2 - e_i x), quad H_x=H(l(x)). $
+#band[*Geometric form of Theorem H.*
+$ a Y''_0 = 4 integral_0^infinity min(x,1) H_x thin d x . $
+Thus the centered second variation integrates the multibranch Hilbert function along one specified path. This path depends on the conductor and the ramification indices. It is independent of the defining equations.]
+
+== The counting identity
+We include a jet proof of the shifted Smith formula from [7]. For $x>=0$,
+$ abs({j:beta_j < -x})=H_x-H_(x+1). $
+Work first on the grid $L x in ZZ$. The dimension of the image of the centered lattice modulo $pi^(-L x)(O')^N$ is $sum_j max(0,-L(x+beta_j))$. Here image means projection into the ambient fractional quotient.
+
+As a module over the original base, a function after splitting has a unique expression $sum_(h=0)^(L-1) pi^h f_h$ with $f_h in A$. A branch coefficient of degree $j$ in $f_h$ survives exactly when $j<e_i (w_i-x-h/L)$. Terms at equal powers of $pi$ with different $h$ have distinct $j$ modulo $e_i$ and are independent across the roots of unity on that branch. Thus the same dimension is $sum_(h=0)^(L-1) H_(x+h/L)$. Subtract the dimension at $x+1/L$ to obtain the count. Both sides are constant on each grid interval including the left endpoint.
+
+Finally symmetry gives $sum_j beta_j^2=4 integral_0^infinity x(H_x-H_(x+1)) thin d x$. Translating the second integral proves the stated formula. Only finitely many steps contribute.
+
+#pagebreak()
+#tag[RESIDUE FLAGS   /   21]
+= Which permutations remain active?
+Let $cal(H)_*$ be the set of centered increment vectors with maximum squared norm. By strict convexity under majorization these are precisely the attainable permutations of $beta$. We need the way they assign orders to labels.
+
+== From a lattice to flags of subspaces
+After row operations write $W="diag"(pi^(L beta_j)) U$, with $U$ integral and invertible over $O'$. For each distinct order $b$ let $D_b$ be the residue row space of the rows of $U$ with $beta_j<=b$. This filtration is intrinsic. It is obtained by intersecting the lattice with $pi^(L b)(O')^N$, dividing by $pi^(L b)$ and reducing. The $D_b$ are nested, ending with the whole residue space.
+
+For any ordering of labels, in each $D_b$ greedily select the first independent columns of a row basis, skipping columns already in the span. The selected sets are nested since independence of a new column from its predecessors persists when rows are added. Assign each label its first selected level.
+
+#band[*Claim.* The assignments obtained in this way form exactly $cal(H)_*$. A swap of adjacent labels in the scanning order either changes nothing or exchanges the assigned levels on that pair.]
+
+*Proof.* List the selected labels by increasing assigned level. At each prefix ending within a level, the columns selected at earlier levels give an invertible reduced minor on the earlier rows. Extend by enough rows of the current level to obtain a unit minor in $U$, using independence on those rows together with the earlier ones. Its valuation in $W$ is the sum of the corresponding smallest Smith orders. This proves that the assignment occurs.
+
+Conversely, for any maximizing increment vector, take the set of labels assigned orders at most $b$. The triangular minors on page 10 give an upper bound for its minor order by the sum of those increments. This is also the Smith lower bound. At this rank every minimal minor of the displayed row presentation must use exactly the rows through level $b$. Hence the labels form a basis in $D_b$. Scanning by increasing increment recovers all these bases. Finally an adjacent swap changes no other selection decisions since each later span is unchanged. The list of levels is fixed. #h(1fr) □
+
+Join two labels if some adjacent swap exchanges unequal levels on them. Call the connected components $B$. Each vector in $cal(H)_*$ assigns the same multiset $beta_B$ to $B$, because adjacent swaps connect all orders. Differences of the vectors span precisely the subspace with sum zero on each component, by the edge differences.
+
+#pagebreak()
+#tag[AN EVEN GERM   /   22]
+= The exact small-scale formula
+Every multiset $beta_B$ from page 21 is symmetric by reversal. The following expression uses only these multisets. The range of validity may depend on the lattice and on $a$.
+
+#band[*Theorem I.* For all sufficiently small $s>0$,
+$ Y_s = sum_B abs(B) (1/abs(B) sum_(b in beta_B) exp(-s b/a))^a . $
+Multiplicities are included. In particular every odd derivative vanishes at zero. If the graph is connected, the germ is determined by the centered Smith list alone.]
+
+*Proof.* In the formula on page 10 an optimal mean of the increments tends to zero as $s$ tends to zero. Indeed any subsequential limiting law maximizes Theorem E, and the mean there is uniquely zero by Theorem H. Thus the optimizing vector $x=𝔼 exp(-s h/a)$ is $bold(1)+o(s)$ coordinatewise.
+
+Every vertex used with positive weight maximizes the linear functional with coefficients $x_i^(a-1)$, by the supporting gradient. Compare a vertex indexed by $h$ with one indexed by $g in cal(H)_*$. The difference of the linear scores in favor of $g$ is
+$ s^2/(2a^2) (norm(g)^2-norm(h)^2)+o(s^2), $
+since both increments sum to zero, the coordinate differences are $O(s)$ and the coefficients are $1+o(s)$. There are finitely many vertices, so for small positive scales only $cal(H)_*$ is used.
+
+All their exponential vectors have the same sum on each block. Concavity bounds the optimum by the displayed formula. To attain it we show that the vector of block averages is feasible. Subtract these averages from each exponential vector and divide by $s$. The resulting vectors belong to the blockwise zero-sum subspace. Their limits are $-h/a$, since the block means of the increments vanish.
+
+These limits span that subspace by page 21 and are closed under negation. Their convex hull contains a relative ball around zero. This persists for small perturbations inside the subspace, by taking the positive minimum of the support function over its unit sphere. The zero-dimensional case is immediate. Hence a convex combination gives the block averages exactly. Symmetry of each block proves evenness. #h(1fr) □
+
+A lower squared norm excludes a vector near zero. The argument gives no uniform exclusion at larger scales.
+
+#pagebreak()
+#tag[WHAT THE GERM DETERMINES   /   23]
+= Beyond the centered Smith list
+At an irrational interior site, the germ determines the block profiles up to merging identical normalized lists. More precisely, attach to each block the probability measure placing weight $1/abs(B)$ at each entry of $beta_B$, with repetitions. Retain the total number of sheets for every distinct measure.
+
+#band[*Corollary.* These data and the germ in Theorem I determine one another when $a$ is irrational. In particular the germ determines the pooled centered Smith list.]
+
+*Proof.* Clear denominators by a common $L$ for two proposed decompositions. With $z=exp(-s/(a L))$, each measure gives a Laurent polynomial $P(z)$ whose coefficient at $z^(L b)$ is the mass at $b$. We have $P(1)=1$. The analytic germs $P(z)^a$ at one are linearly independent over the complex constants for distinct measures.
+
+Indeed continue them on the plane with zero and all zeros of the polynomials removed. A loop about a puncture multiplies a germ by $exp(2 pi i a m)$ for the integral order $m$ there, including poles. Distinct polynomials must have different orders somewhere, since otherwise their quotient would be constant. Irrationality separates the corresponding multipliers. From a shortest nonzero relation, continue around such a loop and subtract a scalar multiple of the original relation to obtain a shorter one. This contradiction proves independence. Now use Theorem I and sum the recovered weighted measures. #h(1fr) □
+
+== An example where fourth order matters
+Take the monogenic orders with roots $(0,t^2,2t^2)$ and $(0,t^3,t)$. Both centered Smith lists are $(-2,0,2)$. For the first order all six assignments occur. For the second the pair orders are $3,1,1$ and the half Jacobian orders are $(2,2,1)$. Subtracting these from the prefix increments leaves only $(2,-2,0)$ and its first-coordinate swap at maximum norm. The small-scale formulas with $c=cosh(2s/a)$ are respectively
+$ 3 ((1+2c)/3)^a, quad 1+2 c^a. $
+Strict concavity separates them for $s>0$ in the common range. Their difference starts at $4(1-a)s^4/(3a^3)$. The uncentered first derivatives already differ here. This example isolates the role of the block partition after centering.
+
+#pagebreak()
+#tag[REAL CRITICAL LOCI   /   24]
+= What survives over the reals?
+Take real analytic critical equations on a smooth relative chart, completed and complexified as on page 18. Assume isolated simple generic critical points. On a sufficiently small real side of the parameter count only points in this germ. Write $M(u)=sum_x u^("ind"(x))$ over its real points, where the index counts negative Hessian eigenvalues. Put $m_0=abs({j: beta_j=0})$.
+
+#band[*Theorem J.* The alternating sum $M(-1)$ is the same on both sides, and
+$ abs(M(-1))<=m_0, quad M(-1) ≡ m_0 quad ("mod" 2) . $
+The full centered germ at an irrational site supplies this bound. On a real unramified branch through the collision the change in index modulo two equals the order of its Hessian determinant, obtained by deletion on page 19.]
+
+*Proof.* Relative duality gives a nonsingular trace form $"Tr"(f g/J)$ on the order. Its determinant is a unit, so the signature is constant across zero. A simple real sheet contributes the sign of its Hessian determinant, and a conjugate pair contributes a real plane of signature zero. This proves the assertion about the alternating sum. Equivalently it is the local degree of the gradient by conservation of degree.
+
+Fix one side and split with a positive real parameter, allowing conjugate sheets. In sheet coordinates the form is diagonal with coefficients $1/J_j$. After scaling evaluation by the half orders, its coefficients are units. The resulting matrix of units on the ambient space has a nondegenerate residue form over the reals, with conjugation interchanging each complex pair. Its signature is $M(-1)$ by the same sign calculation.
+
+In this residue space take the leading coefficients at order $-1/L$ of vectors in the centered lattice of order at least $-1/L$. Their complex dimension is the number of negative Smith orders by page 21. The space is conjugation stable, hence has a real form of that dimension. It is totally isotropic for the residue pairing since pairings of lattice vectors are integral. Thus each inertia count is at least $(N-m_0)/2$. This proves the bound and parity. On an unramified real section the determinant changes sign exactly for odd vanishing order, proving the last assertion. #h(1fr) □
+
+*Limit.* The objectives $x^3/3-t^2 x plus.minus (y^3/3-t^2 y)$ have the same four labelled critical sections and the same Jacobian orders. On $(t,t)$ the first index goes from two to zero, while the second stays one. Even the entire valuation table misses these signs.
+
+
+#pagebreak()
+#tag[DEPENDENCIES   /   25]
 = Scope and sources
 #band[*What is intrinsic?* The integral tensor class determines the split order. A scalar hierarchy determines projected colengths. Testing external rows recovers membership relative to fixed coordinates. Each assertion specifies the data supplied to the observer.]
 
@@ -352,5 +488,29 @@ The three-sheet example concerns passive observations with the function leg at t
 
 [4] S. Fujishige, #link("https://www.kurims.kyoto-u.ac.jp/~fujishig/Preprint010208.pdf#page=15")[*Theory of principal partitions revisited*], on minimum norm bases. Page 10 uses the weighted elimination argument of *Three sites from one principal partition*, Lemma 1, in this repository.
 
+[5] G.-M. Greuel, #link("https://arxiv.org/pdf/1903.03661#page=52")[*Deformation and smoothing of singularities*], p. 52, for the Buchweitz–Greuel formula on reduced complex curves. We use the Milnor number of the total curve germ.
+
+#pagebreak()
+#tag[READING GUIDE   /   26]
+= From the different to real indices
+
+[6] The Stacks Project, #link("https://stacks.math.columbia.edu/tag/0BWB")[*A formula for the different*], especially Lemmas 49.12.3–4, and #link("https://stacks.math.columbia.edu/tag/0BW0")[*The Dedekind different*]. For a relative complete intersection, the determinant of the relative Jacobian corresponds to the trace under duality. This is the algebraic input to the Hessian normalization.
+
+[7] The present archive, *How many sheets must be observed?*, pp. 3–5, for conductor exponents and complementary minors, and *Branch filtrations from three sites*, pp. 4–7, for Fourier coordinates and the shifted Smith count. For the multibranch filtration see A. Némethi, #link("https://arxiv.org/abs/2306.13889")[*Filtered lattice homology of curve singularities*].
+
+[8] For context on signatures and variations see L. Giraldo, X. Gómez-Mont and P. Mardešić, #link("https://arxiv.org/abs/math/0612275")[*Flags in zero dimensional complete intersections and indices of real vector fields*], and R. Giambò, P. Piccione and A. Portaluri, #link("https://doi.org/10.1016/j.crma.2004.01.004")[*Computation of the Maslov index and the spectral flow via partial signatures*]. The sign argument on page 24 uses only the trace form and a totally isotropic subspace.
+
+== One critical equation
+For $f=x^(m+1)/(m+1)-t^d x$, $m>=2$, $d>=1$, the critical curve is $x^m=t^d$. Its branch count is $gcd(m,d)$ and the Hessian order on every sheet is $d(m-1)/m$. Evaluation of the power basis on the roots is a diagonal times a Fourier matrix, so
+$ -2 Z'_0=d(m-1), quad beta_j=d/m (j-(m-1)/2) quad (0<=j<m). $
+This gives $mu_C=(m-1)(d-1)$ and $a Y''_0=d^2(m^2-1)/(12m)$. The centered zero multiplicity is one for odd $m$ and zero for even $m$. The alternating count attains the bound. A single real point has positive Hessian for odd $m$. For even $m$ there are either no real points or two with opposite signs.
+
+== How to read the last results
+The unweighted first variation gives the discriminant valuation. The half orders of the relative Jacobian determine a self-dual lattice up to units. This turns the optimization on page 11 into the sum of squares on page 19 and then the integral on page 20.
+
+The germ in Theorem I concerns values near zero. The inverse uses exact analytic continuation of a finite expression. No assertion about stable recovery from floating point measurements is intended. The distributions recovered in the inverse carry multiplicities but no sheet labels.
+
 == Evidence
-The Lean source #raw("ActionRecovery.lean") treats the midpoint hierarchy under explicit hypotheses. Theorems A, C, D, E and F here are written arguments. The script #raw("invariants/lab/second_variation.py") checks the examples on pages 11 and 14–16. The companion script #raw("check_orders.py") checks examples over rational power series. Finite checks do not establish the general statements or priority.
+#text(size: 10.6pt)[
+The Lean source #raw("ActionRecovery.lean") treats the midpoint hierarchy under explicit hypotheses. The scale variation, centered germ and Morse applications are written proofs. Exact scripts include #raw("foundation/check_orders.py") and the files #raw("second_variation.py"), #raw("centered_orders.py") and #raw("centered_collision.py") in #raw("invariants/lab"). Finite checks do not establish the general statements or priority.
+]
