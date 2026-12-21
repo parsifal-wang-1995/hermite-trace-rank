@@ -15,6 +15,7 @@
 | [H, pp. 19–20](evaluation.pdf#page=19) | Second variation after centering by the relative Jacobian | An integral of the multibranch Hilbert function |
 | [I, pp. 21–23](evaluation.pdf#page=21) | Centered analytic germ at an irrational site | The normalized Smith distributions of the residue flag components, merging identical distributions |
 | [J, p. 24](evaluation.pdf#page=24) | Multiplicity of zero in the centered Smith list | A bound and parity for the alternating sum of Morse counts |
+| [K, pp. 27–29](evaluation.pdf#page=27) | Testing whether an external row from a positive cone preserves a reading | Relative conductor signs, with an exact worst-case binary cost |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 
@@ -119,3 +120,9 @@ aY''_0=\sum_j\beta_j^2=4\int_0^\infty\min(x,1)H(\ell(x))\,dx.
 $$
 
 The small-scale germ is even. The [block formula and its inverse](evaluation.pdf#page=22) explain why the entire germ can contain more than the pooled centered list, and the fourth-order example demonstrates strict separation. On a real critical locus, the multiplicity of zero in that list bounds the absolute local degree of the gradient. For a local real order with split real generic fiber, a generator of the trace dual determines all index parities up to common reversal. The integral tensor supplies this order. In the [two-path example](../applications/statistics/indices.pdf#page=14), the scalar tables miss even the absolute alternating count. [Exact checks](../invariants/lab/centered_orders.py) include 88 critical curves of the form $x^m=t^d$.
+
+## 7. The extra real information
+
+For a real singular curve with invertible trace dual, the top coefficient on each branch just before the conductor gives a supported row $f_i$. On two real branches ask whether some $z>0$ makes $f_i+z f_j$ belong to the order. By Theorem C this is equivalent to preserving one exact full action reading on appending that row. By the residue relation it is equivalent to the two corresponding coefficients having opposite signs.
+
+With $r\ge3$ real branches, $r-1$ binary answers are necessary and sufficient in the worst case to recover every relative sign. This is an enriched observation, with real feasibility as an explicit additional operation. It is not a claim that ordinary scalar data can resolve orientation. [Exact checks](../invariants/lab/oriented_probes.py) · [Rational preprocessing obstruction](../applications/statistics/indices.pdf#page=24).

@@ -22,7 +22,7 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
 #band[*The distinction.* The tensor determines the order up to relabelling. Its table of readings on labelled subsets at one interior placement determines precisely the colengths of the projected orders. These two answers differ already on three sheets. If we may append a specified row of function values, equality of one scalar before and after tests whether that function belongs to the order.]
 
 == The route through the paper
-#table(columns: (10%, 32%, 58%), stroke: none, inset: 4.5pt,
+#table(columns: (10%, 32%, 58%), stroke: none, inset: 4pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [2–3], [The action], [Integral restriction between equally large actions is inclusion of orders up to permutation.],
  [4–6], [The functional], [Three local rules force a variational formula. We give the proof to isolate the tensor input.],
@@ -35,7 +35,8 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
  [18–20], [The different], [The discriminant and a Hilbert function integral control two variations.],
  [21–23], [The centered germ], [Residue flags give an exact formula and an inverse at irrational sites.],
  [24], [Real critical loci], [An index bound and a limit on recovery.],
- [25–26], [Scope and sources], [Dependencies, classical results and formal coverage.])
+ [25–26], [Scope and sources], [Dependencies, classical results and formal coverage.],
+ [27–29], [Real orientation], [Positive probes recover sign data at a sharp binary cost.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
@@ -316,7 +317,7 @@ $ D=n d/2, quad K_a=n/4 (d^2 + d/a). $]
 For $p=5$ the sixteen local sheets give $D=32$ and $K_(1/2)=96$. This is the whole collision at one placement. It is insensitive to the second group size and to the designation of the symmetric sheet. Even knowing the entire curve in $s$ does not identify that sheet.
 
 == From an aggregate to a labelled question
-A marked branch changes the statistical problem. As proved in *Morse indices from four branches*, the four-point colengths through the mark distinguish rectangles. They give folded Hamming distances and hence labelled indices once the real side is chosen. In contrast, the full reading here is forced by the Smith list because the sign directions are transitive. Theorem F shows why the same simplification cannot be expected from a general collision.
+A marked branch changes the statistical problem. As proved in *Real critical points of diagonal covariance models*, the four-point colengths through the mark distinguish rectangles. They give folded Hamming distances and hence labelled indices once the real side is chosen. In contrast, the full reading here is forced by the Smith list because the sign directions are transitive. Theorem F shows why the same simplification cannot be expected from a general collision.
 
 #pagebreak()
 #tag[APPLICATIONS   /   17]
@@ -517,3 +518,53 @@ The germ in Theorem I concerns values near zero. The inverse uses exact analytic
 #text(size: 10.6pt)[
 The Lean source #raw("ActionRecovery.lean") treats the midpoint hierarchy under explicit hypotheses. The scale variation, centered germ and Morse applications are written proofs. Exact scripts include #raw("foundation/check_orders.py") and the files #raw("second_variation.py"), #raw("centered_orders.py") and #raw("centered_collision.py") in #raw("invariants/lab"). Finite checks do not establish the general statements or priority.
 ]
+
+#pagebreak()
+#tag[REAL ORIENTATION   /   27]
+= A sign relation at the conductor
+Theorem J gives a bound from unsigned orders. What additional observation recovers the missing signs? We work with a reduced real local curve with real residue field, finite over $RR[[t]]$, with invertible trace dual. Use the real normalization. Its factors are $RR[[u_i]]$ or $CC[[u_i]]$ as real algebras. On each real branch choose $t=alpha_i u_i^(e_i)$ with $alpha_i in {plus.minus 1}$. Such a coordinate is obtained by absorbing a positive unit. The choice fixes a positive half-branch. We assume the branch grouping and these coordinates are available. For the split case take $u_i=t$.
+
+Let $lambda$ generate the trace dual. Write $c_i$ for the conductor exponents on the original normalization. The argument of page 20, now with $J=1/lambda$, gives
+$ lambda_i=L_i u_i^(-d_i)+dots, quad d_i=c_i+e_i-1, quad L_i != 0. $
+On a real branch set $rho_i=alpha_i e_i L_i$. The same definition on a complex factor uses $alpha_i=1$ after a coordinate choice. The exponents $c_i$ can be obtained by deletion as on page 19 with the base valuation. For a singular local ring every $c_i>=1$. Otherwise a full factor belongs to the ring, forcing a single normal branch. We discuss the smooth case separately.
+
+#band[*The conductor relation.* Form a vector on the normalization supported on real branches with component $a_i u_i^(c_i-1)$. Then
+$ f in A quad ⇔ quad sum_(i " real") rho_i a_i=0. $
+A different dual generator rescales all coefficients by the same nonzero real scalar.]
+
+*Proof.* Membership is equivalent to integrality of $"Tr"(lambda f g)$ for every $g in A$, by double duality. The only possible negative trace term is at $t^(-1)$. Indeed on each branch the first possible exponent of $u_i$ is $-e_i$ and the trace kills the other negative powers. At $-e_i$ the coefficient after trace is $alpha_i e_i L_i a_i$ times the common residue of $g$. Taking $g=1$ suffices. Generators differ by a unit with common residue. #h(1fr) □
+
+This is the leading residue relation for $lambda d t$. The Gorenstein generator and its orientation on the real half-branches have a classical interpretation in Montaldi and van Straten [9].
+
+#pagebreak()
+#tag[POSITIVE TESTS   /   28]
+= One extra binary observation
+Fix one interior placement and one positive scale. Let $f_i$ denote the single supported vector on page 27 with coefficient one. Evaluate these vectors on the split sheets, keeping all conjugates. For two real branches $i,j$, append the row $f_i+z f_j$ to the evaluation matrix and ask
+#band[$ "Does some real " z>0 " leave the full reading unchanged?" $]
+The extension of the coefficient ring to split the sheets is faithfully flat, so membership of this row descends to the original order. Theorem C applies over the extension, with valuation measured in base units. The answer is yes precisely for opposite signs of $rho_i,rho_j$. In that case the unique successful value is $-rho_i/rho_j$. All failing choices generate the same larger lattice: the span of the supported rows modulo the order is one dimensional over the real residue field and killed by $t$.
+
+The positive quantifier is essential. This is a test of intersection with an open cone, or equivalently a sign test on a relation found by linear algebra. It does not give a sampling algorithm for locating an unknown isolated real value of $z$. The statistics chapter, page 24, proves a precise obstruction to replacing this input by fixed rational probes.
+
+== Counts on either real side
+For a gradient family take $lambda=1/J$ with $J$ the Hessian determinant. On a real half-branch let $epsilon$ be the sign of $u_i$ and $eta$ the sign of $t$. On that side there is one point per choice with $eta=alpha_i epsilon^(e_i)$. At that point
+$ (-1)^("index") = "sign"(L_i) epsilon^(d_i)
+= eta "sign"(rho_i) epsilon^(c_i-1). $
+Indeed the sign of the reciprocal determinant is the sign of the determinant. Pairing one reference branch with all others therefore recovers the index parities up to a common reversal and the absolute alternating count exactly. A known sign at one real point resolves the reversal. With no real branches the count is zero. With a single real branch, including a smooth curve with $c_i=0$, use the same sign rule up to a common factor without pair tests.
+
+The alternating count with a calibrated generator is the same on both sides. Averaging the two expressions gives $sum_(i " real", d_i " even") "sign"(L_i)$. Their difference gives $sum_(i " real", c_i " odd") "sign"(rho_i)=0$, the balance of inbound and outbound half-branches in [9].
+
+#pagebreak()
+#tag[INFORMATION COST   /   29]
+= An exact cost for recovering the signs
+#band[*Theorem K.* On singular real local Gorenstein orders with $r>=3$ real branches, the minimum worst-case number of binary tests on page 28 for the entire relation sign pattern up to common reversal is $r-1$. This holds even if the ordinary and centered scalar hierarchies are supplied at every scale.]
+
+The upper bound is the reference-branch construction. For the lower bound take $O=RR[[t]]$ and a real vector $rho$ with no zero components and $sum_i rho_i=0$. Put $H=rho^⊥$ in $RR^r$. Inside $O^r$ set
+$ A=RR bold(1)+t H+t^2 O^r. $
+Since $bold(1) in H$ this is an order, closed under multiplication and local with residue field $RR$. Each conductor exponent is two. Its colength is $r$, and $lambda=t^(-2)rho$ carries $A$ into the trace dual by the constant and first-order relations. The determinant valuations agree, giving equality. Thus this is a split Gorenstein order with the prescribed relation.
+
+Projection of $H$ to any proper subset is onto. The full Smith list is one zero, $r-2$ ones and one two. On every nonempty proper restriction it is a zero followed by ones. All centered orders shift by one. These tables are identical for every such $rho$. Every nonconstant sign pattern occurs by choosing positive and negative entries of equal total magnitude. There are $2^(r-1)-1$ patterns up to reversal. Fewer than $r-1$ binary answers cannot distinguish them, even adaptively. #h(1fr) □
+
+== What is measured
+The theorem is about binary queries, allowing complete unsigned information and withholding the matrix entries. It concerns Gorenstein orders in general. The examples in the statistics chapter show the four-branch ambiguity already for gradient complete intersections. The query tests relative signs. It does not recover a full integer Morse index for an arbitrary function.
+
+[9] J. Montaldi and D. van Straten, #link("https://download.uni-mainz.de/mathematik/Algebraische%20Geometrie/DvS-Publikationen/One-forms%20on%20singular%20curves%20and%20the%20topology%20of%20real%20curve%20singularities%20-%201990.pdf#page=9")[*One-forms on singular curves and the topology of real curve singularities*], especially §1 and Corollary 2.8. The binary comparison with evaluation measurements uses the earlier membership theorem. The real orientation is additional structure on the normalization.

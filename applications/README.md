@@ -4,7 +4,7 @@
 
 ## 1. Real critical points and statistical models
 
-**[Morse indices from four branches](statistics/indices.pdf)** · [Source](statistics/indices.typ)
+**[Real critical points of diagonal covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ)
 
 The score equations supply a finite algebra. The first variation of its evaluation action gives projected colengths. For a symmetric variance hyperplane collision these detect rectangles among sign directions. Folded Hamming distance then determines the inertia on each real side.
 
@@ -14,6 +14,8 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [Even group size, pp. 6–10](statistics/indices.pdf#page=6) | Pair and triple data identify the ramified lifts. Four-sheet data identify the symmetric branch and recover all labelled restrictions without a mark. |
 | [Discriminant and Morse theory, pp. 11–13](statistics/indices.pdf#page=11) | The Hessian-centered second variation recovers the normalization defect in this family. The real signature bound is sharp for both parities. |
 | [Two positive sample paths, pp. 14–15](statistics/indices.pdf#page=14) | In one product model the local scalar hierarchies agree but the absolute alternating counts are 2 and 0. The affine relations in the integral tensors recover the distinction. |
+| [Local realization, pp. 17–21](statistics/indices.pdf#page=17) | A fixed rational linear model realizes all analytic unfoldings with prescribed variable and Milnor number bounds, up to a positive square, rescaling and a parameter function. |
+| [Ten-coordinate model, pp. 22–24](statistics/indices.pdf#page=22) | A positive rational sample family changes its alternating count from 0 to −2. An adaptive procedure based only on valuation data after rational preprocessing cannot detect the chamber on every input. |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 
@@ -42,4 +44,4 @@ The underlying statistical arguments form three parts of a single story.
 
 Use the [root build instructions](../README.md#reproduce-the-current-papers). The [odd decoder](../invariants/lab/anchored_indices.py), [even decoder and centered Smith orders](../invariants/lab/centered_collision.py) and [two-path calculation](../invariants/lab/morse_separation.py) use exact arithmetic. For the slower 64- and 163-sheet tests, run `python3 -B invariants/lab/centered_collision.py --extended`.
 
-The scripts check finite cases. The real critical curve and recovery arguments in the chapter are written proofs. The [Lean development](../invariants/lean/DegreeInvariants/CubeRecovery.lean) covers a related combinatorial inverse for projective signs.
+The [jet and orientation example](../invariants/lab/covariance_jets.py) computes exact rational baseline samples, expands the profiled likelihood and checks the four real directions. The scripts check finite cases. The real critical curve and recovery arguments in the chapter are written proofs. The [Lean development](../invariants/lean/DegreeInvariants/CubeRecovery.lean) covers a related combinatorial inverse for projective signs.

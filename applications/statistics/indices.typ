@@ -1,4 +1,4 @@
-#set document(title: "Morse indices from four branches")
+#set document(title: "Real critical points of diagonal covariance models")
 #let ink = rgb("#162e43")
 #let teal = rgb("#00665f")
 #set page(paper: "a4", margin: (x: 22mm, top: 23mm, bottom: 22mm),
@@ -14,15 +14,18 @@
 #let band(body) = block(width: 100%, fill: rgb("#eaf5f2"), inset: 11pt, radius: 3pt, body)
 #let tag(body) = text(font: "Libertinus Serif", size: 10pt, weight: "bold", fill: teal, body)
 #tag[01   /   MAIN QUESTION]
-= Morse indices from four branches
+= Real critical points of diagonal covariance models
 When real critical points meet, how much of their Morse theory can we read from the lattice of functions on the solutions? We study a variance hyperplane with $p$ equal sample entries on one side and $q$ on the other. The sample sum on the second side crosses a critical value. We ask for the indices of the individual solutions, with their labels retained but their coordinates hidden.
 
-#band[*Main theorem.* At the symmetric collision on page 3, let $q>=1$ and $p>=4$. Specify the real side. The following three-site observations determine which sheets are real, their Morse indices and every restricted Smith list.
+#band[*Recovery theorem.* At the symmetric collision on page 3, let $q>=1$ and $p>=4$. Specify the real side. The following three-site observations determine which sheets are real, their Morse indices and every restricted Smith list.
 
 + For odd $p$, mark the symmetric branch and read only four-element sets containing it.
 + For even $p$, read all subsets through size four. No mark is needed.
 
 Four is sharp for the labelled indices with these marking conventions. Without a mark in the odd case even the full hierarchy cannot assign them.]
+
+== A converse in a larger class
+*Local realization, pages 17–25.* Given bounds on the number of variables and the Milnor number, a single rational linear covariance model realizes every real analytic isolated critical germ within those bounds, with all analytic unfoldings, up to positive scaling, a parameter function, a change of coordinates and one positive square. Isolation is required after complexification.
 
 == What changes with parity?
 For odd $p$, the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9 respectively. Both tests detect rectangles in a sign cube. Their counts recover the distances that control inertia.
@@ -309,3 +312,173 @@ The tensor input is the local placement convention of #link("https://github.com/
 
 Run #raw("anchored_indices.py") and #raw("centered_collision.py") in #raw("invariants/lab"). They test permuted labels for $p=3,4,5,6,7$, compare with exact restricted Hessians and check the centered list against local score series. At $p=6$ the test combines series checks on a sample with exact leading ranks. The optional #raw("--extended") run includes 163 sheets. The script #raw("morse_separation.py") checks the fold determinant, the relations and all sixteen projected colengths on pages 14–15. #raw("CubeRecovery.lean") treats the projective sign inverse with all four-set defects. The marked and ramified variants and the analytic results are written proofs.
 ]
+
+#pagebreak()
+#tag[17   /   LOCAL REALIZATION]
+= How general are critical collisions?
+The hyperplane model has strong symmetries. To decide how far to generalize its inverse, we need to know which critical point configurations are possible in a linear covariance model. Here we allow more diagonal entries, keeping the dimension of the model fixed.
+
+#band[*Local realization theorem.* Fix $k,M>=1$. There exists a single rational linear subspace of diagonal covariances, of dimension $k+1$ and containing the identity, with the following property.
+
+Let $f(x,u)$ be any real analytic germ, with $x in RR^k$ and any finite number of parameters $u$. Suppose $f(x,0)$ has a critical point at zero of finite complex Milnor number at most $M$. For a suitable analytic family of strictly positive diagonal samples, the Gaussian negative log likelihood on this model is locally equivalent to
+$ C(u)+lambda f(x,u)+z^2, quad lambda>0. $
+The coordinate change is real analytic, preserves $u$, and sends the central origin to the identity covariance. The extra variable is the scale of the covariance.]
+
+Here equivalence allows an additive function of the parameters and a positive constant factor. We may take the sample sum equal to the number of diagonal entries. The model is chosen before knowing $f$. No rationality of the analytic coordinate change is required.
+
+== Consequences for finite fibers
+The critical equations in the extra variable set $z=0$. By the chain rule the other equations generate the same ideal after the coordinate change and complexification. In particular every one-parameter finite critical algebra in this class is realized over the same base parameter. Splitting and evaluation give the same integral action up to relabelling and basis choices. Hessian determinants on the critical locus change by a unit, and real Morse indices at simple solutions are preserved.
+
+The conclusion is local. It asserts neither exhaustion of the global score fiber nor that the local minima in the germ are global likelihood maxima. It concerns critical algebras of functions. Arbitrary finite algebras are outside the assertion.
+
+== Proof strategy
+First realize an open neighborhood of zero in a space of jets by positive data. Next remove the higher terms at the central parameter by a change of variables. Finally vary the data analytically to realize the entire unfolding. Only this last step has to handle arbitrarily many parameters.
+
+#pagebreak()
+#tag[18   /   PROFILING THE SCALE]
+= A linear moment problem
+Choose rational points $v_i in RR^k$, $1<=i<=n$, affinely spanning the ambient space. Write $l_i=v_i · x$. The diagonal entries $y_i=r(1+l_i)$ give local coordinates near the identity of a linear model, since the actual linear parameters are $r$ and $r x$. Take data $s_i=n w_i$ with $w_i>0$ and $sum_i w_i=1$.
+
+Up to a positive factor the negative log likelihood is
+$ log r + 1/n sum_i log(1+l_i) + frac(S_w (x),r),
+quad S_w (x)=sum_i w_i/(1+l_i). $
+It is minimized in $r$ at $r=S_w (x)$. Put
+$ B(x)=product_i (1+l_i)^(-1/n), quad F_w (x)=log(frac(S_w (x), B(x))). $
+The exact objective is $1+F_w (x)+z^2$ in analytic coordinates. Indeed $log h+1/h-1$ with $h=frac(r,S_w (x))$ has a double zero and positive quadratic coefficient at one. Factor off $(h-1)^2$ and take the positive analytic square root of the remaining unit.
+
+#band[*Jet criterion.* Fix $d>=1$. Suppose the matrix of evaluations of monomials through degree $d$ on the $v_i$ has full row rank and some strictly positive weights $w^0$ give $S_(w^0)=B$ through degree $d$. Then all sufficiently small degree-$d$ jets with zero constant term occur as jets of $F_w$. The weights can be chosen polynomially in the jet coefficients, with rational coefficients if the baseline weights are rational.]
+
+*Proof.* For a requested polynomial $P$, solve the coefficient equations
+$ S_w = B exp(P) quad "through degree" d. $
+The coefficient of $x^alpha$ on the left is the moment $sum_i w_i v_i^alpha$ times the nonzero signed multinomial coefficient of $(1+l_i)^(-1)$. Thus full rank provides a linear right inverse. Apply it to the change from $B$ and add $w^0$. The constant term preserves total mass and positivity persists near the baseline. The truncated exponential is polynomial in the coefficients. #h(1fr) □
+
+The rank requirement costs at least $binom(k+d,d)$ entries. It is also necessary for this open jet property in these coordinates because truncated logarithm is invertible on jets with constant term one.
+
+#pagebreak()
+#tag[19   /   POSITIVE SAMPLES]
+= Why a sufficiently fine grid works
+Take the full uniform grid on $[-1,1]^k$ with $m$ equal divisions on each axis, $n=(m+1)^k$. It suffices to find strictly positive weights representing the required moments on this very grid. The target changes with the grid, so a cubature theorem for a fixed measure alone would leave a gap.
+
+== A probability law for the target
+Take Dirichlet weights $W$ of parameters $(1/n,dots,1/n)$ and put $X=sum_i W_i v_i$. Then
+$ B(x)=𝔼 (1+X · x)^(-1). $
+This is the finite Markov–Krein identity [A]. For clarity, in the term of degree $j$ the expectation of $product_i W_i^(a_i)$ for $sum a_i=j$ is $product_i (1/n)_(a_i)/j!$ by the Dirichlet integral, using rising factorials. The multinomial expansion cancels the factorials exactly as in the product defining $B$.
+
+== Uniform mass near every point
+Let $A=k d^2$, $rho=1/(4A)$ and $eta=(rho/8)^k rho/4$. Choose an integer $m$ with $m>max(16/rho,2A/eta)$. The grid has full row rank by interpolation in each variable. For any point of the cube at least a fraction $(rho/8)^k$ of grid nodes lie within sup distance $rho/2$. In each coordinate the interval inside the cube has length at least $rho/2$, so contains at least $floor(m rho/4)$ nodes, and in fact at least $m rho/4-1$.
+
+Draw a label $I$ conditionally with probabilities $W_i$. It is uniform before conditioning. Given $I=i$, the distribution of $W_i$ is beta with parameters $1+1/n,1-1/n$ by multiplying its density by the coordinate and renormalizing. Its density is increasing, so its upper tail of length $rho/4$ has probability at least $rho/4$. On that event $X$ is within $rho/2$ of $v_i$. Every sup ball of radius $rho$ around a cube point therefore has probability at least $eta$.
+
+#band[We will test the target moment vector by polynomials nonnegative on the grid. The lower bound is uniform in the grid size and depends only on $k,d$.]
+
+#pagebreak()
+#tag[20   /   THE CENTRAL GERM]
+= From moments to exact equivalence
+Normalize a nonzero polynomial $P$ of degree at most $d$, nonnegative on the grid, to have sup norm one on the cube. By the classical Markov inequality [B] on each coordinate it is $A$-Lipschitz in sup distance. A nearest grid point gives $P>=-A/m$ on the cube. Hence $P$ attains positive one, and it is at least $3/4$ within distance $rho$ of a maximizer. Thus $𝔼 P(X)>=3 eta/4-A/m>0$.
+
+By separation in the affine hyperplane of constant moment one, the target is in the relative interior of the convex hull of grid evaluations. It admits a representation with all weights positive. Indeed subtract a sufficiently small fraction of the uniform barycenter and renormalize inside the hull, then restore that fraction. All prescribed moments are rational by the expansion on page 19. The rational solutions of a consistent rational linear system are dense in its real solution space by Gaussian elimination. We may choose positive rational weights.
+
+== Central fiber
+Take $d=M+1$ once and for all. Subtract $f(0,0)$ and choose $lambda>0$ small enough that the jet of $g(x)=lambda(f(x,0)-f(0,0))$ is attained by some $F_(w^*)$. Write $R=F_(w^*)-g$. In the real analytic local ring with maximal ideal $frak(m)$ we have
+$ frak(m)^M subset.eq J(g), quad R in frak(m)^(M+2) subset.eq frak(m)^2 J(g), $
+where $J(g)$ is the ideal of the first derivatives. The first inclusion follows from length at most $M$ of the complexified quotient, then restriction to real coefficients. Equivalently the powers of the maximal ideal strictly decrease in the finite quotient until zero.
+
+Write $R=b · nabla g$ with $b$ vanishing to order two and $nabla R=C nabla g$ with $C$ vanishing at zero. Along $g_v=g+v R$, $0<=v<=1$, $I+v C$ is invertible on a common neighborhood of the origin. The vector field
+$ -(I+v C)^(-"T") b $
+cancels $partial_v g_v$ along its flow. Its time-one map is an analytic coordinate change fixing zero that pulls $F_(w^*)$ back to $g$. This is the finite determinacy step. Matching a finite jet alone would not prove the parameterized conclusion.
+
+#pagebreak()
+#tag[21   /   THE UNFOLDING]
+= Preserving the base parameters
+After the fixed central change of coordinates, write $G(x,p)$ for the profile with nearby weights, using independent coordinates $p$ in the mass-one hyperplane and $p=0$ at $w^*$. Thus $G(x,0)=g(x)$. The derivatives $partial_(p_i) G(x,0)$ together with one span the Jacobian quotient of $g$. Indeed page 18 gives surjectivity on zero-constant jets at every positive weight by differentiating the invertible jet logarithm. Composition with the central coordinate change preserves surjectivity. Jets through degree $M-1$ already generate the quotient.
+
+Write $lambda(f(x,u)-f(x,0))=sum_i u_i h_i (x,u)$ by analytic division by the parameter ideal. Introduce independent auxiliaries $v_i$ and set
+$ H(x,p,u,v)=G(x,p)+sum_i v_i h_i (x,u). $
+The analytic algebra modulo $nabla_x H$ is finite over the parameter ring in $(p,u,v)$ by the local finiteness theorem [C], since its central fiber has finite length. One can apply the complex analytic statement and take real parts for the resulting decompositions. Nakayama's lemma lifts the above generators. Thus
+#band[$ h_i = c_i + sum_j b_(i j) partial_(p_j) G + X_i · nabla_x H, $]
+with $c_i,b_(i j)$ analytic in the parameters alone and $X_i$ also depending on $x$.
+
+Travel from $v=u$ to $v=0$ on $v=(1-r)u$, $0<=r<=1$, starting with $p=0$. Solve
+$ p'_j=sum_i u_i b_(i j), quad x'=sum_i u_i X_i . $
+Along this path the derivative of $H$ is $-sum_i u_i c_i$, independent of the initial point $x$. All velocities vanish for $u=0$. On shrinking the germs, analytic flow exists for the whole interval. The endpoint $p(u)$ is independent of $x$ and the map in $x$ is a parameter-dependent local diffeomorphism. This realizes the requested family up to an additive parameter function. Restoring the scale variable proves the theorem on page 17. #h(1fr) □
+
+The argument applies to analytic parameter spaces presented in smooth coordinates, by restriction from an ambient unfolding. The positive samples produced by the flow need not be rational or polynomial functions of the parameters.
+#pagebreak()
+#tag[22   /   A RATIONAL MODEL]
+= Ten variances suffice for cubic jets
+Take $k=2$. Instead of a fine grid, use the ten integer points $(i,j)$ with $i,j>=0$ and $i+j<=3$. Evaluation through degree three is invertible, as seen in the triangular basis $binom(x,i) binom(y,j)$. The following positive baseline is indexed by the sorted triple $(i,j,3-i-j)$.
+
+#table(columns: (37%, 26%, 37%), stroke: none, inset: 6pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Sorted triple], [Number], [Mass at each node],
+ [$(0,0,3)$], [3], [$1/30$],
+ [$(0,1,2)$], [6], [$3/40$],
+ [$(1,1,1)$], [1], [$9/20$])
+
+For a direct check let $m_j$ be the uniform average of $(i x+l y)^j$ on the nodes $(i,l)$. The first three weighted moments of the same linear forms must equal
+$ m_1, quad (m_2+m_1^2)/2, quad m_3/3+m_1 m_2/2 + m_1^3/6. $
+These identities follow from expanding $B$ and hold by substitution in the table. Here $m_1=x+y$. Thus the model has the smallest possible number of entries for full cubic jet control in these coordinates.
+
+== An explicit family over two sign chambers
+Let $0<c<2$, $c != 1$, $lambda=c(1-c)$, $epsilon=1/1000$, and take
+$ P=x^3/3+lambda x y^2-t(x^2/2+lambda c y^2). $
+Use the unique weights $w=w^0+epsilon h$ from page 18 for the jet $epsilon P$. The correction $h$ is obtained by matching the coefficients of $(1-x-y)P$ through degree three with $sum h_(i j)/(1+i x+j y)$. This is exact since $P^2$ starts in degree four in the state variables.
+
+Each $h_(i j)$ is a rational polynomial in $c,t$. The coefficient test below gives $abs(h_(i j))<=265/12$ on $0<=c<=2$, $abs(t)<=1$, so all weights are positive.
+#band[For each node, sum the absolute coefficients of $c^a t^b$ multiplied by $2^a$ after solving the ten constant linear equations. The largest sum occurs at $(0,1)$, whose correction is $-(20c^3 t-20c^2 t-4c^2+4c+t)/12$.]
+
+#pagebreak()
+#tag[23   /   THE FOUR SHEETS]
+= An orientation change in a fixed model
+The profile on page 22 is $epsilon P$ modulo terms of degree at least four in $(x,y)$, analytically in $t$. Put $(x,y)=t(X,Y)$ and divide the scores by $epsilon t^2$. At $t=0$ the equations become
+$ X^2 + lambda Y^2-X=0, quad 2lambda Y(X-c)=0. $
+Their four solutions and the determinants of their Jacobians are
+#table(columns: (31%, 34%, 35%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Direction], [Determinant], [Relation coefficient],
+ [$(0,0)$], [$2lambda c$], [$-2(1-c)$],
+ [$(1,0)$], [$2lambda(1-c)$], [$-2c$],
+ [$(c,1)$], [$-4lambda^2$], [$1$],
+ [$(c,-1)$], [$-4lambda^2$], [$1$])
+
+All determinants are nonzero, so the four analytic lifts are real. They exhaust the germ. Indeed the two initial quadratics of the central scores have no common projective zero. Their local intersection multiplicity is four by the tangent-cone criterion, or by reducing modulo the regular sequence of leading forms. The total score algebra is finite flat near zero since it is a one-dimensional complete intersection finite over the base. The scale adds a positive square.
+
+#band[*Two different real answers.* On $0<c<1$ the alternating count is zero. On $1<c<2$ it is minus two. Both sides of the small nonzero $t$-axis give the same alternating count. The two positive chambers of samples lie on a single rational family in the same fixed linear model.]
+
+== What remains unchanged
+Any three directions are affinely independent. Products of linear forms interpolate all four points. The evaluation rows of degree zero, two independent linear rows and a suitable quadratic row therefore have independent leading vectors, with orders $0,1,1,2$. They span the order. Indeed their span contains $t^2 O^4$, and modulo this lattice every analytic function reduces to its constant and linear terms. The same argument on subsets gives the initial segments. All sheet Hessian orders are two.
+
+Consequently every ordinary and centered restriction value agrees throughout the two chambers. The last column of the table gives the unique affine dependence up to scale. Multiplying it entrywise by the determinant column yields a constant, as predicted on page 15.
+
+#pagebreak()
+#tag[24   /   WHAT A SCALAR PROCEDURE CAN DECIDE]
+= A limit on rational preprocessing
+One could try to distinguish the two chambers by selecting more elaborate evaluation matrices. We make the rules precise. The input parameter $c$ is hidden. A query may use a finite matrix over $RR(c)((t))$, allowing any real constants fixed at the current node. The answer can include valuations of entries and minors, Smith orders, and all collinear evaluation-action readings based on those orders. Arbitrary subsets, repeated columns, placements as on page 2 and scales are allowed. A deterministic procedure may choose its next matrix from previous answers.
+
+#band[*Obstruction.* No such procedure terminating on every allowed real $c$ can recover the absolute alternating count on page 23. This remains true with any fixed countable collection of such observations supplied first.]
+
+*Proof.* For each nonzero formal Laurent series with coefficients rational in $c$, the leading coefficient has only finitely many zeros and poles. Exclude these, and also the poles of all higher coefficients, a countable set. Then the order is constant. Apply this to all minors of a query. Identically zero series remain zero. The formulas on pages 6–7 of the foundation paper determine the entire answer from these valuations.
+
+Follow the path of generic answers. Each stage discards at most countably many real numbers. If the procedure never halts on that path, every input outside their countable union follows it forever, a contradiction. At termination both open parameter intervals still contain inputs with that transcript. Their correct answers differ. #h(1fr) □
+
+The actual sample functions and each labelled section on page 23 admit power series with coefficients rational in $c$. This follows by expansion of the rational score equations and recursive solution with the invertible leading Jacobian. Thus the rule includes rational operations on the model and its sections when the result is a well-defined series of this kind.
+
+== Scope
+This argument does not apply to sign comparisons, to real feasibility tests, or to a procedure given the numerical sample coordinates as directly readable real numbers. The positive row test in the foundation paper uses an existential quantifier over a real cone. It is strictly more information than any finite sequence of the scalar queries considered here. The conclusion concerns evaluation actions and the stated placements. No classification of all tensor functionals is assumed.
+
+#pagebreak()
+#tag[25   /   NOTES ON REALIZATION]
+= Sources and checks for the second part
+[A] The Dirichlet transform on page 19 is the finite version of the #link("https://www.pdmi.ras.ru/~natalia/papers/mk.pdf#page=5")[Markov–Krein identity]. The short multinomial argument fixes the normalization. The standard positive cubature question is discussed by #link("https://arxiv.org/abs/math/0502473")[Bayer and Teichmann]. Here the prescribed nodes enter the definition of the target law as well.
+
+[B] The univariate #link("https://arxiv.org/pdf/1402.5288#page=1")[Markov inequality] bounds the derivative on $[-1,1]$ by the squared degree times the sup norm. Fixing all but one coordinate gives the bound used on page 20.
+
+[C] Greuel, Lossen and Shustin, #link("https://webhomes.maths.ed.ac.uk/~v1ranick/papers/greuel.pdf#page=82")[*Introduction to singularities and deformations*], I, Theorem 1.66 and Proposition 1.70, for local analytic finiteness. Pages 20–21 give the required finite determinacy and unfolding arguments. Complexification is used for the isolated critical point and finiteness hypotheses. The flows and the samples are real.
+
+== What is specific to this model?
+The moment calculation gives positive diagonal data in a fixed linear covariance model. The analytic change of coordinates uses classical finite determinacy and versality. No placement axiom is needed for the realization theorem. The connection to arithmetic tensor geometry is through the resulting isomorphism of critical algebras and the preservation of the Jacobian weights. The obstruction on page 24 then identifies one limitation of valuation data, even after rational transformations of the input.
+
+== Reproduction
+Run #raw("python3 -B invariants/lab/covariance_jets.py") at the repository root. It solves the moment equations over the rationals, verifies the cubic independently by expanding the profiled likelihood, and checks the two chambers. The same script finds positive simplex weights for two variables through degrees four and five and three variables through degree three. The degree-two simplex grid in three variables has a negative weight. Full interpolation rank by itself cannot certify positivity.
+
+All existence and obstruction results here are written proofs. Finite examples do not address priority, and the fine grid bound is only sufficient.

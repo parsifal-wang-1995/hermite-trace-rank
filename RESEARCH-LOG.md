@@ -6,8 +6,17 @@ The starting point is [the two-path example](applications/statistics/indices.pdf
 
 | Investigation | Test or obstruction | Status |
 | --- | --- | --- |
-| Orientation of the trace dual | Can one recover a sign relation at the conductor using positive row tests? | Under investigation |
-| Limits of scalar measurements | Can a parameterized family defeat arbitrary finite rational preprocessing before valuation measurements? | Under investigation |
-| Local realization by covariance models | Which analytic critical germs occur at positive samples in one fixed linear model? | Under investigation |
+| Orientation of the trace dual | Can one recover a sign relation at the conductor using positive row tests? | [Written proof and tests](foundation/evaluation.pdf#page=27) |
+| Limits of scalar measurements | Can a parameterized family defeat arbitrary finite rational preprocessing before valuation measurements? | [Obstruction proved for the specified query model](applications/statistics/indices.pdf#page=24) |
+| Local realization by covariance models | Which analytic critical germs occur at positive samples in one fixed linear model? | [Local realization theorem](applications/statistics/indices.pdf#page=17) |
 
 The [main paper](foundation/evaluation.pdf) and [statistics chapter](applications/statistics/indices.pdf) contain the mathematical claims and their hypotheses. This log distinguishes new arguments from the material already in those papers. The earlier scripts and source paths remain available for comparison.
+
+
+### Checks and remaining questions
+
+The real residue orientation is classical. The test compares this sign relation with one binary extension of the action measurement. It includes an existential quantifier over positive coefficients. The ten-coordinate example explains why a fixed menu of ordinary probes is weaker.
+
+The statistical construction first realizes finite jets by exact moment matching. A Dirichlet mean supplies positivity on a sufficiently fine grid. The analytic argument then removes the truncation by a coordinate change and a sample deformation. The explicit grid is large. Determining the smallest number of coordinates for positive jet realization remains a separate problem.
+
+The new claims are research drafts with written proofs. Exact finite checks and Lean coverage must be read separately. No priority claim is made.

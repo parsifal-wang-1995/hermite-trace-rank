@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry of finite fibers
 
-**[Read the 26-page paper](foundation/evaluation.pdf)** · [Mathematical overview](foundation/README.md) · [Applications](applications/README.md) · [Proof sources](invariants/lean/README.md) · [Earlier work](BACKGROUND.md)
+**[Read the 29-page paper](foundation/evaluation.pdf)** · [Mathematical overview](foundation/README.md) · [Applications](applications/README.md) · [Proof sources](invariants/lean/README.md) · [Research log](RESEARCH-LOG.md) · [Earlier work](BACKGROUND.md)
 
 A polynomial family gives a finite algebra near a generic sample. Which features of the family can we recover by measuring how its functions act on its solutions? Our starting point is the regular representation. Keeping the integral structure as solutions collide turns it into an evaluation tensor with a classical interpretation.
 
@@ -15,6 +15,12 @@ The first ambiguity occurs on three sheets. The families with roots `(0,t,2t)` a
 **[Critical curves and discriminants](foundation/evaluation.pdf#page=18)** give a geometric interpretation. The first variation recovers the curve Milnor number after accounting for degree. Scaling the evaluation columns by inverse square roots of the relative Jacobian determinants makes the lattice self-dual up to units. Its [second variation](foundation/evaluation.pdf#page=20) integrates the multibranch Hilbert function, and its [centered germ](foundation/evaluation.pdf#page=24) at an irrational site bounds the alternating Morse count.
 
 **[The statistics chapter](applications/statistics/indices.pdf)** applies this comparison to the local score algebra of a variance hyperplane. Odd group sizes require a marked symmetric branch. In the even case, ramification identifies it. Four-sheet observations suffice for the local Morse indices on either specified side, and three do not. The [two-path example](applications/statistics/indices.pdf#page=14) shows the limit of that inverse outside this family. Within one fixed covariance model the integral tensors distinguish absolute local degrees 2 and 0 even when the scalar hierarchies agree.
+
+## Real orientation and statistical realization
+
+[Positive row tests](foundation/evaluation.pdf#page=27) recover the relative signs at the conductor of a real Gorenstein curve. These are sign-sensitive tests with a real feasibility condition. Sampling a fixed list of rows cannot replace that condition in general.
+
+The [local realization theorem](applications/statistics/indices.pdf#page=17) starts from a converse question. For fixed bounds on the number of state variables and the complex Milnor number, one rational linear diagonal covariance model realizes every such real analytic critical germ and its analytic unfoldings near the identity. The equivalence preserves the base parameters and allows an additive parameter function, positive rescaling and an additional positive square. The [ten-coordinate experiment](applications/statistics/indices.pdf#page=22) realizes an orientation change inside one model with strictly positive samples.
 
 ## Reading order
 
@@ -37,6 +43,8 @@ python3 -B invariants/lab/centered_orders.py
 python3 -B invariants/lab/centered_collision.py
 python3 -B invariants/lab/anchored_indices.py
 python3 -B invariants/lab/morse_separation.py
+python3 -B invariants/lab/covariance_jets.py
+python3 -B invariants/lab/oriented_probes.py
 ```
 
 The build checks bookmarks and pagination. The tests use exact arithmetic for the examples. [Typst source of the main paper](foundation/evaluation.typ) · [Typst source of the statistics chapter](applications/statistics/indices.typ). The earlier TeX and Lean projects have their own build instructions.
