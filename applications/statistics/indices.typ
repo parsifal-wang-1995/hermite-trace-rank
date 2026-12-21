@@ -51,7 +51,7 @@ For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale 
  [#link(<einverse>)[219–229]], [The exceptional real inverses. Certified four-label comparisons.],
  [#link(<esix>)[230–232]], [Four labels for arbitrary real height germs at $E_6$.],
  [#link(<coefficients>)[233–249]], [Numerical probes at the first weighted separation.],
- [#link(<exceptional-full>)[250–266]], [All exceptional arcs. Four labels for indices, five for the class.])
+ [#link(<exceptional-full>)[250–272]], [All exceptional arcs. Four labels for indices, five for the class.])
 
 The common input is the evaluation action in *Evaluation actions on finite fibers*. For the fixed pencil the last inverse recovers its full restriction table from real height gaps at the maximal real count, with a mean position in one parity.
 
@@ -4724,18 +4724,18 @@ Its positive sign and the opposite index parities determine the first sign. Thre
 = The number of labels for the full inverse <exceptional-full>
 Keep the observation model of page 233. Both the scalar readings and the numerical coefficient queries now have a size cutoff. Each coefficient query uses the two entries in the positive test of page 211, allowing signs and recording the successful value. Fix the central type and nonsingular quadratic data. All critical points in the collision are simple and real on the specified side. Allow a common finite ramification.
 
-#band[*Exceptional recovery theorem for arbitrary height germs.* In each of the three types, the labelled heights and the observations through *four labels* determine all Morse indices. For the entire real right class the following bounds suffice.
+#band[*Exceptional recovery theorem for arbitrary height germs.* The labelled heights and the observations through *four labels* recover all Morse indices. Four are necessary in each type. For the entire real right class the following bounds are sharp.
 #table(columns:(1fr,1fr,1fr,1fr),stroke:none,inset:4pt,
  [Central type],[$E_6^(plus.minus)$],[$E_7$],[$E_8$],
  [Labels],[4],[4],[5])
-In rank eight five labels are necessary for the class. At most one extra *sign* on five labels is needed after the four-label data. This can happen only at a $D_7$ point of the first rescaling.]
+In rank eight at most one extra *sign* on five labels is needed after the four-label data. This can happen only at a $D_7$ point of the first rescaling.]
 
 These are bounds for the original order. The probes do not act on an auxiliary family chosen by the decoder. No assumptions on leading coefficients or contact orders are required. Labels at identical height germs are retained. In rank six the simpler sign-only result for the indices is on page 230.
 
 == Where the additional sign occurs
 A right symmetry of a smaller critical point may no longer extend to a symmetry of the original central germ. At a $D_7$ point the short coordinate can first appear in a determinant of four rows. Comparing this determinant with another one requires a fifth label. The sharp example has identical scalar readings even when all separate stationary orders are supplied.
 
-We will compare two possible arcs giving the same observations. The argument through the first rescaling on pages 234–238 will be used repeatedly. The following pages justify its use on smaller clusters and resolve the points of corank two left open there.
+Pages 267–271 give the lower bound for indices, even with identical integral triples and all separate stationary scalar tables. We will compare two possible arcs giving the same observations. The argument through the first rescaling on pages 234–238 will be used repeatedly. The following pages justify its use on smaller clusters and resolve the points of corank two left open there.
 
 #pagebreak()
 #tag[251   /   SUCCESSIVE RESCALINGS]
@@ -5015,3 +5015,111 @@ A real analytic right equivalence would preserve the labelled order since the he
 
 == Scope of the computation
 #raw("invariants/lab/check_exceptional_clusters.py") verifies the polynomial identities, twelve analytic examples and the determinant orders on a representative set of leading terms for page 265. It finds 140 changed signs on five labels and none through four. The transfer to the analytic path uses pages 261–262. The local lifting and the upper bound are written proofs. #raw("cluster_types") in #raw("exceptional_coefficients.py") implements the pair test on page 252.
+
+#pagebreak()
+#tag[267   /   SHARPNESS FOR THE INDICES]
+= The same integral order on every triple
+We prove that four labels in the Morse assertion on page 250 are necessary in each exceptional type. The same examples give the lower bound for the right class in ranks six and seven.
+
+#band[*Three-label obstruction.* For each type there are two real analytic arcs with distinct labelled height germs in common and different numbers of minima. Their ordinary integral projections agree on every triple. Their scalar tables agree on all subsets of every separate stationary order, even after arbitrary common rational power series rows are appended.]
+
+In the last statement coefficients in $QQ[[t]]$ are allowed, with no bound on support. A positive real feasibility test on four labels distinguishes the arcs. We give the two different successful real coefficients on page 271.
+
+== The internal choice
+Use the cubic family
+$ C_q(U,V)=U^3/3-U V^2+q V^2-U, quad q=plus.minus sqrt(3). $
+In the indicated order its critical points and values are
+#table(columns:(13%,27%,20%,20%,20%),stroke:none,inset:5pt,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [Label],[Point],[Height],[$q>0$ index],[$q<0$ index],
+ [1],[$(1,0)$],[$-2/3$],[0],[1],
+ [2],[$(-1,0)$],[$2/3$],[1],[2],
+ [3],[$(q,sqrt(2))$],[0],[1],[1],
+ [4],[$(q,-sqrt(2))$],[0],[1],[1])
+This follows from $C_U=U^2-V^2-1$ and $C_V=2(q-U)V$. All are simple and no three lie on a line. The $V$ positions are the same, including the horizontal pair over zero. In the exceptional family they will be the less costly direction of the original order. The higher terms will break the tie in the third and fourth heights without altering this comparison.
+
+The two signs come from a single algebraic conjugation. A suitable choice of the exterior points lets us keep this conjugation while prescribing all the same height germs.
+
+#pagebreak()
+#tag[268   /   THE EXTERIOR POSITIONS]
+= A rational center at the first separation
+Use the scaled polynomial
+$ F=X^3/3+X(-Y^2+B Y^3)+D Y^4/4+E Y^5/5. $
+Use the following choices. Constant translations of $Y$ remove the next coefficient as required in the normal forms on page 220.
+#table(columns:(20%,15%,15%,15%,35%),stroke:none,inset:5pt,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [Type],[$B$],[$D$],[$E$],[Exterior $Y$ intervals],
+ [$E_6^+$],[0],[1],[0],[$Y=plus.minus 2$],
+ [$E_7$],[1],[$1/4$],[0],[$(0,1)$ for all three],
+ [$E_8$],[$1/100$],[3],[1],[$(-4,-3),(-2,-1.5),$ $(-1.5,-1),(0,1)$])
+
+The origin has type $D_4$ with cubic as on page 267. The remaining positions satisfy
+$ S(Y)=Y^2(D+E Y)^2+(B Y-1)(2-3B Y)^2=0, $
+$ X=Y^2(D+E Y) slash (2-3B Y). $
+They are simple, real, nonzero in both coordinates and have distinct projections. Use the sign changes at the indicated endpoints in rank eight. At rank seven,
+$ S=(9Y-8)(16Y^2-23Y+8)/16. $
+
+== A coefficient field
+Let $K$ be the splitting field over $QQ$ of the corresponding $S$ with $sqrt(2)$ adjoined. Then $sqrt(3) in.not K$. For the two smaller ranks only $sqrt(2)$ and possibly $sqrt(17)$ are needed. In rank eight the monic quartic has coefficients integral at three and reduces to $Y^4+Y-1$ there, irreducible by trial of the linear and irreducible quadratic factors over $FF_3$.
+
+In each case generate a finite ring over $ZZ_((3))$ by the roots of these monic polynomials with separable reductions. Its reduction modulo three is reduced, being a quotient of a tensor product of products of finite separable fields. If $sqrt(3)$ lay in the fraction field, multiply it by a least nonnegative power of three to enter the ring. Its square vanishes modulo three, so the element is divisible by three. This contradicts minimality or gives $1/3$ in a finite integral extension.
+
+#pagebreak()
+#tag[269   /   LIFTING THE TWO SIGNS]
+= Prescribing the whole height germs
+Put $tau=t^3$. Work near the scaled polynomial on page 268, varying the $n$ coefficients of the miniversal family. Denote the varied polynomial by $G$. We describe local coordinates on this parameter space so that the coefficient field in the analytic inverse is explicit.
+
+Near the origin translate to a moving center determined by $G_(X X)=G_(X Y)=0$. The derivative in the two variables at the original center is diagonal with entries $2,-2$. In translated variables write the terms through degree two as
+$ c_0+c_1 X+c_2 Y+c_3 Y^2. $
+Together with the $n-4$ exterior critical values, these are local analytic parameters over $K$. The exterior positions follow by the implicit function theorem. The differential of the full list is projection to the four-dimensional local critical algebra and the exterior evaluations. Indeed the center correction adds multiples of the two partials, removing the two unwanted quadratic terms. The projected basis $1,X,Y,Y^2$ is independent since the quadratic relations are $X^2-Y^2,X Y$. Apply page 247. In this construction all inverse Taylor coefficients are obtained by field operations over $K$.
+
+Give the exterior values their initial values plus distinct positive integer multiples of $tau$. Set
+$ (c_0,c_1,c_2,c_3)=(tau^3 z_0,tau^2 z_1,tau^2 z_2,tau z_3). $
+In the translated coordinates put $(X,Y)=tau(U,V)$ and divide by $tau^3$. At $tau=0$ this gives the cubic on page 267 at $z=(0,-1,0,q)$.
+
+#band[Prescribe the four values in these units to be $(-2/3,2/3,0,tau)$. The implicit function theorem gives one analytic solution near each sign, with the labelled points on page 267 as limits.]
+
+The derivative of the four heights in $z$ is evaluation of $1,U,V,V^2$, invertible on the displayed points. Thus all parameters and labelled coordinates have Taylor coefficients in $K(sqrt(3))$. The field involution over $K$ interchanges the two solutions coefficient by coefficient. This only uses uniqueness in the recursive equations. Both real arcs converge by the analytic inverse theorem.
+
+#pagebreak()
+#tag[270   /   THREE PROJECTIONS]
+= Why the integral triples agree
+Return to the original family by the inverse rescaling with $s=1$. The two state weights in the order are $a=v,b=u$ on page 251. Thus $b-a<=2<3=nu(tau)$. Use the scaled positions before the final row factors. At the four internal labels, differences are $tau$ times the differences on page 267 up to $O(tau^2)$. Each exterior position has the same constant term on both arcs, with errors $O(tau)$.
+
+Every exterior chord from the origin has nonzero slope $X slash Y$ in $K$. The internal finite slopes are zero or have square $2 plus.minus sqrt(3)$, so no exterior chord is parallel to one of them. No two exterior chords have the same slope. For $B!=0$ use $(X slash Y)^2=1-B Y$. The two slopes at $B=0$ are opposite. Also no three exterior points are collinear. At rank seven substitute a line in the rational formula on page 268, which gives at most two roots. At rank eight the irreducible quartic gives transitivity, so collinearity of three would imply collinearity of all four by considering the missing label. The line equation would then give four roots of a cubic.
+
+#band[On each triple the three rows $1,t^a Y,t^b X$ are a basis. The projected order is the same for both signs.]
+
+For three internal labels subtract a common position. The two scaled differences lose one factor $tau$ each, leaving independent rows modulo $t$ with the same $Y$ row. Thus the order contains all rows divisible by $t^(b+3)$. Its remaining generators are the unit and the row $t^(a+3) V$ using the common internal coordinates on page 267. The $O(t^(a+6))$ errors are immaterial.
+
+For at most one internal label the scaled areas are units by the exterior tests above. The order contains $t^b O^3$ and the other rows agree modulo that lattice. For two internal labels and one exterior the area has order three by the slope condition. The smallest positive exponent is $a$ and the last is $b+3$. To check equality in this case keep the internal difference, as on page 271. In all cases higher monomials cannot improve the determinant order, by the same column subtractions and strict weights.
+
+#pagebreak()
+#tag[271   /   WHICH CONSTANTS ARE ALLOWED?]
+= The coefficient that changes
+For the last triple on page 270 use the unit and normalize the $Y$ row to vanish at the first internal label and be $t^a$ at the exterior one. Its other entry is $t^a$ times the internal $Y$ difference divided by the exterior $Y$ difference from the first label. This ratio agrees modulo $t^6$ for both arcs. The $X$ row after clearing those same two labels supplies the remaining supported generator at $b+3$. This proves equality on the triple and completes the integral comparison.
+
+== All stationary scalar tables
+The normal form parameters, positions and heights on the original disk are carried between the two families by the involution on page 269. Every minor over the resulting series field keeps its order. In particular the first jet method of page 229, with jets through any fixed order, gives identical scalar tables at every separate stationary order. Common rows over $K[[t]]$ may be appended as extra values with zero derivative columns before taking the kernel. This proves the same assertion for simultaneous row queries of any support, provided the coefficients are in this field. It also applies to queries incorporating the given heights, which are fixed by conjugation.
+
+#band[On the four internal labels the test comparing 1 and 3 with the other two held at zero has unique successful coefficient $1+q$. This is positive on exactly one arc.]
+
+Indeed its numerator and denominator are the oriented leading minors of $1,V,U$ on $2,4,3$ and $2,4,1$ in that order. They are $-2 sqrt(2)(1+q)$ and $-2 sqrt(2)$. The conditional difference is positive by page 257. Thus the positive test distinguishes the arcs while every fixed rational trial misses the change.
+
+All exterior indices agree by simplicity of the limiting points. The interior lists differ by one minimum and one maximum. The opposite sign of $E_6$ follows by page 219. Apply the fixed sample realization on page 229 to both arcs at one center. Analytic state changes preserve the orders of values, including all stationary orders. Adding an independent square has the same property, by restricting to its zero section and extending functions constantly. This proves the obstruction on page 267 and completes the sharp label bounds on page 250. #h(1fr) □
+
+#pagebreak()
+#tag[272   /   AN EXACT LIFT IN RANK SIX]
+= Reproducing the conjugate pair
+The script #raw("invariants/lab/check_exceptional_triples.py") first verifies the exterior root and slope conditions for the three ranks by rational arithmetic. It then constructs both series on page 269 through order 47 in rank six. In translated coordinates on the scaled disk it uses
+$ G=X^3/3+A X Y^2+Y^4/4+h Y^3+c_3 Y^2+c_1 X+c_2 Y+c_0. $
+Thus the origin is the moving center and $A(0)=-1,h(0)=0$. This is a local parameter system since translating $Y$ back to remove the cubic recovers the missing $X Y$ coefficient with nonzero derivative. The exterior coordinates at zero are $(2,-2)$ and $(2,2)$. Use heights $-4/3+tau$ and $-4/3+2tau$ there, keeping the internal targets on page 269.
+
+== Lifting by linear systems
+There are six parameters and twelve coordinates, with three equations per label for the value and the two derivatives. In the internal equations use the divided version of page 269. Work on the rational basis $1,sqrt(2),sqrt(3),sqrt(6)$. Each step of the implicit expansion uses the same $72$ by $72$ rational matrix. The script inverts it at each of the two starting configurations and checks all eighteen equations through the stated order.
+
+#band[On the original disk the full colength is $42$. The computation checks all colengths on both sides and equality of all triple projections by stacking the two matrices. The joint four-label colength on the internal points drops strictly.]
+
+All these tests use the monomial rows from page 220 with the original weights. Translation of $Y$ preserves the row modules. Each tested minimum is below the truncation order, so reduction to this precision suffices. The checks include the two exact coefficients of page 271. They test the finite calculation separately from the proof for all orders and all jet levels.
+
+Use the additional argument #raw("--csv families.csv") to export the parameters and positions in the displayed coordinates before the final state rescaling. The last four entries in each row are exact rational coordinates in the indicated basis. The series for the original height is obtained by multiplying its scaled value by $t^12$.
