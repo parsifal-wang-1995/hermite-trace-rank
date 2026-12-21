@@ -94,7 +94,7 @@ At a single collision of rank at least five, [heights modulo the conductor](foun
 
 The [local realization theorem](applications/statistics/indices.pdf#page=17) starts from a converse question. For fixed bounds on the number of state variables and the complex Milnor number, one rational linear diagonal covariance model realizes every such real analytic critical germ and its analytic unfoldings near the identity. The equivalence preserves the base parameters and allows an additive parameter function, positive rescaling and an additional positive square. The [ten-coordinate experiment](applications/statistics/indices.pdf#page=22) realizes an orientation change inside one model with strictly positive samples.
 
-The [design bounds](applications/statistics/indices.pdf#page=41) give optimal growth for every fixed dimension. For open degree-$d$ jet control in $k$ shape variables, the exact minimum is $\binom{k+d}{d}$ when $d\le4$ or $k=1$. This concerns the fixed-coordinate jet problem, which is stronger than realizing one specified critical germ.
+The [design bounds](applications/statistics/indices.pdf#page=41) give optimal growth for every fixed dimension. For open degree-$d$ jet control in $k$ shape variables, the exact minimum is $\binom{k+d}{d}$ when $d\le5$ or $k=1$. This concerns the fixed-coordinate jet problem, which is stronger than realizing one specified critical germ.
 
 ## Inverting a two-dimensional model
 
@@ -153,6 +153,7 @@ python3 -B invariants/lab/cross_design.py
 python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
 python3 -B invariants/lab/quartic_design.py
+python3 -B invariants/lab/quintic_design.py
 python3 -B invariants/lab/pencil_inverse.py
 python3 -B invariants/lab/check_pencil_solver.py
 ```

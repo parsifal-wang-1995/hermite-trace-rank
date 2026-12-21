@@ -16,7 +16,7 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [Two positive sample paths, pp. 14–15](statistics/indices.pdf#page=14) | In one product model the local scalar hierarchies agree but the absolute alternating counts are 2 and 0. The affine relations in the integral tensors recover the distinction. |
 | [Local realization, pp. 17–21](statistics/indices.pdf#page=17) | A fixed rational linear model realizes all analytic unfoldings with prescribed variable and Milnor number bounds, up to a positive square, rescaling and a parameter function. |
 | [Ten-coordinate model, pp. 22–24](statistics/indices.pdf#page=22) | A positive rational sample family changes its alternating count from 0 to −2. An adaptive procedure based only on valuation data after rational preprocessing cannot detect the chamber on every input. |
-| [Optimal jet designs, pp. 26–27](statistics/indices.pdf#page=26) | The monomial count suffices in every dimension for degrees up to four (proof of the quartic case on pp. 44–46) and in every degree for one state variable. |
+| [Optimal jet designs, pp. 26–27](statistics/indices.pdf#page=26) | The monomial count suffices in every dimension for degrees up to five (proofs on pp. 44–46 and 140–145) and in every degree for one state variable. |
 | [Pencil inverse, pp. 28–33](statistics/indices.pdf#page=28) | Normalized inverse from all feasible critical directions or from the whole ordered list of height gaps. |
 | [Collisions, pp. 34–37](statistics/indices.pdf#page=34) | Gap orders recover the oriented sequence of contacts. A separate equality test on the gaps decides analytic descent. |
 | [Sensitivity, pp. 39–40](statistics/indices.pdf#page=39) | Both inverse Jacobians are strictly totally positive for simple feasible configurations. |
@@ -38,6 +38,7 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [Hidden contacts, pp. 119–120](statistics/indices.pdf#page=119) | Exact real critical positions and heights identify the sample if $2l>m-1$ for $l$ real points and $m$ slopes. [A seven-slope example](../invariants/lab/fixed_pencil.py) attains the obstruction at equality. |
 | [Fixed-sample multiplicities, pp. 121–125](statistics/indices.pdf#page=121) | The reduced caustic, Maxwell and both Stokes loci of the fixed pencil have the versal multiplicities, even when there are too few parameters for versality. [Finite certificates](../invariants/lab/pencil_divisors.py). |
 | [Uniform growth, pp. 126–139](statistics/indices.pdf#page=126) | One rational model with $O_k(M\log^k(2M))$ entries realizes all isolated germs of Milnor number at most $M$ in $k$ state variables and all their unfoldings. [Rational moment checks](../invariants/lab/cross_design.py). |
+| [Quintic jets, pp. 140–145](statistics/indices.pdf#page=140) | The monomial dimension is attained with positive rational baseline samples for every number of variables. [Exact rank tests and rational examples](../invariants/lab/quintic_design.py). |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 
