@@ -16,6 +16,8 @@ The first ambiguity occurs on three sheets. The families with roots `(0,t,2t)` a
 
 **[The statistics chapter](applications/statistics/indices.pdf)** applies this comparison to the local score algebra of a variance hyperplane. Odd group sizes require a marked symmetric branch. In the even case, ramification identifies it. Four-sheet observations suffice for the local Morse indices on either specified side, and three do not. The [two-path example](applications/statistics/indices.pdf#page=14) shows the limit of that inverse outside this family. Within one fixed covariance model the integral tensors distinguish absolute local degrees 2 and 0 even when the scalar hierarchies agree.
 
+[A metric on orders](foundation/evaluation.pdf#page=35) compares two row modules by reading each one and the stack of their generators. It is strictly positive for different labelled orders. At small scales its first derivative measures their total lattice distance. At large scales its exponential decay recovers the first precision at which their reductions disagree. This comparison uses submodularity under a simultaneous change of rows and prices.
+
 ## From a critical order to a family
 
 [Analytic classification](foundation/evaluation.pdf#page=30) uses the integral order, its centered critical heights and the inertia of the nonsingular quadratic part. An isomorphism preserving these data lifts to a parameter-preserving change of coordinates, up to an additive parameter function. The critical algebra must be finite flat and generically simple.
@@ -52,6 +54,7 @@ Use Python 3.11 in a virtual environment. Run from the repository root.
 python3 -m pip install -r paper-requirements.txt
 python3 -B build_papers.py
 python3 -B foundation/check_orders.py
+python3 -B foundation/check_metric.py
 python3 -B invariants/lab/second_variation.py
 python3 -B invariants/lab/centered_orders.py
 python3 -B invariants/lab/centered_collision.py

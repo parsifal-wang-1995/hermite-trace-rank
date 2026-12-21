@@ -19,6 +19,7 @@
 | [L, pp. 30–31](evaluation.pdf#page=30) | The critical algebra with centered critical values and central quadratic data | Analytic right equivalence over the base, up to addition of a parameter function |
 | [M, pp. 32–33](evaluation.pdf#page=32) | A common generically separable critical-value polynomial, equal quadratic data and a joint test on one good arc | Equivalence over the entire smooth parameter germ |
 | [Trace test, p. 34](evaluation.pdf#page=34) | Images of the moment differential | The joint test over the original disk without finding roots |
+| [N, pp. 35–39](evaluation.pdf#page=35) | Two full readings and the reading after stacking their generators | A positive-scale metric, with sharp Smith bounds and the first precision of disagreement at large scales |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 

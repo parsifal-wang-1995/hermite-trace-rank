@@ -22,22 +22,17 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
 #band[*The distinction.* The tensor determines the order up to relabelling. Its table of readings on labelled subsets at one interior placement determines precisely the colengths of the projected orders. These two answers differ already on three sheets. If we may append a specified row of function values, equality of one scalar before and after tests whether that function belongs to the order.]
 
 == The route through the paper
-#table(columns: (10%, 32%, 58%), stroke: none, inset: 4pt,
+#table(columns: (12%, 30%, 58%), stroke: none, inset: 5pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [2–3], [The action], [Integral restriction between equally large actions is inclusion of orders up to permutation.],
- [4–6], [The functional], [Three local rules force a variational formula. We give the proof to isolate the tensor input.],
- [7], [The comparison], [Inversion at fixed scale and first variation at scale zero recover classical lattice data.],
- [8], [Strict monotonicity], [A uniform inequality for nested lattices makes membership observable.],
- [9], [The first ambiguity], [A family of three-sheet collisions hides affine moduli from every restriction value.],
- [10–12], [Scale variation], [A finite optimization gives the second variation and an analytic germ at zero.],
- [13–15], [A sharp threshold], [Small restrictions and the full Smith list can agree while second variations differ.],
+ [4–9], [The functional], [The placement rules give a variational formula. Inversion, strictness and the first ambiguity follow.],
+ [10–15], [Scale variation], [A finite optimization, its second variation, an analytic germ and a sharp separation threshold.],
  [16–17], [Applications], [The variance model, projection and repeated branches.],
- [18–20], [The different], [The discriminant and a Hilbert function integral control two variations.],
- [21–23], [The centered germ], [Residue flags give an exact formula and an inverse at irrational sites.],
- [24], [Real critical loci], [An index bound and a limit on recovery.],
- [25–26], [Scope and sources], [Dependencies, classical results and formal coverage.],
+ [18–23], [Critical curves], [The different, the discriminant and the Hilbert function. Residue flags and the centered germ.],
+ [24–26], [Real critical loci], [An index bound, the scope of the comparison and classical sources.],
  [27–29], [Real orientation], [Positive probes recover sign data at a sharp binary cost.],
- [30–34], [Analytic equivalence], [One joint comparison on a curve resolves a family with given critical-value polynomial.])
+ [30–34], [Analytic equivalence], [One joint comparison on a curve resolves a family with given critical-value polynomial.],
+ [35–39], [A distance on orders], [Submodularity, sharp comparison with Smith data and the first order of disagreement.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
@@ -194,7 +189,7 @@ By Theorem A the orders must agree after relabelling for integral equivalence. M
 == The first failure and a distinguishing row
 Take $x=(0,1,2)$ and $y=(0,1,3)$. Only the first set contains the midpoint of the other two points. Every rank-two split order consists of pairs congruent modulo a single power of $t$, by subtracting the first coordinate times the unit. Hence rank three is minimal for ambiguity up to isomorphism.
 
-At $a=1/2$, $exp(-2s)=1/2$, both original □d readings are $3(1+1/2+1/4)=21/4$. Appending $t x$ preserves the first. In the second the rows $bold(1),t y,t x$ span $O bold(1)+t O^3$, giving $3(1+1/2+1/2)=6$. For either computation the subset weights depend only on size. Sorting probabilities increasingly gives the objective $sum_j exp(-2s alpha_j)/p_j$, minimized at uniform probabilities by rearrangement and $sum 1/p_j>=n^2$.
+At $a=1/2$, $exp(-2s)=1/2$, both original squared readings are $3(1+1/2+1/4)=21/4$. Appending $t x$ preserves the first. In the second the rows $bold(1),t y,t x$ span $O bold(1)+t O^3$, giving $3(1+1/2+1/2)=6$. For either computation the subset weights depend only on size. Sorting probabilities increasingly gives the objective $sum_j exp(-2s alpha_j)/p_j$, minimized at uniform probabilities by rearrangement and $sum 1/p_j>=n^2$.
 
 #pagebreak()
 #tag[FINITE OPTIMIZATION   /   10]
@@ -664,3 +659,98 @@ Indeed start at the centered function and perturb by $epsilon a$ with any repres
 Measure orders in base units. The colength of $D(A,h)$ is
 $ delta(L) + 1/2 v("disc" P_F)=delta(L)+sum_(i<j) v(h_i-h_j). $
 The second summand is the colength of $O[h]$ after splitting. Across the full base the determinant of the moment differential thus has square equal to the product of the discriminants of the critical algebra and its critical-value polynomial, in the chosen basis. This also follows directly by taking determinants of the two trace pairings. Only the first summand measures interpolation by all functions on the critical scheme.
+
+#pagebreak()
+#tag[COMPARING ROW MODULES   /   35]
+= A metric at every positive scale
+Fix $n=abs(E)$, an interior position $a$ and $s>0$. Allow any submodule $L subset.eq O^E$, even of smaller rank. The reading $Z_s (L)$ uses a generating matrix. Delete identically zero columns, since they make no contribution. For $q=exp(-s/a)$ define
+$ G(L)=sum_j q^(alpha_j (L)), quad
+ d_f (L,M)=2f(L+M)-f(L)-f(M), $
+where $alpha_j$ runs over finite Smith orders and $f$ is any function on submodules. Write $d_s=d_(Z_s)$ and $d_G$ for the two comparisons. The sum is always the sum of row modules, even for algebras.
+
+#band[*Theorem N.* The reading $Z_s$ is strictly increasing under inclusion and submodular on the lattice of row modules. Consequently $d_s$ is a metric. For $L,M$ containing the unit vector $bold(1)$,
+$ a d_G (L,M) <= d_s (L,M) <= a n^(1-a) d_G (L,M). $
+Both constants are sharp uniformly in scale for $n>=2$. The lower bound holds without the unit hypothesis.]
+
+This concerns changing the functions with the sheet coordinates held fixed. The results for selecting columns in the earlier #link("../invariants/rank-inequalities.pdf")[*Rank inequalities for evaluation actions*] concern a different operation. The proof below varies the row module and the prices simultaneously.
+
+== Removing the probability constraint
+For $b_i>0$ let $G(L,b)$ be the priced Smith sum of page 6, namely $exp(M(V;u)/a)$ with $u_i=-(1-a)log b_i$. Then
+$ Z_s (L)=inf_(b>0) B(L,b), quad
+ B(L,b)=a G(L,b)+(1-a)sum_i b_i. $
+Indeed replacing $b$ by $r p$ with $p$ a probability vector multiplies the priced sum at $p$ by $r^(-(1-a)/a)$. Minimizing in $r$ gives $G(L,p)^a$. An unused coordinate can tend to zero. For rational $u_i/s$, $G(L,b)$ is the ordinary Smith sum after dividing coordinate $i$ by $t^(u_i/s)$ in a common extension, keeping the original valuation units.
+
+#pagebreak()
+#tag[JOINT SUBMODULARITY   /   36]
+= Comparing two moving kernels
+For price variables $b,c$ let $∨,∧$ denote coordinatewise maximum and minimum. We claim
+#band[$ G(L+M,b ∨ c)+G(L ∩ M,b ∧ c)
+ <= G(L,b)+G(M,c). $]
+First work at rational shifts $p_i=-(1-a)log(b_i)/s$, using one finite extension for both lists. Write $K_b (r)$ for the coordinate lattice with exponents $r+p_i$ at each rational threshold $r$. Increasing $b_i$ enlarges this lattice. For rational $r$ the length in base units
+$ H(L,b,r)=ℓ((L+K_b (r)) slash K_b (r))
+=sum_j (r-alpha_j (L,b))_+ $
+uses the shifted Smith orders. Take a further extension if necessary. This formula follows by scaling both modules back to the common scalar threshold $r$.
+
+The two kernels have sum $K_(b ∨ c)$ and intersection $K_(b ∧ c)$ at this threshold. The two numerators have sum $L+M+K_(b ∨ c)$, and their intersection contains $(L ∩ M)+K_(b ∧ c)$. Flat extension preserves intersections. Quotient by a common sufficiently deep lattice, then use additivity of length in the sum and intersection sequence, first on the numerators and then on the kernels. This proves the indicated inequality for $H$.
+
+By continuity it holds at all real thresholds. With $lambda=s/a$ use
+$ exp(-lambda x)=lambda^2 integral_(-infinity)^infinity
+ exp(-lambda r)(r-x)_+ d r. $
+Integration proves the claim. Continuity of the priced orders gives all real shifts. The charge in $B$ is modular, so the same inequality holds for $B$. Taking infima proves submodularity of $Z_s$.
+
+== The triangle inequality
+For any increasing submodular $f$, applying the inequality to $L+N$ and $M+N$ gives
+$ f(L+M)+f(N)<= f(L+N)+f(M+N). $
+This is the triangle inequality for $d_f$. Strict increase separates distinct modules. The argument is the classical metric construction from an upper valuation [12]. We prove strictness and the sharp estimates next.
+
+#pagebreak()
+#tag[SHARP COMPARISON   /   37]
+= Controlling the optimal prices
+Suppose first that $L$ has full rank. By page 10, $G(L,b)$ is a maximum over permutations of
+$ sum_i q^(h_i) b_i^(-beta), quad beta=(1-a)/a. $
+Each summand has positive coefficient and each candidate is strictly convex. Hence the finite maximum is strictly convex. The charge prevents escape to infinity, and the inverse powers prevent approach to zero. Denote the unique minimizer of $B$ by $b(L)$. Then $sum_i b_i (L)=G(L,b(L))=Z_s (L)$ by scalar minimization.
+
+If $L subset.eq U$ are full, page 36 compares their two minima with $b(L) ∧ b(U)$ at $L$ and $b(L) ∨ b(U)$ at $U$. Uniqueness forces $b(L)<=b(U)$ coordinatewise. Thus $b_i (L)<=1$ by comparison with $O^E$. If $bold(1) in L$, use instead the lower comparison with $O bold(1)$. The latter has one finite priced Smith order and $G(O bold(1),b)=max_i b_i^(-beta)$. Its unique minimizer after adding the charge as in $B$ is constant $n^(-a)$. The same comparison gives $b_i (L)>=n^(-a)$.
+
+== An increment between nested modules
+At any common price set $D(b)=G(U,b)-G(L,b)$. Page 36 with the smaller prices on $U$ shows that $D$ is decreasing. Using the optimizer at either end gives
+$ a D(b(U)) <= Z_s (U)-Z_s (L) <= a D(b(L)). $
+At constant price $z$ the difference is $z^(-beta)(G(U)-G(L))$. The bounds on prices prove the desired inequalities for nested modules. Add the two comparisons into $L+M$ to obtain Theorem N for full lattices.
+
+The lower estimate extends to arbitrary ranks by replacing both lattices by their sums with $t^k O^E$ and sending $k$ to infinity. Both readings converge, since submodularity bounds the increase by the reading of $t^k O^E$, tending to zero. The same argument extends the upper estimate for modules containing $bold(1)$. Strict increase of $G$ follows from the finite quotients on page 38. #h(1fr) □
+
+#pagebreak()
+#tag[PRECISION   /   38]
+= The first disagreement
+Let $L_j,M_j$ be the images modulo $t^j$ and put
+$ D_j=ℓ((L_j+M_j) slash (L_j ∩ M_j)). $
+The Smith sum is submodular by page 36 at constant prices. It is strictly increasing since
+#band[$ d_G=(1-q)^2 sum_(j>=1) q^(j-1) D_j. $]
+Indeed $ℓ(L_j)=sum_i (j-alpha_i (L))_+$, and summing a single ramp against the displayed weights gives $q^(alpha_i)$. Apply length additivity at each level. Distinct modules differ at finite precision by Smith reduction of the quotient.
+
+For $L != M$ containing $bold(1)$ write $m$ for the largest nonnegative integer at which the reductions agree. Then $D_(m+1)>=1$ and $D_j<=2n(j-m)$ for $j>m$, by bounding the two relative quotients by the size in length of the kernel of reduction. Hence
+$ a(1-q)^2 q^m <= d_s <= 2 a n^(2-a) q^m. $
+At fixed scale this is uniform bi-Lipschitz equivalence to the ultrametric $q^m$. Equivalently $m=lim_(s arrow.r infinity) -(a/s)log d_s$.
+
+== A leading coefficient for a single collision
+Suppose both reductions modulo $t$ consist of constants. Then
+$ d_s (L,M) tilde.op a n^(1-a) D_(m+1) q^m quad (s arrow.r infinity). $
+For full lattices, every optimizing coordinate is at least $n^(-a)$ and the sum is at most $n^(1-a)G(L)^a$ by uniform probabilities. Here $G(L)$ tends to one, also for $M$ and $L+M$. All prices thus tend to $n^(-a)$. Squeeze the nested comparisons on page 37 between the extreme constant prices and use the series above. For lower ranks approximate by adding $t^k O^E$ with $k>m$, using the upper bound already proved.
+
+For $L=O bold(1)+t O^E$ and $M=O bold(1)+t^2 O^E$ this attains the upper constant asymptotically. At small scale $d_s tilde.op s D$ and $d_G tilde.op (s/a)D$ for full distinct lattices by pages 7 and 32, where $D=ℓ((L+M) slash (L ∩ M))$. This gives the lower constant.
+
+#pagebreak()
+#tag[COMPLETION AND PRODUCTS   /   39]
+= Geometry of the space of orders
+With fixed labels, identify a split order with its image in $O^E$. Its isomorphism class forgets the labelling by Theorem A. The minimum of $d_s$ over permutations of one argument is a metric on these classes, since the finite group acts by isometries. For marked orders one can restrict to the permissible permutations. The minimum still detects the largest precision at which *some* permissible permutation gives equality, by page 38.
+
+#band[*Completion.* Complete the base to $hat(O)$. The metric completion of labelled full split orders consists of all unital $hat(O)$-subalgebras of $hat(O)^E$, allowing smaller rank. With labels forgotten take the finite permutation quotient. For finite residue field these spaces are compact.]
+
+*Proof.* A Cauchy sequence stabilizes modulo each $t^j$, and conversely by page 38. The stabilized subalgebras form an inverse system with surjective transition maps. Their inverse limit is a unital subalgebra and has precisely the prescribed reductions by successive lifting. Every such algebra is closed by Smith reduction. Its approximants in $O^E$ are the full inverse images of its reductions, which contain $t^j O^E$. These facts prove the assertion for labelled orders. For the finite quotient take a rapidly Cauchy subsequence and align successive terms by permutations with summable distances. Finite residue fields give finitely many reductions at each depth, hence total boundedness. #h(1fr) □
+
+== Operations on the distance
+Adding the same row module to both arguments contracts the distance. Indeed for $L subset.eq U$, submodularity gives $Z_s (U+N)-Z_s (L+N)<=Z_s (U)-Z_s (L)$. Apply this twice into the sum. For disjoint unions the distances add. For a common tensor factor $R$, the product and direct sum laws give
+$ d_s (L ⊗ R, M ⊗ R)= Z_s (R) d_s (L,M). $
+The product uses the paired labels, and $(L+M) ⊗ R=L ⊗ R+M ⊗ R$ in the product coordinates. These identities concern labelled distances before optimization over relabellings.
+
+[12] C. Orum and C. A. Joslyn, #link("https://arxiv.org/pdf/0903.2679#page=3")[*Valuations and metrics on partially ordered sets*], Proposition 1, for the classical metric construction in the finite case.
