@@ -32,3 +32,11 @@ The monomial lower bound for open jet control is attained in degrees one to thre
 The [global pencil inverse](applications/statistics/indices.pdf#page=28) recovers a pencil and group masses jointly under the stated normalizations. It does not prescribe arbitrary critical locations on a preassigned pencil. Consecutive likelihood gaps determine ordered contact valuations. The forward area formula is an instance of the result of Bodin, García Barroso, Popescu-Pampu and Sorea. The cluster recursion, analytic lifting, descent and sensitivity arguments are in the statistics chapter.
 
 The exact script checks 819 contact patterns. The separate high-precision solver tests include three examples with a combined 664 positive minors of the two inverse derivatives. The numerical runs test the formulas and do not certify the unconditional inverse theorems.
+
+### Complete verification run
+
+The pinned Lean release passed the project build, all 543 axiom checks, both replays of the 400 modules, and Nanoda on 75,696 declarations including dependencies. All 32 standalone packages passed with the project library removed from the import path. The [archive verifier](invariants/research.py) had still been expecting an older set of 377 names. It now checks the expanded reports including individual package membership. The two reconstructed archives passed integrity checks.
+
+### Sharp size results
+
+For fixed shape dimension $k$, a spherical design and a density comparison reduce the existence bound to $O_k(d^k)$. This matches the order of growth of the monomial count. The exact dimension lower bound is attained for degree four by a correction on coordinate supports of sizes one and two with smaller perturbations on larger supports. Tests use exact rational moment fitting and symbolic sign checks. The minimum for arbitrary $k,d$ remains open in this work.

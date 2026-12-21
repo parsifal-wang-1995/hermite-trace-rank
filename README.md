@@ -22,6 +22,8 @@ The first ambiguity occurs on three sheets. The families with roots `(0,t,2t)` a
 
 The [local realization theorem](applications/statistics/indices.pdf#page=17) starts from a converse question. For fixed bounds on the number of state variables and the complex Milnor number, one rational linear diagonal covariance model realizes every such real analytic critical germ and its analytic unfoldings near the identity. The equivalence preserves the base parameters and allows an additive parameter function, positive rescaling and an additional positive square. The [ten-coordinate experiment](applications/statistics/indices.pdf#page=22) realizes an orientation change inside one model with strictly positive samples.
 
+The [design bounds](applications/statistics/indices.pdf#page=41) give optimal growth for every fixed dimension. For open degree-$d$ jet control in $k$ shape variables, the exact minimum is $\binom{k+d}{d}$ when $d\le4$ or $k=1$. This concerns the fixed-coordinate jet problem, which is stronger than realizing one specified critical germ.
+
 ## Inverting a two-dimensional model
 
 The [pencil inverse](applications/statistics/indices.pdf#page=28) allows the pencil and the sample to vary together. After normalization, one may specify either the complete feasible critical divisor or all consecutive critical height gaps. A prescribed list of gaps near a collision also gives a [test for analytic descent](applications/statistics/indices.pdf#page=36). The [solver](invariants/lab/pencil_solver.py) works numerically on the interior. The paper treats boundary multiplicities.
@@ -50,8 +52,11 @@ python3 -B invariants/lab/morse_separation.py
 python3 -B invariants/lab/covariance_jets.py
 python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
+python3 -B invariants/lab/quartic_design.py
 python3 -B invariants/lab/pencil_inverse.py
 python3 -B invariants/lab/check_pencil_solver.py
 ```
 
 The build checks bookmarks and pagination. The examples use exact arithmetic except for the separate high-precision solver tests. [Typst source of the main paper](foundation/evaluation.typ) · [Typst source of the statistics chapter](applications/statistics/indices.typ). The earlier TeX and Lean projects have their own build instructions.
+
+The [Lean verification record](invariants/checks/README.md) covers 543 selected declarations, 400 modules replayed by each kernel checker and 75,696 declarations checked by Nanoda including dependencies. The 32 standalone packages also compiled separately. These counts apply to the formal results listed in the [proof map](invariants/lean/README.md), not to every written theorem.

@@ -490,9 +490,9 @@ The Lean module #raw("CovarianceJets.lean") proves the homogeneous identities th
 = How many variances are needed?
 Here we ask for full local control of degree-$d$ jets of the profiled objective in the fixed coordinates of page 18, with constant term zero. This is a stronger requirement than realizing one specified singularity up to a change of coordinates.
 
-#band[*Sharp size in low degrees.* For all $k>=1$ and $d=1,2,3$ the least possible number of variances is $n=binom(k+d,d)$. Rational directions and positive rational baseline samples suffice. The same conclusion holds for $k=1$ in every degree.]
+#band[*Sharp size in low degrees.* For all $k>=1$ and $d=1,2,3,4$ the least possible number of variances is $n=binom(k+d,d)$. Rational directions and positive rational baseline samples suffice. The same conclusion holds for $k=1$ in every degree.]
 
-The lower bound was proved on page 18. Affinely independent nodes handle degree one. For mean-zero nodes write $m_j$ for the uniform average of $(v_i · x)^j$. Comparing coefficients as on page 22, the required weighted moments through degree three are $0,m_2/2,m_3/3$.
+The lower bound was proved on page 18. Pages 44–46 treat degree four. Affinely independent nodes handle degree one. For mean-zero nodes write $m_j$ for the uniform average of $(v_i · x)^j$. Comparing coefficients as on page 22, the required weighted moments through degree three are $0,m_2/2,m_3/3$.
 
 == Quadratic jets
 Include the origin, the $2k$ points $e_i,-k e_i$ and all the $e_i+e_j$ with $i<j$. Their sum is zero. Put half the probability on the origin and distribute the other half uniformly among all nodes, including the origin. This gives the required moments. Evaluation is invertible since vanishing at the axis points and the origin removes the pure terms and evaluation on the pairs then removes the mixed terms.
@@ -745,3 +745,112 @@ Between two ordered critical tuples, integration on the segment gives an average
 
 == Numerical reconstruction
 The script #raw("pencil_solver.py") implements both inverses by continuation and damped Newton iteration. It checks the output from the original positive masses, independently of the equations used during continuation. For four equal groups and height gaps $(0.1,0.1,0.2,0.2)$ it gives slopes approximately $(-1,-0.806895,0.772924,1)$ and masses $(0.009906,0.431856,0.551341,0.006897)$. All three minima have equal height. This rounded example illustrates the theorem. Numerical residuals provide no interval certificate.
+
+#pagebreak()
+#tag[41   /   APPENDIX TO THE REALIZATION THEOREM]
+= An asymptotically sharp bound
+Let $N_k (d)$ be the smallest number of diagonal entries for the open jet property of page 18, with rational directions and positive rational baseline weights. The explicit grid on page 19 is much larger than the dimension lower bound.
+
+#band[*Size theorem.* For every fixed $k>=1$ there is a constant $C_k$ independent of $d$ such that
+$ binom(k+d,d)<=N_k (d)<=C_k d^k quad (d>=1). $
+Consequently one can use $O_k ((M+1)^k)$ diagonal entries in the local realization theorem. The lower bound concerns control of all jets in the given coordinates. We do not assert a matching lower bound for realization up to analytic equivalence.]
+
+For $k=1$ see page 27. Let $k>=2$. Denote uniform probability on the unit sphere $S^k subset RR^(k+1)$ by $sigma$, and projection onto the first $k$ coordinates by $p$. The proof needs equal weights on the sphere to fix the logarithmic moments and different, strictly positive weights on the same nodes to fit the reciprocal moments.
+
+== A continuous target independent of the nodes
+Let $Y$ be the sum of independent uniform sphere points with successive random weights $U_1,(1-U_1)U_2,dots$, where the $U_i$ are independent uniforms on $[0,1]$, independent also of the points. They sum to one almost surely because the expected remainder is $2^(-j)$ after $j$ steps. Equivalently, in distribution,
+$ Y=U Omega+(1-U)Y', $
+with independent uniform $U$, sphere point $Omega$ and copy $Y'$ of $Y$.
+
+Fix $x in RR^k$ and write $m_j=𝔼 (p(Y) · x)^j$, $b_j=𝔼 (p(Omega) · x)^j$. Expanding and integrating $U$ gives
+$ (j+1)m_j=sum_(l=0)^j b_l m_(j-l). $
+Therefore $sum_(j>=0) m_j z^j = exp(sum_(j>=1)b_j z^j/j)$ as formal series. If sphere nodes integrate all polynomials through degree $d$ with equal weights, their projections have exactly the target moments of page 18 through that degree under the law of $p(Y)$. We next control this law uniformly all the way to the boundary.
+
+#pagebreak()
+#tag[42   /   THE RADIAL DENSITY]
+= A comparison with surface measure
+Write $R=norm(Y)$. Its distribution has a density $f$ satisfying
+$ f(t)<=C t^k quad (0<t<1), quad f(t)>=c quad (1/2<t<1) $
+almost everywhere, for positive constants depending only on $k$.
+
+*Proof.* Given $norm(Y')=r>0$ the cosine $z$ of the angle in the recursion has density proportional to $(1-z^2)^((k-2)/2)$ by surface area in polar coordinates. At $U=u$ we have
+$ t^2=u^2+(1-u)^2r^2+2u(1-u)r z. $
+The conditional density $K(t,r)$ after integration in $u$ is bounded by a constant times the integral of $t/(r u(1-u))$ over $abs(u-(1-u)r)<=t<=u+(1-u)r$. The upper limit is $(r+t)/(1+r)$, the lower is $(t-r)/(1-r)$ for $t>=r$, or $(r-t)/(1+r)$ otherwise, ignoring endpoints of measure zero. Integrating gives
+$ K(t,r)<= C t/r log(frac(t+r,abs(t-r))). $
+For $r=0$ the density is one. The bound is constant off $1/2<t/r<2$. In that strip it has at worst a logarithmic singularity in the ratio, so its squared integrals in either variable are uniformly bounded by scaling. Averaging first gives $f in L^2$, then $f(t)=integral K(t,r)f(r) thin d r$ gives boundedness by Cauchy–Schwarz.
+
+For $r>=2t$, the integration interval satisfies $u>=r/4$, $1-u>=1/4$. Thus $1+z<=8(t/r)^2$ by the displayed identity. Restoring the angular density gives $K<=C(t/r)^k$. For $r<2t$ the integral of $K$ in $r$ is at most $C t$. If $f(r)<=C r^b$ then for small $t$,
+$ f(t)<=C' (t^(b+1)+ t^k integral_(2t)^1 r^(b-k) thin d r). $
+Starting from $b=0$ this increases the exponent by one until $b=k-1$. The resulting $O(t^k log(1/t))$ bound implies $O(t^(k-1/2))$. One more step gives $O(t^k)$.
+
+Finally $r<=1/2$ has positive probability by taking the first two random weights near one half and the two points nearly opposite. For such $r$ the map $u arrow.r t$ is $3/2$-Lipschitz and covers $[1/2,1]$, so its pushforward dominates two thirds of Lebesgue measure there. #h(1fr) □
+
+#pagebreak()
+#tag[43   /   PLACING THE NODES]
+= Positive weights on the same design
+By rotation invariance, given radius $t$ the direction is uniform. At projected radius $r$ the density of $p(Y)$ relative to volume is thus a positive constant times
+$ integral_r^1 frac(f(t),t^(k-1) sqrt(t^2-r^2)) thin d t. $
+The upper bound on page 42 gives at most $C sqrt(1-r^2)$. The lower bound, integrating from $max(r,1/2)$, gives at least $c sqrt(1-r^2)$ after adjusting the constant. The projection of $omega_(k+1)^2 d sigma(omega)$ has density proportional to this same square root, by writing the sphere as two graphs. Therefore the target measure is between two positive constant multiples $c,C$ of that projection.
+
+== Two properties of one spherical design
+Take a spherical design of strength $D>=d+2$ and $O_k (D^k)$ nodes, one point in each cell of a convex equal-area partition of diameter at most $eta r_k /D$. Here $eta>0$ is a fixed sufficiently small constant. Such designs follow from the construction of #link("https://arxiv.org/pdf/1303.5991#page=17")[Bondarenko, Radchenko and Viazovska], Theorem 1, formula (21) and its proof. Increase the constant in the node count for the desired diameter, and take $D$ above the fixed threshold of their #link("https://arxiv.org/pdf/1303.5991#page=12")[Theorem C]. For any polynomial of degree at most $D$, Theorem C bounds the node average of its absolute value from below by $1-eta$ times the integral of its absolute value.
+
+Let $P$ be any nonzero degree at most $d$ polynomial nonnegative on the projected nodes. Apply both properties to $Q(omega)=omega_(k+1)^2 P(p(omega))$. Its node average equals its integral by exactness and equals the node average of $abs(Q)$ by the sign condition. Thus
+$ integral Q_- thin d sigma <= eta/2 integral abs(Q) thin d sigma . $
+It follows that $𝔼 P(p(Y)) >= (c-(c+C)eta/2) integral abs(Q) thin d sigma>0$ for small enough $eta$. This proves strict interior and full rank exactly as on page 20. The projected directions need not be rational initially. Under a small perturbation both the full-rank moment matrix and the target vary continuously. Correct the resulting residual using a fixed invertible column minor. Positivity persists. Perturb to rational nodes and choose rational positive weights as before. #h(1fr) □
+
+#pagebreak()
+#tag[44   /   EXACT SIZE FOR QUARTICS]
+= Fourth moments need a correction
+We now attain the dimension lower bound in degree four. The construction on pages 26–27 matched cubic moments by correcting an empirical distribution on the axes. A quartic jet introduces an extra term, the square of the second moment. Axis corrections alone cannot supply the mixed terms.
+
+#band[*Quartic theorem.* For every $k>=1$, $N_k (4)=binom(k+4,4)$. Rational directions and strictly positive rational baseline weights suffice.]
+
+The one-variable result is on page 27. Take $k>=2$, $n=binom(k+4,4)$, and write $m_j$ for the empirical mean of $(v · x)^j$ over the nodes. We arrange $m_1=0$ and $m_2=sum_i A_i x_i^2$. By expansion of the target on page 18 the required weighted moments are
+$ 0, quad m_2/2, quad m_3/3, quad m_4/4+m_2^2/8. $
+Start with mass $1/(4n)$ at every node. Denote corrections to the masses by $a_v$, which can have either sign. The correction moments, beginning in degree zero, must be
+$ 3/4, quad 0, quad m_2/4, quad m_3/12, quad m_2^2/8. $
+Thus on the monomial $v_i^2 v_j^2$ for $i != j$ the required correction is $A_i A_j/24$ after dividing by the multinomial coefficient six.
+
+== Organize by nonzero coordinates
+On each set of $s<=4$ coordinates place $binom(4,s)$ nodes with exactly that support. This gives $n$ nodes by Vandermonde's identity. Determine the corrections in decreasing order of support size. A monomial with support $S$ sees only nodes whose support contains $S$. Once larger supports are processed, divide the columns on $S$ by the product of their nonzero coordinates. The square diagonal block becomes evaluation through degree $4-s$ in $s$ variables.
+
+We construct nonsingular blocks and control the unique solution by two successive limits. The smaller parameter $h$ tends to zero first with $epsilon>0$ held fixed. Then $epsilon$ tends to zero. Only sufficiently small positive choices at each step are required.
+
+#pagebreak()
+#tag[45   /   SUPPORT BLOCKS]
+= A sparse set of directions
+Put $r=k/2$, $R=n/2-(2k-1)r$. Coordinates outside each indicated support vanish. The construction uses the following nodes.
+
++ On each quadruple place $h^2(1,1,1,1)$.
++ On each triple place $h$ times the four vectors $(1,1,1),(-1,1,1),(1,-1,1),(1,-1,-1)$. These are affinely independent and their coordinate products sum to zero.
++ On each pair use the four corners $(plus.minus sqrt(r),plus.minus sqrt(r))$, together with $epsilon(1,1)$ and $epsilon(2,-1/2)$. If the larger supports contribute a sum $b$ of cross products on this pair, subtract $b/sqrt(r)$ from the first entry of its positive corner.
++ On each axis take $plus.minus sqrt(r)$ and $plus.minus sqrt(R)$. Subtract the current sum of that coordinate from the positive outer node. Finally include the origin.
+
+The extra pair points have cross products summing to zero. Thus the changes make the second moment diagonal and the first moment zero. As the two parameters tend to zero each $A_i$ tends to $(2R+2r+4(k-1)r)/n=1$.
+
+== Invertibility and high supports
+At $h=0$ the quadratic polynomials vanishing on the four corners are spanned by $X^2-r$ and $Y^2-r$. On the two extra points the determinant of these two functions is $(epsilon^2-r)(-15epsilon^2/4)$, nonzero for small positive $epsilon$. So the pair blocks remain invertible for small $h$. The axis blocks are Vandermonde matrices with four distinct nonzero points, since $R>r$ as checked on page 46. The higher blocks are invertible by construction after removing the common factors.
+
+Quadruple corrections vanish since $m_2^2$ uses at most two coordinates. For a triple the right sides in degree four vanish as well. The degree-three right side is $O(h^6)$ because the triple products sum to zero and only quadruples remain in the empirical moment. Divide the rows by $h^3$ or $h^4$ according to degree. The resulting constant invertible matrix gives corrections $O(h^3)$, so these masses remain positive.
+
+#pagebreak()
+#tag[46   /   LIMITING WEIGHTS]
+= Checking the signs in every dimension
+Fix $epsilon$ and let $h$ tend to zero. In a pair block the correction moments on $X Y$, $X^3 Y$ and $X Y^3$ now vanish. Testing $X Y(X^2-r)$ and $X Y(Y^2-r)$ isolates the two extra points by the determinant on page 45. Their limiting corrections are zero.
+
+Next let $epsilon$ tend to zero. The mixed cubic corrections tend to zero by sign symmetry of the limiting empirical points. On the four corners the values of $X Y,X^2 Y,X Y^2,X^2 Y^2$ are independent as functions. Consequently the limiting correction at each corner is $1/(96r^2)$, giving the required $1/24$ for the last monomial.
+
+== Axes and origin
+The odd moments still required on each axis vanish in the limit, so opposite nodes receive equal corrections. Write $a,b$ for the total corrections of the outer and inner pairs on one axis. The remaining second and fourth moments give
+$ R a+r b &= A=1/4-(k-1)/(24r), \
+  R^2 a+r^2 b &= B=1/8-(k-1)/24. $
+Thus $a=-(k-1)/(8R(R-r))$ and $b=(A-R a)/r>0$.
+
+For $k>=2$ we have $n>10(k-1)$ and $R-r=n/2-k^2>n/5$. Both follow by expanding in $k-2$ with positive constant and nonnegative higher coefficients. Hence $n abs(a)<25(k-1)/(8n)<1/2$. Even the outer pair masses $1/(4n)+a/2$ are strictly positive. The correction at the origin is
+$ 3/4-k(a+b)-frac(k(k-1),48r^2)=3/4-2A-frac(k-1,4R)-frac(k-1,12k)>0, $
+since $2A<=5/12$ and $(k-1)/(4R)<1/8$.
+
+All limiting masses are positive. First choose $epsilon$ small and then $h$ small. Full rank and positivity persist on perturbing the directions to rational points and solving the original moment system again. This proves the theorem. #h(1fr) □
+
+The script #raw("quartic_design.py") checks the polynomial inequalities and solves exact rational systems in dimensions two through eight. The limiting proof allows the scale separation to depend on dimension.

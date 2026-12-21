@@ -16,10 +16,11 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [Two positive sample paths, pp. 14–15](statistics/indices.pdf#page=14) | In one product model the local scalar hierarchies agree but the absolute alternating counts are 2 and 0. The affine relations in the integral tensors recover the distinction. |
 | [Local realization, pp. 17–21](statistics/indices.pdf#page=17) | A fixed rational linear model realizes all analytic unfoldings with prescribed variable and Milnor number bounds, up to a positive square, rescaling and a parameter function. |
 | [Ten-coordinate model, pp. 22–24](statistics/indices.pdf#page=22) | A positive rational sample family changes its alternating count from 0 to −2. An adaptive procedure based only on valuation data after rational preprocessing cannot detect the chamber on every input. |
-| [Optimal jet designs, pp. 26–27](statistics/indices.pdf#page=26) | The monomial count suffices in every dimension for degrees up to three and in every degree for one state variable. |
+| [Optimal jet designs, pp. 26–27](statistics/indices.pdf#page=26) | The monomial count suffices in every dimension for degrees up to four (proof of the quartic case on pp. 44–46) and in every degree for one state variable. |
 | [Pencil inverse, pp. 28–33](statistics/indices.pdf#page=28) | Normalized inverse from all feasible critical directions or from the whole ordered list of height gaps. |
 | [Collisions, pp. 34–37](statistics/indices.pdf#page=34) | Gap orders recover the oriented sequence of contacts. A separate equality test on the gaps decides analytic descent. |
 | [Sensitivity, pp. 39–40](statistics/indices.pdf#page=39) | Both inverse Jacobians are strictly totally positive for simple feasible configurations. |
+| [Size bounds, pp. 41–46](statistics/indices.pdf#page=41) | For fixed dimension the required number of entries grows like the monomial count. The exact quartic construction uses a correction on each pair of axes. |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 
@@ -60,4 +61,4 @@ The first experiment returns the three slopes −1, 0, 1 and sample fractions 3/
 
 Use the [root build instructions](../README.md#reproduce-the-current-papers). The [odd decoder](../invariants/lab/anchored_indices.py), [even decoder and centered Smith orders](../invariants/lab/centered_collision.py) and [two-path calculation](../invariants/lab/morse_separation.py) use exact arithmetic. For the slower 64- and 163-sheet tests, run `python3 -B invariants/lab/centered_collision.py --extended`.
 
-The [jet and orientation example](../invariants/lab/covariance_jets.py) computes exact rational baseline samples, expands the profiled likelihood and checks the four real directions. The scripts check finite cases. The real critical curve and recovery arguments in the chapter are written proofs. The [Lean development](../invariants/lean/DegreeInvariants/CubeRecovery.lean) covers a related combinatorial inverse for projective signs.
+The [quartic check](../invariants/lab/quartic_design.py) verifies the sign inequalities symbolically and solves rational systems in dimensions two through eight. The [jet and orientation example](../invariants/lab/covariance_jets.py) computes exact rational baseline samples, expands the profiled likelihood and checks the four real directions. The scripts check finite cases. The real critical curve and recovery arguments in the chapter are written proofs. The [Lean development](../invariants/lean/DegreeInvariants/CubeRecovery.lean) covers a related combinatorial inverse for projective signs.
