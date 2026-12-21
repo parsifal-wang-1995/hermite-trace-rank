@@ -25,6 +25,8 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [Four real heights, pp. 50–54](statistics/indices.pdf#page=50) | Three real affine classes and an explicit projective equation of degree nine for four distinct values at a $D_4$ singularity. |
 | [Analytic descent and recovery, pp. 55–59](statistics/indices.pdf#page=55) | The exact ramification for each class divides twelve. All projected colengths follow from consecutive height orders and the choice of extrema. |
 | [Covariance realization and ambiguity, pp. 60–62](statistics/indices.pdf#page=60) | A single ten-variance model realizes all these classes. Even the full stationary height order can coincide. [Calculator](../invariants/lab/four_heights.py) and [independent checks](../invariants/lab/check_four_heights.py). |
+| [Minimum model sizes, pp. 63–67](statistics/indices.pdf#page=63) | Five entries suffice for all three four-value classes with moving centers. A single six-entry model includes both real forms of each of $D_4,D_5,D_6$. [Exact constructions](../invariants/lab/minimal_models.py). |
+| [The quartic obstruction, pp. 68–73](statistics/indices.pdf#page=68) | The sharp quartic inequality for five entries uses an [exact finite computation](../invariants/lab/quartic_obstruction.py). It distinguishes the two signs of a potential with identical critical action. |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 

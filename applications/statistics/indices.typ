@@ -29,10 +29,10 @@ Four is sharp for the labelled indices with these marking conventions. Without a
 
 *The global inverse, pages 28–40.* For pencils, prescribing all feasible critical locations determines the normalized slopes and group masses. A second inverse uses their likelihood gaps. The valuations of the gaps recover the evaluation hierarchy through a contact tree.
 
+*Sharp size bounds, pages 63–73.* Five variances realize all three four-value classes in one model if the center may move. Six realize both real forms of each of $D_4,D_5,D_6$. A quartic inequality supplies the critical lower bound.
+
 == What changes with parity?
 For odd $p$, the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9 respectively. Both tests detect rectangles in a sign cube. Their counts recover the distances that control inertia.
-
-For $p=5$ there are sixteen local branches. A pair containing the mark belongs to seven or four rectangles, giving indices $(1,3)$ or $(2,2)$, respectively.
 
 For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch. Pages 6–10 give the inverse including the residual ambiguity in the choice of lifts.
 
@@ -1151,3 +1151,219 @@ In the second pattern the first two classes have the same full colength, yet pai
 The script #text(font: "DejaVu Sans Mono", size: 9pt)[four_heights.py] evaluates the rules, returns every projected colength and forms the inverse polynomial. Its companion #text(font: "DejaVu Sans Mono", size: 9pt)[check_four_heights.py] checks the affine cubic identities symbolically and counts roots by exact arithmetic for $125$ height quadruples. It also checks parameter reversal on $3000$ classes from ordered gap exponents between one and ten.
 
 For a separate test the script constructs $204$ rational families from the slopes of the three other critical points seen from a fourth. It computes the gradient, Jacobian and the entire colength table from coordinates. These checks use no numerical tolerance. The existence and classification for general analytic germs use the proofs on pages 51–59.
+
+#pagebreak()
+#tag[63   /   MINIMUM MODEL SIZE]
+= How many variances does a singularity need?
+Ten entries on page 22 control the entire cubic jet. The inverse problem of page 50 only needs control up to analytic changes of coordinates. That distinction changes the minimum. We allow linear spaces of diagonal covariance matrices, strictly positive samples and an interior critical point. Count the number $n$ of diagonal entries. Remove nonsingular squares and allow positive rescaling and an additive parameter function, as on page 17.
+
+#band[*Size theorem.* In the table, $D_m^sigma$ denotes the real residual form $x y^2+sigma x^(m-1)$ with $sigma=plus.minus 1$. The numbers are sharp for a local realization and also for realizing arbitrary analytic unfoldings of the indicated forms.]
+
+#table(columns: (57%, 14%, 29%), stroke: none, inset: 6pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Required forms], [Least $n$], [Central location],
+ [$D_4^-$], [4], [fixed],
+ [$D_4^+$], [5], [fixed],
+ [Both $D_4$ forms in one model], [5], [may change],
+ [Both $D_4$ forms in one model], [6], [same point],
+ [$D_5^+$], [5], [fixed],
+ [$D_5^-$], [6], [fixed],
+ [Either $D_6$ form or both in one model], [6], [may change])
+
+For a single form, a fixed center can always be taken at the identity by diagonal division, with real coefficients permitted. The joint constructions below use rational models. In fact *one* rational model of size six realizes all six forms, at different centers as needed. All constructions add just the positive scale square.
+
+The small lower bounds use the geometry of the sample moments. The last two use a sharp quartic inequality with an exact finite computation in its proof. Pages 68–72 give the reduction, certificate and exceptional cases. Page 73 gives two gradient families with the same integral order and the same ordered determinant signs for which the minimum sizes are five and six.
+
+#pagebreak()
+#tag[64   /   MOMENTS AT A CENTER]
+= A quadrature identity forced by corank
+Divide variances and samples componentwise by the variances at the critical point. This changes the objective by a constant. The transformed linear space contains the all-ones vector. Split off this scale as on page 18, choosing the shape columns to have sum zero. Their rows $v_i$ span the shape space affinely. Write $l_i=v_i dot x$, $M$ for averaging over the nodes with their multiplicities, and $w_i$ for normalized weights, so the transformed samples equal $n w_i$ at the central scale one.
+
+Consider a three-dimensional model with two shape coordinates and zero shape Hessian. Put $lambda_i=2w_i-1/n$ and $L(p)=sum_i lambda_i p(v_i)$. Expansion of the profile at a critical point gives
+#band[$ L(p)=p(0) quad (deg p<=2), quad lambda_i> -1/n. $
+Conversely this identity and the strict bound give such a positive critical sample. With $l$ the column of linear forms, the cubic and quartic parts of the profile are
+$ F_3=-(M(l^3)+3L(l^3))/6, quad
+ F_4=M(l^4)/4+L(l^4)/2-M(l^2)^2/8. $]
+Here $M$ and $L$ act in the node argument. Indeed the linear moment vanishes, the weighted second moment equals half the uniform one, and the logarithm subtracts half the square of the quadratic term at degree four.
+
+== Why this covers the lower bounds
+For $n<=5$, a model of dimension greater than three is either the full space with nonsingular Hessian or a hyperplane. At a hyperplane center the Hessian before restriction is diagonal with entries $2s_i-1$ for the transformed samples $s_i$. A normal is proportional to $bold(1)-s$ unless this vanishes, which gives a positive Hessian. If the diagonal matrix is invertible, restriction has nullity at most one.
+
+Otherwise each zero position has the same nonzero normal component. A kernel vector of the restriction must therefore lie in the diagonal kernel and sum to zero there. Corank two forces exactly three zero entries. On this two-plane the cubic is a nonzero multiple of the sum of three cubes with sum of arguments zero, hence splits into three distinct real lines. Only $D_4^-$ from the table is possible. Dimension below three cannot give two residual variables after the scale square.
+
+#pagebreak()
+#tag[65   /   QUADRATIC INTERPOLATION]
+= Why a fixed center costs more
+Combine equal nodes, retaining their multiplicities for $M$ and aggregating the weights of $L$. At most five distinct nodes are under consideration. No four are collinear. Otherwise a linear function vanishing on their line and equal to one on the fifth has uniform mean $1/5$, hence that value at zero. It agrees with its square on all nodes but not at zero, contradicting page 64.
+
+Each remaining node can be separated from the others by a polynomial of degree at most two. Pair the other points into at most two groups whose joining lines miss the chosen node. This is possible since at most two of the others are on any line through that node. For singletons choose a line missing the node. Multiply the line equations. Hence $L$ is unique at a fixed center, and so is the cubic.
+
+== At most four entries
+If zero were absent from the support, the same separation would work for zero and the at most four nodes, contradicting the evaluation identity. Indeed three nodes on a line through zero force the last one onto it by the zero mean. A centered spanning triangle cannot have a vertex at zero. Thus when $n=4$ the nodes must be zero and a triangle with sum zero. The weights of $L$ are concentrated at zero. The cubic is a nonzero multiple of the product of the three nonzero linear forms, all distinct up to scale. For $n<=3$ no such configuration exists.
+
+This proves the lower bounds for $D_4$. The cubic type is invariant under analytic changes of coordinates, since the Hessian vanishes in the residual variables. For a fixed center with at most five entries, varying positive samples cannot switch between the two types.
+
+== Attaining four
+Use zero and the nodes $(1,0),(0,1),(-1,-1)$ with $L$ concentrated at zero. Set $w_i=(lambda_i+1/4)/2$. The weight directions give both linear forms and the sum of the three squared forms in the central critical algebra. Indeed the direction increasing all three triangle weights equally against the zero node has vanishing linear term. The quadratic is independent of the derivatives of $x y(x+y)$, as coefficient comparison shows. Thus weight directions and constants span the algebra. The lifting argument on page 21 realizes every analytic unfolding of $D_4^-$.
+
+#pagebreak()
+#tag[66   /   TWO FAMILIES OF MODELS]
+= A line of nodes and a reflected pair
+Use $n-2$ line nodes $(a_i,0)$ and a pair $(c,plus.minus 1)$, where $2c=-sum a_i$. The five-entry model uses $(-1,0,2)$ on the line and the six-entry model uses $(-2,-1,1,3)$. Vary the central variances as $1+u a_i$ and $1+u c$ on the pair. After the division on page 64, replace each first coordinate $z$ by $z/(1+u z)$ and subtract the mean of the resulting list. Denote the new line coordinates by $b_i$ and the repeated first coordinate by $p$. Rescale the second column to restore $plus.minus 1$.
+
+Use $L$ supported on the line, determined by
+$ sum_i lambda_i b_i^j=cases(1 & quad j=0, 0 & quad j=1,2,
+ -M(z^3)/3 & quad j=3 " for six entries only".) $
+Here $M(z^j)$ averages the new first coordinates. These are square Vandermonde systems. Set $w_i=(1/n+lambda_i)/2$, taking $lambda=0$ off the line. The original data are $n w_i$ times the chosen central variances.
+
+The profile is even in $y$. Its cubic is $A x^3+B x y^2$, where
+$ A=-M(z^3)/6-L(z^3)/2, quad B=-p/n. $
+The fourth and fifth coefficients along $y=0$ when $A=0$ are
+$ C=M(z^4)/4+L(z^4)/2-M(z^2)^2/8,  E=-3M(z^5)/10-L(z^5)/2+M(z^2)M(z^3)/6. $
+
+== Identifying the higher types
+Write the profile as $f(x,z)$ with $z=y^2$. When $B != 0$ and the axis order is $d>=3$, $f$ has nondegenerate quadratic part $B x z+gamma z^2$. Its zero set has a branch $x=phi(z)$ by the analytic Morse lemma. In $X=x-phi(z)$ it factors as
+$ X(f(X,0)/X+z V(X,z)), quad V(0,0)=B. $
+A univariate change normalizes the first term of the product to a signed $d$th power. A real unit rescaling of $y$ then normalizes the mixed term, reflecting $X$ if needed. This gives $D_(d+1)$ with the sign of $C$ for $d=4$ and the sign of $B E$ for $d=5$.
+
+#pagebreak()
+#tag[67   /   EXACT CENTRAL SAMPLES]
+= A single six-entry realization
+All signs and simple zeros in this table can be checked by clearing the rational functions on page 66 and counting roots of the numerators and denominators by Sturm sequences. The script #text(font: "DejaVu Sans Mono", size: 9pt)[minimal_models.py] does this over $QQ$, including strict positivity of every variance and weight. Throughout these intervals $B>0$.
+
+#table(columns: (15%, 30%, 55%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [$n$], [Interval of $u$], [Coefficient tests],
+ [5], [$[0,1/3]$], [$A(0)<0<A(1/3)$. One simple zero in $(1/8,1/6)$, with $C>0$ there.],
+ [6], [$[-1/36,0]$], [$A=0$. One simple zero of $C$ with $E<0$. At the endpoints $C$ is positive then negative.],
+ [6], [$[7/36,21/100]$], [$A=0$. One simple zero of $C$ with $E>0$.])
+
+For $n=5$, at $u=0$ take $lambda=(0,1,0,0,0)$ and at $u=1/3$ take $(1/9,1,-1/9,0,0)$. These realize both cubic types in one model. For $n=6$ at the identity the four line coefficients are
+$ (-47/360,119/192,169/288,-73/960), quad C=-259/1152. $
+Changing the third moment of $L$ by $plus.minus 1/100$ while preserving the first three equations keeps every sample positive and gives both cubic types at the same center.
+
+== Why these samples lift all unfoldings
+For axis order $d$ the central critical algebra has basis $1,x,dots,x^(d-1),y$. Indeed the first derivative gives $y^2$ equal to a unit times $x^(d-1)$, and the second then gives $x y=0$, hence $x^d=0$. The normal form verifies the length.
+
+Line-weight directions supply the powers through $x^(n-3)$ up to the available degree by the Vandermonde matrix, using the reciprocal series on page 18. The common denominator $S_w$ is a unit and the off-line difference supplies $y$. For $d=n-1$ one final power is needed. Vary $u$ along the displayed samples. The derivative of the profile modulo the gradient and constants is a nonzero multiple of $x^(d-1)$ by the simple zero of $A$ or $C$. All mixed terms vanish in this quotient. Motion of the coordinate chart contributes only derivatives, so this class is supplied by the sample directions. Apply page 21.
+
+#pagebreak()
+#tag[68   /   THE QUARTIC OBSTRUCTION]
+= A sign imposed by five variances
+Use the two-dimensional shape chart on page 64 with $n=5$. For a nonzero shape direction let $Z$ be the vector of the five corresponding linear evaluations. Assume it is a singular direction of the homogeneous cubic $F_3$. This means $(M+3L)(Z^2 W)=0$ for every linear evaluation $W$.
+
+#band[*Quartic inequality.* At such a direction the fourth coefficient satisfies
+$ F_4 (Z) >= M(Z^2)^2/64>0. $
+The constant is sharp. This includes repeated nodes and singular conics. The proof for a smooth conic uses the exact calculation on page 70.]
+
+Here $F_4 (Z)$ abbreviates evaluation on the specified direction. The sign at a singular cubic direction is invariant under analytic changes in minimal coordinates. A quadratic change can only add the derivative of the cubic applied to its quadratic correction, which vanishes in that direction. Therefore neither the negative fourth power of $D_5^-$ nor the vanishing fourth power of $D_6$ is possible. Together with pages 64–67 this proves the size theorem once the inequality is established.
+
+== Reduction to a conic
+If a node is zero, $L$ is evaluation at that node by uniqueness on page 65. The inequality follows from $M(Z^4)>=M(Z^2)^2$. If zero is absent, at least five distinct nodes are needed. Indeed with at most four distinct nodes the separation argument for zero works unless a line through zero contains three distinct nodes. That would leave only one distinct node off the line, impossible by centering even with repetitions.
+
+The five independent quadratic evaluations leave a unique conic through the five nodes. It also passes through zero by the identity for $L$. Its quadratic part is indefinite since its uniform mean is zero and the nodes span the plane. After a real linear change its equation is $X Y+a X+b Y=0$. For $a b != 0$, scale coordinates to give $X Y=-X-Y$. Otherwise there are two lines, treated on page 72.
+
+In the smooth case write the five points as $(X_i,Y_i)=(x_i-1,1/x_i-1)$, so $sum x_i=sum 1/x_i=5$. They are distinct, with no $x_i=0$ or $1$.
+
+#pagebreak()
+#tag[69   /   THE SMOOTH CONIC]
+= Elimination to two real parameters
+Write $s=M(X^2)$, $t=M(Y^2)$ and $r=product_i x_i$. In this calculation $t$ denotes a moment. The monic polynomial of the five numbers is
+$ P(x)=x^5-5x^4+(10-5s/2)x^3-r(10-5t/2)x^2+5r x-r. $
+Let a prime on a moment exchange $s,t$ and replace $r$ by $1/r$. Newton identities give
+$ T=M(X^3)=-3(r t-4r-3s+4)/2,  U=M(X^4)=-(8r t-24r-5s^2-12s+24)/2. $
+Compute the signed functional on a Laurent polynomial $f(x)$ by reducing $x^2 f$ modulo $P$ and evaluating at one, using the inverse of $x$ modulo $P$ for negative powers. Indeed dividing the remainder by $x^2$ gives powers from $-2$ through two, covered by page 64. In particular $J=L(X^3)=-P(1)$ and $L(X^4)=2J$.
+
+Since $X Y=-X-Y$, neither axis is a singular direction. Set $Z=X+l Y$, $l != 0$. The two cubic derivative equations are
+$ T+3J-2l s-l^2 t=0, quad
+ l^2(T'+3J')-s-2l t=0. $
+These are linear in $s,t$. Define
+$ Delta=3l^4+8l^3 r-22l^2 r+8l r+3r^2,  S=-8l(r-1)(l^3-3l r+2r), quad
+ V=8(r-1)(2l^3-3l^2+r). $
+Then $Delta s=S$, $Delta t=V$. Page 71 treats $Delta=0$.
+
+== The fourth-order test
+Put $m=M(Z^4)$, $b=L(Z^4)$ and $w=M(Z^2)=s+l^2 t$. The conic equation gives
+$ m=U+4l(s-T)+6l^2(s+t)+4l^3(t-T')+l^4 U',  b=2(1-2l)J+2l^3(l-2)J'. $
+By page 64 the required assertion is $16m+32b-9w^2>=0$. The remaining restriction is that $P$ have five distinct real roots. No sample positivity is needed in this step.
+
+#pagebreak()
+#tag[70   /   EXACT SIGN CERTIFICATE]
+= Ruling out a negative coefficient
+Substitute $s=S/Delta$, $t=V/Delta$. Define the polynomials
+$ Q=2Delta P, quad N=r Delta^2(16m+32b-9w^2). $
+Where $r Delta != 0$ a counterexample requires $N/r<0$ and five distinct real roots of $Q$ in $x$. These are open conditions in $(l,r)$. We give a computer-assisted proof with exact rational arithmetic. The complete calculation is #text(font: "DejaVu Sans Mono", size: 9pt)[quartic_obstruction.py].
+
+== Projection
+Factor $r(r-1)Delta N "disc"_x Q$ over the rationals, removing multiplicities. The degrees in $(r,l)$ of the six factors are
+$ (1,0), (1,0), (2,4), (2,4), (5,12), (10,20). $
+Project to the $l$-axis by taking the leading coefficients, discriminants and pairwise resultants in $r$. Include $l(l-1)(l+1)$. The distinct irreducible univariate factors have degrees one seven times, two five times, four once, twelve twice and twenty-two once. There are twenty-five distinct real roots.
+
+Over each complementary interval the real roots in $r$ of the six factors are simple, continuous and disjoint, with fixed order. Leading coefficients do not vanish. Thus the open strips between these graphs are connected. The sign of $N/r$ and the real root count of $Q$ are constant on each strip. A strict counterexample must meet one of the strips since the omitted algebraic sets have empty interior.
+
+#band[*Exact calculation.* Take a rational point between consecutive isolating intervals, also sampling the two unbounded ends. Repeat in $r$ over each chosen $l$. Among $352$ resulting points, $74$ have five real roots and $100$ have negative target. The intersection is empty.]
+
+The script checks the disjoint root enclosures by sign changes and independent Sturm counts on the projection and its fibers. The specialized quintic is tested by exact root counting. This proves the smooth-chart assertion for $Delta != 0$. The projection argument is the open-cell form of cylindrical algebraic decomposition. See [I] for background.
+
+#pagebreak()
+#tag[71   /   THE SINGULAR CHART AND EQUALITY]
+= Completing the smooth-conic argument
+Suppose $Delta=0$. Since $S=V=0$ and $l r != 0$, the case $r != 1$ would force
+$ r=3l^2-2l^3, quad 0=l^3-3l r+2r=6l^2(l-1)^2, $
+which is impossible. With $r=1$ the denominator factors as
+$ Delta=(l-1)^2 (3l^2+14l+3). $
+At $l=1$ the equations give $s=t$, hence $P(1)=0$, already treated. At either other root keep $t>0$ fixed. The equation $t Delta=V$ can be solved for $l$ analytically near $r=1$ because $partial_l Delta != 0$ and $partial_l V=0$ there. On this path $V != 0$ for nearby $r != 1$, since $2l^3-3l^2+1=(l-1)^2(2l+1) != 0$ at the chosen root.
+
+Recover $s$ from the first cubic equation, whose coefficient of $s$ is $12-2l != 0$. It tends to the original value. For $r != 1$ this is the unique solution on page 69. Having five distinct real roots persists along this small deformation. The inequality therefore extends by continuity.
+
+== Positive data attaining the constant
+Take $l=r=-1$ and $s=t=24/11$. The nodes in hyperbola coordinates are $-1$ and the two reciprocal pairs with sums
+$ a=3-sqrt(5/11), quad b=3+sqrt(5/11). $
+Both sums exceed two. The polynomial is $(x+1)(x^2-a x+1)(x^2-b x+1)$. Give the point $-1$ coefficient $1/45$ in $L$. Give each node of the first pair coefficient $(11+2sqrt(55))/45$ and each of the other pair $(11-2sqrt(55))/45$. All coefficients exceed $-1/5$, and the identities of page 64 follow by substitution and reciprocal symmetry.
+
+The direction $X-Y$ is singular for the cubic. Substitution on page 69 gives $16m+32b-9w^2=0$ with $b$ here denoting the fourth signed moment. Thus the constant is attained with positive samples. The cubic in this example has a triple linear factor. Sharpness concerns the inequality for singular directions.
+
+#pagebreak()
+#tag[72   /   TWO LINES]
+= The reducible conic
+If both lines pass through zero, centering gives two opposite nodes on one axis and three on the other. The two opposite signed coefficients vanish by the first two moments on that axis. On the other axis write $q$ for the product of its three coordinates. Their sum is zero and interpolation gives signed third moment $q$, so the cubic is a nonzero pure cube. Its singular direction is the first axis. There $L(Z^4)=0$ and the assertion follows from the uniform moment inequality.
+
+Otherwise take the lines to be $Y=0$ and $X=1$. There are two or three off-axis points, by centering and page 65. With two, their second coordinates can be scaled to $plus.minus 1$, and their signed coefficients vanish. The three axis coordinates sum to $-2$. Write $z$ for their product and $p$ for their pair sum. Their signed moments are interpolation at zero. The mixed term of the cubic is nonzero and proportional to $x y^2$, with no $x^2 y$ or $y^3$. A singular direction forces its pure $x^3$ term to vanish, giving $p=1-3z$. On that axis
+$ F_4=(18z^2+4z+3)/25, quad M(X^2)=(4+6z)/5. $
+In fact $8F_4>M(X^2)^2$ since $108z^2-16z+8>0$.
+
+== Three off the axis
+The two axis coordinates sum to $-3$, with product $p$. The total signed coefficient off the axis is $h=p/(4+p)$ by interpolation on the three first coordinates. Write $q$ for the product of the three second coordinates and $t=M(Y^2)$. Up to the factor $-1/6$ the cubic is
+$ 24(p-1)x^3/5+3t x y^2+(3/5+3h)q y^3. $
+For $p=1$ the singular direction gives $8F_4/M(X^2)^2=2$. Otherwise rescale $Y$ to make the singular direction $Z=X+Y$. Then $t=24(1-p)/5$ and $(3/5+3h)q=-2t$. Distinct second coordinates require
+$ 4(5t/2)^3-27q^2=frac(-1728p(p-1)^2(36p^2+13p-24),(3p+2)^2)>0. $
+Under this condition and $p<1$, the expression
+$ 8F_4/M(Z^2)^2 - 1/8 =
+ frac(3(4279p^3-5682p^2-348p+2376),8(3p+2)(13p-18)^2) $
+is positive by the univariate sign check in the same script. This exhausts the conics. #h(1fr) □
+
+#pagebreak()
+#tag[73   /   WHAT THE ORDER CANNOT DECIDE]
+= Identical actions, different minimum sizes
+Choose a polynomial $U_t$ with $U_t(0)=0$ and
+$ U'_t (x)=4(x-t^2)(x-2t^2)(x-4t^2). $
+Consider the two residual families
+$ plus.minus F, quad F=x y^2+U_t(x)+t^6 y. $
+They have exactly the same gradient ideal and the same Hessian determinants on it. The central forms are $D_5^+$ and $D_5^-$, since one can reflect $x$ in the second. Pages 63–72 show that their minimum numbers of variances are five and six, respectively.
+
+== Real sheets and values
+Substitute $(x,y)=(t^2 X,t^3 Y)$ and divide $F$ by $t^8$. The result is $X Y^2+U_1 (X)+t Y$. At zero the critical directions and Hessian determinants of this scaled function are
+
+#table(columns: (36%, 33%, 31%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Direction], [Determinant], [Value],
+ [$(1,0)$], [24], [$-37/3$],
+ [$(2,0)$], [$-32$], [$-32/3$],
+ [$(4,0)$], [192], [$-64/3$],
+ [$(0,plus.minus 4sqrt(2))$], [$-128$], [0])
+
+All points lift analytically and exhaust the local algebra of length five. The last two values separate to first order in the scaled function, with derivatives $plus.minus 4sqrt(2)$. For $t>0$ the first and third points are minima for $F$ and maxima for $-F$. The other three are saddles for both. All five original Hessian orders are six. The evaluation basis $1,x,y,x^2,x^3$ has independent leading rows with orders $0,2,3,4,6$. This gives full colength fifteen.
+
+#band[Even the full integral action and all the determinant signs miss this statistical distinction. The signed height mark distinguishes the potentials. The minimum-size obstruction uses the quartic term of the likelihood and the sample moment equations.]
+
+[I] C. W. Brown, #link("https://www.algebra.uni-linz.ac.at/people/mkauers/risc-stuff/issac2013usb/papers/p133-brownA.pdf#page=1")[*Constructing a single open cell in a cylindrical algebraic decomposition*]. The two-variable projection test on page 70 is included in full in the accompanying script.

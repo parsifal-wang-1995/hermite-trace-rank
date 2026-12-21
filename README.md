@@ -32,6 +32,12 @@ The [same-height example](applications/statistics/indices.pdf#page=47) explains 
 
 [One fixed ten-variance model](applications/statistics/indices.pdf#page=60) realizes all these local classes. The three can even have the same entire order of stationary heights as well as the same scalar tables. The [calculator](invariants/lab/four_heights.py) implements the inverse and the [examples](applications/statistics/indices.pdf#page=62) show how it distinguishes ramification of the potential from ramification of its points.
 
+### How many variances are needed?
+
+[Sharp model sizes](applications/statistics/indices.pdf#page=63) separate control up to analytic coordinate changes from control of every jet coefficient. One rational model with **five variances** realizes the three four-value classes if the center may move. Six are necessary and sufficient to include both real cubic types at the same center. One [six-entry model](applications/statistics/indices.pdf#page=66) also realizes both real forms of $D_5$ and $D_6$ with their analytic unfoldings.
+
+The [five-entry quartic obstruction](applications/statistics/indices.pdf#page=68) has a [computer-assisted proof](invariants/lab/quartic_obstruction.py) by exact open-cell decomposition and Sturm counts. It separates the [two signs of a five-sheet potential](applications/statistics/indices.pdf#page=73). They have the same integral critical action and identical determinant signs, but require five and six variances respectively.
+
 ## From heights to Morse indices
 
 The [relative differential kernel](foundation/evaluation.pdf#page=40) gives all value vectors of functions stationary on a specified complete intersection. A [determinant test](foundation/evaluation.pdf#page=44) selects precisely the functions with that gradient ideal. Smith reduction then gives a symmetric form on each exponent block and recovers every labelled real Morse index.
@@ -77,6 +83,8 @@ python3 -B invariants/lab/covariance_jets.py
 python3 -B invariants/lab/marked_critical.py
 python3 -B invariants/lab/four_heights.py
 python3 -B invariants/lab/check_four_heights.py
+python3 -B invariants/lab/minimal_models.py
+python3 -B invariants/lab/quartic_obstruction.py
 python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
 python3 -B invariants/lab/quartic_design.py
