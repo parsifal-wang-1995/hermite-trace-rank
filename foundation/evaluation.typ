@@ -331,7 +331,7 @@ For a simple fold $u^2=t$, the two roots differ by order $1/2$ in residue charac
 == Real critical points
 On a variance hyperplane the symmetric collision for an odd group size has a local ring consisting of sign lines. The base parameter has order one on each line. Truncating the normalization on any collection of these lines identifies its Smith counts with the homogeneous Hilbert function of the corresponding directions.
 
-On four lines the colength is three or four. The second case detects a rectangle. The statistics chapter uses only four-sets containing the marked symmetric sheet to infer the distances in a folded cube. The Hessian then gives the two Morse indices on each sheet. Neither the mark nor the choice of real side is supplied by the valuations.
+On four lines the colength is three or four. The second case detects a rectangle. The statistics chapter uses only four-sets containing the marked symmetric sheet to infer the distances in a folded cube. The Hessian then gives the two Morse indices on each sheet. For odd group size the valuations supply neither the mark nor the real side. For even group size ramification identifies the mark, as shown in the statistics chapter.
 
 == Repeating entire branches
 Repeating a column leaves its span unchanged. In the action each copy occupies a new coordinate in both sheet legs. Even one primitive column repeated $m$ times has reading $m^(1-a)$ by the identity wire rule. Thus the choice of allowed measurements matters. The branch filtration study uses repeated observations with the same multiplicity on all sheets of one branch to recover a multibranch Hilbert function. It needs the grouping and the branch indices as additional inputs.
@@ -467,6 +467,9 @@ Fix one side and split with a positive real parameter, allowing conjugate sheets
 In this residue space take the leading coefficients at order $-1/L$ of vectors in the centered lattice of order at least $-1/L$. Their complex dimension is the number of negative Smith orders by page 21. The space is conjugation stable, hence has a real form of that dimension. It is totally isotropic for the residue pairing since pairings of lattice vectors are integral. Thus each inertia count is at least $(N-m_0)/2$. This proves the bound and parity. On an unramified real section the determinant changes sign exactly for odd vanishing order, proving the last assertion. #h(1fr) □
 
 *Limit.* The objectives $x^3/3-t^2 x plus.minus (y^3/3-t^2 y)$ have the same four labelled critical sections and the same Jacobian orders. On $(t,t)$ the first index goes from two to zero, while the second stays one. Even the entire valuation table misses these signs.
+
+== What the integral tensor contributes
+If the real order is local with real residue field and split over $RR((t))$, Theorem A recovers it up to permutation. Choose any generator of its trace dual in the generic algebra. It differs from $1/J$ by a unit of the order. All coordinates of that unit have the same nonzero residue, so its sign is common near zero. The generator therefore determines the index parities up to simultaneous reversal, and the absolute alternating count exactly. Pages 14–15 of the statistics chapter exhibit two paths in one covariance model where scalar readings lose even that absolute count.
 
 
 #pagebreak()

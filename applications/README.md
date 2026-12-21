@@ -4,7 +4,25 @@
 
 ## 1. Real critical points and statistical models
 
-Read [Morse indices from four branches](statistics/indices.pdf) first. The score equations supply the finite algebra. Its evaluation order detects rectangles among colliding branches. An identified symmetric branch and a real side turn the recovered distances into Morse indices. The proof covers odd group size. [Source](statistics/indices.typ) · [Exact tests](../invariants/lab/anchored_indices.py)
+**[Morse indices from four branches](statistics/indices.pdf)** · [Source](statistics/indices.typ)
+
+The score equations supply a finite algebra. The first variation of its evaluation action gives projected colengths. For a symmetric variance hyperplane collision these detect rectangles among sign directions. Folded Hamming distance then determines the inertia on each real side.
+
+| Question | Result |
+| --- | --- |
+| [Odd group size, pp. 3–5](statistics/indices.pdf#page=3) | Four-sheet sets through the symmetric branch suffice. An external mark is necessary. |
+| [Even group size, pp. 6–10](statistics/indices.pdf#page=6) | Pair and triple data identify the ramified lifts. Four-sheet data identify the symmetric branch and recover all labelled restrictions without a mark. |
+| [Discriminant and Morse theory, pp. 11–13](statistics/indices.pdf#page=11) | The Hessian-centered second variation recovers the normalization defect in this family. The real signature bound is sharp for both parities. |
+| [Two positive sample paths, pp. 14–15](statistics/indices.pdf#page=14) | In one product model the local scalar hierarchies agree but the absolute alternating counts are 2 and 0. The affine relations in the integral tensors recover the distinction. |
+
+The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
+
+| First group size | Local sheets | Discriminant valuation | Centered second variation at the midpoint | Alternating Morse count |
+| ---: | ---: | ---: | ---: | ---: |
+| 3 | 4 | 8 | 4 | −2 |
+| 4 | 11 | 27 | 12 | −3 |
+| 5 | 16 | 64 | 32 | 6 |
+| 6 | 42 | 170 | 80 | 10 |
 
 The underlying statistical arguments form three parts of a single story.
 
@@ -22,4 +40,6 @@ The underlying statistical arguments form three parts of a single story.
 
 ## Reproduction
 
-From the repository root run `python3 -B invariants/lab/anchored_indices.py` with SymPy 1.14.0. Rebuild the application with `typst compile applications/statistics/indices.typ` using Typst 0.15.2.
+Use the [root build instructions](../README.md#reproduce-the-current-papers). The [odd decoder](../invariants/lab/anchored_indices.py), [even decoder and centered Smith orders](../invariants/lab/centered_collision.py) and [two-path calculation](../invariants/lab/morse_separation.py) use exact arithmetic. For the slower 64- and 163-sheet tests, run `python3 -B invariants/lab/centered_collision.py --extended`.
+
+The scripts check finite cases. The real critical curve and recovery arguments in the chapter are written proofs. The [Lean development](../invariants/lean/DegreeInvariants/CubeRecovery.lean) covers a related combinatorial inverse for projective signs.

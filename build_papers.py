@@ -5,7 +5,7 @@ import pymupdf
 import typst
 
 ROOT = Path(__file__).resolve().parent
-PAPERS = {"foundation/evaluation": 26, "applications/statistics/indices": 6}
+PAPERS = {"foundation/evaluation": 26, "applications/statistics/indices": 16}
 
 
 def build(stem, pages):
