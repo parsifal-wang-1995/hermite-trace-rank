@@ -1,0 +1,65 @@
+# Evaluation actions on finite fibers
+
+*Foundational chapter · Research draft*
+
+## 1. Why an action appears
+
+Start with a one-parameter family of polynomial systems. Select the admissible locus and a finite flat model over a discrete valuation ring $O$ with fraction field $K$. Assume its generic algebra is split and reduced, or pass to a finite splitting extension and track the valuation normalization. Write $A$ for the finite free algebra and $E$ for its geometric generic sheets. All statements below use the split base, with uniformizer of value one.
+
+The regular representation sends a function to multiplication by that function. On the generic fiber the primitive idempotents give canonical eigenlines. The eigenvalue on sheet $i$ is evaluation at $i$. Integral elements have integral eigenvalues since $O$ is integrally closed. Thus the normalization $B=O^E$ carries the action
+
+$$
+A\otimes_O B\longrightarrow B,\qquad (f,b)\longmapsto (f(i)b_i)_{i\in E}.
+$$
+
+Choose generators $f_j$ of $A$ as a module and put $V_{ji}=f_j(i)$. In coordinates the structure tensor is
+
+$$
+C(V)=\sum_{i\in E} V_{\bullet i}\otimes e_i^*\otimes e_i .
+$$
+
+This explains the repeated label. It records the input and output of multiplication on the same eigenline. The first leg keeps the functions that extend across the special fiber. Passing immediately to the split generic algebra would discard that extension problem.
+
+## 2. The intrinsic question
+
+For $S\subseteq E$ let $A_S$ be the image in $O^S$. How far are integral functions from independently interpolating values on those sheets? Define
+
+$$
+\delta(S)=\operatorname{length}_O(O^S/A_S)
+=\min_{|I|=|S|}v(\det V_{I,S}).
+$$
+
+The equality is Smith reduction. The empty value is zero. Changing module generators gives integral linear maps in both directions, so both the lattice and the placed value are unchanged. Relabelling permutes the subset coordinates. Changing the order changes the question.
+
+**Example.** Take $A=O[x]/(x(x-t^m))$ over $O=k[[t]]$ with $m>0$. Its image consists of pairs congruent modulo $t^m$. Every member of this family has degree two and special fiber $k[x]/(x^2)$. The two-sheet colength is $m$. Normalization gives colength zero. The invariant detects the rate of collision relative to the chosen model even when both abstract fibers are fixed.
+
+## 3. The comparison theorem
+
+Place the three legs at $0,1/2,1$ and fix one positive scale $s$. Use the local rules of [Simultaneous adelic comparison and arithmetic tensor geometry](https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026). Write $Z(S)$ for the exponential placed value after retaining exactly the sheets in $S$.
+
+**Theorem.** For each size cutoff, the labelled tables of $Z$, of $\delta$, and of the Smith lists of $V_S$ determine each other through that cutoff.
+
+**Tensor input.** Put $w(A)=\exp(-2s\delta(A))$. For $m=|S|>0$ and positive probabilities $b_i$ on $S$, define
+
+$$
+G_j=\max_{A\subseteq S,\ |A|=j}w(A)\prod_{i\in S\setminus A} b_i.
+\qquad Z(S)^2=\inf_b\sum_{j=1}^m G_j/G_{j-1}.
+$$
+
+The second identity is the substantive placement step. Its proof groups tensor powers by multiplicities, applies the transitive action estimate on each group, and optimizes the column weights. See [the transitive estimate, pp. 4–6](../invariants/three-sites.pdf#page=4) and [the reduction, pp. 3–5](../invariants/hierarchy.pdf#page=3).
+
+**Inverse.** Suppose all proper subset weights are known. Write $U$ for the first $m-1$ terms and $D=G_{m-1}$. The last term is $w(S)/D$. Hence
+
+$$
+w(S)=\sup_b D\left(Z(S)^2-U\right).
+$$
+
+Indeed each trial gives a lower bound and a trial within $\epsilon$ of the infimum loses at most $D\epsilon\le\epsilon$. This proves recovery by induction. Finally the first $j$ Smith orders on $S$ sum to the least $\delta(A)$ among its $j$-subsets, by the determinantal ideal formula. Taking $j=m$ recovers the colength.
+
+In the two-sheet example the objective after sorting $b_1\le b_2$ is $1/b_1+e^{-2sm}/b_2$. Its minimum on that interval is at equality. Thus $Z^2=2(1+e^{-2sm})$.
+
+## 4. Where the equivalence ends
+
+The classical coordinates agree with [El Maazouz, equation (5)](https://arxiv.org/pdf/2101.00767#page=6) after transposition. With all labelled restrictions, the comparison identifies three presentations of the same information. It gives no general reconstruction of the original algebra or its real structure.
+
+When only entire branches can be observed, repeating a column preserves its module span and nonzero Smith factors. In the action it adds a separate input and output label. This is where the comparison leads to a different inverse problem. The [branch filtration proof](../invariants/branch-filtrations.pdf) develops that case. The [statistics application](../applications/statistics/indices.pdf) instead asks how few restrictions suffice and which real data must be supplied separately.
