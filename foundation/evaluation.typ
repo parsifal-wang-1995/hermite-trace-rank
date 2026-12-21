@@ -29,8 +29,10 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
  [7], [The comparison], [Inversion at fixed scale and first variation at scale zero recover classical lattice data.],
  [8], [Strict monotonicity], [A uniform inequality for nested lattices makes membership observable.],
  [9], [The first ambiguity], [A family of three-sheet collisions hides affine moduli from every restriction value.],
- [10], [Applications], [Projection, critical points and repeated branches require different extra data.],
- [11], [Scope and sources], [Dependencies, classical results and formal coverage.])
+ [10–12], [Scale variation], [A finite optimization gives the second variation and an analytic germ at zero.],
+ [13–15], [A sharp threshold], [Small restrictions and the full Smith list can agree while second variations differ.],
+ [16–17], [Applications], [The variance model, projection and repeated branches.],
+ [18], [Scope and sources], [Dependencies, classical results and formal coverage.])
 
 The comparison concerns exact values at fixed sites. It is conditional on the local functional rules. The determinant formulas also make sense over a discrete valuation ring independently of existence of such a functional.
 
@@ -190,7 +192,131 @@ Take $x=(0,1,2)$ and $y=(0,1,3)$. Only the first set contains the midpoint of th
 At $a=1/2$, $exp(-2s)=1/2$, both original □d readings are $3(1+1/2+1/4)=21/4$. Appending $t x$ preserves the first. In the second the rows $bold(1),t y,t x$ span $O bold(1)+t O^3$, giving $3(1+1/2+1/2)=6$. For either computation the subset weights depend only on size. Sorting probabilities increasingly gives the objective $sum_j exp(-2s alpha_j)/p_j$, minimized at uniform probabilities by rearrangement and $sum 1/p_j>=n^2$.
 
 #pagebreak()
-#tag[APPLICATIONS   /   10]
+#tag[FINITE OPTIMIZATION   /   10]
+= An exact formula using permutations
+Let $L subset.eq O^E$ be a full lattice, $n=abs(E)$ and $q=exp(-s/a)$. For a permutation $pi$ define the vector $h^pi$ by giving label $i$ the increment $delta(S ∪ {i})-delta(S)$, where $S$ consists of its predecessors. Write $cal(H)$ for the finite set of these vectors. Every vector sums to $D=delta(E)$. For a probability law on $cal(H)$, write $𝔼$ for expectation and $h$ for the random vector.
+
+#band[*Lemma.* The exponential reading on the full set is
+$ Z_s = max_"laws" sum_(i in E) (𝔼 q^(h_i))^a . $
+The same law must be used on all coordinates. This formula involves no limiting optimization over tensor powers.]
+
+*Proof.* For $y_i>0$ put $P_j=max_(abs(S)=j) q^(delta(S)) product_(i in S)y_i$. Then
+$ sum_(j=1)^n P_j/P_(j-1) = max_(h in cal(H)) sum_i y_i q^(h_i). $
+To see this, first take $y_i=q^(r_i)$ for rational $r_i$ and scale columns over an extension. In any prescribed order, triangularize by integral row operations using a least-valuation pivot in each residual column. The pivot valuations are $h_i+r_i$ because the prefix minor of the pivot rows gives the determinant ideal for that prefix. Any subset of diagonal entries gives a triangular minor. Thus the sum of the smallest $j$ pivot valuations is at least the sum of the first $j$ Smith orders, with equality for $j=n$. Convexity of the exponential under majorization gives the upper bound. Choosing a least-valuation entry of the whole residual rectangle at every step gives Smith pivots and equality. Continuity removes rationality.
+
+Take $y_i=p_i^(-(1-a)/a)$ for a positive probability vector $p$. Page 7 expresses $Z_s^(1/a)$ as the infimum of the displayed maximum. For any fixed attainable $x_i=𝔼 q^(h_i)$ the minimum of $x · y$ is $(sum_i x_i^a)^(1/a)$ at $p_i=x_i^a/sum_j x_j^a$, by differentiation and convexity.
+
+Now choose $x$ maximizing $sum_i x_i^a$ on the convex hull. Its gradient supports that hull, and the associated $y$ is proportional to the gradient. Thus this same $x$ maximizes the linear objective at its minimizing $p$. This proves the lemma. #h(1fr) □
+
+#pagebreak()
+#tag[SCALE VARIATION   /   11]
+= Beyond the interpolation colength
+Keep $a$ fixed. For a law in the lemma let $mu=𝔼 h$, $v_i=𝔼 h_i^2$ and $w_i=𝔼 h_i^3$. We use right-hand variations at zero. Write $norm(·)^2$ for the Euclidean squared norm.
+
+#band[*Theorem E.* The reading has expansion
+$ Z_s = n-D s + (s^2)/2 K_a + O(s^3), $
+$ K_a = 1/a max_"laws" (𝔼 norm(h)^2 - (1-a) norm(mu)^2). $
+The maximizing mean $mu$ is unique, even when the law is not.]
+
+*Proof.* Expand $𝔼 exp(-s h_i/a)$ and then its $a$th power at one. The constant and linear terms after summation are common to all laws since $sum_i h_i=D$. The quadratic term is the displayed objective divided by two. The remainder is uniform on the compact simplex because the exponents form a finite set. Taking maxima preserves the bound. Mixing two optimal laws with distinct means would give a strict improvement by strict convexity of squared norm. #h(1fr) □
+
+== A test for a proposed optimum
+Let $M=𝔼 norm(h)^2$. A law is optimal precisely when every $g in cal(H)$ satisfies
+$ norm(g)^2 - M <= 2(1-a) mu · (g-mu). $
+These are the directional derivatives towards point masses, and the objective is concave. For example take the Vandermonde order on $(0,t^2,t)$. Its pair orders are $2,1,1$ and its full colength is 4. The increments are $(0,2,2),(0,3,1),(1,3,0)$ and their swaps in the first two coordinates. At the midpoint the equal mixture of $(0,3,1)$ and $(3,0,1)$ satisfies the test, giving $K_(1/2)=29/2$.
+
+== What happens at third order?
+Among the maximizing laws in Theorem E, minimize
+$ R=sum_i (w_i -3(1-a) mu_i v_i +(1-a)(2-a) mu_i^3). $
+The coefficient of $s^3$ is $-min R/(6a^2)$, with remainder $o(s^3)$. Indeed the Taylor expansion for each law has this cubic term and uniform fourth-order error. Any limit point of optimizing laws as $s$ decreases to zero maximizes the quadratic term. Its quadratic deficit is nonnegative, giving the cubic upper bound. A fixed minimizing law among the quadratic maximizers gives the reverse bound.
+
+#pagebreak()
+#tag[REGULARITY   /   12]
+= Why the expansion is analytic
+The variational formula is a maximum, so differentiating an arbitrarily selected optimizing law could miss changes of optimizer. In fact $Z_s$ admits a real analytic extension across zero from the right. This does not imply analyticity at every positive scale.
+
+*Proof.* The feasible polytope on page 10 is the convex hull of finitely many analytic vectors $c_h (s)=(exp(-s h_i/a))_i$. Its unique maximizing vector for $F(x)=sum_i x_i^a$ tends to $bold(1)$ as $s$ tends to zero. At each positive $s$ write the optimizer as a strictly positive convex combination of affinely independent vertices. One can remove affine dependencies by changing the coefficients until at least one becomes zero. The gradient of $F$ annihilates the span of their differences, since sufficiently small perturbations in this span preserve feasibility.
+
+== Keeping the tangent spaces at zero
+Fix a subset of vertices that occurs along a sequence tending to zero. Choose one as $c_0(s)$ and form the matrix $B(s)$ of differences from it. For nontrivial subsets the matrix has full column rank for all sufficiently small positive $s$, since a nonzero analytic minor cannot have accumulating zeros at zero. The orthogonal projection
+$ P(s)=B(s)(B(s)^("T") B(s))^(-1) B(s)^("T") $
+extends analytically across zero. Its entries are quotients of analytic germs and bounded on the positive side, so any singularity is removable. The limiting matrix is a projection of the same rank by continuity of the trace.
+
+Select independent columns of $P(0)$ and use the corresponding columns of $P(s)$ as a frame $U(s)$. For singleton subsets take the vertex itself as the analytic candidate. Otherwise solve
+$ U(s)^("T") nabla F(c_0(s)+U(s)z)=0. $
+At $(s,z)=(0,0)$ this holds by the chosen sequence and stationarity. The derivative in $z$ is $a(a-1)U(0)^("T")U(0)$, invertible. The analytic implicit function theorem gives a unique nearby analytic candidate. Whenever that subset occurs sufficiently close to zero the optimizing vector is this candidate, since it tends to $bold(1)$ and the frame retains full rank.
+
+There are finitely many subsets. Discard those absent near zero. Any two candidate values either coincide as germs or are strictly ordered on a sufficiently small positive interval. The optimum is continuous by compactness of the fixed probability simplex. It must follow a single analytic germ on this interval. #h(1fr) □
+#pagebreak()
+#tag[GEOMETRIC INTERPRETATION   /   13]
+= The minimum norm behind variation
+Fix distinct points $p_i$ in an affine space over a field $k$. Evaluate polynomials over $k[[t]]$ on the sections $t p_i$. The resulting order is local since the sections have the same center and the row module contains a power of $t$ times the normalization by interpolation. More explicitly, elements with nonzero common residue are units by the characteristic polynomial of multiplication. All other elements lie in the kernel of reduction to that residue.
+
+For $S subset.eq E$ let $H_j (S)$ be the rank of polynomials of degree at most $j$ on those points. The Smith multiplicity of $j$ is $H_j (S)-H_(j-1) (S)$ with $H_(-1)=0$. Indeed, in coefficient degree $j$ the possible evaluations are exactly the span of monomials of degree at most $j$, independently at each degree. Truncate modulo $t^b$ and take differences as in the statistics chapter. Thus
+$ delta(S)=sum_(j>=0) (abs(S)-H_j (S)). $
+
+== The increments have a fixed multiset
+On adding a label to a prefix the rank increment is zero until the least degree admitting a polynomial that separates the new point from its predecessors, then one forever. Thus $h_i$ equals that least degree. Summing rank increments along any permutation gives $H_j (E)$ entries at most $j$. Every permutation therefore has the same multiset of increments as the full Smith list $alpha$.
+
+#band[*Corollary.* Put $P=op("conv") cal(H)$ and let $mu_*$ be its point of minimum Euclidean norm. Then
+$ K_a = (norm(alpha)^2 - (1-a) norm(mu_*)^2)/a. $
+The deficit from the bound $(norm(alpha)^2-(1-a)D^2/n)/a$ is
+$ (1-a)/a norm(mu_* - D/n bold(1))^2. $]
+This follows from Theorem E and the common coordinate sum. The convex hull is the base polytope for the supermodular colength with constraints $x(S)>=delta(S)$ and $x(E)=D$. Indeed $delta$ is supermodular by the rank formula, so each prefix vector satisfies these inequalities. For any linear objective, putting the largest coefficients first attains its minimum by summation by parts. This proves the reverse inclusion by separation. After sign reversal the minimum-norm problem is classical principal partition theory [4].
+
+#pagebreak()
+#tag[SEPARATION AT SMALL SCALE   /   14]
+= Identical small restrictions
+For integers $k>=3$ and $1<=b<=k-1$, put $m=k+b$ and $n=m+1$. Over the rationals use two configurations in dimension $k$.
+
++ $U$ consists of $n$ points $(j,j^2,dots,j^k)$ for $1<=j<=n$.
++ $V$ consists of the $m$ points $(j,j^2,dots,j^(k-1),0)$ for $1<=j<=m$, together with the last coordinate vector. Call the labels of the $m$ points in the hyperplane $F$ and the last label $o$.
+
+#band[*Theorem F.* The cone orders have the same full Smith list, the same first variation, and identical labelled readings on all sets of at most $k$ sheets. Nevertheless
+$ K_a (U)-K_a (V)= (1-a)/a (b-1)^2/(m n). $
+For $b>=2$ the full reading of $U$ exceeds that of $V$ exactly when $0<s<a log b$. The readings agree for every larger scale, including the threshold.]
+
+== Shared data
+Every $k$ points are affinely independent by Vandermonde interpolation and the independent last coordinate in $V$. Both affine ranks are $k+1$. Quadratics interpolate all points of $U$ since their restrictions include every power through $2k>=n-1$. On $F$ they include every power through $2(k-1)>=m-1$, and the last coordinate separates $o$. Thus the full Smith list is zero once, one $k$ times and two $b$ times. On each nonempty subset of size at most $k$ it is zero once and one thereafter. Theorem B applies. On a $(k+1)$-subset of $F$ the two rank tables first differ.
+
+== Second variation
+For $U$ the mean of a uniform random permutation is constant by rank symmetry. For $V$ the last coordinate is separated by degree one, so $h_o<=1$. Every mean has coordinate sum $D=k+2b$ and $D/n>=1$. The minimum-norm mean therefore has $mu_o=1$, with all other entries equal to $(D-1)/m$. It is attained by uniformly ordering $F$ before $o$, since all ranks on $F$ depend only on size. The difference between these squared norms is
+$ 1+(D-1)^2/m - D^2/n = (b-1)^2/(m n). $
+Page 13 gives the claimed gap.
+
+#pagebreak()
+#tag[THE EXACT THRESHOLD   /   15]
+= When the two readings coincide
+Set $q=exp(-s/a)$ and define
+$ u=(1+k q+b q^2)/n, quad f=(1+(k-1)q+b q^2)/m. $
+Every attainable vector $x_i=𝔼 q^(h_i)$ sums to $n u=m f+q$. For $U$ the uniform mean is attainable, hence $Z_s (U)=n u^a$ by strict concavity. For $V$ we have $x_o>=q$. Uniformly ordering $F$ first gives $x_o=q$ and all other entries $f$. Placing $o$ first and ordering $F$ uniformly gives $x_o=1$ and all other entries equal. Mixing these laws achieves every intermediate choice of $x_o$ with equal remaining entries.
+
+#band[$ Z_s (V) = cases(m f^a + q^a & "if " b q > 1, n u^a & "if " b q <= 1.) $]
+Indeed $m(f-q)=(1-q)(1-b q)$. If $f>=q$ the uniform mean is feasible. Otherwise $q>u$ and concavity maximizes the objective at the smallest feasible $x_o$, with equality among the other entries. This proves Theorem F. For $k=3,b=2$ and $a=1/2$ the gap in second variations is $1/30$, yet both readings agree at the often used discount $q=1/2$.
+
+== Minimal size under an independence hypothesis
+For $k>=3$, $k+3$ is the smallest size allowing a difference in full readings among cones with the same Smith list and every subset of size at most $k$ affinely independent. Theorem F with $b=2$ gives existence.
+
+Indeed, for $n<=k+2$ quadratics interpolate. For any target, split the others into two groups of at most $k-1$ points. For each group an affine linear form can vanish on it and be one on the target. Multiply the forms. The common Smith list now fixes the affine rank $r$. If $n<=k$, or if $r$ equals either $n$ or $k$, all affine ranks depend only on size. The remaining case is $n=k+2$, $r=k+1$. There is just one independent affine relation. Its support has size $k+2$ or $k+1$. In the first case ranks depend only on size. In the second, the support is a circuit and the excluded point is independent of its span. This gives precisely the rank pattern of $V$ for $b=1$. Both have the same full reading as the uniform pattern by the formula above.
+#pagebreak()
+#tag[STATISTICAL EXAMPLE   /   16]
+= The full symmetric collision
+The statistics chapter treats a variance hyperplane with two groups of sizes $p$ and $r$. The sample is one on the first group and $T/r$ on the second. At $T_0=2p+p^2/r$, for odd $p>=3$, the completed local score algebra is the ring of the lines through the sign vectors in $p$ coordinates, taken up to reversal. Put $d=p-1$ and $n=2^d$. Each line is unramified over the parameter $T-T_0$.
+
+== The parameter need not be the same on every line
+On each component its line coordinate and $T-T_0$ differ by a unit factor. Truncation in the product of the normalization rings is therefore identical for the two choices of coordinate, at every precision and on every subset. This is the only comparison required for the colengths. Homogeneous degree $j$ on the directions becomes degree at most $j$ on the affine cube by setting the last sign to one.
+
+The squarefree sign characters form a basis over the reals by orthogonality. Those indexed by sets of size at most $j$ span the degree-$j$ space. The Smith order $j$ thus has multiplicity $binom(d,j)$. Independent sign flips act transitively on the labels and preserve every restricted rank. Averaging over permutations in the lemma on page 10 therefore attains the constant vector. The binomial theorem gives
+#band[$ Z_s = n ((1+exp(-s/a))/2)^(a d), $
+$ D=n d/2, quad K_a=n/4 (d^2 + d/a). $]
+
+For $p=5$ the sixteen local sheets give $D=32$ and $K_(1/2)=96$. This is the whole collision at one placement. It is insensitive to the second group size and to the designation of the symmetric sheet. Even knowing the entire curve in $s$ does not identify that sheet.
+
+== From an aggregate to a labelled question
+A marked branch changes the statistical problem. As proved in *Morse indices from four branches*, the four-point colengths through the mark distinguish rectangles. They give folded Hamming distances and hence labelled indices once the real side is chosen. In contrast, the full reading here is forced by the Smith list because the sign directions are transitive. Theorem F shows why the same simplification cannot be expected from a general collision.
+
+#pagebreak()
+#tag[APPLICATIONS   /   17]
 = Three ways to use the comparison
 == Projecting an algebraic curve
 Let $A=O[z] subset.eq B$ be two free orders of the same rank in a generically separable algebra, for example the projected and normalized orders of a curve over a sample line. In this paragraph the letter $B$ refers to the larger order before splitting. For a basis inclusion $P$, their trace matrices satisfy $T_A=P T_B P^("T")$. Therefore
@@ -208,7 +334,7 @@ On four lines the colength is three or four. The second case detects a rectangle
 Repeating a column leaves its span unchanged. In the action each copy occupies a new coordinate in both sheet legs. Even one primitive column repeated $m$ times has reading $m^(1-a)$ by the identity wire rule. Thus the choice of allowed measurements matters. The branch filtration study uses repeated observations with the same multiplicity on all sheets of one branch to recover a multibranch Hilbert function. It needs the grouping and the branch indices as additional inputs.
 
 #pagebreak()
-#tag[DEPENDENCIES   /   11]
+#tag[DEPENDENCIES   /   18]
 = Scope and sources
 #band[*What is intrinsic?* The integral tensor class determines the split order. A scalar hierarchy determines projected colengths. Testing external rows recovers membership relative to fixed coordinates. Each assertion specifies the data supplied to the observer.]
 
@@ -224,5 +350,7 @@ The three-sheet example concerns passive observations with the function leg at t
 
 [3] Earlier drafts in this repository, *Evaluation tensors at three sites*, pp. 3–6, and *The information in three sites*, pp. 2–6. Pages 4–7 consolidate their transitive estimate and restriction comparison in the full lattice setting. The earlier papers contain additional results on contact orders and computation.
 
+[4] S. Fujishige, #link("https://www.kurims.kyoto-u.ac.jp/~fujishig/Preprint010208.pdf#page=15")[*Theory of principal partitions revisited*], on minimum norm bases. Page 10 uses the weighted elimination argument of *Three sites from one principal partition*, Lemma 1, in this repository.
+
 == Evidence
-The Lean source #raw("ActionRecovery.lean") treats the midpoint hierarchy under explicit hypotheses. Theorems A, C and D here are written arguments. The companion script #raw("check_orders.py") checks examples over rational power series. These finite checks do not establish the general statements or priority.
+The Lean source #raw("ActionRecovery.lean") treats the midpoint hierarchy under explicit hypotheses. Theorems A, C, D, E and F here are written arguments. The script #raw("invariants/lab/second_variation.py") checks the examples on pages 11 and 14–16. The companion script #raw("check_orders.py") checks examples over rational power series. Finite checks do not establish the general statements or priority.

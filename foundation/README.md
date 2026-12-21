@@ -8,6 +8,9 @@
 | [B, p. 7](evaluation.pdf#page=7) | Scalar readings on every labelled subset through a size cutoff | The projected colengths and Smith lists through that cutoff |
 | [C, p. 8](evaluation.pdf#page=8) | A full reading before and after a specified row is appended | Membership of that row in the evaluation lattice |
 | [D, p. 9](evaluation.pdf#page=9) | All subset readings including repeated sheets | These still miss affine moduli in a three-sheet family |
+| [E, pp. 10–13](evaluation.pdf#page=10) | A single full reading as the scale varies near zero | Colength at first order and a quadratic optimization over permutations at second order |
+| [F, pp. 14–15](evaluation.pdf#page=14) | The full scale dependence of two families of cones | A sharp separation threshold invisible to their common Smith list |
+| [Symmetric collision, p. 16](evaluation.pdf#page=16) | The local variance model in odd group size | A closed formula from the Hilbert function of the sign cube |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 
@@ -72,3 +75,23 @@ In the two-sheet example the objective after sorting $b_1\le b_2$ is $1/b_1+e^{-
 The classical coordinates agree with [El Maazouz, equation (5)](https://arxiv.org/pdf/2101.00767#page=6) after transposition. With all labelled restrictions, the comparison identifies three presentations of the same information. It gives no general reconstruction of the original algebra or its real structure.
 
 When only entire branches can be observed, repeating a column preserves its module span and nonzero Smith factors. In the action it adds a separate input and output label. This is where the comparison leads to a different inverse problem. The [branch filtration proof](../invariants/branch-filtrations.pdf) develops that case. The [statistics application](../applications/statistics/indices.pdf) instead asks how few restrictions suffice and which real data must be supplied separately.
+
+## 5. What one observation gains from varying scale
+
+Keep the whole sheet set and the interior position $0<a<1$ fixed. The expansion of the exponential reading has the form
+
+$$
+Z_s=n-s\delta(E)+\frac{s^2}{2}K_a+O(s^3).
+$$
+
+On a cone of distinct points, let $\alpha$ be the list of Smith orders. For each permutation assign to every point the least degree of a polynomial separating it from its predecessors. Let $\mu_*$ be the shortest vector in the convex hull of these assignments. The second derivative is
+
+$$
+K_a=\frac{\lVert\alpha\rVert^2-(1-a)\lVert\mu_*\rVert^2}{a}.
+$$
+
+The second term records how evenly interpolation degrees can be distributed among the labels. This is the classical minimum-norm base problem after changing signs. [Theorem E](evaluation.pdf#page=11) gives the more general formula when the multiset of increments can vary.
+
+For every $k\ge3$, two cones on $k+3$ sheets have the same full Smith list and agree on every restriction through size $k$. The difference in their second derivatives is $(1-a)/(a(k+2)(k+3))$. Their full readings agree exactly for $s\ge a\log 2$ among positive scales. This separates what is visible from one whole-set reading from what is available with unrestricted subset access.
+
+[Exact checks](../invariants/lab/second_variation.py) include certificates on both sides of the threshold, symbolic differentiation and the symmetric collision examples.
