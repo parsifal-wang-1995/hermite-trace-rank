@@ -8,6 +8,8 @@ A polynomial family gives a finite algebra near a generic sample. Which features
 
 The [four measurements theorem](foundation/evaluation.pdf#page=73) starts with the **abstract Milnor algebra** of an isolated complex critical germ. Deform a set of equations for this algebra along a generic line. Measure the full evaluation order and the three power orders of a quadratic probe on the original space, its exterior square and its symmetric square. These four first variations recover four classical bifurcation multiplicities. The proof shows why changing the presentation does not affect the answer. A [trace computation](invariants/lab/four_readings.py) works over the original disk without finding any roots.
 
+The four full readings at [one explicit positive scale](foundation/evaluation.pdf#page=84) also suffice, with a uniform error allowance. The [small quotient criterion](foundation/evaluation.pdf#page=85) applies the result to families with fewer parameters than a versal deformation.
+
 For a complex analytic germ with an isolated critical point, let $\mu$ be its Milnor number. The [caustic](foundation/evaluation.pdf#page=54) records a degenerate critical point in a versal deformation. The [Maxwell set](foundation/evaluation.pdf#page=60) records two distinct Morse points of equal value. Their multiplicities can be measured on **one generic gradient line**. The full first variation gives the caustic multiplicity. Adding all pair first variations gives the Maxwell multiplicity.
 
 In $n$ variables the resulting bounds are
@@ -90,6 +92,8 @@ The [design bounds](applications/statistics/indices.pdf#page=41) give optimal gr
 
 For a [fixed pencil](applications/statistics/indices.pdf#page=110) with $m$ distinct slopes the full $2m-3$ collision can split into at most $m$ real points for odd $m$, or $m-1$ for even $m$. Every permitted count is attained locally. At the maximum, the ordered real height gaps determine the normalized group masses, with the mean position in one parity. The [contact inverse](applications/statistics/indices.pdf#page=117) also recovers every evaluation colength involving the nonreal points.
 
+Even when that real count falls, [all four complex multiplicities](applications/statistics/indices.pdf#page=121) in the fixed sample space agree with the versal values. At seven slopes and eleven colliding points the caustic, Maxwell, mixed and pure Stokes multiplicities are $10,45,540,1080$. The [small cases](invariants/lab/pencil_divisors.py) use exact polynomial certificates.
+
 With fewer real points even their exact positions and heights can lose information. In the [seven-slope example](applications/statistics/indices.pdf#page=119) the same three real solutions with the same heights, indices and centered readings allow full colengths 122 and 98. The [test program](invariants/lab/fixed_pencil.py) checks all limiting factors and a positive rational-function sample on each path.
 
 The [pencil inverse](applications/statistics/indices.pdf#page=28) allows the pencil and the sample to vary together. After normalization, one may specify either the complete feasible critical divisor or all consecutive critical height gaps. A prescribed list of gaps near a collision also gives a [test for analytic descent](applications/statistics/indices.pdf#page=36). The [solver](invariants/lab/pencil_solver.py) works numerically on the interior. The paper treats boundary multiplicities.
@@ -135,6 +139,7 @@ python3 -B invariants/lab/stokes_resultants.py
 python3 -B invariants/lab/four_readings.py
 python3 -B invariants/lab/newton_bifurcation.py
 python3 -B invariants/lab/fixed_pencil.py
+python3 -B invariants/lab/pencil_divisors.py --eliminate
 python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
 python3 -B invariants/lab/quartic_design.py

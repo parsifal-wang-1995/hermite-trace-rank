@@ -33,6 +33,8 @@
 | [Z, pp. 68–72](evaluation.pdf#page=68) | The derivative exponents of a Pham germ | All four bifurcation multiplicities, including pure Stokes relations in arbitrary dimension and parity |
 | [Four measurements, pp. 73–79](evaluation.pdf#page=73) | An abstract Milnor algebra, a generic deformation of its equations and a quadratic probe | Four intrinsic full first variations equivalent at fixed length to the four multiplicities |
 | [Newton diagrams, pp. 80–83](evaluation.pdf#page=80) | The exponent vectors of a Newton polyhedron | A symbolic rank formula for generic coefficients and a closed formula for the homogeneous simplex |
+| [One scale, p. 84](evaluation.pdf#page=84) | Four full readings with absolute error at most $s/16$ at a prescribed positive scale | The same four multiplicities by rounding |
+| [Smaller deformations, pp. 85–86](evaluation.pdf#page=85) | Parameter directions surjective on every quotient through length four, six or eight | Equality of reduced multiplicities for the corresponding loci in the actual parameter space |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 

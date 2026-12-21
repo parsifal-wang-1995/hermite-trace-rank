@@ -37,7 +37,8 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
  [#link(<polar>)[63–67]], [The polar curve], [A sharp Maxwell minimum and a contact estimate on every subset.],
  [#link(<pham>)[68–72]], [Pham singularities], [All four multiplicities from a product of roots of unity.],
  [#link(<four>)[73–79]], [The Milnor algebra], [Four full readings on a generic line from the abstract special algebra.],
- [#link(<newton>)[80–83]], [Newton diagrams], [Symbolic ranks and a closed homogeneous formula.])
+ [#link(<newton>)[80–83]], [Newton diagrams], [Symbolic ranks and a closed homogeneous formula.],
+ [#link(<sampling>)[84–86]], [Measurement], [A positive scale with error tolerance and a criterion for smaller parameter spaces.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
@@ -1553,3 +1554,50 @@ There are at most four different projective directions in the relation. Forms of
 
 == Two checks with the same diagram
 In two variables take $(x^4+y^4)/4+b x^2 y^2$. At $b=0,1$ one gets $R=9,0$ and pure counts $507,504$. For $(x^3+y^3+z^3)/3+b x y z$ the counts are $R=12,6$ and $321,318$. The program #raw("invariants/lab/newton_bifurcation.py") eliminates at directions $(2,3)$ and $(2,3,7)$ using the projection by the direction itself. It counts equal projected sums by squarefree factorization. At $b=0$ the grid supplies that many vector relations. At $b=1$ the mandatory relations already exhaust the projected count. Thus the specializations certify both extremes in these comparisons.
+
+#pagebreak()
+#tag[ONE POSITIVE SCALE   /   84]
+= A finite measurement with error tolerance <sampling>
+The four numbers on page 73 have a second interpretation at a single positive scale, with no subset queries. Here $mu>=2$ is given. Put $r=mu(mu+1)/2$ and $B=sum_(j=0)^(r-1) j^2$. Use the same interior site $0<a<1$ for each action.
+
+#band[*Finite measurement.* At scale $s=a/(4B)$ measure the four full readings, each with absolute error at most $s/16$. For a reading $Z$ on $d$ sheets, round
+$ (d-Z)/s $
+to the nearest half-integer. This recovers the corresponding colength. The four rounded results determine all four bifurcation multiplicities.]
+
+*Proof.* Each colength belongs to $(1/2) ZZ$ because the trace determinants on the original disk have integer order. For each action let $0<=alpha_1<=dots<=alpha_d$ be its Smith orders in base units. We have $alpha_j<=j-1$. Indeed on any $j$ labels the projected order contains the powers of a separating function with all contacts at most one, by page 78. Lagrange interpolation bounds the largest Smith order on those labels by $j-1$. Projection cannot decrease the $j$-th smallest order. This follows from the determinantal ideals in Smith coordinates, or from the number of generators needed for the images modulo each power of the uniformizer.
+
+Put $D=sum alpha_i$. The two estimates on page 7 give
+$ 0<= Z_s-(d-s D) <= frac(s^2,2a) sum_i alpha_i^2. $
+For the upper bound take the tangent line to the concave power at the unweighted sum $d$ and use $exp(-x)<=1-x+x^2/2$ for $x>=0$. Thus the systematic error after division by $s$ is at most $1/8$. With the stated measurement error it is at most $3/16$, strictly below $1/4$. #h(1fr) □
+
+The choice of scale is sufficient. No optimality in scale or number of queries is asserted. The measurement model supplies the constructed actions. In an exact symbolic calculation one can instead use the trace matrices directly.
+
+#pagebreak()
+#tag[SMALLER DEFORMATIONS   /   85]
+= How many parameter directions are needed?
+Let $F(x,u)$ be an analytic deformation of a complex isolated critical germ. Include constants in the space of infinitesimal variations
+$ W="span"_CC {1, [partial_(u_j)F(x,0)]} subset.eq A_0. $
+Fix $l=2,3$ or $4$. Require that $W$ map onto every algebra quotient of $A_0$ of length at most $2l$. For example it suffices to span $A_0 slash frak(m)^(2l)$, since the maximal ideal of any such quotient has $2l$-th power zero.
+
+#band[*Small quotient criterion.* In the given parameter space the reduced caustic and Maxwell multiplicities are the versal ones. For $l>=3$ so is the mixed Stokes multiplicity, and for $l=4$ so is the pure Stokes multiplicity. The conclusion applies even if $W$ is a proper subspace of $A_0$.]
+
+*Proof of the orders.* The condition persists near zero. In a local frame of the finite critical algebra, a sequence of failing quotient maps would have a subsequence with kernels converging in a Grassmannian to an ideal of the same codimension. Failure of surjectivity is closed by minors. This contradicts the hypothesis.
+
+After splitting off quadratic variables the parameter derivatives span the entire cotangent space, since a missing direction would give a failing length-two quotient. Thus a generic parameter line has a generic constant force in the gradient equations. Choose that force as part of the direction coordinates. The other terms constitute an analytic perturbation as on page 74. The full colength and the needed contraction orders are unchanged by pages 74–76.
+
+For any selected set of at most $l$ labels along this line, the projected order after splitting is a quotient of the finite algebra. Its special fiber is a quotient of $A_0$ of the corresponding length. By Nakayama, the parameter rows and one generate that entire projection. The proof on page 59 therefore applies to the signed weights on those labels, since constants have zero contraction. We obtain the versal orders of the products of linear relations and the Hessian norm. It remains to check that no multiplicities were added by pullback.
+
+#pagebreak()
+#tag[REDUCED PULLBACK   /   86]
+= Excluding simultaneous events in codimension one
+Suppose a component of the caustic is given. Work on a general smooth open part with distinct support points moving analytically and local lengths constant. Such parts exist by taking the reduced critical incidence over the component and removing the branch and rank-drop loci of these finite maps. We need only local labels.
+
+For a tangent variation $H=dot(F)$ within that component, differentiation of the critical equations makes its differential zero on every Hessian null space. Corank at least two would impose two independent conditions on $H$. Indeed take the local critical algebra modulo the square of its maximal ideal and retain any two independent cotangent directions. Surjectivity onto this length-three quotient contradicts codimension one.
+
+At corank one reduce locally to a single state coordinate by eliminating the nonsingular directions, also in the family. If the local length were at least three, the first three state derivatives would vanish. Differentiating the first two along the component forces the linear and quadratic coefficients of the variation to vanish. Again these are independent in a length-three quotient. Two separate degenerate points would similarly give independent null derivatives in the direct sum of their length-two quotients. Thus there is just one ordinary fold. Its smoothing direction is available, and the Hessian norm is reduced as on page 55.
+
+#band[No further relation of the specified types is forced along this fold. On the simple locus each occurs simply and two distinct relations cannot share a divisor.]
+
+At the fold retain the derivative in its null direction and the values on the distinct points of a proposed relation. These are independent using the fold algebra of length two and at most $l$ further values, since $l+2<=2l$. A relation remaining nonzero as a linear form after the two labels merge cannot vanish on the whole component. Only their pair difference becomes the zero form.
+
+Off the caustic, take any two distinct relations as projective weight vectors. Their differentials are independent by surjectivity onto the values on the union of their supports, of size at most $2l$. A single relation is transverse for the same reason. This proves the assertion about reduced pullbacks and finishes the criterion. #h(1fr) □

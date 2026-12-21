@@ -37,7 +37,8 @@ For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale 
  [#link(<sizes>)[63–89]], [Minimum model sizes and positive samples for the simple types.],
  [#link(<uniform>)[90–101]], [One model per Milnor bound through nine, including the quartic modulus.],
  [#link(<product>)[102–109]], [Unbounded ambiguity with identical heights and stationary scalar tables.],
- [#link(<fixed>)[110–120]], [Fixed pencils. Sharp real counts, a local height inverse and the information carried by nonreal points.])
+ [#link(<fixed>)[110–120]], [Fixed pencils. Sharp real counts, a local height inverse and the information carried by nonreal points.],
+ [#link(<bifurcations>)[121–125]], [Caustic, Maxwell and Stokes multiplicities in the fixed sample space.])
 
 The common input is the evaluation action in *Evaluation actions on finite fibers*. For the fixed pencil the last inverse recovers its full restriction table from real height gaps at the maximal real count, with a mean position in one parity.
 
@@ -2251,3 +2252,93 @@ All nonzero outer roots are simple and nonreal. The real contacts are $L$ and th
 $ 2 binom(n,2)+(L-2) binom(l,2), $
 $ binom(n,2)+(q-1) binom(2l-1,2)+(L-q) binom(l,2). $
 Their difference gives the claim. #h(1fr) □
+
+#pagebreak()
+#tag[121   /   BIFURCATIONS IN SAMPLE SPACE]
+= The four multiplicities at fixed slopes <bifurcations>
+Keep the pencil fixed as on page 110. Complexify the sample germ at the positive center. Consider the four reduced loci from pages 54, 60 and 62 of the foundation paper for the local critical points alone. They record degeneracy, equal values of two Morse points, one value midway between two others, and equality of two disjoint pair sums. The last three loci are closed from the simple locus. Write $C,M,U,W$ for their ordinary complex multiplicities.
+
+#band[*Fixed pencil multiplicities.* At every local collision of multiplicity $mu>=2$, the normalized sample space has the four versal multiplicities of $A_mu$. Explicitly
+$ C=mu-1, quad M=binom(mu-1,2), quad
+ U=(mu+1)(mu-1)(mu-2)/2, $
+$ W=frac(mu-2,8)((mu+1)(mu-1)(mu-3)+epsilon), $
+where $epsilon=1$ for even $mu$ and zero otherwise.]
+
+The formulas in the versal base are classical [15 in the foundation paper]. The issue here is restriction to a family with only $m-1$ effective sample directions. The theorem concerns complex multiplicities of reduced germs. The numbers of real critical points are governed by page 110.
+
+== The deficit can grow
+At a full collision with $mu=2m-3$, a versal family modulo constants would need at least $mu-1=2m-4$ effective directions by the critical quotient. The shortfall $m-3$ is unbounded. Nevertheless all four multiplicities agree. For seven slopes and eleven merging points they are $10,45,540,1080$. At most seven points can become real in a simple nearby fiber.
+
+The proof has two parts. For large samples only short quotient algebras are needed. The small remaining cases use exact polynomial computations on slices of the versal univariate deformation. All seven checks are independent of the numerical slopes and multiplicities of the groups.
+
+#pagebreak()
+#tag[122   /   SMALL QUOTIENTS]
+= A test on the normalized nodes
+In the coordinates on page 18 consider any diagonal model with an isolated complex critical point at a positive sample. Center it at the identity by diagonal division and use the resulting normalized nodes $v_i in RR^k$. Suppose evaluation at the nodes has full column rank on the space of polynomials through total degree $q-1$.
+
+#band[For $q=4$ the reduced caustic and Maxwell multiplicities in sample space agree with those of a versal family. At $q=6$ this also holds for the mixed Stokes locus, and at $q=8$ for the pure Stokes locus as well.]
+
+*Proof.* Before normalization the profile derivatives in the sample coordinates are proportional to
+$ 1/((1+v_i dot x) S_w (x)). $
+The common factor $1/S_w$ is a unit. The geometric series of the remaining functions span all jets through degree $q-1$ by the evaluation rank. The scaling variation is constant, so normalization and adjoining one give the same space. These jets therefore span every algebra quotient of the critical algebra of length at most $q$. Apply the small quotient criterion on pages 85–86 of the foundation paper. The omitted scale square changes none of the loci. #h(1fr) □
+
+== Specialization to one shape variable
+For the fixed pencil, page 111 supplies all jets through degree $m-1$. Thus $m>=8$ suffices. If $mu<=m$ the family is already versal up to constants because the univariate critical quotient has basis through degree $mu-1$. This leaves $4<=m<=7$ and
+$ m<mu<=2m-3. $
+Consequently $5<=mu<=11$ and the sample directions independently control at least the first $r=floor((mu+2)/2)$ nonconstant jets.
+
+The actual multiplicities for this list come from the same four measurements on page 73 of the foundation paper as in a versal family. We verify that restriction adds no repetition of the defining divisors, then check their orders on a generic sample line.
+
+#pagebreak()
+#tag[123   /   WEIGHTED INITIAL EQUATIONS]
+= Reducing the small cases to seven lines
+Work over $CC$ and change the central state coordinate so the function is $X^(mu+1)/(mu+1)$ up to a constant. Take the versal family
+$ F=X^(mu+1)/(mu+1)+sum_(j=1)^(mu-1) u_j X^j. $
+Use weight one on $X$ and $mu+1-j$ on $u_j$. The map from the actual sample family to this unfolding exists by the flow on page 33 of the foundation paper. Its first $r$ coefficients are submersive by page 111 and reduction in the central algebra. Use these as coordinates on a transverse sample slice. The remaining coefficients vanish at the origin, so their substituted weights are strictly higher than their assigned weights.
+
+The four reduced versal equations can be taken as weighted homogeneous polynomials. The caustic equation is the discriminant of $F'$. For the Maxwell equation multiply
+$ (F(X_i)-F(X_j))/(X_i-X_j)^3 $
+over unordered pairs of critical points. Each quotient is polynomial in the labelled roots by integrating the monic derivative between them. The product is symmetric and its square is the value discriminant divided by the cube of the caustic equation. For the other two products use page 62 of the foundation paper. Thus the weights of the four equations are
+$ mu(mu-1), quad mu(mu-1)(mu-2)/2, quad
+3(mu+1)binom(mu,3), quad 3(mu+1)binom(mu,4). $
+
+#band[It suffices to check that the product restricted to $u_j=0$ for $j>r$ is nonzero and squarefree.]
+
+Indeed it is then the weighted initial form of the actual pullback on the chosen slice. A repeated analytic factor would give a repeated factor of that initial form. A repetition on the entire sample base would also persist on the slice. Since the product remains reduced, its different factors share no component. Taking closures away from the caustic therefore gives exactly the claimed reduced loci.
+
+#pagebreak()
+#tag[124   /   A FINITE CERTIFICATE]
+= Counting distinct zeros by one discriminant
+Keep $u_1,dots,u_r$ and let $Q$ be monic with roots all sums of two critical values including doubled labels. Multiply heights by $mu+1$ to clear denominators. If $P$ is the monic value polynomial in this convention, then
+#band[$ "disc"(Q)="unit" dot "disc"(P)^(mu+1) U^2 W^2, $
+where $U,W$ here denote the mixed and pure equations.]
+Overlapping pairs account for $mu-2$ copies of the ordinary discriminant. Two doubled labels contribute one, and comparisons of a double and a pair sharing that label contribute two more.
+
+Vary $u_1$ for odd $mu$, $u_2$ for even $mu$. Fix the remaining coordinates to the entries in their own positions in $(2,3,5,7,11,13)$, truncated to length $r$. Write $w$ for the weight of the varied coordinate. Its axis has a simple configuration away from zero with all pair sums distinct. Indeed the heights up to scaling are either the $mu$-th roots of unity or zero together with the $(mu-1)$-st roots. In both cases the group has odd order. Use the chord argument on page 69 of the foundation paper. An equality $0+z_i=z_j+z_k$ among distinct unit roots would also require a primitive sixth root as a ratio.
+
+Thus every weighted equation has its entire degree in the varying coordinate, with constant leading coefficient. For $R=binom(mu+1,2)$ the discriminant degree is $R(R-1)(mu+1)/w$. The maximum possible number of distinct zeros is the sum of the four weights on page 123 divided by $w$.
+
+#table(columns: (15%, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: none, inset: 4pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [$mu$], [5], [6], [7], [8], [9], [10], [11],
+ [$r$], [3], [4], [4], [5], [5], [6], [6],
+ [Degree], [252], [588], [864], [1620], [2200], [3630], [4680],
+ [Distinct], [64], [165], [261], [518], [736], [1260], [1675])
+
+All seven attain the maximum already modulo 10009. This gives squarefreeness of the product on the slice. A repeated nonconstant factor would still have positive degree on this line since every weighted factor is nonzero on the axis.
+
+#pagebreak()
+#tag[125   /   MULTIPLICITY IN THE ORIGINAL SAMPLE]
+= From the certificate to a generic perturbation
+The program #raw("invariants/lab/pencil_divisors.py") checks page 124 with integer arithmetic. It evaluates the resultant of $Q$ and $Q'$ at consecutive residues starting at zero, using one more point than its degree. Newton sums of the derivative roots, multiplication by the scaled height modulo $F'$ and the symmetric-square trace identity on page 78 of the foundation paper supply $Q$. The program interpolates the resultant by forward differences. Its nonzero leading coefficient and the degree of its greatest common divisor with its derivative give the two rows of the table.
+
+All degrees are below the prime. The number of distinct zeros cannot increase on this reduction with degree preserved, by the rank of the Sylvester matrix with the derivative. Equality with the characteristic-zero upper bound follows. This finishes the reducedness test.
+
+== Order along a generic sample line
+For the remaining short families on page 122, take $u_j=t b_j+O(t^2)$ along a generic line. In particular $b_1 b_2!=0$. The roots have leading positions $z_i t^(1/mu)$ with $z_i^mu=-b_1$. Their heights, up to a common additive function, are
+$ frac(mu b_1, mu+1) z_i t^(1+1/mu)+ b_2 z_i^2 t^(1+2/mu)+O(t^(1+3/mu)). $
+The first motion of the scaled state contributes nothing to the second term by stationarity.
+
+All pair differences and mixed relations have order $1+1/mu$. For pure relations the only increase is $1/mu$ on two antipodal pairs when $mu$ is even. This happens $binom(mu/2,2)$ times, since the corresponding second moments differ. The caustic order is $mu-1$ from the root differences. Taking the products of page 123 gives the displayed formulas on page 121. Since the pullbacks are reduced, these are the required multiplicities. #h(1fr) □
+
+Thus the loss of real critical points in a fixed pencil is compatible with equality of all four complex multiplicities. The restriction on real counts depends on the number of independently adjustable low jets.

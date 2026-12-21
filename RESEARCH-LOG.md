@@ -140,3 +140,9 @@ The [trace implementation](invariants/lab/four_readings.py) lifts the state mult
 [Pages 110–120](applications/statistics/indices.pdf#page=110) hold the pencil fixed and vary only the normalized sample. For a collision of multiplicity $\mu$ let $r=\min(m-1,\mu)$ with $m$ slopes. The maximum real count is $r+((\mu-r)\bmod 2)$. A complete homogeneous polynomial controls the last interpolation constraint. A power sum argument rules out multiple nonreal leading roots at the maximum.
 
 Real gaps, with the mean position when the maximum is $r$, give a local inverse on a transverse sample slice. This is the whole normalized space for $\mu\ge m-1$. Gap orders also recover the nonreal contacts. At lower counts a Hermite interpolation threshold determines when the real positions and heights specify the sample. [Exact checks](invariants/lab/fixed_pencil.py) include 78,696 contact inversions, 1,353 residual polynomials and the seven-slope obstruction at the threshold.
+
+### Positive scales and sample restrictions
+
+[Pages 84–86](foundation/evaluation.pdf#page=84) give a single-scale version of the four measurements, with absolute error tolerance, and a criterion for pulling the four loci back to a smaller family without adding divisor multiplicities. The proof uses only quotients of length at most eight even when the full critical algebra is much larger.
+
+[Pages 121–125](applications/statistics/indices.pdf#page=121) apply this to fixed covariance pencils. At every isolated positive collision all four reduced complex multiplicities equal the versal ones, even for a growing deficit of sample parameters. The seven small cases use weighted initial equations and a squarefree degree check modulo 10009. The [certificate](invariants/lab/pencil_divisors.py) uses only Python integers for the proof. Two additional nodes per case were checked independently with resultants. An exploratory vectorized implementation gave the same seven degrees.
