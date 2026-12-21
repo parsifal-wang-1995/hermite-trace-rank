@@ -24,3 +24,11 @@ The new claims are research drafts with written proofs. Exact finite checks and 
 ### Lean verification of the orientation example
 
 The two new modules built with Lean 4.37.0 and the pinned Mathlib revision. The combined Mathlib-only file passed independently. Its [13 reports](invariants/checks/covariance-jets.txt) contain only standard axioms. The analytic realization theorem is outside this formal scope. The proof source caught an incorrect sign in the initial transcription of the central sample correction. The checked expression agrees with the independent symbolic solver.
+
+### Optimal designs and the pencil inverse
+
+The monomial lower bound for open jet control is attained in degrees one to three, and for one variable in any degree. [Optimal designs](applications/statistics/indices.pdf#page=26) separate this question from realizing one singularity up to coordinate change.
+
+The [global pencil inverse](applications/statistics/indices.pdf#page=28) recovers a pencil and group masses jointly under the stated normalizations. It does not prescribe arbitrary critical locations on a preassigned pencil. Consecutive likelihood gaps determine ordered contact valuations. The forward area formula is an instance of the result of Bodin, García Barroso, Popescu-Pampu and Sorea. The cluster recursion, analytic lifting, descent and sensitivity arguments are in the statistics chapter.
+
+The exact script checks 819 contact patterns. The separate high-precision solver tests include three examples with a combined 664 positive minors of the two inverse derivatives. The numerical runs test the formulas and do not certify the unconditional inverse theorems.

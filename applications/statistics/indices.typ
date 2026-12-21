@@ -27,10 +27,12 @@ Four is sharp for the labelled indices with these marking conventions. Without a
 == A converse in a larger class
 *Local realization, pages 17–25.* Given bounds on the number of variables and the Milnor number, a single rational linear covariance model realizes every real analytic isolated critical germ within those bounds, with all analytic unfoldings, up to positive scaling, a parameter function, a change of coordinates and one positive square. Isolation is required after complexification.
 
+*The global inverse, pages 28–40.* For pencils, prescribing all feasible critical locations determines the normalized slopes and group masses. A second inverse uses their likelihood gaps. The valuations of the gaps recover the evaluation hierarchy through a contact tree.
+
 == What changes with parity?
 For odd $p$, the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9 respectively. Both tests detect rectangles in a sign cube. Their counts recover the distances that control inertia.
 
-For $p=5$ there are sixteen local branches. A pair containing the mark belongs to seven or four rectangles. Seven gives indices $(1,3)$ for the other branch below and above the collision. Four gives $(2,2)$. The mark has indices $(0,4)$.
+For $p=5$ there are sixteen local branches. A pair containing the mark belongs to seven or four rectangles, giving indices $(1,3)$ or $(2,2)$, respectively.
 
 For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch. Pages 6–10 give the inverse including the residual ambiguity in the choice of lifts.
 
@@ -482,3 +484,264 @@ The moment calculation gives positive diagonal data in a fixed linear covariance
 Run #raw("python3 -B invariants/lab/covariance_jets.py") at the repository root. It solves the moment equations over the rationals, verifies the cubic independently by expanding the profiled likelihood, and checks the two chambers. The same script finds positive simplex weights for two variables through degrees four and five and three variables through degree three. The degree-two simplex grid in three variables has a negative weight. Full interpolation rank by itself cannot certify positivity.
 
 The Lean module #raw("CovarianceJets.lean") proves the homogeneous identities through degree three, positivity, the four leading directions and their determinant signs. The general existence and obstruction arguments are written proofs. Finite examples do not address priority, and the fine grid bound is only sufficient.
+
+#pagebreak()
+#tag[26   /   OPTIMAL JET DESIGNS]
+= How many variances are needed?
+Here we ask for full local control of degree-$d$ jets of the profiled objective in the fixed coordinates of page 18, with constant term zero. This is a stronger requirement than realizing one specified singularity up to a change of coordinates.
+
+#band[*Sharp size in low degrees.* For all $k>=1$ and $d=1,2,3$ the least possible number of variances is $n=binom(k+d,d)$. Rational directions and positive rational baseline samples suffice. The same conclusion holds for $k=1$ in every degree.]
+
+The lower bound was proved on page 18. Affinely independent nodes handle degree one. For mean-zero nodes write $m_j$ for the uniform average of $(v_i · x)^j$. Comparing coefficients as on page 22, the required weighted moments through degree three are $0,m_2/2,m_3/3$.
+
+== Quadratic jets
+Include the origin, the $2k$ points $e_i,-k e_i$ and all the $e_i+e_j$ with $i<j$. Their sum is zero. Put half the probability on the origin and distribute the other half uniformly among all nodes, including the origin. This gives the required moments. Evaluation is invertible since vanishing at the axis points and the origin removes the pure terms and evaluation on the pairs then removes the mixed terms.
+
+== Cubic jets in at least two variables
+Build a set $S$ with zero coordinate sums and diagonal second moment.
++ On every triple of axes use the point with those three entries equal to one and the rest zero.
++ On every pair $i<j$ use the three points with entries $(1,1),(2,1),(k+1,-1)$ on that pair and zeros elsewhere.
++ For each $i$ include $z_i e_i$, where $z_i$ cancels the current sum on that coordinate.
+
+Every $z_i$ is negative, since each pair contributes a positive sum on each of its coordinates. For any pair the sum of cross products is $(k-2)+1+2-(k+1)=0$. Let $C_i=sum_(v in S) v_i^2$ and $R_i=C_i+1$. Add the origin and the $2k$ points $plus.minus R_i e_i$. The number of nodes is
+$ 1+3k+3 binom(k,2)+binom(k,3)=binom(k+3,3). $
+
+#pagebreak()
+#tag[27   /   POSITIVITY AT MINIMAL SIZE]
+= The correction on the axes
+Give every node mass $1/(3n)$. On each of the two new nodes $plus.minus R_i e_i$ add
+$ (2+C_i/R_i^2)/(12n). $
+Put the remaining mass at the origin. It is positive since $C_i/R_i^2<1$ and $k<n$. The added pairs preserve all odd moments. Their second moment on coordinate $i$ is $(2R_i^2+C_i)/(6n)$, precisely one sixth of the empirical sum after dividing that sum by $n$. Thus the second moment is now $m_2/2$ and the third is still $m_3/3$.
+
+If a cubic vanishes at the nodes, restriction to each axis gives four distinct zeros because $R_i>abs(z_i)$. Only terms involving at least two variables remain. On each pair of axes divide by the product of the two nonzero coordinates. The resulting affine linear function vanishes at three noncollinear points, hence is zero. The remaining squarefree triples vanish separately. This proves invertibility.
+
+== One state variable in every degree
+Put $n=d+1$. Use the roots $v_i=cos((2i-1)pi/(2n))$ of $T_n$, the Chebyshev polynomial of the first kind. Choose $w_i=2(1-v_i^2)/n$. They are positive and sum to one. Write $D(X)=product_i (X-v_i)$ and $C(X)=D(X) sum_i w_i/(X-v_i)$. Then $D=2^(1-n)T_n$ and $C=2^(2-n) T_(n-1)$ by evaluating the residues. The identity
+$ (n-1) T'_n T_(n-1) - n T_n T'_(n-1)=n(n-1) $
+follows by substituting $X=cos theta$.
+
+Consequently the derivative of $(1-1/n)log D-log C$ is a constant divided by $D C$. At infinity it is of order $X^(-(2n-1))$. Substituting $X=-1/x$ gives the negative of the profiled objective up to a constant. Hence its jet vanishes through degree $2n-3>=d$. Nearby distinct rational nodes still work for degree $d$, since the square Vandermonde system has a continuous solution and all weights are strictly positive. The weights for rational nodes are rational.
+
+The script #raw("optimal_jets.py") checks exact moment systems, including a sparse cubic calculation in 32 variables. The one-variable Chebyshev identity is also checked by #raw("pencil_inverse.py").
+
+#pagebreak()
+#tag[28   /   A GLOBAL INVERSE IN DIMENSION TWO]
+= Prescribing the whole critical fiber
+In a two-dimensional covariance model one can go beyond a local realization. Here the pencil and sample are both allowed to vary. We specify the normalizations carefully because uniqueness depends on them.
+
+Fix $m>=2$ distinct diagonal groups of multiplicities $n_i>0$, total $n$ and $gamma_i=n_i/n$. Use variances $r(1-x_i v)$ in group $i$ with
+$ -1=x_1 < x_2 < dots < x_m=1, quad -1<v<1, quad r>0. $
+The positive sample has sum $n$. Only its group sums $n w_i$ matter, with $w_i>0$ and $sum w_i=1$. We call the ordered slopes and the group masses the normalized data. These coordinates are also obtained from a positive definite matrix pencil by congruence, simultaneous diagonalization and an affine change of slopes. No uniqueness of the original matrix representation is claimed.
+
+#band[*Location theorem.* Put $d=2m-3$. Given any multiset of $d$ points in $(-1,1)$, there are unique normalized data for which these are exactly the profiled critical directions with multiplicities. All complex solutions are accounted for. The inverse is real analytic in the coefficients of the monic polynomial with those roots, even at coincident roots.]
+
+== The profile
+Put $D(X)=product_i (X-x_i)$ and $C(X)=D(X) sum_i w_i/(X-x_i)$. The monic polynomial $C$ has one root $y_i$ strictly between $x_i$ and $x_(i+1)$ by the signs at the endpoints. Conversely any such interlacing list gives positive $w_i=frac(C(x_i),D'(x_i))$ summing to one by partial fractions.
+
+After optimizing the scale as on page 18, the profile, up to a constant, is
+$ F(v)=-sum_(j=1)^(d+2) lambda_j log(1-z_j v), $
+where the ordered nodes alternate $x_1,y_1,x_2,dots,y_(m-1),x_m$. The coefficients on the $x_i$ are $1-gamma_i$, on the $y_i$ they are $-1$. Their sum is zero. Every proper prefix has nonzero sum, positive at odd lengths and negative at even lengths.
+
+#pagebreak()
+#tag[29   /   AN INTERPOLATION PROBLEM]
+= From the score to a numerator
+Put $P(X)=product_j (X-z_j)$ and $Q_z (X)=P(X)sum_j lambda_j/(X-z_j)$. Since the residues sum to zero its degree is at most $d$. Direct substitution gives
+$ F'(v)=frac(v^d Q_z (1/v), product_j (1-z_j v)). $
+The numerator is interpreted as a polynomial at zero. In homogeneous direction coordinates this is a binary form of degree $d$. Equivalently differentiate the logarithms of the linear factors in any projective chart. The vanishing sum of the residues cancels the change of trivialization. No node is a zero of $Q_z$. The profile equation is equivalent to the original scores away from the nodes since the scale equation solves for a nonzero scale there. Singular covariances are inadmissible, and a zero of the scale numerator gives no solution.
+
+For target directions $v_1,dots,v_d$, set $Q(X)=product_i (1-v_i X)$. More generally take any polynomial
+$ Q(X)=sum_(j=0)^d q_j (1+X)^j (1-X)^(d-j), quad q_j>0. $
+Products for the target qualify since every factor has positive coefficients in the two endpoint forms.
+
+#band[*Inverse numerator theorem.* For every such $Q$ and the residues on page 28 there is exactly one ordered configuration with $Q_z$ proportional to $Q$. The proportionality factor is positive.]
+
+The equation is equivalent to
+$ sum_i lambda_i frac(A(z_i),Q(z_i)) =0 quad (deg A<=d). $
+Indeed the evaluation matrix of degree at most $d$ on $d+2$ nodes has a one-dimensional kernel on the weight side, spanned by $frac(1,P'(z_i))$ by Lagrange interpolation. Thus the equations say exactly that $lambda_i$ is proportional to $frac(Q(z_i),P'(z_i))$. The first node fixes the positive sign.
+
+There are $d$ independent tests modulo the identity $A=Q$. We prove nonsingularity and properness for these equations, then count solutions by continuation from a single symmetric configuration.
+
+#pagebreak()
+#tag[30   /   PROOF OF THE LOCATION THEOREM]
+= A real analytic inverse through collisions
+At an interior tuple, the Jacobian with respect to the $d$ moving nodes evaluates derivatives of functions $A/Q$ at those nodes, with nonzero column weights $lambda_i$. We show that a nonconstant member of this space has at most $d-1$ distinct stationary points in the interval.
+
+Transform by $u=(1+X)/(1-X)$ to $(0,infinity)$. The rational space becomes polynomials of degree at most $d$ divided by $B(u)=sum q_j u^j$. A basis begins with one, followed by $1/B,u/B,dots,u^(d-1)/B$. For the derivatives of the first $j$ functions after the constant, the Wronskian is
+$ W(1,1/B,dots,u^(j-1)/B)=frac(W(B,1,u,dots,u^(j-1)),B^(j+1)). $
+The numerator is a nonzero constant times the $j$th derivative of $B$, which is positive on the half-line. These initial Wronskians imply the stationary point bound. Indeed divide by the first nonvanishing function of the derivative system and differentiate. The shorter system again has nonvanishing initial Wronskians by the same determinant identity. Induct using Rolle's theorem. This proves nonsingularity.
+
+== Continuation
+Allow arbitrary positive $gamma_i$ summing to one. Along any compact path of these masses and positive coefficients $q_j$, no solution can approach the boundary. Otherwise merge coincident nodes in the limiting equations on page 29. At most $d+1$ distinct nodes remain, so interpolation forces the total residue of each cluster to vanish. The first cluster is a proper prefix since the endpoints stay distinct. This is impossible.
+
+For $Q=1$ let the normalized residues themselves vary over the convex set with alternating strict prefix signs as on page 28, total zero and positive entries summing to one. Every ordered node tuple maps into this set by normalizing $frac(1,P'(z_i))$. The sum over the first $k$ nodes before normalization is the divided difference of $frac(1,product_(i>k) (X-z_i))$ on that prefix, with sign $(-1)^(d+2-k)$ by differentiation. This agrees with the required signs.
+
+#pagebreak()
+#tag[31   /   UNIQUENESS AND EXAMPLES]
+= A unique polynomial for each direction list
+For $Q=1$ the residue map just constructed is a proper local diffeomorphism by page 30. Its domain is the connected open simplex of the moving nodes. The range space is convex of dimension $d$, so the map is onto and one-to-one. Here and below we use the fact that a proper local diffeomorphism onto a connected, simply connected domain is a disjoint union of copies of that domain. Onto follows from the image being both open and closed.
+
+Return to the residues on page 28, dividing by the sum of their positive entries. Join $Q=1$ to the target by interpolation of the positive coefficients, using the expansion of one by the binomial formula. The number of solutions is constant along the path by compactness and the implicit function theorem. Thus it is one. This also gives analytic dependence on the coefficients locally, proving both the inverse numerator theorem and the location theorem. #h(1fr) □
+
+== Two checks
+When $m=n$ and every prescribed direction is zero, the Chebyshev construction of page 27 after affine normalization of its extreme roots is the unique normalized solution. All $2m-3$ critical points coalesce. The interlacing roots are the normalized roots of $T_(m-1)$.
+
+For $m=n=3$ prescribe $-h,0,h$, with $0<=h<1$. Take the slopes $-1,0,1$ and middle mass $b=2/(3-h^2)$, sharing the remaining mass equally. Then
+$ D=X^3-X, quad C=X^2-b, quad 2D'C-3C'D=frac(4(1-h^2 X^2),3-h^2). $
+At $h=0$ the middle mass is $2/3$. The same example will distinguish descent of a sample path from descent of its three ordered roots.
+
+== A family over a parameter
+If a monic analytic polynomial of degree $d$ has all its central roots in the open feasible interval, its reciprocal polynomial has strictly positive endpoint coefficients there. They remain positive on both real sides near the center even if roots cease to be real. The normalized inverse is analytic. The local score algebras are those of the prescribed polynomial because the remaining denominator and the scale elimination are units. This realizes the entire finite algebra of the directions, including multiplicities, by a moving pencil.
+
+#pagebreak()
+#tag[32   /   A SECOND GLOBAL INVERSE]
+= Prescribing the critical values
+Use $u=op("arctanh") v$ and let $f(u)=F(tanh u)$. Write $theta_j=op("arctanh") z_j$ for the interior nodes and $theta_1=-infinity$, $theta_(d+2)=infinity$. Then
+$ f'(u)=-sum_j lambda_j tanh(u-theta_j), $
+using the endpoint limits. Translating every finite $theta_j$ translates the profile up to an additive constant. Fix this freedom by requiring the sum of the $d$ critical coordinates $u_i$, counted with multiplicities, to be zero. We restrict to the locus where all are real and finite. The location theorem identifies this locus with the ordered tuples $u_1<=dots<=u_d$ of sum zero.
+
+#band[*Height theorem.* For fixed ordered multiplicity proportions $gamma_i$, the consecutive gaps
+$ g_i=abs(f(u_(i+1))-f(u_i)), quad 1<=i<d, $
+give a homeomorphism from this normalized locus onto the closed nonnegative orthant of dimension $d-1$. On each face, with the zero gaps specified, this is a real analytic diffeomorphism. A zero gap is exactly a repeated critical point.]
+
+Thus arbitrary positive gaps prescribe all alternating extremal heights up to a common constant. The signed differences are $(-1)^(i+1)g_i$, since the derivative is negative on the far left and changes according to multiplicity. When all gaps are positive there are $m-1$ minima and $m-2$ intervening maxima of the profile. Equalizing the minima gives $m-1$ global likelihood maxima, since $f$ tends to infinity at either end.
+
+== A uniform bound on the spread
+Replace each hyperbolic tangent in $f'$ by its sign. The resulting step function has absolute value bounded below by twice the smallest absolute proper prefix sum, a constant $c>0$. The total integral of the absolute error on the real line is at most $2 log 2 sum_(j=2)^(d+1) abs(lambda_j)$, denoted by $C$. Hence
+$ sum_i g_i=integral_(u_1)^(u_d) abs(f'(u)) thin d u >= c(u_d-u_1)-C. $
+Bounded gaps therefore keep all normalized critical points bounded.
+
+#pagebreak()
+#tag[33   /   THE HEIGHT MAP ON A FACE]
+= A multiplicity argument
+Fix the partition into distinct critical coordinates $b_1<dots<b_l$ with multiplicities $m_1,dots,m_l$, summing to $d$. The normalized tuples form a connected open orthant of dimension $l-1$ in the distances between consecutive distinct coordinates. Analyticity in these coordinates follows from the location theorem. Even with repetitions the map into the finite $theta$ coordinates is an immersion. The differential of the monic root polynomial divided by that polynomial has simple fractions with numerators $-m_j$ times the variations of its distinct roots.
+
+Suppose an infinitesimal motion fixes all gaps. Write $h(u)$ for the variation of $f$ at a fixed argument. The critical values vary by a common constant $A$ because $f'$ vanishes there. Since $f'$ retains the prescribed multiplicities, its variation $h'$ vanishes to order at least $m_j-1$ at $b_j$. Thus $h-A$ vanishes there to order at least $m_j$.
+
+== A rational function with no spare zeros
+Put $X=exp(2u)$. Modulo constants $h$ is the linear combination of the functions $tanh(u-theta_j)$ for the $d$ interior nodes, with coefficients $lambda_j dot(theta)_j$, where the dot denotes variation. They have distinct simple poles at $-exp(2theta_j)$, so variations inject into this function space modulo constants. Over the common denominator the numerator of $h-A$ has degree at most $d$. So does that of $f'$, which is nonzero. The prescribed zeros exhaust the degree. It follows that $h-A$ is a constant multiple of $f'$.
+
+This direction is precisely translation of the nodes. Indeed simultaneous translation produces variation $-f'$ modulo constants. The normalization excludes nonzero translation. This proves local invertibility on every face, including the single point when $l=1$.
+
+== From local to global
+The spread bound gives properness on the closed orthant. Within a face, a compact set of positive gaps also prevents any further mergers by the uniform bound $abs(f')<=sum abs(lambda_j)$. Thus the map is proper on each open face. The same covering argument as on page 31 proves bijectivity there. The global map is continuous, proper and bijective, hence a homeomorphism. #h(1fr) □
+
+#pagebreak()
+#tag[34   /   HEIGHTS AS VALUATION DATA]
+= Recovering the contact tree
+Consider a family with $d$ distinct feasible critical directions for small $t>0$, all staying away from the two endpoints. Use increasing order as the labels. Assume convergent real Puiseux series in $t$ and write $nu(t)=1$. Let
+$ c_i=nu(u_(i+1)-u_i), quad h_i=nu(g_i), quad 1<=i<d. $
+The use of $u$ instead of $v$ preserves these orders. Differences between nonconsecutive coordinates have order the minimum of the intervening $c_i$, because all leading coefficients of consecutive differences are positive.
+
+#band[*Contact theorem.* The ordered gap valuations, the consecutive contact orders and the labelled evaluation hierarchy determine each other in this family. In particular
+$ h_i=c_i+sum_(j=1)^d min_(min(i,j)<=l<=max(i,j-1)) c_l . $]
+
+Indeed the location theorem gives
+$ f'(u)=U(u) product_(j=1)^d (u-u_j) $
+with $U$ a positive analytic unit on the relevant real interval, depending analytically on the tuple. This follows from the formula on page 29, using positive divided differences of $tanh$. In the integral over gap $i$ substitute $u=u_i+v(u_(i+1)-u_i)$. The Jacobian contributes $c_i$. Each distance factor contributes the indicated minimum. After taking out these powers the limiting integrand has fixed sign and is nonzero on $0<v<1$. This is the all-real case of the area valuation formula [F].
+
+== The inverse recursion
+Let $c$ be the smallest contact order. The smallest height order is $(d+1)c$, attained exactly at the edges where $c_i=c$. Cut there. Inside each resulting cluster subtract the smallest height order from all its remaining height orders. The same formula now holds on that cluster with relative contacts $c_i-c$, since the outside distances have all contributed $c$. Recurse and add back the parent depth.
+
+The order is generated by the single direction coordinate since the denominators for scale elimination are units on the entire finite germ. Vandermonde determinants give $delta(S)=sum_(i<j, i,j in S) nu(u_j-u_i)$. Theorem B of the foundation paper gives the equivalence. Only pair readings are needed in this inverse direction.
+
+#pagebreak()
+#tag[35   /   ANALYTIC LIFTING OF GAPS]
+= Exactly how much ramification is needed?
+Prescribe any positive real analytic gaps $g_i(t)$ for small $t>0$, analytic also at zero, allowing zeros there. Compute the rational numbers $c_i$ by page 34 and let $L$ be the least common multiple of their denominators, taking $L=1$ for the empty list.
+
+#band[*Lifting theorem.* The unique centered ordered critical coordinates and the resulting normalized data are analytic in $s=t^(1/L)$ near zero from the right. The least possible ramification for the ordered coordinates is exactly $L$.]
+
+Use variables $a_i>0$ in the ansatz $u_(i+1)-u_i=s^(L c_i) a_i$, centering by the mean. Express each signed height difference by integration as on page 34. Divide out $s^(L h_i)$ using the known sign for positive $s$. The resulting map extends analytically in $s$ and $a$ near any positive $a$ at $s=0$. Indeed each distance in the integrand is a sum of gaps with coefficients depending affinely on the integration variable. Factoring the minimum power requires no division by a varying coefficient.
+
+== The leading equations are triangular
+At depth zero, keep the nonvanishing gaps of the critical coordinates. Their limiting height equations are exactly the face map of page 33, with multiplicities the cluster sizes. If there is only one limiting point this first step is empty.
+
+At a positive cluster depth $c$, take the children obtained by cutting the internal edges of order $c$. Their successive separations at that order are the corresponding $a_i$. Write their relative positions as $z_1<dots<z_l$, starting at zero, and their sizes as $m_j$. For every gap at the split the limiting equation is a positive common factor times
+$ integral_(z_i)^(z_(i+1)) product_j abs(v-z_j)^(m_j) thin d v. $
+The common factor is the unit at the limiting point times the product of the leading absolute distances to the outside points. Each such distance is fixed by a split at a smaller depth. The finer separations disappear in the limit. Thus one solves the equations from shallow to deep, with disjoint clusters independent at a given depth.
+
+#pagebreak()
+#tag[36   /   DESCENT]
+= When do the data stay analytic in t?
+The polynomial gap map at each split is an analytic diffeomorphism on the open orthant. For completeness let $P'=product_j (v-z_j)^(m_j)$. A variation fixing all gap integrals makes the variation of $P$ minus a constant divisible by $P'$, by the same multiplicity argument as on page 33. Degree forces a translation, removed by $z_1=0$. Properness follows since the sum of absolute integrals grows as the span to the power $1+sum m_j$ times a positive continuous factor on the compact set of ordered positions of span one. A merger forces its gap integral to vanish. This is the polynomial critical-value argument of Douady and Sentenac [E].
+
+Thus the leading equations have a unique positive solution and invertible block triangular Jacobian. The analytic implicit function theorem gives the lifts. Uniqueness on $s>0$ identifies them with the height inverse. The contact orders force the claimed minimal denominator for the ordered roots. #h(1fr) □
+
+== A descent test for the pencil and sample
+If $L=1$, the normalized data are analytic in $t$. If $L>2$, they cannot be. Otherwise rotation of $s$ by a primitive $L$th root would send the critical tuple into the same real root set. Each rotated consecutive difference would have real leading coefficient, forcing $2 c_i$ integral for every $i$.
+
+For $L=2$, write $H_1=0$, $H_(i+1)=H_i+(-1)^(i+1) g_i$. Compute the list $sigma$ of labels in increasing order after $s arrow.r -s$. At each split reverse the order of children if twice its depth is odd, retaining the order otherwise. Apply this within every child as well. This rule follows from the sign of the first nonzero coefficient of each difference.
+
+#band[*Exact test.* The normalized data descend to analytic functions of $t$ if and only if $H_(sigma(i))=H_i$ as germs for every $i$.]
+If the data descend then the reordered tuple and values agree on both sides in $s$, up to an additive constant on heights which sums to zero under a permutation. Conversely, analytic continuation preserves the labelled signed differences because they are functions of $s^2$. The stated equality gives identical gaps after sorting, hence identical centered positions and data by uniqueness. The data are therefore even and descend.
+
+#pagebreak()
+#tag[37   /   CROSSING A REAL WALL]
+= From heights to the opposite real side
+When $L=2$ and descent holds, let $tau$ be the permutation taking an original label to the label of its analytic continuation through $s arrow.r -s$. It is the inverse of the sorting permutation on page 36 and an involution. At $t<0$ substitute imaginary $s$. Conjugation is precisely $tau$. Thus the number of real critical points on this side is the number of fixed labels. Every real direction remains feasible by continuity. The same description with the identity permutation holds when $L=1$.
+
+The relative order of fixed labels on the negative side is also determined. A difference of two fixed coordinates is an even series in $s$, of integral order $c$ in $t$. Retain its sign if $c$ is even and reverse it if $c$ is odd. In increasing real order the points alternate between minima and saddles, starting with a minimum. Indeed the profile derivative is negative on the far left, has simple real zeros and the scale direction is positive. Distinctness on a small punctured neighborhood follows from the analytic differences.
+
+== Three critical directions
+#table(columns: (30%, 19%, 51%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eef6f4")},
+ [Height gaps], [Contacts], [Outcome],
+ [$(t^2,t^2)$], [$(1/2,1/2)$], [Reflection preserves the heights. The middle point alone stays real across zero.],
+ [$(t^2,2t^2)$], [$(1/2,1/2)$], [Reflection fails the height test. A square root is needed even for the data.],
+ [$(t,t)$], [$(1/4,1/4)$], [The ordered roots require a fourth root. The data cannot descend to the original parameter.],
+ [$(t^4,2t^4)$], [$(1,1)$], [The data descend and all three points stay real.])
+
+#band[The first two rows have identical contact orders and thus identical valuation hierarchies on the positive side. Descent requires an equality of entire height germs. The contact tree alone cannot decide it.]
+
+The claim concerns the normalized inverse with zero mean in the hyperbolic coordinate. Changing the parameterization of the pencil by a moving projective transformation changes the normalization problem.
+
+#pagebreak()
+#tag[38   /   SCOPE OF THE PENCIL RESULTS]
+= What is fixed in each inverse?
+The inverse on pages 28–31 fixes the ordered slope multiplicities, the two endpoint slopes and the total sample mass. Given the complete feasible critical divisor it recovers the other slopes and the group masses. The height inverse further fixes the translation of the hyperbolic coordinate and replaces the critical divisor by its consecutive absolute height gaps. These are different experiments from varying only the sample on a fixed pencil.
+
+For example, the archived study *How many Gaussian score solutions are real?* constructs one rational pencil realizing every admissible pair of real and feasible counts. It separately prescribes the heights of the likelihood maxima with a rational pencil chosen for that purpose. Here simultaneous prescription of all heights, including the intervening saddles, uses real slopes. Rational outputs are not asserted.
+
+== Related results
+[D] #link("https://arxiv.org/abs/1909.04553")[Coons, Marigliano and Ruddy] give the generic degree of a two-dimensional linear covariance model. The profile reduction here works with coincident slopes grouped before forming the numerator. When the target numerator is constant, the moment equations are related to the classical residue problem for differentials with one zero. See #link("https://arxiv.org/abs/2007.14872")[Gendron and Tahar] on isoresidual fibrations. The proof here uses one ordered real locus and allows a varying numerator with strictly positive endpoint coefficients.
+
+[E] #link("https://arxiv.org/pdf/math/9809096#page=49")[Douady and Sentenac, Appendix A to Milnor and Tresser], give the polynomial critical-value argument used at cluster splits. For the covariance profile the derivative is rational in an exponential coordinate, and the spread bound on page 32 replaces the homogeneity of polynomials.
+
+[F] #link("https://arxiv.org/pdf/2306.04601#page=13")[Bodin, García Barroso, Popescu-Pampu and Sorea, Proposition 5.1], compute valuations of area series from the contact tree. We use its real case, invert it for ordered contacts and combine it with the pencil height map and analytic descent.
+
+== Evidence
+Run #raw("python3 -B invariants/lab/pencil_inverse.py") to check the Chebyshev and three-direction formulas, barycentric equations, polynomial leading integrals and inversion on 819 contact patterns. These calculations supplement written proofs. They provide no evidence of priority.
+
+#pagebreak()
+#tag[39   /   SENSITIVITY]
+= Both inverses are strictly totally positive
+Assume the critical directions are simple and feasible. Use increasing log coordinates $u_i$ as on page 32. In this section renumber the finite node coordinates $theta_j$ by $1<=j<=d$ and their residues by $lambda_j$, so $lambda_j$ has sign $(-1)^j$. Write $l_j=theta_(j+1)-theta_j$ for the node spacings.
+
+#band[*Sensitivity theorem.* Every minor of each of the following square Jacobians, with row and column labels in increasing order, is positive:
+$ (frac(partial theta_j,partial u_i))_(j i),
+quad (frac(partial l_j,partial g_i))_(j i). $
+The first matrix is doubly stochastic. In particular, increasing a single critical location increases every finite node coordinate. Increasing a single height gap, keeping the others fixed, increases every node spacing.]
+
+== The kernel calculation
+Let $K(u,theta)=1/cosh(u-theta)^2$. Its minors at strictly increasing arguments are positive. With $x=exp(2u)$ and $y=exp(2theta)$ this kernel is $4x y/(x+y)^2$. Remove the positive row and column factors. The Wronskian for any increasing list of functions $(x+y_j)^(-2)$ is positive. Its row of derivative order $r$ has entries $(-1)^r (r+1)! (x+y_j)^(-2-r)$. Factoring reduces to the Vandermonde determinant on decreasing reciprocals, whose sign cancels the row signs. The zero bound on page 30 now gives nonvanishing and bringing the arguments together gives positive sign.
+
+Differentiate $f'(u_i)=0$. The matrix with entries $K(u_i,theta_j)$ times the diagonal of the finite residues sends the node motion to $-f''(u_i)$ times the critical coordinate motion. The signs of $f''(u_i)$ are $(-1)^(i+1)$. The complementary minor formula for the inverse of the kernel matrix has checkerboard signs, exactly canceled by these two diagonal factors.
+
+Translation gives row sums one. Also
+$ f'(u)=C frac(product_i sinh(u-u_i),product_j cosh(u-theta_j)) $
+by factorization in $exp(2u)$, with $C>0$. Taking the ratio of the absolute limits at the two ends shows $sum theta_j-sum u_i$ is constant for fixed multiplicities. This gives column sums one.
+
+#pagebreak()
+#tag[40   /   SPACING AND STABILITY]
+= Why larger gaps spread every pair
+Write $L_(i j)=integral_(u_i)^(u_(i+1)) K(u,theta_j) thin d u$. Every minor of this rectangular matrix is positive by integrating the corresponding determinant over ordered intervals. Differentiating the absolute height gaps gives
+$ frac(partial g_i,partial theta_j)=(-1)^(i+1+j) abs(lambda_j) L_(i j). $
+Endpoint terms vanish by stationarity. Fix a finite node $theta_b$ to remove translation. Delete column $b$ to obtain a square derivative. The complementary minor formula shows that the inverse restricted to the rows $j>b$ has all minors positive. Indeed the new column number before inversion is $j-1$ to the right of the deletion, so the sign pattern there cancels the checkerboard of the inverse.
+
+Take consecutive spacing rows $b,dots,b+h-1$ and any $h$ gap columns. Their determinant equals the corresponding determinant for the motions of nodes $b+1,dots,b+h$, since taking differences from the fixed node is unit lower triangular. Hence every minor with consecutive rows is positive. The initial-minor criterion, #link("https://arxiv.org/pdf/math/9912128#page=5")[Fomin and Zelevinsky, Theorem 9], proves the assertion for all minors. #h(1fr) □
+
+== Global consequences
+Between two ordered critical tuples, integration on the segment gives an average of doubly stochastic matrices. Thus $norm(Delta theta)_infinity <= norm(Delta u)_infinity$, with strict inequality for simple tuples unless the change is a common translation. The weak bound extends to merged tuples by continuity. Also every node spacing is bounded below by its value at zero gaps, by the height inverse and continuity. In the equal multiplicity case this reference configuration is the interlacing Chebyshev pair.
+
+== Numerical reconstruction
+The script #raw("pencil_solver.py") implements both inverses by continuation and damped Newton iteration. It checks the output from the original positive masses, independently of the equations used during continuation. For four equal groups and height gaps $(0.1,0.1,0.2,0.2)$ it gives slopes approximately $(-1,-0.806895,0.772924,1)$ and masses $(0.009906,0.431856,0.551341,0.006897)$. All three minima have equal height. This rounded example illustrates the theorem. Numerical residuals provide no interval certificate.

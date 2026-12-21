@@ -16,6 +16,10 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [Two positive sample paths, pp. 14–15](statistics/indices.pdf#page=14) | In one product model the local scalar hierarchies agree but the absolute alternating counts are 2 and 0. The affine relations in the integral tensors recover the distinction. |
 | [Local realization, pp. 17–21](statistics/indices.pdf#page=17) | A fixed rational linear model realizes all analytic unfoldings with prescribed variable and Milnor number bounds, up to a positive square, rescaling and a parameter function. |
 | [Ten-coordinate model, pp. 22–24](statistics/indices.pdf#page=22) | A positive rational sample family changes its alternating count from 0 to −2. An adaptive procedure based only on valuation data after rational preprocessing cannot detect the chamber on every input. |
+| [Optimal jet designs, pp. 26–27](statistics/indices.pdf#page=26) | The monomial count suffices in every dimension for degrees up to three and in every degree for one state variable. |
+| [Pencil inverse, pp. 28–33](statistics/indices.pdf#page=28) | Normalized inverse from all feasible critical directions or from the whole ordered list of height gaps. |
+| [Collisions, pp. 34–37](statistics/indices.pdf#page=34) | Gap orders recover the oriented sequence of contacts. A separate equality test on the gaps decides analytic descent. |
+| [Sensitivity, pp. 39–40](statistics/indices.pdf#page=39) | Both inverse Jacobians are strictly totally positive for simple feasible configurations. |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 
@@ -31,6 +35,18 @@ The underlying statistical arguments form three parts of a single story.
 1. [Separated samples](../invariants/morse-recovery.pdf) realize polar coefficients by counting real critical points by index. Placement enters in a separate inverse problem.
 2. [Moving the sample](../invariants/real-spectrum.pdf) uses simple branching to interpolate real counts. Comparing two evaluation orders distinguishes genuine branching from projection artifacts.
 3. [Variance hyperplanes](../invariants/variance-modes.pdf) give sharp bounds by root counting and inertia. The symmetric collision supplies the germ for the application above.
+
+### Try the inverse
+
+Run from the repository root with the paper dependencies installed.
+
+```sh
+python3 -B invariants/lab/pencil_solver.py locations -0.5 0 0.5
+python3 -B invariants/lab/pencil_solver.py heights 0.1 0.1 0.2 0.2
+python3 -B invariants/lab/pencil_solver.py heights 0.003 0.01 0.01 0.003 --groups 1 2 2 1
+```
+
+The first experiment returns the three slopes −1, 0, 1 and sample fractions 3/22, 8/11, 3/22 up to rounding. The second specifies three equal minima and two intervening saddles. The last varies the multiplicities. Heights are differences of the negative log likelihood profile in the normalization on page 28. The output masses are fractions of the total sample. The [numerical checks](../invariants/lab/check_pencil_solver.py) recompute the original score and test sensitivity. These residuals are not certified error bounds.
 
 ## 2. Curve singularities
 
