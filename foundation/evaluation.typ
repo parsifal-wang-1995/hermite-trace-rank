@@ -15,14 +15,14 @@
 #let tag(body) = text(size: 10pt, weight: "bold", fill: warm, body)
 #tag[FOUNDATIONS   /   01]
 = Evaluation actions on finite fibers <contents>
-How much of a degenerating polynomial system survives passage to a tensor? How much survives a second passage from that tensor to a number?
+How much of a collision survives passage to a tensor? What does its scalar retain?
 
 Consider a finite flat family over a discrete valuation ring with split, reduced generic fiber. Its integral functions act on its normalization. Each sheet supplies a one-dimensional eigenline, and multiplication preserves that line. Recording the input and output of this action at separate sites gives a canonical three-legged tensor up to integral changes of basis.
 
 #band[*The distinction.* The tensor determines the order up to relabelling. Its table of readings on labelled subsets at one interior placement determines precisely the colengths of the projected orders. These two answers differ already on three sheets. If we may append a specified row of function values, equality of one scalar before and after tests whether that function belongs to the order.]
 
 == The route through the paper
-#table(columns: (13%, 29%, 58%), stroke: none, inset: 3.15pt,
+#table(columns: (13%, 29%, 58%), stroke: none, inset: 3.0pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2–9]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
  [#link(<scale>)[10–17]], [Scale variation], [Second variation and statistical examples.],
@@ -42,7 +42,8 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
  [#link(<jets>)[87–93]], [Higher jets], [Colength, discriminants and real contact bounds.],
  [#link(<socle>)[94–98]], [The height class], [A real modulus in two infinite plane series.],
  [#link(<realforms>)[99–109]], [Real right classes], [A sharp sign bound for the central germ.],
- [#link(<plane>)[110–123]], [Plane contact classes], [Recovery in general directions and an exceptional family.])
+ [#link(<plane>)[110–123]], [Plane contact classes], [Recovery in general directions and an exceptional family.],
+ [#link(<contact>)[124–133]], [Principal ideals], [Contact uniqueness and three full readings.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
@@ -2301,3 +2302,177 @@ has the same critical ideal over the disk. The special Tjurina number is 43, and
 The program #raw("check_plane.py") computes the last three columns by ordinary jet reduction. For the last column subtract the dimension of the intersection of the centered kernel with $h R$, using the differential restricted to that ideal. It also checks the homogeneous equations, the exact identities on the gradient line and the leading height calculation. The option #raw("--pencil 6") prints the slope determinants for $m=6$.
 
 #band[*Statistical reading.* Locally in all the parameters at once, the uniform theorem on pages~173–180 of the companion realizes the family on page 121 by positive samples in one rational three-dimensional diagonal covariance model, up to the common positive scale, additive term and scale square. The residual plane contact distinction survives. The order and its matching of the critical points survive by the chain rule.]
+
+#pagebreak()
+#part[XI   /   A test on the unmarked order][PRINCIPAL IDEALS   /   124]
+= Which contact classes does an action allow? <contact>
+Work now over $CC$ in minimal state dimension, with contact equivalence of the centered central functions. Fix a generically simple complete intersection order $A$ on a disk as on page 40. Suppose it admits a potential. The data can be the full unmarked evaluation action on the split disk. Use that disk throughout, or keep the original order with descent. Let $R=A slash w A$ for parameter $w$.
+
+Reduce the stationary order $P$ to $R$ and remove constants. Denote the resulting linear subspace by $V$. The admissible centered marks form a nonempty Zariski open subset $V^*$ of $V$. Indeed page 44 gives one polynomial on $P slash w P$ for generation. Expand it in the kernel coordinates of the linear projection to $V$. At least one coefficient must be nonzero for a mark to be admissible. The same description works for a special algebra alone, with $V=K$ the entire centered kernel and using page 100.
+
+#band[*Contact criterion.* For $h in V^*$ record the principal ideal $h R$. It determines the central contact class. Only finitely many of these ideals can give the same class. In particular the unmarked input determines a unique contact class exactly when all the ideals agree.]
+
+The criterion is over a fixed algebra with its own elements. Isomorphic quotients can occur at distinct ideals. The assertion of finiteness is needed to pass from ideal comparisons to actual recovery.
+
+== From the order to potentials
+When comparing to another realization, lift its order isomorphism in minimal coordinates as on page 120. Its centered height thus contributes to $V^*$. Conversely each member of $V^*$ is represented by a generating potential. Keeping its state derivatives as the equations gives the same order. The result is about central contact classes, with no assertion of contact equivalence of whole families.
+
+In particular $V$ can differ greatly between orders with the same special algebra. We compute the difference for the plane problem on pages 128–133.
+
+#pagebreak()
+#tag[THE FINITENESS STEP   /   125]
+= A contact orbit meets only finitely many ideals
+The Tjurina algebra of a central potential with mark $h$ is $R slash (h)$. By the complex Mather–Yau theorem [10], equality of the principal ideals is sufficient, and isomorphism of the quotients is equivalent to contact equivalence.
+
+Stratify $V^*$ by $p=dim h R$. On such a stratum the map
+$ h mapsto h R in "Gr"(p,R) $
+is algebraic, given by the image of the multiplication matrix. Fix a Tjurina algebra. Its isomorphism locus is constructible. Locally on an invertible minor write the quotient multiplication in a basis and project the polynomial equations for an invertible algebra map. We show that on every irreducible locally closed piece of this locus the ideal map is constant.
+
+== The differential
+At a smooth point lift varying marks locally to central functions $G$ with the same critical ideal $I$. Use the stationary classes of page 100, or the subspace of page 108 in the relative case. A linear section adjusted to pass through one generating lift gives such a choice nearby by openness. Polynomial representatives suffice.
+
+The jets of the functions lie in a single orbit of the finite jet group of contact transformations. Use degree at least $2 mu$ for $mu=dim R$. The orbit is smooth and locally closed, and its tangent is the image of the infinitesimal action in characteristic zero. Thus for any tangent vector the derivative of $G$ lies in $(G)+I$ to the chosen precision. Indeed the infinitesimal operations are multiplication by a function and differentiation along a vector field vanishing at the origin. In $R$ this gives $dot(h) in h R$.
+
+The differential of the ideal map sends $h r$ to $dot(h) r$ modulo $h R$, hence vanishes. This expression follows by varying the columns with $r$ fixed. A morphism on an irreducible complex variety with zero differential on a dense smooth open is constant, by separability. There are only finitely many pieces. Finally, if all contact classes agree, rank is constant and the image of the irreducible $V^*$ is finite, hence a point. #h(1fr) □
+
+#pagebreak()
+#tag[ONE COMPARISON AND A DETERMINANT   /   126]
+= An intrinsic test for uniqueness
+Fix any admissible $h$ and choose any lift $z in A$ of it. Define two full lattices
+$ L_h=O dot 1+z A+w A, quad M_h=L_h+P. $
+They do not depend on the lift. The first is the inverse image of $CC+h R$ and the second of $CC+h R+V$. Thus
+#band[$ q(h)=dim "im"(V arrow.r R slash (h))=delta(L_h)-delta(M_h). $
+The equality $q(h)=0$ can be tested by equality of the two full readings at any one positive scale and interior site, by Theorem C.]
+
+If this test fails, contact uniqueness fails by page 124. Otherwise $V subset.eq h R$. For $h=0$ we are done. For nonzero $h$, project $P slash w P$ to $V$ as on page 124 and restrict the generation determinant to the inverse image of
+$ V ∩ frak(m)_R h R, $
+where $frak(m)_R$ is the maximal ideal. Uniqueness holds exactly when this restricted polynomial is identically zero. Indeed every other element of $V$ generates the same ideal as $h$ by Nakayama. An admissible mark on the indicated subspace gives a strictly smaller ideal and a larger Tjurina number.
+
+== Counting finite possibilities
+A recursive version uses only linear subspaces and polynomial tests. At a stage with admissible marks in a subspace $W$ starting at $V$, form the ideal $J=R W$. If $J$ is not principal, infinitely many contact classes occur. Indeed if only finitely many classes occurred, by page 125 finitely many principal ideals would cover a dense open of $W$ and one would contain $W$, forcing $J$ principal.
+
+If $J$ is principal and nonzero, the open part outside $frak(m)_R J$ gives one class. Count it and continue on $W ∩ frak(m)_R J$, testing again for any admissible mark. If $J=0$ and a mark is admissible count just one. Each continuation strictly lowers the ideal dimension, so the counted classes have different Tjurina numbers. This is a finite decision procedure for uniqueness, finite ambiguity or infinitely many classes.
+
+#pagebreak()
+#tag[MEASURING MODULI   /   127]
+= How many parameters can vary?
+The answer can be expressed without selecting normal forms. For each dimension of principal ideal take the Grassmannian image on page 125. Consider the maximum of the dimensions of these constructible images. This counts continuous contact parameters in the following precise sense. Each ideal determines a class and the fibers of the identification of equal classes are finite. A smooth patch of the image therefore parametrizes classes up to finite identification. Conversely the image dimension bounds the dimension of any algebraic family in the given locus with finite identifications.
+
+If $dim h R$ is constant on $V^*$, the number is
+#band[$ max_(h in V^*) q(h). $]
+Indeed the differential of the ideal map on the open set has kernel $V ∩ h R$ by page 125, using $r=1$ for the reverse implication. The generic rank equals the image dimension and is maximal. With different ideal dimensions one instead uses the tangent spaces to smooth rank strata.
+
+For example at the special algebra of page 111 all marks with nonzero degree-one coefficient are admissible. In $B$ of page 112 the corresponding relation is $s$ plus higher terms, up to a scalar. Its quotient has length $m-1$ as on page 117. The image of $K$ consists of powers starting at degree two on the resulting truncated curve. All these powers occur, by the triangular list on page 117, so the dimension $m-3$ is exact for this whole special-algebra problem.
+
+== The number of right parameters
+Over the disk the analogous right-equivalence count in the central fiber is $dim V$, by page 108 and the complex marked criterion. It also has a lattice formula,
+$ dim V=mu-1+delta(A)-delta(P+w A). $
+These tests assume the constructed lattices are supplied. The full action recovers the underlying multiplication and the differential kernel used to build them. A fixed scalar table of the original action alone is a weaker observation.
+
+#pagebreak()
+#tag[THE FULL SPECIAL IMAGE   /   128]
+= Two ranks along a gradient line
+Return to $n=2m$ and $F_a$ on page 111. Write $A$ for the critical order on the splitting disk $t=w^(n-1)$, and $V_a$ for its space $V$ of centered special marks. We now count all the independent coefficients, including the ones lost on passage to contact equivalence.
+
+#band[*Full rank theorem.* The following are the numbers of central parameters at a fixed unmarked order, with the meaning on page 127.
+#table(columns: (34%, 28%, 38%), stroke: none, inset: 5pt,
+ [Slope], [Right], [Contact],
+ [General $a$], [$2m-4$], [$0$],
+ [$a=1$], [$3m-7$], [$floor((m-2)/2)$])
+In both rows every admissible mark gives the listed $q(h)$.]
+
+The contact rank at $a=1$ needs only the low degrees already computed. In the rectangle $B$ a generating mark has the form
+$ Z (lambda s+sum_(d=2)^(m-2) b_d T_d + "higher terms"), quad lambda!=0, $
+where $T_d$ is from the one solution line on page 121. All those $T_d$ are even in $z=x-y$. To compute in the quotient by the mark, eliminate $s$ as a function of $z$ in the parentheses. This gives an even series beginning in degree at least two through degree $m-2$, by uniqueness in the implicit function theorem. The truncations on $x,y$ give $z^(m-1)=0$ since each has a nonzero linear coefficient after elimination. The image consists of even powers starting at two, and each is attained to leading order by the corresponding $T_d$. This proves the stated dimension, and page 127 applies since the ideal dimension is constant.
+
+For general slope all low coefficients except the one of $s$ vanish by page 120, so the contact rank is zero. To compute the right column we need the higher terms as well.
+
+#pagebreak()
+#tag[BOUNDARY COEFFICIENTS   /   129]
+= Continuing beyond the contact quotient
+Use the notation of page 113 with degrees $d>=m-1$. For $d<=2m-4$ put
+$ l=d-m+2, quad b=m-2, quad J_d={l,dots,b}. $
+An empty range gives no indices. The monomials of $Z B$ at this degree have the form $Z x^i y^(d-i)$ with $i in J_d$. Use subscript $i$ for a coefficient of $x$-exponent $i$ in a form of fixed degree.
+
+#band[For $a!=0$, the possible degree-$d$ parts of a mark in $V_a$, omitting the common factor $Z$, are precisely the multiples by $-1/(n(N+1))$ of the lists $(T_i)_(i in J_d)$ subject to
+$ E_i=0, quad (d-i) U_(i-1)=a i V_i quad (i in J_d). $
+The choices at different degrees are independent.]
+
+To see the boundary issue, write any stationary representative, after removal of its constant, as a sum of terms
+$ x^n U+2 y^n V+Z W, $
+where $U,V$ have degree $d-1$ and $W$ has degree $d$. In the low degrees use page 114. For higher degrees the decomposition exists since any term of degree at least $n+m-1$ outside $(x^n,y^n)$ is divisible by $Z$. Keep $W$ only on exponents less than $m$ in each variable, assigning the others to the pure-power summands of the next degree.
+
+After using $C_d$ from page 113, the remaining column to be represented in the critical ideal is
+$ nabla (Z W)-C_d nabla (Z s). $
+Its first component is divisible by $x^(m-1)y^m$, and its second by $x^m y^(m-1)$. Every nonstandard monomial of this column vanishes in $R$. Indeed it is divisible by $x^(n-1)y^(m-1)$ or its transpose. The first derivative substitution then forces the other variable up to exponent at least $n-1$, and the second brings back a multiple of the first monomial with a factor of order at least two. This is the argument on page 112 with one less power.
+
+#pagebreak()
+#tag[THE RECURSION   /   130]
+= Why there are no hidden compatibility tests
+At index $i$ the equations for $W_i$ concern the two derivatives of $Z x^i y^(d-i)$. Both are standard exactly for $i in J_d$. Then page 113 applies at this coefficient. The equations impose $E_i=0$ and the indicated value of the mark. With one standard derivative the corresponding coefficient of $W$ is fixed by that one equation. It does not affect the mark since its exponent in $W$ reaches $m-1$. With neither standard there is no condition. This analysis applies to the sum over all degrees because the remaining standard monomials are a basis.
+
+The nonstandard remainder on page 129 is represented by a matrix times $nabla f$, of order at least $d$ with entries in
+$ (x^(m-1), y^(m-1)). $
+Indeed in reducing a monomial by one initial derivative, the quotient retains at least $m-1$ powers of the other variable. Subsequent substitutions retain this property, increasing the order at each step. Thus the expression exists in formal series.
+
+== The curl
+To make the matrix times $(1,a)^("T")$ a gradient, at degree $d-2$ in its curl the contribution from $C_d$ is
+$ (1-1/n)((d-i)U_(i-1)-a i V_i) $
+at $x^(i-1)y^(d-i-1)$ for $1<=i<=d-1$. Earlier remainders contribute only in $(x^(m-2),y^(m-2))$. This misses exactly the displayed interior positions. Necessity follows as on page 119, since changing the gradient matrix adds syzygies with entries of order at least $n-1$.
+
+For sufficiency correct the known curl at every outside position. At $i<l$ use $U_(i-1)$, absent from every interior equation. At $i>b$ use $V_i$, also absent there. These choices do not interfere, and $a!=0$. For $d>2m-4$ all positions are free. Now choose $W$ and represent the remaining column as above, continuing recursively. This gives a formal matrix with exact curl zero and therefore a stationary lift linear in $t$. Formal marks suffice since completion of the disk is flat and commutes with the finite kernel on page 40. This proves page 129.
+
+#pagebreak()
+#tag[THE TWO FREE ENDS   /   131]
+= Only two coefficients per higher degree
+Let $k_d=abs(J_d)=2m-3-d$. The terms of $U,V$ entering the equations and the $T_i$ on page 129 are
+$ V_(l-1), V_l,dots,V_b, quad U_(l-1),dots,U_b. $
+Eliminate $U_(i-1)$ for $i in J_d$ by the curl equation. The equations $E_i=0$ then allow exactly two free values. Start with $V_(l-1),V_l$. In successive rows solve for $U_i$ using the nonzero coefficient $e_(d-1-i)$ of page 120. If $i<b$, the curl equation supplies $V_(i+1)$. For the last row $U_b$ itself is the endpoint.
+
+When $k_d=1$, taking $U_(i-1)=V_i=0$ and $U_i=V_(i-1)=1$ gives nonzero $T_i$. For $k_d>=2$ we test when the two free values map injectively into the list of $T_i$.
+
+== Vanishing of all interior coefficients
+Put $r_i=a i/(d-i)$ and $c=(m+1)/(m(n+1))$. Setting both $E_i$ and $T_i$ zero gives
+$ U_i=-c(n r_i+1)V_i, quad V_(i-1)=-c(r_i+n)V_i. $
+Indeed in the coefficient formula of page 113 both $T_i$ and the corresponding coefficient of $theta T$ vanish. Solve the remaining two equations and substitute $U_(i-1)=r_i V_i$.
+
+If one interior $V_i$ vanishes all entries vanish. This follows in both directions by the recurrence, using $r_j!=0$. A nonzero kernel thus requires, for every adjacent pair,
+#band[$ r_(i+1)=c^2 (n r_i+1)(r_(i+1)+n). $]
+After clearing denominators this is a quadratic in $a$ with nonzero constant term. Hence the map is injective for general $a$.
+
+#pagebreak()
+#tag[THE EXACT RANK   /   132]
+= Counting the extra marks
+At $a=1$ the left side of the boxed equality on page 131 is strictly larger. After multiplication of the difference by $m^2 (n+1)^2(d-i)(d-i-1)$ the result is
+$ d(4m^4+6m^3+4m^2-1-2d m(m+1)^2) $
+$ +(4m^2+2m-1)i(d-1-i)>0. $
+Indeed the expression in the first parentheses is at least $8m^3+20m^2+10m-1$ since $d<=2m-5$ when there are adjacent positions. Thus at both slopes in the theorem the higher part has dimension
+$ sum_(d=m-1)^(2m-4) min(2,2m-3-d)=2m-5. $
+The mark from $f$ adds one. At $a=1$ each degree from $2$ to $m-2$ adds one more by page 121 and injectivity on the mixed coefficients. For a general slope none does, by page 120. This proves the full rank theorem. #h(1fr) □
+
+== A finite procedure at any nonzero slope
+Take the rank of the map $T$ on the solution space at each degree. Up to $m-2$ use all rows of $E$ and of the curl. From $m-1$ use just the rows of page 129. This computes $dim V_a$ exactly. For contact dimensions, keep the low polynomials $T$ and eliminate $s$ as on page 128, allowing arbitrary coefficients on a basis of the low image. The quotient by a generating mark always has the same dimension, so page 127 gives the generic rank of the resulting list.
+
+Only one high degree can have an exceptional drop. For three or more consecutive positions the necessary quadratics on page 131 for $i=l$ and $i=b-1$ have reversed coefficients, since the indices sum to $d-1$. Their leading and constant coefficients are unequal. A common root must thus be $1$ or $-1$. The strict inequality above excludes $1$. The quadratic of the cleared difference has negative leading and constant coefficients and is positive at one, so both roots are positive. This leaves $d=2m-5$ as the sole possible high exception.
+
+#pagebreak()
+#tag[THREE FULL READINGS   /   133]
+= Measuring the ambiguity at a positive scale
+For the family of page 111 the closed fiber rank is $mu=(n-1)^2$. In the splitting parameter $w$ the Smith orders of the full evaluation lattice are $i+j$ with $0<=i,j<=n-2$, independent of nonzero $a$. Indeed evaluate the monomial basis on page 112. The row of $x^i y^j$ has factor $w^(i+j)$, and the remaining rows reduce to the invertible grid matrix on page 122.
+
+Thus $delta(A)=mu(n-2)$. Use the three suborders of pages 126–127. For general slope or slope one and any one admissible $h$, the number of right parameters and the number of contact parameters are respectively
+#band[$ mu(n-1)-1-delta(P+w A), quad delta(L_h)-delta(M_h). $]
+All the lattices are constructed from the order. Pick the mark by the determinant test on page 44. A supplied height vector is unnecessary. These are readings of additional actions and require the coefficients of the original order to construct them.
+
+== The scale
+Each of these orders lies between $w A$ and $A$. Thus all Smith orders in nonnegative $w$-units are at most $2n-3$. At an interior site $b$, take
+$ s=b/(4 mu (2n-3)^2). $
+Round $(mu-Z_s)/s$ to the nearest integer. The estimate on page 84 bounds the systematic error by $1/8$ and a measurement error at most $s/16$ is allowed. The three colengths also follow from ordinary determinants or Smith reduction without the placed functional.
+
+For the 49-sheet case with $h=[f]$,
+#table(columns: (22%, 26%, 26%, 26%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Slope], [$delta(P+w A)$], [$delta(L_h)$], [$delta(M_h)$],
+ [1], [337], [336], [335],
+ [2], [338], [336], [336])
+The program #raw("check_plane.py") checks the formulas through $m=8$ at both slopes, including an independent upper bound on the possible marks by direct jet reduction with $t$ of weight $n-1$. Agreement with the constructive lower bound gives the exact ranks.

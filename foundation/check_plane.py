@@ -7,7 +7,9 @@ gradient identities. With --pencil print examples of exceptional slopes.
 """
 from argparse import ArgumentParser
 
-from flint import fmpq_mat
+from functools import lru_cache
+
+from flint import fmpq, fmpq_mat
 from sympy import Matrix, Poly, Rational, S, diff, expand, factor, symbols, zeros
 
 x, y, t, a = symbols("x y t a")
@@ -155,12 +157,98 @@ def central(m):
     return mu, tau, marks, image
 
 
+def surviving(m, d, slope):
+    """Project the homogeneous equations to the surviving rectangle."""
+    lo, hi = max(0, d-m+2), min(m-2, d)
+    eq = linear_map(m, d, slope)
+    idx = list(range(lo, hi+1))+[d+i for i in range(max(1, lo), min(d-1, hi)+1)]
+    A = eq[idx, :]
+    M = zeros(hi-lo+1, 2*d)
+    for i in range(lo, hi+1):
+        if i < d:
+            M[i-lo, i] = m
+            M[i-lo, d+i] = m+1
+        if i > 0:
+            M[i-lo, i-1] = m+1
+            M[i-lo, d+i-1] = m
+    test = Matrix([[(-1)**(d-i) for i in range(d+1)]])*M if not lo else zeros(1, 2*d)
+    return A.col_join(M).rank()-A.rank(), A.col_join(test).rank()-A.rank()
+
+
+def weighted_jet_bound(m, slope):
+    """Independent finite upper bound on the centered image of the arc.
+
+    Reduce x^r and y^r with the exact two critical equations. The parameter
+    has weight r. Each replacement lowers pure exponents or gains weight.
+    Test stationarity through weight 2n-5 and project to the central algebra.
+    """
+    n, r, top = 2*m, 2*m-1, 4*m-4
+
+    def basis(limit):
+        return [(i, j, l) for i in range(r) for j in range(r) for l in range(2)
+                if i+j+r*l <= limit]
+
+    degree = basis(top-1)
+    closed = [a for a in basis(top) if not a[2]]
+
+    @lru_cache(None)
+    def reduce_power(i, j, l):
+        if i+j+r*l > top:
+            return {}
+        if i < r and j < r:
+            return {(i, j, l): 1}
+        if i >= r:
+            i -= r
+            terms = [(1, i, j, l+1), (m+1, m+i, m+j, l), (m, m-1+i, m+1+j, l)]
+            den = n
+        else:
+            j -= r
+            terms = [(slope, i, j, l+1), (m+1, m+i, m+j, l), (m, m+1+i, m-1+j, l)]
+            den = 2*n
+        result = {}
+        for c, u, v, w in terms:
+            for key, value in reduce_power(u, v, w).items():
+                result[key] = result.get(key, 0)-fmpq(c, den)*value
+        return result
+
+    rows, joined = [], []
+    for l in range(2):
+        for i in range(top-r*l+1):
+            for j in range(top-r*l-i+1):
+                p = reduce_power(i-1, j, l) if i else {}
+                q = reduce_power(i, j-1, l) if j else {}
+                h = reduce_power(i, j, l)
+                row = [i*p.get(u, 0) for u in degree]+[j*q.get(u, 0) for u in degree]
+                rows.append(row)
+                joined.append(row+[h.get(u, 0) for u in closed])
+    return fmpq_mat(joined).rank()-fmpq_mat(rows).rank()-1
+
+
+def check_arc(m, slope):
+    data = [surviving(m, d, slope) for d in range(2, 2*m-3)]
+    marks = 1+sum(h for h, _ in data)
+    contact = sum(r for _, r in data)
+    assert marks == weighted_jet_bound(m, slope)
+    if slope == 1:
+        assert marks == 3*m-7 and contact == (m-2)//2
+    if slope == 2:
+        assert marks == 2*m-4 and contact == 0
+    n = 2*m
+    mu = (n-1)**2
+    return marks, contact, mu*(n-1)-1-marks, mu*(n-1)-1-(m-1)*(m-2)-contact
+
+
 def symbolic():
     m, d = symbols("m d")
     a0 = 2*m*m*(m+1)
     b = 1+2*(2*m+d-1)*(m+1)
     T = 4*a0-1
     positive = 4*(d-1)*(m+1)*(2*d*m**2-d+4*m**3+2*m**2-2*m)
+    i = symbols("i")
+    r = 2*m
+    test = m**2*(r+1)**2*(i+1)*(d-i)-(m+1)**2*(r*i+d-i)*(i+1+r*(d-i-1))
+    lower = d*(4*m**4+6*m**3+4*m**2-1-2*d*m*(m+1)**2)+(4*m**2+2*m-1)*i*(d-1-i)
+    assert not expand(test-lower)
     assert not expand(2*(m+d)*T+2*b*(m*b-d*(2*m+1))-(b+2*m+1)*(T-1)-positive)
     U = -m*(m+2)*x*x/(m+1)**2+2*x*y/(4*m**3+8*m**2+2*m-1)+y*y
     V = -U.subs({x: y, y: x}, simultaneous=True)
@@ -181,6 +269,9 @@ if __name__ == "__main__":
         for d in range(2, 2*m-3):
             check_linear(m, d)
         print("m, Milnor, Tjurina, centered marks, contact image:", m, *central(m), flush=True)
+        for slope in (1, 2):
+            print("  slope, arc marks, contact image, two colengths:",
+                  slope, *check_arc(m, slope), flush=True)
     if args.pencil:
         for d in range(2, args.pencil-1):
             D = linear_map(args.pencil, d, a).det(method="domain-ge")

@@ -50,6 +50,8 @@ The construction starts with [multiplication on the normalization](#1-why-an-act
 | [Reduction of the lift, pp. 108–109](evaluation.pdf#page=108) | The two reductions of the relative stationary height | A test for lifting a prescribed map, and the precise dimension of the freedom when the mark is forgotten. |
 | [One plane algebra, pp. 110–118](evaluation.pdf#page=111) | The full special multiplication table with the mark omitted | $(m-2)^2+1$ independent mark parameters and a polynomial family of $m-3$ distinct analytic curve types at fixed gradient ideal. |
 | [The slope test, pp. 119–123](evaluation.pdf#page=119) | The integral evaluation action along one gradient line in this family | The central contact class for general slopes, and an unbounded family with identical action at slope one. [Exact calculations](check_plane.py). |
+| [Principal ideals, pp. 124–127](evaluation.pdf#page=124) | The attainable centered marks at an unmarked complex order | A uniqueness test and a finite procedure for counting contact classes when there are finitely many. |
+| [Three full readings, pp. 128–133](evaluation.pdf#page=133) | The stationary order and the inverse image of a principal ideal with constants | The exact dimensions of right and contact ambiguity in the plane example, at one positive scale. |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 
