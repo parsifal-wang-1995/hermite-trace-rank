@@ -58,6 +58,10 @@ The construction starts with [multiplication on the normalization](#1-why-an-act
 | [Reversal, p. 156](evaluation.pdf#page=156) | Unsigned projected colengths | Whether any signed valuation projection changes under parameter reversal, and the smallest size of such a projection. |
 | [Complementary probes, pp. 157–158](evaluation.pdf#page=157) | Pair ratios on complementary projections | A congruence for the trace dual and a graph criterion reducing the number of labels. Used in [the exceptional inverse](../applications/statistics/indices.pdf#page=223). |
 | [Completing the table, p. 159](evaluation.pdf#page=159) | The scalar table through $\lfloor n/2\rfloor+1$ labels for an order with invertible trace dual | All colengths. The cutoff is sharp. [Decoder](signed_lattice.py) and [special algebra test at six points](../applications/statistics/indices.pdf#page=230). |
+| [Gradient recognition, pp. 160–165](evaluation.pdf#page=160) | A specified ordinary Smith profile and one full reading of the stationary order | Whether the order admits a potential. The least pair difference of a stationary mark then tests generation. [Direct jet elimination](recognition.py). |
+| [Integral obstruction, pp. 166–167](evaluation.pdf#page=166) | The coefficients of the node polynomial in reciprocal coordinates | The congruence for a potential, an explicit construction and the exact second stationary exponent, including the additional term at rank five. |
+| [Signed recognition, pp. 168–169](evaluation.pdf#page=168) | After sorting, one binary test through $\lfloor n/2\rfloor+2$ labels | Whether any gradient fits the signed observations. Sharp even against integral projections. Exactly $n$ signed possibilities in a fixed order. |
+| [The range of the scalar test, pp. 170–173](evaluation.pdf#page=170) | The polynomial branch of the same ordinary profile | Attainment of the opposite endpoint. Perturbations on the reciprocal branch attain every intermediate integer. [Exact examples](check_recognition.py). |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 

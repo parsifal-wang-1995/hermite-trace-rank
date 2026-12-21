@@ -32,6 +32,8 @@ The [three-sheet example](foundation/evaluation.pdf#page=9) separates the first 
 
 ## From the action to nonlinear algebra
 
+**[Which orders can be critical points?](foundation/evaluation.pdf#page=160)** For $n\ge5$ suppose every projected Smith list is the corresponding prefix of $0,a,\ldots,(n-2)a$ with one additional entry $(n-2)a/2$, sorted. The stationary order is the kernel of relative differentiation. The original order comes from a gradient exactly when the **second stationary exponent equals $(n-1)a$**. One [full scalar reading](foundation/evaluation.pdf#page=165) of the stationary order suffices. Even all ordinary initial spaces can miss the decision. The [signed test](foundation/evaluation.pdf#page=168) settles the weaker question of whether *some* gradient could give the same observations. [Exact algorithm](foundation/recognition.py) · [Checks](foundation/check_recognition.py).
+
 **[Four measurements of a Milnor algebra](foundation/evaluation.pdf#page=73)** recover the caustic, Maxwell, mixed and pure Stokes multiplicities of a versal deformation. The inputs are the evaluation order on a generic deformation of its equations and three power orders from a quadratic probe. The measurements work at [one positive scale with an error allowance](foundation/evaluation.pdf#page=84). The [classical algorithm](invariants/lab/four_readings.py) uses four trace matrices over the original disk.
 
 For an isolated complex critical germ of Milnor number $\mu$ in $n$ variables, the paper proves

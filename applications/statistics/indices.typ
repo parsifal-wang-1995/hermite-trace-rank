@@ -4369,7 +4369,7 @@ there. The $Y$ positions are pairwise distinct on the generic fiber. Every slope
 Thus $gamma_J=0$ for two labels $i,j$ and a disjoint pair $J$ requires at least one of $J i,J j$ to be curvilinear. Indeed the two kernels must differ by the special algebra test.
 
 == Why a gradient hypothesis matters
-Take $u_i=plus.minus 1,plus.minus 2,plus.minus 3$, $Y_i=t u_i$, $X_i=t^2 u_i^3$. The monomials $1,Y,Y^2,X,X Y,X Y^2$ are an integral basis. Indeed $Y^3=t X$ and $X^2=14t X Y-49t^2 Y^2+36t^4$ by the polynomial of the six nodes. The two relations give the same special algebra. By Vandermonde minors every projected list is a prefix of $0,1,2,2,3,4$. Thus $gamma_J=0$ for *every* two-element $J$ and outside pair.
+Take $u_i=plus.minus 1,plus.minus 2,plus.minus 3$, $Y_i=t u_i$, $X_i=t^2 u_i^3$. The monomials $1,Y,Y^2,X,X Y,X Y^2$ are an integral basis. Indeed $Y^3=t X$ and $X^2=14t X Y-49t^2 Y^2+36t^4$ by the polynomial of the six nodes. The two relations give the same special algebra. By Vandermonde minors every projected list is a prefix of $0,1,2,2,3,4$. Thus $gamma_J=0$ for *every* two-element $J$ and outside pair. Pages~160–169 of the foundation paper exclude even a gradient of a different central type by a signed test on five labels.
 
 #pagebreak()
 #tag[231   /   A DIVIDED DIFFERENCE OBSTRUCTION]

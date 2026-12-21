@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parent
 TOPICS = {
     "action": (
         "foundation/check_orders", "foundation/check_metric", "foundation/check_signed",
-        "foundation/check_sparse_probes", "second_variation", "centered_orders", "centered_collision",
+        "foundation/check_sparse_probes", "foundation/check_recognition",
+        "second_variation", "centered_orders", "centered_collision",
     ),
     "marks": (
         "foundation/check_heights", "foundation/check_socle", "foundation/check_forms",

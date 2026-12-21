@@ -22,7 +22,7 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
 #band[*The distinction.* The tensor determines the order up to relabelling. The scalar table on labelled subsets at one interior placement determines the projected colengths. Over the real disk it gives exactly the unsigned valuation set. Positive tests recover its signed version. Appending an arbitrary row tests membership in the order itself.]
 
 == The route through the paper
-#table(columns: (13%, 29%, 58%), stroke: none, inset: 2.2pt,
+#table(columns: (13%, 29%, 58%), stroke: none, inset: 1.9pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2–9]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
  [#link(<scale>)[10–17]], [Scale variation], [Second variation and statistical examples.],
@@ -45,7 +45,8 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
  [#link(<plane>)[110–123]], [Plane contact classes], [Recovery in general directions and an exceptional family.],
  [#link(<contact>)[124–133]], [Principal ideals], [Contact uniqueness and three full readings.],
  [#link(<reciprocal>)[134–144]], [Reciprocal directions], [All stationary orders of a weighted $D_n$ family.],
- [#link(<signed>)[145–159]], [Signed tropicalization], [Generators, sparse probes and duality on small projections.])
+ [#link(<signed>)[145–159]], [Signed tropicalization], [Generators, sparse probes and duality on small projections.],
+ [#link(<recognition>)[160–173]], [Gradient orders], [One stationary reading and the signed inverse problem.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
@@ -2975,3 +2976,279 @@ On distinct constants $u_i$ take the rows $t^(d_j) u^(j-1)$, $1<=j<=n$. With $h=
 $ 0, quad 2 " repeated " h-1, quad (3 " if odd"), quad
  4 " repeated " h-1, quad 6. $
 Both give orders. In the second, products of two weight-two rows have degree at most $2h-2$, and those of weights two and three at most $2h-1$ when $n$ is odd. Both have dual $lambda A$ with $lambda_i=t^(-d_n) slash product_(j!=i)(u_i-u_j)$. Indeed products below total weight $d_n$ have degree at most $n-2$ by symmetry of the lists. Interpolation kills their weighted sum, and determinants give equality. The first $h$ entries agree, so Vandermonde minors give equal tables through $h$. The next entries differ.
+
+#pagebreak()
+#part[XIV   /   Recognizing gradient orders][THE INVERSE PROBLEM   /   160]
+= Can this order come from a gradient? <recognition>
+An integral action gives an order. For a flat family of critical points there must also be a single potential generating all the equations. Theorem Q tests this by a determinant on the space of marks. Here we give a scalar criterion with no mark supplied, on a specified class of orders. The critical points in Part XII motivate the class. The converse starts without any equations.
+
+On the real or complex analytic disk let $A subset.eq O^n$ be a full order. Put
+$ n=r+2>=5, quad a in ZZ_(>0), quad b=r a/2 in ZZ, quad p=floor(r/2). $
+Assume every projected Smith list is the prefix of the corresponding length of the following sorted multiset
+$ 0,a,2a,dots,r a quad "with one additional" b. $
+These are hypotheses on the ordinary table by Theorem B. For orders with invertible trace dual they can be checked through $floor(n/2)+1$ labels by page 159. Set
+$ P=ker(d\:A arrow.r Omega^1_(A slash O)), quad d_* = 2b+a. $
+Write $e$ for the second Smith exponent of $P$ in $O^n$, the least order of a pair difference among its rows. Indeed the unit row reduces two-column determinants to differences.
+
+#band[*Recognition theorem.* One has $e>=d_*$. Equality holds exactly when $A$ is the critical order of an analytic potential over the disk. In that case the central type after splitting is $D_n$. Among $h in P$, precisely the marks with
+$ min_(i!=j) v(h_i-h_j)=d_* $
+generate the critical ideal by stationary lifting in minimal coordinates.]
+
+One full scalar reading of $P$ at a suitable positive scale suffices for the test, with an explicit gap on page 165. Its classical counterpart is a first difference in the kernel of relative differentiation. Pages 166–167 give a formula and a potential in integral coordinates. In contrast, the entire signed valuation set of $A$ can agree between positive and negative instances, even with all initial linear spaces retained.
+
+== Relation to the classical recognition problem
+For complex homogeneous maps compare #link("https://arxiv.org/pdf/1203.5549#page=6")[Isaev and Kruzhilin, Remark 2.1 and §3]. They extract the equations by linear algebra and solve for an invertible matrix making a form closed in their reconstruction procedure. The input here is an entire order over a disk. Even when the algebra at zero is already a Milnor algebra, compatibility in the parameter imposes further conditions.
+
+#pagebreak()
+#tag[THE FLAG OF LEADING SPACES   /   161]
+= Two possibilities for the first extra row
+Let $U_j$ be the residue space of $t^(-j)(A inter t^j O^n)$ in the split coordinates. The dimension is the number of exponents through $j$ and $U_i U_j subset.eq U_(i+j)$. Write $V_l(u)$ for the values of polynomials of degree at most $l$ on a vector $u$ of residue constants. We use coordinatewise powers.
+
+Take $x in A$ with leading row $t^a u$ independent of the unit. All $u_i$ are distinct. Indeed $U_a$ has dimension two and projects onto each pair by the pair hypothesis. The same argument shows that $U_b$ projects onto any $p+2$ labels. For detail, choose a row basis with the given exponents and independent normalized reductions by Smith reduction. At a strict step the minors of least order through that step use exactly the prefix of this basis. The assumed colengths make their leading minors nonzero.
+
+Take $y$ with leading row $t^b v$ completing $V_p(u)$ to $U_b$. Both $V_(p+1)(u)$ and $u v$ lie in $U_(a+b)$, of dimension $p+3$.
+
+#band[After translations and rescaling, the leading pair can be taken as
+$ (u,u^(p+1)) quad "or" quad (u,1/u), $
+with no zero position in the second case.]
+
+Indeed if $v in V_(p+1)(u)$ subtract the lower powers and rescale. Subtraction of $u^j$ here uses $t^(b-a j) x^j$. Otherwise
+$ (u-c)v=Q(u), quad deg Q<=p+1. $
+If $c$ were a position, $Q(c)=0$ and $v$ would agree with a polynomial of degree at most $p$ on the other $n-1>=p+2$ labels. This contradicts the projection property. Divide by $u-c$, remove the polynomial part and normalize the nonzero remainder. Translate $x$ by $-t^a c$.
+
+In the reciprocal case the rows $1,x,dots,x^r,y$ form an integral basis. Their leading vectors are independent by multiplying by $u$ and using Vandermonde. Their weights sum to the colength, which proves the basis assertion. Both this argument and the next one apply to actual analytic rows with arbitrary higher coefficients.
+
+#pagebreak()
+#tag[INTEGRAL COORDINATES   /   162]
+= Presentations on the disk
+For reciprocal leading directions expand $x y$ in the preceding basis as $L(x)+c y$, with $deg L<=r$. Every term in that expansion has order at least $a+b$, by independence of normalized leading rows. At exactly that order the product is the unit vector after scaling, so $v(c)>a$, and $L(c)$ has order $a+b$. Replace $x$ by $x-c$ and $y$ by
+$ y-(L(x)-L(c)) slash (x-c) $
+using the old $x$. The correction to $y$ has order greater than $b$. Rescale by a unit to obtain
+$ x_i=t^a u_i(t), quad y_i=t^b slash u_i(t), quad u_i(0)=u_i. $
+Define $H(Z)=product_i (1-Z slash u_i (t))$ with coefficients $H_j$. Put
+$ C=t^(a+b), quad B=t^b H_1, quad
+ D(x)=sum_(j=2)^n t^(2b-(j-2)a) H_j x^(j-2). $
+
+#band[The ideal of the reciprocal order is generated by
+$ G=x y-C, quad L=y^2+B y+D(x). $]
+
+They vanish on every sheet. At zero their quotient has $x y=0$ and $y^2=-H_n (0)x^r$, of length $r+2$. Analytic finiteness and Nakayama give at most $n$ module generators over the disk, so the surjection onto the free order of rank $n$ is an isomorphism.
+
+== Polynomial leading directions
+For even $r=2p$ the rows $x^j,x^j y$ for $0<=j<=p$ are a basis by the same leading determinant argument. For odd $r=2p+1$ the space $U_((p+1)a)$ has dimension $p+3$. It equals $U_(b+a)$ and contains $u v=u^(p+2)$. Take a row $z$ with leading term $t^((p+1)a) u^(p+2)$. Then $x^j,x^j z$ for $0<=j<=p$, together with $y$, are a basis. In both cases the first expression
+$ t^((p+1)a-b)y-x^(p+1) $
+has order strictly above $(p+1)a$. Subtract its basis expansion to get an exact relation with this lowest weighted part, using weights $1,a,b,(p+1)a$ on $t,x,y,z$ and omitting $z$ in even rank.
+
+#pagebreak()
+#tag[THE LEADING HEIGHT   /   163]
+= Which low weights can be stationary?
+Every class in $P$ lifts to a stationary function in the generators just constructed. Indeed, for any ideal of relations, vanishing of the relative differential says that the gradient of a lift is a combination of gradients of relations on the scheme. Subtract that combination of relations as on page 40. This existence argument needs no complete intersection assumption. Also $P$ has full rank since the relative differentials are torsion over the disk.
+
+Remove terms in $t$ alone. Let $f$ be the lowest weighted part of a nonzero stationary lift, with $t=1$ in that part, and denote its weight by $l$. Assume $l<=d_*$. Taking the lowest equations on the sheets gives
+$ nabla f(u_i,v_i)=0 $
+with $u_i^(p+2)$ included in the odd polynomial case. In that case $f_z$ has weight at most $p a$, hence is a polynomial in the first variable of degree at most $p$. It vanishes identically. So in all cases, using $3b>d_*$, we have
+$ f=(lambda X+mu) Y^2+R(X)Y+Q(X), $
+$ deg R<=p+1, quad deg Q<=r+1. $
+
+== Polynomial case
+Substitution into $f_Y$ gives $2(lambda X+mu)X^(p+1)+R(X)$. Its degree is at most $p+2<n$, so it vanishes identically. Thus $lambda=0$ and $R=-2mu X^(p+1)$. Now $f_X$ gives
+$ Q'(X)-2mu (p+1) X^(2p+1)=0 $
+again identically by the degree. For $r=2p$ this is impossible since $deg Q'<=r$, forcing $f$ to be constant. For $r=2p+1$ the only possibility has $l=d_*$ and
+$ f=mu (Y-X^(p+1))^2 $
+up to a constant. Its values coincide.
+
+#band[Every stationary mark in the polynomial case has all its differences of order strictly greater than $d_*$.]
+
+Moreover, no stationary lift generates the ideal. All its derivatives have weight above $(p+1)a$. For even $r$ use $l>d_*$ and for odd $r$ observe that even the term at $d_*$ is independent of $z$. This contradicts the exact relation on page 162 if the derivatives generate.
+
+#pagebreak()
+#tag[THE RECIPROCAL CASE   /   164]
+= A sharp threshold for generation
+Continue the test on page 163 with $v_i=1/u_i$. Multiplication by $X$ in the equation for $f_Y$ gives
+$ 2(lambda X+mu)+X R(X)=0 $
+identically by degree. Hence $mu=0$, $R=-2lambda$. In $f_X$ multiply by $X^2$. A polynomial of degree at most $r+2=n$ vanishes on the $n$ distinct nodes. Thus
+$ lambda+X^2 Q'(X)=lambda H(X)|_(t=0). $
+Here $lambda!=0$ since $f$ is nonconstant. The term $X Y^2$ forces $l=d_*$. In particular $H_1(0)=0$.
+
+The values of $f$ cannot all coincide. Otherwise $X(Q(X)-c)-lambda$ would have a double root at each $u_i$ for the common value $c$, by differentiation along $Y=1/X$. The polynomial has degree at most $n$ and nonzero constant. This proves that the least order of the differences is $d_*$ whenever this term occurs.
+
+#band[For the actual lift $F$, this leading term occurs precisely when its two derivatives generate $(G,L)$ on page 162.]
+
+Indeed at the origin the two equations have independent quadratic parts in the central variables, $x y$ and $y^2$. In the central function the coefficient of $x y^2$ is $lambda$, and smaller weights have vanished. Thus the quadratic parts of its derivatives are $lambda y^2$ and $2lambda x y$ plus a possible multiple of $y^2$ in the second. This proves generation by Nakayama and proves the converse since without that coefficient the first derivative has zero quadratic part. The central leading form is
+$ lambda (x y^2+H_n (0) x^(r+1) slash (r+1)). $
+It has type $D_n$. Higher weights can be removed as on page~83 of the statistics chapter, using the basis $1,x,dots,x^r,y$.
+
+== Independence of the presentation
+A minimal set of generators of the special maximal ideal lifts to analytic coordinates in any minimal presentation by the inverse function theorem. A redundant generator can be replaced by its difference from an expression in those coordinates. Its equation is then obtained by adding a square. Thus a gradient realization would give one in the presentations used here, by splitting and adding squares. The reciprocal presentation is minimal. This completes the proof on page 160. #h(1fr) □
+
+#pagebreak()
+#tag[ONE FULL READING   /   165]
+= Measuring the first nonconstant exponent
+Let $M subset.eq O^n$ be any full order whose sheets meet, $n>=2$, with second Smith exponent $e>=1$. At the midpoint choose $q=exp(-2s)<1/(n-1)$. Denote the reading on the whole set by $Z$.
+
+#band[*A scalar estimate without symmetry.*
+$ q^e <= Z^2/n-1 <= (n-1)q^e. $
+The intervals for the possible integers $e$ are disjoint.]
+
+The upper bound uses uniform probabilities on page 7, with every exponent except the first at least $e$. For the lower bound take any trial and put $m=min p_i$. The first summand in that formula is $1/m$. Take a pair $i,j$ of colength $e$. The second summand is at least $q^e m slash (p_i p_j)$, so the first two together are at least
+$ 1/m + 4 q^e m slash (1-(n-2)m)^2. $
+This function is convex on $0<m<=1/n$, for instance by the power series of the second term. At the right endpoint its derivative is $n^2((n-1)q^e-1)<0$. Its minimum is therefore $n(1+q^e)$. Take the infimum over trials. #h(1fr) □
+
+== Recognizing a gradient order
+For $M=P$ from page 160, use $q=1/(2(n-1))$. The normalized excess $Z^2/n-1$ is at least $q^(d_*)$ in the gradient case and at most $q^(d_*)/2$ otherwise. This permits absolute error strictly below $q^(d_*)/4$ on that excess. The error tolerance can be exponentially small in the order of contact.
+
+The ordinary table is an input to the recognition theorem. The additional reading is on a different order constructed from the action, without choosing a potential. In classical terms one may compute $P$ by relative differentiation, subtract the first coordinate of each basis row from all its entries and take the minimum valuation. This gives the same decision. A direct query about an arbitrary mark in $A$ would also have to test membership in $P$.
+
+== Checking the two tests
+#raw("foundation/recognition.py") takes a proposed monomial basis and verifies the leading minors and closure under multiplication. It eliminates derivative columns of the first jets to read $e$. To span the jets it uses all products of two basis monomials, with or without one further coordinate factor. Indeed the multiplication relations present the algebra and their products by basis elements suffice modulo the square of the ideal.
+
+#raw("check_recognition.py") compares 98 such calculations with the formulas on pages 167 and 170. It checks the gradient identity symbolically and tests the signed search on 672 examples through rank 25.
+
+#pagebreak()
+#tag[AN EXPLICIT POTENTIAL   /   166]
+= A coefficient test for the reciprocal case
+Use page 162 and let $D_j$ denote the coefficients of $D(x)$.
+
+#band[*Integral criterion.* The reciprocal order admits a potential exactly when
+$ B in (C,D_1), quad "equivalently" quad
+ H_1 in (t^a,t^(b-a)H_3). $
+For $n>=6$ this just means $sum_i 1/u_i(t) equiv 0 mod t^a$.]
+
+To prove necessity write the two derivatives of a stationary lift as
+$ F_x=A L+M G, quad F_y=N L+T G. $
+Evaluate the mixed derivative identity at $x=y=0$ over the whole disk, writing $alpha=A(0,0)$ and $gamma=N(0,0)$ with the parameter suppressed. Since $D_0$ is divisible by $C$, we have
+$ alpha B equiv gamma D_1 mod C. $
+Generation requires $alpha$ a unit by the quadratic parts on page 164. This proves necessity including the term at rank five.
+
+== A construction also allowing a nonunit
+Choose $alpha,gamma,phi in O$ with $alpha B+phi C=gamma D_1$. Write
+$ W=gamma (D-D_0-D_1 x)-phi B x^2/2. $
+With zero integration constants put
+$ F=&(alpha x+phi x^2/2)(y^2+B y)-2alpha C y \
+ &+integral (alpha+phi x)D(x) thin d x \
+ &+gamma (y^3/3+B y^2/2+D_0 y)+W y-C integral (W'(x) slash x) thin d x. $
+The integrals are polynomials since $x^2$ divides $W$. Direct differentiation gives
+$ F_x=(alpha+phi x)L+(W'(x) slash x)G, $
+$ F_y=gamma L+(2alpha+phi x)G. $
+At the origin the coefficient of $G$ in the first equation vanishes since $D_2$ and $B$ vanish. For the stated criterion take $alpha=1$. The matrix determinant at the origin is two, proving sufficiency. One can also insert the least possible power of $t$ for $alpha$ to study the first stationary exponent.
+
+#pagebreak()
+#tag[LOSS OF PRECISION   /   167]
+= The exact first stationary exponent
+Keep the reciprocal presentation. With $v(0)=infinity$, put
+$ m=min(a,b-a), quad
+ h=max(0,min(a,b-a+v(H_3))-v(H_1)). $
+Thus $t^h$ is the smallest power that works as $alpha$ on page 166.
+
+#band[For every analytic reciprocal family,
+$ e=2b+a+min(h,m). $
+In rank five the term $H_3$ can affect the threshold itself.]
+
+For a stationary lift of first weight $l<d_*+m$, the analysis on page 164 still applies. Indeed $l<3b$ and $l<2b+2a$. In the equation for $f_Y$ the polynomial $R$ may now have degree up to $p+2$ but $p+3<n$ in odd rank, and the old bound $p+1$ holds in even rank. The degree of $Q$ stays at most $r+1$. Thus the term $x y^2$ has coefficient of order $l-d_*$. Comparing the coefficient of $y^2$ at $x=0$ in $F_x=A L+M G$ identifies it with $alpha$ modulo $(B,C,D_0)$, all of order at least $b$. The congruence of page 166 shows $l-d_*>=h$. This proves the lower bound.
+
+For the reverse bound let $g=min(h,m)$ and take $alpha=t^h$. If $h<=m$, choose any solution for the other two coefficients on page 166. If $h>m$ then $n=5$ and $v(B)+m<min(v(C),v(D_1))$. In this case instead take $gamma=1$, $phi=0$, $alpha=D_1 slash B$. This has order above $m$.
+
+The three contributions to $F$ from $alpha,gamma,phi$ start at weights at least $d_*+v(alpha),3b, d_*+a$, respectively. At weight $d_*+g$ the gradient restricted to $X Y=1$ after setting $t=1$ is nonzero as a pair of rational functions. In the first case its first component contains $(1+c X) H(X)|_(t=0) slash X^2$ for some $c$, by page 166. In the second case use the second component with coefficient one. The leading values cannot all agree. Otherwise the restriction minus a constant, multiplied by $X^3$, has $n$ double roots and degree at most $n+3<2n$. If identically zero, the transverse derivative also vanishes identically, as verified on page 168.
+
+#pagebreak()
+#tag[WHAT THE SIGNS CAN DECIDE   /   168]
+= Compatibility with a gradient order
+To finish page 167, if the leading polynomial minus a constant vanishes on $X Y=1$, divide it by $X Y-1$. The quotient has weight at most $b+g<=a+b$, using highest weights with $t$ set to one. It vanishes at every node by stationarity. On the hyperbola its exponents in $X$ run from at least $-1$ to at most $p+1$ since $a<b$. Multiplication by $X$ gives degree at most $p+2<n$. So the quotient also vanishes identically on the hyperbola, contradicting the nonzero gradient there. #h(1fr) □
+
+== The signed classification over the real disk
+Assume the ordinary table on page 160. The signed triple observations recover the order of the $u_i$ up to reversal by page 151. Choose one of the two orders. Orient each maximal minor below by listing its columns in that order.
+
+#band[With that order fixed, there are exactly $n$ signed valuation sets. One is realized by polynomial leading directions or a reciprocal pole outside the positions. The other $n-1$ correspond to an interior gap for the pole. Precisely the latter sets are compatible with a gradient realization.]
+
+In the bases on pages 161–162 order the rows by increasing weight, placing $x^p$ before $y$ in a tie. On the polynomial side each leading prefix is a Vandermonde matrix. In the reciprocal case the prefixes through size $p+1$ are the same. Every later leading prefix of size $j$ has determinant, up to a common sign for that size,
+$ product_(i in S) (1/u_i) product_(i<l " in " S) (u_l-u_i) $
+on a $j$-set $S$, by moving the reciprocal row and multiplying the columns by their nodes. Thus only the side of the pole can matter. Indeed all conditional differences are successive exponent gaps. At a strict step after $j$ rows, the binary answers on $j+1$ labels are ratios of the two $j$-minors with a common ordered prefix of $j-1$ columns, as on page~225 of the statistics chapter. The answers and the colengths give the whole signed set by page 145.
+
+#pagebreak()
+#tag[SHARP SIGNED TESTS   /   169]
+= One binary answer after sorting
+For two labels $i,k$ choose any other $p+1$ labels $J$. The step after $p+2$ rows is strict. Compare $i,k$ in $J i k$ by page 151. Use as reference the answer for polynomial leading directions. It is positive precisely when an even number of elements of $J$ lie strictly between $i$ and $k$, by the Vandermonde formula.
+
+#band[Disagreement with the reference means the pole lies strictly between $i,k$. Using the two extremes therefore decides compatibility with a gradient order in one bit. It takes exactly $ceil(log_2 n)$ bits in the worst case to recover the whole signed set after sorting.]
+
+An interval of gaps is tested by its endpoints. Number the internal gaps consecutively and place the outside case last. Successively test the first half of the remaining list, rounding down. The $n$ possibilities give the matching lower bound. A reciprocal gradient needs nodes on both sides of zero by page 164. Conversely put a pole in any specified internal gap by translating fixed distinct real positions so that the reciprocal sum is zero. This is possible by the endpoint limits on page 143. Use constant nodes and page 166. All claims on page 168 follow.
+
+== The number of labels is also sharp
+On fixed distinct constants $u_i$, take the polynomial rows of pages 161–162 with exactly the indicated powers of $t$ and of $u$, with no higher terms. They form an order. Indeed these are consecutive powers of $u$ with the weights on page 160. Products up to degree $n-1$ have at least the prescribed weight, and beyond that degree they have weight at least $2b$. The symmetric weights give invertible dual as on page 159. In even rank the special algebra is $k[x,y] slash (x^(p+1), y^2)$ after translating the nodes to have sum zero. This follows by reducing $u^(2p+2)$ by the polynomial of the nodes. In particular these are complete intersections, by lifting the two special relations and comparing ranks.
+
+Compare with a reciprocal gradient on the same positions translated as above. Every projection through $p+2$ labels agrees *integrally*. The rows below weight $b$ are weighted polynomial evaluations unchanged in span by translation, and at weight $b$ every such projection is full. Even all ordinary scalar readings agree. The polynomial signed data exclude every gradient by the test on the extremes.
+
+#pagebreak()
+#tag[THE POLYNOMIAL CASE   /   170]
+= The opposite endpoint of the range
+There is also an exact formula for the order with polynomial leading directions. Keep the notation of pages 160–163. In this case put $U=x slash t^a$, $V=y slash t^b$ and, in odd rank, $W=z slash t^((p+1)a)$. These are integral position vectors in the normalization.
+
+#band[In the polynomial case $e=d_*+m$ where $m=min(a,b-a)$. Thus in the entire class on page 160 we have
+$ d_*<=e<=d_*+m. $
+Every integer in this interval occurs.]
+
+We prove the lower bound by removing the initial terms of a stationary polynomial or series without changing its values, apart from constants. Suppose its first weight $l$ is less than $d_*+m$. This is at most $3b$, so only quadratic terms in $Y,Z$ are possible. In even rank the proof on page 163 is unchanged. Indeed $l<(2p+2)a$ leaves the same bounds on $R,Q$ and the coefficient of $Y^2$. There is no such nonconstant term.
+
+== The additional coordinate in odd rank
+Now $l<(2p+3)a$. In the scaled polynomial $f$, write $A(X),B(X),C(X)$ for the coefficients of $Y^2,Y Z,Z^2$. They have degrees at most one, one and zero respectively. The linear coefficients of $Y,Z$ have degrees at most $p+2,p+1$, and the pure polynomial degree is at most $2p+2$.
+
+The equations $f_Y=f_Z=0$ on $Y=X^(p+1)$, $Z=X^(p+2)$ hold identically by degree, using all $n=2p+3$ nodes. The top powers first force $B$ constant and then $C=0$. Now $f_X$ on the graph has degree at most $2p+2$ so it too vanishes identically. The restriction is constant.
+
+Expanding about the graph therefore gives, up to constants,
+$ A(X)(Y-X^(p+1))^2+B(Y-X^(p+1))(Z-X^(p+2)). $
+The pure polynomial degree bound forces the coefficient of $X$ in $A$ to be $-B$. Hence the only terms to remove are a square and a product of two relations.
+
+#pagebreak()
+#tag[LIFTING THE TWO RELATIONS   /   171]
+= Exact stationarity in the extra coordinates
+Denote the polynomial relation at the end of page 162 by $G$. For odd rank, expand $x y$ in the same basis to get a second exact relation $K$ of initial part $x y-t^(a/2)z$. This follows since the scaled product has leading vector $u^(p+2)$. The two terms at the end of page 170 lift to multiples of $G^2,G K$. Their weights are $d_*$ and $d_*+a/2$. When present in $f$ they fit the weight $l$, as seen from $X^(2p+2)$ and $X^(p+2)Y$, respectively. Multiply by the corresponding powers of $t$ and subtract. Products of relations have zero value and zero derivative on the sheets. This increases $l$ and proves the lower bound in finitely many steps.
+
+== Attainment for $n>=6$
+Write $d=d_*+a=n a$. In even rank first take $F^0$ with $F^0_y=x G$, integrating in $y$ with zero constant. This has weight at least $d$, with leading part at $t=1$
+$ X Y^2/2-X^(p+2) Y. $
+
+In odd rank $K=(x-c)y-N(x)z-R(x)$ with $v(c)>a$ and $N(0)$ of order $a/2$ with leading coefficient one. Replace $y$ by
+$ y-(N(x)-N(c))z slash (x-c). $
+The change preserves all leading terms. Now $K_z=-N(c)$ is constant in the states. Also $G_y$ is a series in $t$ alone of order $a/2$ with leading coefficient one, by the basis expansion on page 162.
+
+#band[Take $F^0$ by integrating the compatible equations
+$ F^0_y=x K, quad F^0_z=x (K_z slash G_y) G. $]
+
+The ratio is a unit. Compatibility follows by taking the two cross derivatives. Set the integration term in $x$ alone to zero. The first weight is $d$ and the polynomial there at $t=1$ is
+$ X^2 Y^2/2-X Y Z+X^(p+2) Z. $
+These constructions use exact relations, so all derivatives except possibly the first already vanish on the actual analytic sheets.
+
+#pagebreak()
+#tag[THE LAST INTERPOLATION   /   172]
+= Correcting the first derivative
+For $n>=6$, $F^0_x$ has values of order at least $d-a=(n-1)a$. Interpolate their negatives in $x$ alone at the $n$ positions. This polynomial of degree at most $n-1$ has weight at least $(n-1)a$. Indeed divide the values by $t^((n-1)a)$ and use the unit Vandermonde determinant on $U$. Undoing the scaling is integral. Add its primitive in $x$ to $F^0$.
+
+On the leading graph the restriction at weight $d$ has degree $n+1$ with leading coefficient $-1/2$ in even rank or $1/2$ in odd rank by page 171. The correction has degree at most $n$. The derivative vanishes at all nodes, so the values cannot coincide by the double root count. This proves attainment.
+
+== The earlier threshold at five
+Write $a=2c$ and use weights $2,3,4$ on $X,Y,Z$ in units of $c$. Translate the leading nodes to sum zero, keeping the graph $Y=X^2,Z=X^3$ by triangular adjustments of $y,z$ with lower powers and powers of $t$. Start with
+$ f=X Y Z-Y^3/3-Z^2/2+Q(X), quad
+ Q'(X)=product_i (X-u_i)-X^5. $
+This has weight at most nine since $deg Q<=4$. Its gradient vanishes at the leading nodes and its restriction has degree six, so its values do not coincide.
+
+#band[It suffices to correct this polynomial to a stationary one at the normalized positions $U,V,W$ by terms vanishing at $t=0$, using monomials of weight at most nine and one monomial of weight ten with coefficient divisible by $t^c$.]
+
+Indeed substitute $x slash t^(2c), y slash t^(3c), z slash t^(4c)$ and multiply by $t^(9c)$. All coefficients are then integral, the derivatives vanish on the sheets and the first differences occur at $9c=d_*+m$.
+
+Consider the three derivative columns in blocks of five evaluations each. On the leading nodes the following monomials of weight at most nine give rank fourteen. We list them on the next page together with the final column needed for the correction.
+
+#pagebreak()
+#tag[A LIFT AT FIVE   /   173]
+= One missing derivative direction
+Use the following fourteen polynomials at the five leading points. In the first two blocks of derivatives they give all directions, with zero third block, by the first two rows of this list.
+$ X,X^2,X^3,X^4,X Y^2-2 X^3 Y, $
+$ Y,X Y,X^2 Y,X^3 Y,Y^3, $
+$ Z,X Z,X^2 Z,Z^2. $
+Indeed the fifth polynomial has first derivative $-5X^4$ and second derivative zero on the graph. The last four give third derivatives spanning powers through degree three. Adjoin $Y^2 Z$, of weight ten, to obtain $X^4$ there. This gives a unit determinant for the fifteen derivative vectors at $U,V,W$.
+
+Solve with these columns to cancel the derivatives of $f$ on page 172. All corrections vanish at zero. The last coefficient is divisible by $t^c$. To see this, reduce modulo $t^c$ and consider just the third block. The derivative $f_Z= X Y-Z$ belongs there to the span of $1,U,V,W$ since $U V$ lies in that span modulo $t^c$ by the order basis $1,x,y,z,x z$. The same is true of $U^2$. More precisely the $x z$ term has weight $6c$, and these products have weights $5c$ and $4c$. Independence of the normalized basis excludes any lower coefficients. Thus $1,U,U^2,W$ span these same four directions modulo $t^c$, by reduction at zero. The last coefficient vanishes modulo $t^c$ as asserted. #h(1fr) □
+
+== All intermediate exponents
+In every rank take reciprocal constants $v_i=1/u_i$ distinct, nonzero and summing to zero. At rank five require $H_3!=0$, for instance take $1,2,3,4,-10$ for the $v_i$. Vary one $v_i$ by $t^l$ for $l>=1$. Then $e=d_*+max(0,m-l)$ by page 167. A sufficiently small nonzero constant variation gives the upper endpoint.
+
+All perturbations with $l>=1$ preserve every signed projection and even all initial linear spaces. Indeed a conditional sign or ratio is needed only at a strict step, where the two leading minors on page 168 compute the actual residue ratio. Apply page 149. Thus if $m>=2$ those data can miss the existence of a potential even for complete intersections with the same special algebra.
