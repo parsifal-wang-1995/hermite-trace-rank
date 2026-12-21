@@ -261,12 +261,12 @@ The variational formula is a maximum, so differentiating an arbitrarily selected
 *Proof.* The feasible polytope on page 10 is the convex hull of finitely many analytic vectors $c_h (s)=(exp(-s h_i/a))_i$. Its unique maximizing vector for $F(x)=sum_i x_i^a$ tends to $bold(1)$ as $s$ tends to zero. At each positive $s$ write the optimizer as a strictly positive convex combination of affinely independent vertices. One can remove affine dependencies by changing the coefficients until at least one becomes zero. The gradient of $F$ annihilates the span of their differences, since sufficiently small perturbations in this span preserve feasibility.
 
 == Keeping the tangent spaces at zero
-Fix a subset of vertices that occurs along a sequence tending to zero. Choose one as $c_0(s)$ and form the matrix $B(s)$ of differences from it. For nontrivial subsets the matrix has full column rank for all sufficiently small positive $s$, since a nonzero analytic minor cannot have accumulating zeros at zero. The orthogonal projection
+Fix a subset of vertices that occurs along a sequence tending to zero. Choose one as $c_0 (s)$ and form the matrix $B(s)$ of differences from it. For nontrivial subsets the matrix has full column rank for all sufficiently small positive $s$, since a nonzero analytic minor cannot have accumulating zeros at zero. The orthogonal projection
 $ P(s)=B(s)(B(s)^("T") B(s))^(-1) B(s)^("T") $
 extends analytically across zero. Its entries are quotients of analytic germs and bounded on the positive side, so any singularity is removable. The limiting matrix is a projection of the same rank by continuity of the trace.
 
 Select independent columns of $P(0)$ and use the corresponding columns of $P(s)$ as a frame $U(s)$. For singleton subsets take the vertex itself as the analytic candidate. Otherwise solve
-$ U(s)^("T") nabla F(c_0(s)+U(s)z)=0. $
+$ U(s)^("T") nabla F(c_0 (s)+U(s)z)=0. $
 At $(s,z)=(0,0)$ this holds by the chosen sequence and stationarity. The derivative in $z$ is $a(a-1)U(0)^("T")U(0)$, invertible. The analytic implicit function theorem gives a unique nearby analytic candidate. Whenever that subset occurs sufficiently close to zero the optimizing vector is this candidate, since it tends to $bold(1)$ and the frame retains full rank.
 
 There are finitely many subsets. Discard those absent near zero. Any two candidate values either coincide as germs or are strictly ordered on a sufficiently small positive interval. The optimum is continuous by compactness of the fixed probability simplex. It must follow a single analytic germ on this interval. #h(1fr) □
@@ -526,7 +526,7 @@ The three-sheet example concerns passive observations with the function leg at t
 == One critical equation
 For $f=x^(m+1)/(m+1)-t^d x$, $m>=2$, $d>=1$, the critical curve is $x^m=t^d$. Its branch count is $gcd(m,d)$ and the Hessian order on every sheet is $d(m-1)/m$. Evaluation of the power basis on the roots is a diagonal times a Fourier matrix, so
 $ -2 Z'_0=d(m-1), quad beta_j=d/m (j-(m-1)/2) quad (0<=j<m). $
-This gives $mu_C=(m-1)(d-1)$ and $a Y''_0=d^2(m^2-1)/(12m)$. The centered zero multiplicity is one for odd $m$ and zero for even $m$. The alternating count attains the bound. A single real point has positive Hessian for odd $m$. For even $m$ there are either no real points or two with opposite signs.
+This gives $mu_C=(m-1)(d-1)$ and $a Y''_0=d^2 (m^2-1)/(12m)$. The centered zero multiplicity is one for odd $m$ and zero for even $m$. The alternating count attains the bound. A single real point has positive Hessian for odd $m$. For even $m$ there are either no real points or two with opposite signs.
 
 == How to read the last results
 The unweighted first variation gives the discriminant valuation. The half orders of the relative Jacobian determine a self-dual lattice up to units. This turns the optimization on page 11 into the sum of squares on page 19 and then the integral on page 20.
@@ -628,7 +628,7 @@ Without it a prescribed algebra automorphism need not lift. For the constant fam
 #pagebreak()
 #tag[ONE ARC   /   32]
 = A test over several parameters
-Define $P_F(z)=det(z-"mult"_(h_F))$ over the full base. Its roots are the centered critical values with multiplicity. Suppose $P_F=P_G$ as analytic polynomials and this common polynomial is generically squarefree. Choose *one* analytic arc $u=gamma(t)$ through the origin along which the discriminant is not identically zero. A generic line works, also over $RR$. After splitting along the arc each height singles out one sheet, giving a unique matching compatible with descent.
+Define $P_F (z)=det(z-"mult"_(h_F))$ over the full base. Its roots are the centered critical values with multiplicity. Suppose $P_F=P_G$ as analytic polynomials and this common polynomial is generically squarefree. Choose *one* analytic arc $u=gamma(t)$ through the origin along which the discriminant is not identically zero. A generic line works, also over $RR$. After splitting along the arc each height singles out one sheet, giving a unique matching compatible with descent.
 
 Let $L,M$ be the two evaluation lattices along the arc in this common labelling. Stack their generators to measure $L+M$. Use any one interior site and positive scale.
 
@@ -1066,7 +1066,7 @@ At the remaining general point eliminate the nonsingular variables. The last der
 = Which slice computes the multiplicity?
 An arbitrary subfamily can overcount the caustic. We show that the special perturbations $f-t a dot x$ suffice for the multiplicity in the entire versal base.
 
-For general $a$ in a small ball write $X_i(t,a)$ for the $mu$ solutions of $G(x)=t a$. After a common substitution $t=u^L$ these are holomorphic in $(u,a)$ and zero at $u=0$. Indeed the first nonzero homogeneous term of the discriminant of $G$ is nonzero on a suitable ball. The punctured disk times this ball has cyclic fundamental group. After killing the finite permutation, bounded branches extend across zero. Shrink further so the leading coefficients under consideration do not vanish.
+For general $a$ in a small ball write $X_i (t,a)$ for the $mu$ solutions of $G(x)=t a$. After a common substitution $t=u^L$ these are holomorphic in $(u,a)$ and zero at $u=0$. Indeed the first nonzero homogeneous term of the discriminant of $G$ is nonzero on a suitable ball. The punctured disk times this ball has cyclic fundamental group. After killing the finite permutation, bounded branches extend across zero. Shrink further so the leading coefficients under consideration do not vanish.
 
 Take a general line $(t a,t b)$ in the larger family of page 55. Its equations have the form
 $ G(x)=t(a+R_b (x)), quad R_b (0)=0. $
@@ -1076,7 +1076,7 @@ The implicit derivative in $a_i$ of the equation with all terms on the left is t
 
 #band[The Hessian determinant on $Y_i$ has the same order as on $X_i$. The order of every pairwise difference of positions is also unchanged.]
 
-Indeed $D_a X_i=t(D G(X_i))^(-1)$ has entries vanishing at zero. Factoring $D G(Y_i)$ from $D G(Y_i)-t D R_b (Y_i)$ leaves a determinant with constant term one. Substitution of $a_i$ preserves the original leading term. For positions subtract $X_j(t,a_i)$ between $Y_i$ and $Y_j$. The term due to changing $a_i$ to $a_j$ has order strictly larger than $v(Y_i-Y_j)$, since $a_i-a_j$ has at least that order and $D_a X_j$ vanishes. Here vector order is the minimum of its coordinate orders.
+Indeed $D_a X_i=t(D G(X_i))^(-1)$ has entries vanishing at zero. Factoring $D G(Y_i)$ from $D G(Y_i)-t D R_b (Y_i)$ leaves a determinant with constant term one. Substitution of $a_i$ preserves the original leading term. For positions subtract $X_j (t,a_i)$ between $Y_i$ and $Y_j$. The term due to changing $a_i$ to $a_j$ has order strictly larger than $v(Y_i-Y_j)$, since $a_i-a_j$ has at least that order and $D_a X_j$ vanishes. Here vector order is the minimum of its coordinate orders.
 
 The norm on a general line therefore has order $sum_i b_i$. This proves the first equalities of V by pages 18 and 55. No assumption that the image of a branch divisor of $G$ occurs with multiplicity one is needed.
 
@@ -1200,9 +1200,9 @@ The equality class includes all simple types and also germs with moduli. For $k>
 == Change the parameter on the same curve
 Work in residual variables $z$. Choose a generic direction $a$ and put $x=a dot z$, completing this to coordinates $(x,y)$. The curve of page 56 is the polar curve
 $ B: quad f_y=0, quad t=f_x. $
-Here $B$ also denotes its local ring. Over $t$ it has degree $mu$. Over $x$ it has degree $d$. To check finiteness in the second direction, write $z_i(t,a)$ for the inverse sheets and $H_i=f(z_i)-t a dot z_i$. The proof of page 59 applies to single values and pair differences with *only* the linear parameters, since $D_a H_i=-t z_i^("T")$. Differentiating in $t$ gives $partial_t H_i=-x_i$. Consequently
-$ v_t(x_i)=v_t(z_i), quad v_t(x_i-x_j)=v_t(z_i-z_j). $
-In particular no branch lies over $x=0$. The degree over $x$ is the length cut out by $f_y(0,y)=0$, as claimed. Every position over $x$ has $v_x(y)>=1$ by the first equality.
+Here $B$ also denotes its local ring. Over $t$ it has degree $mu$. Over $x$ it has degree $d$. To check finiteness in the second direction, write $z_i (t,a)$ for the inverse sheets and $H_i=f(z_i)-t a dot z_i$. The proof of page 59 applies to single values and pair differences with *only* the linear parameters, since $D_a H_i=-t z_i^("T")$. Differentiating in $t$ gives $partial_t H_i=-x_i$. Consequently
+$ v_t (x_i)=v_t (z_i), quad v_t (x_i-x_j)=v_t (z_i-z_j). $
+In particular no branch lies over $x=0$. The degree over $x$ is the length cut out by $f_y (0,y)=0$, as claimed. Every position over $x$ has $v_x (y)>=1$ by the first equality.
 
 #pagebreak()
 #tag[THE POLAR CURVE   /   64]
@@ -1213,10 +1213,10 @@ $ mu_B=2D_t-mu+1=2D_x-d+1. $
 Over $t$ the order $R$ is generated by $x$, so its colength is $sum c_(i j)$ by page 63 and Vandermonde. Subtracting the proposed minimum from W gives
 $ M(f)-binom(mu-1,2)=e-mu_B. $
 
-Over $x$, let $g_i(x)=f(x,y_i(x))$ be the values on the $d$ polar sheets. They vanish at zero. Their derivatives are the $t_i$, since $f_y=0$. These are distinct as series by birationality of $R$. For $H_x=sum_(i<j)v_x(g_i-g_j)$, the colength of $R$ over this second disk is $H_x-binom(d,2)$. Indeed $R$ is now generated by $t$, and differentiating each difference lowers its order by one. Both colength comparisons add the same $e$ by flat splitting and normalization in base units. Hence
+Over $x$, let $g_i (x)=f(x,y_i (x))$ be the values on the $d$ polar sheets. They vanish at zero. Their derivatives are the $t_i$, since $f_y=0$. These are distinct as series by birationality of $R$. For $H_x=sum_(i<j)v_x (g_i-g_j)$, the colength of $R$ over this second disk is $H_x-binom(d,2)$. Indeed $R$ is now generated by $t$, and differentiating each difference lowers its order by one. Both colength comparisons add the same $e$ by flat splitting and normalization in base units. Hence
 #band[$ M(f)-binom(mu-1,2)=H_x-3D_x-binom(d-1,2). $]
 
-If $d=1$ this vanishes. At $d=2$ the residual section has one state variable $y$ with a cubic leading term. Its derivative is a unit times $(y-y_1)(y-y_2)$. Integration between the two roots gives $H_x=3v_x(y_1-y_2)=3D_x$, since the rescaled integral of $u(u-1)$ is nonzero.
+If $d=1$ this vanishes. At $d=2$ the residual section has one state variable $y$ with a cubic leading term. Its derivative is a unit times $(y-y_1)(y-y_2)$. Integration between the two roots gives $H_x=3v_x (y_1-y_2)=3D_x$, since the rescaled integral of $u(u-1)$ is nonzero.
 
 For $d>=3$, the contact estimate on pages 65–66 gives $H_x-3D_x>=binom(d,2)$ since all the positions have order at least one over $x$. The difference is then at least $d-1$. This proves Y subject to that estimate.
 
@@ -1323,7 +1323,7 @@ For mixed signs $(2,-1,-1)$ and three distinct points the least weight is simply
 = A count without listing quadruples
 For $j=2,3,4$ let $B_j (u)$ count ordered tuples of $j$ distinct points with $lambda>=u$, using a pair difference, the mixed relation and the pure relation respectively. Use $u>0$ and write $(v)_j=v(v-1) dots (v-j+1)$. Let $I={i:rho_i<u}$ and $L={i:rho_i<u/2}$. Put $b=product_(i in I)a_i$, $h=mu/b$. The pair and triple counts are $B_j (u)=b(h)_j$ for $j=2,3$.
 
-Let $s_i$ be the number of choices at coordinate $i$ other than type $D$, namely $2a_i^2-a_i$ plus $a_i(a_i-2)$ for even $a_i$. Count all quadruples before deleting coincidences. Coordinates outside $I$ have $h^4$ choices together. For each $i in L$ put $J_i={j in I:j>i, rho_j<u-rho_i}$.
+Let $s_i$ be the number of choices at coordinate $i$ other than type $D$, namely $2a_i^2-a_i$ plus $a_i (a_i-2)$ for even $a_i$. Count all quadruples before deleting coincidences. Coordinates outside $I$ have $h^4$ choices together. For each $i in L$ put $J_i={j in I:j>i, rho_j<u-rho_i}$.
 
 #band[*Theorem Z.* The unrestricted count $A$ satisfies
 $ A/h^4= product_(i in L) a_i product_(j in I without L)s_j
@@ -1366,7 +1366,7 @@ Without arguments the program checks [15, Theorems 3–5] for 199 univariate cas
 #pagebreak()
 #tag[INDEPENDENT ELIMINATION   /   72]
 = Checking the counts without labelling
-Let $P$ be the monic critical-value polynomial and $Q$ the monic polynomial at the pair sums $h_i+h_j$ for $i<j$. Put $P_2(z)=2^mu P(z/2)$. Suppose the arc meets the simple locus and avoids all the relations generically. Write $A=v("disc" P)$. In the versal base let $U$ and $W$ denote the orders along the arc of the reduced mixed and pure equations.
+Let $P$ be the monic critical-value polynomial and $Q$ the monic polynomial at the pair sums $h_i+h_j$ for $i<j$. Put $P_2 (z)=2^mu P(z/2)$. Suppose the arc meets the simple locus and avoids all the relations generically. Write $A=v("disc" P)$. In the versal base let $U$ and $W$ denote the orders along the arc of the reduced mixed and pure equations.
 
 #band[$ U=v("Res"(Q,P_2))-A, quad
  W=(v("disc" Q)-(mu-2) A)/2. $]
@@ -1413,7 +1413,7 @@ where $O'=CC\{pi\}$. Its dimension counts the Smith orders at most $d$ in split 
 $ G(x)=t(a+R(t,a,x)), quad R(0,a,0)=0. $
 For matched generic directions the spaces $F_d (J)$ are unchanged for every $J,d$ under the implicit matching of page 56. In particular every projected Smith list and every ordinary collinear scalar table is unchanged.]
 
-*Proof.* Write $X_i(t,a)$ for the original sheets and $Y_i=X_i(t,a+R(t,a,Y_i))$ for the new ones. The branch construction on page 56 uses only finiteness. Choose rows adapted to the Smith filtration of a projection of the original lattice. They can be taken as evaluations of functions $P(pi,a,x)$ analytic jointly near a generic direction. Indeed a finite monomial generating list exists by Nakayama. Perform the finitely many Smith operations with the direction variable, shrinking around a general point to make all leading divisors units after removal of the required powers of $pi$.
+*Proof.* Write $X_i (t,a)$ for the original sheets and $Y_i=X_i (t,a+R(t,a,Y_i))$ for the new ones. The branch construction on page 56 uses only finiteness. Choose rows adapted to the Smith filtration of a projection of the original lattice. They can be taken as evaluations of functions $P(pi,a,x)$ analytic jointly near a generic direction. Indeed a finite monomial generating list exists by Nakayama. Perform the finitely many Smith operations with the direction variable, shrinking around a general point to make all leading divisors units after removal of the required powers of $pi$.
 
 If a row starts at degree $d$ with leading vector $v(a)$, use $P(pi,a+R(t,a,x),x)$ on the new sheets. Entry $i$ is obtained from the old series by substituting $a+R(t,a,Y_i)$ for $a$. It has the same coefficient through its first possible degree $d$. Thus all the old leading spaces are contained in the new ones. For fixed $(t,x)$ the substitution $a arrow.r a+R(t,a,x)$ is analytically invertible with the same initial identity. Use its inverse in the reverse argument. #h(1fr) □
 
@@ -1452,9 +1452,9 @@ $ Y_i-X_i=sum_(abs(alpha)>0) A_i^alpha B_i^alpha, quad
  A_i^alpha=frac(partial_a^alpha X_i,alpha!), quad B_i^alpha=R(t,a,Y_i)^alpha. $
 Here $A_i^alpha$ is a vector, and the remaining factor is a monomial in the components of the direction change. These series converge in the split parameter, since the latter factor has order at least $eta abs(alpha)$.
 
-Every entry of both lists has order at least $eta$. Their pair differences have at least the original contacts. For $A$ this follows by differentiation in generic directions, and for $B$ by analytic substitution. Also $v([A])>=m_X$ and $v([B])>=lambda_Y(w)$. Apply the product identity on page 75 componentwise.
-#band[$ v([Y]-[X])>=min(m_X+eta, lambda_Y(w)+eta, kappa). $]
-If $lambda_X(w)$ and $lambda_Y(w)$ differed, the smaller would be strictly below $kappa$ and would equal the order of the left side. This contradicts the inequality. Thus the contractions agree, including their leading coefficients when the common order is below $kappa$.
+Every entry of both lists has order at least $eta$. Their pair differences have at least the original contacts. For $A$ this follows by differentiation in generic directions, and for $B$ by analytic substitution. Also $v([A])>=m_X$ and $v([B])>=lambda_Y (w)$. Apply the product identity on page 75 componentwise.
+#band[$ v([Y]-[X])>=min(m_X+eta, lambda_Y (w)+eta, kappa). $]
+If $lambda_X (w)$ and $lambda_Y (w)$ differed, the smaller would be strictly below $kappa$ and would equal the order of the left side. This contradicts the inequality. Thus the contractions agree, including their leading coefficients when the common order is below $kappa$.
 
 == Why the input is an abstract algebra
 An isomorphism between minimal presentations lifts by choosing representatives of the coordinates. Its derivative on the cotangent spaces is invertible, hence the lift is an analytic coordinate isomorphism. Two minimal generating lists of the same ideal differ by an invertible analytic matrix $U(x)$ by Nakayama. The equations $U(x)G(x)=t U(0)a$ have exactly the form on page 74. The preceding arguments therefore apply. State coordinate changes also preserve every evaluation order and its contractions by composition. A general direction is carried to a general direction by $U(0)$.
@@ -1552,7 +1552,7 @@ $ "mixed"=3(1+1/p) binom(mu,3), quad
 
 *Proof.* The scaling on page 58 makes all pair contacts $1/p$. Each sheet has expansion $t^(1/p) z+O(t^(2/p))$. All mixed and pure contractions on page 75 therefore have order $1/p$ unless the linear vector sum vanishes, in which case the order is exactly $2/p$ by the quadratic test.
 
-No mixed relation can persist on an open set of directions. The finite homogeneous gradient map has connected simple covering over the complement of its discriminant. Indeed the preimage is a nonempty Zariski open subset of affine space. Thus the solution germs $z_i(a)$ form one orbit under analytic continuation. Their finite-dimensional complex span as vector-valued germs is acted on by a finite group, since continuation permutes the generators. Average a positive definite Hermitian form over that group. The distinct germs now have the same norm, so one cannot be the midpoint of two others. Shrink to generic directions to exclude all nonidentical equalities.
+No mixed relation can persist on an open set of directions. The finite homogeneous gradient map has connected simple covering over the complement of its discriminant. Indeed the preimage is a nonempty Zariski open subset of affine space. Thus the solution germs $z_i (a)$ form one orbit under analytic continuation. Their finite-dimensional complex span as vector-valued germs is acted on by a finite group, since continuation permutes the generators. Average a positive definite Hermitian form over that group. The distinct germs now have the same norm, so one cannot be the midpoint of two others. Shrink to generic directions to exclude all nonidentical equalities.
 
 Every leading pure relation contributes one extra unit of $1/p$ to X. This proves the formulas by pages 60 and 77. #h(1fr) □
 
@@ -1627,7 +1627,7 @@ $ C_m^j=(S slash I^(m+1-j)) ⊗_O Λ^j O^k, $
 with the relative exterior derivative in the state variables. The differential is well-defined since differentiation reduces the power of $I$ by at most one.
 
 #band[*Colength formula.* The zeroth cohomology is $P_m$, higher cohomology has finite length, and
-$ delta(P_m)=(2m+1)D-sum_(j>=1)(-1)^(j-1) ℓ H^j(C_m). $]
+$ delta(P_m)=(2m+1)D-sum_(j>=1)(-1)^(j-1) ℓ H^j (C_m). $]
 
 *Proof.* Evaluate Taylor coefficients on the sheets as on page 41, including the form components. This embeds $C_m$ in the direct sum of ordinary polynomial de Rham complexes at the individual points, truncated at total degree $m$ counting each differential as degree one. The target contracts to the constants by the radial homotopy in each positive total degree. The inclusion is generically an isomorphism. A closed element in degree zero has precisely the indicated stationary Taylor data. This proves the cohomology assertions.
 
@@ -1641,7 +1641,7 @@ Thus $sum_(l>=0)delta(T_l) z^l=D (1+z)/(1-z)^(k+2)$. Alternation over the form d
 #tag[PLANE JET ORDERS   /   88]
 = A strict correction in two variables
 For one state variable every one-form in the complex on page 87 has a primitive by ordinary integration. In two variables every two-form has a primitive by integrating one coefficient. Both operations can be performed on representatives before passing to the quotients. Hence, for $k<=2$,
-#band[$ delta(P_m)=(2m+1)D-ℓ H^1(C_m). $
+#band[$ delta(P_m)=(2m+1)D-ℓ H^1 (C_m). $
 For positive $m$ the correction vanishes in one variable. It is strictly positive in a minimal presentation in two variables.]
 
 *Proof of strictness.* In minimal coordinates the special ideal $I_0$ has order $b>=2$. Choose a generator $G$ attaining $b$ on the special fiber. For a polynomial $Q$ of degree at most $b-2$ integrate the two-form $Q G^(m-1) dif x ∧ dif y$ to a one-form. This is closed in $C_m$. If it were exact there, its exterior derivative before reduction would be the differential of a form with coefficients in $I^m$. At the special fiber these differential coefficients have order at least $m b-1$. For nonzero $Q$ the given two-form has order at most $m b-2$, a contradiction. The classes are independent over the constant field, giving length at least $binom(b,2)$. #h(1fr) □
@@ -1649,7 +1649,7 @@ For positive $m$ the correction vanishes in one variable. It is strictly positiv
 == A product example
 Take $x^p=t^p, y^q=t^q$ with $p>=q>=2$. For character $(i,j)$ in the standard box $0<=i<p,0<=j<q$, the least interpolation degree stationary through $m$ is
 $ i+j+m max(p bold(1)_(i>0), q bold(1)_(j>0)). $
-Indeed on the directions use character averaging. A representative is $X^i Y^j R(X^p-1,Y^q-1)$. The Taylor coefficients of $R$ through total degree $m$ are forced by the product $(1+u)^(-i/p)(1+v)^(-j/q)$. Truncation attains the bound, and the required pure coefficient in a variable of largest active degree forces it. Homogenize with $t$ as in the statistics chapter, page~109. Summing the degrees gives $ℓ H^1(C_m)=m q(p-1)(q-1)$.
+Indeed on the directions use character averaging. A representative is $X^i Y^j R(X^p-1,Y^q-1)$. The Taylor coefficients of $R$ through total degree $m$ are forced by the product $(1+u)^(-i/p)(1+v)^(-j/q)$. Truncation attains the bound, and the required pure coefficient in a variable of largest active degree forces it. Homogenize with $t$ as in the statistics chapter, page~109. Summing the degrees gives $ℓ H^1 (C_m)=m q(p-1)(q-1)$.
 
 #pagebreak()
 #tag[DISCRIMINANTS OF HIGHER JETS   /   89]
@@ -1667,7 +1667,7 @@ As before, $D<=sum c_(i j)$ by linear projection. Therefore $M_m$ has nonnegativ
 
 == Separating the two contributions
 On a split disk with distinct generic heights put $H=sum_(i<j) v(h_i-h_j)$. Then $v(M_m)=H-d D$. For at most two state variables the inclusion $O[h] subset.eq P_m$ gives
-$ ℓ(P_m slash O[h])=v(M_m)+ℓ H^1(C_m). $
+$ ℓ(P_m slash O[h])=v(M_m)+ℓ H^1 (C_m). $
 In particular the residual factor measures only part of the index. For $m=1$ on the versal gradient family, with its own height, this is the Maxwell factor of page 60 up to a unit. The next estimate strengthens the pair argument at deeper collisions.
 
 #pagebreak()
@@ -1716,7 +1716,7 @@ Every coefficient of ordinary degree at least $d$ in $f$ vanishes modulo $pi^(d 
 
 Divide $f'$ by $(X-u)^m (X-v)^m$ and integrate from $u$ to $v$. The remainder is zero at our pairs by stationarity. The quotient has constant term $d a$ modulo that precision, with all other coefficients zero there. Substituting $X=u+z(v-u)$ gives
 #band[$ h(v)-h(u)=(v-u)^d (K_m a+pi^(d b+s) R(u,v)), $
-where $K_m=d integral_0^1 z^m(z-1)^m dif z !=0$.]
+where $K_m=d integral_0^1 z^m (z-1)^m dif z !=0$.]
 Here $R$ is integral and analytic in the arguments. In fact take the quotient of the monic division for arbitrary $u,v$ and integrate it against the fixed weight. This defines the same remainder function for all three pairs, so changing one argument costs at least the order of that change.
 
 Let $u,v$ be a closest pair and $w$ the other argument. Add the differences from $u$ to $v$ and $v$ to $w$ and subtract that from $u$ to $w$. After dividing by $v-u$ the error is still zero modulo $pi^(d b+s)$. The coefficient of $K_m a$ is

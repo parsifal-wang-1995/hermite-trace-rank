@@ -34,7 +34,7 @@ TOPICS = {
     "heights": ("four_heights", "check_four_heights", "matched_quartics"),
     "jets": (
         "covariance_jets", "optimal_jets", "quartic_design", "quintic_design",
-        "cross_design",
+        "cross_design", "lower_sets",
     ),
     "sizes": (
         "minimal_models", "quartic_obstruction", "small_universal", "d_models",
