@@ -1,8 +1,16 @@
 # Arithmetic tensor geometry of finite fibers
 
-**[Read the foundation](foundation/README.md)** · [Applications](applications/README.md) · [Proof sources](invariants/lean/README.md) · [Earlier work](BACKGROUND.md)
+**[Read the 11-page paper](foundation/evaluation.pdf)** · [Mathematical overview](foundation/README.md) · [Applications](applications/README.md) · [Proof sources](invariants/lean/README.md) · [Earlier work](BACKGROUND.md)
 
 A polynomial family gives a finite algebra near a generic sample. Which features of the family can we recover by measuring how its functions act on its solutions? Our starting point is the regular representation. Keeping the integral structure as solutions collide turns it into an evaluation tensor with a classical interpretation.
+
+## What the tensor remembers
+
+**[The main paper](foundation/evaluation.pdf)** starts from the regular representation and asks how much survives two successive operations. Passing to an integral evaluation tensor preserves the split order up to isomorphism. Passing on to its scalar values retains exactly the projected colengths when every labelled restriction is available at one interior placement.
+
+The first ambiguity occurs on three sheets. The families with roots `(0,t,2t)` and `(0,t,3t)` have identical restriction values, even with repetitions. Their orders are nonisomorphic. Appending the same specified row separates them. [Pages 8–9](foundation/evaluation.pdf#page=8) give the inequality and example.
+
+**[The statistics chapter](applications/statistics/indices.pdf)** applies this comparison to the local score algebra of a variance hyperplane. A marked symmetric branch supplies the extra information needed to recover Morse indices in the odd case.
 
 ## Reading order
 
@@ -11,3 +19,16 @@ A polynomial family gives a finite algebra near a generic sample. Which features
 3. **[Source archive](invariants/RESEARCH.md)** indexes the earlier technical papers. The original filenames remain stable for citations and reproducible builds. The archive predates the current statistics chapter.
 
 These are research drafts. Logical dependence, formal verification and priority are separate questions. The [original proof audit](invariants/AUDIT.md) covers the early results.
+
+## Reproduce the current papers
+
+Use Python 3.11 in a virtual environment. Run from the repository root.
+
+```sh
+python3 -m pip install -r paper-requirements.txt
+python3 -B build_papers.py
+python3 -B foundation/check_orders.py
+python3 -B invariants/lab/anchored_indices.py
+```
+
+The build checks bookmarks and pagination. The tests use exact arithmetic for the examples. [Typst source of the main paper](foundation/evaluation.typ) · [Typst source of the statistics chapter](applications/statistics/indices.typ). The earlier TeX and Lean projects have their own build instructions.

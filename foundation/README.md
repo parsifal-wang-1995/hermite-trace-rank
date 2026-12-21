@@ -1,6 +1,15 @@
 # Evaluation actions on finite fibers
 
-*Foundational chapter · Research draft*
+**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Exact examples](check_orders.py)
+
+| Result | What is observed | What it determines |
+| --- | --- | --- |
+| [A, p. 3](evaluation.pdf#page=3) | Integral restriction between equal-rank actions | Inclusion of split orders up to a permutation |
+| [B, p. 7](evaluation.pdf#page=7) | Scalar readings on every labelled subset through a size cutoff | The projected colengths and Smith lists through that cutoff |
+| [C, p. 8](evaluation.pdf#page=8) | A full reading before and after a specified row is appended | Membership of that row in the evaluation lattice |
+| [D, p. 9](evaluation.pdf#page=9) | All subset readings including repeated sheets | These still miss affine moduli in a three-sheet family |
+
+The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 
 ## 1. Why an action appears
 

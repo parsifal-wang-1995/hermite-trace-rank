@@ -66,8 +66,8 @@ This retains the chosen square root since its value is positive at the center. T
 On each line, with $M=sum_i sigma_i$ over $I$, one has $tau= -2n M h/q + O(h^2)$. Oddness gives $M != 0$. Each of the $2^(p-1)$ lines contributes one real analytic branch on both sides. The all-positive class $o$ is symmetric.
 
 == From the cone to Smith orders
-For any set $S$ of lines let $H_S(j)$ be the rank of degree-$j$ homogeneous evaluation on their directions. Modulo $tau^b$ in the product of normalizations we can truncate in each separate $h$ at degree $b$. Homogeneous pieces contribute independently, so the image dimension is $sum_(j=0)^(b-1) H_S(j)$. Smith reduction gives the same dimension as $sum_i max(b-alpha_i,0)$. Taking differences yields
-$ H_S(j) = abs({i : alpha_i <= j}), quad delta(S)=sum_(j>=0)(abs(S)-H_S(j)). $
+For any set $S$ of lines let $H_S (j)$ be the rank of degree-$j$ homogeneous evaluation on their directions. Modulo $tau^b$ in the product of normalizations we can truncate in each separate $h$ at degree $b$. Homogeneous pieces contribute independently, so the image dimension is $sum_(j=0)^(b-1) H_S (j)$. Smith reduction gives the same dimension as $sum_i max(b-alpha_i,0)$. Taking differences yields
+$ H_S (j) = abs({i : alpha_i <= j}), quad delta(S)=sum_(j>=0)(abs(S)-H_S (j)). $
 
 #pagebreak()
 #tag[04   /   AN EXPLICIT MEASUREMENT]
