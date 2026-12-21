@@ -22,7 +22,7 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
 #band[*The distinction.* The tensor determines the order up to relabelling. Its table of readings on labelled subsets at one interior placement determines precisely the colengths of the projected orders. These two answers differ already on three sheets. If we may append a specified row of function values, equality of one scalar before and after tests whether that function belongs to the order.]
 
 == The route through the paper
-#table(columns: (13%, 29%, 58%), stroke: none, inset: 5pt,
+#table(columns: (13%, 29%, 58%), stroke: none, inset: 4.1pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2–9]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
  [#link(<scale>)[10–17]], [Scale variation], [Second variation and statistical examples.],
@@ -39,7 +39,8 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
  [#link(<four>)[73–79]], [The Milnor algebra], [Four full readings on a generic line from the abstract special algebra.],
  [#link(<newton>)[80–83]], [Newton diagrams], [Symbolic ranks and a closed homogeneous formula.],
  [#link(<sampling>)[84–86]], [Measurement], [A positive scale and smaller parameter spaces.],
- [#link(<jets>)[87–93]], [Higher jets], [Colength, discriminants and real contact bounds.])
+ [#link(<jets>)[87–93]], [Higher jets], [Colength, discriminants and real contact bounds.],
+ [#link(<socle>)[94–98]], [The height class], [A real modulus in two infinite plane series.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
@@ -1747,3 +1748,111 @@ The finite linear systems are reproduced in #raw("invariants/lab/jet_contacts.py
 In particular the complex second-order example is
 $ F=X^5-10X^3 Y/3+5X Y^2-5Y^4/6-10Y/3. $
 Each list is distinct, so $H=3a$. The ratio $(3a-d(2b+1))/(3b)$ is exactly the corresponding constant on page 90. The real example for $m=1$ also proves complex sharpness in that case. No optimality beyond order three is asserted. #h(1fr) □
+
+#pagebreak()
+#part[VIII   /   Recovering a real modulus from the height mark][HEIGHT AND MULTIPLICATION   /   94]
+= A number in the socle <socle>
+Theorem L recovers a family using the evaluation order with its heights. What part of the heights must remain even to recover a central germ? Here are two infinite series for which the answer is a single nonzero real number in a canonical coordinate.
+
+Work with the profile after splitting off nonsingular squares, retaining their signs separately. Take a member of one of the following normal form families, in the convention of [20] with the variables interchanged. Put $n=m+k$, $k>=1$, and
+$ f=c y^p+b x^2 y^2+d x^n, quad b in {1,-1}, quad d !=0. $
+#table(columns: (26%, 11%, 11%, 22%, 30%), stroke: none, inset: 6pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Series], [$p$], [$m$], [$c$], [Milnor number],
+ [$X_(9+k)$], [4], [4], [$plus.minus 1$], [$n+5$],
+ [$J_(10+k)$], [3], [6], [1], [$n+4$])
+When $k$ is odd take $d>0$ by reflection. We fix the scale of the function. Positive multiplication changes the question.
+
+#band[*Reconstruction theorem.* Let $R$ be the real Milnor algebra with maximal ideal $frak(m)$. Its abstract multiplication canonically specifies a generator $kappa$ of the socle $frak(m)^n$. Writing the centered height class as $[f]=omega kappa$, we have
+$ abs(omega)= k/m (2/n)^(n/k) abs(d)^(-m/k). $
+The multiplication and this signed number recover the full real normal form, including all signs. For fixed signs and exponent, multiplication alone is independent of $abs(d)$.]
+
+The input may be obtained by reducing an integral evaluation order with its centered heights on any generically simple deformation. The rest of the construction uses ordinary local algebra. The separate scalar table of that order is a different input.
+
+[20] Böhm, Marais and Steenpaß, #link("https://arxiv.org/pdf/1512.09028#page=7")[*The classification of real singularities using Singular*, Part III], Table 1. We assume membership in the indicated series. Our input is an algebra with a mark, in place of a power series in chosen state coordinates.
+
+#pagebreak()
+#tag[THE SPECIAL ALGEBRA   /   95]
+= Two multiplication tables
+Write $h=-2b/(p c)$ and $s=-n d/(2b)$. Both are nonzero. The critical equations in $R$ read
+$ y^(p-1)=h x^2 y, quad x y^2=s x^(n-1). $
+They have the following consequences in the local ring.
+
+== Fourth power
+For $p=4$, computing $x y^3$ in two ways gives
+$ (h-s x^(n-4))x^3 y=0. $
+Thus $x^3 y=0$ and multiplying by $y$ gives $x^(n+1)=0$. The basis is
+$ 1,x,dots,x^n, quad y,x y,x^2 y,y^2. $
+Reduce $y^3,x y^2,x^3 y,x^(n+1)$ in this order of leading monomials, using lexicographic order with $y$ first. The overlap at $x y^3$ reduces to zero by either substitution, and so does $x^3 y^2$. All other overlaps are multiples of these or vanish by the final power.
+
+== Third power
+For $p=3$, $x^3 y=(s/h)x^(n-1)$. Reducing $x^3 y^2$ gives
+$ s x^(n+1)=(s/h)^2 x^(2n-5). $
+As $n>=7$ we again obtain $x^(n+1)=0$. The basis is
+$ 1,x,dots,x^n, quad y,x y,x^2 y. $
+Use the three leading monomials $y^2,x^3 y,x^(n+1)$. The overlap just computed vanishes on both reductions and the remaining overlaps are immediate. These finite tables have nilpotent generators, so passing to convergent series does not change them.
+
+All reductions weakly increase ordinary degree. The last nonzero power of the maximal ideal is the line spanned by $x^n$, the socle by complete intersection duality. The two cases are distinguished by the presence of a quadratic relation in the associated graded algebra, precisely for $p=3$. Thus $p,n,m,k$ are intrinsic.
+
+#band[Apply the weighted Euler field with weights $1,m/p$ to $f$. The first two terms have weight $m$. In the critical algebra this gives $[f]=-(k/m) d x^n$.]
+
+#pagebreak()
+#tag[CHOOSING DIRECTIONS   /   96]
+= A normalization using only products
+Here is an algorithm on the abstract algebra. Write $T=frak(m) slash frak(m)^2$. Relations of degree $j$ mean the kernel of $"Sym"^j T arrow.r frak(m)^j slash frak(m)^(j+1)$.
+
++ For $p=4$, the two cubic relations have a common linear factor. Take its line for $bar(Y)$. Choose a complementary direction $bar(X)$ with $bar(X) bar(Y)^2=0$ in degree three.
++ For $p=3$, take the line whose square generates the quadratic relation for $bar(Y)$. Any complementary direction $bar(X)$ works.
+
+In the first case the relations are $x y^2,y^3-h x^2 y$. They specify the $y$-line and then the $x$-line uniquely. In the second they specify the $y$-line. Lift $bar(X)$ arbitrarily to $X$. Choose a lift $Y$ of $bar(Y)$ in the annihilator of $frak(m)^l$ with $l=4$ for $p=4$, $l=5$ for $p=3$. Such lifts exist by page 95. Compute $H,S$ by
+$ Y^(p-1) equiv H X^2 Y mod frak(m)^4, quad X Y^2 equiv S X^(n-1) mod frak(m)^n. $
+These equations specify nonzero numbers, as proved on page 97.
+
+== Fixing the freedom
+First normalize $abs(H)=1/2$ if $p=4$, or $H=-2/3$ if $p=3$, by scaling $Y$. Then scale $X,Y$ by $a,a^(m/p)$ respectively. This preserves $H$ and replaces $S$ by $S/a^k$. Choose
+$ S=1 " for odd " k, quad abs(S)=1 " for even " k $
+in the final coordinates. The sign of $S$ for even $k$ is retained.
+
+#band[Set $kappa=X^n$ after these normalizations. Only products, linear algebra and real roots of nonzero scalars have been used. In particular there is no choice of a Hessian determinant or a volume form.]
+
+The annihilator condition is relevant. An arbitrary higher-order term in a lift of the distinguished line could contribute a pure power to $X Y^2$ before the order where we need to read $S$.
+
+#pagebreak()
+#tag[INDEPENDENCE OF LIFTS   /   97]
+= Why the normalization works
+In the presentation of page 95 write the linear parts of $X,Y$ as $alpha x+gamma y,beta y$, with $alpha beta!=0$ and $gamma=0$ for $p=4$. Write $Y=U y+P(x)$ with $U(0)=beta$. Because $x^l y=0$ and $x^l Y=0$, the first possible pure term of $P$ has degree $r=n-l+1$. Thus $r=n-3$ or $n-4$ respectively. We claim
+$ H= h beta^(p-2)/alpha^2, quad
+ S=s beta^2/alpha^(n-2), quad X^n=alpha^n x^n. $
+
+For $H$ the formula follows in degree three. In the cubic case $P$ has order at least three and $y^2=h x^2 y$ already has order three. Thus the $gamma y$ term of $X$ contributes nothing to $X^2 Y$ modulo the fourth power. For the last equality, every monomial of degree $n$ containing $y$ vanishes.
+
+For $S$, the term $X P^2$ lies in $frak(m)^n$ since $1+2r>=n$. Also $X U y P$ lies there. For $p=4$ use $x^3 y=0$ and $gamma=0$. For $p=3$ use $x^(r+1)y=(s/h)x^(r+n-3)$ with $r>=3$ and $x^r y^2=s x^(r+n-2)$. Finally $frak(m)^2 y^2 subset.eq frak(m)^n$ in either case and $y^3 in frak(m)^n$ for $p=3$. Hence $X Y^2$ gives exactly $alpha beta^2 s x^(n-1)$ at the required precision.
+
+== The remaining scalar
+In normalized coordinates $abs(beta)=abs(alpha)$ for $p=4$ and $beta=b alpha^2$ for $p=3$. Thus the normalized $S$ is $s/alpha^k$ and $abs(alpha)=abs(s)^(1/k)$. When $k$ is odd even its sign is fixed. When $k$ is even, $n$ is even as well. This proves independence of $kappa$ in both cases.
+
+Combining $[f]=-(k/m)d x^n$ with $kappa=alpha^n x^n$ proves the absolute value formula on page 94.
+
+== Exact arithmetic in a given presentation
+With rational multiplication matrices there is no need to adjoin the normalizing root. Before either scaling let $w$ be the coefficient of the mark on $X^n$. Set $S_0=S/(2 abs(H))$ for $p=4$ and $S_0=4 S/(9 H^2)$ for $p=3$. Then
+$ abs(d)^m=(k/m)^k (2/n)^n abs(S_0)^n/abs(w)^k, quad
+ "sign"(omega)="sign"(w) "sign"(S_0)^n. $
+The program #raw("check_socle.py") takes the matrices of two centered generators, the unit and the mark. It computes the powers of the maximal ideal by matrix multiplication, finds the distinguished line by the low-degree relations and corrects its lift by solving a linear system. Its tests start from derivative ideals, change both generators by nonlinear terms and conjugate the matrices before reconstruction.
+
+#pagebreak()
+#tag[RECOVERING THE MARK   /   98]
+= The signs and the missing real number
+For odd $k$, $d>0$ and $"sign"(alpha)="sign"(s)=-b$. Thus $b="sign"(omega)$. For even $k$,
+$ "sign"(d)=-"sign"(omega), quad b=-"sign"(S) "sign"(d). $
+For $p=4$ the remaining sign is $c=-b "sign"(H)$. This completes the reconstruction. Conversely, keeping the signs fixed, the weighted rescaling on page 96 identifies the unmarked algebras for all $abs(d)>0$. Indeed the normalized monomial relations of page 95 then agree exactly. #h(1fr) □
+
+== From heights on a split fiber
+Take a real one-parameter deformation as on page 30 and pass to a splitting extension with uniformizer $pi$. Reconstruct the row lattice $L$ from the integral action, using the real structure for descent. Compute products by multiplying evaluation vectors coordinatewise and expressing the answers back in a lattice basis. Reduce the resulting tables and the centered height vector modulo $pi L$. This gives the complexified special algebra and its mark with their real structure. Equivalently use a descended basis first. At the central point the normalized trace subtracts exactly the common critical value, since the remaining class is nilpotent.
+
+In particular reducing the entries of the evaluation vector separately would lose the mark. Every centered height vanishes on the closed sheet, while its coordinates in the order can be units. Only the class modulo $pi L$ is needed here. For example, if $pi^e O^E subset.eq L$, knowledge modulo $pi^(e+1) O^E$ suffices.
+
+#band[*First example.* For $f=c y^4+b x^2 y^2+d x^5$ with $d>0$,
+$ omega=b/(4 (5/2)^5 d^4). $
+The companion constructs one positive covariance model for every real value of this nonzero invariant and both choices of $c$.]
+
+The same unmarked family of critical ideals can occur for any two positive multiples of a potential. Their height vectors scale. The mark measures precisely this distinction for the normal forms on page 94. This computation concerns the special algebra. The equivalence of entire generically simple families still uses the relative data of Theorem L.

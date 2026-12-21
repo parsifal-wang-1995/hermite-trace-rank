@@ -27,7 +27,7 @@ Four is sharp for the labelled indices with these marking conventions. Without a
 For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9. Both tests detect rectangles in a sign cube. For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch.
 
 == From the evaluation action to statistical questions
-#table(columns: (16%, 84%), stroke: none, inset: 5pt,
+#table(columns: (16%, 84%), stroke: none, inset: 4.25pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<readings>)[2–16]], [Recovering the real indices. A classical implementation uses projected colengths and the Hessian.],
  [#link(<realization>)[17–27]], [Realizing any analytic isolated germ within fixed bounds, with unfoldings and one positive scale square.],
@@ -41,7 +41,8 @@ For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale 
  [#link(<bifurcations>)[121–125]], [Caustic, Maxwell and Stokes multiplicities in the fixed sample space.],
  [#link(<sparse>)[126–139]], [Uniform realization in $k$ variables with $O_k (M log^k (2M))$ variances.],
  [#link(<quintic>)[140–145]], [Exact minimum for quintic jets in every dimension.],
- [#link(<adjugate>)[146–154]], [General symmetric models. Global degree by smoothing the trace of the adjugate and the disputed count at size six.])
+ [#link(<adjugate>)[146–154]], [General symmetric models. Global degree by smoothing the trace of the adjugate and the disputed count at size six.],
+ [#link(<ten>)[155–163]], [Eleven entries through Milnor number ten. Reading the central height class.])
 
 The common input is the evaluation action in *Evaluation actions on finite fibers*. For the fixed pencil the last inverse recovers its full restriction table from real height gaps at the maximal real count, with a mean position in one parity.
 
@@ -2897,3 +2898,164 @@ This follows by expanding $1/(1-y_i y_j)$ and using Pascal's identity. Its degre
 Thus every correction on page 147 is polynomial of degree at most $s$, and the smooth term is too. Sharpness follows by specialization to a general diagonal model for $n>=m$. By [R] its degree has leading term $2^(m-1)n^(m-1)/(m-1)!$. The simple solutions persist under perturbation as on page 152. This proves the theorem on page 146. #h(1fr) □
 
 [R] C. Eur, T. Fife, J. A. Samper and T. Seynnaeve, #link("https://arxiv.org/pdf/2011.14182#page=2")[*Reciprocal maximum likelihood degrees of diagonal linear concentration models*], Theorem 1.1 for the uniform matroid.
+
+#pagebreak()
+#part[XII   /   Uniform realization through length ten][155   /   THREE CONTINUOUS FAMILIES]
+= The first nonzero central height class <ten>
+There is a qualitative change after page 101. For every plane germ treated there, the value of the function minus its constant term is zero in the central critical algebra, by weighted homogeneity. At length ten the class can carry a nonzero real parameter. We now require its actual value. As in the uniform problem of page 90, we allow a parameter-dependent additive term and the scale square. We use the normalized objective on page 18 throughout, with its factor fixed.
+
+#band[*Uniform theorem at ten.* We have $10<=N(10)<=11$. In one rational model with eleven variances we can realize every real analytic plane germ of complex Milnor number at most ten, with arbitrary analytic unfoldings and positive data. Use rows $(1,a_i,b_i)$ with $(1000 a_i,1000 b_i)$ given by
+$ (-892,0), (-42,0), (764,0), (-1000,plus.minus 965), $
+$ (-620,plus.minus 566), (469,plus.minus 784), (1000,plus.minus 1000). $]
+
+The lower bound uses $D_10$ on page 74. The upper bound will cover all three continuous families, including the following new pair at length ten.
+
++ *One double line in the quartic.* The normalized forms $c y^4+b x^2 y^2+d x^5$ have two independent signs $b,c$ and $d>0$. In the notation of [J] these are $X_10$. By pages~94–98 of the foundation, the class of the function on the canonical socle generator has coefficient $b/(4 (5/2)^5 d^4)$. Our model realizes the entire punctured real line, for either $c$.
++ *One triple line in the cubic.* The $J_10$ forms are ordinary binary cubics in $x,y^2$ with nonzero first coefficient and distinct complex roots. We cover all real types near one configuration, without a list of parameter intervals.
+
+The remaining continuous family consists of the $X_9$ quartics of page 97. All calculations below use the same eleven rows, including the simple types. The scope of the theorem is local, as on page 17.
+
+#pagebreak()
+#tag[156   /   A DOUBLE LINE IN THE QUARTIC]
+= How the fifth coefficient enters
+Suppose the Taylor expansion starts with a quartic $Q$ having repeated factors. If the greatest common divisor of its two partials has degree $r$, the length is at least $9+r$. Indeed among the twelve derivative multiples used through degree five on page 96, at least $r$ are redundant. Multiply the primitive relation of degree $3-r$ between the two cubics by each monomial of degree $r-1$. If one derivative vanishes we may use the three quadratic multiples of that derivative. If the entire quartic vanishes there are already at least thirteen classes through degree four.
+
+Thus at length ten there is a single double factor, necessarily real. Put it at $y=0$. Completing the square in the remaining quadratic puts
+$ Q=C y^4+B x^2 y^2, quad B C !=0. $
+The quadratics $Q_x/y,Q_y/y$ are coprime. They generate every degree at least three by the complete intersection formula. Hence the degree-five terms divisible by $y$ can be removed by a quadratic change of variables, leaving just $D x^5$.
+
+== Why this is a complete test
+If $D=0$, then $x^6$ supplies an extra class beyond the ten through degree five. Indeed the two leading cubic derivatives are independent with no linear relation. Cancellation at degree five can only use their quadratic relation, which gives zero also in degree six after the fifth-order elimination. The remaining degree-six multiples are divisible by $y$.
+
+If $D!=0$, write $F=Q+D x^5+H$ with $H$ of order at least six. For $F_t=Q+D x^5+t H$ the combination
+$ (Q_y/y) (F_t)_x-(Q_x/y) (F_t)_y $
+starts in degree six with coefficient $10B D$ on $x^6$. All other monomials of that degree are generated by the leading cubic derivatives. Thus $frak(m)^6 subset.eq frak(m)^2 J(F_t)$ by Nakayama, using the displayed combinations of order six. More explicitly take the submodule generated by that combination and all cubic multiples of the two derivatives. The flow on page 83 removes $H$.
+
+Reflection and scaling give $c="sign"(C), b="sign"(B)$ and
+$ d=abs(D) abs(C)^(5/4) slash abs(B)^(5/2). $
+
+#pagebreak()
+#tag[157   /   A TRIPLE LINE IN THE CUBIC]
+= The other length-ten family
+After the exceptional cases on page 95, the weights $(2,1)$ leave the first possible part
+$ Phi=a x^3+b x^2 z+c x z^2+d z^3, quad z=y^2, quad a!=0. $
+Here letters are local to this calculation. We need exactly the cases where $Phi(x,1)$ has three distinct complex roots.
+
+If there is a repeated root $r$, both weighted leading derivatives of the function in $x,y$ are divisible by $x-r y^2$. Their relation after division has weight seven or less. The count of page 96 through weight six already gives length at least ten. Through weight seven there are four new monomials and at most four new derivative multiples. At least one column among all the proposed multiples through weight seven is redundant, since the relation can be taken at weight seven. If a leading derivative vanishes this follows by multiplying by a monomial of the maximum permitted weight. The length is at least eleven.
+
+For distinct roots the two derivatives have no common zero away from the origin. For $y!=0$ this follows by the weighted Euler identity and simplicity, and for $y=0$ by the coefficient $a$. The Hilbert series of the weighted quotient is
+$ frac((1-t^4)(1-t^5),(1-t^2)(1-t))=(1+t^2)(1+t+t^2+t^3+t^4). $
+The length is ten and no term of weight above six survives. Page 83 removes all higher terms. Equivalently, the weighted leading derivatives are a regular sequence, so their multiples give the associated graded relations. One can cancel any leading relation by subtracting the corresponding multiple of the exact Koszul relation and proceeding to the next weight.
+
+#band[*Exhaustion.* Besides the two continuous families of length ten one needs $A_10$ and $D_10$. Indeed a nonzero Hessian leads to splitting as on page 95 and a double line in the cubic is treated on page 94. A quartic with distinct roots has length nine.]
+
+This proves also that $X_10$ is precisely the first possibility for a nonzero centered class in a plane Milnor algebra. The leading description uses ordinary right equivalence. The computation of its mark uses the multiplication table in the foundation.
+
+#pagebreak()
+#tag[158   /   SEVEN EVEN SAMPLE DIRECTIONS]
+= A common linear system
+Use $d_i=1+a_i u$ as center variances as on page 98. Group the three singletons and four reflected pairs in the order of page 155. The uniform group masses are $1/11$ and $2/11$ respectively. Use $M$ for their average, $W$ for the unknown group masses and their linear functional. Put
+$ X_i=a_i/d_i-M(a/d), quad Z_i=(b_i/d_i)^2, quad s=M(X^2), quad t=M(Z). $
+Positive group masses give the original diagonal samples $11 d_i W_i$ divided by the multiplicity. Write $M_(i j)=M(X^i Z^j)$ and similarly for $W$. Impose the following six equations, in order,
+$ W_(0 0)=1, quad W_(1 0)=0, quad W_(2 0)=s/2, quad W_(0 1)=t/2, $
+$ W_(1 1)=M_(1 1)/3, quad W_(3 0)=M_(3 0)/3. $
+These kill the profile through degree three. The quartic $A x^4+B x^2 y^2+C y^4$ and the two coefficients $D=[x^5]F$, $E=[x y^4]F$ are given by
+$ A=W_(4 0)-M_(4 0)/4-s^2/8, quad B=6 W_(2 1)-3 M_(2 1)/2-s t/4, $
+$ C=W_(0 2)-M_(0 2)/4-t^2/8, quad D=M_(5 0)/5-W_(5 0)+s M_(3 0)/6, $
+$ E=M_(1 2)-5 W_(1 2)+t M_(1 1)/2. $
+Indeed in $S_w$ of page 18 the coefficient of $x^i y^(2j)$ is $(-1)^i binom(i+2j,i)W_(i j)$. Subtract the corresponding coefficients of the product on that page. Through degree five this gives the logarithm of the ratio because the product has no linear term and the difference starts in degree four.
+
+== Two paths
+Use either $A=0$ or $B=0$ as the seventh equation. In determinants take the extra row to be $X^4$ or $X^2 Z$ respectively. For the $J_10$ argument we also test the seventh row $Z^2$. On the four pairs the determinant of the rows $1,X,X^2,Z$ is negative throughout $[-24,406]/1000$. This controls the odd sample directions.
+
+#pagebreak()
+#tag[159   /   THE ENTIRE FIFTH-ORDER RANGE]
+= Two intervals suffice
+On the first path, $A=0$, put
+$ V=4 B C D'+5 B C' D-10 B' C D. $
+Then $d'/d=V/(4 B C D)$ wherever $B C D!=0$, for the normalized parameter $d$ of page 156.
+
+#table(columns: (22%, 26%, 26%, 26%), stroke: none, inset: 6pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Interval], [First zero], [Middle zero], [Last zero],
+ [$[-24,143]$], [$D$, $(-24,-21)$], [$B$, $(67,69)$], [$D$, $(140,143)$],
+ [$[267,406]$], [$C$, $(267,270)$], [$B$, $(298,301)$], [$C$, $(403,406)$])
+Every endpoint in this table is in units of $1/1000$. In each row the determinant is negative, all masses and center variances are positive and the listed crossings are simple and exhaustive. On the first interval $V>0$ and initially the signs of $(B,C,D)$ are $(-,+,+)$. On the second $V<0$ and initially all three signs are positive.
+
+Consequently on each row the middle zero separates two arcs, each covering $0<d<infinity$ with nonzero derivative. The sign of $C$ on the arcs is positive on the first row and negative on the second. Both signs of $B$ occur on each row.
+
+== Verification and inversion
+The exact implementation is #raw("length_ten.py"). Use the determinant conventions on page 158. Solve in $QQ(u)$ and apply the endpoint and Descartes tests on page 99. For $B,C,D,V$ the reduced numerator degrees are $21,23,27,74$. In particular we check the absence of zeros of denominators and the signs of the velocity over the whole intervals.
+
+#band[Given the signs of $C$ and $B$, select the arc. Bisect there using $D^4 abs(C)^5-d^4 B^10$, testing the signs at the cuts first. For example #raw("python3 -B invariants/lab/length_ten.py pn 3/7") brackets a center and the eleven strictly positive original sample entries for $y^4-x^2 y^2+(3/7)x^5$.]
+
+#pagebreak()
+#tag[160   /   RANK ALONG THE TWO ARCS]
+= From coefficients to unfoldings
+By the multiplication table on page~95 of the foundation, the even part of the critical algebra of $X_10$ has dimension seven, and the odd part dimension three. The changes of variables used on page 156 can be made equivariant for $y mapsto -y$ by projecting each correcting vector field to its invariant part. Alternatively the associated graded quotient gives the same parity counts.
+
+Through degree three the even samples span all six even monomials before taking the quotient, by the invertible system with row $X^4$. After the even gradient relation there are five classes through this degree. In the odd part the reciprocal differences give the four columns from the pairs on page 100. They span all odd monomials through degree three by page 158, hence the entire odd quotient.
+
+== The two last even directions
+Vary $A$ at fixed $u$ while keeping the six common equations. This supplies the class with leading term $x^4$ since all other quartics vanish in the fourth graded piece. The final class has degree five. Follow the arc, normalizing the quartic and removing the fifth terms divisible by $y$ as on page 156. These transformations can be chosen analytically locally along the arc. The derivative of the result has fifth term $d' x^5$, nonzero by page 159. It represents the last class. Terms of higher order vanish in this quotient.
+
+The derivative along such paths is a sample variation modulo the gradient ideal and constants. Indeed changes in state coordinates, including translation of the center, contribute state derivatives, while changing the constant of the profile contributes a constant. As on page 83 we may multiply the reciprocal derivatives by a common unit when testing the span.
+
+#band[This is the distinction between exhibiting a singularity and realizing every unfolding. In particular, preserving the signs of the fourth and fifth terms on a small interval would give no proof that the last infinitesimal parameter is available.]
+
+Thus page 21 applies to every member of the four real charts. The argument uses seven independent even sample columns. In a reflection-symmetric space with fewer groups this particular construction could not have full rank.
+
+#pagebreak()
+#tag[161   /   NEAR THE FOURTH POWERS]
+= Obtaining all the nonsingular quartics
+At either middle crossing on page 159 we have $A=B=0$ and $C!=0$. By the sign of $V$ the zero of $B$ is simple there. We can vary $A$ freely while retaining the six common rows, and $B$ varies with $u$ along $A=0$. Thus $(A,B)$ are local coordinates on a surface of positive configurations with $C=C(A,B)$ nonzero.
+
+Given a quartic chart on page 97, choose the crossing with the required sign of the $y^4$ coefficient. Write the target as
+$ P=alpha x^4+beta x^2 y^2+C(0,0)y^4 $
+by a constant scaling of $y$. Take $A=epsilon^4 alpha$, $B=epsilon^2 v$, and substitute $x/epsilon$ for $x$. At $epsilon=0$ the resulting quartic with $v=beta$ is exactly $P$. For small positive $epsilon$ a further scaling of $y$ by $r$ and variation of $v$ make the match exact. The two coefficients are $r^2 v,r^4 C(epsilon^4 alpha,epsilon^2 v)$. Their derivative in $(v,r)$ is invertible at $(beta,1)$ for $epsilon=0$.
+
+This construction varies analytically with the target quartic coefficients near each selected target, keeping $epsilon$ fixed. Thus all even homogeneous variations of degree four are available modulo the gradient. The lower even classes and all odd classes are supplied as on page 160. Page 96 removes the higher terms and page 21 realizes all unfoldings.
+
+== A different crossing for the cubic problem
+On the second path of page 158, $B=0$, use the interval $[234,236]/1000$. The masses are positive and the determinants with seventh rows $X^2 Z$ and $Z^2$ are both negative there. On this interval $C$ has one simple zero, decreasing through zero, and $E<0$. These two rational functions on this path have numerator degrees $19,24$ respectively. The same exact test on page 159 verifies all assertions.
+
+At this configuration the ordinary quartic can have an $x^4$ coefficient. For weights $(2,1)$ this term has weight eight, so it does not interfere with the weighted cubic.
+
+#pagebreak()
+#tag[162   /   ONE REAL ROOT SUFFICES]
+= Reaching every weighted cubic locally
+At the last crossing use the first five common rows on page 158 and impose $C=0$. This kills every term below weight six in the reflection-invariant profile. In particular the pure $y^4$ coefficient still has the formula on page 158 even if $x^3$ is present. The remaining two parameters are the center $u$ and the free even weight. Write the weight-six part as
+$ Phi=a x^3+b x^2 z+c(a,b)x z^2+d(a,b)z^3, quad z=y^2. $
+
+Indeed $(a,b)$ are local coordinates here. With the first five rows fixed, $a=M_(3 0)/3-W_(3 0)$, $b=B$. Their coefficients in the two remaining weight directions are invertible by the $X^2 Z$ determinant. At $a=b=0$ the derivative of $C$ along $u$ is nonzero by page 161. Solve for $u$. At the crossing $c_0=c(0,0)=E!=0$.
+
+== A real inverse without a modulus table
+For a prescribed cubic $P(X,Z)$ of page 157, choose a real root $t$ of $P(X,1)$. It is simple. Take $r=c_0/P_X(t,1)$. Then $P(r X+t Z,Z)$ has constant coefficient zero as a polynomial in $X$ at $Z=1$, and linear coefficient $c_0$. Denote its cubic and quadratic coefficients by $A_0,B_0$.
+
+Set $a=epsilon^2 A$, $b=epsilon B$. For $epsilon>0$ the weighted cubic $epsilon Phi(X/epsilon,Z)$ equals
+$ A X^3+B X^2 Z+c(epsilon^2 A,epsilon B)X Z^2+epsilon d(epsilon^2 A,epsilon B) Z^3. $
+Multiplication by $epsilon$ here is achieved by a state dilation of weights $(2,1)$ with factor $epsilon^(1/6)$. At zero this expression with $A_0,B_0$ agrees with the transformed target. The four equations matching it to $P(r X+t Z,Z)$ have invertible derivative in $A,B,t,r$. The last two coefficients of the target are $r P_X(t,1),P(t,1)$ and have invertible derivative in $t,r$.
+
+#band[The implicit function theorem supplies exact matches for all sufficiently small positive $epsilon$. It also gives local analytic dependence on all four target coefficients. This last fact supplies the top even class.]
+
+#pagebreak()
+#tag[163   /   THE LAST RANK TESTS]
+= Completing the bound
+For $J_10$ the Hilbert series on page 157 gives six even classes and four odd classes. Through weight four the six even monomials $1,x,z,x^2,x z,z^2$ are supplied before taking the quotient, by the determinant with last row $Z^2$. One relation is the leading $x$-derivative. The remaining class in weight six is available by differentiating the matching equations of page 162. All changes of coordinates contribute only gradient terms. Higher weights do not survive.
+
+Divide odd expressions by $y$. On the six monomials just listed the antisymmetric reciprocal variations have rows
+$ (1,-2 X_i,Z_i,3 X_i^2,-4 X_i Z_i,Z_i^2). $
+Add the two homogeneous quadratic relations $Phi_x,Phi_z$ in $x,z$, from $y F_x$ and $F_y$. At the limiting configuration these are $c_0 z^2$ and $2 c_0 x z+3 d(0,0)z^2$. The full determinant is nonzero by the four-pair minor on page 158. It remains so for the selected small $epsilon$. This proves the odd rank, and hence unfolding control. The limiting configuration itself need not have length ten.
+
+== The four remaining centers
+#table(columns: (20%, 26%, 26%, 28%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Form], [$u$], [$v$], [Rank],
+ [$A_10^-$], [0.16096137], [−0.20111189], [10 univariate],
+ [$A_10^+$], [0.24196887], [−0.10383188], [10 univariate],
+ [$D_10^-$], [0.13398035], [−0.25058911], [45 to degree 8],
+ [$D_10^+$], [−0.12149744], [0.04787915], [45 to degree 8])
+
+Use the equations of page 94 at length ten with eleven sample columns. In the pivot order in #raw("exceptional_centers.py") fix the fifth free signed coefficient to $1/50$ in the first two rows and zero in the others. The four boxes of page 88 have derivative bounds below $10^(-22)$ and displacement below $10^(-70)$. The signs for $A_10$ refer to the transverse square.
+
+For $E_8$ add a small nonzero $y^5$ term to $x^3+x y^4$ from page 162. Use the lower deformations on page 95 and the flow on page 21. This proves the uniform theorem of page 155. #h(1fr) □

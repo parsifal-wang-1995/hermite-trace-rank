@@ -44,6 +44,7 @@ The construction starts with [multiplication on the normalization](#1-why-an-act
 | [One scale, p. 84](evaluation.pdf#page=84) | Four full readings with absolute error at most $s/16$ at a prescribed positive scale | The same four multiplicities by rounding |
 | [Smaller deformations, pp. 85–86](evaluation.pdf#page=85) | Parameter directions surjective on every quotient through length four, six or eight | Equality of reduced multiplicities for the corresponding loci in the actual parameter space |
 | [Stationary jets, pp. 87–93](evaluation.pdf#page=87) | The truncated de Rham complex and all triple depths | An exact colength formula and a height discriminant estimate with distinct real and complex constants |
+| [Height class, pp. 94–98](evaluation.pdf#page=94) | A real special algebra with its centered height class in the $X_{9+k}$ or $J_{10+k}$ series, $k>0$ | A canonical socle generator and the continuous modulus with all signs. [Exact reconstruction](check_socle.py) from multiplication matrices. |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 

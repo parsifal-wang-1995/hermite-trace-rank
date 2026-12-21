@@ -20,7 +20,7 @@ TOPICS = {
         "centered_orders", "centered_collision",
     ),
     "marks": (
-        "foundation/check_heights", "oriented_probes", "marked_critical",
+        "foundation/check_heights", "foundation/check_socle", "oriented_probes", "marked_critical",
         "jet_contacts", "anchored_indices", "morse_separation",
     ),
     "bifurcations": (
@@ -38,7 +38,7 @@ TOPICS = {
     ),
     "sizes": (
         "minimal_models", "quartic_obstruction", "small_universal", "d_models",
-        "exceptional_models", "exceptional_centers", "quartic_family",
+        "exceptional_models", "exceptional_centers", "quartic_family", "length_ten",
     ),
     "degree": ("adjugate_smoothing", "kernel_polynomial", "certify_scores --workers 4"),
 }

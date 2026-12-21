@@ -40,6 +40,8 @@ $$
 
 The [caustic proof](foundation/evaluation.pdf#page=54) addresses the inequality asked in [Vassiliev, p. 2](https://arxiv.org/pdf/1701.03909#page=2). The [sharp Maxwell minimum](foundation/evaluation.pdf#page=63) uses two projections of a polar curve. The [theorem guide](foundation/README.md) gives the equality cases, the precise measurement assumptions, and routes to analytic equivalence, real orientation and higher stationary jets.
 
+**[A real modulus in the height class](foundation/evaluation.pdf#page=94)** links the same construction to individual normal forms. In the $X_{9+k}$ and $J_{10+k}$ series for $k>0$, multiplication specifies a canonical generator of the socle. The centered height in that coordinate recovers a parameter that is absent from the unmarked algebra. The [decoder](foundation/check_socle.py) works directly with two multiplication matrices and the mark.
+
 ## Real algebraic geometry and statistics
 
 **[Critical points of linear covariance models](applications/statistics/indices.pdf)** applies the foundation to likelihoods. The [application guide](applications/README.md) links the proofs, solvers and exact examples.
@@ -48,7 +50,7 @@ The [caustic proof](foundation/evaluation.pdf#page=54) addresses the inequality 
 | --- | --- |
 | Can the readings determine real Morse indices? | [Four-sheet recovery](applications/statistics/indices.pdf#page=3) at a symmetric collision. In general [exact labelled heights and the separate scalar tables for every stationary jet order](applications/statistics/indices.pdf#page=102) allow unbounded ambiguity in the number of local minima. |
 | What if the covariance pencil is fixed? | [Sharp real counts and a height inverse](applications/statistics/indices.pdf#page=110). At a full collision with seven slopes at most seven of eleven points can stay real, while the [four complex multiplicities](applications/statistics/indices.pdf#page=121) retain their versal values. |
-| How general are these models? | In fixed state dimension $k$, [one rational model](applications/statistics/indices.pdf#page=126) with $O_k(M\log^k(2M))$ diagonal entries realizes every germ through Milnor bound $M$ with its analytic unfoldings, positive samples and an extra positive scale square. [Sharp plane counts](applications/statistics/indices.pdf#page=90) are known here through nine. |
+| How general are these models? | In fixed state dimension $k$, [one rational model](applications/statistics/indices.pdf#page=126) with $O_k(M\log^k(2M))$ diagonal entries realizes every germ through Milnor bound $M$ with its analytic unfoldings, positive samples and an extra positive scale square. [Sharp plane counts](applications/statistics/indices.pdf#page=90) are known here through nine. [At ten](applications/statistics/indices.pdf#page=155) the minimum is ten or eleven. |
 | How many complex critical points occur globally? | For a general 17-dimensional subspace of symmetric six-by-six matrices, [adjugate smoothing](applications/statistics/indices.pdf#page=146) gives **5,289**. [Sturmfels, Timme and Zwiernik, Table 1](https://arxiv.org/pdf/1909.00566#page=9) report 5,341. The [Newton certificate](invariants/score-certificate.pdf) independently proves a lower bound of 5,289. The discrepancy remains a research claim for review. |
 
 ## Reproduce the current papers

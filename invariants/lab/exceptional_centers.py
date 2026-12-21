@@ -59,6 +59,28 @@ SEEDS9 = {
 }
 
 
+# The eleven-entry model has one redundant free weight. Fix it in the
+# equations below, keeping all eleven sample directions in the rank tests.
+SHAPE11 = [(-892, 0), (-42, 0), (-1000, 965), (-1000, -965), (1000, 1000), (1000, -1000), (764, 0), (-620, 566), (-620, -566), (469, 784), (469, -784)]
+SEEDS11 = {
+    "A10-": (
+        "0.16096119976293122", "-0.2011131189334532", "0.16268306301485616", "0.07917134502661595",
+        "0.3789305225161879", "0.18792876082282026", "0.18897302029803315", "0.02", "-0.012059104229653913",
+    ),
+    "A10+": (
+        "0.24195847906442192", "-0.10389111732802851", "0.15193453752270875", "0.08225545442394772",
+        "0.36294541272343883", "0.24946167734881267", "0.10773045372311658", "0.02", "0.03581375599796125",
+    ),
+    "D10-": (
+        "0.13398035202429956", "-0.2505891064097174", "0.092479991078553", "0.09551089225847559",
+        "0.4043725730898367", "0.17357597859311621", "0.2212891587531941", "0",
+    ),
+    "D10+": (
+        "-0.1214974437358867", "0.047879149485867814", "0.41481529917802035", "0.08753799964142805",
+        "0.04076747188584437", "0.14714690232274513", "0.1905996458344659", "0",
+    ),
+}
+
 RADIUS = Q(1, 10**36)
 
 
@@ -143,6 +165,8 @@ def round_to(z, digits):
 def rational_data(case):
     if case in START:
         return [(Q(a), Q(b)) for a, b in SIX], list(map(Q, START[case]))
+    if case in SEEDS11:
+        return [(Q(a, 1000), Q(b, 1000)) for a, b in SHAPE11], list(map(Q, SEEDS11[case]))
     if case in SEEDS9:
         return [(Q(a, 1000), Q(b, 1000)) for a, b in SHAPE9], list(map(Q, SEEDS9[case]))
     if case in SEEDS7 or case in SEEDS8:
@@ -230,9 +254,8 @@ def expansion(data, degree):
     return jet
 
 
-def univariate_coefficients(data, rho):
+def univariate_coefficients(data, rho, n):
     """Eliminate the transverse variable from an A_n chart, through degree n+1."""
-    n = len(data[0])
     jet = expansion(data, n+1)
     # Impose the identities supplied by the center chart.
     jet[2, 0], jet[1, 1], jet[0, 2] = rho/2, rho.constant(0), rho.constant(0)
@@ -243,9 +266,8 @@ def univariate_coefficients(data, rho):
     return [compose(jet, curve, j) for j in range(3, n+2)], curve
 
 
-def double_direction(data):
+def double_direction(data, n):
     """The second branch of the x-derivative equation at a double tangent."""
-    n = len(data[0])
     jet = expansion(data, n-1)
     eq = [jet[0, 3], jet[1, 2]]
     b = jet[2, 1]
@@ -277,7 +299,7 @@ def compose(poly, curve, degree):
     return ans
 
 
-def invariants(case, data):
+def invariants(case, data, length):
     x, y, lam = data
     n = len(x)
 
@@ -290,7 +312,7 @@ def invariants(case, data):
     mixed = moment(1, 3, 2)-xy*yy/2
     q5 = -3*moment(0, 5, Q(5, 3))/10+yy*moment(0, 3, 0)/6
     if case.startswith("D"):
-        return double_direction(data)
+        return double_direction(data, length)
     if case.startswith("E6"):
         return cubic[1:], [cubic[0], q4]
     if case.startswith("E7"):
@@ -301,20 +323,25 @@ def invariants(case, data):
 def certificate(case, shape, seed):
     n = len(seed)
     center = chart(shape)
+    length = 10 if case in SEEDS11 else len(shape)
 
     def system(p, radius=Q(0)):
         data = center([Dual(Box.bound(z-radius, z+radius), [int(i == j) for j in range(n)])
                        for i, z in enumerate(p)])
         if case.startswith("A"):
             rho = Dual(Box.bound(p[-1]-radius, p[-1]+radius), [0]*(n-1)+[1])
-            terms, _ = univariate_coefficients(data, rho)
+            terms, _ = univariate_coefficients(data, rho, length)
             equations, signs = terms[:-1], [terms[-1], rho]
         else:
-            equations, signs = invariants(case, data)
+            equations, signs = invariants(case, data, length)
             if case == "E8-nine":
                 # Only eight columns are needed here. Fix the final free coefficient.
                 equations.append(Dual(Box.bound(p[-1]-radius, p[-1]+radius),
                                       [0]*(n-1)+[1])-Q(2, 25))
+        if case in SEEDS11:
+            fixed = Q(1, 50) if case.startswith("A") else Q(0)
+            equations.append(Dual(Box.bound(p[7]-radius, p[7]+radius),
+                                  [int(i == 7) for i in range(n)])-fixed)
         assert len(equations) == n
         return [e.value for e in equations], [e.gradient for e in equations], signs, data
 
@@ -350,17 +377,17 @@ def certificate(case, shape, seed):
     else:
         assert leading and final
     if case.startswith("A"):
-        _, curve = univariate_coefficients(data, signs[-1])
+        _, curve = univariate_coefficients(data, signs[-1], length)
         mat = []
         for a, b in zip(data[0], data[1]):
             reciprocal = [Box.bound(1)]
-            for j in range(1, len(shape)):
+            for j in range(1, length):
                 reciprocal.append(-b.value*reciprocal[j-1]-sum(
                     a.value*curve[k].value*reciprocal[j-k] for k in range(2, j+1)))
             mat.append(reciprocal)
-        full_rank(mat)
+        full_rank([list(row) for row in zip(*mat)])
     else:
-        check_unfolding([[v.value for v in row] for row in data], len(shape)-2 if case.startswith("D") else 4)
+        check_unfolding([[v.value for v in row] for row in data], length-2 if case.startswith("D") else 4)
     return point, contraction, error
 
 
@@ -435,7 +462,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not __debug__:
         raise SystemExit("Verification requires Python assertions.")
-    for case in args.cases or [*START, "E7-near", "E8-near", *SEEDS7, *SEEDS8, *SEEDS9]:
+    for case in args.cases or [*START, "E7-near", "E8-near", *SEEDS7, *SEEDS8, *SEEDS9, *SEEDS11]:
         model, initial = rational_data(case)
         point, norm, error = certificate(case, model, initial)
         print(case, "certified positive center, contraction and full unfolding rank",
