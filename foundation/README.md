@@ -16,6 +16,9 @@
 | [I, pp. 21–23](evaluation.pdf#page=21) | Centered analytic germ at an irrational site | The normalized Smith distributions of the residue flag components, merging identical distributions |
 | [J, p. 24](evaluation.pdf#page=24) | Multiplicity of zero in the centered Smith list | A bound and parity for the alternating sum of Morse counts |
 | [K, pp. 27–29](evaluation.pdf#page=27) | Testing whether an external row from a positive cone preserves a reading | Relative conductor signs, with an exact worst-case binary cost |
+| [L, pp. 30–31](evaluation.pdf#page=30) | The critical algebra with centered critical values and central quadratic data | Analytic right equivalence over the base, up to addition of a parameter function |
+| [M, pp. 32–33](evaluation.pdf#page=32) | A common generically separable critical-value polynomial, equal quadratic data and a joint test on one good arc | Equivalence over the entire smooth parameter germ |
+| [Trace test, p. 34](evaluation.pdf#page=34) | Images of the moment differential | The joint test over the original disk without finding roots |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 

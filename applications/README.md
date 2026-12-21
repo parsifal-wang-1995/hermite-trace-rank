@@ -21,6 +21,7 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [Collisions, pp. 34–37](statistics/indices.pdf#page=34) | Gap orders recover the oriented sequence of contacts. A separate equality test on the gaps decides analytic descent. |
 | [Sensitivity, pp. 39–40](statistics/indices.pdf#page=39) | Both inverse Jacobians are strictly totally positive for simple feasible configurations. |
 | [Size bounds, pp. 41–46](statistics/indices.pdf#page=41) | For fixed dimension the required number of entries grows like the monomial count. The exact quartic construction uses a correction on each pair of axes. |
+| [Identical heights, pp. 47–49](statistics/indices.pdf#page=47) | The lowest stationary point changes from a strict local minimum to a saddle despite identical critical values, separate restriction tables and separate trace tables. [Exact test](../invariants/lab/marked_critical.py). |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 

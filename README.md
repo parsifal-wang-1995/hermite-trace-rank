@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry of finite fibers
 
-**[Read the 29-page paper](foundation/evaluation.pdf)** · [Mathematical overview](foundation/README.md) · [Applications](applications/README.md) · [Proof sources](invariants/lean/README.md) · [Research log](RESEARCH-LOG.md) · [Earlier work](BACKGROUND.md)
+**[Read the main paper](foundation/evaluation.pdf)** · [Mathematical overview](foundation/README.md) · [Applications](applications/README.md) · [Proof sources](invariants/lean/README.md) · [Research log](RESEARCH-LOG.md) · [Earlier work](BACKGROUND.md)
 
 A polynomial family gives a finite algebra near a generic sample. Which features of the family can we recover by measuring how its functions act on its solutions? Our starting point is the regular representation. Keeping the integral structure as solutions collide turns it into an evaluation tensor with a classical interpretation.
 
@@ -15,6 +15,14 @@ The first ambiguity occurs on three sheets. The families with roots `(0,t,2t)` a
 **[Critical curves and discriminants](foundation/evaluation.pdf#page=18)** give a geometric interpretation. The first variation recovers the curve Milnor number after accounting for degree. Scaling the evaluation columns by inverse square roots of the relative Jacobian determinants makes the lattice self-dual up to units. Its [second variation](foundation/evaluation.pdf#page=20) integrates the multibranch Hilbert function, and its [centered germ](foundation/evaluation.pdf#page=24) at an irrational site bounds the alternating Morse count.
 
 **[The statistics chapter](applications/statistics/indices.pdf)** applies this comparison to the local score algebra of a variance hyperplane. Odd group sizes require a marked symmetric branch. In the even case, ramification identifies it. Four-sheet observations suffice for the local Morse indices on either specified side, and three do not. The [two-path example](applications/statistics/indices.pdf#page=14) shows the limit of that inverse outside this family. Within one fixed covariance model the integral tensors distinguish absolute local degrees 2 and 0 even when the scalar hierarchies agree.
+
+## From a critical order to a family
+
+[Analytic classification](foundation/evaluation.pdf#page=30) uses the integral order, its centered critical heights and the inertia of the nonsingular quadratic part. An isomorphism preserving these data lifts to a parameter-preserving change of coordinates, up to an additive parameter function. The critical algebra must be finite flat and generically simple.
+
+[One arc suffices](foundation/evaluation.pdf#page=32) if the centered critical-value polynomials agree over the entire base and the roots separate on that arc. Comparing the two orders then requires one extra measurement on their stacked generators. The same test works on the [differential of the Lyashko–Looijenga map](foundation/evaluation.pdf#page=34) using traces without a root solver.
+
+The [same-height example](applications/statistics/indices.pdf#page=47) explains why a joint comparison matters. Two positive sample paths in one model have exactly the same four distinct critical values and the same separate scalar tables. On one side of the collision the lowest stationary point is a strict local minimum for one path and a saddle for the other.
 
 ## Real orientation and statistical realization
 
@@ -50,6 +58,7 @@ python3 -B invariants/lab/centered_collision.py
 python3 -B invariants/lab/anchored_indices.py
 python3 -B invariants/lab/morse_separation.py
 python3 -B invariants/lab/covariance_jets.py
+python3 -B invariants/lab/marked_critical.py
 python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
 python3 -B invariants/lab/quartic_design.py

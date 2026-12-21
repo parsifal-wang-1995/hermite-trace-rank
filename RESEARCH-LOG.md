@@ -40,3 +40,9 @@ The pinned Lean release passed the project build, all 543 axiom checks, both rep
 ### Sharp size results
 
 For fixed shape dimension $k$, a spherical design and a density comparison reduce the existence bound to $O_k(d^k)$. This matches the order of growth of the monomial count. The exact dimension lower bound is attained for degree four by a correction on coordinate supports of sizes one and two with smaller perturbations on larger supports. Tests use exact rational moment fitting and symbolic sign checks. The minimum for arbitrary $k,d$ remains open in this work.
+
+### Marked critical algebras, one arc and a joint comparison
+
+[Theorems L and M](foundation/evaluation.pdf#page=30) compare the integral evaluation action with analytic right equivalence. The classical marked Milnor algebra criterion for a single complex germ and the comparison with critical charts are cited separately. The relative argument lifts a specified isomorphism by conormal injectivity and a flow. In several parameters the full centered polynomial identity plus one arc with distinct generic heights is enough. The sensitivity to a change of order is visible on the trace lattices over the original parameter disk.
+
+The [ten-variance counterexample](applications/statistics/indices.pdf#page=47) gives two rational central samples with algebraic analytic lifts. The four critical values match exactly by an invertible system of nine equations. The [exact check](invariants/lab/marked_critical.py) verifies the two weight systems, Hessian signs, Jacobians, lifted rational objective and score equations through degree 11, and all 15 projected colengths in both sets of coordinates. The trace colengths are 23 separately and 22 after stacking. The degree-11 check supplements the analytic existence proof. Neither it nor the classification theorem is covered by the current formal verification.

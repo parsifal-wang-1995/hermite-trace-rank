@@ -37,7 +37,7 @@ For $p=5$ there are sixteen local branches. A pair containing the mark belongs t
 For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch. Pages 6–10 give the inverse including the residual ambiguity in the choice of lifts.
 
 == What the full action sees
-Pages 11–13 connect the full action to the discriminant and a sharp bound on the alternating Morse count. The proof uses the evaluation action of the foundation paper. The classical route uses projected colengths and the Hessian. Pages 14–15 show why the family matters. Two sample paths in a single product model have identical scalar hierarchies but different absolute alternating counts. No priority claim is made.
+Pages 11–13 connect the full action to the discriminant and a sharp bound on the alternating Morse count. The proof uses the evaluation action of the foundation paper. The classical route uses projected colengths and the Hessian. Pages 14–15 show why the family matters. Two sample paths in a single product model have identical scalar hierarchies but different absolute alternating counts. Pages 47–49 keep even the exact critical values fixed. A joint measurement of the two orders detects the difference.
 
 #pagebreak()
 #tag[02   /   THE GENERAL COMPARISON]
@@ -854,3 +854,64 @@ since $2A<=5/12$ and $(k-1)/(4R)<1/8$.
 All limiting masses are positive. First choose $epsilon$ small and then $h$ small. Full rank and positivity persist on perturbing the directions to rational points and solving the original moment system again. This proves the theorem. #h(1fr) □
 
 The script #raw("quartic_design.py") checks the polynomial inequalities and solves exact rational systems in dimensions two through eight. The limiting proof allows the scale separation to depend on dimension.
+
+#pagebreak()
+#tag[47   /   MATCHING THE CRITICAL VALUES]
+= Identical critical values in two chambers
+Can the actual critical values supply the real information missing on page 23? Keep the same ten variances and the same normalization of the samples. Put
+$ c_- = 9/14, quad c_+ = 9/7, quad b=-81/686, quad
+ q=(0,-1/6,b+t,b-t). $
+#band[*Separation theorem.* Two positive algebraic analytic sample paths in this fixed rational model have four simple real critical points near the identity for each sufficiently small $t != 0$. Their four labelled values of the normalized negative log likelihood agree exactly and are distinct. On both paths the values are
+$ 1+1/10 log(1+10 epsilon t^3 q_i), quad epsilon=1/1000. $
+Every ordinary and Hessian-centered restriction reading agrees. For $t<0$ the lowest of these critical points is a strict local minimum on the first path and a saddle on the second.]
+
+*Proof.* For either $c$ put $lambda=c(1-c)$ and use page 18 to prescribe the cubic jet in the state variables
+$ epsilon(x^3/3+lambda x y^2-t(x^2/2+lambda c y^2)
++ t(A x^2+B x y+C y^2)). $
+The weights are polynomials in $t,A,B,C$ over $QQ$ with sum one. They are strictly positive near the origin by page 22 and continuity. The first critical point remains exactly at $(x,y)=(0,0)$ with profiled value zero.
+
+== A rational objective
+Write $R=exp(10 F_w)=S_w^10 product_i (1+l_i)$. Set
+$ Q(X,Y)=frac(R(t X,t Y)-1,10 epsilon t^3). $
+This is regular near $t=0$ for bounded $X,Y$. The numerator has a factor $t^3$ after clearing denominators, by the jet prescription. At zero the quotient equals
+$ D=X^3/3+lambda X Y^2-X^2/2-lambda c Y^2 + A X^2+B X Y+C Y^2. $
+For zero controls the four critical points of $D$ on page 23 have values $0,-1/6,c^3/3-c^2/2,c^3/3-c^2/2$. The last expression equals $b$ for both choices of $c$. We next make the entire analytic functions agree.
+
+#pagebreak()
+#tag[48   /   THE REAL DIFFERENCE]
+= The lowest stationary point can be a saddle
+For the last three points solve for their six coordinates $(X_i,Y_i)$ and the three controls $A,B,C$ by imposing $nabla Q=0$ and $Q=q_i$ at each. At $t=0$ the value equations have zero derivative in the point coordinates. In the controls the derivative is
+$ mat(1,0,0; c^2,c,1; c^2,-c,1), quad det=2c. $
+The derivative of the six score equations in the point coordinates is block diagonal with the three invertible Hessians from page 23. The analytic implicit function theorem gives solutions with zero initial controls. They are algebraic over $QQ(t)$ since the equations become polynomial after clearing unit denominators and the square Jacobian is invertible. Equivalently the solution lies on a component of dimension one with nonconstant $t$. All Taylor coefficients are rational by recursion.
+
+The four simple lifts exhaust the local critical points by the same multiplicity-four argument as on page 23. Their leading directions are unchanged. Hence the restricted Smith lists are the corresponding prefixes of $(0,1,1,2)$ and each Hessian determinant order is two. The positive scale square contributes no negative direction. The shape Hessian at a point is a positive multiple of $t$ times the Hessian of $Q$.
+
+#table(columns: (20%, 18%, 29%, 33%), stroke: none, inset: 6pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Path], [Side], [Indices in label order], [Alternating count],
+ [$c_-$], [$t>0$], [$(2,0,1,1)$], [0],
+ [$c_+$], [$t>0$], [$(1,0,1,1)$], [$-2$],
+ [$c_-$], [$t<0$], [$(0,2,1,1)$], [0],
+ [$c_+$], [$t<0$], [$(1,2,1,1)$], [$-2$])
+
+The table follows by direct substitution in the Hessian of $D$. For $t<0$ the first value is strictly lowest, proving the claim. The assertion is local. It makes no claim about minimization outside the germ. #h(1fr) □
+
+== Why four is the first such size
+At a single collision of two or three simple sheets, all real on the chosen side, the Hessian determinant tends to zero on each sheet. The signs cannot be unanimous. The sum of the reciprocals stays bounded by trace duality, as on page 15. Thus the absolute alternating count is forced to be zero for two and one for three. A single point gives one. This minimality concerns the absolute count with all sheets real.
+
+#pagebreak()
+#tag[49   /   JOINT MEASUREMENT]
+= Which comparison separates the paths?
+Let $O=RR\{t\}$ denote convergent series, and use the common height labels. With $X=(0,1,c,c)$, $Y=(0,0,1,-1)$ the evaluation lattice is exactly
+$ L_c= "span"_O {bold(1), t X,t Y,t^2 Y^2}. $
+Indeed its generators differ from the lifted functions by terms absorbed in $t^2 O^4$, as seen on page 23. Modulo $t^2$ the linear terms fill the hyperplane orthogonal to $(-2(1-c),-2c,1,1)$. The two hyperplanes are different. Their sum fills the full first-order space. Hence
+#band[$ delta(L_-)=delta(L_+)=4, quad delta(L_-+L_+)=3. $
+The distance on page 32 of the foundation paper is two. One joint reading distinguishes the orders even though every separate restriction agrees.]
+
+== A second failure of separate comparisons
+Use the moment differential on page 34 of the foundation paper, with centered heights $h_i$. Write $z_i=h_i/t^3$ and label its four columns by the powers $j=0,1,2,3$ of $h$. For a nonempty column set $J$ the projected colength of either trace lattice is
+$ 3 sum_(j in J) j + cases(1 & quad J={1}, 0 & quad abs(J)=1 " otherwise", 1 & quad abs(J)=2, 3 & quad abs(J)=3, 5 & quad abs(J)=4.) $
+
+Here is a direct check. Remove $t^(3j)$ from column $j$. At zero the $z_i$ equal $(alpha,beta,gamma,gamma)$ obtained by subtracting the mean from $epsilon(0,-1/6,b,b)$. The first row is $U_j=alpha^j+beta^j+2gamma^j$ at zero. Only $U_1$ vanishes. The second row divided by $t$ gives $V_j=beta^j+2c gamma^j$. Substitution gives $V_1 != 0$ and $U_i V_j-U_j V_i != 0$ for every $i<j$ and both $c$. The third row has order at least two since the last two limiting heights coincide. The first, second and fourth rows attain order three on every triple, since every three powers give an invertible evaluation matrix on $alpha,beta,gamma$ by substitution.
+
+The full Vandermonde adds one order after column scaling. Before scaling its order is $19$. Thus each trace lattice has colength $23$ and their sum has colength $22$. The exact script #text(font: "DejaVu Sans Mono", size: 9pt)[marked_critical.py] checks the minors and the sample lift through degree eleven.

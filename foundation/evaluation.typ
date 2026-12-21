@@ -36,7 +36,8 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
  [21–23], [The centered germ], [Residue flags give an exact formula and an inverse at irrational sites.],
  [24], [Real critical loci], [An index bound and a limit on recovery.],
  [25–26], [Scope and sources], [Dependencies, classical results and formal coverage.],
- [27–29], [Real orientation], [Positive probes recover sign data at a sharp binary cost.])
+ [27–29], [Real orientation], [Positive probes recover sign data at a sharp binary cost.],
+ [30–34], [Analytic equivalence], [One joint comparison on a curve resolves a family with given critical-value polynomial.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
@@ -568,3 +569,98 @@ Projection of $H$ to any proper subset is onto. The full Smith list is one zero,
 The theorem is about binary queries, allowing complete unsigned information and withholding the matrix entries. It concerns Gorenstein orders in general. The examples in the statistics chapter show the four-branch ambiguity already for gradient complete intersections. The query tests relative signs. It does not recover a full integer Morse index for an arbitrary function.
 
 [9] J. Montaldi and D. van Straten, #link("https://download.uni-mainz.de/mathematik/Algebraische%20Geometrie/DvS-Publikationen/One-forms%20on%20singular%20curves%20and%20the%20topology%20of%20real%20curve%20singularities%20-%201990.pdf#page=9")[*One-forms on singular curves and the topology of real curve singularities*], especially §1 and Corollary 2.8. The binary comparison with evaluation measurements uses the earlier membership theorem. The real orientation is additional structure on the normalization.
+
+#pagebreak()
+#tag[MARKED ACTIONS   /   30]
+= Recovering an analytic family
+Let $F(x,u)$ be real or complex analytic with an isolated complex critical point in the state variables at $u=0$, $x=0$. The parameters $u$ range in a smooth germ. Write $O$ for their analytic local ring, $S=O\{x\}$ for the ambient analytic ring and
+$ I_F=(nabla_x F), quad A_F=S slash I_F, quad n="rank"_O A_F. $
+This algebra is finite by analytic finiteness [10]. The state derivatives followed by the parameters form a system of parameters of a regular local ring. Hence the sequence is regular and $A_F$ is free over $O$ by flatness over the regular base. Assume the generic critical points are simple. Use the centered function and its critical values
+$ F^∘=F-1/n "Tr"_(A_F slash O)([F]), quad h_F=[F^∘] in A_F. $
+Right equivalence here allows an additive function of the parameters. It is a change of state coordinates, analytic in all variables, fixing the total origin and preserving the parameters. The quadratic data are the positive and negative ranks of the central state Hessian over $RR$, or its rank over $CC$.
+
+#band[*Theorem L.* A prescribed $O$-algebra isomorphism $A_G arrow.r A_F$ is induced by such a right equivalence if and only if it sends $h_G$ to $h_F$ and the quadratic data agree.]
+
+For one parameter use a common analytic splitting $u=pi^e$ after complexification. The data are the integral action with its vector of centered heights, descent on the labels and the quadratic data. A match means an equality of row lattices under a permutation preserving heights and commuting with deck transformations and, over $RR$, conjugation. This is the marked form of Theorem A.
+
+Indeed an isomorphism gives such a permutation. Conversely matching the lattices gives an isomorphism in the split bases. Equivariance makes the transition entries in the original bases invariant, hence convergent functions of $u$, real in the real case. Even equality of completed lattices suffices. The entries are quotients of convergent series in $pi$ with nonnegative orders. The same holds for the inverse. This proves descent without choosing labels at a multiple central point.
+
+== Why two marks appear
+The functions $x^2$ and $-x^2$ have identical critical algebras and centered heights. Their real quadratic data differ. For a different omission take $x^3/3-t^2 x$ and twice this function. Their ideals and quadratic data agree. Their two height gaps differ by a factor of two, so no parameter-preserving right equivalence exists. If positive rescaling is permitted, compare the heights after the same rescaling.
+
+#pagebreak()
+#tag[LIFTING AN ISOMORPHISM   /   31]
+= Why the height mark suffices
+*Proof of L.* Necessity follows from the chain rule, congruence of Hessians and trace invariance. For sufficiency center both functions. The analytic splitting lemma with parameters separates a common nonsingular quadratic form. One can solve the corresponding state derivatives, translate, then complete squares with analytic unit pivots. This identifies the critical algebras and preserves the marks. We now have zero central state Hessians.
+
+The residual state coordinates form a basis of the cotangent space of the special critical algebra. Thus analytic representatives of their images under the given isomorphism have invertible state derivative at the origin. Lift by the inverse function theorem and pull back $G$. The two ideals now coincide with $I=I_F$. The difference $H=G-F$ belongs to $I$ and $nabla_x H in I S^k$, where $k$ is the residual number of variables and the last inclusion means entrywise membership.
+
+== A second-order consequence
+Write $H=v^("T") nabla_x F$. Modulo $I$ we have $("Hess"_x F)v=0$. The Hessian is invertible at the generic points, and $A_F$ is torsion free over the base. Consequently all entries of $v$ belong to $I$, giving $H in I^2$. Differentiating this quadratic expression gives $nabla_x H=C nabla_x F$ with $C(0,0)=0$, since the central Hessian vanishes.
+
+For $0<=r<=1$ take $F_r=F+r H$ and integrate the analytic vector field
+$ X_r=-(1+r C)^(-"T") v. $
+The inverses exist near the origin uniformly in $r$. The field fixes the origin and vanishes on the critical scheme, so the local flow exists up to time one and induces the identity there. Along the flow the derivative of $F_r$ is zero. Restoring the quadratic variables proves the assertion with the prescribed isomorphism. #h(1fr) □
+
+For one complex function, the marked Milnor algebra criterion is classical [10]. The square of the critical ideal also appears in Joyce's critical charts [11]. Here we use relative derivatives. Generic simplicity makes the relative conormal map injective, so equality in the critical algebra already forces equality modulo the square in the common coordinates.
+
+== Where generic simplicity enters
+Without it a prescribed algebra automorphism need not lift. For the constant family $F=x^3$ the algebra is $O[x] slash (x^2)$. Its automorphism $x mapsto 2x$ fixes the zero height. Any equivalence preserving $F$ has linear coefficient whose cube is one at the central point, excluding this automorphism. This example concerns lifting a given isomorphism. The unmarked existence of an equivalence is a different assertion.
+
+#pagebreak()
+#tag[ONE ARC   /   32]
+= A test over several parameters
+Define $P_F(z)=det(z-"mult"_(h_F))$ over the full base. Its roots are the centered critical values with multiplicity. Suppose $P_F=P_G$ as analytic polynomials and this common polynomial is generically squarefree. Choose *one* analytic arc $u=gamma(t)$ through the origin along which the discriminant is not identically zero. A generic line works, also over $RR$. After splitting along the arc each height singles out one sheet, giving a unique matching compatible with descent.
+
+Let $L,M$ be the two evaluation lattices along the arc in this common labelling. Stack their generators to measure $L+M$. Use any one interior site and positive scale.
+
+#band[*Theorem M.* Under the polynomial identity and with equal quadratic data, right equivalence over the full base is equivalent to
+$ 2 Z_s (L+M)-Z_s (L)-Z_s (M)=0. $
+It suffices that this hold on one such arc. It then holds on every such arc.]
+
+*Proof, first step.* Theorem C gives equality precisely when $L=M$. By L this means right equivalence along the arc. Conversely an equivalence over the base restricts to one on the arc. It remains to extend from the arc. The polynomial identity supplies information transverse to it.
+
+== A distance between the two orders
+The first derivative at scale zero of the displayed expression is
+$ delta(L)+delta(M)-2delta(L+M)
+= ℓ((L+M) slash (L ∩ M)). $
+Here $delta$ denotes full colength. This is a metric on labelled full lattices. Indeed write it as the sum of $ℓ(L slash (L ∩ M))$ and the reverse term. Each satisfies the directed triangle inequality by inserting a third lattice $N$, first intersecting with $N$ and then with $M$. With a splitting extension divide lengths by the ramification index.
+
+Thus the test also has a classical implementation by minors. The additional measurement is joint. Neither the full reading nor the table of all restrictions of each order separately supplies the stacked reading. The statistics chapter, pages 47–48, gives a pair with the same four distinct heights and different absolute local degrees.
+
+== What the arc cannot test
+Let $F=x^3/3-u_1 x$ and $G=x^3/3-(u_1+u_2^q)x$ with $q>=1$. Their restrictions agree on $u_2=0$, where the critical values separate generically. Their full polynomials are $z^2-4u_1^3/9$ and $z^2-4(u_1+u_2^q)^3/9$. Thus the global polynomial identity cannot be replaced by a test on this arc, even together with jets of any fixed order if $q$ is free to grow.
+
+#pagebreak()
+#tag[EXTENSION FROM A CURVE   /   33]
+= Transverse uniqueness
+*Completion of M.* Center both families, add independent variables $w$ and substitute $u=gamma(t)+w$. Apply the equivalence on the arc, extended independently of $w$. Both restrictions at $w=0$ are now the same function $D(x,t)$, since centering removed the additive term. Choose representatives $phi_1,dots,phi_n$ of a basis of its central critical algebra. Put
+$ U(x,t,a)=D(x,t)+sum_j a_j phi_j (x). $
+
+Each pulled-back family $D+sum_i w_i B_i (x,t,w)$ is right equivalent, with exact equality of values, to $U(x,t,a(t,w))$ for some analytic $a(t,0)=0$. To see this introduce $V=U+sum_i v_i B_i$. By analytic finiteness and Nakayama, modulo the state gradient of $V$ the $phi_j$ generate over the parameter ring in $t,a,w,v$. Write
+$ B_i=sum_j b_(i j)(t,a,w,v) phi_j + X_i · nabla_x V. $
+Move from $v=w$ to $v=0$ at velocity $-w$, starting at $a=0$, with $a'_j=sum_i w_i b_(i j)$ and $x'=sum_i w_i X_i$. The value is constant. Both velocities vanish at $w=0$, giving the claimed local equivalence by analytic flow.
+
+At any sufficiently small good $t != 0$, the derivative in $a$ at zero of the vector of critical values of $U$ is the evaluation matrix of the $phi_j$. It is invertible by freeness and generic simplicity. Passage to the coefficients of the monic polynomial of these *uncentered* values has invertible derivative as well, by the Vandermonde determinant. Complexify if necessary. Thus the two parameter maps coincide near $(t,0)$ by local inversion, since their polynomials agree and both maps vanish on the arc. The analytic identity theorem gives equality of germs at zero. Restrict to $t=0$ to obtain the required equivalence over $u=w$. #h(1fr) □
+
+[10] Greuel, Lossen and Shustin, #link("https://webhomes.maths.ed.ac.uk/~v1ranick/papers/greuel.pdf#page=145")[*Introduction to singularities and deformations*], I, §§1–2, especially Theorems 1.66 and 2.28. In the latter the extra algebra structure marks the function itself.
+
+[11] D. Joyce, #link("https://arxiv.org/pdf/1304.4508#page=7")[*A classical model for derived critical loci*], Theorem 2.1 and Definition 2.5, for the absolute complex analytic comparison.
+
+#pagebreak()
+#tag[TRACE COORDINATES   /   34]
+= A comparison without finding the roots
+Along the arc of Theorem M work first over the original analytic disk. For each critical algebra $A$ with mark $h$ form the full lattice
+$ D(A,h)= { ("Tr"(a h^j))_(0<=j<n) : a in A } subset.eq O^n. $
+Take a basis of $A$ to generate its rows. All entries use multiplication and trace over $O$. No split coordinates are needed. This is the image of the differential of the Lyashko–Looijenga map in power-sum coordinates, using all state-function perturbations and retaining the translation direction.
+
+Indeed start at the centered function and perturb by $epsilon a$ with any representative of $a$, without recentering. Differentiate the sum of the $(j+1)$st powers of the critical values divided by $j+1$. Motion of each critical point contributes zero, giving the displayed trace on the simple locus. The identity extends analytically. Newton identities give an invertible change to monic coefficient coordinates.
+
+#band[*Trace test.* In Theorem M one may replace $L,M$ by their trace lattices and stack those rows over the original disk. The equality test and the metric after normalization are unchanged.]
+
+*Proof.* Over the splitting disk the transformation from $L$ to its trace lattice is right multiplication by $W^("T")$, $W_(j i)=h_i^j$ for $0<=j<n$. Distinct heights give an invertible Vandermonde matrix over the fraction field. It is the same for both lattices, so equality, sums and intersection quotients are preserved. Flat base extension multiplies lengths by the ramification index. Apply Theorem C on the original disk. The positive-scale readings themselves can change. #h(1fr) □
+
+== Two determinants
+Measure orders in base units. The colength of $D(A,h)$ is
+$ delta(L) + 1/2 v("disc" P_F)=delta(L)+sum_(i<j) v(h_i-h_j). $
+The second summand is the colength of $O[h]$ after splitting. Across the full base the determinant of the moment differential thus has square equal to the product of the discriminants of the critical algebra and its critical-value polynomial, in the chosen basis. This also follows directly by taking determinants of the two trace pairings. Only the first summand measures interpolation by all functions on the critical scheme.
