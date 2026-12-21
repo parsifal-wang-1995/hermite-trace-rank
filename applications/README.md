@@ -10,7 +10,7 @@ The score equations supply a finite algebra. The first variation of its evaluati
 
 ### Choose a question
 
-* For **real recovery**, start with the [variance hyperplane](statistics/indices.pdf#page=3), compare the [four-height inverse](statistics/indices.pdf#page=50), then see why the ambiguity can [grow in products](statistics/indices.pdf#page=102).
+* For **real recovery**, start with the [variance hyperplane](statistics/indices.pdf#page=3), compare the [four-height inverse](statistics/indices.pdf#page=50), then compare ambiguity [in products](statistics/indices.pdf#page=102) and [at one fixed positive sample](statistics/indices.pdf#page=192).
 * For **covariance pencils**, first decide what can vary. The [global inverse](statistics/indices.pdf#page=28) moves both slopes and masses. The [local inverse](statistics/indices.pdf#page=110) holds slopes fixed. The latter recovers the nonreal contacts at the maximal real count.
 * For **model construction**, start with [one model for a bounded family](statistics/indices.pdf#page=17). The [single-logarithm bound](statistics/indices.pdf#page=173) applies a weighted sampling theorem to the [gradient quotient](statistics/indices.pdf#page=127). The [sextic construction](statistics/indices.pdf#page=184) treats the stronger requirement of controlling all coefficients in fixed coordinates.
 * For **global enumeration**, the [adjugate calculation](statistics/indices.pdf#page=146) uses general symmetric matrices and a generic sample. Its local corrections only need two ranks at each matrix.
@@ -53,6 +53,8 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [Sharp minimum at ten, pp. 164–172](statistics/indices.pdf#page=164) | Ten rational rows suffice. The weighted cubic family needs centers off the reflection axis. [Validated arcs and sample reconstruction](../invariants/lab/weighted_cubic.py). |
 | [Separate positive rules, pp. 173–183](statistics/indices.pdf#page=173) | $O_k(M\log(2M))$ variances in every fixed dimension. The weights adapt to the monomial basis. [Exact examples](../invariants/lab/lower_sets.py) show why separate weights can be essential. The logarithm is necessary for the stated independent sampling problem. |
 | [Sextic jets, pp. 184–191](statistics/indices.pdf#page=184) | The full monomial count suffices in every dimension. An asymmetric perturbation restores the mixed derivatives. [Exact inequalities and examples](../invariants/lab/sextic_design.py) include the complete 924-node system in dimension six. |
+| [The real $D_n$ inverse, pp. 192–199](statistics/indices.pdf#page=192) | One fixed sample. Explicit exponential heights leave every separate stationary table unchanged between all the cells. The missing order is recoverable by positive probes on triples. [Foundation formulas](../foundation/evaluation.pdf#page=134). |
+| [Labelled Morse indices, pp. 200–202](statistics/indices.pdf#page=200) | A criterion and recursion count the lists separately from the analytic classes. [Enumeration and interval certificates](../invariants/lab/d_inverse.py) cover 25,826 orders and three six-point examples. |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 

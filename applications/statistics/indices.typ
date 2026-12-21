@@ -27,7 +27,7 @@ Four is sharp for the labelled indices with these marking conventions. Without a
 For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9. Both tests detect rectangles in a sign cube. For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch.
 
 == From the evaluation action to statistical questions
-#table(columns: (16%, 84%), stroke: none, inset: 3.0pt,
+#table(columns: (16%, 84%), stroke: none, inset: 2.8pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<readings>)[2–16]], [Recovering the real indices. A classical implementation uses projected colengths and the Hessian.],
  [#link(<realization>)[17–27]], [Realizing any analytic isolated germ within fixed bounds, with unfoldings and one positive scale square.],
@@ -44,7 +44,8 @@ For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale 
  [#link(<adjugate>)[146–154]], [General symmetric models. Global degree by smoothing the trace of the adjugate and the disputed count at size six.],
  [#link(<ten>)[155–172]], [The sharp size at ten and the first nonzero central height class.],
  [#link(<lower>)[173–183]], [One logarithm in every dimension and its necessity for independent sampling.],
- [#link(<sextic>)[184–191]], [The exact minimum for sextic jets in every dimension.])
+ [#link(<sextic>)[184–191]], [The exact minimum for sextic jets in every dimension.],
+ [#link(<dinverse>)[192–202]], [All real $D_n$ height inverses at one center. A sharp triple test.])
 
 The common input is the evaluation action in *Evaluation actions on finite fibers*. For the fixed pencil the last inverse recovers its full restriction table from real height gaps at the maximal real count, with a mean position in one parity.
 
@@ -959,7 +960,7 @@ At one simple fiber, the four points of a plane cubic have an affine dependence 
 $ h_i=eta+K/rho_i^2. $
 The squares obscure the signs that determine which points are saddles. Inverting this formula gives an equation of degree nine over $CC$ with three real solutions for distinct real heights, counting a possible root at infinity. It also gives a constructive choice of the point configuration.
 
-For the classical real $D_4$ Morse counts see Vassiliev [G]. Here we prescribe the entire functions of the parameter and compare the resulting integral orders. The count by itself cannot decide analytic descent, nor which of the classes a scalar hierarchy will distinguish.
+For the classical real $D_4$ Morse counts see Vassiliev [G]. Page 192 treats higher ranks. Here we prescribe the entire functions of the parameter and compare the resulting integral orders. The count by itself cannot decide analytic descent, nor which of the classes a scalar hierarchy will distinguish.
 
 #pagebreak()
 #tag[51   /   NORMAL FORM]
@@ -1150,7 +1151,7 @@ Their absolute alternating counts are two, two and zero. Thus even the entire al
 
 Take Taylor terms in total degree in the two state variables and $t$. On inserting the four fixed directions multiplied by $t$, each homogeneous term gives a polynomial on the directions stationary at all four, of degree at most that total degree. Up through degree two such a polynomial is constant, since its affine derivatives vanish at four points spanning the plane. In degree three the only possibilities modulo constants are multiples of the cubic on page 52. Conversely that cubic lifts by homogenization. All orders at least four are available by the bound on page~43 of the foundation paper, since the ordinary conductors are two and the largest Jacobian Smith exponent is one. This proves the claim. #h(1fr) □
 
-The three pairwise distances are equal at every placement and scale, since any two distinct hyperplanes span the entire first-order space. The midpoint formula and the noise tolerance on page 49 apply to every pair.
+In fact the higher orders $P_s$ for $s>=2$ also agree, by page~142 of the foundation paper. To apply its proof directly here, the three affine Hessian entries are independent for either cubic normal form on page 51 when the mixed parameter $a$ is nonzero. It is nonzero outside the parallelogram. The three pairwise distances are equal at every placement and scale, since any two distinct hyperplanes span the entire first-order space. The midpoint formula and the noise tolerance on page 49 apply to every pair.
 
 #pagebreak()
 #tag[62   /   READING THE INVERSE]
@@ -1943,7 +1944,7 @@ The one-model theorem at nine lets us return to the inverse problem of the openi
 
 Yet for each $0<=j<=r$ one of the paths has exactly $2^(r-j)$ local minima and absolute alternating Morse count $3^j$.]
 
-The model is the direct product of $r$ copies of page 96. The real answer is local at a single collision for each sample path. We always use the positive parameter side and known positive extra scale directions. The theorem separates measurements of the individual orders. A comparison that stacks generators from two orders, as in Theorem M of the foundation paper, uses additional data.
+For an inverse at one fixed sample see page 192. Here the model is the direct product of $r$ copies of page 96. The real answer is local at a single collision for each sample path. We always use the positive parameter side and known positive extra scale directions. The theorem separates measurements of the individual orders. A comparison that stacks generators from two orders, as in Theorem M of the foundation paper, uses additional data.
 
 == The two ingredients
 First we need real quartics in two different chambers with a common open set of critical-value vectors. We construct them by letting one critical point go to infinity. A separate exact example uses the same nine rational heights on both sides.
@@ -3617,3 +3618,210 @@ The program #raw("invariants/lab/sextic_design.py") checks the coefficient signs
  [$k$], [2], [3], [4], [5], [6],
  [Nodes], [28], [84], [210], [462], [924],
  [$10^6 min w$], [2715.46], [1006.33], [391.25], [109.99], [54.53])
+
+#pagebreak()
+#part[XV   /   Many inverses at one positive sample][192   /   EXACT HEIGHTS AT A FIXED CENTER]
+= What the scalar tables can hide <dinverse>
+Suppose the statistician knows the entire labelled list of critical values, every ordinary and Hessian-centered subset reading and the analogous separate subset readings for *every* stationary jet order. Page 102 varied the central points of a product. Here even the sample and the critical point at the central parameter are fixed. Only two local variables remain after elimination of scale.
+
+#band[*Fixed sample theorem.* Fix $n>=6$ and a sign $sigma in {+1,-1}$. One rational linear diagonal model with $n$ entries admits one positive central sample with a critical point of type $D_n^sigma$. There are analytic sample paths out of this sample with the same observations above, all $n$ nearby critical points real and simple, and every index count
+$ ("minima","saddles","maxima")=(floor(q/2), n-floor(q/2)-floor(p/2), floor(p/2)) $
+for $p+q=n$, $p,q>=1$, $(-1)^q=sigma$. Here the three entries count indices zero, one and two in the full model.]
+
+One explicit common list of heights, in the normalization of page 18 and with a common central value $C$, is
+$ C+t^(2n-2) exp(2^((j-1)/n)), quad 1<=j<=n. $
+Take $t>0$ small. The word “maxima” refers to maxima after removing the positive scale square.
+
+For $n=6$, $sigma=-1$, there are *89* analytic right classes in this inverse problem, with *ten* different labelled index lists. They include zero, one and two minima. In the stated family, one additional kind of test on triples recovers the full class. The same tests on pairs cannot even count minima.
+
+== The route from the foundation
+The classical real inverse uses a Laurent polynomial with one simple pole. Pages 193–196 give the precise ordered version and equivalence conventions. Page 197 transfers it to statistics. The reciprocal directions of *Evaluation actions on finite fibers*, pages~134–144, give the scalar ambiguity and the binary test on pages 198–199. Pages 200–202 count the index lists and give certified roots.
+
+#pagebreak()
+#tag[193   /   THE LAURENT POLYNOMIAL]
+= A cell for every position of the pole
+Use $n>=5$ and fix $sigma$. Consider
+$ F(X,Y)=X Y^2-2b Y+P(X), quad
+ P(X)=frac(sigma X^(n-1),n-1)+sum_(j=0)^(n-2) a_j X^j. $
+At zero parameters the central germ is $D_n^sigma$. The lower powers of $X$ and the $Y$ term give a basis of the critical algebra, including the constant. Thus every real analytic unfolding of this central germ can be written in this form up to state changes over its base, by page 21 with the constant included as a parameter.
+
+Take $b>0$ by reflection in $Y$ when necessary, and put $beta=b^2$. Elimination gives
+$ Y=b/X, quad f(X)=P(X)-beta/X, quad H(X)=X^2 f'(X)=X^2 P'(X)+beta. $
+Suppose all $n$ roots $u_1<dots<u_n$ of $H$ are real and simple. There must be roots on both sides of the pole since $sum 1/u_i=0$. Write $p$ for the number on the left and $q=n-p$. The constant coefficient forces $sigma=(-1)^q$. Conversely any such roots with reciprocal sum zero determine $H,b$ and $P$ up to its constant.
+
+#band[Write $h_i=f(u_i)$ in *position order*. For every $1<=i<n$,
+$ "sign"(h_(i+1)-h_i)=cases(-1 & quad i=p, (-1)^abs(i-p) & quad i!=p.) $]
+
+Away from the pole use the alternating signs of $H$, positive between the two nearest roots. Across the pole, $H$ takes its maximum $beta$ on that interval at zero. Indeed its derivative has one root there by interlacing and $H'(0)=0$. Thus $P'$ is nonpositive there. The jump in $-beta/X$ between the two endpoints is strictly negative, proving the rule.
+
+The two Hessian signs are those of $2u_i$ and $f''(u_i)$ by the Schur complement. The two nearest points are saddles. Moving out from the pole they alternate with maxima on the left and with minima on the right. This gives precisely the counts on page 192.
+
+#pagebreak()
+#tag[194   /   THE ORDERED VALUE MAP]
+= Every allowed height list occurs once
+Fix $p,q$ as on page 193. The parameter set with this distribution of simple real roots and $b>0$ is connected. In reciprocal variables the ordering on each side is reversed. The resulting open convex region in the hyperplane of sum zero is nonempty, and the remaining parameter $P(0)$ is free.
+
+#band[The map to $(h_1,...,h_n)$ is a real analytic diffeomorphism onto the open convex region of page 193. Nonconsecutive equalities are allowed.]
+
+The derivative in $a_0,...,a_(n-2),beta$ is evaluation of $1,X,...,X^(n-2),-1/X$. Position derivatives disappear by stationarity. Multiply row $i$ by $u_i$ and move the last column to the front to obtain a Vandermonde matrix up to a sign. Thus the differential is invertible.
+
+== Properness, including the complex assertion
+The coefficient map $L$ to the monic polynomial of critical values with multiplicities is polynomial in $a,b$. The gradient quotient is free with basis $1,X,...,X^(n-2),Y$. The equations reduce mixed powers using $X Y=b$ and $Y^2=-P'$, with $X P'=-b Y$ for the top power. Independence follows on simple fibers and then as a polynomial module. Take the characteristic polynomial of multiplication by $F$.
+
+If all values are zero and $b!=0$, every root of $H$ of multiplicity $l$ is a zero of $X P-beta$ of multiplicity at least $l+1$. This exceeds its degree in total. For $b=0$ all roots of $P'$ have value zero, and $P(0)=0$ by the points over zero. The same multiplicity count makes $P$ a pure power at zero. Thus the zero fiber consists of the origin.
+
+Give $X,Y$ weights $2,n-2$ and choose positive parameter weights making $F$ homogeneous of weight $2n-2$. If parameters escaped with bounded heights, rescaling to unit weighted norm and taking a limit would give a nonzero point of the zero fiber. Thus $L$ is proper and has finite fibers, since compact affine algebraic sets are finite.
+
+On a bounded sequence approaching the boundary of the chosen real cell, a collision away from zero gives equal consecutive heights. If $b$ tends to zero, at least two roots tend to zero, with roots approaching on both sides by the reciprocal sum. Their heights tend to $P(0)$ since $beta/u_i=-u_i P'(u_i)$. This proves properness inside the target, hence the claim by covering theory.
+
+#pagebreak()
+#tag[195   /   RIGHT EQUIVALENCE ON AN ARC]
+= Why different orders give different germs
+Fix the parameter, the actual values and the nonsingular quadratic data. Right equivalence acts by analytic changes of state over the parameter. A normal form arc means analytic coefficients $a,b$ on a disk, all zero at its center.
+
+#band[For $n>=5$ two normal form arcs are real right equivalent exactly when their $P$ agree and their $b$ agree up to a common sign. This also holds after any common ramification.]
+
+It suffices to work in the two residual variables. Cancellation of a common nondegenerate square follows by the parameter splitting lemma, or by Theorem L on page~30 of the foundation paper for generically simple arcs. We give the proof for the residual arcs.
+
+== Extending a given equivalence
+Let $U(x,c)$ be the displayed family on page 193, with the state pair denoted by $x$ and the parameters by $c$. Suppose
+$ U(phi_t (x),c(t))=U(x,d(t)). $
+Introduce independent small $z$ in $c(t)+z$. By the transverse construction on page~33 of the foundation paper the left side with this change is right equivalent to $U(x,G(t,z))$ with $G(t,0)=d(t)$. The new state change is the identity at $z=0$. Indeed one starts at $U(x,d(t))$, uses the full basis including the constant, and flows away the terms divisible by $z$.
+
+Consequently $L(G(t,c-c(t)))=L(c)$ for independent $c,t$. Finiteness on page 194 forces $G(t,c-c(t))=g(c)$ independent of $t$. The derivative of $g$ is the action of $phi_0$ on the central algebra in the chosen basis, by differentiation modulo the state gradient. It is invertible, and the germ $g$ has finite order by permutation of the finite fibers of $L$. More explicitly the generic fiber cardinality is bounded, so its factorial iterate is the identity on a dense open set as germs.
+
+== The real central symmetry
+The central cubic forces leading terms $X mapsto a X$, $Y mapsto d Y$ in ordinary degree one. A pure lower weight term in the second coordinate would give an uncanceled term below weight $2n-2$ in $X Y^2$. At weight $n-2$ a possible extra pure power of $X$ in that coordinate is excluded by the mixed term linear in $Y$. Hence $a d^2=a^(n-1)=1$, so $a=1$ and $d=plus.minus 1$. Compose with the corresponding reflection to make the action unipotent on the filtered algebra. A finite order germ with unipotent derivative in characteristic zero is the identity, by looking at its first nonidentity homogeneous term. This proves the claim.
+
+#pagebreak()
+#tag[196   /   THE NUMBER OF INVERSES]
+= Counting the admissible orders
+Fix distinct real $h_1<dots<h_n$ now in *height order*. Consider the height germs $t^(2n-2)h_j$. For every permutation passing the adjacent tests on page 193, solve the constant problem on page 194 and take
+$ t^(2n-2) F(x/t^2,y/t^(n-2)). $
+This is polynomial in $t$. Every real inverse with these simple real sheets arises this way up to right equivalence. Indeed the order on the real side is fixed for small $t>0$. The normal form must have $b!=0$ there since otherwise the two points over zero have equal value or are multiple. Reflect to make $b>0$. Scaling back and applying uniqueness on page 194 gives exactly the chosen coefficients. Page 195 separates the resulting classes even after ramification.
+
+#band[To count the classes for fixed $p$, start with the one-entry vector $(1)$. At each edge append the next height to the partial word. Count by its rank in that word. For an ascent use the sums of the old entries strictly before the new rank. For a descent use the sums at or after the new rank. Sum the final vector.]
+
+Indeed deleting the last entry and renumbering its predecessors gives the reverse operation. For $n=6$, the counts for $p=1,2,3,4,5$ are $35,14,19,14,35$. The three odd choices of $p$ give $89$ classes for $D_6^-$. Both sign conventions refer to the coefficient of $X^(n-1)$, as on page 63. The symmetry group at $n=4$ is larger. The corresponding inverse statement there is on page 50.
+
+== Relation to earlier results
+Goryunov studied Laurent polynomials and $D_mu$ morsifications in #link("https://pcwww.liv.ac.uk/~goryunov/")[*Subprincipal Springer cones and morsifications of Laurent polynomials and* $D_mu$ *singularities*], Advances in Soviet Mathematics 21 (1994), 163–188, item 40. See also #link("https://doi.org/10.1007/BF01405164")[Looijenga] on the simple singularity covering, and #link("https://journalofsing.org/volume27/vassiliev.pdf#page=5")[Vassiliev, §§2.2–2.3] on the real counts. The Laurent reduction and real morsification counts have classical origins. We give the inverse argument to track the actual labels, fixed base, coefficient normalization and observations used below.
+
+#pagebreak()
+#tag[197   /   ONE CENTRAL SAMPLE]
+= Matching absolute values in a minimal model
+Choose the rational model of page 74 for the given $n>=6$ and choose one of its two centers according to $sigma$. Fix the corresponding positive central sample once. Its profiled objective is equivalent at that point to the normal form on page 193 with zero parameters, up to a constant. Any fixed positive scaling factor can be absorbed by weighted state dilation. The removed variable gives a positive square.
+
+The sample directions span the central algebra modulo constants by the unfolding proof on pages 67 and 74–79. Apply page 21 once to the entire normal form with independent small coefficients. This gives an analytic map from those coefficients to the sample, taking the origin to the chosen central sample, with a parameter-dependent additive term. Multiplication of all diagonal data by one positive scalar adds its logarithm to the profiled objective on page 18. Thus one analytic rescaling, equal to one at the center, replaces that additive term by its central value $C$.
+
+#band[All paths on page 196 now run through the *same* sample in the *same* model, with the same critical point at zero. Every nearby simple sheet is feasible and the numerical heights agree exactly after adding $C$.]
+
+The result concerns the entire local fiber. Other global critical points are outside this count. We allow the sample sum to vary for the absolute values. If the sum is normalized, the same argument preserves all gaps.
+
+== A lower bound using only the observed heights
+Even the weaker task of realizing an open set of these $n$ labelled height lists modulo a common shift needs $n$ diagonal entries, when the scale of the objective is fixed. With $N$ entries normalize the sample sum, leaving $N-1$ parameters. Near a sample with simple points the critical values are analytic functions of the sample, for each local labelling. A countable atlas on the incidence of ordered simple points suffices. If $N<n$, the image in the $n-1$ differences has measure zero by the local Lipschitz bound on compact subcharts.
+
+For sample *paths* take a countable sequence of positive $t$ tending to zero. Divide the realized gaps by $t^(2n-2)$ at each such $t$. The countable union still has measure zero, and any claimed germ of paths works for at least one such $t$. Thus the same lower bound holds without requiring uniform radii or analytic dependence on the requested list.
+
+#pagebreak()
+#tag[198   /   SAME HEIGHTS AND ALL SEPARATE TABLES]
+= An explicit choice of heights
+Take $alpha=2^(1/n)$ and $h_j=exp(alpha^(j-1))$. The $n$ exponents are linearly independent over $QQ$ by Eisenstein's criterion. Hence the heights are algebraically independent over $QQ$ by the #link("https://encyclopediaofmath.org/wiki/Lindemann_theorem")[Lindemann–Weierstrass theorem]. Equivalently, a polynomial relation would be a linear relation among exponentials of distinct algebraic numbers.
+
+On each cell of page 193 all the $h_j$ are rational functions over $QQ$ of $u_1,...,u_n$ and $P(0)$. Indeed the roots give $H$ with leading coefficient $sigma$, then $beta$ and $P'$ by coefficient comparison. Since $sum_i 1/u_i=0$, the first $n-1$ reciprocal coordinates must be algebraically independent. Otherwise the transcendence degree of the heights would be less than $n$. This holds for *each* possible assignment of the heights.
+
+#band[Every cell therefore has the generic projected Smith lists of the foundation paper, page~144, for the critical order and for all its stationary orders $P_s$ at once.]
+
+Normalize $H$ by $beta$ and rescale $Y$ by $b$ to apply that statement. The actual sheets of the scaled family are $(t^2 u_i,t^(n-2) b/u_i)$. The constant $b$ is nonzero, so this rescaling preserves the conditions on jets. Analytic changes of state preserve vanishing through each jet order by substitution. Removing a nondegenerate square preserves the value spaces as well, by restriction to its zero coordinate and extension by independence of that coordinate.
+
+All Hessian determinants have order $2(n-2)$, by the weights or by $2u_i f''(u_i)$ before scaling. Thus centering just subtracts $n-2$ from the ordinary exponents. Theorem B of the foundation paper gives agreement of all stated readings. This proves the fixed sample theorem. #h(1fr) □
+
+Only individual scalar tables have been kept. The integral actions in the common labelling are pairwise different by page 195 and Theorem L. A joint measurement as in Theorem M can distinguish them. The next page uses a single kind of additional real feasibility test.
+
+#pagebreak()
+#tag[199   /   THE MISSING REAL TEST]
+= Three labels recover the full inverse
+Assume the scaled family of page 196, with $n>=5$ and distinct given heights. On a triple $i,j,k$ ask whether the ordinary reading at one fixed scale and interior placement stays unchanged on adjoining
+$ t^2(e_i+z e_j) quad "for some real" z>0. $
+This is the same open cone test as on page~28 of the foundation paper, now at the first nonconstant layer.
+
+#band[The answer is yes if and only if $k$ does *not* lie between $i$ and $j$ in position order. These binary answers and the heights recover the sign, every labelled index, and the real right class. Three labels are necessary for these extra tests, even given the entire separate scalar data of page 192.]
+
+The equivalence follows on page~143 of the foundation paper. The first two labels set an arbitrary orientation. For each new label test if it precedes the current first label using that label and the second. Otherwise binary search using the first label as an endpoint. This determines the order up to reversal.
+
+== Finding the pole from the heights
+In the correct orientation there are consecutive descents and no consecutive ascents. Reversal interchanges these properties. The unique longer descending run consists of the pole edge and its immediate neighbors where present. For three descending edges take the middle one. For two take the edge at the end of the whole list. Page 193 then gives the indices and page 194 gives the coefficients. On a pair the projected order always consists of the two entries congruent modulo $t^2$, so even arbitrary extra membership tests confined to ordinary pairs cannot separate the examples on page 198.
+
+== Cost for full reconstruction
+The procedure uses at most $n log_2 n+O(n)$ binary tests. The leading constant is sharp. For a fixed allowed $p$ the comparisons on page 193 give a partial order of height at most four, since the longest monotone run has at most three edges. Group positions by longest increasing chain ending there. Assign successive height ranges to these groups, permuting inside each one. This gives at least $n! slash 4^n$ assignments by the multinomial theorem. On page 198 all other supplied observations agree. Distinguishing their classes costs at least $log_2(n!)-2n$ binary answers.
+
+#pagebreak()
+#tag[200   /   COUNTING LABELLED INDEX LISTS]
+= Which extrema can carry which labels?
+Now keep only the index list in increasing height order. Several position orders can give it. Write
+$ a=floor(q/2), quad b=floor(p/2), quad
+ l=ceil(p/2), quad r=ceil(q/2), quad z=l+r. $
+Use $M_1<dots<M_a$ for the proposed heights of minima, $X_1<dots<X_b$ for maxima and $S_1<dots<S_z$ for saddles. Let $delta=p mod 2$. Partition the saddles into two increasing lists
+$ L=(S_1,...,S_(l-1),S_(l+1)), quad
+ R=(S_l,S_(l+2),...,S_z). $
+
+#band[*Exact test.* The assignment occurs if and only if
+$ X_i>L_(i+delta) quad (1<=i<=b), quad M_j<R_j quad (1<=j<=a). $]
+
+In any valid position order, the $i$ smallest maxima have at least $i+delta$ neighboring saddles on the left side of the pole, all below $X_i$. Indeed the left alternating list ends at a saddle and starts with one when $delta=1$. On the right the last $a-j+1$ minima need at least $r-j+1$ saddles above $M_j$. These give the two inequalities for the actual sorted lists of saddles on their respective sides.
+
+The left saddle at the pole is higher than the right one. Hence the largest left saddle is at least $S_(l+1)$, and the smallest right one at most $S_l$. Thus the displayed partition is coordinatewise smallest on the left and largest on the right among possible choices. Conversely, interleave $L$ and the increasing maxima, ending in a saddle. Interleave $R$ and the increasing minima, starting in a saddle. The two inequalities ensure every adjacent test, including the crossing at the pole.
+
+== A recursion without permutations
+Read the labels from low to high. After $i$ minima, $j$ maxima and $k$ saddles, one may append a further maximum when $k>=j+1+delta+bold(1)_(j+1=b)$ and a further minimum when $k<l+i+1-bold(1)_(i=0)$. A saddle is always allowed within the totals. Sum over these transitions up to $(a,b,z)$. For fixed $n,sigma$ different $p$ have different counts of minima, so their answers add without duplication.
+
+#pagebreak()
+#tag[201   /   ASYMPTOTIC AMBIGUITY]
+= How many lists remain possible?
+Fix the parity of $n$ and the sign. Then $delta=p mod 2$ and $epsilon=q mod 2$ are fixed, as is $z=(n+delta+epsilon)/2$. Let $I$ count the distinct labelled index lists of page 200 over the given heights, with the fixed center on page 192.
+
+#band[As $n$ tends to infinity,
+$ I tilde.op c_delta c_epsilon binom(n,z) 2^(n-z), quad c_0=1/2, quad c_1=1/3. $
+In particular the number is of order $(2 sqrt(2))^n slash sqrt(n)$.]
+
+Choose a uniform word with $z$ saddles and assign each other position independently to a maximum or minimum with equal probability. The two counts of extrema divided by $n$ converge in probability to $1/4$. With probability tending to one both are positive and they determine $p,q$.
+
+Apart from the extra condition at the last maximum, the first inequality on page 200 requires the excess of saddles over maxima after each maximum to be at least $delta$. Read from the other end for the analogous minimum test with $epsilon$. At the last tested extremum on each side one needs one more unit of excess.
+
+== Why the two ends become independent
+Condition on counts close to their limiting proportions. For a prefix of length $j$ let $B_j$ be its excess of saddles over maxima. The expectation of $(sqrt(2))^(-B_j)$ is at most
+$ (frac(z/sqrt(2)+b sqrt(2)+a,n))^j <= rho^j $
+for some $rho<1$, since the base tends to $1/sqrt(2)+1/4$. The first bound averages products sampled without replacement. Replacing two nonnegative entries by their mean increases the elementary symmetric sum weakly, giving the bound by equalization. Thus the probability of any $B_j<=1$ after a long fixed prefix is bounded by a geometric tail, uniformly. The analogous suffix estimate holds too. This also disposes of the two last-extremum conditions.
+
+Fixed prefixes and suffixes converge jointly to independent words with probabilities $1/2,1/4,1/4$. Ignoring the unused kind of extremum gives a walk with up probability $2/3$. Its probability to stay nonnegative forever is $1/2$. Indeed $2^(-B_j)$ for the walk is a martingale. Stop at $-1$ or $K$ and let $K$ grow. Strict positivity requires an initial up step and survival above zero, giving $1/3$. The tail bounds allow both fixed lengths to tend to infinity, proving the formula.
+
+#pagebreak()
+#tag[202   /   CERTIFIED DIRECTIONS]
+= Six critical points at the same heights
+Use $D_6^-$ and the six constants on page 198. Write each row in order of *position*, labelling heights from 1 to 6 in increasing order. The right column lists indices in order of *height*.
+#table(columns: (10%,45%,45%), inset: 5pt, stroke:none,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [$p$], [Order of height labels], [Indices at labels 1 through 6],
+ [1], [6, 5, 1, 4, 2, 3], [0, 0, 1, 1, 1, 1],
+ [3], [1, 6, 5, 4, 2, 3], [1, 0, 1, 1, 1, 2],
+ [5], [1, 5, 2, 6, 4, 3], [1, 1, 1, 1, 2, 2])
+
+Here are the six $u_i$ on each row, rounded to five decimal places.
+#table(columns: 6, inset: 4pt, stroke:none,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [−0.02167],[0.02314],[0.56750],[1.73249],[3.06835],[3.87939],
+ [−2.19138],[−0.82240],[−0.07516],[0.07561],[0.88563],[1.61092],
+ [−4.43620],[−3.20145],[−1.79060],[−0.44155],[−0.01338],[0.01280])
+
+== The certificate
+The script #raw("invariants/lab/d_inverse.py") solves for the lower coefficients of $P$, $beta$ and the $u_i$. For the height $v_i$ assigned at position $i$ use both equations
+$ u_i(P(u_i)-v_i)-beta=0, quad u_i^2 P'(u_i)+beta=0. $
+Numerical continuation proposes the centers. The script then uses rational boxes of radius $10^(-40)$ and encloses the exponential constants by a Taylor sum through degree 140 with a geometric tail. For a rational approximate inverse of the derivative, the residual after multiplication is below $10^(-63)$ in maximum norm. The corresponding fixed point map has derivative norm below $10^(-35)$ throughout each box. This certifies existence, the root ordering, the sign of $beta$ and both Hessian signs.
+
+== Independent counting checks
+Through $n=9$ the program enumerates 25,826 admissible orders for the two signs starting at $n=5$, recovering each by the binary tests. It compares the distinct lists with the recursion on page 200.
+#table(columns: (1fr,1fr,1fr,1fr,1fr,1fr,1fr), stroke:none, inset:3pt,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [$n$],[5],[6],[7],[8],[9],[10],
+ [$D_n^-$],[5],[10],[35],[64],[277],[466],
+ [$D_n^+$],[5],[14],[35],[144],[277],[1306])
