@@ -1,0 +1,157 @@
+"""Assemble the two current papers with a common guide and live cross-references."""
+
+import re
+from argparse import ArgumentParser
+from collections import Counter
+from pathlib import Path
+
+import pymupdf as pdf
+import typst
+
+from build_papers import PAPERS, RELEASE_EPOCH, ROOT
+
+NAME = "Evaluation-actions-and-statistics.pdf"
+URL = "https://reader.invalid/"
+FILES = {"G": "reader", "F": "foundation/evaluation", "S": "applications/statistics/indices"}
+TITLES = {
+    "G": "Reader’s guide",
+    "F": "Evaluation actions on finite fibers",
+    "S": "Critical points of linear covariance models",
+}
+COUNTS = {key: (4 if key == "G" else PAPERS[stem]) for key, stem in FILES.items()}
+# Nonbreaking page numbers in each paper refer to the other manuscript.
+CITATION = re.compile(r"[Pp]ages?~\d+(?:–\d+)?(?:(?:, | and )\d+(?:–\d+)?)*")
+
+
+def destination(part, number):
+    if not 1 <= number <= COUNTS[part]:
+        raise ValueError(f"Reference outside {part}: {number}")
+    return OFFSETS[part] + number - 1
+
+
+OFFSETS = {"G": 0, "F": COUNTS["G"], "S": COUNTS["G"] + COUNTS["F"]}
+
+
+def render(part):
+    path = ROOT / (FILES[part] + ".typ")
+    source = path.read_text(encoding="utf-8")
+    if part != "G":
+        other = "S" if part == "F" else "F"
+
+        def citation(match):
+            def refer(item):
+                start, *end = map(int, re.findall(r"\d+", item[0]))
+                destination(other, start)
+                if end:
+                    destination(other, end[0])
+                    if end[0] < start:
+                        raise ValueError(match[0])
+                return f'#link("{URL}{other}/{start}")[{item[0]}]'
+
+            return re.sub(r"(?:[Pp]ages?~)?\d+(?:–\d+)?", refer, match[0])
+
+        source = CITATION.sub(citation, source)
+        header = re.search(r"header: \[.*?\[([^\[\]]+) #h\(1fr\) RESEARCH DRAFT", source)[1]
+        source = source.replace(header, f'#link("{URL}G/1")[{header}]', 1)
+    data, warnings = typst.compile_with_warnings(
+        source.encode(), root=str(ROOT), timestamp=RELEASE_EPOCH
+    )
+    if warnings:
+        raise ValueError(warnings)
+    doc = pdf.open(stream=data, filetype="pdf")
+    if len(doc) != COUNTS[part]:
+        raise ValueError(f"Layout changed in {part}")
+    if part != "G":
+        # Check that the reader has exactly the text of the distributed drafts.
+        with pdf.open(path.with_suffix(".pdf")) as original:
+            if doc.get_toc() != original.get_toc():
+                raise ValueError(f"Bookmarks changed in {part}")
+            for i, (page, old) in enumerate(zip(doc, original, strict=True), 1):
+                if page.get_text().split() != old.get_text().split():
+                    raise ValueError(f"Content changed on {part}{i}")
+    return doc
+
+
+def target(part, link):
+    if link["kind"] in (pdf.LINK_GOTO, pdf.LINK_NAMED):
+        return destination(part, link["page"] + 1)
+    if link["kind"] == pdf.LINK_LAUNCH and link["file"] == "../invariants/rank-inequalities.pdf":
+        return "https://github.com/parsifal-wang-1995/hermite-trace-rank/blob/main/invariants/rank-inequalities.pdf"
+    if link["kind"] == pdf.LINK_URI:
+        uri = link["uri"]
+        if uri.startswith(URL):
+            prefix, n = uri.removeprefix(URL).split("/")
+            return destination(prefix, int(n))
+        if uri.startswith(("https://", "http://")):
+            return uri
+    raise ValueError(f"Unrecognized link in {part}: {link}")
+
+
+def assemble():
+    bookmarks, labels, links = [], [], []
+    with pdf.open() as book:
+        for part in FILES:
+            offset = len(book)
+            assert offset == OFFSETS[part]
+            labels.append({"startpage": offset, "prefix": part, "firstpagenum": 1, "style": "D"})
+            bookmarks.append([1, part + "   /   " + TITLES[part], offset + 1])
+            with render(part) as src:
+                bookmarks.extend(
+                    [level + 1, title, offset + p] for level, title, p in src.get_toc()
+                )
+                book.insert_pdf(src, links=False)
+                for page in src:
+                    links.append([(link["from"], target(part, link)) for link in page.get_links()])
+        # Resolve all links after the last page exists. Named destinations in
+        # the two independent PDFs can otherwise shadow each other.
+        for page, shortcuts in zip(book, links, strict=True):
+            for box, dest in shortcuts:
+                link = {"from": box}
+                if isinstance(dest, int):
+                    link.update(kind=pdf.LINK_GOTO, page=dest, to=pdf.Point(0, 0))
+                else:
+                    link.update(kind=pdf.LINK_URI, uri=dest)
+                page.insert_link(link)
+        book.set_toc(bookmarks, collapse=2)
+        book.set_page_labels(labels)
+        book.set_metadata(
+            {
+                "title": "Evaluation actions and statistical models",
+                "subject": "Arithmetic tensor geometry and nonlinear algebra",
+            }
+        )
+        data = book.tobytes(garbage=3, deflate=True, no_new_id=True)
+    with pdf.open(stream=data, filetype="pdf") as check:
+        if check.get_toc() != bookmarks or check.get_page_labels() != labels:
+            raise ValueError("PDF outline or page labels changed")
+        count = 0
+        for page, expected in zip(check, links, strict=True):
+            actual = Counter()
+            for item in page.get_links():
+                key = item["kind"]
+                if key not in (pdf.LINK_GOTO, pdf.LINK_URI):
+                    raise ValueError(item)
+                actual[item["page"] if key == pdf.LINK_GOTO else item["uri"]] += 1
+            if actual != Counter(dest for _, dest in expected) or 0 not in actual:
+                raise ValueError(f"Link mismatch on {page.get_label()}")
+            if any(b[0] < 40 or b[2] > 557 for b in page.get_text("blocks")):
+                raise ValueError(f"Overflow on {page.get_label()}")
+            count += actual.total()
+        print(f"Checked {len(check)} pages, {len(bookmarks)} bookmarks and {count} links.")
+    return data
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=ROOT / "invariants/.build/reading" / NAME)
+    parser.add_argument("--check", action="store_true", help="compare bytes without writing")
+    args = parser.parse_args()
+    data = assemble()
+    if args.check:
+        if not args.out.exists() or args.out.read_bytes() != data:
+            raise ValueError(f"Rebuild differs from {args.out}")
+        print(f"Verified {args.out}")
+    else:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_bytes(data)
+        print(f"Built {args.out}")

@@ -9,6 +9,7 @@ import posixpath
 import re
 import shutil
 import subprocess
+import sys
 import zipfile
 from collections import Counter
 from dataclasses import dataclass
@@ -442,6 +443,11 @@ def write_zip(path, root, entries):
 
 def bundle(papers, groups, out):
     out.mkdir(exist_ok=True, parents=True)
+    reader = out / "Evaluation-actions-and-statistics.pdf"
+    subprocess.run(
+        [sys.executable, "-B", str(HERE.parent / "build_reader.py"), "--out", str(reader)],
+        check=True,
+    )
     focused = out / "Three-site-recovery.pdf"
     complete = out / "Collected-studies.pdf"
     make_volume(papers, groups, focused, True)
@@ -563,6 +569,7 @@ The proof map specifies the boundary of the formalization. The midpoint price fo
         "foundation/*.py", "foundation/*.typ", "foundation/README.md",
         "applications/statistics/*.typ", "applications/README.md",
         "paper-requirements.txt", "build_papers.py", "verify_papers.py",
+        "reader.typ", "build_reader.py",
         "RESEARCH-LOG.md", "BACKGROUND.md", "check.py", "expected-output.txt",
         "hermite-trace-rank.tex", "hermite-trace-rank.pdf", "requirements.txt",
         "degrees-before-solving/*.md", "degrees-before-solving/*.py",
@@ -572,6 +579,8 @@ The proof map specifies the boundary of the formalization. The midpoint price fo
         for path in HERE.parent.glob(mask):
             sources[path.relative_to(HERE.parent).as_posix()] = path
     home = (HERE.parent / "README.md").read_text(encoding="utf-8")
+    heading, body = home.split("\n", 1)
+    home = heading + f"\n\n[Open the combined reader]({reader.name})\n" + body
     full = out / "Three-site-research.zip"
     write_zip(
         full,
@@ -588,6 +597,7 @@ The proof map specifies the boundary of the formalization. The midpoint price fo
             .replace("../standalone/", "../../standalone/")
             + "\nThe [research collection](invariants/RESEARCH.md) includes the individual papers, TeX sources, computations, data and instructions. The [collected volume](Collected-studies.pdf) has a clickable index for each of five topics.\n",
             "Three-site-recovery.pdf": focused,
+            reader.name: reader,
             "Collected-studies.pdf": complete,
             **generated,
             **current,
@@ -597,7 +607,7 @@ The proof map specifies the boundary of the formalization. The midpoint price fo
             },
         },
     )
-    targets = [focused, complete, proof, full, *generated.values()]
+    targets = [reader, focused, complete, proof, full, *generated.values()]
     (out / "Checksums.sha256").write_text(
         "".join(f"{hashes(path)}  {path.name}\n" for path in sorted(targets)),
         encoding="utf-8",

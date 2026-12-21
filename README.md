@@ -59,9 +59,12 @@ Use Python 3.11 in a virtual environment at the repository root. Both PDFs have 
 ```sh
 python3 -m pip install -r paper-requirements.txt
 python3 -B build_papers.py
+python3 -B build_reader.py
 python3 -B verify_papers.py --list
 python3 -B verify_papers.py action bifurcations
 ```
+
+The [reader builder](build_reader.py) combines the two papers and a [four-page guide](reader.typ) in `invariants/.build/reading/Evaluation-actions-and-statistics.pdf`. It links references across the papers, keeps the page labels F and S and checks the text against the standalone PDFs. Use `--out path.pdf` for a different destination.
 
 Run `python3 -B verify_papers.py` for all computational checks or add `--verbose` for individual results. Use `python3 -B build_papers.py --check` to compare rebuilt PDFs byte for byte when the compiler and fonts match. [Main source](foundation/evaluation.typ) · [Statistics source](applications/statistics/indices.typ) · [Check groups](verify_papers.py).
 

@@ -119,4 +119,4 @@ python3 -B research.py build
 python3 -B research.py bundle --out .build/reading
 ```
 
-The last command creates a focused volume, a full volume with a navigable index, the standalone Lean files, and archives of the project and study materials. The individual manuscripts retain their own page numbers. The project contains no compiled Mathlib dependency tree.
+The last command creates the combined reader for the two active drafts, a focused volume, a full volume with a navigable index, the standalone Lean files, and archives of the project and study materials. The individual manuscripts retain their own page numbers. The project contains no compiled Mathlib dependency tree.
