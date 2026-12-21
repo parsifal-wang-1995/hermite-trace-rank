@@ -75,8 +75,15 @@ def render(part):
 def target(part, link):
     if link["kind"] in (pdf.LINK_GOTO, pdf.LINK_NAMED):
         return destination(part, link["page"] + 1)
-    if link["kind"] == pdf.LINK_LAUNCH and link["file"] == "../invariants/rank-inequalities.pdf":
-        return "https://github.com/parsifal-wang-1995/hermite-trace-rank/blob/main/invariants/rank-inequalities.pdf"
+    if link["kind"] == pdf.LINK_LAUNCH and link["file"] in (
+        "../invariants/rank-inequalities.pdf",
+        "../invariants/branch-filtrations.pdf",
+        "../invariants/repetition-bounds.pdf",
+    ):
+        path = link["file"].removeprefix("../")
+        if not (ROOT / path).is_file():
+            raise ValueError(f"Missing archived article {path}")
+        return "https://github.com/parsifal-wang-1995/hermite-trace-rank/blob/main/" + path
     if link["kind"] == pdf.LINK_URI:
         uri = link["uri"]
         if uri.startswith(URL):

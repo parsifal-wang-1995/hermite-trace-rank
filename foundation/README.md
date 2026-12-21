@@ -1,6 +1,6 @@
 # Evaluation actions on finite fibers
 
-**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=189) · [Exact examples](check_orders.py)
+**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=206) · [Exact examples](check_orders.py)
 
 The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. For a first application follow the [numerical coefficient](evaluation.pdf#page=151) to the [marked reconstruction theorem](evaluation.pdf#page=174). With one common contact order, the sharp label cutoff is two more than the residual dimension. The [statistics chapter](../applications/statistics/indices.pdf#page=273) also treats unequal rates in the simple, plane quartic and [ternary cubic families](../applications/statistics/indices.pdf#page=297). Four other uses of the same action follow.
 
@@ -68,6 +68,9 @@ The construction starts with [multiplication on the normalization](#1-why-an-act
 | [Realizability, pp. 186–187](evaluation.pdf#page=186) | A leading configuration and proposed height germs | A finite interpolation criterion and the exact number of constraints. [Examples and precision checks](check_ordinary_inverse.py). |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
+| [Whole branches, pp. 189–197](evaluation.pdf#page=189) | Integer repetitions and one fixed midpoint discount | A bounded adaptive query count for the entire multibranch Hilbert function at fixed indices. |
+| [Finite precision, pp. 198–200](evaluation.pdf#page=198) | A defect bound and the branch indices | Logarithmic precision by a sparse polynomial separation argument. A separate exact decoder starts from the scalar's minimal polynomial. |
+| [Lower bounds, pp. 201–205](evaluation.pdf#page=201) | Fixed indices at least two with some index at least three | Sharp preselected list length and, from three branches on, sharp copy growth. [Example](evaluation.pdf#page=205) and [direct checks](../invariants/lab/check_adaptive_filtration.py). |
 
 The [plane cubic calculation](evaluation.pdf#page=188) completes the sharpness proof for two variables. It gives two local inverses of the same ordered heights. The full [ordinary inverse checks](check_ordinary_inverse.py) include the initial configurations and their rational coordinates.
 
@@ -131,7 +134,7 @@ In the two-sheet example the objective after sorting $b_1\le b_2$ is $1/b_1+e^{-
 
 The classical coordinates agree with [El Maazouz, equation (5)](https://arxiv.org/pdf/2101.00767#page=6) after transposition. With all labelled restrictions, the comparison identifies three presentations of the same information. It gives no general reconstruction of the original algebra or its real structure.
 
-When only entire branches can be observed, repeating a column preserves its module span and nonzero Smith factors. In the action it adds a separate input and output label. This is where the comparison leads to a different inverse problem. The [branch filtration proof](../invariants/branch-filtrations.pdf) develops that case. The [statistics application](../applications/statistics/indices.pdf) instead asks how few restrictions suffice and which real data must be supplied separately.
+When only entire branches can be observed, repeating a column preserves its module span and nonzero Smith factors. In the action it adds a separate input and output label. This is where the comparison leads to a different inverse problem. The [whole-branch theorem](evaluation.pdf#page=189) develops that case. The [statistics application](../applications/statistics/indices.pdf) instead asks how few restrictions suffice and which real data must be supplied separately.
 
 ## 5. What one observation gains from varying scale
 
@@ -240,3 +243,19 @@ The [decoder](signed_lattice.py) takes a dictionary of colengths indexed by froz
 The [sparse row theorem](evaluation.pdf#page=152) asks what is lost even if the actual coefficients of every probe are available. In the monogenic family with distinct generic first directions, the data on every stationary order, one query at a time, recover exactly the original order modulo $t^k$ when $2\le k\le n-1$. A family of dimension $\binom{n-k}{2}$ can still agree when $k<n-1$.
 
 The [rotation test](evaluation.pdf#page=156) compares the parity of two finite conditional orders on a dependent leading pair. This unsigned test can decide [equivalence of a real family to its reversal](../applications/statistics/indices.pdf#page=218) in the $D_n$ series with distinct even height germs. The proof uses the [four-label inverse](../applications/statistics/indices.pdf#page=211). Outside the hypotheses the same parity information need not decide equality of orders.
+
+
+## 12. Whole branches
+
+In a split curve the labels above a single branch may have to be kept together. The observations then use the same positive number of copies of every sheet in a branch, with a separate input and output coordinate for each copy. The [price formula](evaluation.pdf#page=191) follows from the same permutation calculation as the ordinary scalar table. The missing data are encoded in how the optimum changes with these counts.
+
+| Resource for fixed indices $e_1,\ldots,e_r$ | Bound at normalization defect at most $D$ |
+| --- | --- |
+| Adaptive readings at a single chosen discount | $O_e(1)$ for the entire function |
+| Bits in the answers taken together | $O_e(\log(D+2))$, optimal in order for total rank at least two |
+| Copies of one sheet in any reading | $O_e(D+1)$, sharp for $r\ge3$ if every index is at least two and some index is at least three |
+| Readings selected in advance | $O_e((D+1)^{r-1})$, sharp if every index is at least two and some index is at least three |
+
+The constants can be large and the general decoder has classical cost polynomial in the numerical bound for fixed indices. [Pages 193–195](evaluation.pdf#page=193) explain how a single answer encodes multiple groups at an optimizer tie. [Pages 196–197](evaluation.pdf#page=196) recover the full piecewise linear function. For two branches the [earlier analysis](../invariants/repetition-bounds.pdf#page=25) gives sharper copy counts, including the effects of varying the discount.
+
+The [exact decoder](../invariants/lab/adaptive_filtration.py) takes a minimal polynomial. A separate two-branch variant takes a fixed-point integer and rejects ambiguous answers. The [verification](../invariants/lab/check_adaptive_filtration.py) compares with truncation of the actual curves, including the three-branch example where every unpriced Smith list agrees. The supported algebraic oracle and the grid existence argument for logarithmic precision have different scopes.

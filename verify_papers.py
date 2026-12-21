@@ -19,7 +19,7 @@ TOPICS = {
         "foundation/check_orders", "foundation/check_metric", "foundation/check_signed",
         "foundation/check_sparse_probes", "foundation/check_recognition",
         "foundation/check_ordinary_inverse",
-        "second_variation", "centered_orders", "centered_collision",
+        "check_adaptive_filtration", "second_variation", "centered_orders", "centered_collision",
     ),
     "marks": (
         "foundation/check_heights", "foundation/check_socle", "foundation/check_forms",

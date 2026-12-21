@@ -10,6 +10,8 @@ For a full lattice this target already appears in [El Maazouz, equation (5)](htt
 
 Two-site Smith data give the same information with full labelled restriction access. The strongest distinction occurs when we must preserve entire branches. Repeating columns leaves the nonzero Smith factors unchanged. Repeating the action coordinates at three sites can recover the entire multibranch Hilbert function. This is the result to scrutinize first.
 
+The current [adaptive recovery theorem](../foundation/evaluation.pdf#page=189) treats all fixed branch indices and gives a logarithmic bit bound. The [new lower bounds](../foundation/evaluation.pdf#page=201) include unequal indices and distinguish preselected lists from adaptive queries.
+
 The [two-branch classification](repetition-bounds.pdf#page=25) separates two resources. For fixed indices $2\le e\le f$ with $f\ge3$ and defect bound $D$, the worst-case copy budget is of order $D/\log D$ at a single discount designed using $D$. With a varying discount two copies suffice and are necessary in the worst case. The minimum number of preselected scalar queries grows linearly in $D$. The adaptive bound is independent of $D$. For $(2,2)$ a single chosen discount and two copies already suffice. The treatment of $(1,f)$ depends on whether one may omit an entire branch.
 
 ## Two ways to compute a reading

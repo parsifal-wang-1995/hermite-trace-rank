@@ -34,7 +34,8 @@ Take an analytic potential in $k>=2$ residual variables. Suppose its central lea
  [#link(<four>)[73]], [Extract discriminant multiplicities from the special algebra.],
  [#link(<recognition>)[160]], [Recognize the gradient orders in a prescribed Smith family.],
  [#link(<ordinary>)[174]], [Reconstruct the marked action and prove the two sharp bounds.],
- [#link(<routes>)[189]], [Index of all topics, including contact classes and jet orders.])
+ [#link(<branches>)[189]], [Recover a curve filtration when only whole branches are accessible.],
+ [#link(<routes>)[206]], [Index of all topics, including contact classes and jet orders.])
 
 The placement calculation assumes the local functional rules on pages 4–6. The corresponding determinant calculations work over the valuation ring directly.
 
@@ -348,7 +349,7 @@ On a variance hyperplane the symmetric collision for an odd group size has a loc
 On four lines the colength is three or four. The second case detects a rectangle. The statistics chapter uses only four-sets containing the marked symmetric sheet to infer the distances in a folded cube. The Hessian then gives the two Morse indices on each sheet. For odd group size the valuations supply neither the mark nor the real side. For even group size ramification identifies the mark, as shown in the statistics chapter.
 
 == Repeating entire branches
-Repeating a column leaves its span unchanged. In the action each copy occupies a new coordinate in both sheet legs. Even one primitive column repeated $m$ times has reading $m^(1-a)$ by the identity wire rule. Thus the choice of allowed measurements matters. The branch filtration study uses repeated observations with the same multiplicity on all sheets of one branch to recover a multibranch Hilbert function. It needs the grouping and the branch indices as additional inputs.
+Repeating a column leaves its span unchanged. In the action each copy occupies a new coordinate in both sheet legs. Even one primitive column repeated $m$ times has reading $m^(1-a)$ by the identity wire rule. Thus the choice of allowed measurements matters. The theorem on page 189 uses repeated observations with the same multiplicity on all sheets of one branch to recover a multibranch Hilbert function. It needs the grouping and the branch indices as additional inputs.
 
 #pagebreak()
 #part[II   /   Critical curves and real orientation][CURVE SINGULARITIES   /   18]
@@ -3501,7 +3502,322 @@ $ A a(a-1)=-C b(2a+b-1), quad B b(b-1)=-C a(a+2b-1). $
 None of the factors on the left multiplying $A,B$ vanishes, by the two open conditions. All four values are therefore the same rational expressions in $a,b,C,c$ for each solution. These four parameters must themselves be algebraically independent. Matching them gives a field isomorphism over $K$ that fixes every labelled height. Affine normalization preserves the indices by congruence. This gives the two normalized configurations required on page 185.
 
 #pagebreak()
-#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   189]
+#part[XVI   /   Recovering a branch filtration][WHOLE BRANCHES   /   189]
+= A bounded number of readings <branches>
+What can the action recover when we cannot select individual sheets? Let $A$ be a complete reduced complex curve ring with labelled branches. Its normalization is $B=limits(⊕)_i CC[[u_i]]$. Fix a parameter $t=u_i^(e_i)$ on branch $i$ after absorbing units. The indices $e=(e_1,dots,e_r)$ and an upper bound $D$ for $Delta=dim_CC (B slash A)$ are supplied. The target is the entire multibranch Hilbert function
+$ H(ell)=dim_CC "im"(A arrow.r limits(⊕)_i CC[[u_i]] slash (u_i^(ell_i))). $
+
+Split over $pi^L=t$, where $L="lcm"_i e_i$. A query repeats every sheet of branch $i$ exactly $c_i$ times in the evaluation action, giving each copy a separate input and output. It returns the full scalar at the midpoint with one common discount $q=exp(-2s)$ per $pi$ order. All our queries have positive integer counts.
+
+#band[*Adaptive recovery theorem.* For any fixed tuple $e$ one can recover $H$ with
++ a bounded number of scalar answers independent of $D$,
++ one rational discount chosen in advance from $e,D$,
++ at most $O_e (D+1)$ copies per sheet, and
++ $O_e (log(D+2))$ bits per answer, including the integer part.
+
+The classical computation is polynomial in $D+1$ for fixed indices. The constants need not be small. With a list chosen before any answers the query bound becomes $O_e ((D+1)^(r-1))$.]
+
+When every index is at least two and some index is at least three, this last bound is sharp. For $r>=3$ in that range the linear copy bound is sharp even adaptively. Both lower bounds allow varying discounts and omission of branches.
+
+The calculation develops the whole-branch problem on page 17. The earlier #link("../invariants/branch-filtrations.pdf")[branch filtration study] proved recoverability, and the #link("../invariants/repetition-bounds.pdf")[copy budget study] obtained a bounded adaptive query count for two branches. Here we treat arbitrary fixed branch data and finite precision.
+
+#pagebreak()
+#tag[THE CLASSICAL QUANTITY   /   190]
+= Power columns and a Hilbert function
+Put $O=CC[[t]]$, $n=sum_i e_i$, $P=L(D+1)$. Use the basis of $B$ consisting of $u_i^j$ supported on branch $i$, for $0<=j<e_i$. Let $W$ express an $O$-basis of $A$ in this basis. After splitting the evaluation matrix is
+$ W "diag"(pi^(L j slash e_i))  (limits(⊕)_i (zeta_i^(j k))_(j,k)), $
+where $zeta_i$ is a primitive root of order $e_i$. The last factor is invertible within each branch. In any Smith calculation with equal prices on that branch we can therefore use just the first two factors, called the power columns.
+
+Let $delta(S)$ denote the least order of a minor using precisely the power columns in $S$. The increment of $delta$ for adjoining $(i,j)$ has the form $h=L d+L j slash e_i$ with $d$ a nonnegative integer. Indeed the unscaled increments for $W$ are nonnegative by expansion, with total $Delta$. Thus $0<=h<=P$. The set $T$ of possible increments for this matrix has size at most $n 2^(n-1)$ by counting prefixes as sets.
+
+#band[For $g_i=L ell_i slash e_i$ lower the orders on branch $i$ by $g_i$. If the resulting Smith orders are $beta_1,dots,beta_n$, then
+$ H(ell)=sum_j max(0,ceil(-beta_j slash L)). $]
+
+To see this, take a least entry as pivot at each step. Row clearing uses integral operations over $O$ since the shift of a single column cancels. Each residual entry has integral $t$ order before its column shift. Rounding all shifted orders down to multiples of $L$ preserves each pivot choice, allowing ties, and gives the same row operations. It replaces the shift of column $(i,j)$ by $-L ceil((ell_i-j) slash e_i)$. The negative Smith orders in $t$ units now count precisely the image dimension at the requested coefficient precisions.
+
+The quotient $B slash A$ is killed by $t^D$. Thus we need only $0<=ell_i<=e_i D$ and can add the excess on each coordinate separately. The proof applies to any full $O$-lattice in $B$ of the indicated defect.
+
+#pagebreak()
+#tag[FROM TENSOR TO SUPPORT FUNCTION   /   191]
+= How counts enter a price calculation
+Write $y_i=q^(-w_i)>0$. Let $M(y)$ be the sum of $q^beta$ over the Smith orders of the power matrix with branch shifts $-w_i$ in $pi$ units. Use rational shifts and then continuity. By page 10
+$ M(y)=max_a a dot y, quad a_i=sum_(j=0)^(e_i-1) q^(h_(i j)), $
+where a common permutation of the power columns gives the increments $h_(i j)$. There are at most $n!$ forms and $q^P e_i<=a_i<=e_i$.
+
+#band[Write $Z(c)$ for the observation on page 189. Then
+$ 2 Z(c)=min_(y>0) (M(y)+sum_i e_i c_i slash y_i). $]
+
+Indeed at the midpoint page 6 minimizes the Smith sum with individual prices $1/p_j$ and $sum p_j=1$, giving $Z^2$. Freeing the common scale gives the displayed minimum, initially with individual prices. The Smith sum is convex in these prices. For duplicates one uses the maximum price of the copies before applying page 10, since column subtraction deletes every copy of a column except one with the largest price. The positive slopes in the original matrix and the reciprocal charges give existence and uniqueness.
+
+Cyclic inertia preserves all minor orders and acts transitively on the sheets of each branch. Permutations preserve the copies of each sheet. Hence the unique optimum is constant on each branch, justifying both the power calculation and the factor $e_i c_i$. This is where repetition changes the answer even though it preserves every nonzero Smith factor of the unpriced matrix.
+
+== The supporting slope
+At the optimum there is a convex combination $b$ of active slopes with
+$ b_i y_i^2=e_i c_i. $
+This suffices by convexity. For necessity, if the vector on the right after division by the squares were outside the convex hull, strict separation would give a direction decreasing every active cost. In particular $Z(c)=M(y)$ there. The entries of $b$ are vertex slopes only when no mixing is required. We will read them even in the presence of ties.
+
+#pagebreak()
+#tag[THE PRICE REGIONS   /   192]
+= The comparisons that can change a slope
+For a prefix of columns $S$ chosen by minimum-entry elimination, the least order available on a remaining column is the increment for adjoining it to $S$, minus its own branch shift. Indeed the projected calculation on $S$ and that column can use the same pivots first. Subtract the two determinantal orders.
+
+Consequently the walls separating the linear regions of $M$ lie in
+$ y_i q^h=y_j q^k, quad i!=j, quad h,k in T. $
+A point outside these hyperplanes has a unique slope, even if several permutations give it. At a point on them, every active slope lies in the convex hull of the slopes of incident open regions. This follows by separation, testing a short displacement in a generic separating direction.
+
+#band[*Comparison.* If $y_j=z_j$ and all other entries of $y$ are at most those of $z$, and $M$ has a unique slope $a$ at $z$, then every active combination $b$ at $y$ satisfies $b_j>=a_j$. The reversed order gives the reversed inequality.]
+
+On increasing a single coordinate other than $j$, cross one wall at a time. A change of gradient is normal to the crossing wall by continuity. Its component in the increasing coordinate is positive by convexity. Thus the component in $j$ is nonpositive, by the two opposite signs in the wall equation. This proves the assertion for generic endpoints and paths increasing one coordinate at a time. Approximate from each incident open region at $y$, increasing the other coordinates at the terminal point slightly as necessary and matching the perturbed $j$ coordinate. The terminal slope is unchanged. Taking the convex hull proves the assertion.
+
+== Comparing to a target
+Fix a regular price $lambda$ with slope $a^*$. For any price $y$ compare with $lambda$ multiplied by the largest ratio $y_i slash lambda_i$. At an index $j$ attaining this ratio, $b_j>=a_j^*$. At an index attaining the smallest ratio one gets $b_j<=a_j^*$ by comparing with the smaller multiple. The conclusion controls every active slope, which will permit a finite jump even if the observed combination $b$ varies continuously.
+
+#pagebreak()
+#tag[READING A TIE   /   193]
+= Blocks with a common price scale
+At the minimizing prices on page 191 join branches when one of the wall equalities on page 192 holds. Within each connected component $G$ write
+$ y_i=rho_G q^(-m_i), quad min_(i in G) m_i=0. $
+Each displacement $m_i-m_j$ in a component is an integer sum of at most $r-1$ differences of elements of $T$. In particular $0<=m_i<= (r-1)P$. Even as the counts vary, for this one matrix the number of possible displacements is bounded in terms of $n$ alone.
+
+Choose a permutation giving an active form. In a Laurent variable $X$ put
+$ A_G=sum_(i in G) sum_(j=0)^(e_i-1) X^(h_(i j)-m_i), quad
+ C_G=sum_(i in G) e_i c_i X^(m_i), quad S_G=A_G C_G. $
+Write $R_i=X^(m_i) A_G$ for $i in G$.
+
+#band[The reading, the minimizing prices and the supporting combination are
+$ Z(c)=sum_G sqrt(S_G (q)), quad
+ y_i=frac(sqrt(S_G (q)),R_i (q)), quad
+ b_i=frac(e_i c_i R_i (q)^2,S_G (q)). $]
+
+All active forms give the same contribution on each component at this point. Indeed two incident regions can be joined locally by crossing one wall at a time. At each crossing the slope change involves only the two branches on that wall, and its product with the original price vector sums to zero on their component. The same holds for convex combinations. Thus the contribution is $rho_G A_G (q)$. By the supporting equation on page 191 it is also $C_G (q) slash rho_G$. Equating proves the formulas.
+
+== What is determined by the blocks?
+Each $S_G$ has positive integer coefficients on exponents between $-r P$ and $r P$. Its number of distinct terms is at most $n r$. Each $R_i$ has at most $n$ terms counted with multiplicity. We show how to recover the component labels and the polynomials $R_i$ from the single scalar. It will suffice to list a bounded set of possible vertex coefficients for each branch, without identifying all the permutations on a wall.
+
+#pagebreak()
+#tag[THE INTEGER COUNTS   /   194]
+= Separating branches in a single answer
+We specify one congruence class of counts per branch, modulo a common number $H_0$ depending only on $e$. Take a prime $p_0>n$. For each nonempty subset $G$ of branches take a distinct further prime $p_G>n^2+2n$. Require
+$ e_i c_i equiv p_0^(i-1) mod p_0^r. $
+For $G$ choose one distinguished member. Modulo $p_G^2$ prescribe $e_i c_i$ as follows.
+
++ For members other than the distinguished one use one.
++ For the distinguished member use $p_G-(abs(G)-1)$.
++ Outside $G$ use $n+1$.
+
+All multipliers $e_i$ are units in these congruences. Use the product modulus $H_0$ and the Chinese remainder theorem.
+
+#band[Two different collections of pairs $(G,S_G)$ on page 193 give different sums of radicals as analytic functions of $X$ near one, even allowing independent sign choices on all terms.]
+
+Indeed $S_G (1)=(sum_(i in G) e_i)(sum_(i in G)e_i c_i)$ has $p_G$ order one. Every other subset gives order zero, since its prescribed sum is nonzero modulo $p_G$. Thus the positive square roots for distinct subsets are linearly independent over the rationals. For example expand in the multiquadratic basis of products of distinct prime roots. The prime square classes are independent by unique factorization. Evaluation at one forces the same groups and signs on both sides. Each Taylor coefficient of an individual radical is its value at one times a rational number. The same independence at every degree proves equality of all the polynomials.
+
+== Recovering each shifted list
+Once $S_G$ is known, use
+$ S_G=sum_(i in G) e_i c_i R_i. $
+Reduce each coefficient modulo $p_0^r$. Its base-$p_0$ digits are exactly the corresponding coefficients of $R_i$, since each is at most $n$. Thus both $y$ and $b$ are recovered. For a numerical choice of $q$ separating all answers at once see pages 198–199. We next explain why boundedly many such answers suffice.
+
+#pagebreak()
+#tag[FINITE CANDIDATES   /   195]
+= Choosing a jump on a price wall
+Use $K=16(P+2)$ and a rational discount
+$ 1-2 slash K<=q<=1-1 slash K. $
+In particular $q^P>1/2$. We may and do take the denominator in lowest terms greater than $n$. If a Laurent polynomial with nonnegative integer coefficients summing to at most $n$ is known by its value at $q$, it is unique among these polynomials by the rational root theorem after clearing negative powers.
+
+#band[At one query, for each $i$, take all sublists of $e_i$ terms of $R_i$ counting repetitions. Among the sums of those powers of $q$ no larger than $b_i$ let $v_i$ be the largest. At any index $j$ of largest ratio to a regular target as on page 192 we have
+$ a_j^*<= v_j<=b_j. $]
+
+In fact the terms of the vertex coefficient on branch $i$ are present in $R_i$ for every active permutation. This follows from page 193 and uniqueness at $q$ applied to the shifted list. At least one such vertex coefficient is at most the average $b_i$. At a largest ratio every such coefficient is at least the target coefficient. This proves the assertion even if the maximizing sublist is spurious.
+
+== Why the available jumps are finite
+Every exponent that can occur in any $R_i$ for this matrix belongs to
+$ T+(T-T)+dots+(T-T) $
+with $r-1$ difference summands. Here addition is Minkowski addition, and zero is available in each difference set. The cardinality is at most $(n 2^(n-1))^(2r-1)$. Hence the number of distinct values $v_i$ available over the entire run at fixed discount is bounded by a constant depending only on the indices.
+
+The actual $b_i$ on a tie need not belong to a fixed finite list of vertex coefficients. Stepping directly to the observed average would lose this argument. The sublist operation makes the bound independent of the defect.
+
+#pagebreak()
+#tag[LOCAL RECOVERY   /   196]
+= Steering the prices to a specified point
+We want a slope supporting $M$ at any specified rational price $z$ in the box $[1,q^(-P)]^r$. Write $z_i=q^(-w_i)$. Keep the integer parts of $w_i$ and replace their fractional parts in increasing order by $j slash (r+1)$ for $j=1,dots,r$, resolving ties by branch index. Write $lambda$ for the resulting prices. Only comparisons with rational powers of $q$ are needed to form the ranks.
+
+The original point is in the closure of this regular region. We have $1<=lambda_i<2$. Put
+$ eta=1 slash (2K(r+1)), quad m=64 H_0 K(r+1). $
+Every price with relative factors in $[1,1+eta]$ compared to $lambda$ has the same slope $a^*$. Indeed all wall ratios have integral exponents and $q^(-1 slash (r+1))>=1+2eta$.
+
+#band[Round upward throughout in the prescribed congruence class on page 194, writing $ceil(x)_i$ for this operation. Start at $c_i=ceil(m lambda_i^2)_i$. Read the scalar and recover $y,b$. Put
+$ x_i=y_i slash (sqrt(m)lambda_i). $
+If $max_i x_i<=1+eta$ return $b$. Otherwise choose a maximizing $j$ and replace just
+$ c_j quad "by" quad ceil(m lambda_j^2 v_j slash e_j)_j. $
+Repeat with the new counts.]
+
+Always $c_i>=m lambda_i^2 a_i^* slash e_i>=m/2$, first by page 191 and then by page 195. At a smallest ratio $b_i<=a_i^*$ by page 192. Hence $min_i x_i>=1$. This proves the stopping rule.
+
+In a step the new count is at most $c_j slash x_j^2+H_0$, strictly less than $c_j$ since $1-1 slash (1+eta)^2>=eta/2$ and $m eta/4>H_0$. Every new count is drawn from the fixed finite list on page 195 after scaling by the fixed target and rounding. Thus there are boundedly many steps. All counts are at most $4m+H_0$. Powers of degree $2(r+1)$ suffice for exact comparisons of these positive quantities.
+
+#pagebreak()
+#tag[GLOBAL RECOVERY   /   197]
+= From local answers to the entire function
+Start with one slope returned at the price vector of ones. Maintain a list of returned slopes and write $M_0$ for their maximum as linear forms. They are actual forms from page 191, so $M_0<=M$.
+
+#band[For each listed $a$ take the polytope in the price box where $a dot z=M_0 (z)$. At each of its vertices use page 196 to obtain a supporting slope of $M$. If this gives a strict increase at a vertex, add the slope and restart. If no increase occurs, stop.]
+
+Indeed each polytope is cut out by at most $2r+n!$ linear inequalities. It has boundedly many vertices at fixed $e$, also if it has lower dimension. Equality at its vertices implies equality everywhere on it by convexity of $M$ and linearity of $M_0$ there. Each restart adds a new slope and there are at most $n!$. This proves the adaptive query count on page 189.
+
+== Decoding the filtration
+At $z_i=q^(-L ell_i slash e_i)$ for clipped precisions, compute $M_0 (z)$. Its Laurent list of powers of $q$, with repetitions, is unique by page 195. This list gives the shifted Smith orders. Apply page 190, including at prices on several walls. A list need only be read from one returned maximizing form.
+
+== A preselected list
+Fix $c_1$ to be the first admissible integer above $4m$. Take all admissible remaining counts from one through $64m+H_0$. To see coverage, for any $lambda$ on page 196 put
+$ d_i=lambda_i^2 a_i^* slash e_i, quad l=c_1 slash d_1. $
+Then $1/2<=d_i<=4$ and $m<=l<=10m$. The list includes $c_i=ceil(l d_i)_i$. For this query use the same smallest and largest ratio comparisons with $l$ in place of $m$. The relative factors lie between one and $sqrt(1+2H_0 slash m)<1+eta$. Thus some returned combination is exactly $a^*$.
+
+Any other returned $b$ is a convex combination of actual slopes, so taking the maximum over the list recovers $M$ on the box. This proves the claimed list length without adaptive choices.
+
+#pagebreak()
+#tag[CHOOSING THE DISCOUNT   /   198]
+= Logarithmic precision for a scalar answer
+The congruences on page 194 distinguish formal sums of radicals. We need a single rational $q$ at which bounded precision separates every possible pair of answers at the same counts. All constants in the next two pages may depend on $e$. Use the count limit $64m+H_0$ of page 197.
+
+Enumerate admissible count vectors, partitions and all possible polynomials of page 193. For each block it suffices to try $n$ or fewer exponents for $A_G$, with repetitions, the specified total multiplicity $sum_(i in G)e_i$, and integer offsets $m_i$ as bounded there. Every exponent to be tried is in $[-r P,r P]$. The number of possibilities is polynomial in $D+1$. Group identical collections of $(G,S_G)$ before comparing them.
+
+#band[For two different collections at the same counts take the product of all signed sums of their combined radical terms, using both signs independently on each term. This is a nonzero Laurent polynomial with integer coefficients.]
+
+Indeed treat the radicals as formal variables first. Changing any sign permutes the factors, so the product uses only even powers. No factor vanishes identically by page 194. After substitution and clearing negative powers by a monomial we have a nonzero polynomial $F$ with
+$ deg F <= B_e P, quad "number of terms"<=s_e $
+for some constants. The number of signs and the number of terms used in building a factor are bounded independently of the defect. This sparsity is important.
+
+== A common grid
+Let $N$ be the number of comparisons. Use more than $s_e N$ equally spaced rational points in the interval on page 195, with spacing at least the reciprocal of a polynomial in $D+2$. Each reduced denominator is greater than $n$ since $q<1$ and $1-q<=2 slash K$.
+
+By page 199, at all but fewer than $s_e$ grid points any one $F$ has magnitude at least the reciprocal of a fixed polynomial in $D+2$. Thus one grid point works for all the comparisons. It can be found using just integer and rational arithmetic before the unknown ring is observed.
+
+#pagebreak()
+#tag[SEPARATION ON THE GRID   /   199]
+= A sparse polynomial cannot be small often
+Let one comparison have $b<=s_e$ distinct powers $0<=h_1<dots<h_b<=B_e P$. Let $x_1<dots<x_b$ be grid points of spacing at least $d$. We use
+$ det(x_i^(h_j)) >= d^(binom(b,2)) x_1^(sum_j h_j-binom(b,2)). $
+
+For a proof, in decreasing column order subtract $x_1^(h_j-h_(j-1))$ times the preceding column. Expand along the first row. Remove $x_i-x_1$ from each remaining row. The new column for $j$ is a sum over $h_(j-1)<=k<h_j$ of the powers $x_i^k$ with positive coefficients $x_1^(h_j-1-k)$. By induction all determinant terms are positive. Retaining $k=h_j-1$ throughout proves the bound, starting from a single entry.
+
+#band[Since all entries are at most one, Cramer's rule gives
+$ max_i abs(F(x_i))>=d^(binom(b,2)) 2^(-b B_e) slash b!. $
+Indeed one integer coefficient has absolute value at least one, and $x_1^P>1/2$.]
+
+This proves the grid claim. At the chosen $q$ the monomial clearing the negative powers has value at most one. Each signed factor in the product on page 198 has size at most $C_e sqrt(D+1)$ by the count and exponent bounds. There are boundedly many factors. Hence the difference between the two proposed answers is at least the reciprocal of a polynomial in $D+2$.
+
+== Precision and computation
+Use absolute error below one quarter of this separation, approximating every listed candidate to the same accuracy. The closest candidate is the right one. The magnitudes too are polynomially bounded. Thus $O_e (log(D+2))$ bits suffice in total per answer. All exact polynomial evaluations on the grid, rational price comparisons after taking powers, and vertex computations use polynomial bit length in $D+1$. Radicals can be approximated by bisection. This proves the precision and classical cost assertions on page 189.
+
+This is polynomial in the numerical defect bound. It need not be polynomial in its bit length, or uniform in the branch indices.
+
+#pagebreak()
+#tag[AN EXACT ALTERNATIVE   /   200]
+= Recovering the blocks from a minimal polynomial
+For exact observations there is a direct decoding method avoiding the list of possible answers. Choose a rational discount in the same interval with denominator larger than $n^2(64m+H_0)$ and congruent to one modulo every $p_G^2$, with denominator prime to these primes. For instance take $q=1-a slash (K a-1)$ for a sufficiently large multiple $a$ of $H_0$. This fraction is reduced.
+
+#band[For this choice the positive scalar $Z$ alone, represented by its minimal polynomial and real root, recovers the partition and the Laurent polynomials on page 193.]
+
+In fact $S_G (q)$ has odd $p_G$ order and zero order at the other subset primes by page 194. Thus the square classes of the summands' radicands are independent. With $b_0$ actual blocks the conjugates of $Z$ are all $2^(b_0)$ signed sums. Their number gives $b_0$. Average the formal series $exp(z X)$ over conjugates $z$. Taking its logarithm gives
+$ sum_G log cosh(sqrt(S_G (q)) X). $
+The coefficient in degree $2j$ is a nonzero rational multiple of $sum_G S_G (q)^j$. Nonvanishing follows since the derivative of $log cosh$ is $tanh$, whose odd coefficients alternate strictly by the equation $y'=1-y^2$, $y(0)=0$.
+
+Read the first $b_0$ such sums by Newton identities and recover the rational roots $S_G (q)$ by the same identities. Their prime orders name the blocks. To recover a Laurent polynomial multiply by $q^(r P)$ to clear negative powers. For a polynomial $F$ of degree at most $h$ at $q=u slash v$, the integer $v^h F(q)$ modulo $v$ gives its top coefficient times $u^h$. That coefficient lies between zero and $v-1$ by the count bound. Subtract it and repeat. The digit rule on page 194 finishes.
+
+This alternative uses exact input. The much smaller precision on page 199 uses a different choice of discount.
+
+#pagebreak()
+#tag[LOWER BOUNDS   /   201]
+= A change visible only on the whole curve
+Assume $r>=2$, every $e_i>=2$ and $e_r>=3$ after reordering. We construct pairs of curve rings to test the resources on page 189. In the lower-bound argument measure orders in $t$ units, so the discount is $Q=q^L$ and $U=1 slash Q>1$.
+
+Choose pairwise distinct positive integers $n_i$ with $n_r>=3+max_(i<r) n_i$. On each branch mark two coefficients of consecutive powers of $u_i$. The first has exponent $p_i$ and order $a_i=p_i slash e_i$ given by
+$ p_i=e_i n_i quad (i<r), quad p_r=e_r n_r+1. $
+Thus the second has order $a_i+1 slash e_i$. Use a matrix $C$ of $r$ rows with these $2r$ columns, the first coefficients listed first.
+
++ For $C_+$ take a rational matrix with every $r$ columns independent.
++ For $C_-$ require just the first $r$ columns dependent and all smaller sets independent. Choose the first $r-1$ freely independent, the next their sum and the others successively outside finitely many proper subspaces.
+
+Embed the rows at the marked coefficients with all other entries zero. Put
+$ A_C=O bold(1)+ "rowspan"_CC C+limits(⊕)_i t^(n_i+1) B_i, quad B_i=CC[[u_i]]. $
+
+#band[Both rings have normalization defect
+$ sum_i e_i (n_i+1) -(n_r+1)-r. $
+At the vector of precisions $ell_i=p_i+1$ their Hilbert values are $n_r+1+r$ and $n_r+r$, respectively.]
+
+Indeed the row products and the rows multiplied by $t$ are in the tail. The rings are finite over $O$, complete and reduced, with common constant residue and the indicated normalization by the conductor inclusion. Modulo the tail the diagonal contributes $n_r+1$ dimensions independently of the rows, by its power-zero column on branch $r$. The same holds at the stated precisions, where only the first marked coefficients survive. This proves the assertions.
+
+#pagebreak()
+#tag[THE CHANGED MINORS   /   202]
+= A special role for the last branch
+The power-zero column of branch $r$ is unmarked. Its tail generator is redundant, by using $t^(n_r+1) bold(1)$ and the other tails. Remove it. First omit the diagonal row as well. On a column set $F$ avoiding this zero column, let $J$ be the marked part. The order of the least minor is
+$ sum_(a in J) h_a + abs(J)-"rank" C_J
+ + sum_((i,j) in F without J) (n_i+1+j slash e_i), $
+where $h_a$ is the marked order on page 201. Indeed the marked columns after factoring are the matrix $C$ stacked over $t I$. The other columns have only their tails.
+
+#band[Restore the diagonal row. The only changed column sets contain the power-zero column of branch $r$, all first marked columns and no second marked columns. On these sets the order for $C_-$ exceeds the other by one.]
+
+When the zero column of branch $r$ occurs, expand at this column, which uses the diagonal. The claim follows from the rank formula. Without that column, if there is a power-zero column from another branch, using the diagonal is strictly cheaper. It permits deleting such a column of positive marked order. The remaining marked rank is then the same for both rings because a first marked column was deleted. The cheapest deletion is unique, removing the largest $n_i$ present among the zero columns. Hence its leading term cannot cancel in expansion along the diagonal. If no zero column occurs, a first marked column is already missing. This proves the claim.
+
+== A necessary condition on the prices
+At prices $y_i=U^(w_i)$ the Smith sum $M_+$ is at least $M_-$ by the partial sums of ordered Smith orders and convexity, with the same conclusion on any union of branches. For a strict difference, a minimizing set for some priced determinantal order must be a changed set and cannot tie an unchanged one. Replace any first marked column by any second. The displayed formula with the forced diagonal gives
+$ a_i-w_i < a_j+1 slash e_j-w_j quad "for all" i,j. $
+In particular all unpriced Smith lists on whole branch unions coincide, since these inequalities fail there.
+
+#pagebreak()
+#tag[ONE READING   /   203]
+= Where can the two answers differ?
+To distinguish the pair on page 201 one must retain every branch. At the minimizing prices for $C_-$ the Smith sums must differ, by testing those prices on $C_+$. The inequalities on page 202 therefore imply
+$ abs(w_i-w_1-(n_i-n_1))<2, quad y_r>max_(i<r)y_i. $
+The power-zero column on branch $r$ pivots first. After using that unit the other power columns have exactly the form at the top of page 202.
+
+For $i<r$ every power on branch $i$ then costs between $n_i$ and $n_i+2$ before pricing. This follows also for each prefix from the rank formula. On branch $r$ the same holds for the nonconstant powers, with the constant power contributing one to the slope. These bounds hold for all incident slopes and their supporting combination $b$ on page 191. Put
+$ f(z)=log_U ((1+(e_r-1)U^(-z)) slash e_r). $
+Then $-1<=f'(z)<=0$, $f(0)=0$, and
+$ -n_i-2<=log_U (b_i slash e_i)<=-n_i quad (i<r), $
+$ f(n_r)-2<=log_U (b_r slash e_r)<=f(n_r). $
+
+#band[Since $c_i=(b_i slash e_i)y_i^2$, a distinguishing query must satisfy
+$ abs(log_U (c_i slash c_1)-(n_i-n_1))<6 quad (1<i<r), $
+$ abs(log_U (c_r slash c_1)-(2 n_r-n_1+f(n_r)))<6. $]
+
+These inequalities are uniform in the discount. The last center is increasing in $n_r$ with derivative at least one. In particular, when $n_r-n_1>=6$ the unrepeated reading cannot tell the curves apart, even as a function of the discount. Every positive repetition also preserves the two-site Smith list. On the action, the counts enter the reciprocal charges, allowing the observer to change the optimal prices and recover the missing Hilbert value.
+
+#pagebreak()
+#tag[SHARPNESS   /   204]
+= Copies, adaptivity and bits
+Use a large integer $N$ proportional to $D$ with $n(3N+1)<=D$. Take $n_1=N$ throughout. In the list construction choose different multiples of thirteen for $n_2,dots,n_(r-1)$ in $[N+1,2N-4]$ and another multiple of thirteen for $n_r$ in $[2N,3N]$. There are at least a fixed positive constant times $N^(r-1)$ such choices.
+
+#band[One preselected query distinguishes at most one of these pairs. Therefore the minimum list length is of order $D^(r-1)$ for the branch indices on page 201.]
+
+Indeed the discount in that query fixes $U$. Each window on page 203 then allows at most one of the chosen multiples. This applies independently to each query even for different discounts, unlimited repetitions and exact answers. The two rings in a pair have the same defect. Across pairs the common input is the upper bound $D$.
+
+== A linear copy requirement
+For $r>=3$ instead put $n_2=N+8$, $n_r=2N$ and use any remaining distinct intermediate integers with the required gaps. A distinguishing query satisfies
+$ 1<c_2 slash c_1<U^14, quad c_r slash c_1>U^(N-6). $
+Thus $U^14>1+1 slash c_1$ by integrality. Raise this inequality to $floor((N-6) slash 14)$ and use Bernoulli's inequality. We get $c_r>floor((N-6) slash 14)$, independent of the discount. Any successful adaptive procedure must eventually ask a question distinguishing these two inputs. Together with page 196 this proves the sharp copy bound. #h(1fr) □
+
+== A bound for finite transcripts
+Whenever $n>=2$, the rings $O bold(1)+t^j B$ for $1<=j<=floor(D slash (n-1))$ have different Hilbert functions since their defects are $(n-1)j$. A deterministic procedure using binary replies therefore needs at least the base-two logarithm of this number of bits in the worst case. In particular the total number of answer bits on pages 189–199 is optimal in order for fixed indices. This counts bits communicated by the scalar oracle, independently of the classical cost of the decoder.
+
+#pagebreak()
+#tag[A COMPUTED EXAMPLE   /   205]
+= Identical Smith lists on every union
+Use indices $(2,2,3)$ and $(n_1,n_2,n_3)=(1,2,5)$ on page 201. The first marked powers are $2,4,16$ in their respective branch variables. Use the six columns $(1,j,j^2)^T$ for $1<=j<=6$ in $C_+$. Replace the third by the sum of the first two for $C_-$. This makes just the first triple dependent. Indeed no secant through two of the last three points passes through the midpoint of the first two, by substituting their coordinates.
+
+#band[Both rings have defect nineteen. Every union of branches has the same unpriced Smith list in the two examples. But
+$ H_+ (3,5,17)=9, quad H_- (3,5,17)=8. $]
+
+The two-site data stay equal even after arbitrary positive repetitions. In the three-site experiment we used only positive counts. The reconstruction on page 197 found fifteen active forms in each case. The tests checked the recovered function directly by truncating the generating rows at the displayed vector and at 288 other vectors per ring.
+
+== What is passed to the decoder
+The implementation #raw("invariants/lab/adaptive_filtration.py") uses the exact alternative on page 200. The input for each answer is the minimal polynomial of the scalar. The positive scalar is its largest real root. Neither the decomposition into radicals nor the minimizing prices are supplied. The verifier #raw("check_adaptive_filtration.py") constructs the polynomials by solving the forward problem independently. It checks the active forms and the supporting combination by exact rational arithmetic and signs of sums of at most three square roots. In four branches it also checks a family with just one maximum term beyond a linear form.
+
+For a separate two-branch test take the two indices equal to two. Interchange the branches in the lattice with rows
+$ (1,1), quad (u_1^3,u_2^2), quad (0,u_2^3), quad (u_1^4,0). $
+Rounding the answers to 32 fractional bits gives $H(3,4)=4$ before the exchange and three afterwards. The implementation rejects ambiguous replies among 1,077 candidate descriptions for these indices and defect bound. This experiment uses a particular discount. The general precision guarantee uses the existence argument and grid on pages 198–199.
+
+#pagebreak()
+#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   206]
 = Topics and dependencies <routes>
 Begin with the integral action, then choose an observation. Direct determinant calculations use no placement assumption. The first column links to the start of each topic.
 
@@ -3530,7 +3846,8 @@ Begin with the integral action, then choose an observation. Direct determinant c
  [#link(<reciprocal>)[134–144]], [Reciprocal directions], [All stationary orders of a weighted $D_n$ family.],
  [#link(<signed>)[145–159]], [Signed tropicalization], [Generators, sparse probes and duality on small projections.],
  [#link(<recognition>)[160–173]], [Gradient orders], [One stationary reading and the signed inverse problem.],
- [#link(<ordinary>)[174–188]], [The marked inverse], [Affine configurations, height precision and sharpness.])
+ [#link(<ordinary>)[174–188]], [The marked inverse], [Affine configurations, height precision and sharpness.],
+ [#link(<branches>)[189–205]], [Whole branches], [Adaptive queries, tie resolution and precision.])
 
 #band[*Two ways to continue.* For the real inverse problem follow pages 30–53, then pages 145–151 and 174–188. For deformation invariants follow pages 18–26, then pages 54–93. The statistical examples are applications of these constructions.]
 

@@ -30,7 +30,9 @@ The external starting points are [Arithmetic tensor geometry](https://github.com
 
 The [three-sheet example](foundation/evaluation.pdf#page=9) separates the first two rows. The roots $(0,t,2t)$ and $(0,t,3t)$ have identical scalar tables and nonisomorphic orders. The same extra row distinguishes them.
 
-**What does the tensor contribute?** With unrestricted labelled projections the scalar information is already classical. A difference appears when a measurement must preserve entire branches. Repeating a column preserves all nonzero Smith factors. Repeating its input and output at separate sites changes the action reading. With branch indices and grouping given, [whole-branch measurements](invariants/branch-filtrations.pdf) can recover the multibranch Hilbert function. This is a distinction between observation rules. The proofs also give determinant algorithms.
+**What does the tensor contribute?** With unrestricted labelled projections the scalar information is already classical. A difference appears when a measurement must preserve entire branches. Repeating a column preserves all nonzero Smith factors. Repeating its input and output at separate sites changes the action reading. In a [three-branch example](foundation/evaluation.pdf#page=205) even the Smith lists on every branch union agree, yet the Hilbert values at $(3,5,17)$ are 9 and 8.
+
+The [whole-branch theorem](foundation/evaluation.pdf#page=189) recovers the entire multibranch Hilbert function. For fixed labelled branch indices and a supplied normalization defect bound $D$, a bounded number of adaptive scalar readings suffices at one chosen discount, with $O(\log(D+2))$ bits per answer. With $r$ indices all at least two and one at least three, a list fixed before seeing any answers can require order $D^{r-1}$ readings. [Proof and computation guide](foundation/README.md#12-whole-branches).
 
 ## The inverse from small projections
 
