@@ -29,7 +29,7 @@ Four is sharp for the labelled indices with these marking conventions. Without a
 
 *The global inverse, pages 28–40.* For pencils, prescribing all feasible critical locations determines the normalized slopes and group masses. A second inverse uses their likelihood gaps. The valuations of the gaps recover the evaluation hierarchy through a contact tree.
 
-*Sharp size bounds, pages 63–73.* Five variances suffice for all three four-value classes with moving centers. Pages 74–89 cover all simple types. Pages 90–95 give the sharp uniform count through Milnor number eight.
+*Sharp size bounds, pages 63–73.* Five variances suffice for all three four-value classes with moving centers. Pages 74–89 cover all simple types. Pages 90–101 give the sharp uniform count through Milnor number nine, including a continuous family of quartics.
 
 == What changes with parity?
 For odd $p$, the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9 respectively. Both tests detect rectangles in a sign cube. Their counts recover the distances that control inertia.
@@ -1788,4 +1788,121 @@ The $A$ and $D$ entries at each length cover the corresponding lower series by a
 
 Together with the center certificates this proves both large upper bounds and completes the uniform size theorem. #h(1fr) □
 
-The uniform size table here stops at eight. At length nine an isolated binary quartic can have four distinct tangent lines. Their projective configuration already has a continuous parameter, so a finite list of normal forms of the kind used on pages 89 and 95 can no longer give an exhaustion.
+The next case requires another argument. At length nine an isolated binary quartic can have four distinct tangent lines. Their projective configuration already has a continuous parameter, so a finite list of normal forms of the kind used on pages 89 and 95 can no longer give an exhaustion.
+
+#pagebreak()
+#tag[96   /   THE FIRST CONTINUOUS FAMILY]
+= Nine variances still suffice
+Length nine introduces a real modulus. The new central forms are the homogeneous binary quartics with four distinct complex projective roots, called $X_9$. We give a rational one-parameter path of positive samples in a single model covering their entire real classification. The same model will realize the isolated types required at length nine.
+
+#band[*Uniform theorem at nine.* In the sense of page 90, $N(9)=9$. Take the following nine rows $(1,a_i,b_i)$, specified by $(1000 a_i,1000 b_i)$,
+$ (827,0), (-346,0), (-526,plus.minus 747), (310,plus.minus 249),  (302,0), (-214,plus.minus 299). $
+Each paired sign lists the positive entry first. This one linear space realizes all the germs in the theorem with all their analytic unfoldings.]
+
+== Why quartics enter at this length
+In addition to $A_9,D_9$ consider a corank-two germ with nonzero cubic. A double line is treated on page 94. For a triple line after the three exceptional tests fail, use weights $(2,1)$ on $(x,y)$. The function then has weight at least six, since $y^4,x y^3,y^5$ are absent and the cubic is $x^3$. Of the sixteen monomials through weight six, the two gradient equations can eliminate at most four and two respectively. This gives length at least ten.
+
+If the cubic vanishes and the quartic has a multiple projective root, the two leading cubic derivatives have a common factor. Their multiples through degree five give at most eleven independent relations among twenty-one monomials. Indeed there are twelve proposed columns, and cancellation at degree five by quadratic multipliers follows by dividing out a common factor and homogenizing the resulting relation to degree five. If either derivative vanishes the same bound is immediate.
+
+For four distinct roots the cubic derivatives form a regular sequence. Their quotient has Hilbert function $(1,2,3,2,1)$ by the complete intersection formula. Higher terms can be removed by the argument on page 83 since the quotient has nothing above degree four. Thus an entire continuous family must be included at this length.
+
+#pagebreak()
+#tag[97   /   ALL REAL QUARTIC CLASSES]
+= Three real charts for a binary quartic
+For a real homogeneous quartic with simple complex projective roots, it suffices to realize the following forms, with $z$ varying over the indicated intervals. These are covering charts. We need no uniqueness statement about representatives.
+#table(columns: (25%, 51%, 24%), stroke: none, inset: 6pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Real lines], [Form], [Parameter],
+ [None], [$plus.minus(x^4+2z x^2 y^2+y^4)$], [$z>1$],
+ [Two], [$x^4+2z x^2 y^2-y^4$], [all real $z$],
+ [Four], [$-(x^4+2z x^2 y^2+y^4)$], [$z< -1$])
+
+For no real lines, factor up to sign into two positive definite quadratics. Make the first Euclidean and diagonalize the second. Rescale the variables to balance the outer coefficients. The mixed coefficient has the asserted strict bound by the arithmetic–geometric mean inequality, since equality would give a square. For two real lines do the same with a definite and an indefinite quadratic. Order the coordinates with the positive fourth coefficient first.
+
+For four real lines, any four points of the real projective line can be placed at $-a,-1,1,a$ for some $a>1$. The ordered cross ratio in the convention using the two outer gaps divided by the two two-step gaps is $((a-1)/(a+1))^2$, ranging over $(0,1)$. Thus after balancing, the quartic is a signed multiple of $x^4+2z x^2 y^2+y^4$ with $z< -1$. If the outer coefficient is positive use $(x+y,x-y)$ instead. The outer coefficient changes sign and $z$ goes to $(3-z)/(1+z)< -1$. In all cases a common positive scalar is absorbed by scaling both variables.
+
+== The inverse we will use
+A path of even quartics $A x^4+B x^2 y^2+C y^4$ can therefore cover every real class. For $A C>0$ use $z="sign"(A)B/(2sqrt(A C))$. For $A>0>C$ use $z=B/(2sqrt(-A C))$. The next pages construct such a path with sample derivatives spanning the entire quotient.
+
+[J] Böhm, Marais and Steenpaß, #link("https://arxiv.org/pdf/1512.09028#page=21")[*The classification of real singularities using Singular*, Part III], for the classical real $X_9$ normal-form problem.
+
+#pagebreak()
+#tag[98   /   A PATH OF POSITIVE DATA]
+= A six-by-six linear system
+In the model on page 96 take the central variances $d_i=1+u a_i$. Use the interval
+$ I=[-1/2, 2/25]. $
+By reflection the nine nodes group into three singletons and three pairs. For this calculation index the six groups with the singletons first. Use mass $gamma_i=1/9$ at a singleton and $2/9$ at a pair. Let $M$ denote the corresponding average. Define
+$ X_i=a_i/d_i-M(a/d), quad Z_i=(b_i/d_i)^2. $
+Thus the normalized shape directions at a pair are $(X_i,plus.minus sqrt(Z_i))$. Select the signed group masses $lambda_i$ from the six equations below, with $L$ denoting summation against them.
+#band[$ L(1)=1, quad L(X)=L(X^2)=L(Z)=0,  3 L(X^3)=-M(X^3), quad 3 L(X Z)=-M(X Z). $]
+Use group weights $W_i=(gamma_i+lambda_i)/2$, divided equally within each pair. The original observed entry is the individual weight times $9 d_i$. This prescription is rational in $u$ and strictly positive throughout $I$ by page 99.
+
+By page 64 the profile has no terms of degrees one through three. The remaining odd powers of the second variable vanish by reflection. With $H=M+2L$, $s=M(X^2)$ and $t=M(Z)$ the quartic coefficients are
+$ A=H(X^4)/4-s^2/8, quad C=H(Z^2)/4-t^2/8,  B=3H(X^2 Z)/2-s t/4. $
+
+== Two expressions needed for unfolding control
+Form the second divided difference $P$ of the three values $Z_i$ on their corresponding $X_i$ at the paired nodes. These $X_i$ are distinct. Differentiate in $u$ and set
+$ T=2 A C B'-B(A C)', quad J=6C-B P. $
+The first measures motion of the normalized quartic parameter. The second tests whether the odd sample variations span all odd classes. Both must be controlled on open intervals rather than at a finite menu of target quartics.
+
+#pagebreak()
+#tag[99   /   A CONTINUOUS CERTIFICATE]
+= Exact signs on the whole path
+The following univariate polynomial checks are implemented in #text(font: "DejaVu Sans Mono", size: 9pt)[quartic_family.py]. The model is positive, the matrix on page 98 is invertible, all six $W_i>0$, $T>0$ and $J<0$ on $I$. At the left endpoint $A,B,C>0$ and $B^2<4A C$. There are exactly three simple zeros in total of $A$ and $C$ in $I$.
+#table(columns: (20%, 24%, 33%, 23%), stroke: none, inset: 6pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Name], [Vanishes], [Isolating interval], [Sign of $B$],
+ [$alpha$], [$C$], [$(-0.49,-0.48)$], [positive],
+ [$beta$], [$A$], [$(-0.20,-0.19)$], [negative],
+ [$gamma$], [$C$], [$(0.07,0.08)$], [positive])
+
+== A direct way to repeat the checks
+Compute in $QQ(u)$. The reduced numerator degrees of $A,B,C,T,J$ are $16,12,14,43,14$. For each rational interval $[a,b]$ and each polynomial $f$ of degree $k$ under test, count variations of nonzero coefficients of
+$ (1+v)^k f((a+b v)/(1+v)). $
+The endpoints are checked separately. Zero or one variation gives the exact number of interior roots by Descartes' rule. Otherwise bisect. The script checks all relevant numerators and denominators, including the mass conditions. In particular it proves the signs of $B$ throughout the three isolating intervals.
+
+#band[*Coverage.* On the first interval, up to $alpha$, the positive definite parameter increases from below one to $+infinity$. Between $alpha$ and $beta$ the two-real-line parameter decreases from $+infinity$ to $-infinity$. Between $beta$ and $gamma$, both outer coefficients are negative and the signed parameter decreases from $+infinity$ to $-infinity$.]
+
+Indeed the derivative of $B/(2sqrt(abs(A C)))$ is $"sign"(A C)T/(4abs(A C)^(3/2))$. The stated limits follow from the signs at the crossings. Take only the ranges in the table on page 97. No singular quartic is needed for the coverage.
+
+#pagebreak()
+#tag[100   /   THE MISSING QUARTIC CLASS]
+= Why the path unfolds every member
+Fix a selected nonsingular quartic $Q$. Work in the critical algebra of the profile. It has the Hilbert function on page 96 and its fifth maximal-ideal power vanishes. Its associated graded algebra is the quotient by $Q_x,Q_y$, since the leading derivatives form a regular sequence. Reflection $y mapsto -y$ splits the quotient into even and odd parts.
+
+== Even functions
+Through degree three the six even reciprocal columns correspond, up to fixed factors and signs, to the six rows on page 98. They span the six monomials $1,x,x^2,y^2,x^3,x y^2$ before imposing the gradient. Dividing by $S_w$ preserves this statement since it is an even unit. Modulo the gradient, the even part through degree three has dimension five, with one cubic relation.
+
+The fourth graded piece is one-dimensional and even. In that degree the even relations are exactly $x Q_x$ and $y Q_y$. The velocity $Q'$ is independent of them because
+$ det mat(4A,2B,0;0,2B,4C;A',B',C')=-8T != 0. $
+Differentiating the actual path of profiles gives this class, as all lower terms vanish identically on the path. Variation of the state chart contributes gradient terms, and variation of the normalization contributes a constant. Thus the last even class comes from sample directions modulo constants.
+
+== Odd functions
+The three antisymmetric pair differences, after removing the common unit and nonzero scalar factors, give the terms
+$ y-2X_i x y+3X_i^2 x^2 y+Z_i y^3. $
+In degree three the relation $2B x^2 y+4C y^3=0$ leaves a last coefficient $3X_i^2-B Z_i/(2C)$. Its second divided difference on the three paired first coordinates is $J/(2C)$, nonzero throughout the chosen range. This proves independence in the three-dimensional odd part. There are no odd classes left in degree four.
+
+All nine classes are thus supplied by samples and the constant term. The analytic flow on page 21 proves the claim for arbitrary unfoldings of every covered $X_9$ germ. Both the continuum of values and the rank condition are essential to this conclusion.
+
+#pagebreak()
+#tag[101   /   CLOSING THE NINTH CASE]
+= The remaining isolated forms
+The same model on page 96 has the following additional certified positive centers. The signs for $A_9$ specify the transverse square and then the tenth power. In the last row the ninth entry is still present, although only eight dimensions are required in the quotient.
+
+#table(columns: (18%, 29%, 29%, 24%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Type], [$u$], [$v$], [Joint rank],
+ [$A_9^(- -)$], [−0.30145677], [−0.33878996], [9 in one variable],
+ [$A_9^(+ -)$], [0.09770397], [−0.37177476], [9 in one variable],
+ [$A_9^(- +)$], [0.00538867], [−0.06922337], [9 in one variable],
+ [$A_9^(+ +)$], [0.34900001], [0.30956861], [9 in one variable],
+ [$D_9^-$], [−0.30357979], [−0.33562867], [36 to degree 7],
+ [$D_9^+$], [−0.20506901], [0.28954876], [36 to degree 7],
+ [$E_8$], [−0.25018601], [−0.47538131], [15 to degree 4])
+
+Use the same equations as pages 86–88 and 94 with $n=9$. For $E_8$ fix the last free $eta$ to $2/25$ so the system remains square. The additional seven contractions in #text(font: "DejaVu Sans Mono", size: 9pt)[exceptional_centers.py] have derivative norm below $10^(-20)$ and displacement below $10^(-66)$ on boxes of radius $10^(-36)$. Sign and rank tests are again over the entire boxes. Rounded centers alone need not give exact degeneracies.
+
+The lower $A,D,E$ types are included by the deformations on page 95. Pages 96–100 give all nonsingular quartics. The sample lower bound applies in particular to $D_9$. This proves $N(9)=9$. #h(1fr) □
+
+== Reconstructing an example
+Choose the chart and parameter on page 97. The command #raw("python3 -B invariants/lab/quartic_family.py four -4") selects the quartic $-(x^4-8 x^2 y^2+y^4)$. The program first verifies the path and then isolates the required center by rational bisection. At each comparison the sign is known before squaring. It prints the bracket and outward intervals for the nine center variances and the corresponding original sample entries.

@@ -1,16 +1,24 @@
 """Build the main paper and the statistics chapter with Typst and check pagination."""
+import os
 from pathlib import Path
 
 import pymupdf
 import typst
 
 ROOT = Path(__file__).resolve().parent
-PAPERS = {"foundation/evaluation": 53, "applications/statistics/indices": 95}
+PAPERS = {"foundation/evaluation": 53, "applications/statistics/indices": 101}
+
+
+# Both drafts carry this release date. Pin the metadata to make rebuilds
+# byte-reproducible under the same compiler and fonts.
+RELEASE_EPOCH = 1797811200  # 2026-12-21 UTC
 
 
 def build(stem, pages):
     src = ROOT / (stem + ".typ")
-    data, warnings = typst.compile_with_warnings(str(src))
+    data, warnings = typst.compile_with_warnings(
+        str(src), timestamp=int(os.environ.get("SOURCE_DATE_EPOCH", RELEASE_EPOCH))
+    )
     if warnings:
         raise ValueError(warnings)
     with pymupdf.open(stream=data, filetype="pdf") as doc:
@@ -21,7 +29,13 @@ def build(stem, pages):
                 level == 1 and number == i for level, _, number in doc.get_toc()
             ):
                 raise ValueError(f"Check layout in {stem}, page {i}")
-    src.with_suffix(".pdf").write_bytes(data)
+        for page in doc:
+            for box in page.get_text("blocks"):
+                if box[0] < 40 or box[2] > 557:
+                    raise ValueError(f"Check horizontal overflow in {stem}, page {page.number+1}")
+    pdf = src.with_suffix(".pdf")
+    if not pdf.exists() or data != pdf.read_bytes():
+        pdf.write_bytes(data)
     print(f"Built {stem}.pdf ({pages} pages)")
 
 

@@ -1,7 +1,7 @@
 """Certify rational covariance models at algebraic centers by a box contraction.
 
 Use --samples to print certified intervals for the center and observed
-diagonal entries. A7 signs give the transverse and residual signs in order.
+diagonal entries. A7 and A9 signs give the transverse and residual signs in order.
 The displayed seeds need no accuracy guarantee. A few rational Newton updates
 choose the center of a box. Every final assertion uses outward integer interval
 bounds, including the derivative of the equations and the unfolding test.
@@ -44,6 +44,18 @@ SEEDS8 = {
     "D8+": ("0.3595955733081922", "0.051695238172332486", "-0.838181594460094", "0.031167902712378084", "0.29320020222473936"),
     "A8-": ("0.3168599415851334", "0.4509426351146204", "-0.4551053648445319", "-0.04683629037838169", "0.6496014025659389", "-2.841590546180345e-05"),
     "A8+": ("0.07565618082342246", "0.14634720011774302", "-0.19217380678497326", "0.05668139136286081", "0.23839491559735865", "0.10836647348152871"),
+}
+
+
+SHAPE9 = [(827, 0), (-346, 0), (-526, 747), (-526, -747), (310, 249), (310, -249), (302, 0), (-214, 299), (-214, -299)]
+SEEDS9 = {
+    "E8-nine": ("-0.2501860196467663", "-0.47538132682797013", "-1.4679155360915492", "0.8490416470646381", "0.6179929016911505", "0.08"),
+    "D9-": ("-0.3035797887134821", "-0.3356286661515364", "0.21608711212368756", "0.570705191700588", "0.3590047820733003", "0.1964413349054862"),
+    "D9+": ("-0.20506901218425766", "0.2895487644782045", "0.12149900420426474", "0.49450414967052264", "0.2693619975485948", "0.4168680229460386"),
+    "A9--": ("-0.3014567676034255", "-0.33878996151282365", "0.2257963426572525", "0.5688273145641238", "0.3615038900848181", "0.19681474737715374", "-1.442898922885081e-05"),
+    "A9+-": ("0.09770397492151273", "-0.3717747625751085", "0.8271977853337587", "0.3070189839193049", "0.5591177812614159", "0.22652947438673993", "0.0007183991396218886"),
+    "A9-+": ("0.005388672021404233", "-0.06922337249796091", "0.5110857774714298", "0.40937270451996904", "0.41239266393462065", "0.350500252331901", "-0.0016236410521689288"),
+    "A9++": ("-0.45832814926275256", "0.28648724168036055", "0.237675287301228", "0.728537780774438", "0.1836988014122272", "0.31691122614762113", "0.012314361907911688"),
 }
 
 
@@ -131,6 +143,8 @@ def round_to(z, digits):
 def rational_data(case):
     if case in START:
         return [(Q(a), Q(b)) for a, b in SIX], list(map(Q, START[case]))
+    if case in SEEDS9:
+        return [(Q(a, 1000), Q(b, 1000)) for a, b in SHAPE9], list(map(Q, SEEDS9[case]))
     if case in SEEDS7 or case in SEEDS8:
         shape, seeds = (SHAPE7, SEEDS7) if case in SEEDS7 else (SHAPE8, SEEDS8)
         return [(Q(a, 8), Q(b, 8)) for a, b in shape], list(map(Q, seeds[case]))
@@ -297,6 +311,10 @@ def certificate(case, shape, seed):
             equations, signs = terms[:-1], [terms[-1], rho]
         else:
             equations, signs = invariants(case, data)
+            if case == "E8-nine":
+                # Only eight columns are needed here. Fix the final free coefficient.
+                equations.append(Dual(Box.bound(p[-1]-radius, p[-1]+radius),
+                                      [0]*(n-1)+[1])-Q(2, 25))
         assert len(equations) == n
         return [e.value for e in equations], [e.gradient for e in equations], signs, data
 
@@ -315,13 +333,16 @@ def certificate(case, shape, seed):
     contraction = max(sum(absolute(a-int(i == j)) for j, a in enumerate(row))
                       for i, row in enumerate(matmul(inv, deriv)))
     assert error+radius*contraction < radius
-    assert contraction < Q(1, 10**22) and error < Q(1, 10**70)
+    if case in SEEDS9:
+        assert contraction < Q(1, 10**20) and error < Q(1, 10**66)
+    else:
+        assert contraction < Q(1, 10**22) and error < Q(1, 10**70)
     if case in START or case.endswith("-near"):
         assert contraction < Q(1, 10**26) and error < Q(1, 10**61)
         assert all((l.value+Q(1, len(shape))-Q(1, 100)).sign() > 0 for l in data[-1])
     assert all((l.value+Q(1, len(shape))).sign() > 0 for l in data[-1])
     leading, final = [a.value.sign() for a in signs]
-    if case.startswith("A7"):
+    if case.startswith(("A7", "A9")):
         assert final == (1 if case[2] == "+" else -1)
         assert leading == (1 if case[3] == "+" else -1)
     elif case.endswith(("+", "-")):
@@ -414,7 +435,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not __debug__:
         raise SystemExit("Verification requires Python assertions.")
-    for case in args.cases or [*START, "E7-near", "E8-near", *SEEDS7, *SEEDS8]:
+    for case in args.cases or [*START, "E7-near", "E8-near", *SEEDS7, *SEEDS8, *SEEDS9]:
         model, initial = rational_data(case)
         point, norm, error = certificate(case, model, initial)
         print(case, "certified positive center, contraction and full unfolding rank",

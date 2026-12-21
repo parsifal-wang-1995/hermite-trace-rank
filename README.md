@@ -34,13 +34,15 @@ The [same-height example](applications/statistics/indices.pdf#page=47) explains 
 
 ## How many variances are needed?
 
-For a [fixed rational model covering all two-variable germs up to a bound](applications/statistics/indices.pdf#page=90), the sharp initial counts are
+For a [fixed rational model covering all two-variable germs up to a bound](applications/statistics/indices.pdf#page=90), the sharp initial counts including [the first continuous family](applications/statistics/indices.pdf#page=96) are
 
-| Complex Milnor number bound | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Minimum diagonal entries | 4 | 4 | 5 | 5 | 6 | 6 | 7 | 8 |
+| Complex Milnor number bound | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Minimum diagonal entries | 4 | 4 | 5 | 5 | 6 | 6 | 7 | 8 | 9 |
 
 Each column uses one three-dimensional linear diagonal covariance model for all real analytic germs under that bound, including arbitrary analytic unfoldings. The positive center and sample may vary. Realization preserves parameters up to an additive parameter function and an extra positive scale square. See the [six-entry model](applications/statistics/indices.pdf#page=82) and the [seven- and eight-entry models](applications/statistics/indices.pdf#page=93). The proofs include [computer-assisted interval certificates](invariants/lab/exceptional_centers.py). The [sample enclosures](invariants/checks/ade-centers.txt) are reproducible with `python3 -B invariants/lab/exceptional_centers.py --samples`.
+
+The [nine-entry model](applications/statistics/indices.pdf#page=96) includes every real binary quartic with four distinct complex projective roots. [A rational path of positive samples](applications/statistics/indices.pdf#page=98) controls the real modulus. Its proof uses polynomial sign checks over the entire interval. For the form $-(x^4-8x^2y^2+y^4)$ run `python3 -B invariants/lab/quartic_family.py four -4` to obtain a certified center bracket and all nine sample enclosures.
 
 For **arbitrary analytic unfoldings**, the [optimal size theorem](applications/statistics/indices.pdf#page=74) gives a single rational model of $m$ variances for both real forms $xy^2\pm x^{m-1}$ of $D_m$ for every $m\ge 6$. Its construction uses the pencil inverse. The [one-variable result](applications/statistics/indices.pdf#page=81) gives the same optimal count for $A_m$ when $m\ge4$. The minimum here concerns unfolding control. The choice of center can depend on the form.
 
@@ -101,6 +103,7 @@ python3 -B invariants/lab/d_models.py
 python3 -B invariants/lab/small_universal.py
 python3 -B invariants/lab/exceptional_models.py
 python3 -B invariants/lab/exceptional_centers.py
+python3 -B invariants/lab/quartic_family.py
 python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
 python3 -B invariants/lab/quartic_design.py
