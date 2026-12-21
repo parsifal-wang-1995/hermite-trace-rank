@@ -140,6 +140,7 @@ python3 -B invariants/lab/four_readings.py
 python3 -B invariants/lab/newton_bifurcation.py
 python3 -B invariants/lab/fixed_pencil.py
 python3 -B invariants/lab/pencil_divisors.py --eliminate
+python3 -B invariants/lab/jet_contacts.py
 python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
 python3 -B invariants/lab/quartic_design.py

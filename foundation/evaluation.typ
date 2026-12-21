@@ -38,7 +38,8 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
  [#link(<pham>)[68–72]], [Pham singularities], [All four multiplicities from a product of roots of unity.],
  [#link(<four>)[73–79]], [The Milnor algebra], [Four full readings on a generic line from the abstract special algebra.],
  [#link(<newton>)[80–83]], [Newton diagrams], [Symbolic ranks and a closed homogeneous formula.],
- [#link(<sampling>)[84–86]], [Measurement], [A positive scale with error tolerance and a criterion for smaller parameter spaces.])
+ [#link(<sampling>)[84–86]], [Measurement], [A positive scale and smaller parameter spaces.],
+ [#link(<jets>)[87–93]], [Higher jets], [Colength, discriminants and real contact bounds.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
@@ -1601,3 +1602,133 @@ At corank one reduce locally to a single state coordinate by eliminating the non
 At the fold retain the derivative in its null direction and the values on the distinct points of a proposed relation. These are independent using the fold algebra of length two and at most $l$ further values, since $l+2<=2l$. A relation remaining nonzero as a linear form after the two labels merge cannot vanish on the whole component. Only their pair difference becomes the zero form.
 
 Off the caustic, take any two distinct relations as projective weight vectors. Their differentials are independent by surjectivity onto the values on the union of their supports, of size at most $2l$. A single relation is transverse for the same reason. This proves the assertion about reduced pullbacks and finishes the criterion. #h(1fr) □
+
+#pagebreak()
+#tag[STATIONARY JETS   /   87]
+= Colength and a truncated de Rham complex <jets>
+Return to the complete intersection $A=S slash I$ on the split disk on page 40, with $k>=1$ state variables. Write $D=delta(A)$ and $P_m$ for the order of values with state derivatives of orders one through $m$ zero on the scheme. For $0<=j<=min(k,m)$ take
+$ C_m^j=(S slash I^(m+1-j)) ⊗_O Λ^j O^k, $
+with the relative exterior derivative in the state variables. The differential is well-defined since differentiation reduces the power of $I$ by at most one.
+
+#band[*Colength formula.* The zeroth cohomology is $P_m$, higher cohomology has finite length, and
+$ delta(P_m)=(2m+1)D-sum_(j>=1)(-1)^(j-1) ℓ H^j(C_m). $]
+
+*Proof.* Evaluate Taylor coefficients on the sheets as on page 41, including the form components. This embeds $C_m$ in the direct sum of ordinary polynomial de Rham complexes at the individual points, truncated at total degree $m$ counting each differential as degree one. The target contracts to the constants by the radial homotopy in each positive total degree. The inclusion is generically an isomorphism. A closed element in degree zero has precisely the indicated stationary Taylor data. This proves the cohomology assertions.
+
+Let $T_l$ denote the Taylor lattice through degree $l$. In homogeneous Taylor degree $i$ the corresponding increment of its colength is
+$ binom(k+i-1,i) (1+2i/k)D. $
+Indeed $I^i slash I^(i+1)$ has the monomial basis in $G$ over $A$. Each copy costs $D$ for evaluation. Changing leading variables on each sheet applies the $i$-th symmetric power of its Jacobian. Its determinant uses exponent $i binom(k+i-1,i)/k$ by counting on diagonal matrices. The sum of Jacobian orders is $2D$.
+
+Thus $sum_(l>=0)delta(T_l) z^l=D (1+z)/(1-z)^(k+2)$. Alternation over the form degrees multiplies by $(1-z)^k$. In degree $m$ the quotient complex has Euler length $(2m+1)D$. Its long exact sequence gives the formula. #h(1fr) □
+
+#pagebreak()
+#tag[PLANE JET ORDERS   /   88]
+= A strict correction in two variables
+For one state variable every one-form in the complex on page 87 has a primitive by ordinary integration. In two variables every two-form has a primitive by integrating one coefficient. Both operations can be performed on representatives before passing to the quotients. Hence, for $k<=2$,
+#band[$ delta(P_m)=(2m+1)D-ℓ H^1(C_m). $
+For positive $m$ the correction vanishes in one variable. It is strictly positive in a minimal presentation in two variables.]
+
+*Proof of strictness.* In minimal coordinates the special ideal $I_0$ has order $b>=2$. Choose a generator $G$ attaining $b$ on the special fiber. For a polynomial $Q$ of degree at most $b-2$ integrate the two-form $Q G^(m-1) dif x ∧ dif y$ to a one-form. This is closed in $C_m$. If it were exact there, its exterior derivative before reduction would be the differential of a form with coefficients in $I^m$. At the special fiber these differential coefficients have order at least $m b-1$. For nonzero $Q$ the given two-form has order at most $m b-2$, a contradiction. The classes are independent over the constant field, giving length at least $binom(b,2)$. #h(1fr) □
+
+== A product example
+Take $x^p=t^p, y^q=t^q$ with $p>=q>=2$. For character $(i,j)$ in the standard box $0<=i<p,0<=j<q$, the least interpolation degree stationary through $m$ is
+$ i+j+m max(p bold(1)_(i>0), q bold(1)_(j>0)). $
+Indeed on the directions use character averaging. A representative is $X^i Y^j R(X^p-1,Y^q-1)$. The Taylor coefficients of $R$ through total degree $m$ are forced by the product $(1+u)^(-i/p)(1+v)^(-j/q)$. Truncation attains the bound, and the required pure coefficient in a variable of largest active degree forces it. Homogenize with $t$ as in the statistics chapter, page 109. Summing the degrees gives $ℓ H^1(C_m)=m q(p-1)(q-1)$.
+
+#pagebreak()
+#tag[DISCRIMINANTS OF HIGHER JETS   /   89]
+= The residual factor of a value polynomial
+Let a finite flat critical scheme over a smooth analytic base be generically simple. Let $h$ be the class of an analytic function whose state derivatives of orders one through $m$ vanish there. It need not itself generate the gradient ideal. For $d=2m+1$ and its monic value polynomial $P_h$ one has, in a local frame,
+#band[$ "disc" P_h = ("disc" A)^d M_m^2, quad
+ M_m=frac(det U,("disc" A)^m), $
+where $U$ is the coordinate matrix of $1,h,dots,h^(n-1)$ in that frame. The quotient $M_m$ is holomorphic.]
+
+The trace determinant identity gives the formula over the fraction field. On a split arc with positions $p_i$, contacts $c_(i j)$ and values $h_i$, restrict the analytic function to the line through each pair. Its derivative on that line has endpoint zeros of multiplicity at least $m$. Monic division and integration give
+$ v(h_i-h_j)>=d c_(i j). $
+Indeed parameterize the line by a separating linear coordinate realizing the contact. The direction vector per unit of that coordinate is integral. After division by the two monic powers integrate over the coordinate difference. Points not specializing together require only integrality.
+
+As before, $D<=sum c_(i j)$ by linear projection. Therefore $M_m$ has nonnegative order on every generically simple arc. A pole would be detected at a general smooth point of a polar divisor by a transverse arc. The smooth base is normal. This proves holomorphy, including the zero case of an identically repeated height.
+
+== Separating the two contributions
+On a split disk with distinct generic heights put $H=sum_(i<j) v(h_i-h_j)$. Then $v(M_m)=H-d D$. For at most two state variables the inclusion $O[h] subset.eq P_m$ gives
+$ ℓ(P_m slash O[h])=v(M_m)+ℓ H^1(C_m). $
+In particular the residual factor measures only part of the index. For $m=1$ on the versal gradient family, with its own height, this is the Maxwell factor of page 60 up to a unit. The next estimate strengthens the pair argument at deeper collisions.
+
+#pagebreak()
+#tag[HIGHER CONTACT ESTIMATE   /   90]
+= Real and complex contact costs
+For any finite set of distinct positions through the origin on a split disk take heights from one analytic function stationary there through order $m>=1$. Keep $d=2m+1$. On each labelled subset $S$ use $D(S),H(S)$ and the largest triple depths $r_(i j)$ of pages 65–66. Write
+$ L=floor((3m+1)/2), quad J=floor((3m+2)/2). $
+
+#band[*Higher contact theorem.* In base or split units
+$ H(S)-d D(S)>=A_m sum_(i<j, i,j in S) r_(i j). $
+One may use the following constants.
+$ A_m^CC=d/3 min(m/(L-1),(m+1)/J), quad A_m^RR=(2d+3)/9. $
+The second applies when the positions are real. Both are sharp through $m=3$ for the class of triples considered here.]
+
+At $m=1$ both give one. At $m=2$ the constants are $5/4$ and $13/9$. At $m=3$ they are $7/4$ and $17/9$. They bound the order of the residual factor on page 89 when $S$ is the entire fiber. More generally the inequality involves only the projected position and height orders. It imposes no complete intersection condition on $S$.
+
+== Reduction to triples
+For a triple $T$ with minimum contact $b$ use $e=E(T)$ from page 65. For each of its pairs put $q_(i j)=v(h_i-h_j)-d c_(i j)$. It suffices to prove
+$ q_(i j) + d e/3 >= A_m b. $
+Indeed the proof on page 66 sums nonnegative deficits at each node of the contact tree. Use $(A_m b-q_(i j))_+$ for the deficit there. Every paired triple with an incident edge of that node contributes at least $3/d$ times its deficit as a saving. The factor $1/3$ from pairing is now multiplied by $d$, since the excess to be bounded is $sum q_(i j)+d E(S)$.
+
+#pagebreak()
+#tag[PARABOLIC INTERPOLATION   /   91]
+= Two competing weighted degrees
+Use the same parameterization of a triple as on page 65, changing the letter for the substituted function to $F(X,Y)$. The three arguments are $(z_i,z_i^2)$, where $v(z_i-z_j)=c_(i j)-b$ and not all $z_i$ coincide modulo $pi$. The coefficient of $X^i Y^j$ has order at least $b(i+2j)-e j$. Keep $L,J$ from page 90.
+
+#band[For all three pairs,
+$ q_(i j)>=max(0,min(m b-(L-1)e,(m+1)b-J e)). $]
+
+*Proof.* Set $n=3m+1$ and $B=min(n b-(L-1)e,(n+1)b-J e)$. Work modulo $pi^B$. At parabolic degree $k=i+2j$ the lowest possible cost is $k b-floor(k/2)e$, nondecreasing because $e<=b$. Degrees at least $n+1$ disappear and at degree $n$ only the term with $j=L$ can survive.
+
+Now $F_Y (X,X^2)$ has degree at most $n-2=3m-1$. Before reduction it is divisible by the $m$-th power of the monic cubic of the arguments. This follows from the vanishing derivatives through order $m$, including all mixed derivatives. Thus its reduction is zero. Its top possible coefficient is $L$ times the sole candidate just found, so this candidate vanishes too.
+
+Consequently the derivative of $F(X,X^2)$ has degree at most $3m-1$ after reduction. The same divisibility shows it vanishes there. Monic division by the two endpoint powers and integration give
+$ v(h_i-h_j)>= B+d(c_(i j)-b). $
+Combine with the pair bound on page 89. #h(1fr) □
+
+For complex positions this is enough. Put $x=e/b$ in $[0,1]$. Both descending affine functions of $x$ on the right after division by $b$ have slope of absolute value at least $d/3$. Adding $d x/3$ therefore gives its minimum at the first zero of either affine function, the constant stated on page 90.
+
+#pagebreak()
+#tag[REAL CANCELLATION   /   92]
+= The signed sum around a triple
+Assume now that the three positions are real. We claim $q_(i j)>=b-e$ for each pair. Use the same $F$ and $z_i$ as on page 91. Let $a$ be the coefficient of $X^d$ and set $s=b-e$. On the line joining the points with arguments $u,v$ write
+$ f(X)=F(X,(u+v)X-u v). $
+Every coefficient of ordinary degree at least $d$ in $f$ vanishes modulo $pi^(d b+s)$, except for the contribution $a X^d$. Indeed an original monomial of ordinary degree $d$ involving $Y$ costs at least $d b+s$.
+
+Divide $f'$ by $(X-u)^m (X-v)^m$ and integrate from $u$ to $v$. The remainder is zero at our pairs by stationarity. The quotient has constant term $d a$ modulo that precision, with all other coefficients zero there. Substituting $X=u+z(v-u)$ gives
+#band[$ h(v)-h(u)=(v-u)^d (K_m a+pi^(d b+s) R(u,v)), $
+where $K_m=d integral_0^1 z^m(z-1)^m dif z !=0$.]
+Here $R$ is integral and analytic in the arguments. In fact take the quotient of the monic division for arbitrary $u,v$ and integrate it against the fixed weight. This defines the same remainder function for all three pairs, so changing one argument costs at least the order of that change.
+
+Let $u,v$ be a closest pair and $w$ the other argument. Add the differences from $u$ to $v$ and $v$ to $w$ and subtract that from $u$ to $w$. After dividing by $v-u$ the error is still zero modulo $pi^(d b+s)$. The coefficient of $K_m a$ is
+$ ((v-u)^d+(w-v)^d-(w-u)^d)/(v-u). $
+It is a unit. For three distinct real residues this follows by strict superadditivity of the odd power on positive lengths. When $u,v$ coincide in residue the limit is $-d(w-u)^(d-1)$. Thus the order of $a$ is at least $d b+s$, proving the claim.
+
+After division by $b$ include the bound $1-x$ in the maximum on page 91. It meets the smaller descending affine function at $x=2/3$. The minimum after addition of $d x/3$ is $(2d+3)/9$. This proves the inequality.
+
+#pagebreak()
+#tag[SHARP TRIPLES   /   93]
+= Examples through third order
+These examples concern three prescribed positions and stationary interpolation on them. We make no assumption that the positions exhaust a critical scheme. Put
+$ (x,y)=(t^b X,t^(b+1) X^2). $
+For the real examples use $b=3$ and $X=0,1,3$. For the complex ones use $b=4$ and the three cube roots of unity. All contacts are $b$. The position order has basis $1,x,y$ by the calculation on page 65, so $D=2b+1$.
+
+Seek $t^a F(x/t^b,y/t^(b+1))$ with $F$ a polynomial in $X,Y$ without constant term. Use just the monomials $X^i Y^j$ with $b i+(b+1)j<=a$. Require all derivatives of orders one through $m$ to vanish at $(X,X^2)$, and normalize the coefficient of $X^d$ to one.
+
+#table(columns: (16%, 12%, 14%, 58%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Field], [$m$], [$a$], [Values of $F$ on the three points],
+ [Real], [1], [10], [$(0,-5/16,27/16)$],
+ [Real], [2], [16], [$(0,13/120,-81/40)$],
+ [Real], [3], [22], [$(0,-19/576,729/320)$],
+ [Complex], [2], [20], [$-3X^2/2$],
+ [Complex], [3], [28], [$27X/20$])
+
+The finite linear systems are reproduced in #raw("invariants/lab/jet_contacts.py"). Reduce each derivative at $Y=X^2$ modulo $X(X-1)(X-3)$ or $X^3-1$. Equating the three coefficients gives a rational matrix. Before normalization its null space has dimension one in every row. The script also substitutes the solution into every equation.
+
+In particular the complex second-order example is
+$ F=X^5-10X^3 Y/3+5X Y^2-5Y^4/6-10Y/3. $
+Each list is distinct, so $H=3a$. The ratio $(3a-d(2b+1))/(3b)$ is exactly the corresponding constant on page 90. The real example for $m=1$ also proves complex sharpness in that case. No optimality beyond order three is asserted. #h(1fr) □

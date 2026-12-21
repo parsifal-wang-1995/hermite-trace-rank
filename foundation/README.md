@@ -35,6 +35,7 @@
 | [Newton diagrams, pp. 80–83](evaluation.pdf#page=80) | The exponent vectors of a Newton polyhedron | A symbolic rank formula for generic coefficients and a closed formula for the homogeneous simplex |
 | [One scale, p. 84](evaluation.pdf#page=84) | Four full readings with absolute error at most $s/16$ at a prescribed positive scale | The same four multiplicities by rounding |
 | [Smaller deformations, pp. 85–86](evaluation.pdf#page=85) | Parameter directions surjective on every quotient through length four, six or eight | Equality of reduced multiplicities for the corresponding loci in the actual parameter space |
+| [Stationary jets, pp. 87–93](evaluation.pdf#page=87) | The truncated de Rham complex and all triple depths | An exact colength formula and a height discriminant estimate with distinct real and complex constants |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 
@@ -177,3 +178,9 @@ $$
 The [change of generators argument](evaluation.pdf#page=74) preserves all projected leading spaces under matched generic perturbations. The few contracted orders needed for these formulas require an additional quadratic identity. A linear probe alone can fail already for the four vertices of a rectangle.
 
 The [trace implementation](../invariants/lab/four_readings.py) lifts multiplication matrices in a fixed basis. Coefficients through degree $\mu(\mu+1)-2$ suffice. The [Newton calculation](../invariants/lab/newton_bifurcation.py) stops adding terms to the function at the first plateau of the truncated quotient length. It uses independent coefficients for the allowed monomials. The general symbolic ranks can be expensive. The homogeneous simplex, corank one and length four at corank two have shortcuts.
+
+## 10. Higher stationary values
+
+For jet order $m$ on a complete intersection, the [truncated de Rham complex](evaluation.pdf#page=87) computes the correction to $(2m+1)\delta(A)$ in the colength of $P_m$. In two state variables the correction is the length of the first cohomology. It is positive for a minimal two-variable presentation and $m\ge1$.
+
+For a particular stationary value vector, the [contact estimate](evaluation.pdf#page=90) bounds the remaining discriminant factor on every subset. A real triple has an extra restriction from adding the three signed differences. The [exact examples](../invariants/lab/jet_contacts.py) attain both the real and complex constants through order three. Optimality for larger orders is not established.
