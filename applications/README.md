@@ -29,6 +29,8 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [The quartic obstruction, pp. 68–73](statistics/indices.pdf#page=68) | The sharp quartic inequality for five entries uses an [exact finite computation](../invariants/lab/quartic_obstruction.py). It distinguishes the two signs of a potential with identical critical action. |
 | [All higher D types, pp. 74–80](statistics/indices.pdf#page=74) | For each $m\ge6$ one rational model of $m$ entries realizes both real forms of $D_m$ with all unfoldings. The lower bound is sharp. [Generator and integer interval tests](../invariants/lab/d_models.py). |
 | [The A series, p. 81](statistics/indices.pdf#page=81) | A rational pencil with $m$ variances is optimal for unfolding control of $A_m$ for $m\ge4$. The smaller types have explicit exceptions. |
+| [Exceptional forms, pp. 82–85](statistics/indices.pdf#page=82) | Exact positive samples for the remaining simple types with 6, 7 and 8 entries. [Rational rank tests](../invariants/lab/exceptional_models.py). |
+| [One six-entry model, pp. 86–89](statistics/indices.pdf#page=86) | A single rational linear space realizes every two-variable isolated analytic germ with complex Milnor number at most six, with all its unfoldings. [Interval verification](../invariants/lab/exceptional_centers.py). |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 

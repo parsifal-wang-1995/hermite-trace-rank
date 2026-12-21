@@ -32,7 +32,9 @@ The [same-height example](applications/statistics/indices.pdf#page=47) explains 
 
 [One fixed ten-variance model](applications/statistics/indices.pdf#page=60) realizes all these local classes. The three can even have the same entire order of stationary heights as well as the same scalar tables. The [calculator](invariants/lab/four_heights.py) implements the inverse and the [examples](applications/statistics/indices.pdf#page=62) show how it distinguishes ramification of the potential from ramification of its points.
 
-### How many variances are needed?
+## How many variances are needed?
+
+**[One rational model with six variances](applications/statistics/indices.pdf#page=82)** realizes every real analytic germ in two state variables with an isolated complex critical point of Milnor number at most six and all its analytic unfoldings. The positive center and sample can vary. The realization preserves parameters and permits an additive parameter function and one positive scale square. Six is optimal for this guarantee. The [exact exceptional forms](invariants/lab/exceptional_models.py) and the [interval certificates for rational models](invariants/lab/exceptional_centers.py) also cover $E_7$ and $E_8$ at their individual minima.
 
 For **arbitrary analytic unfoldings**, the [optimal size theorem](applications/statistics/indices.pdf#page=74) gives a single rational model of $m$ variances for both real forms $xy^2\pm x^{m-1}$ of $D_m$ for every $m\ge 6$. Its construction uses the pencil inverse. The [one-variable result](applications/statistics/indices.pdf#page=81) gives the same optimal count for $A_m$ when $m\ge4$. The minimum here concerns unfolding control. The choice of center can depend on the form.
 
@@ -90,6 +92,8 @@ python3 -B invariants/lab/check_four_heights.py
 python3 -B invariants/lab/minimal_models.py
 python3 -B invariants/lab/quartic_obstruction.py
 python3 -B invariants/lab/d_models.py
+python3 -B invariants/lab/exceptional_models.py
+python3 -B invariants/lab/exceptional_centers.py
 python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
 python3 -B invariants/lab/quartic_design.py

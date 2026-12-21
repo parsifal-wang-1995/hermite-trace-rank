@@ -29,7 +29,7 @@ Four is sharp for the labelled indices with these marking conventions. Without a
 
 *The global inverse, pages 28–40.* For pencils, prescribing all feasible critical locations determines the normalized slopes and group masses. A second inverse uses their likelihood gaps. The valuations of the gaps recover the evaluation hierarchy through a contact tree.
 
-*Sharp size bounds, pages 63–73.* Five variances suffice for all three four-value classes with moving centers. Pages 74–81 give optimal sizes for arbitrary unfoldings in the full $A$ and $D$ series.
+*Sharp size bounds, pages 63–73.* Five variances suffice for all three four-value classes with moving centers. Pages 74–89 cover all simple types. One fixed six-entry model realizes all plane germs and unfoldings through Milnor number six.
 
 == What changes with parity?
 For odd $p$, the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9 respectively. Both tests detect rectangles in a sign cube. Their counts recover the distances that control inertia.
@@ -1509,3 +1509,167 @@ Use page 75 with $d=m$. The coefficient $C_m (u)$ has a double zero. The nonzero
 For $A_2$ three entries suffice. Take slopes $(-4/3,-1/3,5/3)$ and masses $(2/27,13/18,11/54)$. The first nonzero term is $-40 x^3/81$. For the positive $A_3$ use slopes $(-1,0,1)$ and masses $(1/6,2/3,1/6)$, giving $x^4/9$ first. Both span the required quotient. A two-entry pencil has at most one simple critical direction by page 29.
 
 The negative $A_3$ needs four entries. With three, a singular model must be a pencil. A triple critical direction would exhaust the numerator degree, so would be the only stationary direction. The profile tends to positive infinity at either positive-domain endpoint since the pole of the positive sample sum has order one and the geometric mean has smaller pole order. Thus this is a minimum. For sufficiency use the $A_4$ unfolding above and add a small negative quartic term with its two lower nonconstant parameters.
+
+#pagebreak()
+#tag[82   /   EXCEPTIONAL TYPES AND A UNIFORM MODEL]
+= Six variances for a whole class of germs
+Write $mu$ for the local dimension of the complex critical algebra of the central function. The additional positive square comes from the optimized scale throughout.
+
+#band[*Uniform theorem.* Consider the rational linear diagonal model with rows $(1,a_i,b_i)$ where the six pairs $(a_i,b_i)$ are
+$ (0,2), (7,2), (6,4), (-1,-2), (-5,4), (0,-7). $
+At positive samples near suitable positive centers, this one model realizes every real analytic germ in two state variables with an isolated complex critical point of $mu<=6$, together with all its analytic unfoldings. The equivalence is analytic over the parameter base up to an additive parameter function and the scale square. Six entries are necessary for the stated unfolding control.]
+
+The center and the sample may depend on the germ. This is a sharper instance of page 17, where we used a full jet space. Here it suffices to obtain the right classes and to span their critical algebras. The proof includes a finite interval calculation, specified on pages 86–88.
+
+== Exceptional forms at the minimum size
+The following cases complete the size results for the simple plane singularities in the usual real list [G]. Each form with $mu=6,7,8$ is realized with $mu$ entries, which is minimal for arbitrary unfoldings.
+#table(columns: (17%, 34%, 49%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Type], [Form], [Witness],
+ [$E_6$], [$x^3 plus.minus y^4$], [Both signs in the displayed model],
+ [$E_7$], [$x^3+x y^3$], [Seven entries on pages 84–86],
+ [$E_8$], [$x^3+y^5$], [Eight entries on pages 84–86])
+
+There are two routes to the exceptional forms. First we give exact algebraic nodes at the identity with checks entirely over the rationals after pairing conjugates. We then certify explicit rational models at nearby centers and verify the additional types needed for the uniform theorem. The lower bound follows from the sample derivative argument on page 74 and the weighted Euler identity.
+
+#pagebreak()
+#tag[83   /   THE LOCAL TEST]
+= Which terms of the likelihood suffice?
+The exceptional forms are weighted homogeneous. The table gives the state weights, degree, and a list of monomials for the central critical algebra.
+#table(columns: (14%, 17%, 13%, 56%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Type], [Weights], [Degree], [Basis],
+ [$E_6$], [$(4,3)$], [12], [$1,y,y^2,x,x y,x y^2$],
+ [$E_7$], [$(3,2)$], [9], [$1,y,y^2,y^3,y^4,x,x y$],
+ [$E_8$], [$(5,3)$], [15], [$1,y,y^2,y^3,x,x y,x y^2,x y^3$])
+
+The two pure-power rows follow immediately by differentiation. For $E_7$ use $3x^2=-y^3$, $x y^2=0$, hence $y^5=0$. Reduction is unique since the overlap of $x^2$ and $x y^2$ reduces to $y^5$, and all overlaps with the last relation reduce to zero.
+
+== Higher weights
+In each row the largest weight in the basis is strictly less than the degree $d$. Suppose the leading form $f$ has the indicated type after constant scalings. Any analytic terms $H$ of weight above $d$ can be removed. Here are details to make the finite test precise.
+
+Write $I_j$ for the monomial ideal of weights at least $j$. For any $q>d$, its weight-$q$ part is in the gradient ideal of $f$ by the table. Thus for $F_s=f+s H$ we have
+$ I_q subset.eq sum_i I_(q-d+w_i) partial_i F_s + I_(q+1), $
+where $w_i$ are the weights. Iterate from $q=d+1$ until the last ideal lies in $(x,y) I_(d+1)$. Nakayama gives an exact expression for $H$ with coefficients vanishing at the origin, analytic near each time $s$. Flow as on page 20 over finitely many time intervals.
+
+The fifth power of the maximal ideal is zero in each displayed quotient. The same holds for $D_6$. Consequently one can test unfolding control in the fifteen-dimensional ring modulo $(x,y)^5$ by adjoining sample derivatives to the state gradient ideal. The profile through degree five suffices. Multiplying all sample derivatives and the constant direction by the unit $S_w$ replaces their span by the reciprocals of the linear factors, since their weighted sum is $S_w$.
+
+#pagebreak()
+#tag[84   /   EXACT EXCEPTIONAL SAMPLES]
+= Algebraic witnesses at the identity
+Use the notation of page 64. A row $(a,b,l)$ gives the node $(a,b)$ and its coefficient $lambda=l$. The weight is $(1/n+l)/2$. A paired sign in this table contributes two nodes with the same displayed coefficient.
+#table(columns: (16%, 42%, 42%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Type], [Two pairs], [Two line nodes],
+ [$E_6^+$], [$(1,plus.minus 1,0)$, $(-1/4,plus.minus 2,0)$], [$(-3/2,0,0)$, $(0,0,1)$],
+ [$E_6^-$], [$(1,plus.minus 1,21/64)$, $(17/7,plus.minus 7/4,-3/28)$], [$(-237/35,0,115/8736)$, $(-3/35,0,85/156)$])
+
+For the higher types take a group at first coordinate one with second coordinates $(1,2,-3)$ and a group at first coordinate $b$ with second coordinates $Z$. Their signed masses are $L,R$, their first signed moments in the second coordinate zero, and their second signed moments $U,-U$.
+
+#table(columns: (13%, 18%, 15%, 18%, 36%), stroke: none, inset: 4pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Type], [$Z$], [$b$], [$U$], [$(L,R)$],
+ [$E_7$], [$(1,-1)$], [$45/157$], [$-143/147$], [$(-1/7,143/147)$],
+ [$E_8$], [$(2,3,-5)$], [$763/347$], [$217/64$], [$(1665/3328,-4161/16640)$])
+
+On a triple with total signed mass $a$ and second signed moment $u$, the coefficient at $v$ is $(u+a(v^2-H))/(3v^2-H)$ with $H$ half the sum of the three squares. On the pair use equal coefficients.
+
+== The two remaining line nodes
+Their first coordinates $c,d$ have sum $s=-3-abs(Z)b$ where $abs(Z)$ denotes the length of the list. Put
+$ K=1-L-R, quad J=-L-b R, quad T=-L-b^2 R. $
+Take $c<d$ the roots of $z^2-s z+(s J-T)/K=0$, and assign coefficients $(J-d K)/(c-d)$ and the balance to $K$. These formulas enforce centering and the first two signed moments on the first axis. These two roots are real and distinct and all weights are positive by substitution. Page 85 gives the rest of the check.
+
+#pagebreak()
+#tag[85   /   FINITE RANK COMPUTATION]
+= Verifying four exceptional witnesses
+For a vector of linear forms $l$ write $W_j=sum_i w_i l_i^j$, $M_j=M(l^j)$. Direct substitution from page 84 gives $W_0=1$, $W_1=M_1=0$ and $2W_2=M_2$. The next terms of the profile are
+$ F_3=M_3/3-W_3, quad F_4=W_4-W_2^2/2-M_4/4,  F_5=M_5/5-W_5+W_2 W_3. $
+Each cubic is a positive multiple of $x^3$. With the weights on page 83, the only other term up to the indicated degree is as follows.
+
+#table(columns: (17%, 34%, 26%, 23%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Type], [Other term], [Gradient rank], [Joint rank],
+ [$E_6^+$], [$77 y^4/72$], [9], [15],
+ [$E_6^-$], [$-757 y^4/18432$], [9], [15],
+ [$E_7$], [$-6 x y^3/7$], [8], [15],
+ [$E_8$], [$-1101 y^5/832$], [7], [15])
+
+== Reproducing the columns
+Use monomials through degree four in increasing degree, breaking ties by increasing $y$-exponent. First use the $x$-derivative times the six monomials through degree two, then do the same for the $y$-derivative. Truncate each column. Append the $n$ reciprocal columns $sum_(j=0)^4 (-l_i)^j$. Replace the last two columns by their sum and their difference divided by $c-d$, using the corresponding line coordinates also for $E_6$.
+
+These operations give a rational matrix in all four cases. Counting from one, take the first seven gradient columns, also the eighth and ninth for $E_6$ or just the ninth for $E_7$. Together with all appended columns the determinant is nonzero in each case. The script #text(font: "DejaVu Sans Mono", size: 9pt)[exceptional_models.py] verifies these four specific minors as well as the leading forms and positivity. This proves unfolding control by pages 21 and 83.
+
+The two higher witnesses have algebraic nodes. One may also perturb the directions to rationals while adjusting the samples by the same analytic flow, treating the perturbation as an extra parameter. The following direct certificates specify such rational models.
+
+#pagebreak()
+#tag[86   /   RATIONAL MODELS]
+= A square system for the moving center
+For the six-entry model use the integers on page 82. For the higher two examples round each coordinate on page 84 down to a multiple of $10^(-18)$. This specifies three rational linear models. We certify the actual centers and sample masses, allowing them to be algebraic. The script #text(font: "DejaVu Sans Mono", size: 9pt)[exceptional_centers.py] contains the rational seeds and all tests.
+
+Write $p_i=(1,a_i,b_i)$ for the original rows. At center $d_i=1+u a_i+v b_i$ put $m=M(p_i/d_i)$. Use the second and third components of $p_i/d_i-m$ as the columns $X,Y_0$ and put $Y=Y_0+l X$. The variables for the profiled germ are now $x,y$ with node forms $X_i x+Y_i y$. Let $V(z)$ list the six quadratic monomials on a three-vector, using each mixed monomial once. Solve
+#band[$ sum_i eta_i V(p_i)=V(m)+rho V(v l-u,1,-l), quad
+ lambda_i=eta_i d_i^2. $]
+Use the first six independent columns as pivots. The remaining $eta_i$ are free parameters. Use $rho=0$ except in the corank-one test below. Restriction to the affine plane with normal $(1,u,v)$ now gives $L(1)=1$, $L(X)=L(Y)=0$, $L(X^2)=rho$, $L(X Y)=L(Y^2)=0$. Indeed the second vector on the right is tangent to that plane and projects to $(1,0)$ in the shape coordinates. Thus the profile has Hessian $"diag"(rho,0)$.
+
+The original sample entries are $n d_i(1/n+lambda_i)/2$. The interval checks verify positivity of every $d_i$ and every $1/n+lambda_i$. The square systems use the three unknowns $(u,v,l)$ and one unknown for each free column. For $A_6$ include $rho$ as a fourth unknown.
+
+== Why changing the center matters
+At a prescribed center with six independent columns and $rho=0$ the equations uniquely determine the masses. Here we vary the positive center in the same linear space. Neither the model dimension nor its defining coefficients change.
+
+#pagebreak()
+#tag[87   /   EQUATIONS TO CERTIFY]
+= Tests after the quadratic terms vanish
+Let $F_(i j)$ denote the coefficient of $x^i y^j$ in the profile. All expansions use the exact logarithm through the degree required. We give the systems before reporting the enclosures.
+
+== Exceptional types
+For $E_6$ set $F_(2 1), F_(1 2), F_(0 3)$ to zero. Check that $F_(3 0)$ is nonzero and $F_(0 4)$ has the desired sign. For $E_7$ additionally set $F_(0 4)=0$ and require $F_(1 3) != 0$. For $E_8$ further set $F_(1 3)=0$ and require $F_(0 5) != 0$. The weight test on page 83 applies, with the real signs in the last two cases normalized by reflection.
+
+== The two D forms
+For $D_6$ set $F_(1 2),F_(0 3),F_(0 4)$ to zero. Put $b=F_(2 1)$, $c=F_(1 3)$ and $d=F_(0 5)$. The terms through weight five for weights $(2,1)$ are
+$ b x^2 y+c x y^3+d y^5. $
+Check $b != 0$. Completing the square gives a pure coefficient $d-c^2/(4b)$. The sign of $b d-c^2/4$ distinguishes the two real forms. The higher terms can be removed by page 83 since the critical basis has maximum weight four.
+
+== The two transverse signs of A
+For $A_6$ check $rho != 0$. Solve $partial_x F=0$ formally for $x=g(y)$ of order at least two. Each coefficient is obtained by dividing the negative known term by $rho$. Solve through degree five. Set the coefficients of $y^3$ through $y^6$ of $F(g(y),y)$ to zero and check a nonzero seventh coefficient. A change to $g$ of order six affects the stationary value only in order at least twelve by Taylor expansion at the exact critical graph.
+
+The parameter splitting lemma gives a seventh power and one square of sign $"sign"(rho)$. The critical algebra is the univariate quotient modulo $y^6$. Test unfolding control by the six reciprocal columns $1/(1+X_i g(y)+Y_i y)$ in that quotient. For the other types use the joint rank test on page 83.
+
+#pagebreak()
+#tag[88   /   INTERVAL PROOF]
+= Eight certificates of existence
+The table reports the approximate positive center parameters. The signs for $A_6$ refer to the transverse square. At the two higher exceptional types the centers lie within $10^(-17)$ of the origin of the parameter chart.
+
+#table(columns: (17%, 29%, 29%, 25%), stroke: none, inset: 4pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Target], [$u$], [$v$], [Critical rank],
+ [$A_6^+$], [0.087304111], [−0.051526934], [6],
+ [$A_6^-$], [0.096197265], [−0.031858976], [6],
+ [$D_6^+$], [0.080835131], [−0.055854499], [6],
+ [$D_6^-$], [0.095186092], [−0.033673304], [6],
+ [$E_6^+$], [0.149135183], [0.036908992], [6],
+ [$E_6^-$], [0.102815503], [−0.023063851], [6],
+ [$E_7$], [near zero], [near zero], [7],
+ [$E_8$], [near zero], [near zero], [8])
+
+For the square system $H$ on page 87 the script takes four rational Newton updates, rounding the point to 62 decimal places. These merely select a box. With $z$ the resulting center and $B$ the closed maximum-norm box of radius $10^(-36)$ about it, let $C$ be the rational inverse of the midpoint of the derivative enclosure at $z$. In every case outward interval operations give
+#band[$ norm(C H(z))_infinity < 10^(-61), quad
+ sup_(w in B) norm(1-C D H(w))_infinity < 10^(-26). $]
+Thus $w mapsto w-C H(w)$ maps $B$ strictly into itself and is a contraction. Its fixed point is an actual solution, with invertible derivative of the equations. Since the system is rational it is an isolated algebraic point. The displayed approximate coordinates are not inputs to the proof.
+
+The program checks the strict signs on the whole box, including $1/n+lambda_i>1/100$, and certifies the full rank by elimination using only pivots whose intervals exclude zero. Interval endpoints are integers in units of $10^(-100)$, with integer floor and ceiling for products and quotients. This completes the existence and unfolding claims for the eight entries of the table.
+
+#pagebreak()
+#tag[89   /   EXHAUSTION THROUGH LENGTH SIX]
+= Why the six-entry list suffices
+We finish page 82 by checking exhaustion in two variables. The Morse case and corank one reduce by splitting to signed squares and, in corank one, a univariate power of degree $mu+1$. Both transverse signs are available at $A_6$. Adding a small nonzero lower power of either sign supplies all lower orders, including the remaining quadratic signatures. Include the lower basis monomials as independent unfolding parameters.
+
+== Corank two
+If the cubic vanishes, the two gradient equations have order at least three. Through degree three the quotient therefore has dimension at least eight. Otherwise classify the roots of the homogeneous cubic.
+
++ *Three distinct roots.* This is page 51, hence one of the two $D_4$ forms.
++ *One double root.* Use the cubic $x^2 y$. A nonzero pure fourth coefficient in $y$ gives $D_5$ by weights $(3,2)$ and the argument on page 83. If it vanishes, use the completion of the square on page 87. A nonzero remaining fifth coefficient gives $D_6$.
++ *One triple root.* Use $x^3$. A nonzero pure fourth coefficient in $y$ gives $E_6$. If it vanishes, the quotient has dimension at least seven. Indeed through degree four the $x$-partial has at most six multiples and the $y$-partial at most three. Multiplying the latter by $x$ gives a quartic divisible by $x^2$, already spanned by the former. This leaves at least $15-8$ dimensions.
+
+In the double-root case, if the fifth coefficient also vanishes, the transformed function is $x^2 y$ plus terms of weight at least six for weights $(2,1)$. Through weight five the leading gradient monomials are $x y$ and $x^2$. Their first common multiple has weight five, and cancellation of that multiple introduces only terms of higher weight. Thus $1,y,dots,y^5,x$ survive independently. This again excludes length at most six.
+
+The two $D_6$ forms supply both lower $D$ types with both signs by the deformation on page 74. The two $E_6$ forms occur separately. All arguments preserve the base and the nonsingular quadratic data. The lower bound is page 74 applied to any one of the length-six cases. This proves the uniform theorem. #h(1fr) □
