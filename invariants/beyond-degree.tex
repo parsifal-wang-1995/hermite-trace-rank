@@ -1,0 +1,969 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{Beyond degree}
+\input{style}
+\hypersetup{pdftitle={Beyond degree. What a multiplication tensor remembers},
+ pdfsubject={Finite solution schemes, monodromy, real branches and arithmetic tensor geometry}}
+\ifdefined\ShortReading
+ \hypersetup{pdftitle={Beyond degree. A first reading}}
+\fi
+\begin{document}
+\color{ink}
+
+\page{The question}{Research draft \quad / \quad \mydate}{Beyond degree}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}What a multiplication tensor remembers\par}
+
+\textbf{A degree counts the sheets of a map. How are they joined?}
+Follow the roots around a small circle in a complex parameter \(t\).
+They come back permuted. The lengths of the cycles say how many sheets
+meet on each branch. For real equations there is a further question.
+Which branches have real points on each side of zero?
+
+\band{\HH{Three families with the same degree and the same fiber at zero}
+\[
+ \begin{array}{l@{\qquad}c@{\qquad}cc}
+  \text{Equation}&\text{Cycle lengths}&t<0&t>0\\ \hline
+  x^4-tx+t^2=0             &(1,3)&2&2\\
+  x^4-tx^2+t^4=0           &(2,2)&0&4\\
+  x^4-tx^2-t^4=0           &(2,2)&2&2
+ \end{array}
+\]
+The last two columns count real roots for \(0<|t|\le 1/4\).
+Every row has four complex roots for those parameters.
+At zero all three have exactly the algebra \(\R[x]/(x^4)\).}
+
+\head{The missing information belongs to the family}
+Multiplication in the algebra of functions on the solutions is a tensor.
+First separate the branches of the family by normalization. Specialize
+this multiplication table at zero. The lengths of its local pieces are
+\emph{exactly the cycle lengths}. One more coefficient in the parameter
+recovers their real signs. In one parameter these data classify the
+normalized real cover over the fixed formal parameter.
+
+\head{What arithmetic tensor geometry adds}
+Take the action of functions on their own local pieces. Place the
+three indices at \(0,a,1\) on a line. The exponential of its geometric
+value is forced to be
+\[
+       Z(a)=\sum_{\text{complex branches}}\! \ell^{\,1-a},\qquad
+       \ell=\text{number of sheets on the branch}.
+\]
+For the first row \(Z(1/2)=1+\sqrt3\). For the others it is
+\(2\sqrt2\). Both endpoints agree in all three rows. The interior
+distinguishes the two ways of joining the sheets.
+
+\band[stripe]{\HH{Read the middle row by hand.}\quad
+Set \(y=x^2\). The two solutions for \(y\) behave like \(t\) and \(t^3\).
+Each square root changes sign after one loop. Both \(y\)'s are positive
+on the right and negative on the left. Reversing the last sign in
+the quartic gives the smaller solution leading term \(-t^3\).}
+
+\foot{The real signs require real data. Page 2 gives the organizing idea.
+These are mathematical deductions and examples for study. No claim of priority is made.}
+
+\page{The answer}{First reading \quad / \quad The organizing idea}{Choose what must stay fixed}
+A fiber of a polynomial problem has a finite algebra \(A\) of functions.
+The product \(\mu_A(f,g)=fg\) is independent of the equations used to
+present that algebra. Even the rank-one slices of this tensor recover
+the whole finite scheme, including its infinitesimal structure.
+
+\band{\HH{One product, two different questions}
+
+\(\boldsymbol{\otimes_B}\) \quad
+Let \(B\) be the algebra of functions on the distinct points.
+Tensor over \(B\) to keep all factors at the \emph{same point}. Ordinary
+real and complex ranks then give every moment of the local lengths,
+separately for real points and for all geometric points.
+
+\(\boldsymbol{\otimes_K}\) \quad
+Tensor over the ground field \(K\) to let each factor choose
+\emph{any point}. The ranks now count orbits of ordered tuples.
+For equations over \(\Q\) these are the moments of the number of
+roots modulo a varying good prime.}
+
+\head{Why the prime has a meaning}
+A prime acts on the roots through Frobenius, up to conjugacy.
+Rational roots modulo that prime are its fixed points.
+The same equations can have many different splitting patterns.
+Likelihood, polar and optimization degrees enter earlier, when one
+chooses the map whose fibers to study. A type of degree carries no
+distinguished prime.
+
+For example \(x^3=2\) has \(1,0,3\) roots modulo \(5,7,31\), respectively.
+The three counts come from a transposition, a three-cycle and the
+identity permuting the same three roots.
+
+\head{Why a single rank is too little}
+Even all ordinary ranks of the ground-field powers can agree for two
+systems with different numbers of rational points. And the last two
+quartics agree in every complex cycle length. Their real difference
+appears in the first derivative of the trace pairing on its kernel.
+Equivalently one can take ordinary ranks after the two real substitutions
+\(t=s^2\) and \(t=-s^2\), normalizing again.
+
+\band[stripe]{\HH{A useful question to ask of an invariant}\quad
+If two problems have the same value, what could still be different?
+Here each proposed invariant comes with a recovery statement and a
+test of what it forgets.}
+
+\foot{The main paper develops the proofs. \tac{} studies integral evaluation
+before reduction, including wild ramification. \normalnote{} treats the
+earlier question about critical degrees and duality.}
+\newcommand{\finishreading}{}
+\ifdefined\ShortReading\renewcommand{\finishreading}{\end{document}}\fi
+\finishreading
+
+\page{What stays fixed}{01 \quad The object being counted}{Where does a degree live?}
+Start with polynomial equations in unknowns \(x\) and data \(u\). Mark
+the admissible open set. In the simplest case \(g(x,u)\ne0\), adjoining
+\(z\) and the equation \(zg=1\) does this exactly. Over the function
+field \(K=k(u)\) suppose the resulting algebra is finite and nonzero.
+Write
+\[
+ A=K[x,z]/(f_1,\ldots,f_s,zg-1),\qquad D=\dim_K A.
+\]
+Throughout the main paper \(K\) has characteristic zero unless specified.
+In projective problems use the finite generic intersection scheme and
+its algebra of global functions. A finite scheme is affine.
+
+\head{The same definition covers many counts}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}p{.25\linewidth}p{.69\linewidth}@{}}
+\toprule
+\HH{Count}&\HH{What is generic and what is retained}\\ \midrule
+Sparse degree & Vary the coefficients at fixed supports. Keep the
+common zeros in the torus.\\
+Projective degree & Vary a complementary linear space. Keep its
+intersection with the fixed variety.\\
+Polar multidegrees & Cut the projective conormal variety with general
+linear spaces in the primal and dual factors. Specify both codimensions.\\
+Likelihood or distance & Vary the data. Keep smooth critical points
+on the prescribed domain. Fix the likelihood coordinates or metric.\\
+Algebraic degree of optimization & Vary the stipulated inputs and fix
+a critical correspondence, including the active constraints. Count
+multipliers only as intended by that correspondence.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The common invariant is the length of the generic fiber of the specified
+projection. Clearing denominators, changing a compactification or retaining
+extra multiplier components may change the projection. A new generating
+set for the \emph{same} ideal on the \emph{same} open set preserves the
+algebra. In a finite flat family length is constant. Distinct points
+can merge even in a flat family.
+
+\band{\HH{What happened to the earlier mixed count?}\quad
+The old values \(19\) and \(10\) used different restrictions on the data.
+The full incidence problem has a well-defined generic multidegree.
+The calculation of the lost nine points describes a specialization.
+\normalnote{} puts the two calculations in the same parameter space.}
+
+\foot{For critical degrees see
+\href{https://arxiv.org/abs/2105.07449}{Lindberg, Nicholson, Rodriguez and Wang},
+\href{https://arxiv.org/abs/1309.0049}{Draisma et al.} and
+\href{https://arxiv.org/abs/0802.1233}{Nie and Ranestad}.
+For an infinite generic fiber one must specify further sections or another invariant.}
+
+\page{The whole tensor}{02 \quad Multiplication}{A rank locus recovers the equations}
+The multiplication table is a tensor
+\(\mu_A\in A^\vee\otimes A^\vee\otimes A\).
+The flattening \(A\otimes A\to A\) has rank \(D\) since \(1\cdot a=a\).
+There is a stronger fact. Pair its last index with a functional
+\(\lambda\in A^\vee\) to get the matrix of a bilinear form
+\[
+                     B_\lambda(a,b)=\lambda(ab).
+\]
+\band{\HH{Proposition 1 \quad Recovering a finite scheme}
+In \(\PP(A^\vee)\) the scheme defined by all \(2\)-rowed minors of
+\(B_\lambda\) is canonically \(\Spec A\). Over any extension field
+its rational points are the projective rank-one slices.}
+
+\lead{Proof.} At every geometric point the minors give
+\[
+           \lambda(1)\lambda(ab)=\lambda(a)\lambda(b).
+\]
+If \(\lambda(1)=0\), setting \(a=b\) forces every coordinate to vanish.
+Thus the entire scheme lies in the chart \(\lambda(1)\ne0\).
+Normalize \(\lambda(1)=1\). The displayed equations are precisely
+multiplicativity, and they imply all remaining minors because the
+matrix is then \(\lambda\otimes\lambda\). This argument in the chart
+works over every test algebra, nilpotents included. The resulting functor
+is the functor of unital maps out of \(A\).\emptyend
+
+\head{The nilpotents really survive}
+For \(A=K[x,y]/(x^2,xy,y^2)\), put \(u=\lambda(x)\), \(v=\lambda(y)\).
+In the chart just used the slice is
+\[
+        \begin{pmatrix}1&u&v\\u&0&0\\v&0&0\end{pmatrix}.
+\]
+Its minors give \((u^2,uv,v^2)\). The scheme has length three at a
+single point. Merely listing the rank-one matrices as a set would
+lose the length.
+
+\head{How much choice of basis is allowed?}
+Even independent invertible changes on the three legs preserve the
+isomorphism class of a unital commutative algebra. If
+\(h(ab)=f(a)g(b)\) for linear isomorphisms between two such algebras,
+then \(f(1)\) and \(g(1)\) act surjectively and hence are units.
+Now \(h(a)/h(1)\) gives an algebra isomorphism.
+
+\foot{An abstract algebra remembers the finite scheme. To reconstruct its
+embedding, also retain the elements represented by the coordinate functions.
+A basis can be obtained, for example, from standard monomials of a Gr\"obner basis.}
+
+\page{Multiplicity}{03 \quad A canonical action}{Let functions act at each root}
+Let \(S\) be the set of geometric points of \(A\), with
+\(m_\xi=\dim_{\bar K} A_{\bar K,\xi}\). The local decomposition gives
+\(D=\sum_{\xi\in S}m_\xi\). We will obtain these numbers from linear
+maps built without listing \(S\).
+
+\head{Step 1 \quad Find the distinct points algebraically}
+Let \(M_a\) denote multiplication by \(a\). Form the trace pairing
+\[
+     B_{\rm tr}(a,b)=\Tr(M_{ab}),\qquad
+     J=\ker B_{\rm tr},\qquad B=A/J .
+\]
+Over \(\bar K\), multiplication by \(a\) on the local factor at \(\xi\)
+is \(a(\xi)I\) plus a nilpotent. Consequently
+\[
+        B_{\rm tr}(a,b)=\sum_{\xi\in S}m_\xi\,a(\xi)b(\xi).
+\]
+Values at the points are independent by the Chinese remainder
+theorem. Each \(m_\xi\) is nonzero in characteristic zero. Hence \(J\)
+is exactly the nilradical and \(B\) is finite \'etale, a product of
+finite separable fields. Write \(d=\dim_K B=\#S\).
+
+\head{Step 2 \quad Keep track of the thickness at each point}
+Multiplication defines a canonical action
+\[
+ V=\gr_J A=\bigoplus_{j\ge0}J^j/J^{j+1},\qquad
+ \Theta\colon B\times V\longrightarrow V .
+\]
+A different lift of \(b\in B\) changes its product with \(J^j\)
+only in \(J^{j+1}\). All the matrices come from the original table.
+No splitting of \(A\to B\) is needed.
+
+\band{\HH{The decisive normal form}
+After extending scalars to a splitting field, the primitive idempotent
+of \(\xi\) projects onto a space of dimension \(m_\xi\).
+In adapted bases the three indices of the action have the form
+\[
+ \Theta=\sum_{\xi\in S}\sum_{i=1}^{m_\xi}
+   e_\xi^\vee\otimes v_{\xi i}^{\vee}\otimes v_{\xi i}.
+\]
+The same dimensions label the identities on two legs and the local
+lengths of the original algebra.}
+
+\foot{Over the reals, complex conjugation pairs the nonreal geometric
+points. The terms for a real point in the trace pairing have positive weight,
+and a pair gives one positive and one negative direction. This is the
+classical Hermite signature theorem. See \Hermite.}
+
+\page{Geometric values}{04 \quad Arithmetic tensor geometry}{Move one index along a line}
+Put the three legs of \(\Theta\) at \(0,a,1\), in that order,
+\(0\le a\le1\). Use natural logarithms. A geometric functional \(H\)
+in \SAC{} obeys three rules that suffice here.
+\begin{itemize}
+\item Changes of basis at a site preserve value. Legs at the same
+site can be grouped. A nonzero scalar has value zero.
+\item Values add under tensor products. A two-site identity matrix
+of size \(m\) at distance \(w\) has value \(w\log m\).
+\item When summands have disjoint blocks at \emph{every} site
+and the extreme sites are one unit apart on a line,
+\(\exp H\) adds across the summands.
+\end{itemize}
+
+\band{\HH{Theorem 2 \quad The local lengths from one placed tensor}
+\[
+  \boxed{\displaystyle Z_A(a)=\exp H(\Theta_{0,a,1})
+          =\sum_{\xi\in S} m_\xi^{\,1-a}.}
+\]
+In particular \(Z_A(0)=D\) is length and \(Z_A(1)=d\) is the number
+of distinct geometric points.}
+
+\lead{Proof.} In the normal form on page 5 each root contributes one
+scalar leg at \(0\) and an identity matrix at distance \(1-a\).
+Different roots have disjoint blocks at all three sites. At an endpoint
+group the coincident legs. At \(a=1\) the two identity legs at the same
+site form a single nonzero vector. The three rules give the formula.
+\emptyend
+
+\head{The intermediate values determine all multiplicities}
+Write \(n_j=\#\{\xi:m_\xi=j\}\) for \(1\le j\le D\).
+For \(D>1\), sample \(a=1-k/(D-1)\), \(0\le k<D\). The resulting
+linear system has entries \((j^{1/(D-1)})^k\). These are the powers of
+distinct positive numbers, so the Vandermonde matrix is invertible.
+For \(D=1\) the only possibility is one simple point.
+
+\band[stripe]{\HH{A limitation}\quad
+\(K[x]/(x^3)\) and \(K[x,y]/(x,y)^2\) have the same curve.
+Their radical squares have dimensions one and zero. The slice schemes
+on page 4 detect this difference.}
+
+\foot{The OpenAI functional is defined over \(\qc\). For general \(K\),
+evaluate the displayed split zero-one normal form over \(\qc\).
+The right side then defines a geometric invariant over any characteristic-zero
+field. Ordinary tensor rank will be denoted by \(R\), separately from \(H\).}
+
+\page{Rank over a field}{05 \quad A rank formula with descent}{What does the field change?}
+Write \(R_K(T)\) for ordinary tensor rank, the least number of products
+of three linear forms summing to the trilinear form of \(T\), over \(K\).
+For a bilinear map pair its output with a third, dual variable.
+Use exact rank throughout.
+
+\band{\HH{Theorem 3 \quad An action on a finite module}
+Let \(K\) be infinite, \(B=\prod_{i=1}^r E_i\) a product of finite
+separable extensions and \(M=\bigoplus_i E_i^{m_i}\).
+Set \(d_i=[E_i:K]\), \(N=\sum_i d_i m_i\). Then
+\[
+  \boxed{\displaystyle
+    R_K(B\times M\longrightarrow M)
+      =\sum_i(2d_i-1)m_i=2N-\sum_i m_i.}
+\]
+Here the action on each summand is scalar multiplication by \(E_i\).}
+
+\lead{Upper bound.}
+A primitive element presents \(E_i\) as polynomials modulo a polynomial
+of degree \(d_i\). The ordinary product of two representatives of degree
+below \(d_i\) can be interpolated from \(2d_i-1\) values and then reduced.
+Use this algorithm on each copy. This also works over a finite field
+with at least \(\max_i(2d_i-1)\) elements.
+
+\lead{Lower bound.}
+Any decomposition of length \(R\) with no zero terms gives matrices
+\(X,Y\) over \(K\) and nonzero \(K\)-linear forms \(\ell_j\) on \(B\)
+such that the action matrix is
+\[
+        M_b=X\diag(\ell_1(b),\ldots,\ell_R(b))Y .
+\]
+At \(b=1\) it is \(I_N\), so \(X,Y\) both have rank \(N\).
+Pass to a splitting field inside \(\bar K\). Select one embedding
+coordinate from each \(E_i\), and support \(b\) on those coordinates.
+
+Each form has the shape
+\(\ell_j(b)=\sum_i\Tr_{E_i/K}(c_{ij}b_i)\).
+A nonzero \(c_{ij}\) has nonzero image at every embedding. Thus every
+form remains nonzero on the selected subspace. Avoiding finitely many
+hyperplanes we can take all selected coordinates and all \(\ell_j(b)\)
+nonzero. Then \(\rank M_b=\sum_i m_i\). The matrix rank inequality for
+a product gives \(\rank M_b\ge2N-R\), as required.\emptyend
+
+\foot{The case \(M=B\) is the classical optimal rank for products of separable
+fields. See the Alder--Strassen bound, \bms{} and \li.
+The lower bound here treats the common scalar input across all copies at once.}
+
+\page{Real multiplicities}{06 \quad Tensor over the reduced algebra}{Which multiplicities occur over the reals?}
+Return to \(V=\gr_J A\) and \(B=A/J\), now over \(\R\).
+Let \(V_k=V^{\otimes_B k}\), with \(V_0=B\), and let \(\Theta_k\) be
+the \(B\)-action on \(V_k\). Tensoring over \(B\) kills a product of vectors
+supported on different points. Indeed, a primitive idempotent can be moved
+from one factor to the other, acting there as zero.
+
+\band{\HH{Corollary 4 \quad The real and geometric multiplicity distributions}
+For every \(k\ge0\), writing \(C_k=R_\C(\Theta_k\otimes_\R\C)\) and
+\(L_k=R_\R(\Theta_k)\), one has
+\[
+    C_k=\sum_{\xi\in S}m_\xi^k,\qquad
+    3C_k-2L_k=\sum_{\xi\in S(\R)}m_\xi^k .
+\]
+The rank pairs for \(0\le k<D\) recover both distributions exactly.}
+
+\lead{Proof.} The summand at \(\xi\) in the split module has dimension
+\(m_\xi^k\). A real point contributes \((1,1)m_\xi^k\) to the two
+ranks. A conjugate pair contributes \((2,3)m_\xi^k\) by Theorem 3.
+Inverting \((j^k)_{0\le k<D,\,1\le j\le D}\) recovers the numbers
+of points of each length.\emptyend
+
+\head{A multiple-root example}
+Take \(x^3(x-1)(x^2+1)^2=0\). The rank pairs and their real moments are
+\[
+ \begin{array}{c|ccc}
+ k&0&1&2\\ \hline
+ (C_k,L_k)&(4,5)&(8,10)&(18,22)\\
+ 3C_k-2L_k&2&4&10 .
+ \end{array}
+\]
+The real lengths are \(1,3\). The conjugate pair has length two at
+each point. At \(k=0\) we recover the original Hermite signature identity.
+Indeed the trace cubic \(\Tr(M_{abc})\) factors through \(B\) with
+a nondegenerate pairing on its output. Linear sections of \(A\to B\)
+give the reverse restriction.
+
+\head{Beyond a single multiplicity}
+Use the modules \(J^j/J^{j+1}\) separately. Tensoring chosen powers of
+them over \(B\) gives all mixed moments of their dimensions at a point.
+Interpolation in each variable on \(\{0,\ldots,D\}\) recovers the
+joint distribution of the local Hilbert functions, also over \(\R\).
+
+\foot{These are finite recovery results. The power dimensions can grow
+quickly. Direct trace and ideal calculations are usually smaller.}
+
+\page{Branches}{07 \quad From a fiber to a family}{What is the correct fiber at a collision?}
+Work first over \(R=\C[[t]]\), \(K=\C((t))\). Let \(E\) be a finite
+\'etale \(K\)-algebra of dimension \(D\). A finite free \(R\)-subalgebra
+\(A\) spanning \(E\) is called an order. Different orders give different
+integral models of the same cover of the punctured disc.
+
+\head{Normalize before specializing}
+The integral closure \(\cA\) of \(R\) in \(E\) depends only on \(E/R\),
+where the base parameter is fixed. In each field factor the residue
+field is \(\C\). If \(u\) is a uniformizer, \(t\) is \(u^e\) times a unit.
+The unit has an \(e\)-th root by Hensel lifting. Changing \(u\) gives
+\[
+       \cA=\prod_{\ell=1}^r \C[[u_\ell]],\qquad
+       t=u_\ell^{e_\ell},\qquad \sum_\ell e_\ell=D .
+\]
+A loop in \(t\) sends \(u_\ell\) to \(\exp(2\pi i/e_\ell)u_\ell\).
+For formal series the same permutation is the action of a generator
+of tame inertia. For algebraic germs the Puiseux branches converge
+locally and describe ordinary analytic continuation.
+
+\band{\HH{Theorem 5 \quad Monodromy in a multiplication table}
+Put \(A_0=\cA/t\cA\), \(J=\ker B_{\rm tr}(A_0)\) and
+\(h_j=\dim J^j\), with \(J^0=A_0\). Then
+\[
+ \begin{aligned}
+ A_0&\simeq\prod_\ell\C[u_\ell]/(u_\ell^{e_\ell}),&
+ Z_{A_0}(a)&=\sum_\ell e_\ell^{\,1-a},\\
+ h_j&=\sum_\ell\max(e_\ell-j,0),&
+ m_e&=h_{e-1}-2h_e+h_{e+1}.
+ \end{aligned}
+\]
+Here \(m_e\) is the number of monodromy cycles of length \(e\).}
+
+\lead{Proof.} Reduce the product above. In a length \(e\) block the
+\(j\)-th radical power has basis \(u^j,\ldots,u^{e-1}\) when \(j<e\).
+Successive differences count first the lengths at least \(j\), then
+the lengths equal to \(j\). Theorem 2 gives the other formula.\emptyend
+
+\foot{For instance \(x^2=t^2\) has two normalized branches \(x=\pm t\).
+Its original special fiber is \(x^2=0\). Using that length-two block to
+infer a transposition would be wrong. See also the
+\stacks{0EXW}{Stacks Project on tame ramification}.}
+
+\page{Real branches}{08 \quad A first derivative}{Which side contains the real roots?}
+Over \(R=\R[[t]]\), fix the orientation of \(t\). The normalized factors
+are \(\R[[u]]\) with \(t=\epsilon u^e\), or \(\C[[u]]\) with \(t=u^e\).
+For a real factor \(\epsilon=1\) when \(e\) is odd, and
+\(\epsilon\in\{1,-1\}\) when \(e\) is even. Indeed a unit has an
+\(e\)-th root once its residue does. A complex factor gives two conjugate
+geometric cycles. A real factor will be called a real center of length \(e\).
+
+On \(\cA\) write \(B(v,w)=\Tr(M_{vw})\).
+On \(A_0=\cA/t\cA\) put \(B_0=B\bmod t\) and \(J=\ker B_0\).
+Define two symmetric forms
+\[
+ q_0=B_0\text{ on }A_0/J,\qquad
+ q_1(v,w)=\frac{B(\tilde v,\tilde w)}{t}\bmod t
+      \quad(v,w\in J).
+\]
+Tildes denote arbitrary lifts. Changing one lift by \(tz\) adds zero
+after division and reduction because the other argument lies in \(J\).
+Thus \(q_1\) uses only the table modulo \(t^2\).
+
+\band{\HH{Theorem 6 \quad Two real counts from one normalized family}
+Let \(r_-,r_+\) be the numbers of real sheets on the negative and
+positive sides. Then
+\[
+ \boxed{\quad r_-=\sig q_0-\sig q_1,\qquad
+                 r_+=\sig q_0+\sig q_1 .\quad}
+\]
+For formal input the two counts are taken in real closures with
+\(t<0\) and \(t>0\). For algebraic germs these are the counts for
+all sufficiently small real parameters of each sign.}
+
+\lead{Proof.} In the real basis \(1,u,\ldots,u^{e-1}\) the trace of \(1\)
+is \(e\). The only other exponent between \(1\) and \(2e-2\) with
+nonzero trace is \(e\), when present, with trace \(e\epsilon t\).
+Hence \(q_0=(e)\) and \(q_1\) on the radical is anti-diagonal with
+entries \(e\epsilon\). Paired off-diagonal entries have signature zero.
+An unpaired middle entry occurs exactly for even \(e\), contributing
+\(\epsilon\). Both forms on a complex factor have signature zero
+since multiplication by \(i\) reverses them. These contributions agree
+with the solutions of \(t=\epsilon u^e\).\emptyend
+
+\foot{The forms are nonsingular on the indicated spaces. This is a
+particularly simple instance of the method of
+\href{https://www.numdam.org/articles/10.1016/j.crma.2004.01.004/}{partial signatures}
+for a varying real symmetric form. Reversing \(t\) interchanges the counts.}
+
+\page{A complete invariant}{09 \quad Classification over the real parameter}{Resolve the signatures by cycle length}
+Totals can agree even when the real branches have different lengths.
+For the two covers
+\[
+   (x^2-t)((x-2)^4+t)=0,\qquad
+   (x^2+t)((x-2)^4-t)=0
+\]
+the cycle lengths are \(2,4\) and both counts are \(2,2\).
+On the positive side the first has real square roots. The second has
+real fourth roots. Recovering this distinction requires keeping track
+of which length carries each sign.
+
+\head{A projector defined by the residue multiplication}
+For \(e\ge0\) take the ideal \(I_e=(\Ann_{A_0}J^e)^D\).
+In a truncated polynomial factor of length at most \(e\), the
+annihilator is the whole factor. In a longer one it is contained in its
+radical and its \(D\)-th power is zero. Thus \(I_e\) selects exactly
+the factors of length at most \(e\), with \(I_0=0\).
+
+Let \(\Delta_e f=f(e)-f(e-1)\), and write \(\bar I_e\) for the image
+in \(A_0/J\). Define
+\[
+ a_e=\Delta_e\sig(q_0|_{\bar I_e}),\qquad
+ b_e=\Delta_e\sig(q_1|_{J I_e}).
+\]
+Use the numbers \(m_e\) of Theorem 5, computed after complexification
+or with real vector-space dimensions.
+
+\band{\HH{Corollary 7 \quad A complete invariant of the normalized cover}
+The triples \((m_e,a_e,b_e)\) determine its isomorphism class as
+an \(\R[[t]]\)-algebra. The reconstruction is
+\[
+\begin{array}{ll}
+ (m_e-a_e)/2 & \text{complex factors of length }e,\\
+ a_e         & \text{real factors when }e\text{ is odd},\\
+ (a_e+b_e)/2,\ (a_e-b_e)/2
+             & \text{positive and negative real factors for even }e .
+\end{array}
+\]
+Indeed Theorem 6 computes each contribution. The normal forms on
+page 10 realize exactly these factors. For odd \(e\) one has \(b_e=0\).}
+
+\head{How much of the family is necessary?}
+The constant table alone cannot separate \(x^2=t\) from \(x^2=-t\).
+The first jet of the normalized table always suffices. Before
+normalization no uniform finite jet can suffice, already in degree two.
+The equations \(x^2=\pm t^{2k}\) agree modulo \(t^{2k}\) and give
+two real sections versus a complex conjugate pair.
+
+\foot{This classifies the finite normalized algebra over the specified base.
+Coordinates of the roots, contacts in a chosen embedding and the original
+nonnormal order are additional structure.}
+
+\page{Rank and orientation}{10 \quad Two quadratic base changes}{A second proof using ordinary ranks}
+There is a way to recover the complete invariant of page 11 with no
+signature operation. Start with the same generic algebra \(E/\R((t))\).
+For \(\delta=\pm1\) extend scalars by \(t=\delta s^2\).
+Take the integral closure over \(\R[[s]]\) and reduce modulo \(s\).
+Call the result \(A_\delta\). Keep \(A_0\) for the original normalized
+special fiber as before.
+
+For any of these algebras \(F\) let \(C_k(F)\), \(L_k(F)\) be the
+complex and real ranks on page 8, and put
+\(P_k(F)=3C_k(F)-2L_k(F)\).
+\band{\HH{Theorem 8 \quad Recovery by real and complex rank alone}
+\[
+\begin{aligned}
+ C_k(A_0)&=\sum_e m_e e^k,& P_k(A_0)&=\sum_e a_e e^k,\\
+ \frac{P_k(A_+)-P_k(A_-)}{2}
+   &=\sum_{e\ {\rm even}} b_e (e/2)^k . &&
+\end{aligned}
+\]
+The first line for \(0\le k<D\) and the second for \(0\le k<\lfloor
+D/2\rfloor\) suffice. In particular \(P_0(A_\pm)=r_\pm\).}
+
+\lead{Proof.} The first line is Corollary 4. On an odd real branch
+\(u^e=\delta s^2\) the pair of coprime exponents gives one real center
+of length \(e\), independent of \(\delta\). Indeed \(s=w^e\),
+\(u=\delta w^2\) generates that function field.
+On a real branch of length \(e=2h\), the equation is
+\[
+                 (u^h)^2=\epsilon\delta s^2 .
+\]
+For \(\epsilon=\delta\) the factors \(u^h=\pm s\) give two real centers
+of length \(h\), while the opposite choice gives conjugate factors.
+Complex centers remain nonreal. The difference in the second line
+follows. Each inversion uses a Vandermonde matrix with distinct
+positive integer nodes.\emptyend
+
+\head{Why the new ranks see more}
+In the two examples on page 11 the signed differences
+\((b_2,b_4)\) are \((1,-1)\) and \((-1,1)\).
+At \(k=0\) both sides have two real points in either example.
+At \(k=1\) the half-difference is \(-1\) in the first and \(1\) in the
+second. Rank detects which power of the local parameter is real.
+
+\foot{Both base changes have a geometric meaning fixed by the real line.
+Normalization is essential after each substitution. With the raw base
+changes, reduction modulo \(s\) would give the same answer on both sides.}
+
+\page{Computing the invariant}{11 \quad Exact linear algebra}{How to normalize a multiplication table}
+Let \(A\subset E\) be the given order over a complete discrete valuation
+ring \(R\) of residue characteristic zero with uniformizer \(t\).
+Let \(\cA\) be its normalization. Put \(J_*=\sqrt{tA}\), obtained as
+the inverse image of the kernel of the residue trace pairing.
+
+\band{\HH{One iteration}
+\[
+  A'=(J_*:J_*)=\{b\in E:bJ_*\subseteq J_*\}.
+\]
+Compute the kernel of the action \(A/tA\to\operatorname{End}(J_*/tJ_*)\).
+For each basis vector of this kernel lift it to \(a\in A\) and adjoin
+\(a/t\) to the lattice. Recompute the table and repeat until the kernel
+vanishes.}
+
+\lead{Why this stops at the normalization.}
+Since \(t\in J_*\), \(A\subseteq A'\subseteq t^{-1}A\).
+Preservation of the finite lattice \(J_*\) implies integrality,
+so \(A'\subseteq\cA\). The kernel in the algorithm is \(tA'/tA\).
+If \(\cA/A\ne0\), this finite-length \(A\)-module has a nonzero
+simple submodule, killed by \(J_*\). Represent a nonzero element
+of it by \(b\in\cA\). Then \(bJ_*\subset A\), and the product is
+contained in \(\sqrt{t\cA}\). Contracting gives \(bJ_*\subseteq J_*\).
+Thus \(b\in A'\setminus A\). The finite index drops strictly.\emptyend
+
+\head{An independent numerical check}
+Let \(r\) be the number of normalized geometric centers and
+\(L=\length_R(\cA/A)\). After splitting the residue field each normalized
+trace block has determinant of order \(e-1\) by the computation on
+page 10. Changing lattices squares the index determinant, giving
+\[
+          \ord_t\disc(A)=D-r+2L.
+\]
+This also tests a proposed normal order. Let \(r_0\) be the rank
+of its residue trace form. The quotient
+\(\cA/(A+\sqrt{t\cA})\) has dimension \(r-r_0\), so \(L\ge r-r_0\).
+Consequently \(\ord_t\disc(A)=D-r_0\) holds precisely when \(L=0\).
+By a block elimination on the nonsingular part of the residue pairing,
+that equality says precisely that \(q_1\) on its kernel is nonsingular.
+
+\foot{This is a one-dimensional form of the
+\href{https://arxiv.org/abs/1309.4620}{Grauert--Remmert normalization procedure}.
+The code uses exact rational functions regular at zero and the same residue
+calculations. All the kernel and basis operations commute with completion.}
+
+\page{The quartics}{12 \quad Worked calculation}{The three families revisited}
+Write \(F=x^4-tx+t^2\) and \(G_\sigma=x^4-tx^2+\sigma t^4\) with
+\(\sigma=\pm1\). Here are intermediate quantities from the multiplication
+tables. In the last two rows \(h_3=0\) is included for comparison.
+\[
+ \begin{array}{c|ccc|c|cc}
+ &\ord_t\disc(A)&L&r&(h_0,h_1,h_2,h_3)&\sig q_0&\sig q_1\\ \hline
+ F&4&1&2&(4,2,1,0)&2&0\\
+ G_+&8&3&2&(4,2,0,0)&2&2\\
+ G_-&8&3&2&(4,2,0,0)&2&0
+ \end{array}
+\]
+For \(F\) the second differences are \(m_1=m_3=1\).
+For each \(G_\sigma\) they give \(m_2=2\). The signatures on the right
+give the two real counts by addition and subtraction.
+
+\head{Check the calculation directly}
+In \(F\) substitute \(x=tz\) and divide by \(t^2\). The equation is
+\(t^2z^4-z+1=0\) with one simple solution near \(1\). Next put
+\(t=s^3,\ x=sz\) and divide by \(s^4\). The equation becomes
+\(z^4-z+s^2=0\). The three nonzero limiting solutions satisfy \(z^3=1\).
+They lift uniquely and one turn around zero cycles them.
+
+In \(G_\sigma\) put \(y=x^2\). Its two solutions near zero are
+\[
+      y_1=\frac{t}{2}\bigl(1+\sqrt{1-4\sigma t^2}\bigr),\qquad
+      y_2=\frac{\sigma t^4}{y_1}.
+\]
+The square root is the branch near \(1\). The orders are one and three.
+Both give transpositions. On the real axis their signs are those of
+\(t\) and \(\sigma t\), giving the two orientations.
+
+\band{\HH{A certified interval}\quad The discriminants are
+\[
+  t^4(256t^2-27),\qquad
+  16\sigma t^8(1-4\sigma t^2)^2.
+\]
+Neither has another zero in \([-1/4,1/4]\). Monicity prevents escape to
+infinity at a finite parameter. The counts therefore hold on the
+entire intervals stated on page 1.}
+
+\foot{In the same order the three curves \(Z_{A_0}(a)\) are
+\(1+3^{1-a},\ 2\cdot2^{1-a},\ 2\cdot2^{1-a}\).
+The code independently checks one point of each interval by Sturm counting.}
+
+\page{Two variables}{13 \quad A mixed-volume example}{Six sheets, one branch}
+Consider
+\[
+                  x^2=t,\qquad y^3=t .
+\]
+The two Newton polytopes in \((x,y)\) are coordinate segments of
+lengths two and three. Scaling them by \(a,b\) and adding gives a
+rectangle of area \(6ab\). Thus \BKK{} gives six torus roots for the
+generic binomial system. The displayed system has six simple points
+for every nonzero \(t\) in characteristic zero.
+
+\head{Normalization can join what appears separate}
+Write \(x=u^3,\ y=u^2,\ t=u^6\). This parametrizes the normalization,
+since \(u=x/y\) generically and \(u\) is integral.
+The original special algebra and the normalized one are
+\[
+           \C[x,y]/(x^2,y^3),\qquad \C[u]/(u^6).
+\]
+The first has a two-dimensional cotangent space at its point, the
+second a one-dimensional one. In the original order
+\(1,y,x,y^2,xy,xy^2\) give powers of \(u\) of orders \(0,2,3,4,5,7\).
+The last replaces \(u\) by \(tu\). The normalization index has length
+one and the original discriminant order is \(6-1+2=7\).
+
+\band{\HH{Four readings of the same example}
+\[
+ \begin{array}{ll}
+ \text{Mixed volume}&6\\
+ \text{Normalized radical dimensions}&6,5,4,3,2,1,0\\
+ \text{Geometric action value, exponentiated}&6^{1-a}\\
+ \text{Signatures }(\sig q_0,\sig q_1)&(1,1)
+ \end{array}
+\]
+One turn sends \(u\) to \(\exp(2\pi i/6)u\). All six sheets lie in
+one cycle. There are no real points for \(t<0\), and two for \(t>0\).}
+
+\head{Why the determinant alone cannot give the cycle length}
+Replace \(t\) by \(t^k\) in both equations. The mixed volume remains
+six. The same permutation is now raised to its \(k\)-th power.
+There are \(\gcd(6,k)\) cycles of length \(6/\gcd(6,k)\).
+This is a change of the map on the base, with a predictable effect
+on an invariant of the cover.
+
+\foot{For a fine sparse degeneration, the analogue of six is the absolute
+determinant of the mixed cell. The analogue of the cycle length is the
+common denominator of its valuation vector. See \mainpaper, page 15.}
+
+\page{Monodromy}{14 \quad Tensor over the ground field}{Let the factors choose different points}
+Return to a finite \'etale \(K\)-algebra \(B\) of dimension \(d\).
+Let \(G\) be the finite permutation group on its geometric point set
+\(S\) induced by the absolute Galois group. For function fields over
+complex constants this is the geometric monodromy group.
+Write \(\chi(g)=\#\Fix_S(g)\). Grouping corresponding tensor legs gives
+\(\mu_B^{\boxtimes k}=\mu_{B^{\otimes_K k}}\).
+
+\band{\HH{Theorem 9 \quad Ordinary rank measures a fixed-point moment}
+Over an infinite field \(K\),
+\[
+ \boxed{\displaystyle
+   2d^k-R_K(\mu_B^{\boxtimes k})
+    =\#(S^k/G)=\frac1{|G|}\sum_{g\in G}\chi(g)^k .}
+\]
+For \(K=\Q\) this is also
+\[
+       \lim_{X\to\infty}\frac1{\pi(X)}
+           \sum_{\substack{p\le X\\p\ {\rm good}}}n_p^k ,
+\]
+where \(n_p\) is the number of \(\F_p\)-points in a good reduction.}
+
+\lead{Proof.}
+The field factors correspond to Galois orbits on \(S^k\).
+Apply Theorem 3 with \(M=B^{\otimes_K k}\) over itself.
+The orbit counting lemma gives the moment since an ordered tuple
+is fixed exactly when each entry is fixed. Over \(\Q\), Frobenius fixes
+the rational points in a good fiber. Apply Chebotarev to this class
+function. For the classical moment identity see \AW.\emptyend
+
+\head{A small calculation}
+For \(x^3=2\) over \(\Q\) the irreducible cubic has nonsquare
+discriminant, hence \(G=S_3\). Its fixed-point counts \(0,1,3\)
+have probabilities \(1/3,1/2,1/6\). The first three moments are
+\(1,2,5\), giving ranks \(5,16,49\). The primes \(7,5,31\) exhibit
+the three counts in that order.
+
+The first \(d\) moments plus the zeroth determine the distribution
+on \(0,\ldots,d\) by interpolation. Because the action of \(G\) is
+faithful, the mass at \(d\) is \(1/|G|\).
+For a nonreduced family use \(\Theta^{\boxtimes k}\) on \(V^{\otimes_K k}\).
+Then each orbit is weighted by the product of its local lengths and the
+same proof replaces \(\chi(g)\) by \(\sum_{g\xi=\xi}m_\xi\) and \(d\) by \(D\).
+
+\foot{This is an ordinary rank calculation. The placed values in arithmetic
+tensor geometry obey a different product rule. For finite fields the displayed
+rank formula requires the interpolation bound on page 7 for the relevant factors.}
+
+\page{Comparing covers}{15 \quad An invariant beyond degree}{Two systems with twelve solutions}
+For a generic square sparse system write \(D\) for its positive mixed
+volume. Assume the supports are reduced and irreducible in the sense
+of \Esta. Thus their combined differences generate the full exponent
+lattice and every nonempty proper subfamily spans strictly more
+dimensions than its size. With independent coefficients over complex
+constants the monodromy group is \(S_D\).
+
+An orbit on ordered \(k\)-tuples is then specified by which entries
+are equal. Write \(S(k,j)\) for the number of partitions of a
+\(k\)-element set into \(j\) nonempty blocks. Theorem 9 gives
+\[
+      R_K(\mu_B^{\boxtimes k})
+        =2D^k-\sum_{j=1}^{\min(k,D)}S(k,j)
+        \qquad (k\ge1).
+\]
+This is an example where an entire sequence of ranks depends only on
+the degree under the genericity assumptions.
+
+\head{The likelihood system from the starting article}
+For \(2x^4+3y^3=5\) the logarithmic critical equations give
+\[
+       x^4=\frac{15u}{2(3u+4v)},\qquad
+       y^3=\frac{20v}{3(3u+4v)}.
+\]
+Over \(K=\C(u,v)\) these generate cyclic extensions of degrees four
+and three by the simple zeros at \(u=0\) and \(v=0\). The extensions
+have coprime degrees. The combined group \(C_4\times C_3\simeq C_{12}\)
+acts regularly on the twelve roots. There are \(12^{k-1}\) orbits
+on ordered \(k\)-tuples for \(k\ge1\).
+
+\band{\HH{The second power detects a difference}
+\[
+  \begin{array}{l|ccc}
+       &D&R_K(\mu)&R_K(\mu^{\boxtimes 2})\\ \hline
+     \text{Full symmetric action}&12&23&286\\
+     \text{Regular cyclic action}&12&23&276
+  \end{array}
+\]
+Once one sheet is specified, the first group has just one orbit of
+other sheets. In the second action, specifying one fixes them all.}
+
+Over algebraically closed constants at a fixed nonsingular data point
+both algebras split, with multiplication rank twelve. The conditional
+relations between solutions belong to the varying family.
+
+\foot{See \href{https://arxiv.org/pdf/2105.07449v2\#page=11}{Lindberg,
+Nicholson, Rodriguez and Wang, Example 2.17} for the mixed volume
+and likelihood degree. Page 16 of \mainpaper{} computes the genus of
+a one-parameter restriction of this critical cover.}
+
+\page{Resolvents}{16 \quad Record more than fixed points}{Recover every cycle probability}
+The fixed-point distribution misses information. A regular cyclic group
+of order four and a regular Klein group both have ranks \(7,28,112\)
+for the first three powers and agree for every power. Only the cyclic
+group contains a four-cycle.
+
+For each integer partition \(\lambda=(\lambda_1,\ldots,\lambda_s)\)
+of \(d\), let \(S_\lambda\) be the set of ways to split \(S\) into
+\emph{labeled} boxes of these sizes, including when some sizes agree.
+Use the corresponding \'etale algebra \(B_\lambda\).
+It can be obtained from \(B^{\otimes d}\) by keeping tuples of distinct
+points and taking invariants under permutations within boxes.
+The distinct locus is open and closed. Write
+\(N_\lambda=d!/\prod_j\lambda_j!\).
+
+\band{\HH{Proposition 10 \quad Cycle laws from resolvent ranks}
+Let \(p_\nu\) be the fraction of elements of \(G\) with cycle lengths
+\(\nu\). Let \(M_{\lambda\nu}\) count assignments of those individual
+cycles to the boxes of \(\lambda\) filling each exactly. Then
+\[
+     2N_\lambda-R_K(\mu_{B_\lambda})
+                    =\sum_{\nu\vdash d} M_{\lambda\nu}\,p_\nu .
+\]
+This square linear system is invertible over \(\Q\).}
+
+\lead{Proof.} A fixed box is a union of cycles. The formula follows
+from orbit counting and Theorem 3. A contributing \(\nu\) must refine
+\(\lambda\). With the most numerous parts first, the equations are
+triangular. The diagonal entry is \(\prod_j m_j!\) where \(m_j\) is
+the multiplicity of part \(j\) in \(\lambda\). It is nonzero.\emptyend
+
+\head{Two boxes of size two}
+There are six choices of the first pair. Under the cyclic action the
+four adjacent pairs form one orbit and the two opposite pairs another.
+Under the Klein group the six pairs form three orbits. The ranks are
+therefore \(12-2=10\) and \(12-3=9\).
+
+Over \(\Q\) the reconstructed probabilities are the prime densities
+of the entire unramified splitting types. They still average over
+the group. Different simultaneous actions can have the same averages,
+as the next example shows.
+
+\foot{This uses the standard permutation action on set partitions with
+prescribed box sizes. For finite sets and their \'etale algebras see
+\stacks{03QR}{the Stacks Project}. For related closure constructions see
+\href{https://arxiv.org/abs/1006.2562}{Bhargava and Satriano}.}
+
+\page{A counterexample}{17 \quad Equal ranks, different points}{Which roots are fixed together?}
+Consider these two squarefree rational polynomials
+\[
+ \begin{aligned}
+ f&=(x^2-1)(x^4-4x^2+64),\\
+ g&=(x^2+3)(x^2-5)(x^2+15).
+ \end{aligned}
+\]
+The common splitting field is \(\Q(\sqrt{-3},\sqrt5)\).
+The four quartic roots are \(\pm\sqrt{-3}\pm\sqrt5\) with independent
+signs. Its Galois group \(G\) is the Klein four group.
+
+\band{\HH{A sharp limit of the preceding ranks}
+The two algebras have equal ordinary multiplication ranks for every
+ground-field power and every resolvent of page 18, even after any
+common characteristic-zero field extension of \(\Q\).
+Yet \(f\) has two rational roots and \(g\) has none.}
+
+\lead{Proof.}
+On the roots of \(f\) the group acts regularly on four points and
+fixes two. On the roots of \(g\) it acts through its three distinct
+order-two quotients on three separate pairs.
+\[
+\begin{array}{c|cc}
+          &f&g\\ \hline
+ 1&(1,1,1,1,1,1)&(1,1,1,1,1,1)\\
+ \text{any nonidentity element}&(1,1,2,2)&(1,1,2,2)\\
+ \text{points fixed by all elements}&2&0
+\end{array}
+\]
+Thus every individual element has identical cycle type in the two
+actions. Over a common extension the action restricts to a subgroup
+of \(G\), preserving this equality. Theorems 3 and 9 and Proposition
+10 give equality of all the stated ranks. Only the two linear factors
+of \(f\) are rational.\emptyend
+
+\head{What resolves the ambiguity?}
+The equality for each group element does not specify \emph{which}
+points it fixes. On the second set each nonidentity element fixes
+a different pair. On the first all three fix the same pair.
+The full multiplication tensors distinguish the algebras because the
+rank-one slice schemes of Proposition 1 have different rational points.
+The missing information is the simultaneous action.
+
+\foot{This is the Klein four Brauer relation written as two polynomial
+systems. See \href{https://arxiv.org/abs/1103.2047}{Bartel and Dokchitser}.
+Every common good prime has the same splitting type in both systems.
+The exact checks test all such primes below 500.}
+
+\page{A guide to the results}{18 \quad What to keep in mind}{Which data answer which question?}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.38}
+\begin{tabular}{@{}p{.32\linewidth}p{.50\linewidth}r@{}}
+\toprule
+\HH{Given data}&\HH{Recoverable information}&\HH{Page}\\ \midrule
+Full multiplication tensor & Abstract finite solution scheme, including
+nilpotents &4\\
+Placed scalar action & Distribution of geometric local lengths &6\\
+Ranks of real and complex actions & Real and geometric length distributions
+or local Hilbert functions &8\\
+Normalized special algebra of a curve cover & Local complex monodromy
+cycle lengths &9\\
+Normalized table modulo \(t^2\) & Complete oriented real formal cover &11\\
+Ranks after \(t=\pm s^2\) and normalization, with the original ranks
+& Same complete oriented invariant &12\\
+Ground-field powers & Fixed-point distribution and, over \(\Q\),
+moments of prime counts &16\\
+Resolvent ranks & Distribution of entire cycle types &18\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{The difference between an invariant and a complete invariant}
+An invariant has to survive specified changes. A complete invariant
+also separates the resulting equivalence classes. Degree is useful
+without being complete. It measures total length for a given map.
+Multiplicity, monodromy, real structure and the arithmetic of the
+ground field address different questions about its sheets.
+
+\band{\HH{Further reading in this series}
+\begin{itemize}
+\item \mainpaper{} goes in the inverse direction. Using a marked
+coefficient family it recovers the entire lattice of variable rescalings
+and hence the supports.
+\item \tac{} proves a local tensor formula before reduction and
+investigates how much ramification information it retains.
+\item \sympaper{} asks which changes preserve all generic real counts.
+\normalnote{} returns to the two critical correspondences.
+\end{itemize}}
+
+\foot{This is a study and research draft. The references distinguish
+classical inputs from the deductions presented for checking.
+No assumption of priority or peer review is intended.
+The earlier \oldnote{} treats the reduced trace-rank identity.}
+\end{document}

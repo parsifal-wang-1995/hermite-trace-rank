@@ -1,0 +1,792 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{One flag apart}
+\input{style}
+\usepackage{tikz}
+\newcommand{\Fl}{\mathcal F}
+\newcommand{\GI}{\mathcal G}
+\newcommand{\tb}{\mathsf T}
+\newcommand{\rankword}{\mathsf w}
+\newcommand{\Mat}{\mathsf M}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Crd}{\mathcal C}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\CC}{\mathsf C}
+\newcommand{\II}{\mathsf I}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\UU}{\mathsf U}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\GG}{\mathsf G}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\symb}[1]{\mathtt{#1}}
+\newcommand{\prob}{\operatorname{Pr}}
+\newcommand{\hier}{\textit{The information in three sites}}
+\hypersetup{pdftitle={One flag apart},
+pdfsubject={Strict hierarchies of chain rank counts and a three-site realization}}
+\begin{document}
+\color{ink}
+
+\page{Main results}{Research paper \quad / \quad \mydate}{One flag apart}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}How many ranks must be observed together?\par}
+
+A polynomial evaluation matrix gives a rank for every subset of
+solutions. Forget the labels. Count how often each size and rank
+occurs. This gives the Tutte polynomial. Next count how often a
+smaller set of one size and rank lies inside a larger set of another
+size and rank. Continue along chains. The full distribution of rank
+jumps in a random ordering gives the other end of
+\href{https://doi.org/10.37236/12163}{Wakefield's chain Tutte hierarchy}.
+
+\band{\HH{Theorem A \quad Strictness with a one-flag difference}
+For every \(k\ge2\) we construct two simple connected matroids of
+rank \(2k\), representable over \(\Q\), that agree on \emph{every}
+chain count with fewer than \(k\) observations.
+At \(k\) observations only the sizes
+\[
+                         k+1,\ k+3,\ \ldots,\ 3k-1
+\]
+distinguish them. Each affected count changes by exactly one.
+Already on seven rational points there is a small illustration.
+Both sets have one collinear triple, one coplanar five-set, and
+identical Tutte polynomials. Only one has its triple inside its
+five-set. See page 9.}
+
+\head{Theorem B \quad An unlabelled arithmetic realization}
+At any chosen level, construct a single finite polynomial order with
+one center for each chain. Use just one tensor, the action of its
+functions on its split sheets. At sites \(0,\tfrac12,1\) and scale
+one the exact placed value recovers the entire chain table. The
+construction never asks for the ranks it is designed to measure.
+
+\head{What makes both results possible?}
+One proof builds a signed difference of rank words supported on
+independent adjacent choices. The other inserts a gap before the
+nonconstant Smith orders, so that even repeated orders can be
+recovered. These are separate statements. Strictness holds without
+tensor axioms.
+
+\foot{The direct sum for Theorem B can be large. Its purpose is to
+identify information carried by an exact invariant. Pages 2--3 define
+the hierarchy. Pages 4--9 prove Theorem A. Pages 10--13 prove Theorem B.}
+
+\page{The hierarchy}{01 \quad From point sets to flags}{What the observer is allowed to see}
+Fix a finite matroid \(M\) on \(E\), with \(|E|=n\) and rank \(r\).
+For a matrix \(U=[u_i]_{i\in E}\), \(r(A)=\dim\operatorname{span}
+\{u_i:i\in A\}\). For a polynomial system with a reduced finite fiber
+one can use the evaluations of functions from a fixed linear system.
+For example all monomials of degree at most \(d\) give interpolation
+rank in degree \(d\).
+
+\band{\HH{Level \(\ell\)}
+For \(0\le s_1<\cdots<s_j\le n\), \(j\le\ell\), let
+\[
+ \Fl_M(\mathbf s;\mathbf a)=
+ \#\{A_1\subsetneq\cdots\subsetneq A_j\subseteq E:
+           |A_i|=s_i,\ r(A_i)=a_i\text{ for every }i\}.
+\]
+The endpoints are deterministic. We include the ground size and rank.
+The table has no column labels.}
+
+\head{One observation}
+Write \(c_{s,a}=\Fl_M(s;a)\). Then
+\[
+                 T_M(x,y)=\sum_{s,a}c_{s,a}
+                                   (x-1)^{r-a}(y-1)^{s-a}.
+\]
+This is an equivalence since distinct pairs give distinct monomials in
+the shifted variables. More generally, recording all sizes and ranks on
+a chain gives the corresponding chain Tutte polynomial. See
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v33i2p21/pdf/\#page=7}
+{Wakefield, Theorem 4} for the full-length recovery of \(\GI\).
+Repeated adjacent sizes in a weak chain just repeat the same subset.
+
+\head{Complete observations}
+An ordering \(\sigma\) gives prefix sets \(A_t\) and ranks \(R_t\),
+\(0\le t\le n\). Write \(w_t=R_t-R_{t-1}\). The formal sum
+\[
+                       \GI(M)=\sum_{\sigma} [w_1\cdots w_n]
+\]
+is Derksen's \(\GI\)-invariant. The number of permutations seeing a
+given chain of subsets at the designated times equals
+\[
+           d(\mathbf s)=s_1!\,(s_2-s_1)!\cdots
+                                (s_j-s_{j-1})!\,(n-s_j)!.
+\]
+Consequently a chain count times \(d(\mathbf s)\) is exactly a
+marginal count of \(\GI\).
+
+\foot{We use raw permutation counts. In a probability convention every
+coefficient of \(\GI\) must be divided by \(n!\). A flag in this paper
+is a nested sequence of subsets. For the relation with flags of flats,
+see \href{https://arxiv.org/abs/1510.00682}{Bonin and Kung}.}
+
+\page{The hierarchy}{02 \quad How much is enough?}{Two ways to reach the top}
+The chain tables are nested by definition. One can recover the
+full word distribution without querying all \(n-1\) internal times.
+
+\band{\HH{Proposition 1 \quad A rank and corank bound}
+The level \(\min(r,n-r)\) table determines \(\GI(M)\), hence
+every chain count.}
+
+\lead{Proof.}
+Take any candidate word with exactly \(r\) ones at the positions in
+\(B\). Under a uniform permutation its indicator is
+\[
+     \prod_{t\in B}(R_t-R_{t-1})
+       =\prod_{t\notin B}(1-R_t+R_{t-1}).
+\]
+Indeed either set of requirements forces every bit. Expand the
+shorter product. Each term is a function of at most \(\min(r,n-r)\)
+distinct ranks, even if the same time occurs in several factors.
+The chain table gives its sum over all permutations. This argument
+includes \(r=0,n\) by the empty product rule.
+
+\head{What a universal invariant means here}
+Using all labelled single-subset ranks would already give the
+matroid. Here an observer knows only counts on nested sets. At the
+top, \(\GI\) is \href{https://arxiv.org/abs/0908.2988}{universal
+by Derksen and Fink} for permutation-invariant valuative
+matroid invariants over the usual rational coefficient space.
+Valuative means respecting linear relations of indicator functions
+of matroid base polytopes. This universality does not imply
+classification up to isomorphism.
+
+\head{What remains to prove}
+Different formal distributions on binary words can have identical
+low-order marginals. To prove Theorem A we must realize this
+phenomenon for actual configurations and control integer counts.
+We do both, with the following parameters.
+\[
+\begin{array}{c|r|r|r|r}
+ k&\text{rank}&\text{columns per block}&\text{blocks per side}&
+ \text{total columns}\\ \hline
+ 2&4&6&3&18\\
+ 3&6&9&10&90\\
+ 4&8&12&34&408\\
+ 5&10&15&116&1740
+\end{array}
+\]
+
+\foot{The upper bound is for a fixed rank and corank.
+Our examples prove strictness at every finite stage as the size and
+rank vary. We do not claim optimal ambient size.}
+
+\page{Strictness}{03 \quad Proof of Theorem A}{A calculus of binary words}
+A word \(v\) specifies a freedom matroid. Start with no columns.
+For a \(1\) add a coloop, a vector in a new independent direction.
+For a \(0\) add a free extension, a vector in the present span avoiding
+the spans of all nonspanning subsets. At rank zero this is the zero
+vector. All choices can be made over \(\Q\) by avoiding finitely many
+proper subspaces. Write \(\GG(v)\) for its raw permutation word sum.
+Extend linearly to formal integer combinations of words.
+
+\head{Three operations on the output words}
+Let \(\II\) insert a \(1\) in every possible gap and sum the results,
+including repetitions. Let \(\TT\) change the last \(1\) into \(0\),
+leaving a word of zeros unchanged. Put \(\UU=\TT\II\), with the
+rightmost operator applied first. Then
+\[
+             \GG(v1)=\II\GG(v),\qquad \GG(v0)=\UU\GG(v).
+\]
+The first follows by inserting the coloop in a permutation.
+For the second, adding a free extension is the rank-\(r\)
+truncation of adding a coloop to an object of rank \(r\).
+Taking prefix ranks up to that cap kills precisely the last jump.
+
+\band{\HH{An adjacent choice}
+Use concatenation and put \(\dd=10-01\).
+The signed operation of appending \(\dd\) to an input word acts
+on its output by
+\[
+                \GG(v\dd)=\DD\GG(v),\qquad
+                \DD=\UU\II-\II\UU .
+\]
+Here \(10\) is a two-letter word. Integer coefficients always stand
+outside a word or in front of a named formal sum.}
+
+\head{The signed family}
+Fix \(h\ge1\). Starting at \(\FF_0=1^h,\ \BB_0=0\) (the zero
+formal sum), define for \(j\ge1\)
+\[
+        \BB_j=\FF_{j-1}1-\BB_{j-1}\dd,\qquad
+        \FF_j=\BB_j0-\FF_{j-1}01 .
+\]
+Every term of \(\FF_j\) begins with \(h\) ones, has length \(h+2j\)
+and rank \(h+j\). We retain all copies with their signs.
+
+\foot{The two operations are defined on the input and output sides
+separately. Confusing concatenation with insertion changes the
+factorials and would give incorrect flag counts.}
+
+\page{Strictness}{04 \quad Proof of Theorem A}{The exact alternating difference}
+\band{\HH{Lemma 2 \quad The coefficient matters}
+For every \(j\ge1\),
+\[
+ \GG(\BB_j)=(h+1)!\,2^{j-1}\,1^h\dd^{\,j-1}1,\qquad
+ \GG(\FF_j)=(h+1)!\,2^{j-1}\,1^h\dd^{\,j}.
+\]
+Thus the apparent complexity of the signed input leaves one
+independent binary choice in each of \(j\) disjoint pairs.}
+
+\lead{Proof.}
+For any word \(x\) and bit \(b\), insertion gives
+\(\II(xb)=(\II x)b+xb1\). In particular
+\[
+   \UU(x1)-\II(x0)=x\dd,\qquad
+   \DD(x1)=(\II x+x1)\dd .
+\]
+For the first equation apply \(\TT\) to \(\II(x1)\).
+For the second note that
+\((\TT\II-\II\TT)(y1)=y\dd\) and apply it to
+\(\II(x1)=(\II x+x1)1\). Also
+\[
+       \II(x\dd)=(\II x+x1)\dd+2x\dd1,\qquad
+       \UU(x\dd)=2x\dd0 .
+\]
+The first follows by inserting into the two terms. For the second,
+\(\TT(y\dd)=0\) because the two final jumps become identical.
+All identities extend linearly.
+
+Since \(\GG(1^h)=h!\,1^h\), we have
+\(\GG(\BB_1)=(h+1)!\,1^h1\) and
+\(\GG(\FF_1)=(h+1)!\,1^h\dd\).
+For the induction step put \(x=1^h\dd^{j-1}\),
+\(c=(h+1)!\,2^{j-1}\). The recurrences give
+\[
+\begin{aligned}
+ \GG(\BB_{j+1})&=c\bigl(\II(x\dd)-\DD(x1)\bigr)=2c x\dd1,\\
+ \GG(\FF_{j+1})&=2c\,\UU(x\dd1)-c\,\II\UU(x\dd)\\
+               &=2c\bigl(\UU(x\dd1)-\II(x\dd0)\bigr)=2c x\dd^2 .
+\end{aligned}
+\]
+This proves both identities.
+
+\foot{At \(j=1\), the first signed input is \(1^h(10-01)\).
+The identity for \(\DD(x1)\), with \(x=1^{h-1}\), gives the
+displayed coefficient. Lean checks the recurrence in the free abelian
+group on words.}
+
+\page{Strictness}{05 \quad Proof of Theorem A}{From signed lists to two matroids}
+Set \(h=j=k\), \(m=3k\), \(r=2k\). Split \(\FF_k\) into its
+positive and negative lists of freedom matroids. Keep repetitions.
+There are equally many copies on the two sides, since the coefficients
+of the output word sum total zero and every block contributes \(m!\).
+
+If \(f_j,g_j\) count all copies on both sides of \(\FF_j,\BB_j\),
+respectively, then
+\[
+    f_0=1,\quad g_0=0,\qquad
+    g_j=f_{j-1}+2g_{j-1},\qquad f_j=g_j+f_{j-1}.
+\]
+Thus each list contains
+\[
+        b=f_k/2=\frac{(2+\sqrt2)^k+(2-\sqrt2)^k}{4}
+\]
+blocks, an integer for \(k\ge1\). The formula follows from
+\(f_{j+2}=4 f_{j+1}-2 f_j\) and \(f_1=2\).
+
+\band{\HH{Construction of \(M_+,M_-\)}
+On each side take the direct sum of its \(b\) blocks and truncate
+to rank \(2k\). In a matrix realization, apply one generic linear
+projection to \(\Q^{2k}\). It preserves independence of all sets of
+size at most \(2k\) that were independent before projection.
+There are only finitely many necessary open conditions.}
+
+\head{Why these are simple and connected}
+Every set of at most \(k\) elements in any one block is independent.
+This holds after the initial \(k\) coloops. Each subsequent new element
+avoids every span of fewer than \(k\) old elements, so the assertion
+persists. It follows that the truncations are simple for \(k\ge2\).
+
+Every block has full rank \(2k\), and \(b\ge2\). A basis of one
+block together with any element of another forms a circuit in the
+truncation. All its proper subsets were independent in the direct sum.
+A basis can contain any prescribed independent pair in the block.
+Consequently every pair of elements lies on a circuit.
+
+\foot{The signed calculation has now produced two ordinary rational
+configurations of the same size \(N=mb\). It remains to prove that
+assembling the blocks has not introduced unintended lower-level differences.}
+
+\page{Strictness}{06 \quad Proof of Theorem A}{Only one block can change a chain}
+Label the blocks on one side by \(E_i\), with local rank functions
+\(r_i\). For a global subset \(S\), put \(S_i=S\cap E_i\), and
+\(c=2k\). Compare the three ranks
+\[
+\begin{aligned}
+ r(S)&=\min\bigl(c,\sum_i r_i(S_i)\bigr),\\
+ r^0(S)&=\min(c,|S|),\\
+ r^i(S)&=\min(c,r_i(S_i)+|S\setminus E_i|).
+\end{aligned}
+\]
+Here \(r^i\) retains one actual block and treats all outsiders as
+independent before truncation.
+
+\band{\HH{Lemma 3 \quad A pointwise identity}
+For any fixed chain of subsets, write \(\mathbf r,\mathbf r^0,
+\mathbf r^i\) for the corresponding lists of ranks. For every
+function \(\varphi\) of those lists,
+\[
+       \varphi(\mathbf r)-\varphi(\mathbf r^0)
+             =\sum_i \bigl(\varphi(\mathbf r^i)-\varphi(\mathbf r^0)\bigr).
+\]
+The function need not be linear.}
+
+\lead{Proof.}
+Call a block large at a stage if it contains more than \(k\)
+selected elements. With no large block all local subsets are independent.
+With at least two large blocks every displayed rank is \(c\), since
+each large block contributes at least \(k\). If just one block \(i\)
+is large then \(r=r^i\), and \(r^j=r^0\) for \(j\ne i\).
+Along a chain the set of large blocks increases. Thus, at all stages
+with just one large block, it is the same block. At most one summand
+on the right is nonzero, and the identity follows.
+
+\head{Apply this to entire permutations}
+Choose any function of the permutation word, equivalently of all
+prefix ranks. Sum the identity over permutations and subtract the
+two sides of the construction. The baseline cancels. It suffices to
+interleave the signed local word sum of Lemma 2 with \(L=N-m\)
+distinct independent outsiders, then cap the ranks at \(2k\).
+
+\foot{For any one block, fix its \(m\) positions in the ordering.
+Its local permutations run through the rank words with their full
+multiplicities. The outsiders can be ordered in \(L!\) ways.}
+
+\page{Strictness}{07 \quad Proof of Theorem A}{Exactly one flag}
+Write \(0^L\) for a tail of \(L\) zero bits.
+\band{\HH{The complete difference}
+\[
+ \boxed{\displaystyle
+ \GI(M_+)-\GI(M_-)
+       =(k+1)!\,2^{k-1}(L+1)!\;1^k(10-01)^k0^L .}
+\]
+This equality is in the free abelian group of binary rank words.}
+
+\lead{Proof.}
+Fix the positions of the local elements. Suppose an outsider occurs
+among the first \(m-1\) global positions. In \(1^k\dd^k\) pair the two
+choices of the last adjacent pair. Their local prefix ranks can differ
+only after \(m-1\) local elements. At that stage the smaller local
+rank is \(2k-1\) and an outsider has already appeared. Both global
+ranks have reached the cap. Thus the entire global words agree, and
+their signs cancel.
+
+If the first \(m-1\) positions are local, the last local element can
+be in any of the remaining \(L+1\) positions. The cap is reached by
+time \(m\), whether the element in position \(m\) is local or an
+outsider. Every resulting word is the given local word followed by
+\(L\) zeros. Multiply by \((L+1)L!\) and the coefficient in Lemma 2.
+
+\head{Read off the chain table}
+The \(k\) special times are \(s_j=k+2j-1\), \(1\le j\le k\).
+Missing even one special time makes the two choices of that pair
+indistinguishable. All other observed ranks agree, so cancellation
+is exact. At all \(k\) special times the two possible ranks are
+\(k+j\) and \(k+j-1\), with respective signs \(+\) and \(-\).
+Each joint choice selects one word.
+
+Now \(s_1=k+1\), the gaps have size two, and \(N-s_k=L+1\).
+The divisor \(d(\mathbf s)\) on page 2 is exactly
+\((k+1)!\,2^{k-1}(L+1)!\). Each affected flag count therefore changes
+by \(+1\) or \(-1\), according to the product of its signs.
+This proves Theorem A.
+
+\foot{Since the two sides agree at every lower level, every shorter
+table is consistent with two different answers at the next level.
+The one-unit discrepancy is the smallest possible nonzero integer change.}
+
+\page{A small example}{08 \quad Seven points in affine space}{One line, one plane, two answers}
+Take five points \(A,\ldots,E\) in the plane \(z=0\).
+Add two points at heights \(1,2\) on the vertical line through \(P\).
+Homogenize by adjoining a row of ones. The diagrams show the
+projection to the plane. The circles mark \(P\).
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1.07cm, every node/.style={font=\sffamily\small}]
+ \begin{scope}
+  \fill[wash,rounded corners=3pt] (-1,-1.5) rectangle (3.6,1.55);
+  \draw[copper,densely dashed,thick] (0,1)--(0,-1)--(2,1);
+  \draw[teal,line width=1.3pt] (0,0)--(2,0);
+  \foreach \x/\y/\name/\place in {0/0/A/left,1/0/B/below right,2/0/C/right,0/1/D/above,2/1/E/above}
+     \fill[ink] (\x,\y) circle (2.2pt) node[\place] {\name};
+  \draw[copper,thick] (0,-1) circle (4pt) node[right=4pt] {\(P\)};
+  \node[teal,font=\sffamily\bfseries] at (1.3,-1.85) {Inside};
+ \end{scope}
+ \begin{scope}[shift={(6,0)}]
+  \fill[wash,rounded corners=3pt] (-1,-1.5) rectangle (3.6,1.55);
+  \draw[teal,thick] plot[domain=0:4,samples=32] ({.75*\x},{.126*\x*\x-.95});
+  \foreach \j/\name/\place in {0/A/below,1/B/below,2/C/below,3/D/left,4/E/above}
+     \fill[ink] ({.75*\j},{.126*\j*\j-.95}) circle (2.2pt) node[\place] {\name};
+  \draw[copper,thick] (0,-.95) circle (5pt) node[above=5pt] {\(P=A\)};
+  \node[teal,font=\sffamily\bfseries] at (1.3,-1.85) {Outside};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\lead{Inside.}
+Use \((0,0),(1,0),(2,0),(0,1),(2,1)\) and \(P=(0,-1)\).
+The only collinear triple is \(ABC\). Exactly two secants of the
+five points pass through \(P\), namely \(AD,BE\).
+\lead{Outside.}
+Use \((j,j^2)\) for \(0\le j\le4\) and \(P=A=(0,0)\).
+The vertical line contains the only triple. Four secants through \(A\)
+contain \(P\).
+
+\head{Check the ordinary table}
+There are five planar quadruples entirely in \(z=0\).
+In the first configuration two more use \(ABC\) and one outside
+point. Two use both outside points and one of the two indicated
+secants. In the second configuration the four extras use both outside
+points. Each side has exactly nine rank-three quadruples and only
+one rank-three five-set. These data and the triple determine the
+ordinary rank counts.
+
+\band{Among the \(210\) flags of sizes \((3,5)\) the counts are
+\[
+\begin{array}{c|rrrr}
+   (\text{first rank},\text{second rank})&(2,3)&(2,4)&(3,3)&(3,4)\\ \hline
+   \text{Inside} &1&5&9&195\\
+   \text{Outside}&0&6&10&194
+\end{array}
+\]}
+
+\foot{This is a separate small example. The uniform construction
+in Theorem A gives \(18\) columns at \(k=2\). Both of those matrices
+have \(3{,}040\) bases, with counts \(85{,}566\) and \(85{,}565\)
+for the last column of the corresponding flag table.}
+
+\page{A three-site realization}{09 \quad Proof of Theorem B}{A marked origin separates the orders}
+Put \(O=K[[t]]\), and suppose \(V\) has \(d\ge1\) columns, with
+full column rank over \(K((t))\). Its integral row module
+\(M\subseteq O^d\) has Smith exponents \(0\le h_i\le H\).
+Write \(P_V(X)=\sum_{i=1}^{d}X^{h_i}\).
+Choose a common integer \(D>H\), and set
+\[
+    V^+=\begin{pmatrix}1&\one^{\mathsf T}\\0&t^D V\end{pmatrix},
+       \qquad M^+=O\one+(0,t^D M).
+\]
+Geometrically these are evaluations at the origin and at the \(d\)
+scaled columns of \(V\).
+
+\band{\HH{Lemma 4 \quad A genuine finite polynomial order}
+\(M^+\) is exactly the algebra of polynomial evaluations at these
+points. Its generic algebra is split of degree \(d+1\).
+It has one special center and Smith polynomial
+\[
+                            1+X^D P_V(X).
+\]}
+
+\lead{Proof.}
+Smith reduction gives \(t^HO^d\subseteq M\). Products of two
+scaled rows belong to \(t^{2D}O^d\subseteq t^D M\).
+The row module contains the unit and is closed under multiplication,
+so polynomial evaluations add no further rows. The columns are
+distinct and nonzero before adjoining the origin, by full column rank.
+Subtracting the first column from every other one gives the asserted
+Smith polynomial. The ideal of functions vanishing at the origin
+has square contained in \(tM^+\), since \(2D\ge D+H+1\).
+Thus the special algebra is local with residue \(K\).
+
+\head{A family of such orders}
+Use different constant values of a further coordinate to distinguish
+the centers. If \(K\) is infinite there are enough such values.
+Interpolation gives the central idempotents and hence the product of
+the component orders. Over any field one may instead use one
+indicator coordinate per center. This changes neither the intrinsic
+order nor the count of its generic sheets.
+
+\foot{The input to Theorem B is a linear representation. The output
+is a new finite polynomial family assembled from it. The construction
+retains repeated Smith exponents. It does not require inertia or a
+transitive group of permutations.}
+
+\page{A three-site realization}{10 \quad Proof of Theorem B}{Why the gap gives one scalar}
+For the integral evaluation columns \(v_i^+\), form the action
+\[
+             C(V^+)=\sum_i v_i^+\otimes e_i\otimes e_i .
+\]
+Place the legs at \(0,\tfrac12,1\), normalize \(v(t)=1\), and take
+scale one. Set \(q=e^{-2}\). Use the collinear rules of \hier{},
+page 3, and its priced matrix formula. In particular the statement
+holds for any functional satisfying those rules.
+
+\band{\HH{Lemma 5 \quad Exact contribution of one center}
+If \(q^D\le1/d\), then
+\[
+                     \exp\Pi_1(C(V^+))=
+            \sqrt{(d+1)\bigl(1+q^D P_V(q)\bigr)} .
+\]
+Disjoint centers contribute additively.}
+
+\lead{Proof.}
+Here is the special case of the price criterion that we need.
+At zero prices the sorted squared Smith contributions are
+\(\mu_1=1\), then \(\mu_i\le q^D\) for \(i>1\).
+Set \(\mu_{d+2}=0\). At any strict gap
+\(\mu_j>\mu_{j+1}\) the column sets realizing the best \(j\)-minors
+are bases of the first \(j\) normalized residue rows.
+Let \(r_j\) be their rank table. The first row is everywhere nonzero.
+Hence \(r_j(S)\ge1\) for \(S\ne\varnothing\).
+
+Put \(\rho(S)=\sum_j(\mu_j-\mu_{j+1})r_j(S)\), omitting ties.
+Its total is \(1+q^D P_V(q)\). The first rank has zero deficit on
+nonempty sets, and higher deficits are at most \(d+1-|S|\). Therefore
+\[
+ \rho(S)\ge1,\qquad \rho(E)-\rho(S)\le (d+1-|S|)q^D .
+\]
+For each proper nonempty \(S\), \(q^D\le1/d\le\rho(S)/|S|\).
+This is precisely the constant-price criterion of Theorem H in
+\hier{}. The common-price value gives the displayed result.
+
+\head{A uniform safe choice}
+For a finite collection with column counts bounded by \(d_0\) and
+orders bounded by \(H\), take \(D=H+d_0+1\). It meets both conditions.
+
+\foot{The scalar is an exponential placed value. It is neither ordinary
+tensor rank nor the rank of a flattening. The effective calculation
+in the companion paper gives alternative verification by minors.}
+
+\page{A three-site realization}{11 \quad Proof of Theorem B}{Square classes with repeated exponents}
+For a common \(D\), let \(A=1+X^DP\) and \(B=1+X^DQ\),
+where \(P,Q\in\Z[X]\) have nonnegative coefficients and degrees
+less than \(D\). Write \(A(1)\) for the size of its center.
+
+\band{\HH{Lemma 6 \quad Separation by a gap}
+If \(AB\) is a square up to a nonzero rational factor in \(\Q(X)\),
+then \(A=B\). In particular the radicals \(\sqrt{A(1)A(X)}\) for
+different \(A\)'s have distinct square classes.}
+
+\lead{Proof.}
+A rational function whose square is a polynomial is a polynomial.
+Remove the constant factor by evaluating a polynomial square root
+at zero and dividing by its nonzero constant term. This gives
+\(W^2=AB\), \(W(0)=1\). Both \(W\) and \((A+B)/2\)
+have degree less than \(2D\). Now
+\[
+     \left(\frac{A+B}{2}-W\right)
+     \left(\frac{A+B}{2}+W\right)=\frac{(A-B)^2}{4}
+                                      \equiv0\pmod {X^{2D}} .
+\]
+The second factor is a unit at the origin. Thus the first is divisible
+by \(X^{2D}\) and must vanish. The right side is zero, giving \(A=B\).
+
+\head{From one exact number to a multiset}
+Evaluation at \(X=e^{-2}\) embeds \(\Q(X)\) in \(\R\), by
+Hermite--Lindemann. In the extension obtained by adjoining the
+finitely many roots, a Galois automorphism acts on each by a sign.
+If two roots had the same sign for all automorphisms, their product
+would be in the base field, contradicting Lemma 6. Distinct sign
+characters give linearly independent eigenvectors. In a shortest
+relation apply an automorphism separating two terms, then subtract
+a suitable sign times the original relation to shorten it.
+
+Consequently the sum in Lemma 5, over all centers, determines the
+multiplicity of every distinct \(A\), hence the multiset of all
+\(P_V\). Equal exponents in a single list cause no difficulty.
+
+\foot{The gap is essential to this proof. With unrestricted nonnegative
+coefficients, \(1+2X+X^2\) is already a square. Page 18 of \hier{}
+gives two different polynomial orders with equal readings at every scale.}
+
+\page{A three-site realization}{12 \quad Proof of Theorem B}{Write the flag into a matrix}
+Let \(U=[u_i]\in K^{m\times n}\) be the given representation with
+\(n>0\). For every strict flag
+\(A_1\subsetneq\cdots\subsetneq A_\ell\subseteq E\),
+set \(A_0=\varnothing\). Construct \(V_{\mathcal F}\) on
+\(d=n+m\) columns. The two coordinate spaces of its rows are
+\(K^n\oplus K^m\).
+
+\begin{enumerate}
+\item For each \(i\in A_j\setminus A_{j-1}\), supply the two rows
+\[
+       t^{2j-2}(e_i^{\mathsf T},0),\qquad
+       t^{2j-1}(0,u_i^{\mathsf T}).
+\]
+\item Include all rows of \(t^{2\ell}I_{n+m}\).
+\item Use the marked origin of Lemma 4 with
+\(H=2\ell\), \(D=H+d+1\).
+Take the product of the resulting orders over the flags.
+\end{enumerate}
+
+\band{\HH{Theorem B \quad One value for the full table at level \(\ell\)}
+At the fixed midpoint and scale one, the exponential action value
+determines the chain counts at level \(\ell\) and conversely for fixed
+\(n,m,\ell\). This construction for \(1\le\ell\le n\) uses the
+given columns directly, including dependencies and loops.}
+
+\lead{Proof.}
+For rows \(t^j w\) with \(w\) constant, the multiplicity of Smith
+order \(j\) is the rank jump of the constant rows through that degree.
+Indeed select an independent row basis in increasing order, eliminating
+earlier rows with integral multiples. The remaining independent
+constant rows extend to a constant basis. Thus, with \(s_j=|A_j|\),
+\(a_j=r(A_j)\), \(s_0=a_0=0\), the polynomial is
+\[
+ P_{\mathcal F}(X)=\sum_{j=1}^{\ell}
+  \big[(s_j-s_{j-1})X^{2j-2}+(a_j-a_{j-1})X^{2j-1}\big]
+                              +(d-s_\ell-a_\ell)X^{2\ell}.
+\]
+Its distinct positions record all jumps. Lemmas 4--6 recover the
+multiplicity of each polynomial, which is exactly the required count.
+Shorter flags follow by inserting missing sizes and summing over their
+ranks, then dividing by the number of refinements, fixed by sizes.
+
+\foot{The order has \(d+1\) sheets per flag, with at most
+\((\ell+1)^n\) flags by assigning a first entrance or never entering.
+This gives an exact realization. It is not a polynomial-time algorithm.}
+
+\page{Comparing invariants}{13 \quad The third site without a flag}{Another way to forget the labels}
+There is an intermediate question. Retain the original columns in
+each restriction, and use the two-level action of \hier{}, page 17.
+For a matroid \(M\), let \(\lambda(S)\) be the minimum-norm base
+of the restriction to \(S\). Pool its individual coordinates by size,
+forgetting even which coordinates occurred together. Denote the
+result by
+\[
+    H_{m,b}(M)=\sum_{|S|=m}\#\{i\in S:\lambda_i(S)=b\}.
+\]
+This is the output of the graded reading in Theorem M of the companion
+paper before any mixing of columns.
+
+\band{\HH{Proposition 3 \quad Two incomparable summaries}
+The Tutte polynomial does not determine \(H\), even for simple
+graphs. Conversely \(H\) does not determine the Tutte polynomial,
+even for rational matrices of rank four. Both are determined by
+\(\GI\).}
+
+\head{A statistic readable from the histogram}
+For nonnegative integers \(a,b\) with \(b>0\) put
+\[
+   e_{a,b}(S)=\max_{A\subseteq S}\{a|A|-b r(A)\}.
+\]
+Then
+\[
+        e_{a,b}(S)=\sum_{i\in S}(a-b\lambda_i(S))_+ .
+\]
+Feasibility bounds the maximum from above by this sum.
+The sublevel set with \(\lambda_i\le a/b\) is tight and attains it.
+Consequently \(\sum_{|S|=m}e_{a,b}(S)\) is determined by \(H\).
+
+\head{Conversely}
+For fixed \(m\), the function
+\[
+        t\longmapsto \sum_{|S|=m}\max_{A\subseteq S}(t|A|-r(A))
+                   =\sum_c H_{m,c}(t-c)_+
+\]
+is piecewise linear. Its slope jump at \(c\) is \(H_{m,c}\).
+Extend it as zero on negative \(t\) to include loops. Thus the aggregate
+excess functions and the pooled histograms are equivalent.
+
+\foot{At integral ratios this statistic is closely related to matroid
+union. The parameter \(t\) on this page is a real threshold.
+The formal parameter of the evaluation order is not used here.}
+
+\page{Comparing invariants}{14 \quad Two finite tests}{The Tutte polynomial misses a difference}
+Use vertices \(0,\ldots,7\), writing \(ij\) for an edge.
+Take the column matroids of oriented incidence matrices of the
+following graphs over \(\Q\).
+\[
+\begin{array}{c|llllllllllll}
+G_1 &02&12&13&24&34&05&15&35&16&26&27&67\\
+G_2 &02&24&35&45&06&16&36&56&07&17&47&67
+\end{array}
+\]
+They have identical ordinary rank counts. The following table gives
+the common nonzero entries as \((\text{rank},\text{count})\).
+\begin{center}\small
+\begin{tabular}{cl@{\quad}cl}
+\toprule
+Size&Entries&Size&Entries\\
+\midrule
+0&\((0,1)\)&7&\((5,72),(6,482),(7,238)\)\\
+1&\((1,12)\)&8&\((5,6),(6,183),(7,306)\)\\
+2&\((2,66)\)&9&\((6,36),(7,184)\)\\
+3&\((2,3),(3,217)\)&10&\((6,3),(7,63)\)\\
+4&\((3,30),(4,465)\)&11&\((7,12)\)\\
+5&\((3,1),(4,134),(5,657)\)&12&\((7,1)\)\\
+6&\((4,13),(5,339),(6,572)\)&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\band{\HH{A difference at size eight}
+For \(|S|=8\), the distribution of \(e_{3,4}(S)\) is
+\[
+\begin{array}{c|rrrrr|r}
+ &0&1&2&3&4&\text{sum of excesses}\\ \hline
+ G_1&161&218&78&32&6&494\\
+ G_2&161&219&77&32&6&493
+\end{array}
+\]
+So \(H\) differs. A separate check of the chain tables gives
+\(216\) and \(214\) flags of sizes \((3,8)\) and ranks \((2,6)\).}
+
+\head{How to check the finite enumeration}
+Loop over the \(4096\) masks in increasing order. Use
+\(r(S)=8-c(S)\), where \(c(S)\) counts all components of
+the spanning subgraph, including isolated vertices.
+Initialize \(e(\varnothing)=0\), then use
+\[
+        e(S)=\max\bigl(3|S|-4r(S),\ \max_{i\in S} e(S-i)\bigr).
+\]
+Every proper subset of \(S\) lies in one deletion, proving the
+recurrence. Count by size and rank, and tally the excess at size eight.
+The full calculation is in \texttt{lab/chains.py}.
+
+\foot{These comparisons use integer arithmetic only. The difference
+between \(494\) and \(493\) concerns a sum of excesses. It is independent
+of the one-flag discrepancy in Theorem A.}
+
+\page{Comparing invariants}{15 \quad A converse and an upper bound}{The histogram also forgets something}
+Let \(M_j\) have rank two on four columns with exactly \(j\) disjoint
+parallel pairs, \(j=0,1,2\). Use any distinct rational projective
+directions for the different classes.
+
+\head{The reverse separation}
+For every size \(m\), each entry of \(H_{m,b}(M_j)\) is affine in
+\(j\). For \(m=1\) this is immediate. For \(m=2,3\), any restriction
+contains at most one of the parallel pairs, and the number that
+contain one is \(j\binom{2}{m-2}\). The full four-element set has
+constant principal vector \(1/2\) in all three matroids by uniform
+density.
+
+Principal vectors concatenate under direct sum. Indeed the base
+polytope is the product. For two four-element summands, the contribution
+from a size-\(i\) restriction on one side receives the factor
+\(\binom4{m-i}\) from the other. Hence
+\[
+            H(M_0\oplus M_2)=H(M_1\oplus M_1).
+\]
+The numbers of bases are \(6\cdot4=24\) and \(5^2=25\).
+Thus the Tutte polynomials differ.
+
+\head{Why the full rank-word distribution suffices}
+For \(t\in[0,1]\) and fixed \(S\), consider on the base polytope
+of \(M\) the concave function
+\[
+                    f_{S,t}(x)=\sum_{i\in S}\min(x_i,t).
+\]
+Its maximum equals \(t|S|-e_{t,1}(S)\), extending the excess notation
+to real thresholds. Indeed one may extend any base of the restriction
+to a point of the full base polytope by extending its basis constituents.
+For the reverse inequality use \(x(A)\le r(A)\) on every \(A\subseteq S\).
+The principal base on the restriction attains the bound by page 14.
+
+The maximum of a nonnegative concave function is valuative on these
+polytopes. Integrate the indicator of intersection with its closed
+convex superlevel sets. Each such indicator is Euler characteristic
+of the intersection, since the sets here are compact polytopes.
+It respects indicator relations by additivity. Sum over \(|S|=m\)
+to make the valuation symmetric. At rational thresholds the maximum
+is rational, so \href{https://arxiv.org/abs/0908.2988}{universality
+of \(\GI\)} applies. Page 14 now recovers
+all entries of \(H\). This finishes Proposition 3.
+
+\foot{The hierarchy has a specified upper endpoint, the permutation
+rank distribution. This establishes a comparison with both unlabelled
+summaries while retaining the distinction from labelled data.}
+
+\end{document}

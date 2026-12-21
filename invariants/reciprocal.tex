@@ -1,0 +1,1092 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{Changing the powers in reciprocal equations}
+\input{style}
+\usepackage{tikz}
+\newcommand{\Dg}{\mathsf D}
+\newcommand{\bd}{\mathbf d}
+\newcommand{\bx}{\mathbf x}
+\newcommand{\bv}{\mathbf v}
+\newcommand{\GF}{\mathscr D}
+\newcommand{\rg}{\mathcal G}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\EFSS}{\href{https://arxiv.org/pdf/2011.14182\#page=3}{Eur, Fife, Samper and Seynnaeve, Theorem 1.4}}
+\newcommand{\EFquestion}{\href{https://arxiv.org/pdf/2011.14182\#page=10}{Eur, Fife, Samper and Seynnaeve, Remark 5.2}}
+\newcommand{\BK}{\href{https://arxiv.org/pdf/1510.00682\#page=5}{Bonin and Kung, Theorem 3.3}}
+\newcommand{\DF}{\href{https://arxiv.org/pdf/0908.2988\#page=3}{Derksen and Fink, Theorem 1.4}}
+\newcommand{\WA}{\href{https://doi.org/10.37236/12163}{Wakefield, \textit{Chain Tutte Polynomials}}}
+\hypersetup{pdftitle={Changing the powers in reciprocal equations},
+pdfsubject={A geometric deletion-contraction proof, a degree formula and its inverse problems}}
+\begin{document}
+\color{ink}
+
+\page{Main results}{Research manuscript \quad / \quad \mydate}{Changing the powers in reciprocal equations}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}Which geometric information can a family\\
+of polynomial degrees recover?\par}
+
+Let \(L\subset\C^E\) have dimension \(r\). Denote the rank of its
+coordinate forms on \(S\) by \(r(S)\), and the resulting matroid by \(M\).
+For generic \(s_i\) count the solutions \(x\in(\C^*)^E\) of
+\[
+     (1/x_i)_i\in L,\qquad
+                (s_i x_i^{d_i}-x_i)_i\in L^\perp .
+\]
+The pairing is bilinear. At \(d_i=2\) this is the reciprocal
+likelihood problem for a diagonal linear concentration model.
+
+\band{\HH{Theorem A \quad The degree at unequal powers}
+For positive integers \(d_i\) the generic number of solutions is
+\[
+  \boxed{\displaystyle
+  \Dg_M(\bd)=\sum_{S\subseteq E}(-1)^{r+|S|}
+       \min_{\substack{B\ \mathrm{basis}\\\mathrm{of}\ S}}
+                                  \prod_{i\in B}d_i.}
+\]
+The empty product is one. The solutions are simple.
+If the powers are all \(d\), this specializes to the known answer
+\((-d)^r\chi_M(1/d)\) of \EFSS{}.}
+
+\head{Three inverse results for loopless \(M\)}
+\begin{itemize}
+\item \textbf{Keep labels.} Using just two powers \(a<b\) recovers
+every matroid from the degrees of all assignments if and only if
+\(a\nmid b\). The test is sharp on rational plane configurations.
+\item \textbf{Count without labels.} With \(k\) power levels and
+coordinate deletions, a generating polynomial of degrees is equivalent
+to all chain rank counts through length \(k\).
+\item \textbf{Keep every coordinate.} Sum over the permutations of
+an ordered list of powers. The top homogeneous part alone is equivalent
+to the full permutation rank-word invariant \(\rg\).
+\end{itemize}
+
+\foot{Pages 2--8 give a geometric deletion--contraction proof, as
+suggested in \EFquestion{}. Pages 9--15 give the inverse results and
+tests. Page 16 specifies the role of three-site recovery.
+Pages 17--20 give the exact two-power criterion and examples.}
+
+\page{The problem}{01 \quad A family of score equations}{What is being counted?}
+Work on a complex vector space \(V\) of dimension \(r\) with linear
+forms \(\ell_i\in V^*\) spanning \(V^*\). Let \(L\) be the image of
+the map \(z\mapsto(\ell_i(z))_i\).
+Then \(r(S)=\dim\langle\ell_i:i\in S\rangle\).
+A zero form is a loop and gives no solution. Otherwise we work on
+the complement \(U\) of the hyperplanes \(\ell_i=0\).
+Writing \(y_i=\ell_i(z)\) and \(x_i=1/y_i\), the equations on page 1
+become the single covector equation
+\[
+            \sum_i \left(\frac{s_i}{y_i^{d_i}}-\frac1{y_i}\right)
+                         \ell_i=0\quad\text{on } U .                 \tag{1}
+\]
+The changes of variables are isomorphisms on the relevant open sets.
+
+\head{At power two}
+For a diagonal covariance matrix with diagonal \(y\in L\), the
+negative Gaussian log likelihood, up to constants and scale, is
+\(\sum_i(\log y_i+s_i/y_i)\).
+Its critical equations are (1) with \(d_i=2\).
+This is the reciprocal problem for the concentration model of
+\EFSS{}. It is also the ordinary covariance likelihood problem
+on the diagonal space \(L\).
+The real problem in \textit{How many Gaussian score solutions are real?}
+is the case of dimension two.
+
+\band{\HH{A slightly stronger statement}
+The same degree formula holds for
+\[
+                   \sum_i P_i(1/y_i)\ell_i=0,                       \tag{2}
+\]
+where \(P_i\) has no constant term and degree \(d_i\).
+For \(d_i\ge2\) fix its linear coefficient to be \(-u_i\)
+with \(u_i>0\) and allow any fixed intermediate coefficients.
+Vary the leading coefficients independently and generically.
+When \(d_i=1\), vary its sole coefficient generically.
+This includes (1) by translating \(s_i\) to \(s_i-1\) at power one.}
+
+Throughout, a generic choice means one in a nonempty Zariski open
+set over \(\C\). The degree concerns the system on \(U\).
+For cleared polynomial equations one must saturate by \(\prod_i y_i\).
+All spaces in the proof are finite dimensional.
+
+\foot{For an experiment retaining \(S\) we use the image of \(L\) on
+those coordinates. Its dimension is \(r(S)\). The unused directions
+of the original parameter space are quotiented out.}
+
+\page{Counting}{02 \quad The proposed recurrence}{How a minimum cost enters}
+Write \(w(S)=\min_{B\ {\rm basis\ of}\ S}\prod_{i\in B}d_i\).
+In increasing order of \(d_i\), scan \(S\), keeping a form whenever
+it increases rank. This realizes the minimum. Indeed every initial
+segment contributes as many elements as its rank permits. The sorted
+list of costs is thus coordinatewise minimal, even in a tie.
+
+\band{\HH{Deletion and contraction at a least power}
+Choose \(e\) of smallest \(d_e\).
+The expression on page 1 starts at \(1\) on the empty ground set,
+vanishes in the presence of a loop, and otherwise satisfies
+\[
+ \Dg_M=
+ \begin{cases}
+ (d_e-1)\Dg_{M/e}, &e\text{ a coloop},\\[2pt]
+ \Dg_{M\setminus e}+d_e\Dg_{M/e}, &\text{otherwise}.
+ \end{cases}                                                       \tag{3}
+\]
+The powers on the right are restricted to the remaining indices.}
+
+To verify this, pair \(S\) and \(S\cup\{e\}\) for \(S\subseteq E-e\).
+If \(e\) is a nonloop, the greedy rule may take it first, so
+\(w_M(S\cup e)=d_e w_{M/e}(S)\).
+Contraction means restriction of the remaining forms to
+\(H=\ker\ell_e\). For a coloop the sign of the deletion term changes
+because the deletion also has rank \(r-1\). For a loop the paired
+weights coincide.
+
+\head{A small example}
+For the three forms \(x,y,x+y\), take increasing costs \(a\le b\le c\).
+The degree is
+\[
+        1-a-b-c+ac+bc=(b-1)(c-1)+a(c-1).
+\]
+In the subset sum the term \(ab\) cancels with the minimum cost
+of a basis of the whole set. Geometrically, removing the first line
+leaves two independent lines. Contracting it makes the other two
+parallel. The order of the choice in (3) matters when costs differ.
+
+\foot{The remaining job is to prove (3) for the number of solutions.
+The two terms come from two different regions in parameter space.
+The proof keeps track of the solutions approaching the hyperplanes
+and also those that might try to leave every bounded set.}
+
+\page{The geometric proof}{03 \quad Generic parameters}{A degeneration with exactly two contributions}
+If \(E\) is empty, there is one point. A loop gives no point.
+If a chosen \(e\) is a coloop, use \(y_e\) as a separate coordinate.
+Its equation \(P_e(1/y_e)=0\) has \(d_e-1\) simple nonzero solutions
+generically. Indeed \(P_e(X)/X\) has nonzero constant, and a generic
+top coefficient avoids multiple roots by the one-variable critical
+value test. For \(d_e=1\) the count is zero.
+
+Now assume the configuration is loopless and a least-power index
+\(e\) is not a coloop. Write
+\[
+   H=\ker\ell_e,\quad
+   F(z)=\sum_{i\ne e}P_i(1/y_i)\ell_i,\qquad
+             F(z)+tP_e(1/y_e)\ell_e=0.                             \tag{4}
+\]
+All other coefficients stay fixed. The forms other than \(e\) still
+span \(V^*\). At \(t=0\), off \(H\), we see the deletion problem.
+On \(H\) the tangential equations are precisely the contraction problem.
+
+\head{Generic fibers are finite and simple}
+On \(U\), the equations are affine in the varying top coefficients.
+For each \(z\) the coefficient columns are nonzero multiples of the
+spanning forms. Thus the incidence space is a smooth affine bundle
+over \(U\) of dimension \(|E|\). Its projection to the parameter space
+of dimension \(|E|\) either misses a dense open set or has finite
+smooth generic fibers, by generic smoothness in characteristic zero.
+The same holds for deletion and contraction, with the loop case
+understood separately.
+
+\band{\HH{A transversality condition that costs no choices}
+Generically no deletion solution lies on \(H\). In the deletion
+incidence space, requiring \(z\in H\) lowers the dimension by one,
+since the coefficient map still has full rank wherever the other
+forms are nonzero. In particular at every contraction solution
+the normal component of \(F\) is nonzero.}
+
+Choose the coefficients in the intersection of the finitely many
+required opens. Further conditions will be identified on the next
+pages. Each is open and dense for the original system or for a smaller
+one, and hence also after pulling back to the original parameter space.
+
+\foot{It would be insufficient simply to set \(t=0\) after clearing
+denominators. That would introduce spurious components and would give
+no control of sequences approaching more than one deleted hyperplane.}
+
+\page{The geometric proof}{04 \quad A leading-term lemma}{Why large reciprocals cannot cancel}
+Let \(S\) be any nonempty set of nonzero forms, and \(a_i\) the
+coefficient of \(X^{d_i}\) in \(P_i\). Consider limits, with
+\(\rho\to0^+\), of the form
+\[
+               \rho^{-1/d_i}\ell_i(z_\rho)\longrightarrow b_i\ne0
+                          \qquad(i\in S).
+\]
+The points \(z_\rho\) may vary arbitrarily along a sequence.
+The limit \(b\) lies in a fixed linear subspace \(W\subset\C^S\) of
+dimension \(r(S)\), stable under \(b_i\mapsto\lambda^{D/d_i}b_i\)
+for \(\lambda\in\C^*\) and \(D\) any common multiple of the \(d_i\).
+
+\head{Construct the subspace}
+Group \(S\) by equal \(d_i\), ordering the groups by increasing
+\(d_i\). For each group take its coordinate image on the joint kernel
+of all earlier forms. Let \(W\) be the product of these images.
+The dimensions are the consecutive rank increments, and the action
+scales each group by a scalar.
+
+For a group of exponent \(d\), the earlier coordinates are all
+\(o(\rho^{1/d})\). Subtract from \(z_\rho\) a fixed linear lift of
+these earlier coordinates from their image. The correction is
+\(o(\rho^{1/d})\). The corrected vector lies in the earlier kernel,
+so the limit in this group lies in the prescribed image.
+
+\band{\HH{Lemma 1 \quad Generic noncancellation}
+For generic \(a=(a_i)\) there is no such limit satisfying
+\[
+                       \sum_{i\in S} a_i b_i^{-d_i}\ell_i=0 .
+\]
+For each allowed \(b\), these are \(r(S)\) independent linear
+conditions on \(a\). The scaling above preserves the equation since
+it multiplies every term by \(\lambda^{-D}\). Fix one \(b_i=1\).
+This leaves at most \(r(S)-1\) parameters for \(b\). Consequently the
+incidence image in \(a\)-space has closure of codimension at least one.}
+
+There are finitely many \(S\). Impose the resulting condition for
+the original, deleted and contracted lists of forms. In the contracted
+list, apply the lemma to subsets of nonzero restricted forms.
+
+\foot{The simultaneous rescaling is essential for unequal exponents.
+Scaling all the coordinates by the same power would lose some of the
+terms of the leading equation.}
+
+\page{The geometric proof}{05 \quad Nonzero parameter}{Constancy off a finite exceptional set}
+We claim the number of roots of (4) at \(t=1\) is its number at
+every sufficiently small nonzero \(t\).
+First exclude the finitely many \(t\) that fail one of the following
+conditions.
+\begin{itemize}
+\item The fiber is finite and simple.
+\item The top coefficients, with the \(e\)-th one multiplied by \(t\),
+satisfy Lemma 1 for the full configuration.
+\item No nonempty subset of the linear coefficients of the \(P_i\),
+with the \(e\)-th one multiplied by \(t\), sums to zero.
+\end{itemize}
+All three properties hold on a Zariski open set containing \(1\).
+For the last condition the coefficients are negative reals except
+for the independently varying power-one entries. Also exclude \(0\).
+
+\head{No coordinate can tend to infinity}
+Suppose \(t\to t_0\) in the remaining set.
+After taking a subsequence, let \(J\) consist of the coordinates
+with \(|y_i|\to\infty\) and let all others be bounded.
+Lift the bounded coordinates by a fixed linear section of their
+image. Subtraction gives \(v\in V\) annihilated by those coordinates
+and with \(\ell_i(v)=y_i+O(1)\) for \(i\in J\).
+Evaluate (4) on \(v\). Each term indexed by \(J\) tends to its
+linear coefficient, with the \(e\)-term scaled by \(t_0\).
+Thus \(J\) must be empty. Since the forms span, \(z\) is bounded.
+
+\band{\HH{No coordinate can tend to zero}
+Otherwise set \(R=\max_i |1/y_i|^{d_i}\to\infty\).
+Pass to a subsequence where each \(y_i^{-d_i}/R\) has a limit and
+let \(S\) index the nonzero ones. This set is nonempty.
+For \(i\in S\), after a further subsequence \(R^{1/d_i}y_i\to b_i\ne0\).
+Dividing (4) by \(R\) yields the forbidden equation of Lemma 1 with
+\(\rho=1/R\). All lower powers vanish in this limit.}
+
+The implicit function theorem continues all simple roots locally.
+The two bounds prevent any further roots from appearing along a
+convergent sequence. The number is locally constant, hence constant
+on the complex line minus the excluded finite set.
+
+\foot{The path between the two fibers can leave the real axis.
+This is an argument about the complex degree. It does not assert
+constancy of real counts across the exceptional values.}
+
+\page{The geometric proof}{06 \quad The singular limit}{Only the distinguished form may vanish}
+Let \(t\to0\) through nonexceptional values. The argument with \(J\)
+on page 6 still bounds \(z\). Indeed the linear coefficient sums
+outside \(e\) are nonzero, and \(J=\{e\}\) is impossible since the
+other forms span. We must show that all \(y_i\) with \(i\ne e\)
+stay away from zero.
+
+Suppose instead
+\[
+                    R=\max_{i\ne e}|1/y_i|^{d_i}\to\infty.
+\]
+Again choose a nonempty active set \(S\) of indices outside \(e\)
+with \(R^{1/d_i}y_i\to b_i\ne0\). The other normalized powers
+\(y_i^{-d_i}/R\) outside \(e\) tend to zero.
+By (4), the scalar \(t P_e(1/y_e)/R\) stays bounded, since
+\(\ell_e\ne0\). Take a subsequential limit.
+
+\head{If the scalar limit is zero}
+Dividing (4) by \(R\) gives the impossible leading equation of
+Lemma 1 for the deletion.
+
+\head{If the scalar limit is nonzero}
+Then \(y_e\to0\) and \(|y_e|^{d_e}=O(|t|/R)\), by the leading
+coefficient of \(P_e\). Choose \(v\) with \(\ell_e(v)=1\).
+The vectors \(z'=z-y_e v\) lie on \(H\). For every \(i\in S\)
+we have
+\[
+     |y_e|=O\big((|t|/R)^{1/d_e}\big)=o(R^{-1/d_i}),
+\]
+because \(d_e\le d_i\). Hence \(R^{1/d_i}\ell_i(z')\to b_i\ne0\).
+In particular none of the forms in \(S\) vanishes identically on \(H\).
+
+\band{\HH{The contradiction on \(H\)}
+Restrict the covector (4) to \(H\) and divide by \(R\).
+The \(e\)-term disappears exactly. The result in the limit is
+\[
+                     \sum_{i\in S} a_i b_i^{-d_i}\ell_i|_H=0,
+\]
+for the limits just realized on \(H\). This contradicts Lemma 1
+for the contraction.}
+
+\foot{This is where the least-power hypothesis in (3) enters the
+geometry. The displacement to the contracting hyperplane has to be
+negligible on every other active scale.}
+
+\page{The geometric proof}{07 \quad Counting branches}{Why contraction contributes exactly the power}
+All limiting points are now in a bounded region away from the other
+hyperplanes. A limit off \(H\) solves the deletion equations and
+continues as exactly one simple root by page 4. A limit on \(H\)
+solves the tangential contraction equations. If the contraction has
+a loop, there is no such limit.
+
+Use a normal coordinate \(w=\ell_e(z)\) near a contraction solution.
+The tangential equations \(F(z)|_H=0\) contain no \(t\) and have
+invertible tangent Jacobian by simplicity. They therefore determine
+a unique analytic \(z=z(w)\). Along it \(F(z(w))=c(w)\ell_e\),
+with \(c(0)\ne0\) by the transversality on page 4.
+
+\band{\HH{The normal equation}
+It remains to solve
+\[
+              w^{d_e} c(w) + t A(w)=0,\qquad
+              A(w)=w^{d_e}P_e(1/w),\quad A(0)=a_e\ne0 .
+\]
+Take an analytic \(d_e\)-th root of the unit \(-c(w)/A(w)\).
+Multiplying \(w\) by this root is an analytic change of coordinate.
+The equation becomes \(v^{d_e}=t\).
+There are exactly \(d_e\) distinct local solutions for small nonzero
+\(t\), all off \(H\).}
+
+There are only finitely many possible limits. If arbitrarily small
+\(t\) gave a root outside neighborhoods of these limits, the bounds
+on pages 6--7 would give a subsequence converging to one of them.
+Thus the branches above account for the complete degree. By page 6
+this proves (3) for the generic number of solutions and finishes
+Theorem A by induction. \emptyend
+
+\head{A real version of the local calculation}
+For real generic coefficients and sufficiently small positive \(t\),
+each real deletion point persists. At a real contraction solution the
+leading relation is \(w^{d_e}\sim-t a_e/c(0)\).
+For odd \(d_e\) exactly one local root is real. For even \(d_e\)
+there are two if \(-a_e/c(0)>0\) and none if it is negative.
+This follows by rescaling \(w=t^{1/d_e}u\) and continuing the distinct
+roots of \(c(0)u^{d_e}+a_e\).
+
+\foot{This answers the geometric request in \EFquestion{} when the
+powers coincide. The real statement applies near the degeneration.
+Continuing to \(t=1\) can cross real discriminant points.}
+
+\page{An exact check}{08 \quad Returning to the equations}{The effect of a special coefficient}
+Take the three forms \(z_1,z_2,z_1+z_2\).
+Use variables \(x_i=1/y_i\) and one extra variable \(w\).
+With \(P_i(X)=s_i X^{d_i}-X\), the polynomial equations are
+\[
+ \begin{aligned}
+    x_1x_2&=x_3(x_1+x_2),& wx_1x_2x_3&=1,\\
+    P_1(x_1)+P_3(x_3)&=0,&P_2(x_2)+P_3(x_3)&=0.
+ \end{aligned}
+\]
+The extra equation enforces nonvanishing. Here are exact
+Gr\"obner-basis calculations over \(\Q\).
+\[
+\begin{array}{cccc}
+  \toprule
+  \text{Powers}&s&\text{Generic degree}&\text{Actual length}\\
+  \midrule
+  2,2,2&2,5,7&3&3\\
+  2,3,3&2,5,7&8&8\\
+  2,3,5&2,5,7&16&16\\
+  1,2,3&13,31,57&4&4\\
+  1,2,3&3,7,17&4&3\\
+  1,2,3&2,5,7&4&1\\
+  \bottomrule
+\end{array}
+\]
+The last two rows have linear coefficients
+\((2,-1,-1)\) and \((1,-1,-1)\). A nonempty subset sum is zero
+in each. This violates the nonescape test on page 6.
+
+\band{\HH{The final row by hand}
+Here \(P_1(X)=X\) gives
+\(x_1=x_3-7x_3^3\). Thus
+\(x_2=(7x_3^2-1)/(7x_3)\). Substitution in the remaining equation
+and cancellation of the excluded factors leaves \(7x_3+5=0\).
+The solution is
+\[
+                    (x_1,x_2,x_3)=(90/49,-18/35,-5/7).
+\]}
+
+\head{One more dimension}
+For \(z_1,z_2,z_3,z_1+z_2+z_3\), powers \(2,2,2,3\) and
+\(s=(2,3,5,7)\), the same test gives length \(14\).
+The deletion has independent forms of powers \(2,2,3\), degree \(2\).
+The contraction has three forms of rank two and degree \(6\).
+The ordered recurrence indeed gives \(2+2\cdot6\).
+
+\foot{The script \texttt{lab/reciprocal.py} computes lexicographic
+bases and checks univariate square-freeness and linear recovery of the
+other coordinates. These finite examples test the general proof.
+They do not establish it.}
+
+\page{Inverse problem I}{09 \quad Retain the coordinate labels}{Two choices per coordinate are enough}
+Assume \(M\) is loopless and the ground labels are known.
+Use \(d_i=2\) for \(i\in A\), \(3\) otherwise, and write \(D(A)\)
+for the generic degree. Greedy selection gives
+\[
+       D(A)=(-1)^r\sum_{S\subseteq E}(-1)^{|S|}
+                     2^{r(S\cap A)}3^{r(S)-r(S\cap A)} .
+\]
+
+\band{\HH{Theorem B \quad A labelled inverse}
+Take the Boolean M\"obius transform
+\[
+        H(F)=\sum_{A\subseteq F}(-1)^{|F|-|A|}D(A).
+\]
+Its support is exactly the set of flats of \(M\).
+Consequently the labelled degree table determines the labelled
+matroid, and conversely.}
+
+\lead{Proof.}
+In the expanded sum fix \(S\). If \(F\not\subseteq S\), toggling
+a member of \(F\setminus S\) in \(A\) cancels that entire contribution.
+If \(F\subseteq S\), then \(S\cap A=A\).
+Writing \(f=r(F)\), the remaining sum factors as
+\[
+ \begin{aligned}
+ H(F)&=\bigg[\sum_{A\subseteq F}(-1)^{f+|A|}
+              2^{r(A)}3^{f-r(A)}\bigg]\\
+ &\hspace{9mm}\cdot
+       \bigg[\sum_{T\subseteq E\setminus F}
+         (-1)^{r-f+|T|}3^{r(T\cup F)-f}\bigg]\\
+     &=(-2)^f\chi_{M|F}(3/2)\ \Dg_{M/F}(3).
+ \end{aligned}
+\]
+Here \(\chi_M(q)=\sum_{S\subseteq E}(-1)^{|S|}q^{r-r(S)}\).
+
+The first bracket is odd. Only \(A=\varnothing\) has rank zero.
+If \(F\) is a flat the second bracket is \((-1)^{r-f}\) modulo three
+since only the empty \(T\) preserves \(f\). If \(F\) is not a flat,
+toggle a fixed element in \(\cl(F)\setminus F\) in \(T\). It does not
+change the rank, so the bracket is zero. This proves the assertion. \emptyend
+
+\foot{The same proof works for \(1\le a<b\) with \(b/a\) nonintegral.
+The first bracket becomes \((-a)^f\chi_{M|F}(b/a)\), which cannot
+vanish since the characteristic polynomial of a loopless matroid is
+monic with integer coefficients.}
+
+\page{Inverse problem I}{10 \quad Reading the transform}{From the support to every rank}
+A flat is a subset \(F\) such that \(r(F\cup e)>r(F)\) for every
+outside element \(e\).
+The contraction has loopless ground set exactly when \(F\) is a flat.
+For any loopless matroid and any fixed integer \(b\ge2\),
+\(\Dg_M(b)>0\). Indeed deletion preserves looplessness. In (3)
+the coloop factor is positive, and in the remaining case the deletion
+term is positive and the contraction term nonnegative.
+The empty case is \(1\).
+
+\head{Recover the rank oracle}
+Intersect all detected flats containing \(A\) to get \(\cl(A)\).
+For any flat \(F\), the length of a longest strict chain of flats
+from \(\varnothing\) to \(F\) is \(r(F)\).
+A strict step increases rank, and the closures of prefixes of a basis
+of \(F\) give a chain of that length. Thus
+\[
+         r(A)=\text{length of a longest chain to }\cl(A).
+\]
+There is no need to know \(r(E)\) before taking the transform.
+
+\band{\HH{Example \quad Three points of rank two}
+For the system of page 9 the data depend only on \(|A|\).
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Size & 0 & 1 & 2 & 3\\
+\midrule
+Degree \(D\)&10&8&6&3\\
+Transform \(H\)&10&\(-2\)&0&\(-1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The flats are the empty set, all singletons and the whole set.
+The zero at size two says every pair already spans.}
+
+\head{Why the choice of powers matters}
+If a loop is permitted, all degrees are zero. If we only vary one
+common exponent, the polynomial \(\chi_M\) is all that can be read.
+Even the full ordinary Tutte polynomial does not usually specify
+the incidences. The two-power result keeps the assignment as part of
+the experiment. It uses \(2^{|E|}\) degrees in the full table.
+
+\foot{For \(U_{2,3}\) the value \(\chi(2)\) vanishes, so powers two
+and four miss the whole-set flat. Missing one flat alone need not
+destroy recovery. Pages 17--19 prove actual coincidences.}
+
+\page{Inverse problem II}{11 \quad Forget the labels}{A degree interpretation of chain counts}
+Use \(k\) ordered power levels \(1\le d_1<\cdots<d_k\).
+For each retained set \(L\subseteq E\), assign each of its coordinates
+a level by \(\phi:L\to[k]\).
+Write \(D(L,\phi)\) for the generic degree of that experiment on the
+coordinate image. The sign below uses its model dimension.
+Introduce variables \(z,x_1,\ldots,x_k\) and form
+\[
+  \GF_k(z,\bx;\bd)=
+  \sum_{L\subseteq E} z^{n-|L|}(-1)^{r(L)}
+       \sum_{\phi:L\to[k]} D(L,\phi)\prod_{i\in L} x_{\phi(i)} .
+\]
+We retain only sums for experiments with the same level sizes.
+The exponents \(d_i\) act here as polynomial arguments of the degree
+formula valid on the ordered region.
+
+\band{\HH{Theorem C \quad Chain equivalence}
+At fixed \(n\), this polynomial is equivalent to the table of
+sizes and ranks on all chains through length \(k\).
+For \(A_0=\varnothing\), \(\Delta s_i=|A_i|-|A_{i-1}|\) and
+\(\Delta r_i=r(A_i)-r(A_{i-1})\), one has
+\[
+  \boxed{\displaystyle
+   \GF_k=\sum_{A_1\subseteq\cdots\subseteq A_k}
+    \left(z+\sum_{i=1}^k x_i\right)^{n-|A_k|}
+          \prod_{i=1}^k(-x_i)^{\Delta s_i}d_i^{\Delta r_i}.}
+\]}
+
+\lead{Proof.}
+Expand Theorem A with \(S\subseteq L\).
+The two dimension signs cancel. On \(S\) the greedy rule uses
+\(\Delta r_i\) elements of color \(i\), with \(A_i\) the elements of
+\(S\) of color at most \(i\). This gives the product, including
+\((-1)^{|S|}\). Each element outside \(S\) can be omitted, of
+weight \(z\), or included in \(L\) with any color, of total weight
+\(\sum x_i\). This proves the formula.
+
+Conversely the substitution \(y_i=-x_i,\ w=z+\sum x_i\) is
+invertible. The exponents in \(w,\mathbf y,\bd\) count chains with
+exactly the given successive increments. Weak chains and shorter
+strict chains determine each other by removing repeated sets. \emptyend
+
+\foot{These are the rank tables underlying \WA{}.
+Page 13 explains how ordinary integer degree experiments suffice for
+interpolation and how many power levels can be necessary.}
+
+\page{Inverse problem II}{12 \quad How many different powers?}{Every additional level can matter}
+The right side of Theorem C has degree at most \(n\) in each \(d_i\).
+For each level choose \(n+1\) distinct positive multiples of four,
+with every choice at one level smaller than every choice at the next.
+Ordinary grid interpolation recovers the polynomial.
+Even the sign of a single contribution can be inferred from its
+degree when \(M\) is loopless. Every nonempty \(S\) has positive
+rank, so Theorem A gives
+\[
+                        D(L,\phi)\equiv(-1)^{r(L)}\pmod 4 .
+\]
+One can therefore form the signed sums directly from individual
+integer degrees, without knowing any of the ranks in advance.
+
+\head{Now forbid deletions}
+Let \(k\ge2\). Take the rank-\(2k\) pair \(M_+,M_-\) of
+\textit{One flag apart}, Theorem A, on \(N\) labels.
+For fewer than \(k\) levels all degree polynomials agree, even with
+deletions allowed. With exactly \(k\) levels the only differing
+sizes are \(s_i=k+2i-1\). Each choice between ranks \(k+i\)
+and \(k+i-1\) has a discrepancy equal to the product of the
+respective signs \(+1,-1\).
+
+\band{\HH{The first discrepancy}
+Put \(d_{k+1}=1\). The difference of the polynomials in Theorem C is
+\[
+ \begin{aligned}
+   &(-1)^{3k-1}x_1^{k+1}x_2^2\cdots x_k^2
+    (z+x_1+\cdots+x_k)^{N-3k+1}\\[-2pt]
+   &\hspace{30mm}\cdot d_1^k\prod_{i=1}^k(d_i-d_{i+1}).
+ \end{aligned}
+\]
+Indeed the lower ranks give the factor \(d_1^k d_2\cdots d_k\).
+Raising the rank at \(i\) multiplies it by \(d_i/d_{i+1}\).
+Taking the signed difference at every \(i\) gives the stated product.}
+
+Set \(z=0,\ x_i=1,\ d_i=i+1\). The ranks of the two full models
+are even. Dividing by \(k^N\) gives the difference of mean degrees
+for independent uniform assignments,
+\[
+                              \frac{2^k}{k^{3k-2}}.
+\]
+This is nonzero at every \(k\). The full-model averages alone thus
+give a strict hierarchy as the number of power levels increases.
+
+\foot{The distinction is between sums or means of degrees for fixed
+assignment statistics. The individual labelled assignments can already
+determine the matroid with two levels by Theorem B.}
+
+\page{Inverse problem III}{13 \quad The complete rank-word invariant}{One sum over permutations}
+Fix \(n,r\) and suppose \(M\) is loopless.
+Give the elements powers \(d_1<\cdots<d_n\) in the order of a
+permutation \(\sigma\). Sum the full-model degrees over all \(n!\)
+permutations, obtaining a polynomial \(J_M(d_1,\ldots,d_n)\) on
+this ordered region. Every variable has degree at most one.
+
+\band{\HH{Theorem D \quad Equivalence with \(\rg\)}
+The homogeneous degree-\(r\) part of \(J_M\) determines the complete
+permutation rank-word distribution \(\rg(M)\). Conversely \(\rg(M)\)
+determines all of \(J_M\).}
+
+\head{Which monomials occur in a fixed order?}
+In the greedy computation for a subset \(S\), fix the positions
+\(I\) of the selected independent elements. They must all be in \(S\).
+At an unselected position the element can belong to \(S\) only if
+it lies in the span of the previously selected elements.
+If such a position exists, its two membership choices cancel in
+the signed sum, without changing any later decision.
+Consequently the coefficient for this one order is
+\((-1)^{r+|I|}\) if the selected elements are independent and
+\emph{every} skipped element lies outside the preceding selected span.
+It is zero otherwise.
+
+This is the broken-circuit condition with the largest element removed
+from a circuit. In particular for \(|I|=r\) a surviving monomial
+has coefficient \(+1\). The selected elements are an ordered basis.
+
+\head{Compare two rules for skipping}
+Fix an ordered basis \(b_1,\ldots,b_r\).
+For every other element \(e\), let \(l(e)\) be the first \(i\)
+with \(e\in\cl(b_1,\ldots,b_i)\), so \(1\le l(e)\le r\).
+In an ordering with this selected basis, let bin \(j\) mean the gap
+after precisely \(j\) basis elements.
+\begin{itemize}
+\item For a top-degree monomial, \(e\) must be in a bin \(j<l(e)\).
+\item For the selected positions to be the rank jumps of the full
+permutation, \(e\) must be in a bin \(j\ge l(e)\).
+\end{itemize}
+
+\foot{A loop would make the first rule impossible and all reciprocal
+degrees zero. This is why the recovery statements assume looplessness.
+The empty ground set has the single empty word and \(J=1\).}
+
+\page{Inverse problem III}{14 \quad Proof of Theorem D}{Two invertible linear substitutions}
+Introduce the common polynomial
+\[
+        H_M(y_1,\ldots,y_r)=
+         \sum_{\text{ordered bases }b}\ \prod_{e\notin b}y_{l(e)} .
+\]
+If \(m_j\) skipped positions lie in bin \(j\), divide the corresponding
+count by \(\prod_j m_j!\), and use the monomial \(\prod_j t_j^{m_j}\).
+Dividing accounts for all orders within each bin. From page 14 the two
+resulting homogeneous polynomials are
+\[
+ \begin{array}{ll}
+ \text{top part of }J_M:&H_M\left(y_i=\sum_{j=0}^{i-1} t_j\right),\\[3pt]
+ \text{rank words } \rg(M):&H_M\left(y_i=\sum_{j=i}^{r} t_j\right).
+ \end{array}
+\]
+There is no last bin in the first polynomial and no initial bin in
+the second. Both substitutions are triangular changes of \(r\)
+variables and invert by taking consecutive differences.
+Thus the top part gives \(\rg\).
+Conversely \(\rg\) gives every chain count, by fixing prefix sizes
+and dividing by the factorials of the size increments and unused tail.
+Theorem C with \(z=0\) and the coefficient of \(x_1\cdots x_n\)
+gives \((-1)^r J_M\). \emptyend
+
+\band{\HH{How this fits known work}
+For a flag of flats with consecutive sizes differing by \(a_i\),
+there are \(\prod_i a_i\) ordered bases inducing the flag.
+It contributes that multiple of \(\prod_i y_i^{a_i-1}\) to \(H_M\).
+This is the catenary data of \BK{} in a rescaled basis.
+The equivalence of catenary data and \(\rg\) is theirs.
+The calculation above identifies the other substitution with an
+average of degrees of reciprocal systems. By \DF{}, \(\rg\) spans
+the valuative invariants of matroids at fixed rank and size.}
+
+\head{A finite interpretation}
+Even one integer sum suffices in principle. Take \(B>2n!+1\)
+and \(d_i=B^{2^{i-1}}\). Every square-free monomial has a different
+power of \(B\), and every coefficient of \(J_M\) has absolute value
+at most \(n!\). Balanced base-\(B\) expansion recovers all of them.
+The exponents in this observation grow very rapidly.
+
+\foot{The transformation uses permutations of powers, with their
+entire distribution of positions. Averaging after first setting all
+powers equal leaves only the characteristic polynomial.}
+
+\page{Arithmetic application}{15 \quad The hierarchy in three languages}{Where the three-site theorem enters}
+Start from a rational matrix of the forms \(\ell_i\), with ground
+size \(n\) and rank \(r\). Fix \(k\ge1\).
+Under the placed rules in \textit{The information in three sites},
+Theorem B of \textit{One flag apart} gives the horizontal equivalence
+in the first line below. Theorem C here gives the second equivalence.
+\[
+ \begin{gathered}
+    \text{one exact three-site value of the flag construction}\\
+        \Updownarrow\\
+    \text{size and rank histograms on chains through length } k\\
+        \Updownarrow\\
+    \text{the polynomial of signed degree totals }\GF_k .
+ \end{gathered}
+\]
+The level-\(k\) tensor uses the forms themselves. It does not use their
+incidence ranks or any of the reciprocal solutions as extra input.
+The direct sum over chains can be large.
+
+\head{With labels there is a second correspondence}
+Apply the labelled restriction hierarchy to
+\(W=[U\,;\,tI]\), where \(U\) is the given constant matrix and \(t\)
+a uniformizer. The least valuation for a full minor on \(S\) is
+\(|S|-r(S)\). The full restriction data are therefore equivalent
+to the labelled ranks and, by Theorem B, to the degrees at powers
+two and three. In this comparison the two equivalences use different
+polynomial systems. No prime chooses a definition of degree.
+
+\band{\HH{The first nontrivial mean difference}
+The \(18\)-column pair from \textit{One flag apart} gives the
+following integers from all \(2^{18}\) two-power assignments.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+& All two & All three & Sum over assignments\\
+\midrule
+\(M_+\)&4,781&33,364&4,833,882,261\\
+\(M_-\)&4,781&33,364&4,833,816,725\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sum difference is \(65{,}536\), hence the mean difference is
+\(1/4\), as predicted on page 13.}
+
+\foot{These are totals over different generic critical systems.
+Only the all-two column has the ordinary reciprocal Gaussian likelihood
+interpretation. The other powers are algebraic deformations.}
+
+\page{Sharp inverse theorem}{16 \quad A necessary and sufficient condition}{Which two powers work?}
+Use one pair of positive integers \(a<b\). Every assignment keeps
+every coordinate, with low power \(a\) on \(A\) and high power
+\(b\) elsewhere. The coefficients are generic for each assignment.
+
+\band{\HH{Theorem E \quad The exact criterion}
+The following conditions are equivalent.
+\begin{enumerate}
+\item The labelled table \(A\mapsto D(A)\) determines every
+finite loopless matroid, using the rank formula in Theorem A.
+\item It determines every labelled simple rational plane
+configuration up to equality of the matroid.
+\item \(a\) does not divide \(b\).
+\end{enumerate}
+If \(a\mid b\), even nonisomorphic simple connected rational
+rank-three matroids can have the same labelled table.}
+
+The implication from 3 to 1 is the argument on page 10, and
+1 implies 2. To finish we analyze the complete obstruction in
+rank three. Write \(H\) for the transform on page 10.
+For every flat \(F\) of rank \(f\), it satisfies
+\[
+         H(F)=(-a)^f\chi_{M|F}(b/a)\,(-b)^{r-f}\chi_{M/F}(1/b).
+\]
+Every nonflat gives zero. In a simple rank-three matroid call
+a rank-two flat a line. A line with \(l\) points has characteristic
+polynomial \((x-1)(x-l+1)\). Consequently
+\[
+             \boxed{H(F)=(b-a)(b-(l-1)a)(b-1)
+                            \qquad(F\text{ a line}).}
+\]
+This is zero precisely when \(l=1+b/a\).
+
+\head{What can be read when \(b=aq\)?}
+On proper sets of size at least two the transform detects
+\emph{every} line other than those of size \(q+1\). Even all
+the numerical values of the transform together carry exactly the
+same information as this list, at fixed labelled ground set and
+within simple rank three. The proof is on page 18.
+
+\foot{At \((a,b)=(2,3)\) there is no invisible line.
+At \((2,4)\) the invisible lines are exactly the triples.
+The distinction depends on divisibility of powers in the equations.}
+
+\page{Sharp inverse theorem}{17 \quad Reading all the other entries}{What happens to an invisible line?}
+Write \(n=|E|\), \(m_i\) for the number of lines through point
+\(i\), and \(P=\sum_L(|L|-1)\) over all lines. If \(b=aq\),
+the list of visible lines determines \(P\) and all \(m_i\).
+Indeed every pair is on a unique line. Count uncovered pairs
+and divide by \(\binom{q+1}2\) to find the number of missing lines.
+At point \(i\), divide the number of uncovered incident pairs by
+\(q\) instead.
+
+\head{The remaining coefficients}
+Each contraction at \(i\) simplifies to \(m_i\) points of rank
+two. The characteristic polynomial in rank three is
+\[
+                  \chi_M(x)=x^3-nx^2+Px-(1-n+P).
+\]
+For the coefficient of \(x\), group rank-two subsets by their
+unique line. On \(l\) points the sum of their signs is \(l-1\).
+The constant term follows by evaluation at one. Thus
+\[
+\begin{aligned}
+ H(\varnothing)&=-1+nb-Pb^2+(1-n+P)b^3,\\
+ H(\{i\})&=(a-b)(1-m_i b+(m_i-1)b^2),\\
+ H(E)&=-b^3+nab^2-Pa^2b+(1-n+P)a^3.
+\end{aligned}
+\]
+All entries are known, and \(D(A)=\sum_{F\subseteq A}H(F)\).
+This proves the claim of exact information.
+
+\band{\HH{A rational obstruction for every integer \(q\ge2\)}
+In an affine plane take a \(q\) by \(q\) grid of rational points.
+Adjoin two labelled points \(N,E_0\) at infinity for the two
+directions. Compare this configuration with the one obtained by
+exchanging just the two directions. All lines that change are
+rows and columns of size \(q+1\). Thus the degree tables agree.
+A triple made of one direction and two points on its line
+changes rank. This proves the implication from 2 to 3.}
+
+In homogeneous coordinates one may take
+\((1,i,j)\) for \(0\le i,j<q\), \(N=(0,0,1)\) and
+\(E_0=(0,1,0)\). Any additional lines entirely among grid points
+are unchanged. Page 19 removes the relabelling symmetry.
+
+\foot{Lean proves this counterexample directly in the indicated
+coordinates, for a variable \(q\), including simplicity, rank three
+and the coincidence of all \(2^{q^2+2}\) degree measurements.}
+
+\page{Sharp inverse theorem}{18 \quad A counterexample without symmetry}{The same data for nonisomorphic matroids}
+Use the construction on page 18 with
+\[
+             p_{ij}=(1,i,(q+2)^j-1),\qquad 0\le i,j<q .
+\]
+There are no additional collinear triples. For three points
+in distinct rows and columns, the determinant is a sum of three
+different powers of \(q+2\) with nonzero integer coefficients of
+absolute value at most \(q-1\). The leading term dominates. If two
+are in a row or column, the third lies on that line only by sharing
+the same row or column.
+
+\head{Mark three points intrinsically}
+Take three distinct numbers in \(\{3,4,5,6\}\setminus\{q+1\}\).
+Use them as the sizes of three new lines through
+\(N,p_{00},p_{01}\), respectively. Give each line fresh private
+points. Make these additions in both configurations at the same
+labels, after the directions have been assigned.
+
+Choose a rational line through a specified point avoiding all other
+old points. Add the private points successively, avoiding all
+previous points and the intersections with all old secants other
+than this new line. These are finite exclusions on a rational line.
+All pairs outside the designated long lines give ordinary two-point
+lines.
+
+\band{\HH{Why the two matroids are different}
+Each added line is the unique line of its size. Its distinguished
+point is its only point incident to a line of size \(q+1\).
+Consequently every isomorphism must match the three specified
+points individually. They are collinear on one side and
+independent on the other. Yet all visible lines agree as labelled
+sets, so all two-power degrees are still identical.}
+
+The matroids are simple of rank three. They are connected since
+any partition of the ground set has a part larger than a line,
+and hence spanning. Indeed \(n\ge q^2+2+9\) exceeds twice
+the maximum line size \(\max(6,q+1)\). This finishes Theorem E.
+\emptyend
+
+\head{A consequence for a third power}
+On simple rank-three matroids any three distinct powers suffice.
+Use the lowest with each of the two higher ones. A line cannot
+be invisible at both ratios, and the lines give the whole matroid.
+The argument does not address arbitrary ranks with integer ratios.
+
+\foot{The program \texttt{lab/grid.py} constructs rational points
+and checks the incidences, the three markings and the transformed
+tables for \(q=2,3,4,5,7,11\). The marking argument is a written proof.}
+
+\page{A finite calculation}{19 \quad Back to six forms}{Exactly which assignment separates?}
+Take \(q=2\) and use the unmarked configurations of page 18.
+Order the six forms as \(N,E_0,p_{00},p_{01},p_{10},p_{11}\),
+with indices \(0,\ldots,5\). The parallel lines of the affine
+grid meet at the two points at infinity. In the six-point
+configuration there are four triples and three ordinary lines.
+The latter pairs are \(01,25,34\).
+
+\band{\HH{One formula for all 64 assignments at powers two and four}
+Here \(n=6,\ P=11,\ m_i=3\).
+Let \(o(A)\) count the ordinary pairs inside \(A\). On both sides
+\[
+                      D(A)=231-42|A|+12o(A).
+\]
+At powers two and three the coefficient on a triple is \(-2\).
+The low-power set \(\{0,2,3\}\) is a triple on one side, while
+on the other it is independent. The degrees are \(48,50\).}
+
+\head{Check the equations without using the formula}
+Keep the original coordinates, interchanging the low-power set
+\(023\) with \(123\) in the second experiment.
+Use the inverse coordinates \(x_i=1/y_i\), writing
+\[
+    y=(u,v,w,u+w,v+w,u+v+w),\qquad P_i=s_i x_i^{d_i}-x_i .
+\]
+Impose the reciprocal circuit equations and
+\[
+        P_0+P_3+P_5=P_1+P_4+P_5=P_2+P_3+P_4+P_5=0.
+\]
+Let \(P=\prod_i x_i\). At \(s=(5,23,17,43,19,37)\) reduction
+modulo \(1{,}000{,}003\) gives the following lengths.
+\[
+\begin{array}{ccrrrr}
+ \toprule
+ (a,b)&A&\text{Total}&P=0&P^2=0&\text{Open}\\\midrule
+ (2,3)&023&105&57&57&48\\
+ (2,3)&123&108&58&58&50\\
+ (2,4)&023&192&87&87&105\\
+ (2,4)&123&192&87&87&105\\\bottomrule
+\end{array}
+\]
+The two middle columns are lengths after adjoining the indicated
+equation. Equality means the ideals generated by \(P,P^2\)
+in the finite quotient coincide. The image of multiplication by
+\(P\) is then exactly the sum of open local factors.
+
+\foot{Page 22 explains the independent checks of simplicity and the
+passage back to characteristic zero. The test at this one sample
+covers both pairs of powers and every assignment.}
+
+\page{A special fiber}{20 \quad Four roots leave the torus}{Where the missing solutions go}
+On the same six forms use powers \((4,4,4,2,2,2)\).
+The low set \(345\) contains just one ordinary pair.
+The generic degree is \(231-126+12=117\).
+For \(s=(2,3,5,7,11,13)\) the open system has exactly
+\(113\) simple complex solutions. The key relation is
+\(s_2=s_0+s_1\).
+
+\head{An explicit chart at the boundary}
+Use the coordinates of page 20. Set
+\[
+       u=-w+w^2V,\qquad v=-w+w^2W.
+\]
+Thus \(y_3=w^2V,\ y_4=w^2W,\ y_5=-w+w^2(V+W)\).
+Multiply the three scores, in their displayed order, by \(w^4\).
+Near \(w=0\) and \(VW\ne0\) the resulting expressions \(G_i\)
+are regular and satisfy
+\[
+\begin{aligned}
+ G_0&=s_0(1-wV)^{-4}+s_3/V^2+O(w^2),\\
+ G_1&=s_1(1-wW)^{-4}+s_4/W^2+O(w^2),\\
+ G_2&=s_2+s_3/V^2+s_4/W^2+O(w^2).
+\end{aligned}
+\]
+At the special sample there are four zeros with \(w=0\),
+one for each choice of the square roots
+\(V^2=-s_3/s_0,\ W^2=-s_4/s_1\).
+
+\band{\HH{All four leave the boundary under perturbation}
+The first two equations have invertible derivative in \(V,W\).
+The third minus the first two is
+\[
+          (s_2-s_0-s_1)-4w(s_0V+s_1W)+O(w^2).
+\]
+Its derivative in \(w\) is nonzero, since \(s_0s_3\ne s_1s_4\).
+The full derivative is invertible. Each point gives one simple
+solution at all nearby parameters, with \(w\ne0\) off the indicated
+hyperplane. All six \(y_i\) are then nonzero.}
+
+The four solutions are distinct because the chart is injective
+off \(w=0\) and the four neighborhoods can be disjoint. They tend
+to the arrangement as the parameters approach the special sample.
+Hence they are separate from continuations of any fixed finite
+list of interior points.
+
+\foot{This is a direct failure of the noncancellation condition
+on page 5. The two low-power forms that vanish quadratically balance
+three high-power forms vanishing linearly.}
+
+\page{Verification}{21 \quad From one prime to complex solutions}{Why the check gives an exact count}
+The test program uses \(p=1{,}000{,}003\). For the special sample
+and powers on page 21 the four lengths in the order of page 20 are
+\[
+                              204,\quad91,\quad91,\quad113.
+\]
+Here and for every row at the first sample, put \(c_i=\nabla y_i\)
+and use the score Jacobian
+\[
+          J=\sum_i (x_i^2-d_i s_i x_i^{d_i+1})c_i c_i^{\mathsf T}.
+\]
+Adjoining \(\det J\) to the original ideal, the normal form of
+\(P\) is zero. Hence every open solution is simple.
+On this open set the reciprocal equations are equivalent to the
+three independent linear relations on \(y\), because all \(x_i\)
+are units. In particular each reported open length counts distinct
+points over an algebraic closure of the finite field.
+
+\head{First obtain a lower bound}
+Over one finite residue extension containing these points, lift them
+in the unramified extension of \(\Q_p\) with that residue field.
+At each stage of lifting from precision \(p^j\) to \(p^{j+1}\),
+the three corrections are uniquely determined by the invertible
+Jacobian modulo \(p\). Completeness gives distinct simple solutions,
+and all denominators remain units. The coordinates are algebraic
+over \(\Q\) since the solutions are isolated and simple for equations
+over \(\Q\). Equivalently the locus with \(P\det J\) inverted
+is zero dimensional. Thus we get the same lower bound over \(\C\).
+
+\band{\HH{Why no other interior point can exist}
+At the first sample these simple points already attain the generic
+degree in every assignment. At the special sample the \(113\)
+simple points together with the four branches on page 21 attain
+\(117\) after perturbation.
+An additional interior point, even on a component, would be
+approached by points with generic coefficients. Indeed the incidence
+space on page 4 is an irreducible smooth affine bundle, and the
+inverse image of the generic parameter open is dense also analytically.
+For a sufficiently close such perturbation all the simple points
+persist in separate neighborhoods, and the four branches in the
+second case are also present. This exceeds the generic degree.}
+
+\foot{The numerical premises are reproducible finite calculations.
+Run \texttt{python3 lab/grid\_systems.py} with Singular on the path.
+The program compares all 128 systems at the first sample and
+separately checks the exceptional system at the second.}
+
+\page{Scope}{22 \quad Sources and proof boundaries}{What is geometric and what is formal?}
+\head{The geometric question}
+\EFSS{} gives the count for equal powers.
+Their \EFquestion{} asks for a geometric explanation of the
+resulting recurrence. Pages 4--8 turn off a single summand.
+They give one branch per deletion point and \(d_e\) branches per
+contraction point and exclude all other limits. For unequal orders
+one must choose a least power. The genericity requirements matter,
+as the examples on pages 9 and 21 demonstrate.
+
+\head{Earlier methods}
+For a related geometric splitting of the logarithmic critical
+variety of a hyperplane arrangement see
+\href{https://arxiv.org/pdf/1110.2799\#page=7}{Denham, Garrousian
+and Schulze, Theorem 3.1}. For degenerations of likelihood equations
+see \href{https://arxiv.org/abs/2107.10518}{Agostini et al.,
+\textit{Likelihood Degenerations}}. For restriction--contraction
+convolutions of matroid polynomials see
+\href{https://arxiv.org/abs/0909.2264}{Kung}.
+Theorem E uses a particular transform of the power assignments.
+
+\band{\raggedright\HH{Lean \quad Theorems B, C and E}
+The file \texttt{PowerCriterion.lean} gives the exact criterion
+as \texttt{DegreeInvariants.Reciprocal.power\_criterion}.
+It works with all finite rank functions satisfying the matroid
+axioms and constructs actual vector counterexamples over \(\Q\).
+The file \texttt{DegreeFlags.lean} gives
+\texttt{DegreeInvariants.PowerLevels.degrees\_iff\_flags}
+for the integer generating polynomials.
+
+These formal proofs begin at the explicit combinatorial formula.
+The geometric counting theorem, the rank-word substitution,
+the strengthening to nonisomorphic examples and the special-fiber
+calculation are outside the Lean proof.}
+
+\head{Further reading in this series}
+\textit{Two ends of a reciprocal equation} allows both the low and
+high exponents to vary. Its main proof uses two limits on the
+parameter space. \textit{Counting overlapping systems} combines
+different retained sets in a single invariant. The models on page 16
+of the present paper use nested sets. With overlap data one can also
+distinguish matroids with all chain rank counts equal.
+
+\foot{The direct proof here uses fixed linear coefficients with
+positive weights. An argument with generic endpoint coefficients
+alone would not justify the specialization to the likelihood score.}
+\end{document}

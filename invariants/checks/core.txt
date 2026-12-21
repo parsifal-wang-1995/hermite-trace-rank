@@ -1,0 +1,22 @@
+PASS five_points
+PASS stable_readings
+PASS sturm_data
+PASS principal_grid
+PASS odd_queries
+PASS adaptive_queries
+PASS conductor
+PASS branch_prices
+PASS grid_depth
+PASS pivot_iteration
+PASS repetition_budget
+PASS plane_pairs
+PASS branch_filtrations
+PASS copy_descent
+PASS pair_budgets
+PASS prime_scales
+PASS adaptive_branches
+PASS prime_table
+PASS pair_rigidity
+PASS chains
+PASS poincare
+Passed 21 of 21 commands.

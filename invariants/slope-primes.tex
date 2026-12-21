@@ -1,0 +1,313 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{One prime for many matrices}
+\input{style}
+\newcommand{\mass}{\mathcal Z}
+\hypersetup{pdftitle={One prime for many matrices},
+pdfsubject={Uniform separation of rational density profiles at the midpoint}}
+\begin{document}
+\color{ink}
+
+\page{The theorem}{Arithmetic companion \quad / \quad \mydate}{One prime for many matrices}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}Can one choose the prime before the data?\par}
+
+Yes, if the number of columns is bounded. There is no universal choice
+for unbounded size, even given both the size and the ordinary rank.
+The prime plays a precise role. It separates rational densities that
+arise from an actual matrix over a valued field.
+
+\band{\HH{Theorem 1 \quad Uniform separation}
+For every integer \(N\ge1\) there exists a prime
+\(N<p\le 2^{18}N^8\) such that the single exact real number
+\[
+        \boxed{\displaystyle \mass_p(B)=
+        \sum_{\lambda\in B}\sqrt{\lambda+(1-\lambda)/p^2}}
+\]
+determines \(B\), simultaneously for all multisets of at most \(N\)
+rational numbers in \([0,1]\) with reduced denominators at most \(N\).
+The prime depends only on \(N\).}
+
+\head{A seven-column calculation}
+Take \(N=7\). The first prime above \(7\) that passes our square-class
+test is \(31\). Suppose the exact reading is
+\[
+             \frac{32+2\sqrt{481}+3\sqrt{641}}{31}.
+\]
+The rational part gives one copy of \(1\) and one of \(0\), because
+\(32=1\cdot31+1\). The two irrational terms give two copies of
+\(1/2\) and three of \(2/3\). These are the principal densities of a
+loop, a coloop, a parallel pair and a three-element circuit in direct sum.
+
+\head{Why the bound is conservative}
+The proof counts a superset of the exceptional scales. A direct
+square-class comparison is cheaper for small sizes.
+A refinement gives \(p=O_\epsilon(N^{4+\epsilon})\) for each
+\(\epsilon>0\). The explicit bound above has a Lean proof.
+
+\foot{This note is independent of the existence of a placed tensor
+functional. The connection to the companion paper
+\textit{The information in three sites} is given on page 2.}
+
+\page{Application}{01 \quad Matrix interpretation}{What this prime measures}
+Let \(O\) be a discrete valuation ring with uniformizer \(\pi\),
+\(v(\pi)=1\), and residue field \(k\). Take \(U\in O^{m\times n}\)
+and set
+\[
+ W=\begin{pmatrix}U\\ \pi I_n\end{pmatrix},\qquad
+ r(S)=\rank_k(\bar U_S).
+\]
+Retain the diagonal action \(C(W)=\sum_i w_i\otimes e_i\otimes e_i\).
+For the rank table \(r\), repeatedly choose a nonempty set minimizing
+\(r(S)/|S|\), assign this density to its elements, then contract it.
+Write \(B(r)\) for the resulting multiset. Equal adjacent densities
+merge. Each denominator is at most \(n\).
+
+\band{\HH{Corollary \quad Ordinary prime normalization}
+At the sites \(0,\tfrac12,1\), for \(O=\Z_p\) and
+\(|p|=1/p\), the exponential placed value of \(C(W)\) is
+\(\mass_p(B(r))\), under the rules in the companion paper.
+Theorem 1 makes this value injective on all such profiles for
+\(n\le N\). The statement allows different row counts and different
+numbers of columns.}
+
+\lead{Proof of the reduction.}
+Order the columns by decreasing price. Select the greedy residue pivots
+of \(\bar U\). For each nonpivot subtract integral lifts of its residue
+combination of earlier pivots. The resulting column is divisible by
+\(\pi\). After division, its bottom coordinates equal \(e_i\) minus
+a combination of earlier pivot coordinates modulo \(\pi\).
+Consequently all the reduced leading columns are independent.
+The pivots have order zero, the other columns order one.
+After pricing the subtractions remain integral, as on page 13 of the
+companion paper. The weighted rank table is therefore
+\(p^{-2}|S|+(1-p^{-2})r(S)\). Its principal vector is the same affine
+transformation of the old one. Apply the proof of Theorem E.
+
+\head{An important distinction}
+The rank used here is the \emph{residue} rank. For a fixed rational
+matrix, clearing denominators and excluding primes dividing any chosen
+nonzero witnessing minor preserves its entire matroid. The list of
+such bad primes depends on the matrix. Theorem 1 bounds a decoding
+prime for the residue data. It gives no uniform guarantee of good
+reduction for rational inputs of unbounded height.
+
+\foot{At a ramified place the usual normalization can give
+\(|\pi|=p^{-1/e}\). The theorem on this page uses \(|\pi|=1/p\).}
+
+\page{Arithmetic}{02 \quad Exact separation}{Where a collision could occur}
+Write a positive slope as \(\lambda=a/(a+b)\) with \(a\ge1\),
+\(b\ge0\), \(m=a+b\le N\). At integer scale \(P\ge2\),
+\[
+       \sqrt{\lambda+(1-\lambda)/P^2}
+                  =\frac{\sqrt{m(aP^2+b)}}{m P}.
+\]
+Every positive rational has a unique square class represented by a
+squarefree positive integer. Compare the classes on the right for
+distinct positive slopes, including \(1\).
+
+\band{\HH{The practical test}
+If these classes are pairwise different and \(P>N\), all lists in
+Theorem 1 are distinguished. Indeed, roots of distinct square classes
+are linearly independent over \(\Q\) by the sign-character argument
+of Theorem F. The slope \(1\) represents the rational class.
+The only extra slope, \(0\), contributes \(1/P\).
+The rational part times \(P\) is
+\(P\,\#\{1\}+\#\{0\}\), with remainder strictly below \(P\).}
+
+\head{A larger exceptional set for counting}
+Suppose the classes coincide for \(a/(a+b)\) and \(c/(c+d)\).
+Order them so that \(a,b>0\), and put \(l=c+d\),
+\(A=aP^2+b\), \(C=cP^2+d\). Then \(A(mlC)\) is a square.
+With \(D=\gcd(A,mlC)\), the two coprime parts have square product.
+In particular \(A=Dy^2\). Also
+\[
+       D\mid ml|ad-bc|,\qquad 1\le D\le N^4 ,
+\]
+because \(aC-cA=ad-bc\ne0\).
+Thus it suffices to avoid the integer scales \(P\) satisfying
+\[
+         aP^2+b=Dy^2,\qquad
+         1\le a,b\le N,\quad 1\le D\le N^4,\quad y\in\Z.          \tag{1}
+\]
+This larger set is used only for the bound. A scale in it may still
+pass the practical test. Failure of the practical test by itself
+does not exhibit two colliding lists of the allowed size.
+
+\foot{Testing all reduced slopes, removing square factors and comparing
+integer keys is enough. Numerical recognition from a rounded real
+number is a different problem.}
+
+\page{Arithmetic}{03 \quad A spacing estimate}{Few exceptional integers per interval}
+Fix \(a,b,D>0\), and count solutions of (1) with \(P\in[X,2X)\),
+\(X\ge1\). Take \(y>0\). For two solutions \((P,y),(Q,z)\) with
+\(P<Q\), the ratio \(y/P=\sqrt{(a+b/P^2)/D}\) strictly decreases.
+The integer \(\Delta=yQ-zP\) is positive, and
+\[
+       D\Delta(yQ+zP)=b(Q^2-P^2).
+\]
+Each term \(yQ,zP\) is at least \(PQ\sqrt{a/D}\). It follows that
+\[
+  0<\Delta\le\frac{b}{2\sqrt{aD}}\left(\frac QP-\frac P Q\right)
+                <\frac{b}{\sqrt{aD}} .                          \tag{2}
+\]
+Fix the first solution. As \(Q\) increases, \(PQ(y/P-z/Q)\) strictly
+increases from zero. Each solution has its own integer in this interval.
+
+\band{\HH{Lemma \quad The count}
+For \(D\le N^2\) there are at most \(N\) choices of \(P\) per triple
+\((a,b,D)\). For \(D\ge N^2\) there is at most one.
+Consequently (1) excludes at most
+\[
+          N^2(N^2N+N^4)\le 2N^6
+\]
+integers in any interval \([X,2X)\). Primality is irrelevant here.}
+
+\head{Enough primes remain}
+Set \(k=10+8(\lfloor\log_2 N\rfloor+1)\).
+Then \(k\le18N\) and \(1024N^8\le2^k\le2^{18}N^8\).
+Cover the integers through \(2^k\) by \(k+1\) dyadic intervals,
+and discard \(0,\ldots,N\) as well. The number excluded is at most
+\[
+             N+1+(k+1)2N^6\le40N^7 .
+\]
+The prime-counting bound \(k\,\pi(2^k)+k+1\ge2^k\) yields more
+primes than this, since \(18N\cdot40N^7+19N<1024N^8\).
+This proves Theorem 1.
+
+\foot{For \(m=2^k\) the central binomial coefficient is at least
+\(2^m/(m+1)\). Its exponent at a prime \(l\) is a sum of zeros and
+ones with at most \(\lfloor\log_l m\rfloor\) terms. Hence the coefficient
+is at most \(m^{\pi(m)}\). Taking logarithms gives the estimate.}
+
+\page{Quantitative refinements}{04 \quad Retain the divisors}{A sharper existence bound}
+We can avoid most of the \(D\)'s in (1) by counting only the actual
+obstructions to the practical test. Let \(\epsilon>0\) and fix one
+interior slope \(a/(a+b)\). The other slope \(c/(c+d)\) has at most
+\(N^2\) choices. For each, \(D\) must divide a specific nonzero
+integer of size at most \(N^4\).
+
+\head{A short divisor estimate}
+For every \(\eta>0\) the divisor count satisfies
+\(\tau(m)\le C_\eta m^\eta\).
+Indeed \(e+1\le2^e\le l^{\eta e}\) for prime powers \(l^e\)
+when \(l\ge2^{1/\eta}\). For each of the finitely many smaller primes
+the ratio \((e+1)/l^{\eta e}\) has finite supremum.
+Multiply the bounds.
+
+\band{\HH{Proposition 2 \quad For all sufficiently large sizes}
+The number of integer scales failing the square-class test in any
+dyadic interval is \(O_\epsilon(N^{4+\epsilon})\).
+A separating prime exists with \(p=O_\epsilon(N^{4+\epsilon})\).}
+
+\lead{Proof.}
+For the fixed interior slope, let \(L\) be the number of distinct
+admissible \(D\)'s. We have \(L=O_\eta(N^{2+4\eta})\).
+Sum (2) over these divisors. The resulting count is at most
+\[
+            L+\sum_D\frac{N}{\sqrt D}
+                   \le L+2N\sqrt L=O_\eta(N^{2+4\eta}).
+\]
+Sum over at most \(N^2\) choices of the interior slope.
+For all integers up to \(Y=N^{4+\epsilon}\) this costs
+\(O_\eta(N^{4+4\eta}\log Y)\) exclusions.
+Choose \(4\eta<\epsilon\). The central binomial estimate gives
+\(\gg Y/\log Y\) primes, by using the last power of two below \(Y\).
+This dominates the exclusions and \(N\) for large \(N\).
+Theorem 1 absorbs the finitely many small \(N\).
+
+\foot{In particular for fixed \(N\) all but \(O_N(\log Y)\) integers
+up to \(Y\) pass the practical test apart from the endpoint condition.
+This says nothing about the sharp smallest prime.}
+
+\page{An obstruction}{05 \quad No universal prime}{Equal size, rank and reading}
+Fix any integer \(P\ge2\), including any prime.
+Put \(M=25(P+1)\), and use four ranks on \(M\) columns
+\[
+ r_j=j\bigl(10+(P-1)j\bigr),\qquad
+ \lambda_j=r_j/M,\qquad j=1,2,3,4 .
+\]
+These are distinct interior slopes and
+\[
+          \sqrt{\lambda_j+(1-\lambda_j)/P^2}
+                  =\frac{5+(P-1)j}{5P}.
+\]
+
+\band{\HH{Proposition 3 \quad A collision for every fixed prime}
+On one side take four blocks of size \(M\), with indices
+\(1,3,3,3\). On the other use \(2,2,2,4\).
+Both have \(4M\) columns, identical ranks and identical readings,
+with different density profiles. The rank is quadratic in \(j\)
+and the mass linear. Their third finite differences vanish.}
+
+\head{Realizability even over the prime field}
+We need a rank-\(r\) representation on \(m\) columns with constant
+principal coordinate \(r/m\), for every \(0\le r\le m\).
+It suffices to place the constant vector in the convex hull of the
+incidence vectors of bases. This can be done over \emph{any} field.
+
+The cases \(r=0,m\) are immediate. If \(0<r\le m/2\), take the
+construction on \(m-r\) columns of rank \(r\), append \(I_r\), and
+mix its old distribution on bases with the new basis in proportions
+\((m-r)/m\) and \(r/m\). Every column has marginal \(r/m\).
+If \(r>m/2\), construct the rank \(m-r\) case first and dualize
+using a matrix whose rows span the kernel. Complementary bases
+are bases of the dual, so all marginals become \(r/m\).
+This recursion decreases the size after at most two steps.
+
+Lift these four blocks to \(O\) and apply page 2 to their direct sum.
+All singletons have rank one, and both lifted matrices have identical
+pooled Smith lists. Thus even this extra information fails to remove
+the collision.
+
+\foot{The construction only uses \(100(P+1)\) columns.
+It gives a linear obstruction to a uniform size bound.
+Determining the correct order between linear and near quartic remains
+a precise question.}
+
+\page{Exact checks}{06 \quad Reproduction}{How large were the first primes?}
+For each size, enumerate the positive reduced slopes, including \(1\).
+For a prime \(p>N\) compare the squarefree parts of the integers
+\(m(ap^2+b)\) on page 3. The last column instead rejects every
+solution of (1), testing the squarefree part of \(ap^2+b\) against
+\(N^4\).
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(N\) & Positive slopes & First direct pass & First pass of (1) exclusion\\
+\midrule
+2  & 2   & 3 & 13\\
+3  & 4   & 13 & 29\\
+5  & 10  & 13 & 79\\
+8  & 22  & 37 & 421\\
+10 & 32  & 37 & 769\\
+12 & 46  & 37 & 881\\
+16 & 80  & 37 & 2551\\
+20 & 128 & 61 & 4801\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Reproduce the table}
+From the directory of this note run
+\begin{flushleft}\small\ttfamily
+python3 lab/prime\_scales.py 2 3 5 8 10 12 16 20 --coarse
+\end{flushleft}
+The script uses integer factorization by trial division and rational
+arithmetic. It checks nine fixed-scale collisions and the seven-column
+round trip. The direct test first passes at \(157,263,277\) for
+\(N=32,50,64\), respectively.
+
+\band{\raggedright\HH{Formal boundary}
+The Lean modules \texttt{PrimeWindows},
+\texttt{PolynomialPrime}, \texttt{PrimeSeparation} and
+\texttt{PrimeDensities} prove the explicit bound and Theorem 1.
+\texttt{SlopeProfile} proves the denominator bound and combines these
+results with a finite optimization. The reduction from a priced matrix
+to that optimization is proved on paper.}
+
+\foot{A passing prime need not be the smallest one for which exact
+recovery holds. The estimate in Proposition 2 is asymptotic.
+A digital input to the decoder is a finite rational combination of
+squarefree radicals. The test does not certify rounded floating point data.}
+\end{document}

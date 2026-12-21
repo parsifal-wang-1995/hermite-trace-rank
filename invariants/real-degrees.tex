@@ -1,0 +1,827 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{Which smaller models have low degree?}
+\input{style}
+\usepackage{tikz}
+\newcommand{\mld}{\operatorname{MLdeg}}
+\newcommand{\pold}{\operatorname{poldeg}}
+\newcommand{\realc}{N_{\mathrm{crit},\R}}
+\newcommand{\lines}{\mathcal L}
+\newcommand{\model}{\mathcal X}
+\newcommand{\LNRW}{\href{https://arxiv.org/pdf/2105.07449\#page=10}{Lindberg, Nicholson, Rodriguez and Wang, Theorem 2.13}}
+\newcommand{\HS}{\href{https://arxiv.org/pdf/1305.7462\#page=12}{Huh and Sturmfels, Theorem 1.20}}
+\newcommand{\Varch}{\href{https://arxiv.org/pdf/math/0406533\#page=16}{Catanese, Ho\c{s}ten, Khetan and Sturmfels, Theorem 13}}
+\newcommand{\Huh}{\href{https://arxiv.org/abs/1008.4749}{Huh, \textit{Milnor numbers of projective hypersurfaces and the chromatic polynomial of graphs}}}
+\newcommand{\mos}{\href{https://arxiv.org/pdf/2402.06845\#page=4}{Miezaki, Oura, Sakuma and Shinohara}}
+\hypersetup{pdftitle={Which smaller models have low degree?},
+pdfsubject={Likelihood, polar and real critical degrees in a hierarchy of arrangements}}
+\begin{document}
+\color{ink}
+
+\page{The result}{Nonlinear algebra \quad / \quad \mydate}{Which smaller models have low degree?}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}One number for the full model can hide\\
+different degrees after conditioning\par}
+
+Consider a projective linear probability model of dimension two.
+Retain a subset \(S\) of its outcomes, then renormalize. How much
+information about the original configuration determines the degrees
+of all those smaller models?
+
+\band{\HH{The main result}
+We construct a class of rational models for which, on every retained
+set of \(s\ge4\) outcomes, three numbers agree.
+\[
+   \boxed{\displaystyle
+    \mld(\model_S)=\pold(F_S)=\realc(S)
+             =\binom{s-1}{2}-\tau(S).}
+\]
+Here \(F_S\) is the product of the retained linear forms, and
+\(\tau(S)\) counts their triple intersection points. The real count
+uses positive data and includes critical points outside the positive
+probability region. Only one critical point is the positive maximizer.}
+
+The single-subset formula belongs to classical arrangement theory.
+The question here is what determines the \emph{distribution} of these
+numbers across subsets. In the family on page 2, put
+\(h(g)=\max(g,\binom g2)\). At fixed \(n\ge4\), the genus-\(g\)
+Tutte polynomial is equivalent to the histograms of these degrees
+for every size
+\[
+                           4\le s\le\min(n,\,2h(g)+2).
+\]
+The cutoff is sharp. At size \(2h(g)+3\) two models with the same
+genus data can differ by one submodel of the smallest possible degree.
+
+\head{A numerical example}
+Two models on \(56\) outcomes both have ML degree \(1{,}479\).
+Their genus-two data agree. Of the \(231{,}917{,}400\) ways to retain
+seven outcomes, exactly one has degree \(12\) in the first model.
+None does in the second. Their mean and variance agree.
+
+\foot{Pages 2--5 give the model and the calculation from mixed volume.
+Pages 6--9 explain the hierarchy and its sharpness. Pages 10--11
+give a root certificate and a sharp seven-point comparison.
+Pages 12--14 give results for general matroids. Pages 15--17
+calculate every sign change in the first undetermined moment.}
+
+\page{The model}{01 \quad Condition on retained outcomes}{Choose the normalization once}
+Take \(n\ge4\) distinct rational affine points \(p_i=(x_i,y_i)\).
+The only collinear triples are organized as follows. At center \(j\)
+there are \(d_j\) triples. Each consists of the center and its own
+two private points. No two groups share a point, and no other triple
+is collinear. Additional generic points are allowed. Page 3 of
+\textit{One more set} proves existence for any such list.
+
+Write \(v_i=(1,x_i,y_i)^{\mathsf T}\) and
+\(\ell_i(z)=v_i^{\mathsf T}z\). In the dual projective plane the
+lines \(\ell_i=0\) have only double and triple intersections.
+The \(d_j\) triple points of a group share one line. Choose positive
+rational constants \(c_i\) and put
+\[
+   L_S=\sum_{i\in S} c_i\ell_i,\qquad
+   p_i^{\,S}(z)=\frac{c_i\ell_i(z)}{L_S(z)}\quad(i\in S).
+\]
+The projective linear image with coordinates \(c_i\ell_i\) is
+\(\model_S\). Every four points span the plane, so it has dimension
+two whenever \(s=|S|\ge4\). The chart \(L_S=1\) is a genuine
+probability normalization. The point \(z=(1,0,0)\) gives all
+positive coordinates. Restricting and renormalizing the full model
+gives exactly these same smaller models.
+
+\band{\HH{One simultaneous genericity condition}
+Choose \(c_i>0\) so that \(L_S=0\) contains no intersection of two
+retained lines, for \emph{all} \(s\ge4\).
+For fixed \(i,j\in S\) the forbidden equation is
+\[
+                 \sum_{k\in S} c_k\det(v_i,v_j,v_k)=0 .
+\]
+It is a proper linear condition because \(S\) spans. A finite union
+of these hyperplanes misses positive rational vectors.}
+
+\head{An explicit rational choice}
+Clear a common denominator in all three-column determinants.
+Take an integer \(B\) greater than one plus the largest absolute
+integer coefficient and put \(c_i=B^i\), indexing from zero.
+The highest nonzero digit dominates the sum of all lower ones.
+This is an existence recipe. Small generic choices are usually easier
+to compute with.
+
+\foot{The arrangement assumptions are deliberate. A fixed special
+normalization through an intersection changes the count. No assignment
+of different primes to the different degrees is used.}
+
+\page{Equations}{02 \quad Where the mixed volume enters}{The full intersection count}
+On \(L_S=1\) write the probability forms as
+\(f_i(X,Y)=a_iX+b_iY+c'_i\). No two lines are parallel by page 2.
+For data \(u_i>0\), or generic complex data, the likelihood equations
+on the complement of the lines are
+\[
+       \sum_{i\in S}\frac{u_i a_i}{f_i}=0,\qquad
+       \sum_{i\in S}\frac{u_i b_i}{f_i}=0 .
+\]
+They are the two affine derivatives of the log likelihood. Multiplying
+both by \(\prod f_i\) gives polynomials
+\[
+         (G_1,G_2)=\sum_{i\in S}u_i(a_i,b_i)
+                                      \prod_{j\ne i} f_j .
+\]
+
+\head{No points at infinity}
+Let \(l_i=a_iX+b_iY\) be the leading forms and \(G_j^\infty\)
+the parts of degree \(s-1\). We have
+\[
+        XG_1^\infty+YG_2^\infty=
+                               \left(\sum_i u_i\right)\prod_i l_i .
+\]
+At a common projective zero of the two leading forms, exactly one
+\(l_i\) would vanish since the directions are distinct.
+The corresponding term in the gradient vector cannot vanish.
+Here we require \(u_i\ne0\) and \(\sum_i u_i\ne0\).
+It follows that there is no common component, since a projective
+curve meets the line at infinity.
+
+\band{\HH{The BKK count before removing the lines}
+In generic affine coordinates, for generic data the two Newton
+polygons are both \((s-1)\Delta_2\). For instance at the horizontal
+vertex the first coefficient is \((\prod a_i)\sum u_i\) and the
+second is \((\prod a_i)\sum u_i b_i/a_i\). The vertical vertex and
+the constants are checked the same way. All are generically nonzero.
+The normalized mixed volume is \((s-1)^2\).}
+
+Choose the axes to avoid the finite common zeros, including crossings.
+On the three boundary edges of these triangles the equations then
+have no common face zero, by the axis choice and the calculation at
+infinity. The BKK count is therefore attained, with multiplicities.
+Projective B\'ezout gives the same total for every positive data vector.
+
+\foot{The mixed volume counts the cleared equations. Points on the
+removed lines are genuine intersections of those two polynomials,
+and must still be removed from the likelihood problem.}
+
+\page{Local multiplicities}{03 \quad Removing the base locus}{Why a triple costs exactly one}
+A point on exactly one line is never a common zero of \(G_1,G_2\).
+At the intersection of \(m\) lines, take the point as origin.
+Up to a common nonzero factor, the lowest parts of the equations are
+the degree-\((m-1)\) forms
+\[
+          \sum_{i=1}^{m}u_i(a_i,b_i)
+                      \prod_{\substack{j\le m\\j\ne i}}(a_jX+b_jY).
+\]
+The leading-form argument of page 3 applies with this smaller list.
+It needs \(\sum_{i=1}^{m}u_i\ne0\), automatic for positive data
+and valid for generic complex data.
+
+\head{Local B\'ezout}
+The two lowest forms have no common projective zero. They are
+coprime and the local intersection length is \((m-1)^2\).
+Equivalently they form the initial regular sequence for the
+order filtration. In two variables a cancellation of lowest terms
+in a combination of the two equations is generated by the relation
+between their two coprime initial forms. Subtract that relation lifted
+using the actual equations, raising the cancelling order. This proves
+the initial ideal assertion degree by degree. The graded quotient
+has Hilbert series \((1+z+\cdots+z^{m-2})^2\).
+
+\band{\HH{The degree calculation}
+Write \(d_2\) for the number of ordinary double points and \(\tau\)
+for the number of triple points of the retained arrangement.
+Then
+\[
+\begin{aligned}
+ d_2+3\tau&=\binom s2,\\
+ \mld(\model_S)&=(s-1)^2-d_2-4\tau
+                           =\binom{s-1}{2}-\tau .
+\end{aligned}
+\]
+A triple replaces three double points. Its local length is four,
+so the net loss is one.}
+
+\head{A scheme-theoretic interpretation}
+For the cleared ideal \(J=(G_1,G_2)\) and \(F=\prod f_i\), the
+likelihood ideal in the affine chart is \(J:F^\infty\).
+In the finite quotient the operation removes exactly the local
+factors supported on \(F=0\). Thus the formula gives the algebraic
+degree of the saturated critical system as a length.
+
+\foot{The classical arrangement interpretation is given in
+\HS{} and \Varch{}. The argument here displays the mixed-volume
+budget and the individual losses.}
+
+\page{Real roots and polars}{04 \quad The same finite number}{All remaining critical points are real}
+Let \(u_i>0\) be real and set \(v_i'=(a_i,b_i)\).
+For a complex critical point \(z=x+\mathrm i y\) off the lines,
+take the scalar product of \(y\) with the imaginary part of the
+two rational equations. It gives
+\[
+                     0=-\sum_i u_i
+                            \frac{(v_i'\cdot y)^2}{|f_i(z)|^2}.
+\]
+Every term on the right is nonpositive. The normals span the plane,
+so \(y=0\). At any such point the real Hessian is
+\[
+              -\sum_i u_i\,\frac{v_i'v_i'{}^{\mathsf T}}{f_i(x)^2},
+\]
+which is negative definite. Hence every remaining solution is simple.
+The same algebraic count is attained by distinct real solutions for
+every positive data vector.
+
+\head{Why only one is a statistical maximizer}
+The region where all \(f_i>0\) is nonempty, convex and bounded.
+Indeed its image lies in the simplex and the affine probability map
+is injective with a continuous affine inverse on its image.
+On approaching its boundary the log likelihood tends to \(-\infty\).
+Strict concavity gives exactly one critical point there. The other
+real solutions are outside the positive model.
+
+\band{\HH{The polar degree}
+Put \(F_S=\prod_{i\in S}\ell_i\) in homogeneous coordinates.
+The polar degree is the generic degree of
+\([z]\mapsto[\nabla F_S(z)]\).
+At target \([L_S]\), the differential must vanish along the two
+directions of the affine plane \(L_S=1\). These are precisely the
+likelihood equations with all \(u_i=1\), up to a common factor.
+Euler's identity excludes preimages on \(L_S=0\) off the arrangement.
+A smooth point on one line maps to that line's normal, and crossings
+are base points. Thus the generic polar fiber has the same degree.}
+
+The chosen directions avoid every pair intersection. The calculation
+works for any such real direction, and hence also computes the generic
+complex degree. This identification concerns the product of the lines
+in the parameter plane. The probability model itself is a linear space.
+
+\foot{The real-root theorem is classical, following Varchenko.
+For the general relation of gradient degrees to arrangements see
+\Huh{}.}
+
+\page{The hierarchy}{05 \quad An exact statistical interpretation}{The lowest degree on an odd number of cells}
+Let \(D(S)\) denote the common degree in the preceding calculation.
+Define \(P_j=\sum_a(d_a)_j\), using the falling factorial.
+For a subset of \(2j+1\) cells to contain \(j\) complete triples,
+it must contain \(2j\) private points. The triples can therefore
+use only one center and there is no room for any further point.
+
+\band{\HH{An extremal coefficient}
+For every \(j\ge2\),
+\[
+ \boxed{\displaystyle
+ \#\{S:|S|=2j+1,\ D(S)=2j(j-1)\}
+                      =\sum_a\binom{d_a}{j}=\frac{P_j}{j!}.}
+\]
+Indeed each such collection gives one subset, and no subset of
+this size can contain more triples. For \(j=1\) use the four-cell data
+\[
+              \sum_{|S|=4}(3-D(S))=(n-3)P_1 .
+\]}
+
+\head{Recovering the entire distribution}
+Let \(N_s(l)=\#\{S:|S|=s,\ \tau(S)=l\}\).
+For each \(m\ge1\), double count a subset with \(m\) of its complete
+triples marked and ordered. This gives
+\[
+        \sum_l (l)_m N_s(l)=
+        \sum_{\text{distinct ordered }T_1,\ldots,T_m}
+                \binom{n-|\cup T_j|}{s-|\cup T_j|}.
+\]
+Interpret a binomial coefficient as zero if the requested size is
+out of range. A list spread over \(b\) centers has union size \(2m+b\).
+For a prescribed partition of the list by center, the number of
+realizations is determined by \(P_1,\ldots,P_m\), as proved on page 7
+of \textit{One more set}.
+
+The maximum \(l\) is at most \(\lfloor(s-1)/2\rfloor\).
+The falling moments through that order and
+\(\sum_l N_s(l)=\binom ns\) determine every \(N_s(l)\) by triangular
+inversion, starting at the largest \(l\).
+
+\foot{The formula concerns conditioning on arbitrary labelled subsets
+and then forgetting their names. The resulting histograms do not
+describe the positions of the critical points.}
+
+\page{The hierarchy}{06 \quad The sharp cutoff}{How many joint observations suffice?}
+Fix \(g\ge1\) and put \(h=\max(g,\binom g2)\).
+The genus-\(g\) polynomial is the one of \mos{}.
+It records the simultaneous rank and size data on \(g\) sets,
+their pairwise intersections and their pairwise unions.
+
+\band{\HH{Theorem \quad The exact degree histograms}
+For the point configurations on page 2, with \(n\) fixed, the following
+three data determine one another.
+\begin{enumerate}
+\item The genus-\(g\) Tutte polynomial.
+\item The moments \(P_1,\ldots,P_h\).
+\item For each \(4\le s\le\min(n,2h+2)\), the histogram of the ML
+degrees after retaining \(s\) cells.
+\end{enumerate}
+In item 3 one may equally use the polar degrees or the real critical
+counts at any positive data vector for each retained model.}
+
+\lead{Proof.}
+The equivalence of the first two items is Theorem 2 of
+\textit{One more set}. The third follows from page 6 since
+\(\lfloor(s-1)/2\rfloor\le h\).
+Conversely the extremal coefficients recover the moments, including
+\(P_1\) by the four-cell formula. When \(2j+1>n\), \(P_j=0\)
+automatically.
+
+\head{Sharpness at the very next size}
+Use the construction on page 3 of \textit{One more set}, this time
+with \(t=h+1\) labels. The two sides have center degrees \(t-l\)
+with multiplicities \(\binom tl\) for even or odd \(l\), respectively,
+up to groups of degree zero. Therefore the moment differences are
+\[
+             \sum_{l=0}^t(-1)^l\binom tl(t-l)_j
+                      =\begin{cases}0&1\le j<t,\\t!&j=t.\end{cases}
+\]
+The genus-\(g\) polynomial agrees. At size \(2t+1=2h+3\), the
+number of subsets of the extremal degree differs by one.
+There is one on the even side and none on the odd side.
+
+\foot{The cutoff is for this class of arrangements. It does not assert
+a universal bound on the degrees of arbitrary statistical models.
+The equivalence depends on the specified joint incidence structure.}
+
+\page{Example}{07 \quad Fifty-six outcomes}{Equal means, equal variances, different tails}
+Use the two configurations on page 6 of \textit{One more set}.
+The center degrees are \(3,1,1,1\) and \(2,2,2\).
+Both have six triples and three unordered pairs of triples that
+share a center. Thus their genus-two data agree. Both full degrees
+are \(\binom{55}2-6=1{,}479\).
+
+\head{Retain seven cells}
+Here \(D(S)=15-\tau(S)\).
+Write \(n_l\) for the number of seven-sets with exactly \(l\) triples.
+Double counting gives
+\[
+ \begin{aligned}
+       \sum_l n_l&=\binom{56}7=231{,}917{,}400,\\
+       \sum_l l n_l&=6\binom{53}4=1{,}756{,}950,\\
+       \sum_l \binom l2 n_l&=3\binom{51}2+12\binom{50}1=4{,}425 .
+ \end{aligned}
+\]
+The last identity separates pairs that share a center from disjoint
+pairs. The maximum \(l\) is three. Exactly one group on the first
+side has three lines, and no group on the second side does.
+
+\band{\HH{The complete degree distributions}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Degree &12&13&14&15\\
+\midrule
+First&1&4,422&1,748,103&230,164,874\\
+Second&0&4,425&1,748,100&230,164,875\\
+\bottomrule
+\end{tabular}
+\end{center}
+The signed difference is \((1,-3,3,-1)\). These two distributions
+have identical total, first moment and second moment.}
+
+\head{The distinguished model}
+On the seven cells supporting the three triples through one center,
+the cleared gradient polynomials have degree six. The mixed volume
+is \(36\). There are \(21-9=12\) ordinary double points and three
+triple points. The base locus costs \(12+3\cdot4=24\).
+The remaining twelve solutions are simple and real at positive data,
+one of them a positive probability maximizer.
+
+\foot{The distribution is derived by integer counting. It does not
+require fitting or solving over two hundred million models.
+The accompanying tests also solve a selected seven-cell model exactly.}
+
+\page{Synthesis}{08 \quad One arithmetic measurement}{How the pieces fit together}
+The last step of \textit{One more set} builds one finite polynomial
+order from the \(g\)-tuple experiments on \(U=[v_i]\).
+For each query slot it stores the size and rank separately as the
+multiplicities of two consecutive Smith orders. An added origin and
+a common gap make the multiset of those records recoverable from
+the exact three-site action. This uses the placed rules stated in
+\textit{The information in three sites}.
+
+\band{\HH{The resulting equivalence}
+For fixed \(n,g\) and the arrangement class of page 2,
+\[
+\begin{gathered}
+ \text{one exact value of the constructed three-site action}\\
+ \Updownarrow\\
+ \text{genus-}g\text{ rank data}\quad\Longleftrightarrow\quad
+                       (P_1,\ldots,P_{h(g)})\\
+ \Updownarrow\\
+ \text{conditioned degree histograms through size }2h(g)+2 .
+\end{gathered}
+\]
+Each implication has a specified input object. The tensor is built
+from the original evaluations before a critical system is solved.}
+
+\head{Connection to sparse maximum likelihood}
+In the setting of \LNRW{}, the generic sparse model has ML degree
+equal to the mixed volume of the associated likelihood Lagrange
+system. Here the equations are the cleared logarithmic derivatives
+on a parameter plane. Their coefficients share linear factors and
+carry imposed incidences. Their mixed volume includes base points.
+The local calculation on page 4 explains the correction exactly.
+
+\head{What the tensor does and what the geometry does}
+The tensor detects joint evaluation ranks. The arrangement argument
+turns them into degrees. Reality follows separately from positivity
+and the real coefficients by the imaginary-part identity.
+A finite-place measurement alone does not distinguish arbitrary
+real forms. The explicit ordering of these implications is important
+when trying to extend the result to nonlinear models.
+
+\foot{The constructed tensor has an exponential number of blocks.
+This is an information theorem about a class of models. The direct
+moment formulas are the practical route to these particular histograms.}
+
+\page{The example}{09 \quad Reproducing the root count}{Seven cells with exact coefficients}
+Here are the points from the first block of the 56-point realization.
+\[
+ \begin{array}{r|rrrrrrr}
+   i&1&2&3&4&5&6&7\\\midrule
+   x_i&0&1&2&4&5&3&4\\
+   y_i&0&4&8&20&25&18&24
+ \end{array}
+\]
+The only collinear triples are \(123,145,167\).
+For this block use equal scalings. Set
+\[
+        f_i=\big(1+(7x_i-19)X+(7y_i-99)Y\big)/7 .
+\]
+Their sum is one. The fifteen distinct intersections have distinct
+\(X\) coordinates. The equal scaling here is for this individual
+example. The simultaneous construction on page 2 allows the scalings
+to vary.
+
+\head{Two data vectors}
+Take \(u=(1,\ldots,1)\) or \(u=(1,2,\ldots,7)\).
+In both cases the resultant of the two cleared scores in \(Y\)
+has degree 36 in \(X\). Remove the linear factors of crossings with
+the exponents on page 4. The remaining square-free factor \(R\)
+has degree 12. For the linear subresultant \(A(X)Y+B(X)\), set
+\(Q=-B/A\bmod R\). One verifies that \(A\) and all the \(f_i(X,Q)\)
+are units and both cleared scores vanish in \(\Q[X]/R\).
+
+\band{\HH{A real sign certificate}
+Isolating the twelve roots and evaluating with rational intervals gives
+the same twelve sign patterns at both data vectors. They are
+\[
+\begin{array}{llll}
+\mathtt{+++--++}&\mathtt{+--+-++}&\mathtt{+--++++}&\mathtt{++-+-++}\\
+\mathtt{++-++++}&\mathtt{++++-++}&\mathtt{+++++++}&\mathtt{++++-+-}\\
+\mathtt{++++++-}&\mathtt{-++++++}&\mathtt{-++++-+}&\mathtt{--+++++}
+\end{array}
+\]
+Only the all-positive one is a probability vector.}
+
+\head{Checking the distributions}
+With \(a\) additional generic points, the generating polynomial for
+\((s,\tau)\) is
+\[
+ (1+z)^a\prod_j\big((1+z)^{2d_j}+z(1+2z+z^2t)^{d_j}\big).
+\]
+Split on whether each center is present. Each complete pair contributes
+a factor of \(t\) only in the second case.
+
+\foot{Run \texttt{python3 lab/likelihood.py --json} for the exact
+polynomials \(R,Q\), disjoint rational intervals and signs. The check
+also enumerates every subset of a pair of 16-point configurations.}
+
+\page{The boundary}{10 \quad Leaving the class of page 2}{A failure already on six retained cells}
+Compare the first configuration on page 10 with the following seven
+points.
+\[
+ \begin{array}{r|rrrrrrr}
+ i&1&2&3&4&5&6&7\\\midrule
+ x_i&0&2&0&1&0&1&2\\
+ y_i&0&0&2&0&1&1&3
+ \end{array}
+\]
+Its only collinear triples are \(124,135,236\).
+Use a simultaneous general positive normalization in each model.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\begin{scope}
+ \foreach \a/\b in {12/192,60/240,128/308}{
+  \draw[teal,thick](\a:1.3)--(\b:1.3);
+  \fill[ink](\a:1.3)circle(2.6pt);
+  \fill[ink](\b:1.3)circle(2.6pt);}
+ \fill[copper](0,0)circle(3pt);
+ \node[below] at(0,-1.37){\small Common center};
+\end{scope}
+\begin{scope}[shift={(5.1,-.9)}]
+ \draw[teal,thick](0,0)--(2,0)--(0,2)--cycle;
+ \foreach \x/\y in {0/0,2/0,0/2}{\fill[copper](\x,\y)circle(2.9pt);}
+ \foreach \x/\y in {1/0,0/1,1/1,2/2.3}{\fill[ink](\x,\y)circle(2.6pt);}
+ \node[below] at(1,-.47){\small Three different crossings};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Each picture represents incidence only. Three distinct triples meet
+pairwise in one point in each case. In a pair \(A,B\) the only
+exceptional ranks occur on slots of size three among
+\(A,B,A\cap B,A\cup B\). Two distinct such slots must be \(A,B\)
+themselves. All multiplicities are therefore determined by the total
+number of triples and their ordered pair intersection counts.
+This proves equality of genus two and also of the two-set Venn and
+rank data.
+
+\band{\HH{The six-cell histograms}
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule Degree&7&8&9&10\\\midrule
+Common center&0&6&0&1\\
+Triangle&1&3&3&0\\\bottomrule
+\end{tabular}
+\end{center}
+Deleting the common center destroys all three triples. Deleting the
+seventh point of the triangle destroys none. The other entries follow
+by counting triples through the omitted point.}
+
+\foot{These are different distributions of actual real critical
+counts for every positive data vector. Page 12 shows that no smaller
+retained size can give a separation for any simple configuration.}
+
+\page{General configurations}{11 \quad A sharp bound in all ranks}{Two inputs determine every five-cell type}
+Let \(M\) be any simple matroid. Suppose we know the joint distribution
+of \((|A|,|B|,|A\cap B|,r(A),r(B))\). This is the two-set invariant
+\(\Xi_2\) in \textit{Counting overlapping systems}. Genus two
+also supplies it.
+
+\band{\HH{Theorem \quad A universal cutoff}
+For \(s\le5\) these data determine the number of restrictions of
+size \(s\) of every isomorphism type. In particular they determine the
+joint distribution of all their matroidal degrees. Six is impossible
+even for simple rational configurations of rank three.}
+
+\lead{Proof.}
+Stratify first by \(s\) and rank \(h\), known from one input.
+The free and rank-at-most-two cases are unique at fixed \(s,h\).
+When \(h=s-1\) there is a unique circuit. Indeed two distinct
+circuits would have independent intersection and their union would
+have nullity at least two by submodularity. If the circuit has
+size \(c\), the number of dependent \(j\)-subsets in the restriction
+is \(\binom{s-c}{j-c}\). Counting pairs \(A\subseteq B\)
+gives the sum of these numbers over the stratum for every \(j\).
+Triangular inversion gives the distribution of \(c\), which
+determines the type.
+
+\head{The remaining case is \(s=5,h=3\)}
+A four-point line determines a unique type and there can be at most
+one. Its frequency follows from nested pairs with \(|A|=4,r(A)=2\).
+It contains four triples. After removing this type, let \(l\) count
+the collinear triples. Two distinct triples then meet in one point
+and cover all five. Three would cover at least six points by
+inclusion--exclusion. The possibilities \(l=0,1,2\) each give a
+unique type. Nested pairs give the total of \(l\).
+
+Count ordered pairs of rank-two triples meeting in one point. Their
+union has rank at most three, by submodularity. A rank-two five-set
+contributes \(30\) such pairs. A rank-three five-set with a
+four-point line contributes none. Subtracting these known terms
+gives the sum of \(l(l-1)\) in the remaining stratum.
+With its size and first moment this determines all three frequencies.
+Page 11 proves sharpness. \emptyend
+
+\foot{For the rank-two contribution choose the common point in
+five ways and the other two points of the first triple in six ways.
+The proof does not assume that the ambient rank is three.}
+
+\page{General configurations}{12 \quad A marker and several probes}{What one extra observation buys}
+For a restriction to \(S\) let \(h=r(S)\). Use the polynomial
+\[
+ D_{b,d}(S)=
+ \sum_{A\subseteq S}(-1)^{h+|A|}d^{r(A)}b^{h-r(A)} .
+\]
+For loopless linear configurations the uniform cases
+\((b,d)=(0,1),(1,2),(2,3)\) give the normalized linear ML degree,
+diagonal Gaussian covariance ML degree and generic distance degree
+of the reciprocal cone. See \textit{Two ends of a reciprocal equation},
+pages 11--12, and \textit{One bit of a critical degree}, pages 2--3.
+The first counts all real critical points for positive data on real
+models admitting positive probabilities, with the indicated generic
+normalization. Use essential coordinates on every projection.
+
+\band{\HH{Theorem \quad Joint moments after retention}
+With \(k+1\) observations, either \(\Xi_{k+1}\) or the genus-\((k+1)\)
+polynomial determines for every \(s,h\) all sums
+\[
+       \sum_{\substack{|S|=s\\ r(S)=h}}\ \prod_{i=1}^k D_{b_i,d_i}(S).
+\]
+The same holds for mixed products of any \(k\) coefficients
+of the ordinary Tutte polynomials of \(M|S\) and \(M/S\).}
+
+\lead{Proof.}
+Use one input \(S\) as a marker. For the \(i\)th factor use a
+separate input \(A_i\). The equality
+\(|A_i\cap S|=|A_i|\) tests \(A_i\subseteq S\).
+Multiply the indicated summands and sum over the tuple. Each tuple
+is counted exactly once. For a contraction test
+\(|A_i\cap S|=|S|\) instead, so \(A_i\) contains \(S\).
+The size and rank in \(M/S\) are \(|A_i|-s\) and \(r(A_i)-h\).
+Expanding each Tutte polynomial by subsets proves the second claim.
+
+\head{In the model on page 2}
+For \(s\ge4\), each triple replaces one rank-three contribution
+by a rank-two contribution at size three. Thus
+\[
+ D_{b,d}(S)=D_{b,d}(U_{3,s})-d^2(d-b)\tau(S).
+\]
+Every sharp comparison in pages 6--11 holds simultaneously
+for all three degree specializations, with rescaled differences.
+
+\foot{The sign of the correction uses \((-1)^{3+3}=1\).
+The real critical interpretation in this discussion applies at
+\((0,1)\). Reality at other specializations is a separate question.}
+
+\page{General configurations}{13 \quad Saving the marker}{A sharp moment theorem for real counts}
+Put \(r=r(E)\) and \(D=D_{0,1}\). Upon expansion, only spanning
+subsets of the restriction occur. This gives an improvement for the
+full-rank stratum.
+
+\band{\HH{Theorem \quad Exact order of the moments}
+For \(k\ge1\), the invariant \(\Xi_k\) determines the first \(k\)
+moments of \(D(S)\) for every size \(s\) conditional on
+\(r(S)=r\), when that stratum is nonempty. In general it does
+not determine the next moment.}
+
+\lead{Proof.}
+For \(1\le j\le k\), the unnormalized \(j\)th moment is
+\[
+ \boxed{\displaystyle
+   \sum_{\substack{A_1,\ldots,A_j\subseteq E\\r(A_i)=r\ \forall i}}
+          (-1)^{jr+\sum_i|A_i|}
+          \binom{n-|\cup_i A_i|}{s-|\cup_i A_i|}.}
+\]
+Indeed every superset of any such \(A_i\) is already spanning.
+The binomial factor counts the possible \(S\) containing all of
+them. The Venn sizes give the union size, and the tuple data are
+obtained by fixing any extra inputs to be empty.
+
+For sharpness use page 7 with \(t=k+1\). Its parity examples have
+the same \(P_1,\ldots,P_k\) and so agree in \(\Xi_k\)
+by pages 15--16 of \textit{Counting overlapping systems}.
+At \(s=2t+1\) all sets span and \(\tau\le t\).
+Exactly one extra set on the first side attains \(t\).
+Since \((\tau)_t\) vanishes elsewhere, its sum differs by \(t!\).
+As \(D=\binom{s-1}2-\tau\) and the lower moments agree, the
+difference in the sums of \(D^t\) is exactly \((-1)^t t!\).
+\emptyend
+
+\head{Which measurements suffice?}
+At orders one and two, genus one and two suffice as well. At
+higher orders the formula uses the full union size, which is
+absent as a direct slot of the genus observation. The argument for
+general Gaussian or distance degree also needs care since nonspanning
+terms occur in the expansion on page 13.
+
+\foot{The exact Lean statements and their relation to the
+geometry are on page 17. The assumption of full rank is only
+needed here to avoid using an extra input.}
+
+\page{First discrepancy}{14 \quad A direct proof for any subset sum}{Why only two weights enter}
+For arbitrary weights \(w(j,h)\), define
+\[
+                 W(S)=\sum_{A\subseteq S}w(|A|,r(A)).
+\]
+The \(k\)th moment sums over all \(s\)-sets are determined by
+\(\Xi_k\). Expand into \(k\) subsets \(A_i\) and multiply each term
+by the binomial coefficient on page 14. This proof needs no rank
+condition on \(S\). It also works with different weights in each
+factor.
+
+\band{\HH{Theorem \quad An exact difference}
+Take the two parity configurations with \(t=k+1\) labels and
+one block for each \(F\subseteq[t]\) as on pages 14--15 of
+\textit{Counting overlapping systems}. Use \(\Delta\) for the
+even side minus the odd side. Then
+\[
+      \boxed{\displaystyle
+      \Delta\sum_{|S|=2t+1} W(S)^t
+                       =t!\,\big(w(3,2)-w(3,3)\big)^t .}
+\]
+For normalized likelihood, Gaussian covariance likelihood and
+generic distance in that order, the three values are \(t!(-1)^t\),
+\(t!(-4)^t\) and \(t!(-9)^t\).}
+
+\lead{Proof.}
+Expand the moment into ordered \(t\)-tuples. A label is seen if
+some \(A_i\) is precisely a candidate triple of that label.
+Tuples missing a label cancel by toggling the least missing label
+in all block indices \(F\). This preserves the containment counts
+and sizes and matches the ranks.
+
+A remaining tuple uses each label once. Its private points already
+occupy \(2t\) places, forcing one common center. Its union is
+the unique permitted \(S\). Each block occurs in \(t!\) orders.
+In block \(F\), labels in \(F\) always have rank three. All others
+have rank two on the side of its parity and rank three on the
+opposite side. Write \(a=w(3,2)\) and \(b=w(3,3)\). The difference
+divided by \(t!\) is
+\[
+  \sum_{F\subseteq[t]}(-1)^{|F|}
+             \big(a^{t-|F|}b^{|F|}-b^t\big)=(a-b)^t .
+\]
+Use \(w(j,h)=(-1)^{3+j}d^h b_0^{3-h}\) for
+\(D_{b_0,d}\), since \(s=2t+1\) forces rank three. \emptyend
+
+\foot{This calculation gives another proof of strictness. The first
+difference appears in a statistic of the retained systems, without
+requiring an isomorphism test.}
+
+\page{First discrepancy}{15 \quad Varying the retention size}{The first missing moment can reverse sign}
+Let \(t=k+1\), assume \(n\ge3t\) and put
+\(\delta=w(3,2)-w(3,3)\ne0\) with real weights.
+Keep the same parity examples. Define \(A_j\) as the Eulerian
+polynomial of descents on \(j\) letters, \(A_1=1\).
+
+\band{\HH{Theorem \quad All sizes at once}
+\[
+ \boxed{\displaystyle
+   \sum_s z^s\Delta\sum_{|S|=s}W(S)^t
+      =t!\,\delta^t z^{2t+1}(1+z)^{n-3t}A_{t-1}(-z) .}
+\]
+Reading the nonzero coefficients in increasing order of \(s\),
+the difference changes sign exactly \(t-2\) times. The formula
+applies unchanged to the three degree problems on sizes \(s\ge4\),
+and the degree distributions at smaller sizes agree.}
+
+\lead{Proof.}
+On every size stratum \(W(S)\) is a common constant plus
+\(\delta\tau(S)\). All lower moments of \(\tau\) agree at each
+size by page 15 applied to the indicator of size three and rank two.
+Thus it suffices to compute \(\delta^t\) times the difference of
+the \(t\)th moments of \(\tau\).
+
+Retain points independently with probability \(0<q<1\). In
+a group of \(a\) triples the contribution is a Bernoulli variable
+of parameter \(q\) times an independent binomial of parameters
+\(a,q^2\). Groups are independent. The logarithm of its moment
+generating function is
+\[
+ \log(1-q+q e^{aH(u)}),\qquad
+ H(u)=\log(1-q^2+q^2e^u).
+\]
+If \(c_j(q)\) denotes the \(j\)th derivative at zero of
+\(\log(1-q+qe^u)\), the \(t\)th derivative above is a polynomial
+in \(a\) of degree at most \(t\), with leading coefficient
+\(c_t(q) q^{2t}\). Page 7 gives equality of all lower power sums
+in \(a\) and difference \(t!\) at order \(t\).
+Taking the logarithm preserves this first difference in the
+derivatives, since the constant term of each original series is
+one and all lower moments agree. Hence
+\[
+                \Delta\EE_q[\tau^t]=t!\,q^{2t}c_t(q).
+\]
+
+\foot{A block of degree zero contributes zero to every positive
+derivative. Spectator points have no effect under independent
+retention. They do affect the distribution at fixed size.}
+
+\page{First discrepancy}{16 \quad Proof and verification}{A visible reversal on 56 outcomes}
+Set \(z=q/(1-q)\). Then
+\[
+ c_t(q)=(z\partial_z)^t\log(1+z)
+      =\frac{z A_{t-1}(-z)}{(1+z)^t}\quad (t\ge2).
+\]
+Indeed \(c_2=z/(1+z)^2\) and differentiating gives
+\(A_{j+1}(x)=(1+jx)A_j(x)+x(1-x)A_j'(x)\).
+This recurrence follows by inserting a largest element into a
+permutation. Insertion at an old descent or at the end preserves
+the descent count. Multiplying the expectation on page 16 by
+\((1+z)^n\) proves the polynomial formula, first for \(z>0\)
+and thus identically.
+
+The recursion \(c_{j+1}=q(1-q)c_j'(q)\) starts with \(c_2=q(1-q)\).
+By Rolle's theorem and the degree bound, \(c_j\) has \(j\) simple
+real roots, including the two endpoints. Hence \(A_{t-1}(-z)\)
+has \(t-2\) positive roots. After removing the monomial in the
+boxed identity, all roots are real and nonzero. Descartes' rule
+of signs is exact in this case. Indeed the variations for a polynomial
+and its reflection add to at most the degree, by considering each
+gap between successive nonzero coefficients. \emptyend
+
+\band{\HH{At \(t=3,n=56\)}
+For the real counts the signed difference of third moment sums is
+\[
+                  -6\left(\binom{47}{s-7}-\binom{47}{s-8}\right).
+\]
+It is negative for \(7\le s\le30\), zero at 31 and positive for
+\(32\le s\le55\). Conditioning on size divides by \(\binom{56}s\).
+Both sides have the same mean and variance, so this reversal
+also holds for the third central moment.}
+
+\head{Where the proofs live}
+The four Lean modules beginning with \texttt{SpanMoments.lean}
+and ending in \texttt{MomentGap.lean} prove the finite formulas of
+pages 14--15, including the rational witnesses.
+See \texttt{JointMoments.lean} for page 13 and
+\texttt{RealCritical.lean} for reality, Hessian and chamber
+uniqueness. The geometry, five-cell cutoff and pages 16--17 are
+written proofs. The program \texttt{lab/likelihood.py} checks the
+all-size formula on the examples.
+
+\foot{For the classical real-rootedness of Eulerian polynomials
+and extensions see \href{https://arxiv.org/pdf/1208.3831\#page=2}{Savage
+and Visontai, \S1}. The quantity of interest here is the difference
+of conditional degree moments on a pair of configurations.}
+\end{document}

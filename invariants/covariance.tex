@@ -1,0 +1,814 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{How many Gaussian score solutions are real?}
+\input{style}
+\usepackage{tikz}
+\newcommand{\CMR}{\href{https://orlandomarigliano.com/small-covariance.pdf\#page=17}{Coons, Marigliano and Ruddy, p.~121}}
+\newcommand{\CMRp}{\href{https://arxiv.org/pdf/1909.04553\#page=17}{the problem and conjecture in the preprint}}
+\newcommand{\CMRT}{\href{https://arxiv.org/abs/1909.04553}{Coons, Marigliano and Ruddy}}
+\newcommand{\mlog}{\mathcal L}
+\newcommand{\spd}{\operatorname{pd}}
+\newcommand{\ra}{\mathsf R}
+\hypersetup{pdftitle={How many Gaussian score solutions are real?},
+pdfsubject={Every permitted pair of real and positive definite counts on a fixed covariance pencil}}
+\begin{document}
+\color{ink}
+
+\page{The result}{Research manuscript \quad / \quad \mydate}{How many Gaussian score solutions are real?}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}One covariance pencil realizes every possible pair\\
+of real and positive definite counts\par}
+
+Let \(\Sigma=xA+yB\) be a two-dimensional space of symmetric
+\(n\times n\) matrices containing a positive definite matrix.
+Let \(S\) be a positive definite sample covariance. The likelihood
+score equations are the two derivatives of
+\[
+         \mlog(\Sigma)=\log\det\Sigma+\Tr(S\Sigma^{-1}).
+\]
+We solve the resulting rational equations over \(\C\) on
+\(\det\Sigma\ne0\). The likelihood is maximized by minimizing
+\(\mlog\) on the positive definite part.
+
+\band{\HH{Theorem 1 \quad The complete range}
+Generically the equations have \(2n-3\) distinct complex solutions.
+Let \(R\) count the real solutions and \(P\) those giving positive
+definite matrices. The possible generic counts are exactly
+\[
+       \boxed{\quad 1\le P\le R\le 2n-3,\qquad
+                    P,\ R\ \text{both odd}.\quad}
+\]
+Every pair occurs on a nonempty open set of real parameters.
+For each \(n\ge2\) a \emph{single rational diagonal pencil} realizes
+all pairs by changing just the positive diagonal sample \(S\).
+There are \((P+1)/2\) local likelihood maxima and \((P-1)/2\) saddles
+in the positive definite region.}
+
+The complex degree with multiplicity is due to \CMRT{}.
+The theorem answers the question on real solutions and the
+distinctness conjecture at the end of their paper, \CMR{}.
+A simple fiber already implies generic distinctness. The main issue
+is attaining every real count while controlling positivity.
+
+\head{Meaning of generic}
+There is a nonempty Zariski open set on which the complex count is
+constant and all solutions are simple. Within it the real counts
+are locally constant in the Euclidean topology. Several different
+real counts can therefore occur generically.
+
+\head{Why this belongs to three-site recovery}
+In the explicit family, one place chosen before the sample gives
+both counts. A three-site value detects \(P\) and an ordinary rank
+at the same place detects \(R\). Pages 12--15 specify the scope.
+
+\foot{Page 2 is a three-variable example in two parameters.
+Pages 3--8 prove the theorem. Pages 9--10 attain equality of all local maxima. Page 11 encodes
+both counts by ranks.
+See also \CMRp{}.}
+
+\page{One model}{01 \quad A small example}{Three experiments on the same pencil}
+Use
+\[
+       \Sigma=\diag(x,x+y,y),\qquad S=\diag(a,b,c),\quad a,b,c>0.
+\]
+Put \(z=x/y\). The scale equation and the direction equation are
+\[
+   y=\tfrac13\left(\frac a z+\frac b{z+1}+c\right),\qquad
+   -2cz^3+(a+b-3c)z^2+(3a-b-c)z+2a=0.
+\]
+The direction is feasible precisely when \(z>0\). The scale gives
+exactly one solution above each of the following roots.
+
+\band{\HH{The entire range for \(n=3\)}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\((a,b,c)\)&Direction polynomial up to a scalar&\((R,P)\)\\
+\midrule
+\((1,1,1)\)&\((z-1)(2z^2+3z+2)\)&\((1,1)\)\\
+\((18,1,1)\)&\(z^3-8z^2-26z-18\)&\((3,1)\)\\
+\((1,9,1)\)&\((z-2)(z-1)(2z-1)\)&\((3,3)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle cubic has discriminant \(564>0\) and just one sign
+change. Its two negative roots are indefinite directions.}
+
+\head{The transition can be seen exactly}
+Along \(S=\diag(1,b,1)\) the direction polynomial factors as
+\[
+                       -(z-1)\big(2(z+1)^2-bz\big).
+\]
+At \(b=8\) the three roots coincide. On the side \(b>8\) there
+are two distinct positive reciprocal roots in addition to \(1\).
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.8cm]
+\draw[lightline,->] (-.4,0)--(14.1,0) node[right,ink] {\(b\)};
+\draw[lightline,->] (0,-1.65)--(0,1.68) node[above,ink] {\(\log z\)};
+\draw[teal,line width=1.1pt] (0,0)--(8,0);
+\draw[copper,dashed,line width=1.1pt] (8,0)--(13.8,0);
+\draw[teal,thick,domain=-1.49:1.49,samples=90,smooth,variable=\t]
+   plot ({4+2*exp(\t)+2*exp(-\t)},\t);
+\draw[lightline] (8,-1.4)--(8,1.48);
+\fill[ink] (8,0) circle (2.2pt);
+\node[font=\sffamily\small,ink,below] at (8,-1.3) {\(8\)};
+\node[teal,font=\sffamily\small] at (3,.53) {One maximum};
+\node[teal,font=\sffamily\small] at (11.6,1.8) {Two maxima};
+\node[copper,font=\sffamily\small] at (12,-.47) {Saddle};
+\end{tikzpicture}
+\end{center}
+\foot{The critical points at \(b=9\) have directions \(1/2,1,2\).
+The two outer ones are equally good maxima by symmetry. Equality
+of their likelihood values is unnecessary for stability of the counts.}
+
+\page{Elimination}{02 \quad Direction and scale}{The degree bound after elimination}
+For any symmetric \(A,B\), on the chart \((x,y)=(zt,t)\) put
+\[
+   D(z)=\det(zA+B),\qquad C(z)=\Tr(S\,\operatorname{adj}(zA+B)),
+         \qquad T(z)=C(z)/D(z).
+\]
+The scale derivative is \(n/t-T/t^2\) and the direction derivative
+is \(D'/D+T'/t\). These identities use rational functions. There
+is no need to choose a complex logarithm.
+
+\band{\HH{Elimination}
+Off \(D=0\), with \(T\ne0\), the system is equivalent to
+\[
+        t=T/n,\qquad
+        G(z)=(n-1)C D'-n C'D=0.
+\]
+Since \(\deg D\le n\) and \(\deg C\le n-1\), the potential coefficient
+of \(z^{2n-2}\) cancels. Thus \(\deg G\le 2n-3\).
+A simple root gives a simple solution. The first equation solves
+the scale with nonzero derivative and the second is the remaining
+equation up to a unit.}
+
+\head{The missing direction}
+In the other chart \(w=1/z\), the two homogeneous polynomials give
+\(\widetilde D(w)=w^nD(1/w)\), \(\widetilde C(w)=w^{n-1}C(1/w)\).
+The corresponding direction polynomial is
+\[
+                     \widetilde G(w)=-w^{2n-3}G(1/w).
+\]
+In particular a nonzero leading coefficient of order \(2n-3\)
+rules out a solution at infinity. Equivalently one can work on
+the entire projective line with the homogeneous polynomial.
+
+\head{Generic distinctness is an open condition}
+Require \(A\) invertible, \(C,D\) of full degrees, \(G\) of degree
+\(2n-3\) with no multiple root and coprime to \(CD\).
+These are polynomial nonvanishing conditions on the original
+matrix entries. Page 5 constructs a witness for every \(n\).
+They therefore hold on a nonempty Zariski open set of all symmetric
+matrix triples. This proves the assertion on the complex solutions.
+
+\foot{The upper bound is an elimination calculation. It also shows
+why the complex degree need not count positive definite matrices,
+even when both sample and model admit positive definite matrices.}
+
+\page{Necessity}{03 \quad A one-dimensional likelihood}{Why both counts must be odd}
+Choose a positive definite element of the pencil as first basis
+matrix. A simultaneous congruence makes it the identity and
+diagonalizes the second. Apply the same congruence to \(S\).
+This changes \(\mlog\) by a constant. Generically there are \(n\)
+distinct eigenvalues \(a_1<\cdots<a_n\).
+Only the positive diagonal entries \(s_i\) of the transformed sample
+matter. Thus
+\[
+     D=\prod_i(z+a_i),\qquad T=\sum_i\frac{s_i}{z+a_i}.
+\]
+Every pole is simple. Between successive poles \(T\) decreases
+strictly from \(+\infty\) to \(-\infty\). Its \(n-1\) zeros are
+simple, so \(C\) is square-free and coprime to \(D\).
+Neither a zero of \(C\) nor a pole is a zero of \(G\).
+
+\head{Which directions are feasible?}
+The directions \(z>-a_1\) and \(z<-a_n\), joined at infinity, form
+one interval in the real projective line. On it \(t=T/n\) has just
+the sign needed for positive definiteness. In every other nonsingular
+real direction, any nonzero scaling leaves mixed signs.
+
+\band{\HH{The profile on that interval}
+After minimizing in scale, the objective is, up to a constant,
+\[
+     L(z)=\log|D(z)|+n\log|T(z)|,\qquad
+               L'(z)=-\frac{G(z)}{D(z)^2T(z)}.
+\]
+The chart at infinity is smooth. At either finite endpoint,
+one simple pole gives \(L=-(n-1)\log|z+a_i|+O(1)\), tending
+to \(+\infty\).}
+
+Along the interval the simple critical points alternate between
+minima and maxima, beginning and ending with a minimum. This gives
+odd \(P\). The second derivative in the scale direction at
+\(t=T/n\) is \(n/t^2>0\). Thus profile minima are likelihood maxima
+and profile maxima are saddles. Finally, conjugate pairing and the
+odd degree give odd \(R\).
+
+\foot{The same argument applies to points expressed originally with
+a non-diagonal pair \(A,B\). It is a congruence of matrices and a
+linear change of the two model parameters.}
+
+\page{Construction}{04 \quad The positive definite solutions}{Choose the sample on one fixed pencil}
+Choose any real \(b\ge2048n^2\), \(A=I\), and \(B=\diag(a_1,\ldots,a_n)\) with
+\(a_i=b^{4l_i}\). Take \(l_i=i-1\), or any integers \(0=l_1<\cdots<l_n\).
+Given an odd \(P\), choose \(1\le m<n\)
+so that \(P=2(n-m)-1\). Write \(L_0=b^{2l_m}\). Take
+\[
+ s_i=\begin{cases}
+             c_i L_0 & i\le m,\\
+             b^{2l_i} &i>m,
+             \end{cases}
+ \qquad c_1=1,\quad 0<c_i\le1 .
+\]
+The choice of \(c_2,\ldots,c_m\) will control the other roots.
+
+\head{Test two positive directions in every large gap}
+For \(i=m,\ldots,n-1\) use \(z=b a_i,\ a_{i+1}/b\), in that order.
+Set \(f_j=z/(z+a_j)\), and let \(w_j\) be the weights proportional
+to \(s_j/(z+a_j)\), normalized to sum to one. Page 4 gives
+\[
+                  z L'(z)=\sum_j f_j-n\sum_j w_j f_j .
+\]
+At either direction the first sum is within \(n/b\) of \(i\).
+Each \(f_j\) is within \(1/b\) of one for \(j\le i\), and of
+zero for \(j>i\).
+
+\band{\HH{The second sum changes sides}
+At \(z=b a_i\) the total weight of \(j>i\) is at most \(2n/b\).
+Indeed a term on the left is at least \(b^{2l_i}/(2z)\).
+Use index \(1\) if \(i=m\), otherwise \(i\).
+Each term on the right is at most \(b^{-2l_{i+1}}\).
+At \(z=a_{i+1}/b\), index \(i+1\) contributes at least
+\(b^{2l_{i+1}}/(2a_{i+1})\), and each left term is at most
+\(b^{2l_i}/z\). Thus the left weight is at most \(2n/b\).
+Consequently the two derivative tests are within
+\((2n+2n^2)/b<1\) of \(i-n\) and \(i\), respectively.}
+
+The resulting \(2(n-m)\) signs alternate, starting negative.
+Their intervening intervals contain at least \(P\) distinct
+positive roots. When \(m=1\) this exhausts the degree bound.
+All \(2n-3\) roots are then positive and simple, supplying the
+witness promised on page 3.
+
+\foot{The same two probes work after deleting any coordinates in the
+case \(m=1\), using consecutive retained indices. Gaps only grow,
+and the estimates use the retained sample size in the derivative.
+Any retained pencil of size \(s\ge2\) has \(2s-3\) feasible roots.}
+
+\page{Construction}{05 \quad The remaining solutions}{One quadratic for each smaller scale}
+For each \(2\le j\le m\), put \(p=j-1\), \(h=n-j\ge1\) and
+\(C_{j-1}=\sum_{i<j} c_i\). Choose independently
+\[
+ c_j=\delta_j C_{j-1},\qquad
+ \delta_j=\frac1p\quad\text{or}\quad\frac1{100n^2}.
+\]
+In either case \(c_j\le1\) by induction. We will get one conjugate pair
+from the first choice and two real indefinite solutions from the second.
+
+Write \(z=a_j\xi\), \(\alpha_i=a_i/a_j\), \(b_i=s_i/(L_0 C_{j-1})\)
+and set
+\[
+ U_i=\frac{\xi(\xi+1)}{\xi+\alpha_i},\quad U_j=\xi,\qquad
+ H=n\sum_i b_i U_i^2-\bigg(\sum_i b_i U_i\bigg)\bigg(\sum_i U_i\bigg).
+\]
+This is \(G(z)/D(z)^2\) multiplied by
+\(a_j^2\xi^2(\xi+1)^2/(L_0 C_{j-1})\), with the pole at
+\(-1\) removed. In the annulus \(1/8\le|\xi|\le8\) it has no poles
+and it has the same zeros as \(G(a_j\xi)\), with multiplicities.
+Indeed no other pole is in this annulus, and \(H(-1)=(n-1)\delta_j\).
+
+\band{\HH{The comparison polynomial}
+Replace \(U_i\) by \(\xi+1\) for \(i<j\), keep \(U_j=\xi\), and
+replace \(U_i\) by \(0\) for \(i>j\). Since \(\sum_{i<j}b_i=1\),
+the resulting polynomial is
+\[
+ \begin{aligned}
+ Q(\xi)&=(n-p)(\xi+1)^2+(n-1)\delta_j\xi^2
+                        -(1+p\delta_j)\xi(\xi+1)\\
+       &=h(1+\delta_j)\xi^2+(2h+1-p\delta_j)\xi+(h+1).
+ \end{aligned}
+\]
+On the entire annulus,
+\(\displaystyle |H-Q|<1/(400n)\), as shown on page 7.}
+
+\head{Where the complexity has gone}
+Earlier poles contribute as one group with a known total weight.
+Later poles have small effect even after weighting by the sample.
+The sole decision at this scale is the ratio \(\delta_j\) of the new
+entry to the total of the preceding ones.
+
+\foot{For a proof without numerical constants, fix \(n\) and the choices
+of ratios and let \(b\) tend to infinity. The convergence on each
+annulus is uniform. The explicit bounds supply one rational pencil
+that works simultaneously for all choices.}
+
+\page{Estimates}{06 \quad A quantitative comparison}{Exactly two roots in each annulus}
+Denote the replacements on page 6 by \(V_i\).
+For \(i<j\), one has \(\alpha_i\le b^{-4}\) and \(b_i\le1\).
+Since \(|\xi+\alpha_i|\ge 1/8-b^{-4}\),
+\[
+                 |U_i-V_i|\le144 b^{-4}.
+\]
+For \(i>j\), one has \(\alpha_i=b^{4(l_i-l_j)}\),
+\(b_i\le b^{2(l_i-l_j)}\) and \(|\xi+\alpha_i|\ge\alpha_i/2\).
+Hence \(|U_i|\le144 b^{-4(l_i-l_j)}\).
+In particular, on the annulus
+\[
+  |U_i|,\ |V_i|,\ b_i|U_i|,\ b_i|V_i|\le10,\quad
+  |U_i-V_i|,\ b_i|U_i-V_i|\le144/b^2 .
+\]
+At \(i=j\) these bounds use \(b_j=\delta_j\le1\).
+
+\head{Two elementary error bounds}
+In the sum of squares, factor differences of squares. In the product
+of sums, subtract and add the mixed product. Each contribution to
+the error in \(H\) is then at most \(20 n^2(144/b^2)\).
+Thus
+\[
+               |H-Q|\le 5760 n^2/b^2 < 1/(400n).
+\]
+
+\band{\HH{Count by the argument principle}
+In \(Q\) the leading coefficient lies in \([h,2h]\), the middle
+coefficient lies in \([2h,3h]\), and the constant is \(h+1\).
+On \(|\xi|=8\) the leading term dominates the sum of the others
+by at least \(64h-24h-2h=38h\). On \(|\xi|=1/8\) the constant
+dominates by at least \(h+1-3h/8-2h/64>1\).
+Thus \(Q\) has two roots in the annulus and none in its inner disk.}
+
+On both circles the straight-line homotopy from \(Q\) to \(H\)
+avoids zero. Its winding number is unchanged on each circle.
+Subtracting the inner winding number from the outer one gives
+exactly two zeros of \(H\) in the annulus, counted with multiplicity.
+No assumption about poles \emph{inside the inner disk} is needed.
+
+\foot{One must use the annulus. Applying a disk version of
+Rouch\'e's theorem directly to \(H\) would require accounting for
+all its inner poles. The argument above uses only the pole-free region.}
+
+\page{Conclusion}{07 \quad Reality, feasibility and simplicity}{Two roots of either kind}
+For \(\delta_j=1/p\), direct expansion gives, on the real line,
+\[
+                 Q(\xi)=h(\xi+1)^2+h\delta_j\xi^2+1\ge1 .
+\]
+There are no real zeros of \(H\) in the annulus. Its two zeros
+must be a simple conjugate pair, by reality of the coefficients.
+
+For \(\delta_j=1/(100n^2)\), use the three test points
+\[
+                -3,\quad -1-\frac1{2h},\quad -1 .
+\]
+To check the signs, write
+\[
+             Q=(\xi+1)(h\xi+h+1)+\delta_j(h\xi^2-p\xi).
+\]
+At \(-3\) the value is at least \(2\), and at \(-1\) it is
+\((n-1)\delta_j\ge1/(200n)\).
+At the middle point the value is at most
+\[
+               -\frac1{4h}+3n\delta_j<-1/(400n).
+\]
+Page 7 gives the same signs \(+,-,+\) for \(H\).
+There are two distinct real roots, hence both simple.
+They lie in \(-3<\xi<-1\). Since \(j<n\), the factors
+\(z+a_j\) and \(z+a_{j+1}\) have opposite signs there.
+The associated matrices are indefinite.
+
+\band{\HH{Finishing the construction}
+The annuli \(a_j/8\le |z|\le8a_j\) are disjoint.
+They lie below the first positive test direction \(b a_m\) of page 5.
+Together with the positive intervals they give
+\[
+                     2(m-1)+2(n-m)-1=2n-3
+\]
+distinct roots, exhausting the entire degree.
+Choose the smaller ratio at exactly \((R-P)/2\) of the \(m-1\)
+scales. This realizes the prescribed pair.}
+
+Simplicity and nonvanishing of the relevant determinants give
+stability under small perturbations of \(A,B,S\), including
+off-diagonal perturbations. Each of the indicated real counts
+therefore occurs on an open set in the full parameter space.
+This completes the proof of Theorem 1. \emptyend
+
+\foot{The corner \(P=R=2n-3\) has \(n-1\) local maxima.
+The opposite corner \(P=1,\ R=2n-3\) has only one, although every
+complex score solution in both examples is real.}
+
+\page{A further result}{08 \quad Ties among distinct maxima}{Can every local maximum be global?}
+The count of local maxima leaves open a finer question. Can the
+largest possible number of them have exactly the same likelihood?
+There is no genericity requirement on the sample in this question.
+
+\band{\HH{Theorem 2 \quad Prescribing the heights}
+For any \(n\ge2\) and real numbers \(v_1,\ldots,v_{n-1}>0\)
+there are a rational diagonal pencil and a positive real diagonal
+sample with \(n-1\) distinct strict local likelihood maxima.
+At those points, in order of increasing direction \(z\), the
+values of \(\mlog\) are \(\log v_i\) plus a common constant.
+All \(2n-3\) score solutions are simple and positive definite.}
+
+In particular choose all \(v_i=1\). All \(n-1\) points then maximize
+the likelihood globally. They are isolated, and the sample is special.
+One can select exactly which local maxima are global by prescribing
+the indices with smallest \(v_i\).
+
+\head{Arrange for equal powers of the scale}
+For \(i=1,\ldots,n-1\) set
+\[
+   p_i=\max(1,n-i-1),\qquad q_i=\max(1,i-1).
+\]
+Let \(l_1=d_1=0\), \(l_{i+1}=l_i+q_i+p_i\), \(d_{i+1}=d_i+p_i\).
+Define \(t_i=l_i+q_i=l_{i+1}-p_i\).
+With small \(\epsilon>0\), take
+\[
+     a_i=\epsilon^{-l_i},\qquad
+     s_i=c_i\epsilon^{-d_i},\qquad
+     z=\epsilon^{-t_i}x\quad(x>0).
+\]
+Here \(c_i>0\) will be chosen shortly. The function \(D T^n\)
+is the exponential of the profile objective up to one common factor.
+At the \(i\)-th scale its leading power of \(\epsilon^{-1}\) is
+\[
+                   H_i=it_i+\sum_{j>i}l_j-n(t_i-d_i).
+\]
+These exponents are equal. Indeed
+\[
+                H_{i+1}-H_i=i p_i-(n-i-1)q_{i+1}=0.
+\]
+Denote the common exponent by \(H_0\).
+
+\foot{For a rational pencil choose \(\epsilon=b^{-4}\) with a sufficiently
+large integer \(b\). This choice of \(l_i\) is allowed on page 5.
+Thus one pencil works both for prescribed heights and for the entire
+range of counts in Theorem 1, with different samples.}
+
+\page{A further result}{09 \quad Proof of Theorem 2}{Choose the heights independently}
+On the \(i\)-th scale the function
+\[
+       F_i(x,c,\epsilon)=
+       \epsilon^{H_0}D(\epsilon^{-t_i}x) T(\epsilon^{-t_i}x)^n
+\]
+extends real analytically to \(\epsilon=0\) near every \(x,c_j>0\).
+Its value there is
+\[
+                  F_i(x,c,0)=x^i(c_i/x+c_{i+1})^n .
+\]
+Indeed, after extracting the powers from \(D\), the factors with
+index at most \(i\) tend to \(x\), the rest to \(1\).
+In \(T/\epsilon^{t_i-d_i}\), the terms through \(i\) have powers
+\(d_i-d_j\), and the later terms have powers
+\((l_j-d_j)-(l_{i+1}-d_{i+1})\).
+These are nonnegative integers with equality only at \(i,i+1\).
+The remaining denominators tend to \(x\) or \(1\).
+
+\head{Solve the limiting equations}
+At zero the minimum is nondegenerate. The minimizing location
+and value are respectively
+\[
+         x_i^*=\frac{(n-i)c_i}{i c_{i+1}},\qquad
+         m_i(c,0)=
+           \frac{n^n}{i^i(n-i)^{n-i}}c_i^i c_{i+1}^{\,n-i}.
+\]
+This follows by differentiation. With \(c_1=1\), solve
+\(m_i(c,0)=v_i\) successively for \(c_2,\ldots,c_n\).
+
+\band{\HH{Lift the equations to a finite scale}
+The implicit function theorem first continues each critical point
+\(x_i^*\) and its value \(m_i(c,\epsilon)\) analytically.
+At \(\epsilon=0\) the Jacobian of the \(\log m_i\) with respect
+to \(\log c_2,\ldots,\log c_n\) is lower triangular with diagonal
+\(n-1,\ldots,1\). A second application continues the positive
+\(c_i\) so that \emph{all} equations \(m_i(c,\epsilon)=v_i\) hold
+exactly for every sufficiently small positive \(\epsilon\).}
+
+The scales are strictly ordered. The \(n-1\) minima require at least
+\(n-2\) intervening critical points. This exhausts the degree bound
+and forces simplicity. Page 4 gives divergence at the two endpoints,
+so no global optimum is missed. \emptyend
+
+\foot{The pencil can have rational entries. The implicit function
+argument asserts existence of positive real samples. It does not give
+a rational sample for arbitrary prescribed heights.}
+
+\page{Invariants}{10 \quad Which object is being measured?}{Two ranks count the two kinds of roots}
+For the fixed pencil of Theorem 1 the evaluation columns are
+\((1,a_i)^{\mathsf T}\). The configuration, all its restrictions
+and every placed action formed from this configuration alone are
+independent of \(S\). In particular its matroid is always \(U_{2,n}\).
+The complex count is fixed on the generic set. Within that same set
+the real counts range over the entire triangle of page 1.
+
+\head{A rank calculation on the score algebra}
+Use the degree-\(d=2n-3\) square-free polynomial \(G\) of page 3
+in the diagonal coordinates of page 4, with no root at infinity.
+Put
+\[
+    K=\R[z]/(G),\qquad W=(z+a_1)(z+a_n),\qquad
+    K^+=K[v]/(v^2-W).
+\]
+The factors of \(W\) are coprime to \(G\), so the second algebra is
+again finite \'etale, of dimension \(2d\). A real solution of \(G\)
+has exactly two real lifts if it is feasible, and none otherwise.
+
+\band{\HH{Ordinary real tensor ranks}
+Let \(\ra(H)\) be the real tensor rank of multiplication in \(H\).
+The same rank is obtained from the cubic tensor
+\((a,b,c)\mapsto\Tr_H(abc)\) by the perfect trace pairing. Then
+\[
+                \boxed{\quad
+                R=3d-2\ra(K),\qquad P=3d-\ra(K^+).\quad}
+\]
+A real \'etale algebra of dimension \(D\) with \(r\) real points has
+\(r\) copies of \(\R\) and \((D-r)/2\) copies of \(\C\).
+Its multiplication rank is \(r+3(D-r)/2\), by the
+Alder--Strassen lower bound and the three-product algorithm for \(\C\).
+Apply this twice, with \((D,r)=(d,R),(2d,2P)\).}
+
+For the three samples on page 2 take \(W=z\) because feasibility
+is \(z>0\) in those coordinates. The corresponding pairs
+\((\ra(K),\ra(K^+))\) are \((4,8),(3,8),(3,6)\).
+The first rank alone cannot tell the last two samples apart.
+
+\foot{For the rank formula, see the direct proof in \oldnote{},
+page 2. The signatures of the two ordinary trace forms are \(R\)
+and \(2P\). This calculation uses the real score algebra and therefore
+has access to the data that selected the fiber.}
+
+\page{One prime}{11 \quad A link to three-site recovery}{A single prime for all the samples in the construction}
+Return to the samples on pages 5--8, with \(l_i=i-1\).
+Use a sufficiently large prime \(\pi\), to be specified on page 14.
+Take the rational scale
+\[
+                   b=\pi+\frac1\pi .
+\]
+It is large over the reals, and \(v_\pi(b)=-1\).
+Thus \(b^{-1}\) is small in \emph{both} absolute values.
+The proofs on pages 5--8 use only the lower bound on \(b\).
+
+\band{\HH{Theorem 3 \quad Two measurements at the same place}
+For each \(n\) one can choose \(\pi\) before choosing \(P,R\) and the
+sample. Let \(u=1/z\) denote the reciprocal direction in the score
+algebra of degree \(d=2n-3\).
+\begin{enumerate}
+\item A single three-site value of the split evaluation of
+\(1,u,\ldots,u^{d-1}\) determines \(P\).
+Even all split restriction values together need not determine \(R\).
+\item The ordinary multiplication rank \(r_\pi\) of the score algebra
+over \(\Q_\pi\) determines \(R=3d-2r_\pi\).
+The same formula works over \(\F_\pi\) on the reduced algebra of
+the initial equations on the different scales.
+\end{enumerate}
+The first assertion uses only the three placed rules of
+\textit{The information in three sites}, p.~3. The valuation and
+field-rank calculations are unconditional.}
+
+At this place the count of feasible real solutions is visible in the
+orders of the roots. The count of all real solutions requires information
+about their leading coefficients. The distinction is already exact for
+\(n=3\). For \(\pi=18443\) the computation gives
+\[
+\begin{array}{cccc}
+ \toprule
+ \text{Smith exponents}&r_\pi&R&P\\
+ \midrule
+ 0,2,6&3&3&3\\
+ 0,4,8&4&1&1\\
+ 0,4,8&3&3&1\\
+ \bottomrule
+\end{array}
+\]
+
+\foot{The pencil and its samples are constructed with a specified place.
+This is a restricted family of rational fibers. It gives no rule
+for recovering real signatures of all systems from one prime.
+The order here is generated by the reciprocal direction.}
+
+\page{One prime}{12 \quad The Newton polygon}{The three kinds of initial equations}
+Substitute \(z=b^L\xi\) and take the leading equation in \(b^{-1}\)
+for a unit \(\xi\). Put \(C_m=\sum_{i\le m}c_i\).
+The table lists \(\lambda=v_\pi(u)=L\), once for each root of the
+indicated equation in the residue algebraic closure.
+\[
+\begin{array}{lll}
+ \toprule
+ \text{Range}&L&\text{Initial equation}\\
+ \midrule
+ 2\le j\le m&4l_j& Q_j(\xi)=0\\
+ m\le i<n&2(l_i+l_{i+1})& i\xi=(n-i)k_i\\
+ m<j<n&4l_j&(n-j)\xi=j-1\\
+ \bottomrule
+\end{array}
+\]
+Here \(Q_j\) is the quadratic of page 6 and \(k_i=C_m\) for \(i=m\),
+\(k_i=1\) otherwise. Empty ranges contribute nothing.
+
+\head{Derivation}
+For the first row the calculation of page 6 applies over the residue
+field. Terms of strictly positive order disappear. The quadratic
+has nonzero constant and does not vanish at \(-1\).
+For the other rows use the rational equation
+\[
+  n\sum_i w_i f_i=\sum_i f_i,\qquad
+  f_i=\frac{z}{z+a_i},\quad w_i=\frac{s_i}{(z+a_i)T}.
+\]
+In the second row the right side reduces to \(i\).
+After multiplying \(T\) by \(b^{2l_{i+1}}\), the contributions through
+\(i\) and after \(i\) reduce respectively to \(k_i/\xi\) and \(1\).
+Only the first of these contributes to the weighted numerator.
+Thus \(nk_i=i(k_i+\xi)\).
+In the third row the only dominant term of \(T\) is indexed by \(j\).
+This gives \(n\xi/(\xi+1)=j-1+\xi/(\xi+1)\).
+
+\band{\HH{Completeness}
+Exclude primes that annihilate a coefficient required to be a unit,
+cause a repeated root, or invalidate the displayed divisions.
+The exclusions are finite. At every listed root the displayed
+leading equations are simple and the discarded denominators are units.
+Hensel lifting over an unramified extension gives
+\(2(m-1)+(n-m)+(n-m-1)=d\) distinct roots.
+The degree bound leaves no further ones.}
+
+\foot{All leading roots on the same scale are distinct.
+Consequently \(v_\pi(u_i-u_j)=\min(\lambda_i,\lambda_j)\)
+for distinct solutions. These equalities are about the actual
+solutions of the score equations.}
+
+\page{One prime}{13 \quad Which prime can be used?}{Lift the real splitting pattern}
+Each parameter choice on pages 5--8 has rational entries.
+For fixed \(n\) there are finitely many choices of \(m\) and the ratios
+\(\delta_j\). We can exclude the finitely many exceptional primes of
+page 13 simultaneously for all of them. Now consider the nonzero
+rational discriminants \(\Delta_j\) of all the \(Q_j\).
+
+\band{\HH{A prime chosen independently of the sample}
+There are arbitrarily large primes \(\pi\) such that
+\[
+                 \left(\frac{\Delta_j}{\pi}\right)
+                       =\operatorname{sign}(\Delta_j)
+                     \quad\text{for every }j\text{ and choice}.
+\]
+Take \(\pi\equiv-1\) modulo eight times the product of the distinct
+odd primes in their numerators and denominators.
+Dirichlet's theorem supplies such primes. Quadratic reciprocity gives
+\((q/\pi)=1\) for each of those odd primes \(q\).
+Indeed the reciprocity sign cancels \((-1/q)\).
+Also \((2/\pi)=1\) and \((-1/\pi)=-1\).
+Use any sufficiently large such prime.}
+
+Page 8 shows that the signs of these discriminants distinguish
+the two possible kinds of root pairs. Thus the linear initial factors
+and the split quadratics lift to exactly \(R\) linear factors over
+\(\Q_\pi\). The remaining factors are unramified quadratics, since
+their leading roots are conjugate in the quadratic residue extension.
+Uniqueness of the lifts makes the conjugation action the same.
+
+\head{The ordinary rank}
+The degree-\(d\) algebra is a product of \(R\) copies of the base field
+and \((d-R)/2\) quadratic fields. As on page 11, its multiplication
+rank is \(R+3(d-R)/2\). This proves the second assertion of Theorem 3.
+The same reasoning applies to the product of the residue algebras
+in the table, equivalently the residue of the maximal order.
+Reducing the original equation for \(u\) directly would collapse all
+roots to zero and discard this information.
+
+\foot{The congruence condition proves existence. The computation on
+page 12 uses the less restrictive direct tests of the discriminants
+and the initial equations, so its prime may be much smaller.
+For the rank lower bound see \bms{}.}
+
+\page{One prime}{14 \quad The evaluation action}{What one three-site value recovers}
+Order the \(d\) valuations as
+\(\lambda_1\le\cdots\le\lambda_d\).
+The last one is always a singleton, from \(i=n-1\) in the second row
+of page 13. Exactly \(m-1\) values occur twice and the others once.
+Hence \(P\) is the number of singleton entries.
+
+Let \(V\) have columns \((1,u_i,\ldots,u_i^{d-1})^{\mathsf T}\)
+over the valuation ring of the splitting field. The matrix of the
+order generated by \(u\) is this Vandermonde matrix. Its successive
+Smith exponents are
+\[
+               \sigma_0=0,\qquad
+               \sigma_j=\sum_{i=1}^j\lambda_i\quad(1\le j<d).
+\]
+Indeed the least valuation of a minor on any prescribed columns is
+the sum of their pair contacts. The first rows realize it, and
+every alternating polynomial determinant is divisible by the
+Vandermonde. By page 13 the minimum on \(k\) columns is
+\(\sum_{i=1}^{k-1}(k-i)\lambda_i\). Take first differences.
+
+\band{\HH{The exact reading}
+Take \(C(V)=\sum_i V_i\otimes e_i\otimes e_i\), with index sites
+\(0,1/2,1\) and scale \(\log\pi\). All columns have the same nonzero
+residue and \(\pi^{-2}\le 1/(d-1)\) when \(d>1\).
+The common-price criterion in \textit{The information in three sites},
+p.~21, gives the exponentiated placed value \(Z\) by
+\[
+                  \boxed{\quad Z^2/d=\sum_{j=0}^{d-1}\pi^{-2\sigma_j}.\quad}
+\]
+The exponents are strictly increasing. The terminating expansion in
+base \(\pi^2\) recovers them without carries. Subtraction gives the
+first \(d-1\) valuations. Append one singleton to count \(P\).
+For \(d=1\) the answer is immediate.}
+
+For fixed \(m\) the valuations, and thus all labelled pair contacts
+up to relabelling, stay the same for all choices of \(\delta_j\).
+Every restricted minor minimum agrees. The restriction theorem then
+makes every split restriction reading agree, although \(R\) varies
+when \(m\ge2\). This proves Theorem 3. \emptyend
+
+\foot{The two measurements use the same prime and different information.
+Here the Smith exponents also suffice directly. This example requires no
+claim that three sites are necessary for recovering \(P\).}
+
+\page{A second proof}{15 \quad The formal argument}{Two evaluations suffice to lift a root}
+Here is a shorter, nonquantitative route to the attainability
+assertion in Theorem 1. It uses the same leading equations as
+Theorem 3, now over \(\C\), with \(b\) tending to positive infinity.
+In the following test the coefficients may depend on the scale.
+
+\band{\HH{An elementary continuity lemma}
+Let \(g_b\) have degree at most \(d\). Suppose that for two fixed
+points \(x,y\) and some rescalings \(c_b\) we have
+\[
+                 c_bg_b(x)\longrightarrow0,\qquad
+                 c_bg_b(y)\longrightarrow v\ne0 .
+\]
+Then one can choose roots \(x_b\) tending to \(x\) for all sufficiently
+large \(b\).
+Indeed, if every root \(z\) is at distance at least \(\eta>0\)
+from \(x\), then
+\[
+            |g_b(y)|\le
+                 (1+|x-y|/\eta)^d\,|g_b(x)|.
+\]
+This follows by factoring over \(\C\) and using the triangle
+inequality on each factor. The bound becomes impossible, and one
+may choose a nearest root.}
+
+\head{Apply the test at each scale}
+Fix a root \(x\) of an initial equation on page 13 and take \(y=-3\).
+At \(y\) the quadratic is positive and neither linear equation holds.
+The polynomials \(G(b^L \xi)\) admit a common rescaling at each \(L\)
+with zero limit at \(x\) and nonzero limit at \(y\). To see this, factor
+\(b^{\max(L,4l_i)}\) out of each \(b^L\xi+a_i\). The normalized factors
+tend to \(\xi,\xi+1\) or \(1\). None vanishes at \(x,y\). The remaining
+sums are exactly the computations on page 13.
+
+Two such branches are eventually distinct if they have different
+orders or different nonzero leading terms. We have \(d\) of them.
+A branch with real leading term must be real, since its conjugate
+would otherwise give one more root with that leading term.
+All linear leading terms are positive and the real quadratic ones
+lie below \(-1\). This proves the same counts for all sufficiently
+large \(b\). There are finitely many samples at each \(n\).
+
+\foot{This proof handles a drop in degree of the rescaled limiting
+polynomial. It uses neither the quantitative contour estimates nor
+a presupposed count of real solutions.}
+
+\page{Proof status}{16 \quad Reproduction and prior results}{What is checked independently?}
+\head{The formal statement}
+The theorem \texttt{one\_pencil} in \texttt{RealCovariance.lean}
+gives for each
+\(n\ge2\) a single integer \(b>1\). For every permitted pair
+\((R,P)\) there is a sequence of positive rational entries \(s_i\).
+For the first \(n\) of them put \(d_i=x+b^{4i}y\), indexed from zero.
+The theorem proves that
+\[
+           \sum_i(s_i/d_i^2-1/d_i)=0,\qquad
+           \sum_i b^{4i}(s_i/d_i^2-1/d_i)=0
+\]
+have exactly \(2n-3\) distinct complex pairs with every \(d_i\ne0\).
+It explicitly counts \(R\) real pairs, of which \(P\) have all
+\(d_i>0\). The statement \texttt{all\_samples} works for all sufficiently
+large integers \(b\). Inspect \texttt{Census} and \texttt{Critical}
+for the counted sets. The proof checks finite and infinite directions,
+the reality test, and absence of repeated roots in the eliminant.
+
+\band{\HH{Boundary of the formal proof}
+Lean checks attainability using page 16. The explicit numerical
+threshold, the general necessity argument, the classification of
+stationary points, prescribed heights and the arithmetic interpretation
+on pages 12--15 are written arguments. None is used as an axiom to
+prove attainability.}
+
+\head{Two independent computations}
+\begin{itemize}
+\item \texttt{python3 lab/covariance.py} checks the cubics and uses
+exact Sturm remainders to test all 84 pairs across \(2\le n\le8\).
+The option \texttt{--extended} reaches \(n=12\), or 286 pairs.
+\item \texttt{python3 lab/prime\_pencil.py} constructs 247 rational
+score polynomials with \(2\le n\le8\). It computes the lower Newton
+hulls of their actual coefficients, checks the residual polynomials,
+and compares with real counts on the indicated test cases.
+\end{itemize}
+
+\foot{The question comes from \CMR{}. For the general statistical
+context see \href{https://arxiv.org/abs/1408.5604}{Zwiernik, Uhler
+and Richards}. For computational work on multiple local maxima see
+\href{https://arxiv.org/pdf/1909.00566\#page=14}{Sturmfels, Timme
+and Zwiernik, \S6}. Generic reducedness also follows from standard
+incidence arguments. We make no priority claim.}
+\end{document}

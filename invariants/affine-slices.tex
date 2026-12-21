@@ -1,0 +1,402 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{A covariance model and two of its slices}
+\input{style}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Sn}{\operatorname{Sym}^2}
+\newcommand{\mld}{\operatorname{MLdeg}}
+\newcommand{\Inv}{\mathrm{inv}}
+\newcommand{\cov}{\mathsf{Cov}}
+\newcommand{\DGS}{\href{https://arxiv.org/pdf/2208.12560\#page=2}{Di Rocco, Gustafsson and Schaffler, Theorem 1.3}}
+\newcommand{\EF}{\href{https://arxiv.org/pdf/2011.14182\#page=2}{Eur, Fife, Samper and Seynnaeve, Theorem 1.1}}
+\hypersetup{pdftitle={A covariance model and two of its slices},
+ pdfsubject={The Gaussian likelihood degree on a general affine chart of a projective covariance model}}
+\begin{document}
+\color{ink}
+
+\page{The result}{Research manuscript \quad / \quad \mydate}{A covariance model and two of its slices}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}The cost of a fixed normalization\par}
+
+Take a complex linear space \(\LL\) of symmetric \(n\times n\)
+matrices containing an invertible matrix. Write \(D(\LL)\) for the
+generic Gaussian likelihood degree using \(\LL\) as a covariance
+model. Take a general linear functional \(h\) on this space.
+What happens to the count when the scale is fixed?
+
+\band{\HH{Theorem 1 \quad The affine slice identity}
+Let \(D_{\rm aff}(\LL,h)\) count critical points at invertible
+matrices of \(\LL\cap\{h=1\}\) for a general symmetric sample.
+Then
+\[
+   \boxed{\displaystyle D_{\rm aff}(\LL,h)
+                    =D(\LL)+2D(\LL\cap\ker h).}
+\]
+A space with no invertible member contributes zero. The original
+space may be special. The normalization must be general.}
+
+Thus three likelihood problems are connected by the geometry of
+one model. The second term is the degree on the parallel linear
+section. The coefficient two arises from a boundary divisor
+appearing once in the open set and once in the differential.
+
+\head{Some consequences}
+\begin{itemize}
+\item A general affine \(m\)-plane of covariances has degree
+\(\cov_{m+1}(n)+2\cov_m(n)\), when \(m<\binom{n+1}{2}\).
+By \textit{Polynomiality of covariance degrees} this is polynomial
+of degree \(m\) in \(n\) for fixed \(m\ge1\).
+\item A general affine line has degree \(2n-1\). A general affine
+plane has degree \(3n^2-5n+1\).
+\item For a diagonal model the identity involves the matroid and
+its truncation. It is enough to know the ranks of its coordinate
+restrictions.
+\end{itemize}
+
+\foot{Pages 2--5 prove the identity in a more general setting.
+Pages 6--8 give the generic and diagonal specializations, a test of
+the generality condition, and independent calculations.
+Counts are taken on the complement of the determinant.}
+
+\page{Geometry}{01 \quad The two homogeneous problems}{A common projective space}
+Work over \(\C\) and write \(Y\subseteq\PP(\Sn V^*)\) for a
+projective irreducible variety of dimension \(m\), meeting the
+invertible locus in a smooth open set \(U\).
+No smoothness on its determinant boundary is required.
+The linear case is \(Y=\PP(\LL)\).
+Write \(H\) for a general hyperplane in the original coordinates
+\([X]\), with equation \(h=0\). Write \(G\) for the pullback
+to \(U\) of the equation \(\Tr(SK)=0\) on the inverse space
+\([K]=[X^{-1}]\), with sample \(S\) general.
+
+\band{\HH{Two signed Euler characteristics}
+Set \(B=\chi_c(U\setminus G)\) and
+\(B_H=\chi_c((U\cap H)\setminus G)\).
+For the covariance cones over \(Y\) and its general section,
+\[
+                   D(Y)=(-1)^m B,\qquad
+                   D(Y\cap H)=(-1)^{m-1} B_H .
+\]
+These identities follow from \DGS{} applied to the reciprocal
+varieties. Inversion is an isomorphism on \(U\), so the Euler
+obstruction there is one. Sum over the components of a smooth
+open section when necessary.}
+
+For \(m=0\) the general section is empty and a projective point
+lifts to a single matrix on \(h=1\). The affine and conical degrees
+are both one. Assume \(m\ge1\) henceforth.
+
+\head{The affine score}
+On \(U\setminus H\), put \(X_a=X/h(X)\) and
+\[
+          f=\det(X_a^{-1})=\frac{h(X)^n}{\det X},\qquad
+          g=\Tr(SX_a^{-1}).
+\]
+The score is \(d\log f-dg\). Its zeros are finite and simple for
+general \(S\), possibly empty. At each point, variation of \(S\)
+spans the cotangent space, because \(X_a^{-1}\) gives an immersion
+and trace pairs all symmetric matrices perfectly. The incidence
+is therefore a smooth affine bundle of sample-space dimension.
+Use generic smoothness for its projection to samples.
+
+\foot{The same proof below gives
+\(D_{\rm aff}(Y,h)=D(Y)+2D(Y\cap H)\).
+All functions of projective coordinates in the proof are ratios
+of equal degrees or are written in local trivializations.}
+
+\page{Geometry}{02 \quad The poles}{Resolve the graph of inversion}
+Take a smooth projective resolution \(Z\) of the closure of the
+graph of inversion on \(U\), isomorphic over \(U\), with reduced
+boundary \(E=Z\setminus U\) a simple normal crossings divisor.
+This is the usual resolution of a pair in characteristic zero.
+The projections to the two projective spaces are morphisms.
+Use the same letters \(H,G\) for their general hyperplane divisors.
+They are generated systems, so the total boundary \(E+H+G\)
+is simple normal crossings by Bertini on the strata.
+
+Locally normalize one nonzero entry of each projective matrix
+\(X,K\). The identities on the invertible open set extend to
+\[
+                   XK=uI,\qquad u=\Tr(XK)/n,\qquad
+                   \det X\det K=u^n .
+\]
+At every point over the determinant boundary both matrices are
+singular. In fact if either were invertible, the other nonzero
+projective matrix would force \(u\ne0\), placing the pair in the
+invertible graph. Consequently the orders at each irreducible
+boundary component satisfy
+\[
+       e=\ord_E u>0,\quad a=\ord_E\det X>0,\quad
+       b=\ord_E\det K>0,\qquad a+b=ne,                              \tag{1}
+\]
+using that component as the subscript.
+
+\band{\HH{Orders of the two functions}
+In these local coordinates \(g=h(X)\Tr(SK)/u\).
+The divisors have the following coefficients.
+\[
+\begin{array}{c|rrr}
+                       &H&G&\text{boundary component}\\\hline
+ f                     &n&0&-a\\
+ g                     &1&1&-e
+\end{array}
+\]
+There are no further components. The integers \(e\) can be larger
+than one on a special model.}
+
+\head{Where the problem lies}
+Near a pole of \(g\), multiplying the score by a local pole equation
+will cancel the pole. We must check for zeros of the resulting
+section there. Intersections of \(H\) with the poles require a
+modification, while intersections with \(G\) admit an ordinary
+derivative transverse to \(G\).
+
+\foot{We keep \(G\) out of the logarithmic boundary for the score.
+A zero of \(\Tr(SX_a^{-1})\) is allowed by the affine problem.
+Discarding this locus from the outset would require a separate
+boundary analysis.}
+
+\page{Geometry}{03 \quad The modification}{Separate the normalizing hyperplane from the poles}
+Blow up the intersection of the current strict transform of \(H\)
+with one current pole component of \(g\) that meets it. Both are
+components of the normal crossings boundary. Repeat while any such
+intersection remains. Use separate connected centers if needed.
+
+\head{Why the procedure terminates}
+After one blowup the two strict transforms are disjoint.
+If the pole order was \(l\), the new exceptional divisor has
+\(g\)-order \(1-l\). If it is a pole, its order has decreased
+by one. Other boundary components contain no component of the
+center, by transversality. Thus for each initial component of order
+\(e\) the process is a chain of length at most \(e\), or finitely
+many disjoint such chains if a center is disconnected.
+No further blowup creates intersections between components
+already disjoint.
+
+\band{\HH{The final finite residue never vanishes}
+Along the successive exceptional divisors over a component with
+orders (1), after \(i\) steps the two orders are
+\[
+                    \ord f=in-a,\qquad \ord g=i-e .
+\]
+Indeed each step adds the order pair \((n,1)\) of \(H\) to
+the orders of the pole being separated. When \(i=e\) the resulting
+divisor has no pole and \(\ord f=ne-a=b>0\).
+Every earlier new component is still a pole.}
+
+Let \(\pi:\widetilde Z\to Z\) denote the composite.
+Write \(H',G'\) for the strict transforms and \(P\) for the effective
+pole divisor including its multiplicities. Put \(\Delta\) equal to
+the reduced inverse image of \(E+H\).
+The strict transform \(G'\) is also its full pullback as a divisor,
+since \(G\) contains none of the blowup centers.
+The total boundary \(\Delta+G'\) has normal crossings. We have
+\[
+                \operatorname{div}(g)=H'+G'-P,\qquad
+                H'\cap\operatorname{supp}P=\varnothing .            \tag{2}
+\]
+Outside the poles the only components of \(\Delta\) are the
+transform of \(H\) and final exceptional components just considered.
+Their \(f\)-orders are all nonzero.
+
+\foot{These are blowups along intersections of boundary components.
+In local parameters \(x,y\) one chart replaces \(y\) by \(xv\).
+The identity \(d\log y=d\log x+d\log v\) shows directly that the
+logarithmic cotangent bundle for the full boundary pulls back.}
+
+\page{Proof}{04 \quad The top Chern class}{Why the coefficient is two}
+The rational score gives a regular section of
+\[
+  \Omega^1_{\widetilde Z}(\log\Delta)\otimes\mathcal O(P).
+\]
+We check that it has no zeros on the boundary \(\Delta\).
+
+\begin{itemize}
+\item At a point off \(P\), \(g\) is regular. A component of
+\(\Delta\) through the point supplies a nonzero logarithmic residue
+of \(d\log f\) by page 4. The ordinary differential \(dg\)
+has zero logarithmic residue.
+\item At a pole, write \(g=v/p\), where \(p\) is a local monomial
+defining \(P\). By (2), \(v\) is a unit or a unit times the equation
+of \(G'\). The regularized score is
+\[
+                 p\,d\log f-dv+v\,d\log p.
+\]
+If \(v\) is a unit, a logarithmic coefficient in \(d\log p\)
+makes the value nonzero. If \(v=0\), the ordinary differential
+\(dv\) transverse to \(G'\) is nonzero in the logarithmic bundle
+because \(G'\) is transverse to \(\Delta\) and is excluded from it.
+\end{itemize}
+
+Thus the affine count is the top Chern number of this bundle.
+Write \(c_{\log}(D)=c(T(-\log D))\) on the indicated space.
+For a rank \(m\) bundle twisted by a line bundle, expand its top
+Chern class. This gives
+\[
+     D_{\rm aff}=(-1)^m
+                \int_{\widetilde Z}\frac{c_{\log}(\Delta)}{1+P}.
+\]
+The log pullback on page 4 gives
+\(c_{\log}(\Delta)=\pi^*c_{\log}(E+H+G)(1+G')\).
+In the Chow ring (2) gives
+\((1+G')/(1+P)=1-H'/(1+P)=1-H'\).
+
+\band{\HH{Push down using \(\pi_*H'=H\)}
+\[
+ \begin{aligned}
+   (-1)^m D_{\rm aff}
+       &=\int_Z \frac{c_{\log}(E)}{1+G}\frac{1-H}{1+H}\\
+       &=\int_Z \frac{c_{\log}(E)}{1+G}
+                       \left(1-\frac{2H}{1+H}\right)=B-2B_H .
+ \end{aligned}
+\]
+The last equality is logarithmic Gauss--Bonnet and adjunction,
+as explained on page 5 of \textit{Polynomiality of covariance degrees}.
+Page 2 now gives the result. \emptyend}
+
+\foot{This is an intersection argument for the rational score.
+There is no claim that an arbitrary affine likelihood equals the
+Euler characteristic of the complement of its determinant alone.}
+
+\page{Consequences}{05 \quad Linear and diagonal spaces}{A formula using the ranks below the top}
+Write \(\cov_m(n)\) for the degree of a general linear covariance
+space of dimension \(m\) in size \(n\).
+A general affine \(m\)-plane, \(m<\binom{n+1}{2}\), spans a general
+linear \((m+1)\)-plane, and its parallel direction space is a general
+linear \(m\)-plane. Conversely a general pair \((\LL,h)\) supplies
+such an affine plane. Hence the generic affine degree is
+\[
+                   \cov_{m+1}(n)+2\cov_m(n)
+\]
+for \(m\ge1\). The coefficient of degree \(m\) comes entirely from
+the first term. A general affine point has degree one.
+
+\head{A given diagonal space}
+Let \(\LL\) have dimension \(r\ge2\), consist of diagonal matrices
+and meet the torus. Let \(\rho(A)\) denote the rank of the coordinate
+forms with labels in \(A\subseteq E\).
+For general \(h\), restriction to \(\ker h\) replaces the rank by
+\(\min(\rho(A),r-1)\). Indeed a general \(h\) is outside the finitely
+many proper spans of these forms. Apply \EF{} to the original and
+truncated matroids and substitute in Theorem 1.
+
+\band{\HH{Corollary 2 \quad The affine diagonal count}
+\[
+       \boxed{\displaystyle
+       D_{\rm aff}(\LL,h)=\sum_{\rho(A)<r}
+                             (-1)^{r-1+|A|}2^{\rho(A)}.}
+\]
+Each spanning term cancels because its power drops by one in the
+second degree, while the coefficient there is two.
+All other terms retain their powers.}
+
+For a general affine \(m\)-plane in the diagonal matrices,
+\(r=m+1\) and the count is
+\[
+                 \sum_{i=0}^m (-1)^{m+i}2^i\binom ni .
+\]
+For \(m=n-1\) it is \(2^n-1\).
+The ranks needed in the box are exactly the ordinary size and
+rank counts, obtainable from the first unlabelled integral in
+\textit{Counting overlapping systems}.
+
+\foot{Here the rank of the variable set is taken in the original
+linear span. The affine model itself carries fixed scale.}
+
+\page{Consequences}{06 \quad A codimension-one check}{A direct calculation and a tangency}
+Normalize a general affine hyperplane of all symmetric matrices
+by congruence to \(\Tr X=1\). This is possible for a nondegenerate
+defining form. The score takes the form
+\[
+                       S=X+\lambda X^2 .
+\]
+For a general sample the eigenvalues are distinct, and the eigenbasis
+can be made orthonormal over \(\C\) for the bilinear form.
+Commutation forces \(X\) diagonal there. Conversely the diagonal
+equations imply all the original equations in that basis.
+Thus the affine count is exactly the diagonal hyperplane count
+\(2^n-1\) on page 6. Its normalization by a sum of all coordinates
+is general for the diagonal model, since all nonzero coefficients
+are equivalent by diagonal rescaling with the sample varied too.
+Consequently the linear hyperplane degree is \(2^{n-1}-1\) for
+\(n\ge2\), since the full space has degree one.
+
+\head{A special normalization on a nonlinear model}
+Consider the smooth conic of diagonal matrices parametrized by
+\[
+                 [u:v]\longmapsto[u^2:v^2:(u+v)^2].
+\]
+Its invertible open set omits three points of \(\PP^1\).
+A general inverse hyperplane removes four further points. Indeed its
+numerator after multiplication by \(u^2v^2(u+v)^2\) is a general
+member of a generated quartic system.
+Thus \(D(Y)=5\). For general \(h\) the section consists of two
+points and the affine count is \(5+2\cdot2=9\).
+
+\band{\HH{Tangent normalization}
+Instead choose \(h\) pulling back to \((u+2v)^2\), a linear
+combination of the three displayed quadratics.
+Its zero set on the conic is one invertible point with multiplicity
+two. The affine score \(d\log f-dg\) has poles of order three at
+the three omitted determinant points, from the double poles of \(g\).
+It has one further simple pole at the tangent point, from \(f\).
+A rational differential on \(\PP^1\) has divisor of degree \(-2\).
+Thus there are \(3\cdot3+1-2=8\) zeros for general sample.}
+
+Using the reduced section in the general formula would have given
+seven. The extra unit comes from the multiplicity of the zero of
+\(g\), even though the logarithmic boundary is reduced.
+
+\foot{This example concerns the nonlinear extension on page 2.
+The linear identity on page 1 assumes a general functional.}
+
+\page{Verification}{07 \quad Direct score calculations}{Checking the identity on special and general spaces}
+The file \texttt{lab/affine\_slices.py} computes the following three
+numbers independently, by saturated Gr\"obner bases over \(\Q\).
+In each case the affine chart sets the first basis coefficient
+equal to one. The parallel model omits the first basis matrix.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Family&Affine dimension&Cone&Parallel&Affine\\
+\midrule
+Symmetric size three&1&3&1&5\\
+Symmetric size three&2&7&3&13\\
+Symmetric size two&2&1&1&3\\
+Diagonal size four&2&7&5&17\\
+Diagonal with a dependent triple&2&3&5&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{How the equations are checked}
+In affine coordinates put \(p=\det X,\ q=\Tr(S\operatorname{adj}X)\).
+For each model coordinate \(i\) impose
+\[
+            p\,\partial_i p+p\,\partial_i q-q\,\partial_i p=0.
+\]
+Invert \(p\) by an auxiliary equation.
+For the conical problem partition the projective space by the first
+nonzero coordinate, scaling it to one.
+In each chart test the full list of model directions against
+\(n\operatorname{adj}(X)S\operatorname{adj}(X)-q\operatorname{adj}(X)\),
+inverting \(pq\). This includes points outside the original affine
+chart if any. In a nonempty chart with free parameters, each final
+basis expresses every variable in terms of one separating coordinate,
+with a square-free eliminant.
+
+\head{Proof boundaries}
+The principal ingredients are the Euler formula of \DGS{},
+resolution of a pair in characteristic zero, general hyperplane
+sections, and logarithmic Gauss--Bonnet. The geometric step specific
+to the slice is the separation of the normalizing hyperplane from
+the poles without deleting the zero locus of the sample trace.
+
+\band{The argument is written intersection theory. The program checks
+the indicated examples without using the formula to obtain any
+of the three counts. The separate Lean parity result applies to a
+real affine model with a positive definite member after whitening.}
+
+\foot{The normalization hypothesis is geometric. No assumption of
+genericity of the original linear space enters Theorem 1.
+The examples are checks, and priority is left open.}
+\end{document}

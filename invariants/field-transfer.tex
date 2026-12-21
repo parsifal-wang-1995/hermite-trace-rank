@@ -1,0 +1,434 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{Changing the valued field}
+\input{style}
+\newcommand{\VF}{\operatorname{val}}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\ul}{\mathcal U}
+\newcommand{\cash}{\Phi}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\heightf}{\mathsf h}
+\newcommand{\MA}{\textit{The information in three sites}}
+\newcommand{\SACinput}{\href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex\#L174-L227}{the tensor functional definition and simultaneous comparison theorem}}
+\newcommand{\GAUSS}{\href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex\#L1045-L1109}{the Gauss extension proposition}}
+\newcommand{\QE}{\href{https://www.math.ens.psl.eu/~rideau/teaching/val/vf.pdf\#page=22}{Robinson's theorem, as stated by Rideau-Kikuchi, Theorem 2.1.11}}
+\hypersetup{pdftitle={Changing the valued field},
+pdfsubject={Existence of placed functionals and finite realizations of determinant profiles}}
+\begin{document}
+\color{ink}
+
+\page{The result}{Research manuscript \quad / \quad \mydate}{Changing the valued field}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}Does a local price exist on the field
+where the equations are written?\par}
+
+The polynomial systems in this series use coefficients in fields
+as different as \(\C((t))\), \(\Q_p\) and \(\F_p((t))\). A formula
+forced by the rules of a tensor functional is most useful when
+some functional actually obeys those rules.
+
+\band{\HH{Theorem 1 \quad Transfer of existence}
+Assume that for every prime \(p\) and every \(\lambda>0\)
+there is a placed tensor functional on \(\qc\) for some valuation
+extending \(\lambda\,\ord_p\). Then for every field \(K\)
+with a real additive nonarchimedean valuation there is a functional
+obeying the same three rules on all finite placed tensors over \(K\).}
+
+The hypothesis is the local existence part of \SACinput{}
+in OpenAI's December 14 preprint \SAC{}. The normalizations differ
+by a factor of \(\log p\), so every requested scale is available.
+No comparison of heights is needed. The conclusion concerns the
+three rules on page 2. It does not transport the simultaneous adelic
+inequalities or a particular choice of functional.
+
+\head{A second result independent of that hypothesis}
+Let \(V\) be a matrix with finitely many columns over \(K\).
+Use any finite list of maxima of affine expressions in its finite
+minor valuations, with rational coefficients after fixing the units
+of valuation. The determinant data needed for the ranks on pages 7--8
+are finite convex combinations of data over discretely valued
+fields of the same characteristics. All zero minors can be retained.
+We state the precise homogeneous version on page 6.
+
+\head{Where this is used}
+Pages 2--5 prove Theorem 1. Pages 6--8 give the finite reduction
+and its linear and finite-group interpretations. Page 9 explains
+why the restriction and splitting formulas for evaluation actions
+also work when the value group is dense in the real line.
+
+\foot{These are written arguments. The local existence result from
+the OpenAI preprint and the classical theorem on algebraically closed
+valued fields are external inputs. The numerical formulas in
+\MA{} can be defined independently of the first input.}
+
+\page{The input}{01 \quad Continuity of tensor values}{Why an entrywise approximation is enough}
+Let \(v:K^\times\to\R\) be an additive valuation,
+\(|x|=\exp(-v(x))\), and \(|0|=0\).
+A tensor has one or more indices at finitely many sites in a plane.
+Indices at a common site may be grouped. Scalars are also allowed.
+The width \(w\) of a finite nonempty set of sites is half the
+perimeter of its convex hull, counting a segment twice.
+On a line it is the distance between the extreme sites.
+
+\band{\raggedright\HH{The three rules}
+A finite value \(\Pi(T)\) at each nonzero tensor extends by
+\(\Pi(0)=-\infty\).
+\begin{enumerate}
+\item Products add values and scalars have value \(-v(x)\).
+\item Linear maps with integral entries acting at a site do not
+increase value.
+\item Direct sums with disjoint blocks at every indicated site
+have value \(w\log\sum_i\exp(\Pi(T_i)/w)\) for \(w>0\), and the
+maximum for \(w=0\).
+\end{enumerate}}
+As usual, unit-dimensional legs may be inserted or removed.
+The set for the direct sum must include the occupied sites.
+We allow unused sites in that set.
+
+\head{An estimate independent of the field}
+At positive width use \(\cash_w(T)=\exp(\Pi(T)/w)\). A direct sum
+followed by folding the blocks at every site realizes ordinary tensor
+addition. Extracting entries and writing an array as a sum of its
+single-entry arrays gives
+\[
+ \max_i |T_i|^{1/w}\le\cash_w(T)\le\sum_i |T_i|^{1/w},
+ \qquad
+ |\cash_w(T)-\cash_w(U)|\le\sum_i|T_i-U_i|^{1/w}.
+\]
+A single-entry array has scalar value by coordinate injection and
+projection. At width zero the same argument with maxima gives
+\(\exp\Pi(T)=\max_i|T_i|\). In particular all these estimates are
+uniform over the possible functionals.
+
+\foot{For a fixed field the estimates already give a unique
+continuous extension to its completion, by approximating both
+arrays and integral maps. The next argument also changes the
+characteristic.}
+
+\page{A field with all real values}{02 \quad First limit}{Three choices of scale}
+Fix a prime \(p\) and a nonprincipal ultrafilter \(\ul\) on
+the positive integers. For \(K_j=\qc\) choose valuations \(v_j\)
+and tensor functionals as in the hypothesis, with \(v_j(p)=c_j\).
+Use the following choices.
+\[
+\begin{array}{ccc}
+\toprule
+ (\operatorname{char}K,\operatorname{char}k)&c_j&
+                \text{value of \(p\) in the limit}\\\midrule
+ (0,0)&1/j&0\\
+ (0,p)&c>0&c\\
+ (p,p)&j&+\infty\\\bottomrule
+\end{array}
+\]
+Here \(k\) denotes the residue field. In the first row \(p\) can
+be any one prime. In the second take \(c\) equal to the desired
+value of \(p\).
+
+\head{A valued field built from bounded sequences}
+Take the ring of sequences \((x_j)\) with
+\(\sup_j |x_j|_j<\infty\) and quotient by the ideal of sequences
+with ultralimit of norms zero. Call the result \(K_*\).
+The norm \(|x|_*=\lim_\ul |x_j|_j\) is well defined, multiplicative
+and ultrametric. Each nonzero class has a bounded inverse obtained
+by inverting on a large set where the norms are bounded below
+and using zero elsewhere. Thus \(K_*\) is a field.
+
+\band{\HH{Algebraic closure and normalization}
+A monic polynomial of positive degree has a root in \(K_*\).
+Lift its coefficients to bounded sequences and choose a root in
+each \(K_j\). The roots are bounded by the maximum of one and the
+norms of the coefficients, by the ultrametric inequality.
+Every \(b\in\R\) occurs as an additive value in \(K_*\).
+Choose \(b_j\in c_j\Q\) within \(1/j\) of \(b\).
+Rational powers of \(p\) have these values in \(K_j\).}
+
+All primes different from \(p\) have norm one. The norms of
+\(p\) in the three cases tend to \(1,e^{-c},0\), respectively.
+This verifies both characteristics in the table.
+
+\foot{This is a quotient of a bounded sequence ring. Taking the
+ordinary field ultraproduct alone would retain characteristic zero
+and could introduce non-real values.}
+
+\page{A field with all real values}{03 \quad First limit}{Transport the three rules}
+For any finite placed array over \(K_*\), lift the entries to
+bounded sequences of arrays \(T_j\). For nonzero \(T\) define
+\[
+              \Pi_*(T)=\log\lim_{\ul}\exp\Pi_j(T_j).
+\]
+Use \(-\infty\) at zero. The bounds on page 2 at any fixed
+permitted width make the limit finite before the logarithm,
+positive for \(T\ne0\), and independent of the representatives.
+The choice of width in the proof of these facts has no effect on
+the definition.
+
+\head{Products, scalars and sums}
+Use products of the lifts and take ultralimits. Scalar normalization
+follows from the norm definition on page 3. For direct sums take
+disjoint block lifts. After exponentiation the relevant functions
+of finitely many nonnegative numbers are continuous, including
+when some or all are zero. Grouping legs and inserting trivial legs
+commute with this construction.
+
+\band{\HH{The point requiring care \quad Integral maps}
+For a matrix \(A\) over the valuation ring of \(K_*\), the entries
+of a representative \(A_j\) can have norms slightly larger than
+one, even on every index. Choose a scalar \(b_j\in K_j\) with
+\[
+               |b_j|_j=\max(1,\max_i |(A_j)_i|_j).
+\]
+One may use \(1\) or an entry attaining the maximum. Apply the
+restriction rule to \(b_j^{-1}A_j\) and use scalar normalization.
+This gives
+\[
+   \exp\Pi_j(A_j T_j)\le |b_j|_j\,\exp\Pi_j(T_j).
+\]
+The extra factor tends to one along \(\ul\).}
+
+This proves all the rules on \(K_*\), including for arbitrary
+finite placements in the plane. It extends the idea of passing
+to a residue limit. See
+\href{https://github.com/Aargau/three-site-tensor-pricing}{Bronder,
+Proposition 2.2} for a related construction on residue tensors.
+Keeping sequences with order comparable to the varying scale is
+what supplies a nontrivial valuation in positive characteristic.
+
+\foot{We need only one priced algebraically closed field with all
+real values for each row on page 3. The next step uses no further
+input from arithmetic tensor geometry.}
+
+\page{Any valued field}{04 \quad Finite diagrams}{Preserve the equations that matter}
+Take the desired \(K,v\) and the corresponding \(K_*\).
+A finite diagram specifies finitely many entries of \(K\), polynomial
+identities among them over the prime field and the exact values
+of finitely many polynomial expressions, including zero tests.
+
+\band{\HH{Lemma 1 \quad Every finite diagram is realizable in \(K_*\)}
+Work in a nontrivially valued algebraic closure of \(K\), adjoining
+a variable of positive value first if the valuation was trivial.
+In mixed characteristic choose a \(\Q\)-basis for the space spanned
+by the finite values and \(v(p)\), starting with \(v(p)\).
+In equal characteristic take a basis of the finite values.
+Choose elements having these basis values in both fields,
+using \(p\) itself for the first one in mixed characteristic.}
+
+In either field the remaining chosen elements generate a rational
+function field over the prime field. Indeed monomials with nonzero
+coefficients have distinct values, by independence and the fact
+that nonzero prime-field elements have values in \(\Z v(p)\)
+in mixed characteristic and zero otherwise. Matching the chosen
+elements gives a valued-field isomorphism on these subfields.
+
+Every required value equality can be written by comparing powers
+of a polynomial to a monomial in the chosen elements, after clearing
+denominators. This is a first-order condition over the indicated
+subfield. By quantifier elimination for algebraically closed
+nontrivially valued fields, the existential assertion for the
+diagram holds in both fields. This is the classical input \QE{}.
+
+\head{Proof of Theorem 1}
+Direct the finite diagrams by inclusion and take an ultrafilter
+containing all tails. For each fixed array take the limit of its
+values after specializing its entries in these diagrams.
+The values on a nonzero tensor lie in a compact interval on a tail,
+by page 2. Use any placeholders before its entries occur.
+Any one use of an axiom involves finitely many entries, identities
+and integrality tests. These hold exactly on a tail and the axiom
+therefore passes to the limit. This proves Theorem 1. \emptyend
+
+\foot{No single embedding of the whole field into \(K_*\) is needed.
+Finite diagrams suffice regardless of the cardinality of \(K\).
+The same construction for an unvalued tensor only enforces the three
+rules. It does not assert homogeneity under dilation.}
+
+\page{Finite reduction}{05 \quad A different use of quantifier elimination}{Replacing a real valuation by discrete ones}
+Let \(K\) have any real nonarchimedean valuation and prime field
+\(P\). In mixed characteristic divide all values by \(v(p)\)
+so that \(v(p)=1\). Work with these units in Theorem 2.
+
+\band{\HH{Theorem 2 \quad Finite determinant data}
+For a matrix \(B\) retain the zero pattern of all minors and let
+\(\alpha\) be the vector of the remaining minor valuations. Fix
+finitely many homogeneous rational linear forms in \(\alpha\)
+and their desired weak order, as observed on \(B\).
+Then \(\alpha\) is a finite convex combination of valuation vectors
+of matrices with that same zero pattern and ordering, over finite
+extensions of the following complete discretely valued fields.
+\[
+  \begin{array}{lll}
+    \text{Equal characteristic}&P((t)),& v(t)=1,\\
+    \text{Mixed characteristic}&\Q_p,& v(p)=1 .
+  \end{array}
+\]
+One can keep any additional finite list of polynomial equations
+over \(P\) satisfied by the entries.}
+
+\lead{Proof.}
+As in Lemma 1 take a rational basis of the span of the recorded
+values, including the value \(1\) of \(p\) in mixed characteristic.
+Let \(b\) list the basis elements other than this compulsory one.
+Write each \(\alpha_i\) as a rational combination of the basis.
+Use variables \(z\) with the values \(b\) in a nontrivial algebraically
+closed valued extension. As on page 5, there is an existential formula
+in \(z\) for a matrix satisfying all the requirements. Express the
+value equations by clearing denominators.
+
+By quantifier elimination the truth of this formula depends only on
+finitely many polynomial zero tests and comparisons of polynomial
+valuations at \(z\) over the prime field. We use here the ordinary
+valued-field language with the divisibility relation.
+Collect terms of equal exponent before making comparisons.
+Within each nonzero polynomial the monomial of least value is unique.
+Even across different polynomials equality between two monomial
+values can occur only for identical exponents with coefficient
+values equal.
+
+\foot{For this language see also
+\href{https://homepages.math.uic.edu/~marker/math512-f18/vf-4.pdf}{Marker,
+\textit{Quantifier Elimination}}. The rational independence of the
+chosen values is the reason equalities survive the next step.}
+
+\page{Finite reduction}{06 \quad Proof and application}{A rational box with the same comparisons}
+All these finitely many comparisons persist in an open box about
+\(b\). Take a smaller closed box with rational endpoints and \(b\)
+in its interior. When there are no free basis elements use one point.
+At each vertex choose elements of those rational values in an
+algebraic closure of the appropriate field on page 6.
+The formula is true there. Choose a witnessing matrix. Its finitely
+many entries belong to a finite extension of the base field.
+
+The original vector \(b\) is a convex combination of the vertices.
+The formulas for \(\alpha\) are affine in \(b\), so the same
+coefficients work for \(\alpha\). This proves Theorem 2. On the
+specified weak order, maxima of the listed linear forms commute
+with the convex combination. \emptyend
+
+\head{Augment a matrix by the identity}
+For an \(m\)-row matrix \(B\), write \(\delta_B(J)\) for the least
+valuation of a full-column minor on \(J\), and put
+\[
+                   \heightf_B(A)=\max_{J\subseteq A}(-\delta_B(J)).
+\]
+The empty minor has value zero. This also equals minus the minimum
+valuation of a maximal minor of \([B_A\mid I_m]\).
+Expansion along the identity columns gives one direction, and
+every row selection occurs by choosing the complementary identity
+columns. Thus Theorem 2 applies simultaneously on every \(A\).
+
+\band{\HH{Corollary 3 \quad A finite conic sum}
+In equal characteristic \(\heightf_B\) is a finite nonnegative
+combination of subspace ranks over the prime field.
+In mixed characteristic it is a finite nonnegative combination
+of functions
+\[
+           A\longmapsto\log_p\left|\sum_{i\in A} L_i\right|
+\]
+for subgroups \(L_i\) of finite abelian \(p\)-groups.}
+
+The assertion includes arbitrary column shifts,
+\(\max_{J\subseteq A}(\sum_{i\in J} u_i-\delta_B(J))\).
+Before applying the theorem multiply each column by an element
+of value \(-u_i\), using the valuation on a rational function field
+with variables of the required weights if needed.
+
+\foot{Only the elementary formula for a weighted Gauss valuation is
+needed for shifts of minors. No tensor functional on that extension
+is required for this argument.}
+
+\page{Finite reduction}{07 \quad Proof of Corollary 3}{Why the residue characteristic matters}
+It suffices to work in one of the finite extensions of page 6.
+Write \(O\) for its valuation ring, \(\pi\) for a uniformizer
+and \(\epsilon=v(\pi)>0\). Take the finite-length \(O\)-module
+generated by the classes of the columns of \(B\) modulo \(O^m\).
+For each column let \(L_i\) be the cyclic submodule it generates
+there. By Smith reduction of \([B_A\mid I_m]\),
+\[
+         \boxed{\displaystyle
+         \heightf_B(A)=\epsilon\,\length_O\!\left(\sum_{i\in A} L_i\right).}
+\]
+Indeed the span contains \(O^m\), so all \(m\) Smith orders are
+nonpositive. Their negatives, in units of \(\epsilon\), sum to the
+indicated length.
+
+\head{Two interpretations of length}
+In equal characteristic all these modules are vector spaces over
+\(P\). If the residue degree is \(f\), dimension over \(P\) equals
+\(f\) times length, by passing through a composition series.
+In mixed characteristic the underlying finite additive groups are
+abelian \(p\)-groups and their base-\(p\) logarithmic orders equal
+\(f\) times length. This proves Corollary 3, after restoring the
+common factor \(v(p)\) in mixed characteristic.
+
+\band{\HH{Example \quad An irrational order}
+Over an equal characteristic field take two copies of one basis
+vector with values \(-1\) and \(-\sqrt2\). The profile on
+\(\varnothing,1,2,12\) is
+\[
+         (0,1,\sqrt2,\sqrt2)
+            =(0,1,1,1)+(\sqrt2-1)(0,0,1,1).
+\]
+No discrete group contains the two original values with this
+normalization. The conclusion uses a finite combination.}
+
+\head{Using a positive ordinary rank summand}
+For a finite list of columns increase every shift by \(z\).
+The resulting maximum is piecewise affine in \(z\), simultaneously
+on all subsets. Its left tail is zero and its right tail has slope
+equal to ordinary column rank. A positive exponential integral with
+exponential decay on the right is therefore a finite conic sum of
+the profiles at breakpoints and a positive copy of ordinary rank.
+On a finite interval interpolate linearly between its two endpoints.
+
+\foot{An ordinary linear rank can likewise be taken over a finite
+extension of the prime field. Preserve all zero and nonzero minors
+by specialization to its algebraic closure, by the Nullstellensatz.
+Restricting scalars gives a multiple of the rank over the prime field.
+For the generic vectors on page 11 of \MA{}, take a sufficiently
+large finite extension if necessary and restrict scalars again.}
+
+\page{Extension of the hierarchy}{08 \quad Dense value groups}{The evaluation theorem without discreteness}
+Take a matrix over any real-valued nonarchimedean field.
+Theorems A, B and D of \MA{} continue to hold for integral
+matrices. Theorem C continues to hold in equal characteristic,
+even with linear ranks over the prime field. Here are the changes.
+
+\head{The transitive calculation}
+Smith reduction over a valuation ring for a finite matrix uses
+successive entries of minimum valuation as pivots. At a threshold
+\(b\) in the value group, use any scalar of value \(b\) in place of
+\(\pi^b\) on pages 4--6 of \tac{}. All chosen-row multipliers
+have nonnegative valuation. In the \(j\)th power, if the original
+list has \(r\) nonzero factors, there are at most \((j+1)^r\)
+different sums of orders. This polynomial bound suffices in place
+of the discrete count.
+
+\head{Prices and inequalities}
+Use the real column shifts from page 7. For a threshold \(b\), the
+number of Smith orders strictly below \(b\) is the minimum number
+of generators of the column image modulo elements of valuation
+at least \(b\), after a common shift into the integral range.
+Smith reduction gives one nonzero cyclic summand per such order,
+and reduction modulo the maximal ideal of that image as a module
+gives the matching lower bound. Thus column concatenation works
+exactly as on pages 4--5 of \MA{}.
+
+The maximum on page 8 of \MA{} is of the form \(\heightf_B\).
+For two different prices of one label the corresponding cyclic
+modules are nested. Theorem 2 can preserve that ordering and
+proportionality, or one may work directly with lattices as below.
+The integral proof of submodularity, the finite minimum for the
+prices and the proof of splitting now apply. In equal characteristic
+replace the rounding step of Theorem C by Corollary 3 and the last
+paragraph of page 8.
+
+\band{\HH{The direct lattice argument}
+Two finitely generated over-lattices of \(O^m\) diagonalize
+simultaneously, using one as the reference lattice. The valuations
+of their determinant ideals therefore add to those of their sum
+and intersection, by coordinatewise minimum and maximum.
+The lower priced columns span a submodule of that intersection.
+This gives the required inequality at every threshold.}
+
+\foot{The finite formulas involving integer orders, explicit prime
+choices and algorithms for discrete input keep their original
+hypotheses. The extension here concerns the stated structural results.}
+\end{document}

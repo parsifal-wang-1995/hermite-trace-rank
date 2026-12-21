@@ -1,0 +1,797 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{Plane curves from pair readings}
+\input{style}
+\newcommand{\condu}{\textit{How many sheets must be observed?}}
+\newcommand{\hil}{\textit{Branch filtrations from three sites}}
+\newcommand{\mr}{\textit{The information in three sites}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\fh}[2]{\href{https://arxiv.org/pdf/2402.13941\#page=#1}{#2}}
+\newcommand{\merge}{\mathbin{\uplus}}
+\hypersetup{pdftitle={Plane curves from pair readings},
+pdfsubject={A pair-only reconstruction theorem and a two-adic obstruction on two branches}}
+\begin{document}
+\color{ink}
+\page{The answer}{Research manuscript \quad / \quad \mydate}{Plane curves from pair readings}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}One scalar per pair recovers the embedded topology of a plane curve with at least three branches.\par}
+
+Fix a reduced complex plane curve germ and label its branches.
+Choose a transverse projection \(t\).
+Use the original local ring on each pair of branches.
+Measure its three-site evaluation action at the midpoint with the
+single discount \(q=1/2\) in the common integer normalization on page 2.
+
+\band{\HH{Theorem A \quad No singleton readings are required}
+For \(r\ge3\) branches the \(\binom r2\) pair readings alone determine
+\begin{itemize}
+\item the multiplicities of all branches and the contact of
+every two Puiseux sheets, up to independent choices of cyclic origins,
+\item the entire labelled restriction hierarchy up to those origins,
+\item the embedded topological type of the curve germ.
+\end{itemize}
+Every pair is necessary in the worst case among queries on at most
+two branches, even if all singleton readings are given.}
+
+\head{Why three is different from two}
+For two branches of given multiplicities \(e,f\), the joint scalar
+alone suffices universally for these labelled data except when
+\[
+              e=f>1\qquad\text{or}\qquad
+                     v_2(e)=v_2(f)>0 .
+\]
+Here \(v_2\) is the exponent of two in an integer.
+One additional singleton always suffices. The six-sheet and
+two-sheet example on page 15 has two different topological types
+with the very same joint reading.
+
+\head{The mechanism}
+A pair value gives one sorted list of integers. Its initial
+differences locate the exact level where the two orbits separate.
+After subtracting a known shared contribution, the remaining list
+is the sorted union of two unknown profiles. A triangle resolves
+the assignment of those profiles. With only one edge the arithmetic
+of the profiles matters.
+
+\foot{Pages 2--9 prove Theorem A. Pages 10--15 prove the
+two-branch classification. Pages 16--17 give limits and checks.}
+
+\page{The model}{01 \quad Local coordinates}{One branch can have many sheets}
+Choose local coordinates \(t,y\) so \(t=0\) is not tangent to
+any branch. By the Puiseux parametrization, after a change of
+parameter each branch has
+\[
+                t=u_i^{e_i},\qquad y=y_i(u_i),\quad
+              \ord_{u_i} y_i\ge e_i ,
+\]
+with \(e_i\) the branch multiplicity and primitive parametrization.
+Allow \(y_i=0\) on a smooth branch.
+Put \(L=\lcm_i e_i\), \(\pi^L=t\), and \(\nu(\pi)=1\).
+The cyclic action \(\theta(\pi)=\exp(2\pi\mathrm i/L)\pi\)
+has orbit of length \(e_i\) on \(Y_i=y_i(\pi^{L/e_i})\).
+The sheets of branch \(i\) are \(\theta^kY_i\), \(k\bmod e_i\).
+
+\head{Which matrix?}
+On a union of branches with \(n\) sheets, the Weierstrass equation
+is monic of degree \(n\) in \(y\). The \(O=\C[[t]]\)-basis
+\(1,y,\ldots,y^{n-1}\) of its ring gives the Vandermonde matrix
+with columns indexed by the sheets. Extend it to \(\C[[\pi]]\).
+For any subset \(S\) of columns,
+\[
+        \delta(S)=\sum_{\{a,b\}\subseteq S}\nu(Y_a-Y_b).          \tag{1}
+\]
+Here \(Y_a\) denotes a sheet value. The first \(|S|\) rows give the
+Vandermonde determinant, and any other such alternant is divisible
+by it. Thus a restriction of the full action and evaluation on the
+subcurve use the same table.
+
+\band{\HH{The reading convention}
+For this matrix \(V\) take the action
+\(\sum_a V_a\otimes e_a\otimes e_a\).
+Use the exponential placed value \(Z\) at \(0,1/2,1\) for
+valuation \(s\nu\) with \(s=(\log 2)/2\).
+Equivalently take the numerical minor formula of \mr{}, page 5.
+A single common \(L\) is used for the entire experiment.}
+
+\foot{The projection, branch labels and integer normalization are
+part of the measurement convention. The decoder for \(r\ge3\)
+requires only the pair labels and the numbers \(Z\).
+For Puiseux theory see
+\fh{39}{Fernández-Hernández, chapter 2}.}
+
+\page{One exact number}{02 \quad A binary inverse}{Recovering both the size and the orders}
+Let \(n\) be the number of sheets on one or two branches.
+Write \(\alpha(0),\ldots,\alpha(n-1)\) for the Smith orders in
+the integer normalization. Then \(\alpha(0)=0\) and consecutive
+orders differ by at least \(L\).
+Indeed all sheet values are divisible by \(\pi^L\).
+On dividing them by this power, each minimum order of a minor
+of size \(k\) drops by \(L\binom k2\) by (1).
+The new Smith orders are still nondecreasing.
+
+\band{\HH{One exact reading}
+\[
+                \boxed{Z^2=n\sum_{j=0}^{n-1} 2^{-\alpha(j)}.}     \tag{2}
+\]
+To use the one-center price test of \mr{}, page 21, observe that
+the second Smith mass is at most \(2^{-L}\).
+Since \(n\le2L\), \((n-1)2^{-L}\le1\). The proof there therefore
+applies. More explicitly, the first pivot alone gives any nonempty
+set mass at least one in the unpriced rank test. The omitted
+columns cost at most \(2^{-L}\) each, giving the required uniform
+density. For \(n=1\), (2) is immediate.}
+
+Once \(n\) is known, the terminating binary expansion of \(Z^2/n\)
+has its ones exactly at the indicated exponents.
+
+\head{Why the decoder need not know \(n\) or \(L\)}
+The geometric sum gives \(n\le Z^2<n+n/(2^L-1)\), with a strict
+lower inequality for \(n>1\).
+For \(n\ge5\) the floor is \(n\), since then \(L\ge3\) and
+\(2L\le2^L-1\). For \(n=1\) the value squared is one, for \(n=2\)
+it is in \((2,3]\), and for \(n=3\) in \((3,4)\).
+The only overlap is between four and five sheets.
+
+For \(n=4\) and \(Z^2\ge5\), necessarily \(L=2,\ \alpha(1)=2\).
+Thus \(Z^2-5\) has two binary ones.
+For \(n=5\) it has eight. The four nonconstant powers are multiplied
+by \(5=1+4\), and their exponents differ by at least three.
+This resolves the overlap. Finally the three pair sizes in any
+triangle give its individual sizes by addition and subtraction.
+
+\foot{All statements here use exact scalars. Very small binary
+digits are significant. This is an identification theorem.}
+
+\page{One orbit}{03 \quad The cost of close pairs}{Why consecutive sheets are optimal}
+At precision \(d\ge1\), group sheets whose series agree modulo
+\(\pi^d\). With \(m_C=|S\cap C|\), (1) becomes
+\[
+                 \delta(S)=\sum_{d\ge1}\sum_{\text{classes }C
+                                   \text{ at }d}\binom{m_C}{2}.     \tag{3}
+\]
+Only finitely many summands are nonzero.
+For \(k\) objects in \(g\) classes the sum of pair counts is
+minimized by balanced occupancy, with all counts differing by
+at most one. The increment from \(k\) to \(k+1\) at this minimum
+is \(\lfloor k/g\rfloor\).
+
+\head{The cyclic labeling}
+In one branch there are \(g_i(d)\) truncated conjugates at
+precision \(d\). By cyclicity these classes are indexed by
+\(k\bmod g_i(d)\), with \(g_i(d)\mid g_i(d+1)\mid e_i\).
+Consecutive sheet labels therefore balance every precision at
+once. Taking the first differences of the minimum in (3) gives
+\[
+       \alpha_i(s)=\sum_{d\ge1}\left\lfloor s/g_i(d)\right\rfloor,
+                            \qquad 0\le s<e_i .                  \tag{4}
+\]
+
+\band{\HH{Contacts are differences in the list}
+Put \(R_i(0)=+\infty\). For \(1\le k<e_i\),
+\[
+        R_i(k)=\nu(Y_i-\theta^kY_i)
+              =\#\{d:g_i(d)\mid k\}
+              =\alpha_i(k)-\alpha_i(k-1).
+\]
+Extend \(R_i\) periodically with period \(e_i\).
+These are contacts of the original functions \(y_i\).
+No uniformizer in the normalization has replaced those functions.}
+
+For one branch (2) and (4) already settle recovery.
+The filtration also records its Puiseux characteristic. As the
+exponents of nonzero terms pass, the number of distinct truncations
+increases precisely at the characteristic exponents.
+
+\foot{This uses the minimal-ordering argument in
+\tac{}, page 7. See also \kw{} and \vordering{} for related
+Newton and ordering calculations. Here cyclicity specifies
+the actual residue labeling.}
+
+\page{Two orbits}{04 \quad A common part and two residual parts}{What a joint Smith list contains}
+For branches \(i,j\) let \(T\) be the largest contact of a sheet
+on one with a sheet on the other. Choose the two cyclic origins
+so that \(\nu(Y_i-Y_j)=T\).
+For \(d\le T\) the two sets of truncated series coincide.
+Write \(g(d)=g_i(d)=g_j(d)\). For \(d>T\) the two sets are disjoint.
+Define the common contribution for all nonnegative indices by
+\[
+           \gamma(s)=\sum_{1\le d\le T}\lfloor s/g(d)\rfloor .
+\]
+It is used on each list for as many indices as that list has.
+Write \(\merge\) for a sorted merge with repetitions.
+
+\band{\HH{Lemma B \quad The merge identity}
+\[
+          \boxed{\alpha_{ij}-\gamma=
+              (\alpha_i-\gamma)\merge(\alpha_j-\gamma).}          \tag{5}
+\]
+On both sides the subtractions are entry by entry, beginning at
+index zero. Both component lists on the right are nondecreasing.}
+
+\lead{Proof.}
+For a selection of \(k\) sheets on \(i\) and \(l\) on \(j\),
+take the cyclic indices \(0,\ldots,k-1\) in the first orbit and
+\(k,\ldots,k+l-1\) in the second. They balance every shared level
+jointly, since the combined list is consecutive modulo every
+\(g(d)\). At higher levels they balance the two orbits separately.
+
+The minimum in (3) for these counts is therefore
+\[
+ \sum_{s<k+l}\gamma(s)+\sum_{s<k}\big(\alpha_i(s)-\gamma(s)\big)
+                         +\sum_{s<l}\big(\alpha_j(s)-\gamma(s)\big).
+\]
+The residual increments are exactly the terms of (4) above \(T\),
+so they are nondecreasing. For a fixed total \(k+l\), minimize the
+last two sums by taking the smallest \(k+l\) residual entries
+in their sorted merge. Taking first differences proves (5).
+\emptyend
+
+\foot{The pair list is known by (2), but \(T\) and \(\gamma\)
+still have to be found from that list alone. The next page
+distinguishes separation from further common ramification.}
+
+\page{The separation test}{05 \quad Finding the common contribution}{Read the changes of orbit size}
+Write \(D(k)=\alpha_{ij}(k)-\alpha_{ij}(k-1)\) for \(1\le k<n\),
+where \(n=e_i+e_j\). Start at \(g=1\), the common number of
+classes at precision one.
+
+\band{\HH{Lemma C \quad Two differences detect the next event}
+Compute
+\[
+                 t=D(g),\qquad q=\frac{L}{\gcd(L,gt)} .
+\]
+If \(D(qg)=t\), the separation is at \(T=t\).
+Otherwise \(D(qg)>t\), the new common number of classes is \(qg\),
+and we repeat with this \(g\). The indices used are all below \(n\).
+This determines \(g(d)\) through \(T\), hence \(\gamma\).}
+
+\lead{Proof.}
+For the current count \(g\), let \(t\) temporarily denote the
+exponent where the next change actually occurs. Through precision
+\(t\) all counts divide \(g\), and the last is \(g\).
+The subgroup fixing a truncation is generated by \(\theta^g\).
+On the coefficient of \(\pi^t\) it acts by a scalar of order
+\(q=L/\gcd(L,gt)\).
+
+If there is a change but the orbits stay together, then \(q>1\)
+and their joint count at precision \(t+1\) is \(N=qg<n\).
+If they separate, at least one coefficient is nonzero. That orbit
+contributes \(qg\) classes and the other contributes at least \(g\),
+so \(N>qg\).
+
+Through index \(s<N\) the joint list is exactly
+\[
+                   \alpha_{ij}(s)=\sum_{d\le t}\lfloor s/g(d)\rfloor .
+\]
+Indeed choose among the \(N\) new classes without repetition and
+balance the earlier ones. Each batch of \(g\) new classes has one
+above each old class, by cyclic symmetry. Order each batch by the
+old residues, and take initial segments. Above precision \(t\)
+there is then no pair cost. When \(N<n\), the entry at \(N\)
+strictly exceeds the displayed sum, since \(N+1\) sheets must
+share some new class.
+
+At \(s=g\) the successive difference is therefore \(t\).
+At \(s=qg\) the very same divisibility gives \(t\) if \(qg<N\)
+and strictly more if \(qg=N\). This is the test. \emptyend
+
+\page{Three orbits}{06 \quad Uniqueness from a triangle}{A discrepancy cannot go around a triangle}
+For each pair, Lemma C now gives its \(\gamma_{ij}\), and Lemma B
+gives the multiset union of the two residual lists.
+Suppose two possible families of single-branch lists have these
+same observations.
+
+\band{\HH{Lemma D \quad Opposite discrepancies}
+If the first list at \(i\) is lexicographically smaller in the
+first family, the list at every neighboring \(j\) must be
+lexicographically larger in the first family. The assertion works
+with any known shifts for which both residual lists on each edge
+are sorted.}
+
+\lead{Proof.}
+Subtracting a common shift at each index preserves the first
+discrepancy and its direction. For two sorted lists with first
+discrepancy \(x<y\), at the threshold \(x\) the first list has
+strictly more entries at most the threshold.
+At every smaller threshold its count is at least as large.
+If the other endpoint is unchanged, the strict count already
+contradicts equal merged lists. If its discrepancy is in the
+same direction, use the smaller of the two thresholds.
+The sum of counts again differs strictly. \emptyend
+
+Two strict directions cannot alternate around a triangle.
+Thus all the singleton profiles are determined when \(r\ge3\).
+More generally a connected graph of measured pairs with an odd
+cycle suffices for the singleton conclusion if the sizes are known.
+One known singleton instead propagates through any connected graph.
+
+\head{A numerical triangle}
+With \(L=2\), take the representatives
+\(\pi^2+\pi^3,\ \pi^2-\pi^3+\pi^9,\ 2\pi^2+\pi^7\).
+The input after binary decoding and its separation levels are
+\[
+\begin{array}{c|c|c}
+ij&\alpha_{ij}&T_{ij}\\\hline
+12&(0,3,12,15)&9\\
+13&(0,2,5,11)&2\\
+23&(0,2,5,11)&2
+\end{array}
+\]
+The singleton lists are \((0,3),(0,3),(0,7)\).
+For the closest pair, \(g\) grows from one to two before the
+branches separate. The closest representatives here require
+a rotation of the second branch.
+
+\foot{The odd-cycle assertion concerns singleton profiles only.
+An unmeasured pair may have an undetermined relative contact.}
+
+\page{An algorithm}{07 \quad From uniqueness to computation}{Assigning entries without guessing}
+The joint maxima \(T_{ij}\) obey
+\(T_{ij}\ge\min(T_{ik},T_{jk})\).
+Indeed rotate two closest pairs to use the same representative
+of \(k\), then apply the valuation inequality.
+Relabel a triangle so \(T_{ij}=T_{ik}=T\le T_{jk}=U\).
+The shifts through \(T\) coincide, since the three truncated orbits
+coincide up to that precision. Write
+\(\eta=\gamma_{jk}-\gamma_T\), a nondecreasing list,
+and \(F_l=\alpha_l-\gamma_T\).
+
+The measured merges are
+\[
+        A=F_i\merge F_j,\quad B=F_i\merge F_k,\quad
+        C=G_j\merge G_k,\qquad G_l=F_l-\eta\quad(l=j,k).
+\]
+Treat lists as histograms when taking signed differences.
+We know \(D=A-B=F_j-F_k\), and we need to color \(C\).
+
+\band{\HH{One step of the algorithm}
+Let \(v\) be the least unassigned value of \(C\), occurring \(m\)
+times. The next available index of \(G_l\) is \(s_l\).
+Among nonexhausted lists take
+\[
+                         y=\min_l\{v+\eta(s_l)\}.
+\]
+Let \(a,b\) count the remaining slots in the two lists where
+\(v+\eta(s)=y\).
+Try all \(0\le x\le m\) allocations of these \(m\) entries
+to \(j\) and \(k\) as \(x,m-x\), respecting capacities.
+Keep those with
+\[
+           D_{\rm remaining}(y)=\min(x,a)-\min(m-x,b).
+\]}
+
+No later value can contribute at \(y\).
+Among the kept choices the two minima in the equation are separately
+constant, since one increases weakly and the other decreases weakly.
+Assign these many copies now. If both are zero, all \(m\) must go
+to the side with zero capacity at \(y\).
+Update \(D_{\rm remaining}\) by removing the signed contributions
+of the assigned entries. At least one entry is removed each time.
+
+This recovers \(F_j,F_k\), then \(F_i\) by subtraction.
+Use triangles containing two fixed labels to cover all branches.
+All lists have size at most twice the largest multiplicity.
+The search after digit extraction is polynomial in list size and
+the bit lengths of their entries.
+
+\page{Global alignment}{08 \quad Completing Theorem A}{Can the closest pairs be chosen together?}
+Take a maximum-weight spanning tree on the branch labels with edge
+weights \(T_{ij}\). Choose an arbitrary representative on the root.
+Proceed outward, choosing the representative on each child which
+attains its largest contact with the already chosen parent.
+This is possible by cyclic transitivity.
+
+\head{Why there is no phase obstruction}
+On the tree path between any two labels the smallest edge weight
+is at least the weight of the edge joining the endpoints. Otherwise
+an edge exchange would improve the tree.
+The valuation inequality gives contact of the chosen representatives
+at least this minimum. By definition it cannot exceed \(T_{ij}\).
+Thus all pairs simultaneously attain their maxima.
+
+\band{\HH{Every sheet contact}
+For \(i\ne j\) and the aligned origins,
+\[
+       \nu(\theta^kY_i-\theta^lY_j)
+                 =\min\{T_{ij},R_j(l-k)\}.                      \tag{6}
+\]
+Apply \(\theta^{-k}\) and compare through \(Y_j\).
+For unequal orders use the strong triangle inequality with equality.
+When equal, any increase would contradict the definition of \(T_{ij}\).
+Within a branch use \(R_i(l-k)\).}
+
+Equation (1) gives the minor orders on every restriction.
+The forward formula of \mr{} gives the full hierarchy.
+For the embedded topology, the internal truncation counts give
+the Puiseux characteristics and
+\[
+        I_{ij}=L^{-1}\sum_{k=0}^{e_i-1}\sum_{l=0}^{e_j-1}
+                          \nu(\theta^kY_i-\theta^lY_j)
+\]
+is the intersection multiplicity, by the monic resultant.
+These data determine the embedded topological type by the classical
+classification, see
+\fh{48}{Fernández-Hernández, Theorem 2.2.8} and \fh{54}{chapter 3}.
+
+\head{Why every pair matters}
+Use \(Y_i=s_i t+c_i t^{1+1/e_i}\) with distinct positive \(c_i\)
+and initially distinct slopes \(s_i\). Make only one chosen pair
+of slopes equal. The internal contacts are unchanged and every
+other pair still has cross contacts \(L\). On the chosen pair all
+cross contacts increase. Thus any omitted pair leaves two possible
+answers, even with every singleton supplied. \emptyend
+
+\page{Two branches}{09 \quad A complete classification}{When is one pair enough?}
+Assume now that just two branches are available, with labelled
+multiplicities \(e,f\) given.
+Lemmas B and C determine the merge of their residual lists.
+A single known endpoint always lets us subtract its residual list
+and recover the other.
+
+\band{\HH{Theorem E \quad The two-branch exception}
+The joint reading alone determines both singleton lists universally
+except when \(e=f>1\) or \(v_2(e)=v_2(f)>0\).
+In each exceptional case there are two pairs with the same joint
+reading but different labelled singleton lists. When the sizes are
+unequal in this exception even the unlabelled embedded topological
+types can differ.}
+
+\head{Compress the last common classes}
+Use \(T\) for the separation exponent and \(g=g(T)\).
+Let \(r_1,r_2\) be the numbers of classes on each branch at
+precision \(T+1\). By page 6,
+\[
+         r_i\in\{g,gQ\},\qquad
+        Q=L/\gcd(L,gT),\qquad \max(r_1,r_2)=gQ .
+\]
+A residual list has every value repeated exactly \(r_i\) times.
+Indeed above \(T\) all class counts are multiples of \(r_i\),
+and at \(T+1\) the count is \(r_i\) itself. Thus (4) gives
+constant runs of precisely this length.
+The zero multiplicity in the merge is \(r_1+r_2\), so the
+unordered two counts are known.
+
+If the counts are unequal, an observed multiplicity can only be
+\(r_1,r_2,r_1+r_2\). It determines which lists contain the value.
+When \(e\ne f\), total list lengths then give the labels.
+For equal labelled sizes larger than one, exchanging two different
+branches already proves the exception. At \(e=f=1\) both
+singleton lists are \((0)\).
+
+\head{The remaining case}
+Take \(e>f\) and \(r_1=r_2=r_0=gQ\).
+Put
+\[
+                    n=e/r_0,\qquad m=f/r_0,\qquad c=L/r_0.
+\]
+We have \(n>m\) and \(c\mid T\).
+Divide all multiplicities in the merge by \(r_0\).
+We must separate two strictly increasing lists of lengths \(n,m\).
+
+\page{Compressed profiles}{10 \quad The digit structure}{How each list is built}
+For a branch of compressed length \(n\), let
+\(p_d=g_i(T+d)/r_0\) for \(d\ge1\). The compressed residual
+list is
+\[
+           \rho(s)=\sum_{d\ge1}\lfloor s/p_d\rfloor,
+                             \qquad 0\le s<n.                   \tag{7}
+\]
+Here \(p_1=1\), the counts grow by divisibility, and the last
+count is \(n\). At a jump from \(M=p_t\) to \(MQ=p_{t+1}\)
+the same cyclic argument as on page 6 gives
+\[
+                 Q=c/\gcd(c,Mt)>1 ,
+\]
+using \(c\mid T\).
+Let \(P\) be the prefix of length \(M\) and \(b=\rho(M)\).
+All earlier counts divide \(M\) and subsequent ones are at
+least \(MQ\). Therefore
+\[
+          b=\rho(M-1)+t,\qquad
+          \rho(jM+k)=jb+\rho(k)\quad(0\le j<Q,\ 0\le k<M).
+                                                                  \tag{8}
+\]
+The next prefix consists of \(Q\) consecutive translates of \(P\).
+
+\band{\HH{Residues and symmetry}
+The entries of every completed prefix of length \(M\) occupy
+the subgroup of order \(M\) modulo \(c\), exactly once each.
+Indeed the initial prefix is \(\{0\}\). The order of \(b\)
+modulo the previous subgroup is \(Q\), by (8). Hence the
+translated prefixes fill the new subgroup once.
+Also each prefix is centrally symmetric by reversing the
+digits \(j\mapsto Q-1-j\).
+Writing \(D=\rho(n-1)\),
+\[
+                        D=\sum_{\text{jumps}}(Q-1)b .
+\]}
+
+\head{A useful additional property}
+Each digit generator \(b\) is outside the subgroup previously
+filled. In particular it cannot be a sum of smaller entries.
+Every other positive entry is such a sum, by (8).
+The count \(Q\) for a new generator can equivalently be computed
+as \(c/\gcd(c,Mb)\), so it is determined by the current prefix
+and the next value.
+
+\foot{All the displayed formulas apply also to the shorter branch
+with \(m\) in place of \(n\). For length one the only entry is
+zero and there are no jumps.}
+
+\page{Different powers of two}{11 \quad Two symmetry centers}{Separating the lists by reflection}
+Suppose \(v_2(n)\ne v_2(m)\). We use
+\(v_2(0)=+\infty\) for the maximum of a singleton list.
+For a list of length \(n\), every generator \(b\) is divisible by
+\(c/n\). Put \(b'=b/(c/n)\). Its order modulo the subgroup
+already filled gives
+\[
+                  \gcd(n/M,b')=n/(MQ).
+\]
+If \(n\) is odd, all radices \(Q\) are odd, so \(D/(c/n)\)
+is even. If \(n\) is even, among the jumps of even radix only the
+last such jump has \(b'\) odd. Indeed \(n/(MQ)\) is then odd
+and \(n/M\) even. At each earlier even jump the remaining
+quotient is even, forcing \(b'\) even.
+
+\band{Consequently
+\[
+       \begin{aligned}
+          v_2(D)&=v_2(c)-v_2(n) &&(n\text{ even}),\\
+          v_2(D)&>v_2(c) &&(n\text{ odd}).
+        \end{aligned}
+\]
+For two sizes with different two-adic valuations the maximum
+entries have disjoint possible valuations. Thus the largest
+observed number determines which list contains it.}
+
+\head{Recover both centers}
+By symmetry a list of size \(n\) with maximum \(D\) has sum
+\(nD/2\). The sum of the entire merge therefore determines the
+other maximum. The two maxima are distinct.
+
+Let \(A,B\) be the indicator functions of the two lists, extended
+by zero on all other integers, and assume the respective maxima
+are \(D>d\). We observe \(Y=A+B\). Reflection gives
+\[
+                A(x)=Y(x)-Y(d-x)+A(x+D-d).
+\]
+Read the support in decreasing order and take zero off it.
+This recovers \(A\), then \(B\). Equivalently any signed discrepancy
+would be invariant under both reflections, and hence periodic,
+which is impossible for nonzero finite support.
+
+\foot{Dividing \(e,f\) by the same \(r_0\) preserves inequality of
+their two-adic valuations. This proves the first uniqueness case.}
+
+\page{Odd compressed sizes}{12 \quad Visible residues}{The third translate decides}
+It remains for uniqueness to treat odd \(n>m\).
+Let \(H\) be the subgroup of order \(m\) modulo \(c\).
+Call a value visible if its residue lies outside \(H\).
+All visible values in the merge come from the longer list, and
+there is at least one by the subgroup description on page 11.
+
+\head{Initialize}
+The smallest visible \(a\) is a digit generator.
+Otherwise it would be a sum of earlier invisible values.
+The visible values in \([a,2a)\) are exactly \(a+P\) where \(P\)
+is the prefix before \(a\), by (8).
+This gives \(P\). Compute the radix of \(a\) by its residue and
+extend to the next completed prefix using (8).
+
+\band{\HH{Recover the next generator}
+Let \(P\) now be a completed prefix containing \(a\), shorter than
+\(n\). Let \(y\) be the smallest still unused visible value.
+The next generator is either \(y\) or \(y-a\). Choose \(y-a\)
+precisely when
+\[
+        y-a>\max P,\qquad y-a\bmod c\in H,\qquad
+                      2y-a\text{ is visible and observed}.
+\]}
+
+\lead{Proof.}
+If the generator \(b\) is visible, \(y=b\).
+Otherwise \(y=b+a\), since the very first translate \(b+P\)
+contains this visible value. The radix \(Q\) divides odd \(n\)
+and is greater than one. Thus \(Q\ge3\), and
+\(2y-a=2b+a\) occurs in the next translate. Its residue is visible.
+
+Conversely if \(b=y\) and \(y-a>\max P\), then \(2y-a\) lies
+strictly between \(y\) and \(2y\), but is absent from \(y+P\).
+No later element could supply it. Therefore the test is exact.
+\emptyend
+
+The recovered generator determines its radix, and we extend again
+by (8). Once the longer list is recovered, remove its multiset
+from the merge. Repeating each entry \(r_0\) times and adding
+back \(\gamma\) recovers both original singleton lists.
+
+\foot{This works whenever the longer compressed size is odd.
+In particular it covers the remaining case where both original
+multiplicities are odd. A radix of two removes the third translate.}
+
+\page{The exception}{13 \quad A collision at every exceptional size}{Two different decompositions, both geometric}
+Let \(e>f\) with \(v_2(e)=v_2(f)>0\).
+Set
+\[
+       r_0=\gcd(e,f)/2,\quad e=2pr_0,\quad f=2qr_0,\qquad
+       c=2pq,\quad L=r_0 c .
+\]
+Here \(p,q\) are coprime odd positive integers.
+Use \(t=\pi^L\). If \(r_0>1\), take the common initial term
+\(\pi^{L+c}\) for both branches. If \(r_0=1\), omit it.
+Give them distinct nonzero coefficients at exponent \(T=2L\).
+This separates the branches, with \(r_0\) classes on each side.
+
+\head{The remaining terms}
+Put \(W=5pq\). On the branch of compressed size \(2p\),
+write \(a=c/p\) and take option \(\epsilon\in\{0,1\}\).
+Add the terms
+\[
+              \pi^{T+a}\quad(p>1),\qquad
+              \pi^{T+W+(\epsilon-p+1)a}.
+\]
+On the other branch use the same recipe with \(q\) in place of
+\(p\), and option \(1-\epsilon\).
+
+The residual count grows first from one to \(p\) when \(p>1\).
+The last term raises it to \(2p\), since its exponent above \(T\)
+is an odd multiple of \(q\). It is strictly later than \(a\).
+When \(p=1\) the only growth is from one to two.
+This verifies primitivity and the claimed orbit sizes, with the
+same argument on the other branch. These finite Puiseux
+parametrizations define actual plane branches by taking the
+product of the conjugate linear factors.
+
+\band{By (8) the compressed list on the first branch is
+\[
+        \{ja:0\le j<p\}\ \merge\
+        \{W+(\epsilon+j)a:0\le j<p\}.
+\]
+Changing \(\epsilon\) from zero to one exchanges \(W\) for \(W+c\).
+The other list makes the opposite exchange. The merge is unchanged.}
+
+Thus the joint profile and reading are identical.
+The last characteristic exponent of each branch changes, and
+the different sizes prevent relabelling the branches to restore
+the type. This completes Theorem E. \emptyend
+
+\page{A small collision}{14 \quad Six sheets and two sheets}{Where one pair loses information}
+Take \(t=\pi^6\) and compare the following pairs of Puiseux
+representatives.
+\[
+\begin{array}{c|ll}
+ &\text{six sheets}&\text{two sheets}\\\midrule
+ A&\pi^6+\pi^8+\pi^{11}&2\pi^6+\pi^{21}\\
+ B&\pi^6+\pi^8+\pi^{13}&2\pi^6+\pi^{15}
+\end{array}
+\]
+The sizes follow by the gcd of the exponents with six.
+The slopes at order six distinguish the two branches, so
+\(T=6\) and \(\gamma(s)=6s\).
+
+\head{Subtract the common part}
+The lists, with the order-zero entries included, are
+\[
+\begin{array}{c|ll}
+ &\alpha_1&\alpha_2\\\midrule
+ A&(0,8,16,27,35,43)&(0,21)\\
+ B&(0,8,16,29,37,45)&(0,15)
+\end{array}
+\]
+and their residuals are
+\[
+\begin{array}{c|ll}
+ &\alpha_1-\gamma&\alpha_2-\gamma\\\midrule
+ A&(0,2,4,9,11,13)&(0,15)\\
+ B&(0,2,4,11,13,15)&(0,9).
+\end{array}
+\]
+The joint residual histogram cannot assign the values 9 and 15.
+
+\band{\HH{The exact common observation}
+The joint Smith list in both cases is
+\[
+                    (0,6,14,22,33,41,49,57).
+\]
+Consequently
+\[
+            \frac{Z^2}{8}
+                  =\frac{146375818359144705}{144115188075855872}.
+\]
+Either singleton reading resolves the ambiguity.}
+
+The two branches of size two have contacts 21 and 15, respectively.
+As plane branches their characteristic pairs are \((2,7)\) and
+\((2,5)\), after removing the linear term. The difference in
+topology is already visible on this branch.
+
+\foot{The example uses smaller exponents than the uniform family
+of page 14. It is a collision at the prescribed discount. We make
+no inference about all possible site and scale choices.}
+
+\page{Interpretation}{15 \quad What has been recovered?}{Origins, topology and real forms}
+Changing the Puiseux origin on branch \(i\) means replacing
+\(Y_i\) by \(\theta^{k_i}Y_i\).
+A whole-branch measurement does not distinguish these choices.
+Formula (6) gives a canonical contact table after the origins
+are aligned by a spanning tree.
+
+\head{When do arbitrary choices give the very same table?}
+If \(e_i,e_j\) are coprime, the simultaneous rotation acts
+transitively on the product of the two orbits.
+Every cross contact is therefore constant.
+Within a single orbit a simultaneous rotation preserves every
+contact, with no coprimality needed.
+
+Conversely, suppose \(d=\gcd(e_i,e_j)>1\). Give both branches an
+initial term \(t^{1+1/d}\) and then terms
+\(c_l t^{3+1/e_l}\) with distinct positive \(c_l\).
+These yield the proposed multiplicities.
+Between the displayed origins the first terms agree, but rotating
+one origin by one step destroys the equality.
+Thus the fixed-origin table can depend on the choices.
+This proves that pairwise coprimality is exactly the universal
+criterion for origin independence in the plane case.
+
+\band{\HH{The distinction from a general curve ring}
+In the plane, (1) reduces all minors to pairwise contacts.
+For a general reduced curve germ the ring need not have a power
+basis. The prime-index criterion of \hil{} concerns the full
+labelled table over that larger class.
+Composite indices can matter there even for a single branch.}
+
+\head{What the complex numbers leave open}
+For \(y^2=t^3\) and \(y^2=-t^3\) the conjugate contacts over
+\(\C\) are identical. For small positive real \(t\), one has two
+real solutions and the other has none.
+The complex contact hierarchy has no record of which complex
+conjugation acts on the sheets. The real examples elsewhere in
+this collection add a real structure or real sign data.
+
+\foot{The classification recovers the embedded topology of the
+complex germ. Analytic moduli and the real form require additional
+information.}
+
+\page{Verification}{16 \quad Scope of the results}{Replaying the argument}
+\head{Exact checks from the parametrizations}
+Run \texttt{python lab/plane\_pairs.py}.
+The series are finite Puiseux expansions with coefficients represented
+by positive integers and powers of a formal root of unity.
+Direct comparison at the first unequal coefficient gives the
+contact of every pair of conjugates. A greedy ordering supplies
+the Smith lists for the forward readings.
+
+The tests with at least three branches withhold the multiplicities
+and singleton lists from the inverse.
+The script checks 285 inputs in all, using 1,777 pair readings
+and verifying 100,189 sheet contacts after alignment.
+It also reproduces the triangle on page 7.
+
+\head{The boundary with two branches}
+Run \texttt{python lab/pair\_rigidity.py}. It checks 68,060
+compressed profile pairs of unequal sizes through ten, allowing
+jump exponents up to three times the individual size in that orbit's
+own normalization. It also tests actual expansions through size
+18, including 429 identifiable inputs and a collision for each of
+the 28 exceptional size pairs, as well as page 15.
+
+\head{What Lean verifies}
+The standalone \texttt{PlanePairs.lean} collects four modules.
+\begin{itemize}
+\item \texttt{SplitEvents} proves the separation test and uniqueness
+of the sequence of events under the occupancy formula on page 6.
+\item \texttt{PairProfiles} proves the opposite-discrepancy argument,
+the triangle theorem for shifted sorted lists and the anchored case.
+\item \texttt{MirrorProfiles} proves uniqueness with two different
+reflection centers and an elementary parity step.
+\item \texttt{OddPackets} proves the odd-list inverse given the
+properties of the finite prefix sets, explained below.
+\end{itemize}
+
+\foot{In the last module, closure with carries follows because these
+profiles are Apéry sets. After fixing one truncation class, subtract
+its terms through \(T\) and divide by \(\pi^T\). The remaining
+orbit over \(\C[[\pi^c]]\) has (7) as its Smith orders, hence as
+its Apéry representatives by \hil{}. Formula (8) gives the
+other hypotheses. The analytic parametrizations, measurement
+reduction and construction of counterexamples are written proofs.}
+\end{document}

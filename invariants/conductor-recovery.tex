@@ -1,0 +1,740 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{How many sheets must be observed?}
+\input{style}
+\newcommand{\hi}{\textit{The information in three sites}}
+\newcommand{\od}{\textit{Logarithmically many extra restrictions}}
+\newcommand{\pr}{\textit{How precise must a reading be?}}
+\newcommand{\mon}{\mathfrak c}
+\newcommand{\Loss}{\mathcal L}
+\newcommand{\dft}{\mathcal D}
+\newcommand{\dr}{\textit{Poincaré series and branch contacts}}
+\newcommand{\delg}[2]{\href{https://arxiv.org/pdf/2611.38996\#page=#1}{#2}}
+\hypersetup{pdftitle={How many sheets must be observed?},
+pdfsubject={An exact query bound for split complete intersections and Gorenstein orders}}
+\begin{document}
+\color{ink}
+
+\page{Main theorem}{Research manuscript \quad / \quad \mydate}{How many sheets must be observed?}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}With the Jacobian orders, one reading per complementary pair is necessary and sufficient.\par}
+
+Take a finite flat complete intersection over a discrete valuation
+ring with \(n\ge3\) distinct labelled solutions in the generic
+fiber, all rational over the fraction field. Keep the original
+integral model. A query returns the three-site value on one
+chosen subset of solutions.
+
+\band{\HH{Theorem A \quad Exact worst-case cost}
+Given the valuation of the Jacobian determinant at each solution,
+the minimum worst-case number of queries to determine the entire
+labelled restriction hierarchy is
+\[
+                       \boxed{2^{n-1}-n-1}.
+\]
+Take one member of each complementary pair with both parts of
+size at least two. Choose a smaller member, breaking ties arbitrarily.
+The same count holds for all split Gorenstein orders with supplied
+labelled conductor exponents.}
+
+The upper bound works at any fixed interior site and positive scale.
+The lower bound holds even for plane complete intersections over
+\(\Q[[t]]\), with all solutions rational power series.
+It allows adaptive choices, all scales on each queried subset, and
+the full Smith list for free.
+
+\head{What if the Jacobian orders are unknown?}
+Write \(h=\lfloor n/2\rfloor\). The hierarchy through \(h+1\)
+suffices, and in general level \(h\) alone with its predecessors
+does not. For even \(n\) a single additional reading after level
+\(h\) suffices. For odd \(n\) we give an adaptive bound of
+\(\lceil\log_2 n\rceil+2\) additional readings, within two of
+the lower bound.
+
+\head{Why this matters}
+The same duality explains when pair contacts alone give the total
+index. A positive sum of defects on subcollections measures
+exactly how much the pair prediction overcounts.
+
+\foot{Pages 2--5 prove reciprocity. Pages 6--7 explain contacts.
+Pages 8--12 prove the exact cost, including an adversarial family.
+Pages 13--15 treat unknown conductors. The logarithmic algorithms
+are in \od{}.}
+
+\page{Model}{01 \quad What a query measures}{Evaluation on a subset of solutions}
+Let \(O\) be a discrete valuation ring with fraction field \(K\),
+uniformizer \(\pi\) and \(v(\pi)=1\). Let \(E\) be a set of \(n\)
+labels. A split order is a unital \(O\)-subalgebra
+\(A\subseteq O^E\) spanning \(K^E\). It is free of rank \(n\).
+Finite flat algebras with split reduced generic fiber have this
+description by evaluation. Indeed an element is integral, and
+\(O\) is integrally closed.
+
+Choose an \(O\)-basis as the rows of \(V\).
+Given \(S\subseteq E\), let \(A_S\) be the image under coordinate
+projection. Define
+\[
+         \delta(S)=\length_O(O^S/A_S)
+             =\min_{|I|=|S|} v(\det V_{I,S}) .
+\]
+The second equality is the elementary divisor theorem.
+We have \(\delta(\varnothing)=0\) and \(\delta(\{i\})=0\).
+
+\band{\HH{The measurement model}
+With \(0<a<1\) and \(s>0\), take the exponential placed value
+\(Z(S)\) at \(0,a,1\) of
+\[
+                   \sum_{i\in S}V_i\otimes e_i\otimes e_i
+\]
+using valuation \(sv\). The inverse theorem of \hi{} says the
+values and minor orders on any family closed under taking subsets
+determine one another. In particular if all proper orders are
+known, one reading of \(S\) determines \(\delta(S)\).}
+
+Equivalently one may use the numerical price formula of that paper,
+so none of the query arguments depends on the existence of a tensor
+functional. A query supplies a scalar. The equations or the entries
+of \(V\) are not available to the decoder. If they were available,
+the determinantal definition itself could be used.
+
+\head{Labels and basis choices}
+The row basis is immaterial. One can equally well use any integral
+row generators of \(A\). Coordinates of \(K^E\) are labelled
+throughout. Renaming them acts on the whole table.
+
+\foot{The relative order is essential. Replacing \(A\) by its
+normalization \(O^E\) makes every \(\delta(S)\) zero.}
+
+\page{Duality}{02 \quad A comparison for every order}{The conductor controls the largest change}
+Write \(S^c=E\setminus S\), \(\Delta=\delta(E)\).
+The conductor is the largest ideal of \(O^E\) contained in \(A\).
+It is
+\[
+     \mon=\bigoplus_{i\in E}\pi^{b_i}O e_i,\qquad
+              b_i=\Delta-\delta(E-i).                            \tag{1}
+\]
+Indeed projection off \(i\) gives a surjection on the quotients by
+the two orders, with kernel \(O e_i/(A\cap O e_i)\).
+
+Each increment \(\delta(S+i)-\delta(S)\), \(i\notin S\),
+is the corresponding exponent in \(A_{S+i}\).
+Projection can only decrease it, so it is at most \(b_i\).
+Thus the largest \(b_i\) is exactly the largest increment.
+It is also the largest Smith order, since \(\pi^d O^E\subseteq A\)
+first holds when \(d=\max b_i\).
+This gives the parameter used in \pr{}.
+
+\head{The trace dual}
+For a full fractional lattice \(L\subset K^E\), define
+\(\delta_L(S)\) by the same minor formula, allowing negative values.
+Define
+\[
+          A^\vee=\{y\in K^E:\ \textstyle\sum_i y_i x_i\in O
+                                                    \text{ for all }x\in A\}.
+\]
+It is an \(A\)-module by coordinatewise multiplication.
+Its basis matrix is \(V^{-\mathsf T}\). Complementary minors give
+\[
+            \delta_{A^\vee}(S)=\delta(S^c)-\Delta.                 \tag{2}
+\]
+In particular its projection to the \(i\)th factor is
+\(\pi^{-b_i}O\).
+
+\band{\HH{An intrinsic comparison}
+Choose \(\lambda\in A^\vee\) attaining these \(n\) minima at once.
+Over an infinite residue field this is avoidance of finitely many
+proper linear hyperplanes on basis coefficients.
+Over a finite one extend to \(O[T]_{(\pi)}\), a faithfully flat
+discrete valuation ring extension with unchanged orders.
+Now \(A\subseteq\lambda^{-1}A^\vee\subseteq O^E\).}
+
+\foot{Multiplication by \(\lambda^{-1}\) is coordinatewise.
+The second containment uses the projected minima. The first
+uses that the dual is an \(A\)-module.}
+
+\page{Reciprocity}{03 \quad Gorenstein orders}{The missing half of the table}
+Call \(A\) Gorenstein when its trace dual is invertible as an
+\(A\)-module, equivalently free of rank one since \(A\) is semilocal.
+Write \(b(S)=\sum_{i\in S}b_i\). Project the inclusion on page 3.
+By (2) the length of the projected larger lattice modulo \(A_S\) is
+\[
+              F(S)=\delta(S)+\Delta-\delta(S^c)-b(S).
+\]
+Hence \(F\) is nonnegative and increasing, since coordinate
+projection gives surjections of the quotients.
+
+\band{\HH{Theorem B \quad Complementary orders}
+The following are equivalent.
+\begin{itemize}
+\item \(A\) is Gorenstein.
+\item \(2\Delta=b(E)\).
+\item On every subset
+\[
+                \boxed{\delta(S)-\delta(S^c)=b(S)-\Delta.}       \tag{3}
+\]
+\end{itemize}}
+
+\lead{Proof.}
+If \(A^\vee=\lambda A\), then every \(A_{\{i\}}=O\) gives
+\(v(\lambda_i)=-b_i\), so all projected inclusions are equalities.
+Conversely \(2\Delta=b(E)\) is \(F(E)=0\).
+It forces equality of the full lattices.
+If we extended the residue field, the dual commutes with flat
+base change. A finite module which becomes invertible there was
+already invertible by faithfully flat descent.
+Equation (3) itself gives the second condition with \(S=E\).
+\emptyend
+
+\head{The polynomial interpretation}
+Suppose \(A=O[X_1,\ldots,X_d]/(f_1,\ldots,f_d)\) is finite flat
+with split reduced generic fiber. Put \(J=\det(\partial f_i/\partial X_j)\).
+Under trace duality the complete-intersection isomorphism
+\(A\to A^\vee\) sends \(J\) to \(1\).
+Thus \(A^\vee=J^{-1}A\) inside \(K^E\), and
+\[
+                          b_i=v(J(x_i)).
+\]
+
+\foot{See the \stacks{0BWB}{Stacks Project, Lemma 49.12.4}
+and \stacks{0BW0}{Lemmas 49.8.2--3}. The total length identity
+is the classical Gorenstein conductor criterion, reviewed for
+curves by \href{https://arxiv.org/pdf/2401.15714\#page=7}
+{Battistella, page 7}.}
+
+\page{A second proof}{04 \quad Equal characteristic}{Self-duality after a finite truncation}
+Suppose \(O=k[[t]]\) and \(A^\vee=\lambda A\).
+Set \(U_i=O/t^{b_i}O\), \(U=\bigoplus_i U_i\),
+\(C=A/\mon\subseteq U\). On \(U\) use the pairing
+\[
+                 (f,g)=[t^{-1}]\sum_i\lambda_i f_i g_i .
+\]
+Changing a lift of either argument alters the sum by a power series
+with no negative terms. The pairing is perfect on every block.
+Indeed if \(f_i\) has order \(j<b_i\), pair against \(t^{b_i-1-j}\)
+in that block. Its first coefficient pairs nontrivially.
+
+Products in \(A\) stay in \(A\), so \(C\) is orthogonal to itself.
+Since \(\dim_k C=b(E)-\Delta=\Delta\), it equals its perpendicular.
+
+\band{\HH{The complement calculation}
+Write \(U_S=\bigoplus_{i\in S}U_i\).
+Then \(\delta(S)=\operatorname{codim}_U(C+U_{S^c})\).
+Taking the perpendicular identifies this with \(\dim(C\cap U_S)\).
+On the other hand
+\[
+  \dim(C\cap U_S)=\dim C+\dim U_S-\dim(C+U_S)
+                            =b(S)-\Delta+\delta(S^c).
+\]
+This gives (3) directly from a self-dual subspace.}
+
+\head{Relation to the Hilbert function}
+When \(k=\C\) the labels can be regarded as smooth branches over
+the same parameter. The dimension \(H(l)\) of the image of \(A\)
+modulo the branch precisions \(t^{l_i}\) satisfies
+\[
+              H\big((b_i\one_{\{i\in S\}})_i\big)=b(S)-\delta(S).
+\]
+Thus the complementary calculation is the restriction of the
+classical Gorenstein symmetry of the Hilbert function to the corners
+of the conductor box. The query problem asks how much of this
+corner table is necessary, even over other discrete valuation rings.
+
+\foot{See \href{https://arxiv.org/pdf/2306.13889\#page=9}
+{Némethi, section 3} for the filtration and conductor conventions.
+\texttt{PolarizedCode.lean} verifies the finite-dimensional
+complement argument.}
+
+\page{A quantitative identity}{05 \quad Pairwise contacts}{How much does the pair sum overcount?}
+For \(i\ne j\), \(c_{ij}=\delta(\{i,j\})\) is the smallest value
+of \(v(x_i-x_j)\) for \(x\in A\). This follows by subtracting the
+diagonal element \(x_j\one\) in the projected order.
+For every \(S\subseteq E\) put
+\[
+ \begin{split}
+ \Loss(S)&=\sum_{\{i,j\}\subseteq S}c_{ij}-\delta(S),\\
+ \dft(S)&=2\delta(S)-\sum_{i\in S}
+                           \big(\delta(S)-\delta(S-i)\big).
+ \end{split}
+\]
+Here the first sum ranges over unordered pairs.
+By (1) and Theorem B, \(\dft(S)\ge0\) and for nonempty \(S\)
+equality means \(A_S\) is Gorenstein.
+No Gorenstein assumption on \(A\) is needed.
+
+\band{\HH{Theorem C \quad Pair loss}
+For \(n\ge2\),
+\[
+  \boxed{\displaystyle
+    \Loss(E)=\sum_{\substack{S\subseteq E\\ |S|\ge3}}
+         \frac{(|S|-3)!\,(n-|S|)!}{(n-2)!}\ \dft(S).}
+\]
+In particular the pair sum always bounds the index from above.
+The discrepancy is a positive combination of conductor defects.}
+
+\lead{Proof.}
+Write \(m=|S|\ge3\). Each pair survives exactly \(m-2\) deletions.
+Subtract the determinant terms and rearrange to get
+\[
+         (m-2)\Loss(S)=\dft(S)+\sum_{i\in S}\Loss(S-i).
+\]
+The loss vanishes on sets of size at most two.
+Unroll the recurrence from \(E\). There are \((n-|S|)!\)
+orders of the deletions down to \(S\), and each gives denominator
+\((n-2)(n-3)\cdots(|S|-2)\) for its defect.
+This proves the identity. \emptyend
+
+\head{Why the full defect does not suffice}
+Even for a complete intersection, proper projections can fail the
+Gorenstein condition. The example on page 7 has zero full defect
+and positive loss.
+
+\foot{The recurrence and its factorial solution are identities of
+set functions. Lean proves the formula before division, for every
+integer table vanishing on sets of size at most one.}
+
+\page{Equality}{06 \quad A geometric criterion}{When does one generator suffice?}
+Extend the discrete valuation ring as on page 3 if needed, so the
+residue field is infinite. Keep the same notation for the extended
+objects. Choose \(x\in A\) attaining all minima \(c_{ij}\) at once.
+Every excluded equality of initial coefficients is a proper linear
+hyperplane on the row coefficients. The coordinates of \(x\) are
+then distinct.
+
+The powers \(1,x,\ldots,x^{n-1}\) span \(O[x]\) by the monic
+polynomial with roots \(x_i\). Their Vandermonde determinant gives
+\[
+       \length_O(A/O[x])=\sum_{i<j}v(x_i-x_j)-\Delta=\Loss(E).
+\]
+For every other separating element the left side is at least as
+large. Thus the loss is the smallest possible colength of an order
+generated by one such element.
+
+\band{The following are equivalent.
+\begin{itemize}
+\item \(\Delta=\sum_{i<j} c_{ij}\).
+\item Every nonempty projected order is Gorenstein.
+\item The order is generated by one element after extending to
+an infinite residue field as above.
+\end{itemize}
+The first equivalence uses Theorem C and automatic vanishing on
+one and two labels. The Vandermonde calculation gives the second.}
+
+\head{A four-point square}
+Take \(O=\Q[[t]]\) and \(X^2=Y^2=t^2\).
+The rows \(1,X,Y,XY\) have weights \(0,1,1,2\) on the four sign
+choices, with independent constant parts.
+Every pair has contact one and every triple has index two since
+any three corners are affinely independent.
+The full index is four. The pair sum is six.
+Each Jacobian order is two, so the full defect vanishes,
+while each of the four triple defects is one.
+The formula on page 6 assigns weight \(1/2\) to each.
+
+\foot{For complex curves the condition on all projections is
+Delgado's complete symmetry. His \delg{24}{Theorem 4.3} already gives
+conductor additivity in that case, and \delg{33}{Corollary 4.19}
+describes the smooth-branch setting. The weighted discrepancy
+above measures departures from equality.}
+
+\page{Query model}{07 \quad Proof of Theorem A}{A matching upper bound and lower target}
+An algorithm receives \(n\) and the vector \(b\).
+On an order satisfying (3) it knows \(\Delta=b(E)/2\),
+every singleton order, every order on \(n-1\) labels, and both
+endpoint orders. Among the remaining \(2^n-2n-2\) subsets keep a
+smaller representative from each complementary pair.
+
+\head{The upper bound}
+Inspect the kept sets in increasing size. All nontrivial proper
+subsets of a kept set have smaller size than \(n/2\), so are
+already known. Apply the single-step inverse from page 2.
+Fill in the partners by (3). This uses exactly
+\(2^{n-1}-n-1\) readings and works already for a fixed \(a,s\).
+For \(n=3\) the cost is zero. For \(n=2\) the same reasoning
+gives zero by direct inspection.
+
+\band{\HH{What is required to prove necessity?}
+We need one reference model \(A_0\), and for \emph{every}
+partition \(E=H\sqcup H^c\) with \(2\le |H|\le n-2\)
+another model \(A_H\), all with the same supplied data.
+Every reading outside the pair \(\{H,H^c\}\) must be unchanged.
+Equality of just the determinant orders outside this pair
+would not suffice, because a larger action can depend on smaller
+orders.}
+
+\head{Why this family yields the exact bound}
+Follow the algorithm on \(A_0\). For each pair at least one member
+must be queried. Otherwise the transcript on \(A_H\) would be
+identical, including each adaptive choice, yet the correct answer
+would differ. This also works if a query gives the entire function
+of \(a,s\) on its chosen subset.
+
+\head{A consequence for the middle level}
+When \(n=2h\), precisely \(\frac12\binom{2h}{h}\) queries at
+level \(h\) suffice after the smaller levels. When \(n=2h+1\)
+the number is \(\binom{2h+1}{h}\).
+The lower bound applies even to arbitrary further subsets,
+for \(h\ge2\).
+
+\foot{The next four pages construct the family. Its generic
+solutions lie in \(\Q[[t]]^2\) and are real for each real \(t\ne0\).}
+
+\page{The lower bound}{08 \quad A nodal cubic}{Choose exactly one hidden pair}
+Fix \(n\ge4\) and put \(O=\Q[[t]]\).
+We first choose distinct nonzero integers \(e_i\) totalling zero.
+For the reference family use the list
+\[
+             B(n)=(1,2,\ldots,n-1,-n(n-1)/2).
+\]
+There is no proper nonempty zero-sum subset. For a prescribed
+\(H\) of size \(k\) with \(2\le k\le n-2\), put \(B(k)\) on \(H\)
+and
+\[
+                (1+k(k-1)/2)B(n-k)
+\]
+on its complement. A partial sum on \(H\) has absolute value at
+most \(k(k-1)/2\). A partial sum off it is a multiple of the
+strictly larger multiplier. Hence the only nonempty proper
+zero-sum sets are \(H,H^c\).
+
+\head{Realize the condition by interpolation}
+Use the rational parametrization of a nodal cubic
+\[
+       x=u^2-1,\qquad y=u(u^2-1),\qquad y^2=x^2(x+1).
+\]
+Choose
+\[
+            w_i=2^{e_i},\qquad u_i=\frac{1+w_i}{1-w_i}.
+\]
+The \(u_i\) are distinct and avoid \(1,-1\).
+For \(P_S(U)=\prod_{i\in S}(U-u_i)\),
+\[
+                  \frac{P_S(1)}{P_S(-1)}
+                           =\prod_{i\in S} w_i=2^{\sum_{i\in S}e_i}.
+                                                                  \tag{5}
+\]
+
+\band{The functions on the parametrization given by polynomials
+in \(x,y\) of weighted degree at most \(d\), for weights \(2,3\),
+are exactly the polynomials \(f(u)\) of degree at most \(d\)
+with \(f(1)=f(-1)\).
+Indeed the even part is a polynomial in \(x\).
+The odd part is \(u\) times a polynomial in \(u^2\) vanishing at one,
+so is \(y\) times a polynomial in \(x\). The bounds on degrees follow
+term by term.}
+
+\foot{For \(n=5\), the lists may be
+\((1,2,3,4,-10)\) and \((1,-1,2,4,-6)\).
+Equation (5) selects the first two and last three labels in the
+second list.}
+
+\page{The lower bound}{09 \quad Polynomial realization}{A finite flat plane system}
+Write \(P_E(u)=A(x)+yB(x)\), possible by (5).
+Use the following two equations over \(O\).
+\[
+ \begin{split}
+        F&=Y^2-X^2(X+t^2)=0,\\
+        G&=t^n\big(A(X/t^2)+(Y/t^3)B(X/t^2)\big)=0 .
+ \end{split}                                                     \tag{6}
+\]
+Weighted degrees ensure integral coefficients. For \(n=2l\) the
+top monomial of \(G\) is \(X^l\). For \(n=2l+1\) it is
+\(YX^{l-1}\), in either case with coefficient one.
+
+\head{Finiteness and flatness}
+Write \(G=A_t(X)+Y B_t(X)\). Elimination gives
+\(A_t^2-X^2(X+t^2) B_t^2=0\), of degree \(n\) in \(X\) with leading
+coefficient \(1\) or \(-1\). Since \(F\) is monic in \(Y\)
+the quotient is finite. Modulo \(t\) it is the cusp \(Y^2=X^3\)
+cut by the indicated top monomial. Its basis consists of the monomials
+\(X^i Y^j\), \(j=0,1\), whose weights are
+\[
+                           0,2,3,\ldots,n-1,n+1.                \tag{7}
+\]
+Indeed the cusp is \(\Q[u^2,u^3]\), and the cut kills exactly the
+weights \(n+\{0,2,3,\ldots\}\).
+
+The \(n\) distinct generic points
+\[
+                  (X_i,Y_i)=\big(t^2(u_i^2-1),\ t^3u_i(u_i^2-1)\big)
+\]
+are solutions. Thus the generic rank is at least \(n\), and the
+special fiber has dimension \(n\) by (7).
+The structure theorem over \(O\) gives freeness with the displayed
+monomial basis and a split reduced generic fiber.
+
+\band{\HH{All conductor labels agree}
+At \(t=1\) the points are simple since the cubic is smooth there
+and \(P_E\) has simple roots. Equivalently (6) after undoing the
+coordinate scaling is a split reduced system over \(\Q\).
+The Jacobian determinant scales by
+\(t^{6+n-2-3}=t^{n+1}\). Thus \(b_i=n+1\) in every example.}
+
+\foot{Here \(t=1\) denotes the unscaled polynomial system.
+No specialization map on arbitrary formal power series is used.}
+
+\page{The lower bound}{10 \quad A filtered rank calculation}{Only the selected two sets change}
+In the basis (7) every row has the form \(t^d\) times a constant
+row of weight \(d\). For \(S\ne\varnothing\), \(m=|S|\), let
+\(r_d(S)\) be the rank on these columns of all constant rows
+through weight \(d\). These span the values of all functions from
+page 9 of weighted degree at most \(d\). For \(d\ge n\), use
+\(P_E\) to remove the omitted degree \(n\), then note that (7)
+gives full rank by \(n+1\).
+
+\head{Count the ranks}
+One has \(r_0(S)=1\) and for \(d\ge1\)
+\[
+      r_d(S)=\min(d,m)-
+               \one_{\{d=m,\ \sum_{i\in S}e_i=0\}} .
+\]
+Before degree \(m\) no nonzero polynomial vanishes at all the
+points. In degree \(m\) the only possible relation is a multiple
+of \(P_S\), admitted precisely by (5). From degree \(m+1\) on
+one can interpolate all \(m\) values and prescribe equal values
+at \(1,-1\), since the \(m+2\) arguments are distinct.
+
+\band{\HH{All Smith exponents on every restriction}
+The Smith orders are the weights at successive rank increases.
+Indeed the order of a nonzero square minor is the sum of
+its row weights. Greedy selection gives the minimum weight for
+every size, hence all the orders. Thus the list is
+\[
+      \alpha(S)=
+      \begin{cases}
+       (0,2,\ldots,m-1,m+1),&\sum_{i\in S}e_i=0,\\
+       (0,2,\ldots,m),&\text{otherwise},
+      \end{cases}
+\]
+where an empty middle range contributes nothing.
+The singleton list is \((0)\). In particular
+\[
+       \delta(S)=\binom{m+1}{2}-1+\one_{\{\sum_{i\in S}e_i=0\}} .
+\]}
+
+The list on \(E\) is fixed. Relative to the reference family,
+only the lists on \(H,H^c\) change, and there the last exponent
+increases by one.
+
+\foot{The next step is essential. An unchanged Smith list usually
+allows a changed action. We need a uniform optimality certificate
+on every restriction for this particular construction.}
+
+\page{The lower bound}{11 \quad All scales and all sites}{Why a larger query cannot detect the pair}
+Write \(q=e^{-s/a}\) and
+\(\rho(S)=\sum_{j\in\alpha(S)}q^j\).
+For a matrix made of constant rows times uniformizer powers,
+the price test of \hi{}, pages 13--15 and 20,
+gives
+\[
+     Z(S)=|S|^{1-a}\rho(S)^a
+   \quad\Longleftrightarrow\quad
+       \frac{\rho(T)}{|T|}\ge\frac{\rho(S)}{|S|}
+                         \quad(\varnothing\ne T\subseteq S).
+                                                                  \tag{8}
+\]
+The filtered ranks on \(T\) are the restrictions of the same
+constant rows. This is why their mass enters the optimality test.
+
+\head{Compare the means}
+Let \(T\subsetneq S\) be nonempty with \(l=|T|\).
+The exponents on \(T\) form a sublist of those on \(S\).
+For the ordinary list this is immediate. If \(T\) has zero sum,
+the only possible failure would be \(S\) of size \(l+1\) also
+of zero sum, impossible because no \(e_i=0\).
+All new exponents have size at least \(l\).
+
+In either case the average exponent on \(T\) is at most
+\((l+1)/2\le l\). Convexity of \(x\mapsto q^x\) therefore gives
+\[
+       \frac{\rho(T)}{|T|}\ge q^l
+             \ge q^j\qquad\text{for each added exponent }j .
+\]
+This proves (8) with the common price on every restriction.
+
+\band{Each reading consequently depends only on its own list
+on page 11. Every reading outside \(\{H,H^c\}\) is identical
+in the two systems, at every interior site and scale.
+On each of \(H,H^c\) the value strictly decreases.
+The transcript argument on page 8 completes Theorem A.
+\emptyend}
+
+\head{What the example separates}
+The full discriminant order, every labelled Jacobian order,
+the full Smith list and the whole action at all scales agree.
+For \(n\ge6\) choose \(3\le |H|\le n-3\).
+Even the complete pairwise contact matrix agrees.
+
+\foot{The two systems are explicit and defined over the same
+characteristic-zero discrete valuation ring.
+The lower bound requires neither a finite-field choice nor
+an unspecified generic perturbation.}
+
+\page{Unknown conductors}{12 \quad The middle levels}{One level further is always enough}
+Suppose now that \(b\) is unknown but \(A\) is Gorenstein.
+Put \(h=\lfloor n/2\rfloor\).
+After recovering the orders through \(h\), an additional reading
+on any \((h+1)\)-set gives its order by the one-step inverse.
+Use \(F_0(S)=\delta(S)-\delta(S^c)=b(S)-\Delta\).
+
+\head{All sizes}
+Choose \(T\) avoiding \(i\) of size \(\lfloor(n-1)/2\rfloor\).
+Both \(T,T+i\) and their complements have size at most \(h+1\).
+Hence
+\[
+                         b_i=F_0(T+i)-F_0(T).
+\]
+This proves the cutoff \(h+1\). The next two pages show sharpness.
+
+\head{Even size \(n=2h\)}
+Compare two possibilities agreeing through \(h\).
+The differences \(b_i-b'_i\) have constant sum \(\Delta-\Delta'\)
+on every \(h\)-set by (3). Exchanging any two labels while keeping
+\(h-1\) others fixed shows these differences all equal a common
+integer \(d\). Hence \(\Delta-\Delta'=hd\), and (3) gives
+\[
+             \delta(S)-\delta'(S)=(|S|-h)_+\,d.                  \tag{9}
+\]
+Any one \((h+1)\)-reading therefore suffices. So does the full
+determinant order or discriminant order.
+
+\band{\HH{An alternative with just the full action}
+If \(d>0\), then on every ordering the last \(h\) pivot increments
+rise by \(d\), and earlier increments agree. In the pivot formula of
+\textit{Three sites beyond field ranks}, pages 11--12, maximize the
+sum of coordinate \(a\)th powers over mixtures of the pivot vectors.
+Use a maximizing mixture for the raised orders in the other problem.
+Every coordinate weakly increases, and the total strictly increases.
+Thus the full action strictly distinguishes these possibilities.}
+
+\foot{For odd \(n\) the same conclusion from the full action fails.
+The labelled exceptional sheet on page 15 is invisible from any
+amount of unlabelled full data of the kind used here.}
+
+\page{Unknown conductors}{13 \quad An even example}{The translation really occurs}
+Let \(n=2h\). Take a monic real polynomial \(g\) of degree \(h\)
+with simple real roots and a sufficiently small \(\epsilon>0\) so
+that both \(g(u)=\epsilon\) and \(g(u)=-\epsilon\) have \(h\) simple
+real solutions. This follows by disjoint intervals of monotonicity
+around the roots. For either choice
+\(d\in\{3h-2,3h-1\}\), take
+\[
+                   Y^2=\epsilon^2 t^{2d},\qquad
+                 t^{3h}g(X/t^3)=t^{3h-d}Y .
+\]
+Successive monic equations give a finite free algebra with basis
+\(1,X,\ldots,X^{h-1}\) and those powers times \(Y\).
+The solutions over \(\R[[t]]\) are
+\((t^3 u,t^d g(u))\) on the same \(2h\) labels for both choices.
+
+\head{The minor table}
+The constant rows, in the order just given, evaluate monic
+polynomials of degrees \(0,\ldots,2h-1\). Thus the first \(m\)
+rows give a Vandermonde minor on any \(m\) labels after division
+by their powers of \(t\). The weights are increasing, in order
+\[
+          0,3,\ldots,3(h-1),\qquad d,d+3,\ldots,d+3(h-1).
+\]
+Every restriction has the initial segment of this list as its Smith
+orders. The two systems agree through order \(h\) and differ
+according to (9) beyond it. Their Jacobian orders are
+\(d+3(h-1)\), all equal within each system.
+
+\band{\HH{A four-sheet calculation}
+For \(h=2\), take \(g(u)=u^2-1\), \(\epsilon=1/2\).
+The two lists are \((0,3,4,7)\) and \((0,3,5,8)\).
+In each system every pair has order three.
+The triple orders are seven and eight, respectively.
+At fixed pair data, even the total order changes from fourteen
+to sixteen.}
+
+\foot{One extra reading after the middle is therefore necessary
+when the conductor and the full invariants are unavailable.
+The construction includes \(n=2\).}
+
+\page{Unknown conductors}{14 \quad An odd example}{One exceptional sheet, invisible in full}
+Let \(n=2h+1\ge3\), \(X_i=t^3 i\), \(1\le i\le n\).
+For a chosen \(j\) put
+\[
+  C=X_j-t^4,\quad T=t^{3h+2},\quad P(X)=\prod_i(X-X_i),
+  \qquad Q(X)=\frac{P(X)-P'(C)(X-C)-P(C)}{(X-C)^2}.
+\]
+Use the two equations over \(\Q[[t]]\)
+\[
+     (X-C)Y=T,\qquad Q(X)+\frac{P'(C)}T Y+\frac{P(C)}{T^2}Y^2=0.
+\]
+The orders of \(P(C),P'(C)\) are \(6h+4,6h\), the latter from
+the derivative summand omitting the \(j\)th factor.
+The second equation has unit quadratic coefficient.
+Multiplication by \((X-C)^2\) gives \(P(X)=0\), so the algebra
+is finite. The special fiber \(XY=0,\ X^{n-2}+\text{unit}\cdot Y^2=0\)
+has basis \(1,X,\ldots,X^{n-2},Y\). The \(n\) distinct generic
+solutions have \(Y_i=T/(X_i-C)\). Thus it is free of rank \(n\).
+
+\band{For a subset of size \(m\) the index is
+\[
+  \delta_j(S)=3\binom m2-
+           \max\big\{0,\ 3m-3h-2+\one_{\{j\in S\}}\big\}.         \tag{10}
+\]
+For a minor containing \(Y\), clear the denominators by multiplying
+column \(i\) by \(X_i-C\). Factor \(T\) from the last row.
+The determinant is divisible by the Vandermonde as an alternating
+polynomial, with equality up to sign for the first \(m-1\) powers
+and \(Y\). The denominator order is \(3m+\one_{\{j\in S\}}\).
+Compare to the first \(m\) powers alone, of order \(3\binom m2\)
+when available. At \(m=n\) the mixed minor already wins.}
+
+All restrictions through \(h\) agree. For larger sets the only
+dependence on \(j\) is membership. All full Smith lists and all
+full readings coincide by permutation of the minor table.
+The charges are \(6h-3-\one_{\{i=j\}}\).
+A labelled \((h+1)\)-set detects membership of \(j\), while
+\emph{any} one labelled restriction gives at most two possible
+answers, even across all scales. Distinguishing the \(n\) tables
+takes at least \(\lceil\log_2 n\rceil\) binary answers.
+
+\foot{The lower bound permits arbitrary adaptive subsets.
+\od{} supplies the complementary upper bound.}
+
+\page{Verification}{15 \quad Mathematical scope}{What can be checked independently?}
+\head{Exact algebra}
+Run \texttt{python lab/conductor.py}. It constructs the two
+polynomials from the nodal parametrization over \(\Q\), tests
+simplicity, and greedily selects the independent rows by weight.
+For each \(n=4,\ldots,8\) it compares a reference with one example
+for every complementary size. The 1,696 restrictions check the
+Smith lists and the mean-exponent comparison on page 12.
+For \(n\le6\) the radical algorithm also checks the actual midpoint
+values of every nonempty restriction at two discounts.
+
+In the odd examples the code tests cleared leading minors and
+Jacobian orders independently, and recovers the exceptional label
+from the fixed and adaptive designs. It checks the factorial identity
+also on a non-Gorenstein family through nine sheets.
+
+\head{Formal verification}
+The file \texttt{ConductorRecovery.lean} combines the proofs below.
+All of them use the namespace \texttt{DegreeInvariants.Conductor}.
+\begin{itemize}
+\item \texttt{Polarized.reciprocity} proves the complement identity
+in the finite-dimensional model.
+\item \texttt{Reciprocal.half}, \texttt{Reciprocal.recover} and
+\texttt{Reciprocal.even\_translation} prove reconstruction and (9)
+assuming the integer complement identity.
+\item \texttt{formula} proves Theorem C after clearing its factorial
+denominator.
+\item \texttt{Queries.count}, \texttt{Queries.sufficient} and
+\texttt{Queries.lower\_bound} check the counting argument, sufficiency
+at the level of orders, and the transcript bound assuming alternatives
+hidden off each specified pair. The representatives in this proof
+omit one fixed label. Choosing smaller representatives gives the
+same count and permits the direct reading inverse.
+\end{itemize}
+
+The dual-lattice argument over a general valuation ring of discrete
+rank one, the geometric constructions, and the all-scale optimality
+argument on page 12 are written proofs. The companion note
+documents the formal parts of the logarithmic algorithms.
+
+\foot{These results concern the information in labelled scalar
+values. The total running time of enumerating an entire exponential
+output is a separate issue.}
+\end{document}

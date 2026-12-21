@@ -1,0 +1,602 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{One real critical point}
+\input{style}
+\usepackage{tikz}
+\newcommand{\Sn}{\mathbb S}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ma}{\mathcal A}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\nf}[1]{\lVert#1\rVert_F}
+\newcommand{\EF}{\href{https://arxiv.org/pdf/2011.14182\#page=11}{Eur, Fife, Samper and Seynnaeve, Remark 5.3}}
+\newcommand{\ZUR}{\href{https://arxiv.org/pdf/1408.5604\#page=6}{Zwiernik, Uhler and Richards, Proposition 3.1}}
+\newcommand{\AZ}{\href{https://arxiv.org/pdf/2012.03903}{Am\'endola and Zwiernik, \textit{Likelihood geometry of correlation models}}}
+\hypersetup{pdftitle={One real critical point},
+ pdfsubject={Odd likelihood degrees, signed real counts and an attainable spectrum for affine covariance models}}
+\begin{document}
+\color{ink}
+
+\page{Main results}{Research manuscript \quad / \quad \mydate}{One real critical point}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}Why a covariance likelihood degree is odd\par}
+
+Let \(\ma\) be a real affine space of symmetric matrices containing
+a positive definite matrix \(A\). A sample \(S\succ0\) gives the
+Gaussian covariance objective \(\log\det X+\Tr(SX^{-1})\) to be
+minimized over positive definite \(X\in\ma\).
+Write \(D\) for the generic complex degree of its score equations.
+
+\band{\HH{Theorem 1 \quad A unique real solution near the model}
+Change coordinates by congruence so that \(A=I\).
+If \(S\) is symmetric and \(\nf{S-I}<1/5\), there is exactly one
+real invertible critical point. It is positive definite and simple.
+In particular
+\[
+                \boxed{D\text{ is a positive odd integer}.}
+\]
+There are positive definite samples arbitrarily close to \(A\)
+attaining the full complex degree with this single real point.}
+
+\EF{} note oddness in the diagonal case and a similar pattern in
+computed generic examples. This proof applies to every affine space
+with a positive definite member, in particular to generic linear
+covariance models of all dimensions.
+
+\head{Theorem 2 \quad A signed invariant}
+For every positive definite sample with simple real solutions,
+the sum of signs of the Hessian determinant of the negative log
+likelihood is \(+1\) on the positive definite region. It is zero on
+each other connected component of the invertible real model.
+Thus the number \(P\) of positive definite solutions and the total
+real count \(R\) are both odd.
+
+\head{Theorem 3 \quad All permitted pairs occur}
+For each \(m\ge1\) one fixed \(m\)-dimensional correlation model of
+size \(m+1\) has degree \(2m+1\). Varying only a rational positive
+definite sample realizes every odd pair \(1\le P\le R\le2m+1\).
+Nevertheless this family has at most two strict local likelihood
+maxima. Its global maxima can be described explicitly.
+
+\foot{Pages 2--6 prove the first two results. Pages 7--11 give the
+examples and the optimization statement. Page 12 specifies what the
+Lean proofs and the exact computations establish.}
+
+\page{The equations}{01 \quad A real model with a complex count}{Which critical points are counted?}
+Let \(\Sn_n\) be the vector space of real symmetric \(n\times n\)
+matrices, \(n\ge1\), with pairing \(\Tr(UV)\).
+Write \(\ma=A+\LL\), \(A\succ0\), with \(\LL\subseteq\Sn_n\)
+a linear subspace. Over \(\C\) extend everything bilinearly.
+At any invertible \(X\in\ma\), put \(B=X^{-1}\). The score equations
+in both fields are
+\[
+                      BSB-B\in\LL^\perp .                           \tag{1}
+\]
+The determinant must be invertible. For real indefinite \(X\) the
+same derivative is obtained from \(\log|\det X|+\Tr(SX^{-1})\).
+Use this smooth real extension on every invertible component.
+
+\head{Whitening}
+Simultaneous congruence by \(A^{-1/2}\) sends the model to an
+affine space containing \(I\) and preserves (1).
+The log objective changes by a constant. At a critical point
+a change of linear coordinates multiplies the Hessian determinant
+by a nonzero real square. Thus counts and signs may be proved in
+the new coordinates.
+
+\band{\HH{The generic complex count exists}
+Parametrize (1) by \(X\in\ma_{\C,\mathrm{inv}}\) and
+\(W\in\LL_\C^\perp\) via
+\[
+                         S=X+XWX .
+\]
+This incidence space is smooth irreducible of the same dimension
+as sample space. The derivative at \(X=I,W=0\) sends
+\((U,V)\) to \(U+V\), an isomorphism since the real trace pairing
+on \(\LL\) is positive definite. Hence the projection is dominant,
+generically finite and generically \'etale. After shrinking the
+target to a nonempty Zariski open set, each fiber consists of the
+same positive number \(D\) of distinct points.}
+
+The parameter \(W\) is unique at any solution. Singularity of the
+projection there is equivalent to degeneracy of the Hessian on
+\(\LL\). Indeed its vertical tangent is the kernel of the linearized
+score at fixed \(S\), and the derivative of the score in the model
+directions is the Hessian, up to sign.
+
+\foot{An affine space of dimension zero is included. Its unique
+critical point has Hessian determinant one by the empty determinant
+convention. The parameter space for a statistical model is always
+taken to consist of distinct matrices.}
+
+\page{The local theorem}{02 \quad A bound on every real solution}{One direction controls the whole fiber}
+Assume \(A=I\). Put \(C=B-I\) and \(E=S-I\).
+Pair (1) with the actual displacement \(X-I\in\LL\).
+Since \((X-I)B=I-B=-C\), this gives
+\[
+     0=-\Tr(C^2)-\Tr(C(E+EC)).
+\]
+For real symmetric \(C\), \(\Tr(C^2)=\nf C^2\). The Frobenius
+Cauchy--Schwarz inequality and submultiplicativity imply
+\[
+ \boxed{\displaystyle
+       \nf C\le\nf E(1+\nf C),\qquad
+       \nf C\le \frac{\nf E}{1-\nf E}\quad(\nf E<1).}               \tag{2}
+\]
+The zero case is immediate. This estimate applies even if \(X\)
+was originally allowed to be indefinite.
+
+\head{An explicit neighborhood}
+If \(\nf E<1/5\) then \(S\succ(4/5)I\) and \(\nf C<1/4\).
+Therefore \(B\succ(3/4)I\) and
+\(0\prec X\prec(4/3)I\prec 2S\) at every real critical point.
+The entire region \(0\prec X\prec 2S\) is convex.
+
+\band{\HH{Strict convexity and existence}
+The second derivative of the negative log likelihood in a nonzero
+symmetric direction \(U\) is
+\[
+               \Tr((2S-X)BUBUB)>0
+                   \quad\text{if }0\prec X\prec 2S .
+\]
+Indeed \(BUBUB\) is a nonzero positive semidefinite matrix.
+This is the convex region in \ZUR{}.
+Thus there is at most one critical point there and its Hessian
+is positive definite.
+
+A minimizer exists on \(\ma\cap\PD_n\). For \(S\succeq cI\),
+\(c>0\), bound the objective below by
+\(\sum_i(\log\lambda_i+c/\lambda_i)\) in the eigenvalues of \(X\).
+Each summand is bounded below and diverges both at zero and at
+infinity. A sublevel through \(I\) is therefore compact inside the
+positive definite model.}
+
+We have proved the first assertion of Theorem 1, including existence,
+simplicity and uniqueness among \emph{all} invertible real solutions.
+Over the complex numbers \(\Tr(C^2)\) can vanish at nonzero \(C\),
+so the argument does not exclude the other complex solutions.
+
+\foot{The essential step is to put every real critical point inside
+the known convex region. Existence and local uniqueness of a positive
+maximum alone would not settle the parity of the complex degree.}
+
+\page{The local theorem}{03 \quad Conjugation}{An arithmetic consequence of the estimate}
+The nonempty Zariski open set of simple fibers on page 2 meets every
+real open ball in the symmetric sample space. For example, choose a
+real sample where a defining polynomial of a principal open subset
+is nonzero, and restrict to the line from \(I\) to that sample.
+Only finitely many scalar parameters are excluded.
+
+\band{\HH{The parity argument}
+At such a sample in the neighborhood of page 3 there is one real
+solution. Complex conjugation permutes the other solutions in
+disjoint pairs, so \(D=1+2b\) for a nonnegative integer \(b\).
+This proves Theorem 1.}
+
+The complex generic linear space of a given dimension has the same
+degree as some real space meeting the positive definite cone.
+Indeed incidence with that cone holds on a nonempty Euclidean open
+subset of the real Grassmannian, which is Zariski dense.
+Intersect with the open set of generic spaces.
+This deduction makes no assertion about special spaces with no
+positive definite real point.
+
+\head{An independent proof of local uniqueness used in Lean}
+In all real matrices, project onto \(\LL\) along its trace
+annihilator using a linear projection \(P\). This is possible
+because trace is positive definite on the symmetric directions.
+Put \(U=PZ,\ W=Z-PZ\), and form the cubic map
+\[
+          F(Z)=X+XWX,\qquad X=I+U .
+\]
+It has derivative the identity at zero. In a neighborhood it gives
+one and only one local \(Z\) for each sample near \(I\).
+Choose the neighborhood small enough that \(X\) is invertible.
+
+Conversely every real solution determines
+\[
+                     Z=X-I+BSB-B .
+\]
+By (2) its \(B\) is uniformly close to \(I\) as \(S\to I\).
+Continuity of inversion at \(I\) puts every such \(Z\) in the
+same inverse-function neighborhood. Thus there are no further
+real solutions, and the solution is positive definite.
+This version requires no quantitative radius for the cubic inverse.
+
+\foot{The Lean argument also proves the density step for any
+principal open condition on real symmetric samples described by
+a polynomial in the matrix entries. The generic finiteness theorem
+of page 2 supplies that condition in the written proof.}
+
+\page{Global stability}{04 \quad Proof of Theorem 2}{Real solutions cannot escape}
+Keep \(A=I\) and allow \(S\) to range over any compact subset of
+\(\PD_n\). We show that all real solutions lie in a common compact
+subset of the invertible part of the model.
+
+\head{Bound the precision}
+Expanding the identity from page 3 gives
+\[
+                \Tr(SB^2)=\Tr((I+S)B)-n .
+\]
+If \(S\succeq cI\) uniformly, the left side is at least
+\(c\nf B^2\). The right side is bounded above by a fixed constant
+times \(\nf B\), hence \(B\) stays bounded.
+
+\head{Exclude a singular limit of the precision}
+Suppose a sequence of solutions satisfies \(S\to S_0\succ0\) and
+\(B\to B_0\) singular. The real pairs \((S,B)\) satisfying (1),
+\(S\succ0\), \(\det B\ne0\) and \(B^{-1}-I\in\LL\) form a
+semialgebraic set. The analytic curve selection lemma gives a real
+analytic arc \(S(t),B(t)\) through \((S_0,B_0)\), lying in this
+set for small \(t>0\). Apply the lemma to the full incidence set,
+so no definability assumption on the original compact set is needed.
+
+\band{\HH{The derivative along the arc}
+For \(t>0\), \(X(t)=B(t)^{-1}\) has \(X'(t)\in\LL\).
+Pairing (1) with \(X'(t)\) gives
+\[
+       \frac{d}{dt}\log|\det B(t)|
+           =\Tr(B(t)^{-1}B'(t))=\Tr(S(t)B'(t)).
+\]
+The right side is bounded as \(t\to0^+\). The left side cannot be
+the derivative of a function tending to \(-\infty\) on a finite
+interval with that bound. This is a contradiction.}
+
+Thus the inverses \(X\) also stay bounded. Every limit of a sequence
+of score solutions over this compact set satisfies (1) with \(X\)
+still invertible. This is the required properness over the positive
+definite sample cone.
+
+\foot{The argument concerns real solutions. The inverse bound
+uses positivity of \(S\) and reality of \(B\).
+For curve selection see for instance
+\href{https://perso.univ-rennes1.fr/michel.coste/polyens/RASroot.pdf\#page=10}{Coste,
+Theorem 1.15 on analytic curve selection}.}
+
+\page{Global stability}{05 \quad A signed degree}{What stays fixed as real roots move}
+On one connected component of the real invertible model take the
+gradient of \(\log|\det X|+\Tr(SX^{-1})\) in orthonormal coordinates
+on \(\LL\). Join \(I\) to the given sample by a positive definite
+line segment. By page 5 the union of all zeros over this path is
+compact, also within each component. Choose a bounded open
+neighborhood of these zeros with closure inside the component.
+There are no zeros on its boundary during the homotopy.
+
+By homotopy invariance of Brouwer degree the sum of local indices
+at either regular endpoint is the same. At the initial sample \(I\)
+there is a single solution with positive definite Hessian. The
+positive definite part of the model is convex and is a component
+because inertia cannot change on invertible paths.
+At the final sample the real solutions are finite if all are simple,
+by compactness. Each index is the sign of the Hessian determinant.
+
+\band{\HH{The invariant}
+\[
+ \sum_{X\ {\rm critical\ in}\ C}\!\!\!\operatorname{sgn}\det
+                      \nabla^2\ell_S(X)=
+       \begin{cases}1,&C=\ma\cap\PD_n,\\0,&\text{every other component}.\end{cases}
+\]
+In particular every other component has an even number of real
+solutions. The positive and total counts are odd.
+Here \(\ell_S\) denotes the objective to minimize.}
+
+\head{A tensor consequence}
+For a real sample on the generic open set of page 2 let
+\(\mathcal B_S\) be the finite real coordinate algebra of the score,
+with the determinant inverted. Then
+\(\mathcal B_S\simeq\R^R\times\C^{(D-R)/2}\).
+By the multiplication rank formula in \oldnote{},
+\[
+              \cp_\R(\mu_{\mathcal B_S})=\frac{3D-R}{2}.
+\]
+Thus the maximum rank among these positive definite samples is
+\((3D-1)/2\), attained arbitrarily close to every positive definite
+model point. The signed index sum remains one even when the rank
+and the number of real roots vary.
+
+\foot{Ordinary real tensor rank enters through the multiplication
+algebra of the critical system. The signs used above are local
+topological degrees. The generic complex degree requires no
+distinguished prime or assignment of a place to a statistical task.}
+
+\page{A sharp family}{06 \quad One unknown row of correlations}{A scalar equation in any dimension}
+Take one variable correlated with \(m\) mutually uncorrelated
+variables. The covariance model and sample are
+\[
+    X(x)=\begin{pmatrix}1&x^{\mathsf T}\\x&I_m\end{pmatrix},
+ \qquad S=\begin{pmatrix}a&b^{\mathsf T}\\b&C\end{pmatrix}\succ0 .
+\]
+An orthogonal change of the last \(m\) variables preserves the
+model. Take \(C=\diag(c_1,\ldots,c_m)\), \(c_i>0\).
+The condition on the sample is \(a>\sum b_i^2/c_i\).
+Write \(d=1-x^{\mathsf T}x\). The determinant is \(d\), and
+\(X(x)\succ0\) exactly when \(d>0\).
+
+\head{Reduce the score}
+Up to \(\Tr C\), the objective is
+\[
+       \log|d|+N(x)/d,\qquad
+                      N(x)=a-2b^{\mathsf T}x+x^{\mathsf T} C x .
+\]
+Put \(\lambda=N/d-1\). Its score after multiplication by \(d/2\)
+is \((C+\lambda I)x-b\). Assume for now the \(c_i\) distinct and
+\(b_i\ne0\). There is no solution at a pole \(\lambda=-c_i\).
+The equation for \(\lambda\), after setting \(x_i=b_i/(c_i+\lambda)\),
+is \(\lambda+1=a-b^{\mathsf T}x+x^{\mathsf T}x\).
+
+\band{\HH{A secular equation}
+\[
+ \begin{aligned}
+   G(\lambda)&=\lambda+1-a+\sum_i\frac{b_i^2}{c_i+\lambda},&
+   H(\lambda)&=\sum_i\frac{b_i^2}{(c_i+\lambda)^2},\\
+                F(\lambda)&=G(\lambda)-H(\lambda)=0,&
+                d&=1-H(\lambda).
+ \end{aligned}
+\]
+After multiplying by \(\prod_i(c_i+\lambda)^2\), the polynomial
+is monic of degree \(2m+1\). The original score has at most this many
+complex solutions for generic sample. The next construction attains
+the bound by distinct roots away from \(d=0\).}
+
+Distinct eigenvalues and nonzero components occur on a dense open
+set of real samples. Thus the upper bound applies to the complex
+generic count of page 2. For \(m=1\) this is the familiar bivariate
+correlation cubic, studied in \AZ{}.
+
+\foot{The variable \(\lambda\) is determined by each score solution.
+Conversely every root with \(d\ne0\) gives one solution by the displayed
+substitution, including over \(\C\).}
+
+\page{A sharp family}{07 \quad Creating real pairs}{One small entry controls two new roots}
+Start with a sample in dimension \(m_0\) giving \(2m_0+1\) simple
+roots of \(F_0\), all with \(H_0\ne1\) and away from the poles.
+Allow \(m_0=0\), using \(G_0(\lambda)=\lambda+1-a,\ H_0=0\).
+Choose distinct positive numbers \(u\) avoiding the old \(c_i\)
+and satisfying
+\[
+                     F_0(-u)\ne0,\qquad G_0(-u)\ne1.
+\]
+Append these numbers to \(C\) and append the same small positive
+\(\epsilon\) to \(b\) for each. The strict sample condition persists.
+
+\head{Zoom in at a new pole}
+The equation gains one term
+\(\epsilon^2/(\lambda+u)-\epsilon^2/(\lambda+u)^2\)
+per new coordinate. Near \(-u\) put
+\(\lambda=-u+\epsilon z\) and multiply by \(z^2\).
+The equation has the analytic form
+\[
+              z^2 F_0(-u+\epsilon z)+\epsilon z-1
+                                      +O(\epsilon^2)=0
+\]
+near each of the two limiting nonzero roots.
+They solve \(z^2 F_0(-u)=1\) and are simple.
+By the implicit function theorem they continue to two distinct
+roots for all sufficiently small nonzero \(\epsilon\).
+The old roots also continue uniquely. All neighborhoods can be taken
+disjoint in the original coordinate except the two near the same
+pole, which are separate in the scaled coordinate.
+
+\band{\HH{The local rule}
+At either new root
+\[
+           H(\lambda)\ \longrightarrow\
+                     H_0(-u)+z^{-2}=G_0(-u).
+\]
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Condition &Added real&Added positive definite\\
+\midrule
+\(F_0(-u)<0\)&0&0\\
+\(F_0(-u)>0,\ G_0(-u)<1\)&2&2\\
+\(F_0(-u)>0,\ G_0(-u)>1\)&2&0\\
+\bottomrule
+\end{tabular}
+\end{center}}
+
+All limiting determinant values are nonzero, and the old real
+signs persist. Conjugation and uniqueness of continuation preserve
+the indicated real or nonreal status. The polynomial degree now
+accounts for all roots.
+
+\foot{This method varies the sample while the matrix model of a given
+dimension stays fixed. The limiting pole is a device for constructing
+samples with a prescribed number of real roots.}
+
+\page{A sharp family}{08 \quad Proof of attainability}{One seed for each of two cases}
+Fix odd \(1\le P\le R\le2m+1\).
+
+\head{If \(P=R\)}
+Take \(m_0=0,\ a=1/2\). There is one simple root \(-1/2\)
+and \(H_0=0\). Choose \((P-1)/2\) distinct new poles with
+\(0<u<1/2\), giving positive definite pairs.
+Take the other \(m-(P-1)/2\) values with \(u>1/2\) to give nonreal
+pairs. All can be rational.
+
+\head{If \(P<R\)}
+Take the one-variable seed
+\[
+               c_1=100,\quad b_1=30,\quad a=19/2.
+\]
+It satisfies \(19/2>30^2/100\).
+Its equation and norm function are
+\[
+      F_0(\lambda)=\lambda-17/2+\frac{900}{100+\lambda}
+                         -\frac{900}{(100+\lambda)^2},\qquad
+      H_0(\lambda)=\frac{900}{(100+\lambda)^2}.
+\]
+The signs of \(F_0\) at \(-100^+,-98,-70,-50,0\) are,
+respectively, \(-,+,-,-,+\).
+Thus the cubic gives two simple roots in \((-100,-70)\) with
+\(H_0>1\) and one in \((-50,0)\) with \(H_0<1\).
+This starts with \(P=1,\ R=3\).
+
+\band{\HH{Append \(m-1\) coordinates}
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Number&Location of \(u\)&Added pair\\
+\midrule
+\((P-1)/2\)&near \(1/20\)&positive definite\\
+\((R-P-2)/2\)&near \(98\)&real indefinite\\
+\((2m+1-R)/2\)&near \(50\)&nonreal\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitution verifies the strict tests of page 8 at these three
+locations. They persist on open intervals, so distinct rational
+choices exist, followed by a sufficiently small rational \(\epsilon\).}
+
+The resulting \(2m+1\) solutions are simple by the elimination on
+page 7, or the Hessian formula on page 10.
+These samples have open neighborhoods of the same counts.
+This proves the degree and attainability parts of Theorem 3.
+
+\foot{In the case \(m=1\) with \(P<R\), no additional coordinate is
+needed. The seed itself realizes the pair \(R=3,\ P=1\).}
+
+\page{Optimization}{09 \quad Counting local maxima}{Many solutions and at most two local maxima}
+First keep the assumptions that the \(c_i\) are distinct, all
+\(b_i\ne0\), and the score roots are simple.
+At a critical point \(\nabla\lambda=2x/d\).
+The Hessian of the objective on the correlation parameters is
+\[
+               \frac{2}{d}\left(C+\lambda I+
+                                   \frac{2}{d}xx^{\mathsf T}\right).
+\]
+For the matrix in parentheses the determinant divided by
+\(\det(C+\lambda I)\) is
+\[
+          1+\frac2d\sum_i\frac{b_i^2}{(c_i+\lambda)^3}
+                            =F'(\lambda)/d .
+\]
+The formulas hold algebraically even when \(d<0\), since they come
+from differentiating the rational score.
+
+\head{Restrict to the positive definite region}
+Here \(d>0\), so the extra rank-one term is nonnegative.
+If \(C+\lambda I\) has at least two negative directions,
+a positive definite Hessian is impossible. To the right of all poles
+every denominator is positive. The condition \(H<1\) cuts out an
+interval there and \(F'>0\) on it, so there is at most one root.
+In the only other possible interval \(C+\lambda I\) has one
+negative direction and a local minimum requires \(F'<0\).
+
+\band{\HH{Only one decreasing crossing is possible}
+On each pole interval \(H\) is strictly convex, so \(H<1\) is
+an interval or empty. There
+\[
+        G'=1-H>0,\qquad
+        G'''=-6\sum_i\frac{b_i^2}{(c_i+\lambda)^4}<0,\qquad
+        F=G+G'-1 .
+\]
+Whenever \(F'\le0\), one has \(G''\le-G'<0\) and
+\(F''=G''+G'''<0\). Thus \(F'\) stays negative after it becomes
+negative within the interval. There is at most one root with
+\(F'<0\).}
+
+This bounds strict local likelihood maxima by two in the generic
+case. The bound holds for all positive definite samples. If three
+strict local minima of the negative log likelihood existed, choose
+three disjoint small closed balls with strict gaps on their boundaries.
+After a small generic perturbation of the sample, each ball still
+contains an interior local minimum, contradicting the bound.
+
+\foot{The count of positive definite critical points can reach
+\(2m+1\). In dimensions above one, many of them are saddles.
+For a different family with many local maxima see the separate
+paper on covariance pencils.}
+
+\page{Optimization}{10 \quad All positive definite samples}{Where the global maxima lie}
+Allow repeated eigenvalues and zero components of \(b\).
+Let \(c_*=\min_i c_i\).
+At a global minimum we must have
+\[
+                         C+\lambda I\succeq0 .
+\]
+Indeed, at fixed norm only the quadratic numerator varies.
+For a competitor \(y\) with \(\|y\|=\|x\|\) the numerator difference is
+\[
+          N(y)-N(x)=(y-x)^{\mathsf T}(C+\lambda I)(y-x).
+\]
+If there is a negative eigendirection with nonzero component of \(x\),
+reflect that component. Otherwise a small rotation from \(x\ne0\)
+towards a negative eigendirection decreases the numerator.
+At \(x=0\) a negative direction contradicts the Hessian test.
+
+\head{The regular branch}
+For \(\lambda>-c_*\), \(x=(C+\lambda I)^{-1}b\).
+The admissible interval \(H<1\) is connected, and \(F'>0\)
+there even for zero \(b\). Thus this branch has at most one candidate.
+
+\band{\HH{The singular branch}
+Let \(E_*=\ker(C-c_* I)\). If \(b\perp E_*\) let \(x_0\)
+solve \((C-c_*I)x_0=b\) on \(E_*^\perp\). Put
+\[
+         h_0=\|x_0\|^2,\qquad G_0=1-c_*-a+b^{\mathsf T}x_0 .
+\]
+The singular branch occurs precisely if \(h_0<1\) and \(G_0\ge h_0\).
+Then all global minimizers are exactly
+\[
+                      x=x_0+w,\quad w\in E_*,
+                                  \quad \|w\|^2=G_0-h_0 .
+\]
+In every other case there is a unique regular global minimizer.}
+
+To verify feasibility write \(\delta=a-b^{\mathsf T}C^{-1}b>0\).
+Then \(G_0\le1-\delta-c_*(1-h_0)<1\) for \(h_0<1\), using
+\(b_i=(c_i-c_*)x_{0,i}\) off \(E_*\).
+The equation for \(\lambda\) gives precisely the displayed radius.
+When the sphere exists, the regular branch starts at a nonnegative
+limit \(G_0-h_0\) of \(F\), so has no candidate. The sphere has
+constant objective, and a minimum exists by page 3.
+Otherwise the regular candidate is forced by existence.
+
+\foot{With \(b=0\), a simple smallest eigenvalue and \(a+c_*<1\),
+the sphere consists of two distinct isolated strict maxima of the
+likelihood. This shows sharpness of the bound on page 10.}
+
+\page{Evidence}{11 \quad Formal and numerical scope}{Which parts can be checked mechanically?}
+\raggedright
+\head{Lean \quad The real neighborhood and generic parity}
+The namespace \texttt{DegreeInvariants.Affine} uses real matrices
+and actual rational score equations on the affine space \(I+\LL\).
+\begin{itemize}
+\item \texttt{AffineScore.lean} proves the trace identity and (2) in
+the form \(\nf C\le\nf E+\nf E\nf C\), hence
+\(\nf C\le2\nf E\) for \(\nf E\le1/2\).
+\item \texttt{AffineChart.lean} and \texttt{AffineNear.lean} prove
+the cubic chart and \texttt{unique\_real}, including the exclusion
+of all other invertible real candidates.
+\item \texttt{AffineConjugation.lean} and
+\texttt{AffineParity.lean} compare the real and complex equations,
+then pair nonreal solutions.
+\item \texttt{GenericParity.lean} proves \texttt{generic\_odd}
+assuming a generic count in the precise sense of \texttt{GenericCount}.
+\texttt{PositiveSample.lean} proves \texttt{one\_positive}, including
+positive definiteness of the sample and the unique real solution.
+\end{itemize}
+The proof of existence of the generic complex count, whitening, the
+explicit radius \(1/5\), the global degree calculation and the
+arrowhead model results are written arguments.
+
+\head{Python \quad The full range of real counts}
+The program \texttt{lab/arrowhead.py} computes a primitive polynomial
+for the secular equation, checks square-freeness and tests the
+determinant and pole exclusions. Sturm variations give the total real
+count. A Sturm--Tarski query for the sign of \(1-H\) at its roots
+gives the positive definite count. Up to \(m=3\) the script also
+isolates the real roots and checks the two index sums.
+
+\band{The extended run through \(m=12\) tests all
+\(\binom{15}3-1=454\) pairs across the twelve dimensions.
+The perturbation used in the tests is
+\(\epsilon=1/(10000(m+1)^2)\).
+The existence proof on pages 8--9 does not need or assert this
+particular choice in every dimension.}
+
+\foot{The written local argument uses the known strict convexity
+region. The distinctive step is the estimate on every real solution.
+The parity result is motivated by \EF{}. We make no claim of
+publication priority.}
+
+\end{document}

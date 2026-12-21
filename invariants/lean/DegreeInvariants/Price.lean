@@ -22,7 +22,7 @@ noncomputable section
 open Classical Filter Topology
 namespace DegreeInvariants.Three
 
-private theorem remove_linear_loss {x y : ℝ} (hx : 0 ≤ x) (C : ℝ)
+theorem remove_linear_loss {x y : ℝ} (hx : 0 ≤ x) (C : ℝ)
     (bound : ∀ n : ℕ, y ^ n ≤ (C * n + 1) * x ^ n) : y ≤ x := by
   by_contra! hxy
   have hy : 0 < y := hx.trans_lt hxy

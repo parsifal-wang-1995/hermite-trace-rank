@@ -1,0 +1,838 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{Two ends of a reciprocal equation}
+\input{style}
+\usepackage{tikz}
+\newcommand{\bd}{\mathbf d}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\bw}{\mathbf w}
+\newcommand{\degp}{\mathsf D}
+\newcommand{\rankf}{\operatorname{rk}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\mup}{\mu^+}
+\newcommand{\HHI}{\mathsf H^+}
+\newcommand{\HLO}{\mathsf H^-}
+\newcommand{\EF}{\href{https://arxiv.org/pdf/2011.14182\#page=3}{Eur, Fife, Samper and Seynnaeve, Theorem 1.4}}
+\newcommand{\PS}{\href{https://arxiv.org/pdf/math/0410069\#page=3}{Proudfoot and Speyer, Lemma 2}}
+\newcommand{\BKpolar}{\href{https://arxiv.org/pdf/2606.26281\#page=3}{Briand, Kayser and Weigert, Theorem A}}
+\newcommand{\BKed}{\href{https://arxiv.org/pdf/2606.26281\#page=30}{Briand, Kayser and Weigert, Theorem 4.6}}
+\newcommand{\Bkdet}{\href{https://arxiv.org/pdf/2609.34382\#page=22}{Briand, Kayser and Weigert, Conjecture 4.3}}
+\hypersetup{pdftitle={Two ends of a reciprocal equation},
+pdfsubject={Mixed powers, likelihood, polar and distance degrees of a linear space}}
+\begin{document}
+\color{ink}
+
+\page{Main theorem}{Research manuscript \quad / \quad \mydate}{Two ends of a reciprocal equation}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}A common degree for likelihood, distance\\
+and polar calculations\par}
+
+Take a complex linear space \(L\subset\C^E\) of dimension \(r\),
+meeting the torus. Its coordinate forms give a matroid \(M\).
+Choose one polynomial \(P_i\) per coordinate with least exponent
+\(b_i\ge0\) and largest exponent \(d_i\ge1\).
+Count solutions in the torus of
+\[
+             (x_i^{-1})_i\in L,\qquad (P_i(x_i))_i\in L^\perp .
+\]
+Orthogonality uses the bilinear pairing.
+The supports can have arbitrary gaps.
+
+\band{\HH{Theorem 1 \quad A formula using the two ends}
+For generic endpoint coefficients, with arbitrary fixed intermediate
+coefficients, the solutions are finite and simple. Their number is
+\[
+  \boxed{\displaystyle
+     \degp_M(\bb,\bd)=
+     \sum_{S\subseteq E}(-1)^{r+|S|}
+                  a_{\bd}(M|S)\,a_{\bb}(M/S),}
+\]
+where \(a_{\bw}(N)=\min_{B\ {\rm basis\ of}\ N}\prod_{i\in B}w_i\).
+An empty basis contributes one. For a monomial there is just one
+generic coefficient.}
+
+For each \(S\), first choose a cheapest basis of \(S\) by the upper
+exponents, then a cheapest completion to a basis using the lower
+exponents. This is a formula on the labelled rank function.
+It applies to special coefficient patterns shared by the different
+equations of the system.
+
+\head{The uniform case}
+With common \(b<d\) the answer is \((-d)^r\chi_M(b/d)\).
+The pairs \((b,d)=(0,1),(1,2),(2,3)\) give the degree of a reciprocal
+space, a Gaussian likelihood degree and a generic distance degree.
+A single homogeneous polynomial also recovers every polar degree
+of the reciprocal space. Pages 11--14 make these statements precise.
+
+\foot{Theorem 1 is the general result proposed here.
+Several uniform specializations already have proofs in the literature.
+Pages 3--10 give the geometric argument. Pages 15--17 explain
+which ranks the mixed degrees recover and give independent tests.}
+
+\page{An example}{01 \quad Why two ends matter}{Three forms of rank two}
+Use \(L=\{(u,v,u+v)\}\subset\C^3\).
+On the torus the system can be written
+\[
+  x_1x_2=x_3(x_1+x_2),\qquad
+  P_1(x_1)+P_3(x_3)=P_2(x_2)+P_3(x_3)=0 .
+\]
+For any two lists \(\bb,\bd\) the formula on page 1 gives
+\[
+ \degp_M=
+       \min_{i<j} b_i b_j-\sum_i d_i \min_{j\ne i} b_j
+               +\sum_{i<j}d_i d_j-\min_{i<j}d_i d_j .
+\]
+All three coordinates are nonparallel. Each pair is a basis.
+
+\band{\HH{Exact computations}
+\begin{center}
+\begin{tabular}{llrl}
+\toprule
+Lower powers&Upper powers&Degree&Interpretation\\
+\midrule
+\(1,1,1\)&\(2,2,2\)&3&Likelihood\\
+\(2,2,2\)&\(3,3,3\)&4&Distance\\
+\(1,1,2\)&\(2,2,3\)&6&Mixed\\
+\(1,2,2\)&\(2,3,3\)&7&Mixed\\
+\(2,3,5\)&\(2,3,5\)&9&Three monomials\\
+\(2,3,1\)&\(4,3,5\)&20&Unequal ends\\
+\(1,3,3\)&\(3,5,4\)&20&Unequal ends\\
+\bottomrule
+\end{tabular}
+\end{center}
+The mixed numbers can exceed either uniform value. In the fourth
+row the four terms in the displayed formula are \(2,-10,21,-6\).
+The experiment changes the powers in the same coordinate system.}
+
+\head{Why this is not an ordinary generic support count}
+The polynomials \(P_i\) on the different coordinates share the same
+linear constraints on their arguments and values. Choosing bases of
+the two spaces and clearing denominators creates many dependent
+coefficients. For example the two cleared equations in \(u,v\) can
+have a large fixed intersection at the origin.
+The count here concerns the complementary torus, with those coefficient
+relations imposed throughout the deformation.
+
+\foot{For each row, the test uses \(P_i=s_i X^{d_i}-c_i X^{b_i}\)
+with \(s=(7,17,31)\), \(c=(1,11,23)\) and \(c_i\) replaced by one
+where \(b_i=1\). The code in \texttt{lab/two\_sides.py} saturates by
+the coordinate product and checks the resulting solutions exactly.}
+
+\page{Plan of proof}{02 \quad A generic right-hand side}{Count one fiber in two limits}
+Let \(\ell_i\) be the coordinate forms of \(L\) on a vector space
+\(V\) of dimension \(r\), spanning \(V^*\).
+Set \(y_i=\ell_i(z)\), \(x_i=1/y_i\), and
+\[
+          F(z)=\sum_i P_i(1/y_i)\ell_i .
+\]
+The desired count is for \(F=0\) on \(U=\{z:\prod y_i\ne0\}\).
+Varying the top coefficient in each polynomial gives a surjective
+linear map to \(V^*\) at every \(z\in U\).
+Thus the incidence space over \(U\) is a smooth affine bundle of
+the same dimension as the parameter space. By generic smoothness,
+generic fibers are finite and simple, possibly empty. Impose the
+same open conditions for all coordinate restrictions.
+
+\head{The two auxiliary counts}
+For any loopless matroid \(N\) of rank \(h\), write
+\(A_{\bw}(N)=\max_B\prod_{i\in B}w_i\), over its bases.
+For positive integer weights define
+\[
+  \begin{aligned}
+     \HHI(N,\bw)&=\sum_{S\ {\rm spanning}}(-1)^{|S|-h}a_\bw(N|S),\\
+     \HLO(N,\bw)&=\sum_{S\ {\rm spanning}}(-1)^{|S|-h}A_\bw(N|S).
+  \end{aligned}
+\]
+Both equal one on the empty matroid. Take \(q\in V^*\) generic and
+consider
+\[
+                            F(z)=\tau q.                             \tag{1}
+\]
+For generic \(\tau\) this has a constant finite number of simple
+solutions. Indeed a generic target has a finite simple fiber or is
+outside the closure of the image, and a generic line meets this open
+set away from finitely many values.
+
+\band{\HH{The comparison}
+At \(\tau\to+\infty\) the whole count will be \(\HHI(M,\bd)\).
+At \(\tau\to0^+\), let \(G\) index the bounded coordinates \(y_i\).
+The count will be
+\[
+      \sum_{G\ {\rm flat},\ G\supseteq Z}
+          \degp_{M|G}(\bb,\bd)\,\HLO(M/G,\bb),\quad
+                  Z=\{i:b_i=0\}.
+\]
+We prove both assertions, then invert this finite triangular relation.}
+
+\foot{All powers and coefficients are restricted to the indicated
+ground sets. At the small end of (1), all indices outside the flat
+have strictly positive lower exponents.}
+
+\page{The combinatorics}{03 \quad The auxiliary counts}{Two greedy orders give the same recursion}
+For \(\HHI\), scan a subset by increasing weight and use greedy
+selection. For \(\HLO\), scan by decreasing weight.
+Let \(B\) consist of the entire \emph{last} weight class, of
+common weight \(w\). It is the largest weight for \(\HHI\)
+and the smallest for \(\HLO\).
+Write \(H\) for the chosen auxiliary count and \(N\) for its matroid.
+
+\band{\HH{Lemma 1 \quad Recursion by flats}
+For \(N\ne\varnothing\) one has
+\[
+     H(N)=
+       \sum_{G} H(N|G)\, w^{h-r(G)}\,\mup((N/G)|B),                 \tag{2}
+\]
+where \(G\) ranges over flats disjoint from \(B\) with \(G\cup B\)
+spanning. Here \(\mup(R)=(-1)^{r(R)}\chi_R(0)\).}
+
+\lead{Proof.}
+For each spanning subset \(S\), let \(G=\cl_N(S\setminus B)\).
+If \(G\) meets \(B\), toggle the first element of \(B\cap G\)
+in \(S\). This preserves the selected product, since a basis of
+\(G\) is chosen before reaching \(B\), and cancels the signs.
+
+Otherwise \(S\setminus B\) spans \(G\) in \(N|G\), and
+\(S\cap B\) spans the restriction of \(N/G\) to \(B\).
+These choices are independent. The selected weight in \(B\)
+is \(w^{h-r(G)}\). The sum of the signs on those spanning subsets
+of \(B\) is exactly \(\mup((N/G)|B)\).
+This proves (2). \emptyend
+
+\head{Iterating}
+Process the weight classes \(B_1,\ldots,B_s\) in the reverse of the
+greedy order, beginning with \(B\). A term corresponds to a descending
+flag of flats
+\[
+           E(N)=G_0\supseteq G_1\supseteq\cdots\supseteq G_s=\varnothing.
+\]
+At step \(j\) put \(C_j=B_j\cap G_{j-1}\).
+Require \(C_j\cap G_j=\varnothing\) and
+\(C_j\cup G_j\) spanning \(G_{j-1}\).
+An empty \(C_j\) gives a repeated flat. The contribution is the
+product of the factors from (2), now on the successive minors.
+
+\foot{The recursion makes no assumptions about general position,
+simplicity, connectedness or ties among weights. In particular
+it keeps the dependence information within each tied group.}
+
+\page{Geometry of a layer}{04 \quad The equal-power case}{Where the factors of the recursion come from}
+Let \(a_i\) be nonzero linear forms spanning \(W^*\), \(h=\dim W\),
+with matroid \(R\). Write \(w\ge1\).
+The case \(h=0\) with no forms contributes one.
+
+\band{\HH{Lemma 2 \quad A homogeneous layer}
+For generic coefficients \(c_i\) the map
+\[
+         v\longmapsto\sum_i c_i a_i(v)^{-w}a_i \quad
+                  \text{on }\{\prod_i a_i(v)\ne0\}
+\]
+has generic degree \(w^h\mup(R)\), with simple generic fibers.
+In particular those fibers can be required to avoid any prescribed
+finite union of proper hyperplanes in \(W\).}
+
+\lead{Proof.}
+Put \(X=\overline{\{(1/a_i(v))_i\}}\) in affine space.
+This reciprocal cone has dimension \(h\) and degree \(\mup(R)\)
+by \PS{}. Its intersection with the torus is isomorphic to the
+original complement. The map is the restriction to \(X\) of
+\(x\mapsto\sum_i c_i x_i^w a_i\).
+
+There are no points at infinity in a fiber for generic \(c_i\).
+Indeed, at infinity the condition is \(\sum c_i x_i^w a_i=0\)
+on \(\PP X\). For support \(S\) the parameter \([x]\) lies in a
+space of dimension at most \(r(S)-1\). Projecting to \(S\) gives
+a point of the projectivized reciprocal cone of that restriction,
+since projection sends a closure into the closure of the image.
+For each \([x]\) the condition on the coefficients has codimension
+\(r(S)\). There are finitely many supports, so all are avoided.
+
+On the projective closure of \(X\) the \(h\) equations of a fiber
+have degree \(w\). A positive dimensional fiber would meet infinity.
+The projective dimension theorem and B\'ezout therefore give
+\(w^h\deg X\) with multiplicities.
+For a generic target the fiber avoids the boundary of \(X\), and
+also the images of the excluded hyperplanes, by dimension.
+Generic smoothness gives simplicity on the torus. \emptyend
+
+\foot{This is the homogeneous part of the argument.
+The order of the scales will determine which restriction of which
+contraction occurs as \(R\). The coefficients of a tied group are
+retained together in this lemma.}
+
+\page{Controlling escape}{05 \quad Leading cancellation}{An estimate in both directions}
+Take a finite list of nonzero forms \(a_i\) on a space \(W\),
+a nonempty subset \(S\), positive integers \(w_i\), and \(R\)
+tending to infinity or to zero. Suppose
+\[
+                  R^{1/w_i}a_i(v_R)\longrightarrow u_i\ne0
+                              \quad (i\in S).                        \tag{3}
+\]
+In the case \(R\to0\) one may add bounded terms to the \(a_i(v_R)\),
+without changing the limits.
+
+\band{\HH{Lemma 3 \quad A leading sum cannot be zero}
+For generic \(c_i\) there are no such limits with
+\[
+                         \sum_{i\in S}c_i u_i^{-w_i}a_i=0.
+\]
+The assertion is simultaneous for all subsets and for all the
+finitely many restrictions and contractions used below.}
+
+\lead{Proof.}
+Sort the indices in \(S\) in groups of equal scales
+\(R^{-1/w_i}\), from smaller to larger magnitude.
+The limiting coordinates in any one group belong to the image of
+the common kernel of the preceding groups under the forms of that
+group. To see this, subtract a fixed linear lift of the preceding
+coordinates. Its size is negligible on the present scale.
+The product of these linear images has dimension \(r(S)\), by
+addition of rank increments. Scaling \(u_i\) by
+\(\lambda^{D/w_i}\), with \(D\) a common multiple, preserves the
+product and multiplies the leading sum by \(\lambda^{-D}\).
+Normalize one coordinate to one.
+There remain at most \(r(S)-1\) parameters for the limits, and the
+equation imposes \(r(S)\) independent conditions on the \(c_i\).
+Projection gives the asserted proper exceptional subset. \emptyend
+
+\head{The application}
+If a largest term of (1) grows much faster than the target,
+divide by that largest size. On a subsequence where all normalized
+terms converge, retain those with nonzero limit.
+They would give precisely the forbidden leading cancellation.
+The same argument applies to the decaying terms of the projected
+small-target problem.
+
+\foot{The argument is algebraic in the coefficients.
+All leading equations here and on page 5 involve only the finitely
+many minors and weight groups of the fixed input. For a monomial,
+one imposes both open conditions on the same coefficient.}
+
+\page{The two limits}{06 \quad Separating the bounded coordinates}{The problem that remains at infinity}
+Use positive real \(\tau\) tending to an endpoint. We can pass to
+subsequences in each of the finitely many coordinates and normalized
+coordinates used below. All targets and coefficients lie in the
+specified generic sets. Assume \(r>0\).
+
+\head{Large target}
+Let \(R=\max_i|y_i|^{-d_i}\). The right side \(\tau q\) forces
+\(R\to\infty\), with \(R/\tau\) bounded below by a positive constant,
+since each polynomial is \(O(1+R)\).
+If \(R/\tau\) were unbounded, divide (1) by \(R\).
+Lemma 3 eliminates this possibility. Thus \(R\) and \(\tau\) are
+comparable. The active indices, those with \(y_i^{-d_i}/\tau\)
+having nonzero limit, span \(V^*\). Indeed after division by
+\(\tau\) their span contains the generic \(q\). In particular
+\(z\to0\) and every \(y_i\to0\).
+
+\head{Small target}
+As \(\tau\to0\), no \(y_i\) can approach zero, by the same top-term
+argument. Pass to a subsequence with \(y_i\) converging in \(\PP^1\).
+Let \(G\) index the bounded coordinates. It is a flat, since every
+linear combination of bounded coordinates is bounded.
+Write \(K=\bigcap_{i\in G}\ker\ell_i\).
+A fixed linear lift of the bounded coordinates allows us to write
+\(z=v+z_0\) with \(v\in K\) and \(z_0\) bounded and convergent.
+
+\band{\HH{The bounded problem}
+Restrict (1) as a covector to \(K\). At the limit only constant
+terms of indices outside \(G\) can survive. The corresponding forms
+on \(K\) are nonzero, so generic independent constants force
+\(Z\subseteq G\).
+The remaining bounded equations are now precisely the zero-target
+problem on \(M|G\). Its solutions are finite and simple.}
+
+If \(K\ne0\), set \(R=\max_{i\notin G}|y_i|^{-b_i}\to0\).
+The projected target is \(\tau q|_K\). As before \(R\) is comparable
+to \(\tau\), now by Lemma 3 in the small direction, and the active
+indices span \(K^*\). The offsets from \(z_0\) are bounded.
+
+\foot{For \(G=E\) there are only the bounded equations.
+Each solution continues uniquely. When some lower exponent is zero,
+a flat missing that index cannot occur in the small-target limit.}
+
+\page{Flags of scales}{07 \quad An essential step}{Every sequence selects a flag of flats}
+The remaining system lives on a space \(W\). In the large case
+take \(W=V,\ N=M,\ w_i=d_i\).
+In the small case take \(W=K,\ N=M/G,\ w_i=b_i\) on the outside
+indices. Write \(a_i\) for the forms on \(W\).
+Let \(B_1,\ldots,B_s\) be the weight classes, ordered so that the
+scales \(\rho_j=\tau^{-1/w_j}\) satisfy
+\(\rho_{j+1}/\rho_j\to0\). Here \(w_j\) denotes the common weight
+in \(B_j\). Thus we start with the largest top exponent or the
+smallest bottom exponent, exactly as on page 4.
+
+For \(i\in B_j\) page 7 gives \(|y_i|\ge c\rho_j\) with \(c>0\).
+Call \(i\) active if \(y_i/\rho_j\) has a finite nonzero limit.
+Write \(S_j\) for the active indices of \(B_j\).
+The union of these sets spans. Form the flats
+\[
+            G_j=\cl_N(S_{j+1}\cup\cdots\cup S_s)
+                  \quad(0\le j\le s).
+\]
+
+\band{\HH{The active sets are forced by the flag}
+For every \(j\), every coordinate in \(G_{j-1}\) has size
+\(O(\rho_j)\), by linear combination of the indicated active
+coordinates. In the small case bounded offsets do not affect this
+bound. Therefore \(G_{j-1}\) contains no element of an earlier
+class. Every element of \(G_{j-1}\cap B_j\) is active, and none is
+in \(G_j\). Consequently
+\[
+ S_j=G_{j-1}\cap B_j=C_j,\qquad
+                 \cl_N(C_j\cup G_j)=G_{j-1}.
+\]
+These are exactly the flag conditions on page 4.}
+
+\head{Coordinates for each layer}
+Let \(K_j=\bigcap_{i\in G_j}\ker a_i\), so \(0=K_0\subseteq
+\cdots\subseteq K_s=W\). Fix complements
+\(K_j=K_{j-1}\oplus W_j\).
+Write \(v=\sum_j\rho_j v_j\), \(v_j\in W_j\), using \(v=z\) in
+the large case. The \(v_j\) are bounded because the coordinates
+in \(G_{j-1}\) control the norm modulo \(K_{j-1}\).
+Pass to limits \(v_j^0\).
+
+\foot{For \(i\in G_{j-1}\setminus G_j\) we have
+\(y_i/\rho_j\to a_i(v_j^0)\). This limit must be nonzero for the
+active indices. The next page rules out accidental extra zeros for
+the other indices of the same layer.}
+
+\page{Flags of scales}{08 \quad From the limits back to roots}{Every admissible flag contributes its product}
+For \(i\in C_j\), let \(c_i\) be the corresponding endpoint
+coefficient. In (1), after the indicated projection and division by
+\(\tau\), the limiting equation is
+\[
+              \sum_{j=1}^s \sum_{i\in C_j}
+                  c_i\, a_i(v_j^0)^{-w_j}a_i=q|_W .                  \tag{4}
+\]
+At an active index all other powers are negligible.
+At an inactive index the normalized endpoint term tends to zero,
+hence so do the others.
+
+\head{A triangular map}
+Restrict to \(W_j\). All later terms vanish because those forms
+annihilate \(K_j\). The diagonal map in \(v_j^0\) is exactly that
+of Lemma 2 for the forms of \(C_j\) on \(W_j\).
+They realize \(((N|G_{j-1})/G_j)|C_j\) and span \(W_j^*\).
+Indeed \(C_j\) together with \(G_j\) spans \(G_{j-1}\).
+After previous layers have been solved, the \(j\)-th component of
+the target remains generic. The diagonal degrees therefore multiply
+and all solutions of the limiting system are simple. Empty layers
+contribute one.
+
+More explicitly, the exceptional locus for the next component of
+the target is a finite union of translates of proper exceptional
+loci, over generic previous targets. These are constructible
+conditions, hence their closures are proper by dimension.
+We can also avoid all equalities \(a_i(v_j^0)=0\) for
+\(i\in G_{j-1}\setminus G_j\) since each is a genuine hyperplane
+on \(W_j\). The finitely many flags allow simultaneous choices.
+
+\band{\HH{Lifting}
+Take a common multiple \(D\) of the positive exponents in the
+scales and put \(\epsilon=\tau^{-1/D}\) at the large end,
+\(\epsilon=\tau^{1/D}\) at the small end.
+For each coordinate of layer \(j\), \(y_i/\rho_j\) is analytic
+near the limit and nonzero there. In the divided equations every
+remaining power of \(\epsilon\) is nonnegative. Indeed later classes
+have smaller scales, and all off-endpoint powers are lower in the
+large case and higher in the small case.}
+
+In the small case keep the equations on a complement of \(K\)
+undivided. Their limit is the simple bounded system of page 7.
+The full limiting Jacobian is invertible, so each choice lifts
+uniquely by the implicit function theorem.
+
+\foot{The small-case triangular map is independent of the bounded
+coordinates at the limit. This is why every bounded solution is
+multiplied by the same count for the contraction.}
+
+\page{Convolution}{09 \quad Proof of Theorem 1}{Invert the count on the lattice of flats}
+The lifted roots have precisely their prescribed scales. Different
+flags give different scales for at least one coordinate and cannot
+double-count a branch. Conversely any sequence of further roots
+would have a subsequence with one of the limiting systems on page 9,
+contradicting local uniqueness. The flag products are exactly the
+products of (2), which proves the comparison on page 3.
+
+\head{The inverse factor}
+For functions of weighted minors write
+\[
+         (f*g)(N)=\sum_{G\ {\rm flat}} f(N|G)g(N/G).
+\]
+The operation is associative by summing over nested flats. The
+identity is one on the empty matroid and zero otherwise. For positive
+lower costs we claim the right inverse of \(\HLO\) is
+\(I(N)=(-1)^{r(N)}a_{\bb}(N)\).
+
+\band{\HH{Proof by one toggle}
+Expand the spanning sum in \(\HLO(N|G)\) and group by closure.
+After taking out \((-1)^{r(N)}\) the convolution is
+\[
+  \sum_{S\subseteq E(N)}(-1)^{|S|}
+                    A_{\bb}(N|S)\, a_{\bb}(N/S).
+\]
+Elements in \(\cl(S)\setminus S\) are loops after contraction, so
+they do not affect the second factor.
+For nonempty \(N\) fix a cheapest element \(e\).
+If \(e\in\cl(S)\) with \(e\notin S\), adding it leaves the maximum
+unchanged by the decreasing greedy rule. The completion cost is
+unchanged too. Otherwise adding it multiplies the first factor
+by \(b_e\), since the restriction then needs that element.
+The second factor loses exactly \(b_e\), since a cheapest completion
+can start with \(e\). Each pair cancels.}
+
+Invert the comparison to obtain
+\[
+ \degp_M=\sum_{G\ {\rm flat},\ G\supseteq Z}
+                 \HHI(M|G,\bd)(-1)^{r-r(G)}a_{\bb}(M/G).
+\]
+When \(Z\ne\varnothing\) the same inversion holds on the interval
+of flats containing \(\cl(Z)\), since all intervening contractions
+have positive remaining costs. Outside the interval the minimum
+completion cost is zero. Expand \(\HHI\) by closure again.
+This gives exactly the formula of Theorem 1. \emptyend
+
+\foot{A loop in the original representation makes the torus empty.
+In that case the alternating sum vanishes by toggling the loop.
+Contractions in this proof are loopless whenever the contracted
+set is a flat.}
+
+\page{Uniform powers}{10 \quad The polar polynomial}{One homogeneous polynomial of counts}
+Let \(r\ge1\), \(M\) loopless, and
+\(\chi_M(q)=\sum_S(-1)^{|S|}q^{r-r(S)}\).
+Write \(\overline\chi_M=\chi_M/(q-1)\).
+For common lower and upper powers \(b,d\), Theorem 1 becomes
+\[
+    \degp_M(b,d)=\sum_S(-1)^{r+|S|}d^{r(S)}b^{r-r(S)}
+                =(-d)^r\chi_M(b/d).
+\]
+At \(b=1\) this is the degree of \EF{}.
+The variant with linear coefficient fixed at \(-1\) also follows
+directly from \textit{Changing the powers in reciprocal equations}.
+
+Suppose \(r<|E|\). Let \(X\) be the projective reciprocal of \(L\).
+Its polar polynomial, indexed starting with \(\mu_0=\deg X\),
+is given by \BKpolar{} as
+\[
+       \mathcal P_M(t)=\sum_{j=0}^{r-1}\mu_j(X)t^j
+        =(-1-2t)^{r-1}\overline\chi_M\!\left(\frac{2t}{1+2t}\right).
+\]
+
+\band{\HH{Corollary \quad All polar coefficients are degree coefficients}
+For \(d>b\), substitute \(t=b/(2(d-b))\). Then
+\[
+ \boxed{\begin{aligned}
+      \degp_M(b,d)&=(d-b)^r\mathcal P_M\!\left(\frac{b}{2(d-b)}\right)\\
+        &=\sum_{j=0}^{r-1}2^{-j}\mu_j(X)b^j(d-b)^{r-j}.
+ \end{aligned}}
+\]
+This is a change of variables between two formulas.
+It also shows directly that \(\mu_j(X)/2^j\) is integral.}
+
+For example \(\degp_M(1,2)=\mathcal P_M(1/2)\) and
+\(\degp_M(2,3)=\mathcal P_M(1)\).
+The two numbers need not agree. Evaluating \(\degp_M(b,b+1)\)
+for \(b=0,\ldots,r-1\) determines all the polar coefficients by
+interpolation. On three forms of rank two,
+\(\mathcal P_M(t)=2+2t\), giving \(2,3,4\) at the three indicated
+arguments \(0,1/2,1\).
+
+\foot{In the full-space case \(r=|E|\) the system decouples and
+the uniform answer is \((d-b)^r\).
+The coefficientwise polar interpretation above is for proper projective
+subspaces.}
+
+\page{Uniform powers}{11 \quad Three genuine critical systems}{What each specialization counts}
+The uniform formulas connect the following optimization problems.
+We continue to assume the indicated objects are nonempty and use
+generic parameters where stated.
+
+\head{At \((0,1)\) \quad Projective normalization}
+The system \(\sum_i u_i\ell_i/y_i=q\) on the complement gives
+\(q(z)=\sum_i u_i\) by pairing with \(z\).
+For nonzero total weight, each projective solution normalizes
+uniquely to this equation. Tangentially it is the likelihood equation
+on a linear probability model with generic normalizing form \(q\).
+Indeed one may scale coordinates by nonzero constants so their
+sum is \(q\). The result is \(\mup(M)=\deg X\).
+With all \(u_i=1\), it gives the generic fiber of the projective
+gradient of \(\prod_i\ell_i\) by logarithmic differentiation.
+
+The equal weights are allowed. At infinity in the reciprocal cone a
+nonzero relation \(\sum_i u_i x_i\ell_i=0\) on support \(S\) would
+force \(\sum_{i\in S}u_i=0\) by pairing with a lift of its inverse.
+Thus any fixed positive weights work by the proof of Lemma 2.
+For real forms meeting the positive region, reality and the single
+positive maximum are discussed in \textit{Which smaller models have
+low degree?}
+
+\head{At \((1,2)\) \quad Gaussian covariance}
+The objective on \(y\in L\) is
+\[
+                    \sum_i \big(\log y_i+s_i/y_i\big).
+\]
+It is the negative log likelihood up to constants and scale, extended
+through its rational derivatives. The critical count on the torus is
+the reciprocal ML degree of a linear concentration space.
+
+\band{\HH{At \((2,3)\) \quad Squared distance on the reciprocal cone}
+Use \(\tfrac12\sum_i h_i(1/y_i-a_i)^2\).
+Up to sign its differential on \(V\) is
+\[
+                \sum_i h_i(x_i^3-a_i x_i^2)\ell_i .
+\]
+Generic \(h_i,a_i\) give independent generic endpoint coefficients.
+This diagonal metric attains the generic distance count
+\(\mathcal P_M(1)\), in agreement with \BKed{}.}
+
+\foot{The target can be chosen to avoid critical points on the
+smooth part of the boundary. Over a proper closed subset of the
+smooth locus the normal bundle has dimension less than the ambient
+dimension, so its translates cannot fill the space of targets.
+A fixed special metric can change the degree.}
+
+\page{Unequal powers}{12 \quad Mixing the two losses}{One likelihood term or one distance term?}
+Fix a labelled subset \(A\subseteq E\). Consider the objective
+on the torus of \(L\)
+\[
+ \sum_{i\in A}\big(u_i\log y_i+s_i/y_i\big)
+   +\frac12\sum_{i\notin A}h_i(1/y_i-a_i)^2, \qquad u_i>0 .
+\]
+The negative differential uses \(s_i X^2-u_i X\) on \(A\)
+and \(h_i X^3-h_i a_i X^2\) elsewhere. Thus the two endpoint
+orders occur on the same parameter space and in the same residual
+equation. In particular \(u_i=1\) gives the usual individual
+Gaussian terms.
+
+\band{\HH{Lemma 4 \quad The positive \(u_i\) may be fixed}
+For this mixed system the degree is unchanged by fixing any
+positive \(u_i\) while keeping the remaining parameters generic.
+The assertion also holds with powers \(1,t\) on \(A\) and
+\(t,t+1\) off \(A\) for integers \(t\ge2\).}
+
+\lead{Proof.}
+Keep the leading coefficients generic. Their variations still give
+surjectivity, so the specialized generic fiber is finite and simple.
+Choose all other varying endpoints generically as well.
+Near the specialized coefficients no \(y_i\) can approach zero by
+Lemma 3 at the upper end.
+
+Suppose \(J\ne\varnothing\) indexes coordinates tending to infinity,
+the rest bounded. Subtract a bounded lift of the bounded coordinates
+from the parameter vector, and evaluate the covector equation on the
+difference. Terms outside \(J\) vanish. The others sum in the limit
+to \(-\sum_{i\in J\cap A}u_i\). Thus \(J\) is disjoint from \(A\).
+The bounded coordinates form a flat as on page 7. Project onto their
+kernel. The remaining terms all have lower exponent \(t\) and
+generic lower coefficients. Divide by \(\max_{i\in J}|y_i|^{-t}\).
+Lemma 3 for that contraction rules out cancellation.
+
+Consequently all nearby roots stay in a compact subset of the
+complement, and the simple roots continue uniquely.
+There are generic coefficient choices arbitrarily close, proving
+the same count at the specialized values. \emptyend
+
+\foot{This step matters for the statistical interpretation.
+Positivity of a fixed \(u_i\) does not require real critical points
+of a Gaussian system. The real count is a separate problem.}
+
+\page{Unequal powers}{13 \quad A polynomial for a marked set}{One intersection and one union}
+Let \(D_A(t)\) be the degree for the two choices in Lemma 4.
+On \(A\) the powers are \(1,t\) and elsewhere they are \(t,t+1\).
+For \(t=2\) this is the mixed likelihood and distance question.
+
+\band{\HH{Theorem 2 \quad The mixed count}
+\[
+ \boxed{\displaystyle
+ D_A(t)=\sum_{S\subseteq E}(-1)^{r+|S|}
+       t^{r(S\cap A)+r-r(S\cup A)}
+       (t+1)^{r(S)-r(S\cap A)}.}
+\]
+The expression is a polynomial of degree at most \(r\).
+At fixed \(|A|\), sums of these polynomials are determined by
+the genus-two Tutte polynomial.}
+
+On \(S\), the greedy basis for the upper powers first takes
+\(r(S\cap A)\) elements of \(A\), then completes to rank \(r(S)\)
+outside \(A\). In the lower completion it first uses the remaining
+elements of \(A\) to reach rank \(r(S\cup A)\) at cost one.
+The other \(r-r(S\cup A)\) elements have cost \(t\).
+This proves the expression. Its largest possible degree in a summand
+is \(r+r(S)-r(S\cup A)\le r\).
+
+The genus-two Whitney data record the sizes and ranks of an ordered
+pair \(A,S\) and of both their intersection and their union.
+Each summand is a function of exactly these observations.
+One can also use ordinary three-step chain counts for the sum over
+all \(A\) of a given size, by the next calculation.
+
+\head{The example on page 2}
+For \(U_{2,3}\) the four counts at \(t=2\), in order of
+\(|A|=0,1,2,3\), are \(4,7,6,3\).
+All configurations realizing that matroid give the same four
+generic counts. Taking \(A\) to be the entire ground set gives
+\(\degp_M(1,t)\), and taking it empty gives \(\degp_M(t,t+1)\).
+The intermediate choices can have larger degree because their
+least-cost bases and least-cost completions need not use the same
+groups of coordinates.
+
+\foot{The genus polynomial is that of
+\href{https://arxiv.org/pdf/2402.06845\#page=4}{Miezaki, Oura, Sakuma and Shinohara}.
+Only a linear sum over assignments is claimed here. Recovering their
+full distribution is a different inverse problem.}
+
+\page{Unequal powers}{14 \quad From two queries to chains}{Three levels are sometimes necessary}
+For each term of page 14 put
+\[
+                       B=S\cap A,\qquad T=S\cup A.
+\]
+The map \((A,S)\mapsto(B,S,T)\) is a bijection from ordered pairs
+to weak three-step chains \(B\subseteq S\subseteq T\), since
+\(A=B\cup(T\setminus S)\).
+This gives the identity
+\[
+\begin{aligned}
+ \sum_A u^{|A|}D_A(t)
+ &=\sum_{B\subseteq S\subseteq T}
+  (-1)^{r+|S|} u^{|B|+|T|-|S|} \\
+ &\hspace{14mm}\cdot t^{r(B)+r-r(T)}(t+1)^{r(S)-r(B)} .
+\end{aligned}
+\]
+This statistic lies in the overlap of the two observation schemes.
+In particular a three-step instance of the action in
+\textit{One flag apart} determines all these totals, under its
+arithmetic tensor hypotheses.
+
+\head{Does the third step really help?}
+For the rank-six pair of Theorem A of \textit{One flag apart},
+the two-step chain tables agree. Its only unequal three-step
+counts have sizes \(4,6,8\).
+At those sizes the ranks respectively are \(3\) or \(4\),
+\(4\) or \(5\), and \(5\) or \(6\).
+The differences are the product of a \(+\) for every higher choice
+and a \(-\) for every lower one.
+
+\band{\HH{A sharp separation for the actual mixed objective}
+The corresponding difference of the two polynomials above is
+\[
+ \begin{aligned}
+  &u^6 t^4(t+1)
+        \left(\frac{t}{t+1}-1\right)
+        \left((t+1)-1\right)
+        \left(\frac1t-1\right)\\
+  &\hspace{35mm}=u^6t^4(t-1).
+ \end{aligned}
+\]
+At \(t=2\), the sum of the mixed degrees over six-element
+likelihood sets differs by exactly \(16\).
+All other sizes give equal sums.}
+
+A direct calculation on the two \(90\)-column examples gives
+\(10{,}976{,}861{,}306{,}490{,}118{,}028\) and
+\(10{,}976{,}861{,}306{,}490{,}118{,}012\).
+It sums over pairs on each nine-element block, then adds ranks with
+the cap at six. A positive real point can be arranged by individual
+column sign changes, which preserve every rank.
+
+\foot{Two-step chain data therefore do not suffice even for this
+single sum at \(t=2\). The unordered choice of the six coordinates is
+essential. Knowing each assignment separately would give more data.}
+
+\page{A labelled inverse}{15 \quad Detecting the flats}{Divisibility of genuine degrees}
+The constant coefficient in the polynomial of Theorem 2 is
+particularly informative. The exponents of \(t\) must both
+vanish. Because \(M\) is loopless, this requires \(S\cap A\)
+empty and \(S\cup A\) spanning. Consequently
+\[
+                      D_A(0)=(-1)^{r(A)}\mup(M/A).
+\]
+Here zero denotes polynomial evaluation. The system itself is
+only asserted to have the stated degree for integers \(t\ge2\).
+
+\band{\HH{Theorem 3 \quad One integer for all assignments}
+For any integer \(t>2^{|E|}\),
+\[
+            A\text{ is a flat}\quad\Longleftrightarrow\quad
+                              t\nmid D_A(t) .
+\]
+Thus the degrees of these systems, at a common value of \(t\),
+determine the labelled matroid.}
+
+Indeed the M\"obius number vanishes for a contraction with a loop,
+and it is positive for a loopless contraction, including the empty
+matroid. Its absolute value is at most \(2^{|E\setminus A|}\)
+by the subset formula. Since \(D_A(t)\equiv D_A(0)\pmod t\),
+the divisibility test detects precisely the nonzero constants.
+The lattice of flats determines its rank function by chain length.
+Alternatively one can use \(r+1\) successive powers starting at two
+and interpolate without a large integer.
+
+\head{A determinant from degree counts}
+For a nonempty \(A\) put \(f_A(d)=\degp_{M|A}(1,d)\).
+Differentiating \(f_A(d)=(-d)^{r(A)}\chi_{M|A}(1/d)\) at \(d=1\)
+gives \(f'_A(1)=\beta(M|A)\). Hence
+\[
+              |D_A(0)|\, f'_A(1)=\mup(M/A)\beta(M|A).
+\]
+These are exactly the exponents of the factors
+\(\sum_{i\in A} z_i\) of the reciprocal matroid determinant in
+\Bkdet{}. See the proof in \textit{Polar degrees and matroid
+determinants}. Both quantities on the left can be obtained by
+interpolation of ordinary generic solution counts.
+
+\foot{The integer in Theorem 3 need not be prime. The test concerns
+divisibility of a characteristic-zero algebraic degree. At \(t=2\)
+this divisibility test can miss flats, since the M\"obius number
+may be even.}
+
+\page{Verification}{16 \quad Evidence and limits}{How to audit the formula}
+\head{The two ends}
+The proof of Theorem 1 uses generic complex coefficients only at the
+specified endpoints. Lemma 2 uses the degree of a reciprocal cone.
+The other inputs are elementary rank facts, generic smoothness,
+B\'ezout, and the implicit function theorem. The solution count is on
+the torus of a generically reduced system. It need not bound the
+length of a positive dimensional special fiber.
+
+\head{Independent tests}
+Run \texttt{python3 lab/two\_sides.py}.
+The script evaluates the two cheapest bases directly. Separately
+it enumerates the flags of flats in the two limiting problems
+and solves the triangular recurrence for the zero-target count.
+It compares the two computations in \(160\) tests, including ties,
+monomials, parallel elements and a graphic matroid. It checks
+the mixed degree and polar specializations, and solves eight
+explicit ideals by elimination over \(\Q\).
+\[
+\begin{array}{lll}
+\toprule
+\text{Object}&\text{Information used}&\text{Scope}\\
+\midrule
+\degp_M(\bb,\bd)&\text{Labelled ranks}&\text{All endpoints}\\
+\mathcal P_M&\text{Characteristic polynomial}&\text{Uniform powers}\\
+\sum_{|A|=s}D_A(2)&\text{Three nested sets}&\text{Exact worst case}\\
+D_A(t)\bmod t&\text{One assigned set}&t>2^{|E|}\\
+\bottomrule
+\end{array}
+\]
+
+\band{\HH{What the calculations distinguish}
+The geometric connection with the chain hierarchy is twofold.
+The proof counts real scales of a positive deformation parameter
+but follows complex roots by their growth rates. These rates select
+flags of flats. Independently, sums of degrees can be recovered from
+histograms of chains of subsets. The latter are the quantities
+realized by the three-site tensors.}
+
+\head{Relation to sparse root counting}
+The geometry of a limiting face matters as much as the exponents.
+Here a single layer contributes \(w^h\mup(R)\), including the degree
+of its reciprocal variety. Replacing the structured equations by
+generic polynomials with the same cleared supports would lose the
+matroid of that layer.
+
+\foot{Lean verifies \texttt{mixed\_recovery} and
+\texttt{action\_to\_mixed} from the mixed rank formula, including the
+divisibility and chain arguments. The geometry of the endpoint
+theorem is proved in the text. No priority claim is made.}
+\end{document}

@@ -1,0 +1,634 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{What three sites recover}
+\input{style}
+\renewcommand{\mydate}{19 December 2026}
+\usepackage{tikz}
+\newcommand{\start}{\href{https://arxiv.org/pdf/2105.07449\#page=5}{Lindberg, Nicholson, Rodriguez and Wang}}
+\newcommand{\lnr}{\href{https://arxiv.org/pdf/2105.07449\#page=10}{their Theorem 2.13}}
+\newcommand{\bh}{\href{https://arxiv.org/pdf/2612.02674\#page=13}{Bihan, Proposition 5.7}}
+\newcommand{\BKW}{\href{https://arxiv.org/pdf/2606.26281\#page=3}{Briand, Kayser and Weigert, Theorem A}}
+\newcommand{\glink}{\href{https://arxiv.org/pdf/1909.00566\#page=9}{Sturmfels, Timme and Zwiernik, Table 1 and Conjecture 4.2}}
+\newcommand{\DT}{\mathsf D}
+\newcommand{\PH}{\mathcal H}
+\newcommand{\rankR}{R_{\R}}
+\newcommand{\hiv}{\textit{The information in three sites}}
+\newcommand{\bfv}{\textit{Branch filtrations from three sites}}
+\newcommand{\rep}{\textit{How many copies recover a curve?}}
+\newcommand{\two}{\textit{Two ends of a reciprocal equation}}
+\hypersetup{pdftitle={What three sites recover},
+pdfsubject={A short route from degree counts to three-site recovery, with one example in nonlinear algebra and statistics}}
+\begin{document}
+\color{ink}
+
+\page{The conclusion}{Study guide \quad / \quad Research drafts \quad / \quad \mydate}{What three sites recover}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}A degree counts solutions. A hierarchy can tell us which groups of solutions cause the count to change.\par}
+
+\band{\HH{The main result}
+Evaluate functions on labelled solutions of a degenerating system.
+For each subset \(S\) of those solutions, measure the action of the
+functions on \(S\) at three sites. The readings through size \(k\)
+recover \emph{exactly} the least orders of determinants on each
+of those subsets. These orders measure the loss of independent
+interpolation as the solutions meet.}
+
+\head{One example worth keeping}
+Two configurations of five points give the same reading on the full
+set and on every pair. Of the 32 subsets just one triple changes.
+Here is what this one change does to the associated models.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Complex degree & Five points on a parabola & One triple on a line\\
+\midrule
+Likelihood on a plane & 6 & 5\\
+Gradient of five lines & 6 & 5\\
+Diagonal Gaussian covariance & 17 & 13\\
+Distance to a reciprocal cone & 34 & 25\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four rows come from one polynomial for these models.
+Pages 3--6 explain the calculation and its real solutions.
+
+\head{What does the third site buy?}
+When every labelled restriction is available, two sites give
+the same information. The difference appears under restricted
+access. Suppose one can only repeat whole branches of a curve.
+Repeated columns leave the matrix Smith factors unchanged.
+Their three-site values recover the entire multibranch Hilbert
+function. Pages 8--9 explain why this is a stronger inverse result.
+
+\head{What is intrinsic?}
+The determinant orders are invariant for the chosen integral model
+with its valuation and solution coordinates. The abstract generic
+fiber alone forgets how its points meet. There is no selection of
+primes corresponding to likelihood, distance or polar degree.
+
+\foot{For a first reading take pages 1, 3, 5 and 8. Page 7 explains the inverse.
+For the new exact algorithm see \textit{Three sites from one principal partition}.
+Pages 11--12 assess significance and give a reading route.}
+
+\page{The motivating system}{01 \quad Four different counts}{Start with twelve solutions}
+On the curve \(2x^4+3y^3=5\), the example in \start{},
+take critical points of \(u\log x+v\log y\) on the torus.
+The multiplier equations are
+\[
+              u=8\lambda x^4,\qquad v=9\lambda y^3 .
+\]
+Substitute in the constraint to find \(\lambda=(3u+4v)/60\).
+For \((u,v)=(8,9)\) the resulting equations are simply
+\[
+                              x^4=1,\qquad y^3=1 .
+\]
+Their two exponent segments have mixed volume \(4\cdot3=12\).
+All roots are simple. This is a small example of the question
+in \lnr{}, where sparse geometry controls a likelihood count.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.81cm]
+  \foreach \x/\xa in {0/{1},1/{-1},2/{\mathrm i},3/{-\mathrm i}} {
+    \node[above] at (\x,2.33) {\(\xa\)};
+    \foreach \y in {0,1,2} {
+      \fill[lightline] (\x,\y) circle(4pt);
+    }
+  }
+  \foreach \y/\ya in {2/{1},1/{\omega},0/{\omega^2}}
+      \node[left] at (-.4,\y) {\(\ya\)};
+  \fill[teal] (0,2) circle(5pt);
+  \fill[copper] (1,2) circle(5pt);
+  \node[above,teal] at (-.86,2.33) {\(y\backslash x\)};
+  \foreach \y/\c/\msg in {2/teal/{1 positive point},1/copper/{1 further real point},0/lightline/{10 nonreal points}}{
+    \fill[\c] (4.8,\y) circle(4pt);
+    \node[anchor=west,font=\sffamily] at (5.05,\y) {\msg};
+  }
+\end{tikzpicture}
+\end{center}
+
+\head{The real trace and the ordinary tensor rank}
+For a real finite reduced algebra, let \(r\) be the number of real
+points and \(c\) the number of nonreal conjugate pairs.
+Its decomposition as \(\R^r\times\C^c\) gives
+\[
+              N=r+2c,\quad \rankR=r+3c,\qquad
+              \sig\big(\Tr(m_{ab})\big)=r=3N-2\rankR .
+\]
+Here \(\rankR\) is the ordinary bilinear rank of multiplication.
+In this example \(N=12,\rankR=17\). A Hermite form measures
+the two real points. Positivity requires a further sign test.
+
+\band{Now observe only \(x\). There are four outputs with three
+preimages each. Observing only \(y\) gives three outputs with
+four preimages each. At the midpoint their actions have values
+\(4\sqrt3\) and \(3\sqrt4\), by the fiber formula on page 8.
+This uses the same roots for two different questions.}
+
+\foot{Here \(\omega\) is a primitive cube root of unity.
+The real-rank identity combines classical Hermite and multiplication
+rank results. See \oldnote{}. The placed values below are different
+mathematical quantities.}
+
+\page{Five points}{02 \quad One change at level three}{A triple that the whole set misses}
+Take the following two labelled lists \(p_i=(a_i,b_i)\), in order.
+In the picture the horizontal and vertical scales are chosen
+separately for each panel. The first three labels are highlighted.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}[x=1.24cm,y=.185cm]
+\fill[wash,rounded corners=4pt] (-.6,-3.2) rectangle (4.6,19);
+\draw[lightline,->] (-.25,0)--(4.28,0);
+\draw[lightline,->] (0,-1)--(0,17.7);
+\draw[teal,thick,domain=0:4.1,samples=50] plot (\x,{\x*\x});
+\foreach \x/\y/\z/\h in {0/0/1/copper,1/1/2/copper,2/4/3/copper,3/9/4/teal,4/16/5/teal}{
+\fill[\h] (\x,\y) circle (3.7pt);
+\node[left,font=\small\sffamily] at (\x,{\y+1.4}) {\z};}
+\end{scope}
+\begin{scope}[shift={(7.05,0)},x=2.48cm,y=1cm]
+\fill[stripe,rounded corners=4pt] (-.3,-.59) rectangle (2.3,3.515);
+\draw[lightline,->] (0,-.2)--(0,3.26);
+\draw[copper,thick] (-.13,0)--(2.13,0);
+\foreach \x/\y/\z/\h in {0/0/1/copper,1/0/2/copper,2/0/3/copper,0/1/4/teal,1/3/5/teal}{
+\fill[\h] (\x,\y) circle (3.7pt);
+\node[above right,font=\small\sffamily] at (\x,\y) {\z};}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\[
+\begin{array}{rl}
+ A\quad &(0,0),\ (1,1),\ (2,4),\ (3,9),\ (4,16),\\
+ B\quad &(0,0),\ (1,0),\ (2,0),\ (0,1),\ (1,3).
+\end{array}
+\]
+
+\head{Let the five points approach the origin}
+Use the moving points \(t p_i\) over \(\Q[[t]]\).
+Let \(V\) have rows \(1,X,Y,X^2,XY,Y^2\) evaluated at the five
+moving points. On \(S\), the constant row gives rank one if
+\(S\ne\varnothing\). Rows through degree one give
+\(r(S)=\rank(1,a_i,b_i)_{i\in S}\). Quadratics give full rank.
+At the midpoint with discount \(q=1/2\), write \(Z(S)\) for the
+exponential placed value on \(S\).
+
+\band{\HH{Read the first three columns}
+The three Smith orders are \(0,1,1\) for \(A\) and \(0,1,2\)
+for \(B\). A linear function separates the third value on the
+parabola. On the line a quadratic is necessary. Thus
+\[
+   Z_A(123)^2=3(1+2q)=6,\qquad
+   Z_B(123)^2=3(1+q+q^2)=21/4 .
+\]
+Both full lists are \(0,1,1,2,2\), both full squares \(25/2\).}
+
+\foot{Here \(123\) denotes the first triple. The common-price
+calculation follows from the uniform density test in \hiv{},
+pages 13--15 and 29. In particular every nonempty smaller set has
+discounted Smith sum per point at least \(1/2\). For sets of four the density is \(9/16\), below even
+the exceptional triple's \(7/12\). All other readings agree.}
+
+\page{Likelihood}{03 \quad The first two degree counts}{Why the triple costs exactly one}
+From either configuration form the five linear functions
+\(\ell_i(z)=z_0+a_i z_1+b_i z_2\).
+In the chart \(L(z)=\sum_{i=1}^5 i\ell_i(z)=15\), the quantities
+\(p_i=i\ell_i/15\) sum to one. There is a positive model near
+\(z=(1,0,0)\). Set \(z_1=15(X+Y),\ z_2=15(3X+4Y)\) and solve
+for \(z_0\). Write \(f_i=\ell_i(z)\), \(F=\prod_i f_i\).
+
+\head{BKK counts the cleared system}
+With one observation of each outcome, the likelihood equations are
+\[
+              F_X=F_Y=0,\qquad F\ne0 .
+\]
+Indeed the rational equations are \(\nabla F/F=0\).
+Both derivatives have Newton polygon \(4\Delta_2\), where
+\(\Delta_2\) is the unit triangle. The normalized mixed volume is
+16. No intersection lies on the two coordinate axes or at infinity.
+For the last assertion, the leading form of \(F\) has five distinct
+linear factors. Its derivatives have no common projective zero.
+
+\band{\HH{Remove the intersections on the excluded lines}
+At a point on \(m\) lines, the two lowest derivative forms of
+degree \(m-1\) have no common projective zero, by the same argument.
+The local intersection length is \((m-1)^2\).
+\[
+\begin{array}{c|c|c|c}
+ &\text{double points}&\text{triple points}&\text{remaining length}\\\hline
+ A&10&0&16-10=6\\
+ B&7&1&16-7-4=5
+\end{array}
+\]
+The collinear triple of points has become three concurrent lines.
+It replaces three units of excluded length by four.}
+
+\head{Where the polar degree enters}
+For \(\prod_i\ell_i\) in projective coordinates, the gradient points
+in the direction of \(L\) precisely when its restriction to the
+chart has zero derivative, off the lines. The same calculation
+works for generic \(L\), giving the degree of the projective
+gradient map. Positive likelihood weights give the same count.
+
+\foot{The local argument and real-root proof are on pages 3--5 of
+\textit{Which smaller models have low degree?}
+The familiar arrangement formulas are classical. This example uses
+the correction to a single mixed volume to identify which rank changed.}
+
+\page{One polynomial}{04 \quad The unification and its domain}{Three critical systems from the same rank table}
+Let \(U\) have rows \((1,a_i,b_i)\) and let \(L=\im U\subset\C^5\)
+be the linear model before normalization.
+Write \(y=Uz\), \(x_i=1/y_i\), requiring all \(y_i\ne0\).
+With two common endpoint powers \(b<d\), consider
+\[
+                   U^{\mathsf T}(h_i x_i^d-l_i x_i^b)_i=0 .
+\]
+Each objective below has this form after differentiation.
+For generic parameters its complex degree is
+\[
+  \DT_M(b,d)=\sum_S(-1)^{3+|S|}d^{r(S)}b^{3-r(S)}
+                  =(-d)^3\chi_M(b/d),
+\]
+where \(M\) is the matroid of the five forms, and \(0^0=1\).
+The rank function enters through the characteristic polynomial
+\(\chi_M(u)=\sum_S(-1)^{|S|}u^{3-r(S)}\).
+
+\band{\HH{Watch the single changed term}
+In the two examples let \(\tau=0,1\) respectively. The triple's
+rank drops from 3 to 2, so that
+\[
+     \chi_M(u)=u^3-5u^2+(10-\tau)u-(6-\tau).
+\]
+For \(d=b+1\) the degree drops by \(d^2\).
+For \(d=1,2,3\) the losses are therefore \(1,4,9\).}
+
+\head{Which questions do we ask of \(L\)?}
+\begin{itemize}
+\item \(\DT(0,1)\) counts the normalized likelihood problem of page 4.
+With equal data it also gives the gradient degree there.
+\item \(\DT(1,2)\) counts critical points of
+\(\sum_i(\log y_i+h_i/y_i)\), the diagonal Gaussian covariance problem.
+\item \(\DT(2,3)\) counts critical points of
+\(\tfrac12\sum_i h_i(x_i-l_i/h_i)^2\) on the reciprocal cone for
+a generic diagonal metric.
+\end{itemize}
+
+\head{The whole sequence of polar degrees}
+For the projective reciprocal of \(L\), write
+\(P(t)=\sum_j\mu_j t^j\), starting at its degree.
+By \BKW{}, \(\DT_M(b,b+1)=P(b/2)\).
+The two polynomials are \(6+16t+12t^2\) and \(5+12t+8t^2\).
+
+\foot{This is a common invariant on a specified class of models.
+A fixed exceptional metric or special parameters can change a count.
+The general mixed-endpoint formula and its relation to earlier
+uniform-power formulas are given in \two{}, pages 1 and 11--14.}
+
+\page{Real solutions}{05 \quad A separate arithmetic test}{How many of those critical points are real?}
+Here are concrete rational instances of all six systems on page 5.
+Use the same \(l,h\) in both models in each row.
+The triple in the last two columns means
+\((\text{complex count},\,\text{real count},\,\rankR)\).
+The last entry is the ordinary multiplication rank.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cllcc@{}}
+\toprule
+\((b,d)\)&\(l\)&\(h\)&\(A\)&\(B\)\\
+\midrule
+\(0,1\)&\(1,2,3,4,5\)&\(1,1,1,1,1\)&\(6,6,6\)&\(5,5,5\)\\
+\(1,2\)&\(1,1,1,1,1\)&\(13,17,19,23,29\)&\(17,1,25\)&\(13,1,19\)\\
+\(2,3\)&\(2,3,5,7,11\)&\(13,17,19,23,29\)&\(34,6,48\)&\(25,5,35\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\band{\HH{The real count can stay put}
+In the middle row the loss of four complex solutions is the
+loss of two conjugate pairs. In the last row the loss of nine
+is the loss of one real solution and four conjugate pairs.
+These real counts refer to the displayed samples.
+They cannot be deduced from the complex degrees alone.}
+
+\head{Why every likelihood solution here is real}
+Write \(a'_i\in\R^2\) for the gradient of \(f_i\) on page 4.
+The imaginary part of the likelihood equation at \(x+\mathrm i y\),
+paired with \(y\), gives
+\[
+               0=-\sum_i u_i\,\frac{(a'_i\cdot y)^2}
+                                        {|f_i(x+\mathrm i y)|^2}.
+\]
+For \(u_i>0\) this forces \(y=0\). The real Hessian is negative
+definite on each chamber. Only one critical point is in the
+positive probability region, where the log likelihood is strictly
+concave and tends to minus infinity at the boundary.
+
+\head{An exact check for every row}
+Compute the quotient by the five equations \(x_i\ell_i(z)=1\)
+and the three scores. In each case the characteristic polynomial
+of multiplication by \(x_1\) is squarefree of degree the quotient
+dimension. Hence \(x_1\) generates the algebra and its real roots
+correspond bijectively to real solutions. Two integer tests agree
+on their count, by a symmetric Bézout matrix and a Sturm sequence.
+
+\foot{\texttt{lab/five\_points.py --singular} recomputes all six
+polynomials over \(\Q\).\\
+The Lean file \texttt{FivePointRoots.lean} proves the six distinct real-root counts from these polynomials.
+The calculation producing the polynomials is separate.}
+
+\page{The hierarchy}{06 \quad From special to general}{What does a reading measure?}
+In the five-point example, put \(m=|S|>0\). The orders on \(S\)
+are a zero, \(r(S)-1\) ones and \(m-r(S)\) twos.
+Their sum is \(\delta(S)=2m-1-r(S)\).
+At the chosen discount,
+\[
+        Z(S)^2/m=1+(r(S)-1)/2+(m-r(S))/4 .
+\]
+Thus all the ranks used on page 5 come directly from the readings.
+In a general family the minimizing prices can differ by column.
+The inverse still works.
+
+\head{A valuation and three sites}
+Let \(V\) be any integral matrix over a discretely valued field.
+For \(S\) a subset of labelled columns form the action
+\(C_S=\sum_{i\in S}V_i\otimes e_i\otimes e_i\).
+Read it at \(0,1/2,1\) by the exponential of the logarithmic
+placed functional. For any fixed scale \(s>0\) define
+\[
+  \PH_k(V)=(Z(S))_{|S|\le k},\qquad
+  \delta(S)=\min_{|I|=|S|}v(\det V_{I,S}),\quad
+  w(S)=\exp(-2s\delta(S)).
+\]
+Use \(\delta(\varnothing)=0\), \(Z(\varnothing)=0\),
+and \(\delta=+\infty,\ w=0\) for dependent columns.
+
+\band{\HH{The inverse in one line}
+For positive probabilities \(p_i\) on \(S\) define
+\[
+     G_j=\max_{A\subseteq S,\ |A|=j}w(A)\prod_{i\in S\setminus A}p_i,
+     \qquad T=\sum_{j=1}^{m-1} G_j/G_{j-1},\qquad B=G_{m-1}.
+\]
+The price rule gives the forward equation, and
+\[
+ Z(S)^2=\inf_p\left(T+\frac{w(S)}B\right)
+ \quad\Longrightarrow\quad
+ \boxed{w(S)=\sup_p B\big(Z(S)^2-T\big)} .
+\]
+Indeed \(0\le B\le1\). Every trial on the right is at most
+\(w(S)\). An \(\epsilon\)-optimal trial on the left misses it
+by at most \(\epsilon\). Use \(0/0=0\) after the rank is exhausted.}
+
+Both \(T\) and \(B\) use only proper subsets. Inducting on \(m\)
+proves that \(\PH_k\) and the orders through \(k\) determine each
+other. The result holds at every fixed interior site.
+
+\foot{The rules are the collinear rules of \SACref{}.
+The midpoint proof from those rules is checked in Lean.
+See \hiv{}, pages 33--40. A weighted principal partition of shifted
+columns computes each reading from the matrix.}
+
+\page{Genuine extra information}{07 \quad Access to one action}{Why keep a third site?}
+Suppose an observation partitions a finite fiber of length \(N\)
+into groups of lengths \(n_1,\ldots,n_D\). The algebra of functions
+of the observation acts by scalars on these groups.
+A block is one basis vector tensored with the identity on a
+group of dimension \(n_i\). Put the identity's two indices at
+\(0,a\) and the output label at 1.
+
+\band{\HH{One map, two summaries}
+The ordinary image degree is \(D\). The placed value is
+\[
+                           Z_a=\sum_{i=1}^D n_i^a .
+\]
+Each identity contributes \(n_i^a\) by the two-site rule and the
+blocks add at width one. For fixed \(N\) and reduced \(a=u/v\)
+one exact scalar always recovers all group lengths precisely when
+\(N<2(2^v+2^u)\).}
+
+For example \((3,1)\) and \((2,2)\) give the same incidence matrix
+rank two. Their midpoint values are \(\sqrt3+1\) and \(2\sqrt2\).
+At length twelve there is a genuine midpoint ambiguity.
+The lists \((9,1,1,1)\) and \((4,4,4)\) both give 6.
+The site \(1/3\) resolves every case of length twelve.
+This includes the twelve solutions on page 2.
+
+\head{A stronger test on curves}
+For a reduced complex curve germ with branches indexed by \(i\),
+write \(A\) for its complete local ring and
+\(\widetilde A=\bigoplus_i\C[[u_i]]\) for the normalization.
+With the branch indices over a fixed parameter supplied, repeat every
+sheet of branch \(i\) the same positive integer \(c_i\) times.
+Matrix column subtraction removes all extra copies in a Smith
+calculation. In the three-site action each copy has its own
+coordinate on both sheet factors. The family of scalar readings
+at a single discount \(1/2\) determines
+\[
+ H(\ell)=\dim_\C\im\left(A\longrightarrow
+                    \bigoplus_i \C[[u_i]]/(u_i^{\ell_i})\right).
+\]
+Increments record which simultaneous orders can be achieved by a
+function on the curve. This recovers the value semigroup.
+
+\foot{See \textit{How many different values?}, pages 2--7, and
+\bfv{}, pages 1--11. The discount here uses integer valuation on
+a common splitting field. It can be rescaled in a designed experiment.}
+
+\page{Measurement cost}{08 \quad A testable separation}{What does it cost to recover the curve?}
+For the action on whole branches the midpoint formula becomes
+\[
+      2 Z(c)=\min_{y_i>0}
+        \left(M(y)+\sum_i e_i c_i/y_i\right).
+\]
+Here \(e_i\) is the number of sheets of branch \(i\).
+The matrix part \(M(y)\) is the sum of the discounted Smith
+orders after pricing each branch by \(y_i\). Its definition is
+independent of the copy counts. This separation is what makes
+the inverse problem possible.
+
+\band{\HH{Two very different resources}
+Suppose the normalization defect \(\dim_\C(\widetilde A/A)\)
+is at most \(D\). Count the largest \(c_i\) ever used.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Branch indices & One chosen discount & Varying discount\\
+\midrule
+\(2\le e\le f,\ f\ge3\) & \(\Theta_{e,f}(D/\log D)\) & 2\\
+\(e,e,e\), fixed \(e\ge3\) & \(\Theta_e(D)\) & \(\Theta_e(D)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row, for fixed indices and large \(D\), the
+best list fixed in advance needs order \(D\) measurements.
+Choosing later questions from earlier answers reduces this to a
+constant independent of \(D\) under either design. Page 25 of the copy-budget paper treats all smaller pairs.}
+
+\head{A small experiment}
+Two rings of defect 21 have identical readings on every union of
+unrepeated branches at every scale. Yet \(H(10,12)\) equals 6
+for one and 7 for the other. At \(q=1/2\) the first separating
+counts are \((1,1331)\). At \(q=19/21\) the counts \((1,2)\)
+give one rational and one irrational squared answer.
+Learning the entire table with at most two copies took 13 and
+16 adaptive readings in the two runs.
+
+\head{The human idea behind the adaptive proof}
+With two branches \(M(1,s)\) is the upper envelope of at most
+\(e_1e_2+1\) lines. Two already known lines meet at a price.
+Predict the answer near this crossing. If another line intervenes,
+the observed price or its boundary reveals a missing neighbor.
+Even the sign of a boundary index follows from a first moment.
+
+\foot{See \rep{}, pages 9--13 and 25--29 for the obstructions and 20--24 for
+the adaptive proof. This counts scalar queries. Their precision and
+the cost of producing each answer are separate resources.}
+
+\page{Other inverse questions}{09 \quad What is retained?}{Changing access changes the theorem}
+\head{Full labels, expensive subset queries}
+For a split finite flat complete intersection over a discrete
+valuation ring let \(j_i\) be the order of the Jacobian determinant
+at sheet \(i\), and write \(\Delta=\delta(E)\).
+Trace duality and complementary minors give
+\[
+        2\Delta=\sum_i j_i,\qquad
+        \delta(S^c)=\Delta+\delta(S)-\sum_{i\in S}j_i .
+\]
+Thus one member of each nontrivial complementary pair is enough.
+With the \(j_i\) supplied and \(n\ge3\) this takes exactly
+\(2^{n-1}-n-1\) queries in the worst case. The lower examples are
+plane complete intersections. Without that input the problem changes.
+
+\head{BKK before solving}
+Let \(T\) be the number of transverse points of \(n\) tropical
+equations with \(s_i\) terms and \(s\) distinct terms in their union.
+Their edge tensors give the bound
+\[
+                        T\le\min\left\{\binom{s-1}{n},
+                                             \prod_i(s_i-1)\right\}.
+\]
+Each point supplies one independent column. A deformation realizes
+these columns through degree-\(n\) products on a common kernel of
+dimension \(s-n\). In a fine subdivision with integral exponents,
+a cell of lattice volume \(d_Q\) contains the information for
+\(d_Q\) algebraic branches. BKK sums \(d_Q\) while the first
+midpoint limit sums \(\sqrt{d_Q}\). Real lifts also require signs.
+
+\band{\HH{When the labels are hidden}
+A histogram of one subset at a time loses how exceptional sets
+meet. Keeping the ranks of \(k\) overlapping subsets together
+with the sizes of their Venn regions gives a second hierarchy.
+At \(k=1\) it gives the Tutte polynomial. Every step can be strict
+already for rational configurations in the plane.
+The same data describe products of signed reciprocal-system degrees.}
+
+\head{One limitation of a common degree}
+Ordinary length, number of distinct points, real count, positive
+count and image degree answer different questions.
+What unifies them here is the finite algebra and the specified
+observations. No single numerical invariant in these notes recovers
+everything about arbitrary polynomial systems.
+
+\foot{The three entry points are \textit{How many sheets must be
+observed?}, \textit{Counting mixed cells by tensor rank}, and
+\textit{Counting overlapping systems}. The restriction and overlap
+indices measure different things.}
+
+\page{Assessment}{10 \quad Where the work matters}{Which results are worth independent review?}
+\raggedright
+\head{First priority \quad What a third site changes}
+For full lattices the minor orders already occur in
+\href{https://arxiv.org/pdf/2101.00767\#page=6}{El Maazouz's
+Gaussian entropy map, (5)}. The equivalence of the Hilbert function
+and the value semigroup is classical too. See
+\href{https://arxiv.org/pdf/2306.13889\#page=12}{Némethi, Lemma 4.2.1}.
+The new questions concern access and computation. Repeated actions
+recover this function, with a sharp distinction between preselected
+and adaptive queries. In the other direction a single weighted
+principal partition computes the action from the matrix.
+At the midpoint its per-column squared shares take polynomial
+time for dense polynomial matrices and a rational discount.
+
+\head{Second priority \quad A question about singularities}
+\href{https://arxiv.org/pdf/2611.38996\#page=42}{Delgado's open problem}
+asks whether the Poincaré series determines every completely symmetric
+good semigroup. The paper \textit{Poincaré series and branch contacts}
+proposes uniqueness whenever one candidate is a plane-curve semigroup,
+even against arbitrary completely symmetric competitors.
+The general question beyond the normalized tree condition remains open
+in this work. The proof uses the leading tree polynomial and
+prime-power tests. Branch measurements provide a separate geometric
+route to the same contact numbers.
+
+\head{Two independent consequences to scrutinize}
+\lead{Tropical roots.}
+\bh{} treats specially ordered heights on a class of curves.
+The proposed upper bound on page 10 allows arbitrary heights and
+exponents. Its proof is a dimension argument on edge tensors.
+The three-site refinement concerns the lattices over these roots.
+
+\lead{Gaussian covariance.}
+\glink{} ask for polynomial dependence on matrix size at fixed
+model dimension. The proposed proof uses complete quadrics and
+logarithmic Chern classes. It gives \(5{,}289\) at size six and
+dimension seventeen, versus \(5{,}341\) in their table.
+Two exact algorithms share that geometric input.
+Disjoint Newton balls independently prove a lower bound of \(5{,}289\).
+They do not exclude extra roots. The proposed equality needs the
+geometric argument.
+
+\band[stripe]{\HH{How to describe the work publicly}
+The five-point example illustrates established degree formulas.
+The strongest proposed contribution of the hierarchy is an inverse
+theorem with explicit measurement costs. The search for related
+literature supports comparison with specific prior results.
+It cannot establish priority. These drafts have not been peer reviewed.}
+
+\page{Reading route}{11 \quad A short route through the proofs}{Where to start and how to check it}
+\head{Read in three passes}
+\begin{enumerate}
+\item Read pages 1--6 of \hiv{} for the price rule and the inverse.
+Continue at pages 27--29 for the cone and the invisible triple.
+For the direct midpoint proof see pages 33--38. For exact
+computation read \textit{Three sites from one principal partition},
+pages 1--3 and 9--13.
+\item Read pages 1--11 and 18--20 of \bfv{}.
+Then read pages 1, 9, 12--13 and 20--24 of \rep{}.
+Check how an integer copy count changes the charge, how the two
+matchings differ and how a signed wall index is recovered.
+\item For applications, read pages 11--13 of \two{} beside
+pages 2--5 of \textit{Which smaller models have low degree?}
+For the tropical bound, start with pages 2--6 of
+\textit{Counting mixed cells by tensor rank}.
+\end{enumerate}
+
+\head{Try the examples}
+Run these commands in the manuscripts directory after installing
+the Python dependencies listed in \texttt{lab/requirements.txt}.
+\begin{flushleft}
+\ttfamily
+python3 -B lab/five\_points.py\\
+python3 -B lab/repetition\_budget.py\\
+python3 -B lab/adaptive\_branches.py\\
+python3 -B lab/principal\_grid.py
+\end{flushleft}
+The first command uses the stored eliminants. With Singular
+installed, add \texttt{--singular} to recompute them from the
+six systems. The remaining commands test copy budgets, adaptive
+recovery and the exact principal partition algorithm.
+
+\band{\HH{What Lean proves}
+\texttt{ThreeSiteHierarchy.lean} proves the midpoint price formula,
+its inverse and error bounds from explicit tensor rules.
+\texttt{CentralLevel.lean} proves the midpoint formula from
+shifted two-site measurements, including unequal repetitions.
+\texttt{BranchFiltrations.lean} includes the pricing duality,
+integer digit separation, quota selection and the Fourier theorem.
+\texttt{RepetitionBounds.lean} proves selected inequalities and
+discrete reconstruction steps.
+\texttt{FivePointRoots.lean} checks Sturm certificates and their
+meaning as real-root counts.}
+
+\foot{Existence of the placed functional is an external input.
+The all-site arguments, geometric identifications and several
+applications use written proofs. See \texttt{RESEARCH.md} and
+\texttt{lean/README.md} for the precise scope of each result.}
+\end{document}

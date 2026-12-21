@@ -1,0 +1,579 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{How precise must a reading be?}
+\input{style}
+\newcommand{\MA}{\textit{The information in three sites}}
+\newcommand{\MM}{\textit{Three sites beyond field ranks}}
+\newcommand{\Co}{\textit{How many sheets must be observed?}}
+\newcommand{\pol}{\mathcal P}
+\newcommand{\gap}{\Gamma}
+\newcommand{\err}{\varepsilon}
+\newcommand{\SM}{\operatorname{SM}}
+\hypersetup{pdftitle={How precise must a reading be?},
+pdfsubject={A sharp separation theorem for three-site recovery, with noisy and single-restriction decoders}}
+\begin{document}
+\color{ink}
+
+\page{Main results}{Research manuscript \quad / \quad \mydate}{How precise must a reading be?}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}A bound on one-column increments gives a sharp noise tolerance.\par}
+
+The labelled hierarchy measures a set of columns by placing its
+evaluation action at \(0,a,1\). The exact inverse at any scale
+was proved in \MA{}. Here the inputs may instead be rounded.
+All errors refer to the exponential values \(Z\), in absolute units.
+
+\band{\HH{Theorem A \quad Exact separation at order \(k\)}
+Fix \(1\le k\le n\) and an integer \(B\ge1\) bounding the change
+in least minor order when one more independent column is added.
+Put \(q=e^{-s/a}\), where \(0<a<1,\ s>0\), and define
+\[
+       H(x)=k^{1-a}\big((k-1+x)^a-(k-1)^a\big).
+\]
+Among different labelled minor tables through order \(k\), the
+least possible sup distance of the corresponding readings is
+\[
+ \boxed{\quad\gap=\min\{H(q^{B-1})-H(q^B),\ H(q^B)\}.\quad}
+\]
+Two examples attain the competing bounds. Errors strictly below
+\(\gap/2\) at each coordinate therefore permit unique recovery.
+At equality unique recovery can fail.}
+
+\head{A rule independent of the number of columns}
+Take \(q=(B-1)/B\) for \(B\ge2\), and \(q=1/2\) for \(B=1\).
+Then \(\gap\ge a/(eB)\), where \(e=\exp(1)\).
+For \(B=0\) the exact answer is \(H(1)\).
+For split finite intersections the bound \(B\) has a geometric
+meaning, described on page 2.
+
+\head{How much access is needed?}
+A fixed rational discount at the midpoint allows certified interval
+decoding by a finite algorithm. A direct decoder on page 7 can use
+one approximate reading of a single restriction, with a smaller
+tolerance. A single \emph{exact} reading at any rational discount of sufficiently
+large denominator also does this, with no valuation bound at all.
+
+\foot{Pages 3--5 prove Theorem A. Page 6 gives the algorithm.
+Pages 8--9 optimize the scale, including the two exceptional cases.}
+
+\page{The data}{01 \quad A condition on valuations}{Quantifying the hypothesis}
+Let \(O\) be a discrete valuation ring, \(v(\pi)=1\), and let
+\(V\) be an integral matrix with \(n\) ordered columns. On each
+column subset \(S\) of size at most \(k\), let \(\delta(S)\)
+be the least valuation of a full-column minor. It is zero on the
+empty set and infinite on dependent sets.
+The condition in Theorem A is
+\[
+    0\le\delta(A+i)-\delta(A)\le B
+       \qquad(i\notin A,\ A+i\text{ independent},\ |A+i|\le k).
+\]
+It is imposed on both inputs. Larger increments on larger sets
+are irrelevant.
+
+\head{A bound for orders and complete intersections}
+If the columns are independent, these increments increase when
+\(A\) grows, by supermodularity of \(\delta\).
+The largest one on all subsets is the largest Smith order, since
+it equals the determinant order minus the least order of a minor
+of size \(n-1\). For an order \(A\subseteq O^n\) with split
+generic fiber and rows generating \(A\), this is the least \(b\)
+with \(\pi^b O^n\subseteq A\).
+In a finite flat complete intersection with split simple generic
+solutions it equals the largest Jacobian determinant order
+at any sheet. See \Co{}, pages 2--4.
+
+\band{\HH{One practical failure without a bound}
+For a singleton \((\pi^d)\), \(Z=e^{-sd}\).
+With \(s>0\) fixed, no positive absolute tolerance can distinguish
+arbitrarily large orders, even from a zero column. A finite
+selection of positive scales has the same limitation.}
+
+\head{The convention about tensor values}
+The action on \(S\) is \(\sum_{i\in S}V_i\otimes e_i\otimes e_i\),
+with valuation \(sv\) and the collinear rules in \SACref{}.
+It has reading zero on the empty set.
+As with the inverse theorem, one can instead define the numerical
+reading by the priced minor formula. The estimates then require
+no tensor-functional existence result.
+
+\page{The coupling}{02 \quad Proof of Theorem A}{Only the last pivot can change}
+We use the following formula from \MM{}, pages 11--12.
+For each ordering of a column basis of \(V_S\), take the successive
+prefixes \(A_j\). Set \(c_i=q^{\delta(A_j)-\delta(A_{j-1})}\)
+when \(i\) is the \(j\)th pivot, and set \(c_i=0\) off the basis.
+Let \(\pol_S\) be the convex hull of these vectors. Then
+\[
+                      Z(S)=\max_{x\in\pol_S}\sum_{i\in S}x_i^a .
+                                                                    \tag{1}
+\]
+In rank zero the hull consists of the zero vector.
+
+\head{Choose a minimal differing set}
+Take two tables and an inclusion-minimal subset \(S\) where their
+minor orders differ. All proper subsets are independent. Otherwise
+both orders on \(S\) would be infinite.
+Write \(d<d'\) for the two orders on \(S\), allowing \(d'=\infty\).
+List \emph{all} permutations of \(S\) for both hulls,
+using a final zero pivot when \(d'=\infty\).
+The first \(|S|-1\) pivots of each permutation agree.
+
+Use a probability distribution on permutations giving the maximum
+in (1) for \(d'\). Use the very same distribution for \(d\),
+where it gives a lower bound.
+Let \(t_i\) be the probability of placing \(i\) last.
+Its contribution to the coordinate average from other positions
+is some \(b_i\in[0,1-t_i]\). Put
+\[
+        u_i=q^{d-\delta(S-i)},\qquad v_i=q^{d'-\delta(S-i)}
+\]
+with \(q^\infty=0\). We obtain
+\[
+ Z_d-Z_{d'}\ \ge\
+     \sum_i\big((b_i+t_i u_i)^a-(b_i+t_i v_i)^a\big).             \tag{2}
+\]
+
+\band{The constraint is \(\sum_i t_i=1\).
+We may pad by zero probabilities up to \(k\) terms.
+For \(d'<\infty\) we have \(u_i\ge q^{B-1}\), \(v_i\le q u_i\).
+Otherwise \(u_i\ge q^B,\ v_i=0\).
+These are the two alternatives in the answer.}
+
+\page{The lower estimate}{03 \quad Last-place probabilities}{Why the uniform distribution is worst}
+For \(0\le v<u\le1\) put
+\[
+            g(t)=(1-t+tu)^a-(1-t+tv)^a,\qquad 0\le t\le1 .
+\]
+If \(0\le b\le1-t,\ x\ge u,\ 0\le y\le (v/u)x\), then
+\[
+                  (b+tx)^a-(b+ty)^a\ge g(t).                     \tag{3}
+\]
+Indeed increase \(y\) to \((v/u)x\), and increase \(b\) to \(1-t\).
+Both changes can only lower the difference, by monotonicity and
+concavity. For \(r=v/u<1\), the result increases with \(x\).
+For \(0<t<1\) this follows by differentiation from
+\[
+ r(1-t+trx)^{a-1}\le r^a(1-t+tx)^{a-1}
+\]
+when \(r>0\). The case \(r=0\) is immediate, and continuity
+handles endpoints.
+
+\head{A convex function of the probability}
+On the interior,
+\[
+ g''(t)=a(1-a)\left(
+ \frac{(1-v)^2}{(1-t+tv)^{2-a}}-
+ \frac{(1-u)^2}{(1-t+tu)^{2-a}}\right)\ge0 .
+\]
+Convexity extends to the closed interval. Insert (3) into (2),
+with \((u,v)=(q^{B-1},q^B)\) or \((q^B,0)\).
+Jensen gives \(k g(1/k)=H(u)-H(v)\) as a lower bound.
+When \(B=0\) only the second case can occur.
+
+\band{\HH{Dimension-free bound}
+The derivative of \(H\) on \((0,1]\) is at least \(a\). Hence
+\[
+              \gap\ge a\min\{(1-q)q^{B-1},q^B\}.
+\]
+The scale on page 1 gives the stated rule since
+\((1-1/B)^{B-1}\ge e^{-1}\) for \(B\ge2\).
+As \(k\to\infty\), \(H(x)\to ax\), so this last bound is also
+sharp uniformly in \(k\) at each fixed discount.}
+
+\foot{At \(a=1/2\) a purely algebraic supporting-line argument
+proves both (3) and the Jensen step in Lean.}
+
+\page{Sharpness}{04 \quad Extremal matrices}{Two ways to lose a last pivot}
+Take \(k\) distinct rational numbers \(x_1,\ldots,x_k\).
+Over \(\Q[[\pi]]\) take the Vandermonde matrix whose \(i\)th
+column is
+\[
+ \big(1,x_i,\ldots,x_i^{k-2},\,\pi^j x_i^{k-1}\big)^{\mathsf T},
+              \qquad j=0,1,\ldots,B,\infty .
+\]
+The first \(k-1\) entries are absent when \(k=1\) and the last
+row is zero for \(j=\infty\). Every proper subset has order zero.
+The full set has order \(j\), with the dependence convention.
+
+Each permutation gives \(k-1\) unit entries and one entry \(q^j\)
+in the pivot vector. Symmetrizing maximizes (1), by concavity.
+Consequently
+\[
+                  Z_j=k^{1-a}(k-1+q^j)^a .
+\]
+Only this reading varies. For \(n>k\) append a separate identity
+block. A set of size at most \(k\) using an added column omits
+some original column, and its reading is unchanged.
+
+\band{\HH{The two gaps}
+When \(B\ge1\), the pair \(B-1,B\) attains the first gap in the
+formula on page 1. The pair \(B,\infty\) attains the second,
+also for \(B=0\). Both examples work simultaneously at every scale.}
+
+\head{The factor of two}
+If the sup norm of the error is less than \(\gap/2\), the triangle
+inequality excludes a second admissible table. Conversely, the
+coordinatewise midpoint between the two closest examples has
+distance \(\gap/2\) from both.
+This proves the sharp threshold for deterministic absolute errors.
+
+\head{When independence is promised}
+If all sets through order \(k\) are independent and \(B\ge1\),
+only the first gap is needed. The same pair attains it.
+For \(B=0\) the table in this class is already known.
+
+\foot{These are worst cases over integral matrices. Extra geometric
+information can rule out one or both examples. Pages 8--9 treat the
+case in which dependence is allowed.}
+
+\page{Computation}{05 \quad Rational midpoint discount}{A decoder using certified intervals}
+Suppose \(a=1/2\), \(q\in\Q\cap(0,1)\).
+For each observed nonempty \(S\) the input is a rational interval
+\([l_S,h_S]\) enclosing \(Z(S)\). Assume the observed sets are
+closed under taking nonempty subsets. Use the order-\(|S|\)
+gap of Theorem A on each set. Require \(h_S-l_S\) strictly below
+this gap, and assume one admissible matrix realizes the data.
+
+\head{One step of the algorithm}
+Proceed in increasing size, with \(\delta(\varnothing)=0\).
+A dependent proper set forces dependence. Otherwise define
+\[
+ \begin{split}
+ d_{\min}&=\max_{i\ne j\in S}
+     \big\{\delta(S-i)+\delta(S-j)-\delta(S-\{i,j\})\big\},\\
+ d_{\max}&=B+\min_{i\in S}\delta(S-i),
+ \end{split}
+\]
+where \(d_{\min}=0\) on a singleton.
+The finite candidates are all integers between these bounds.
+Append \(\infty\) as a final candidate.
+
+The completion lemma of \MA{}, page 24, realizes each of these
+trials over a residue extension. The upper cutoff imposes the
+increment bound at the new set. Theorem A applied on \(S\)
+shows the readings strictly decrease, with consecutive gaps at
+least the required interval width, in fact strictly larger.
+Bisect to find the first reading at most \(h_S\) and check that
+it lies above or at \(l_S\). This determines the next order.
+
+\band{\HH{Exact comparisons inside an approximate method}
+The finite expressions on pages 22--23 of \MA{} are sums of
+square roots of rationals. Group equal square classes for the zero
+test, then use rational bounds for nonzero signs. The gap threshold
+is tested the same way.
+The search needs \(O(1+\log(1+B))\) calls per set to the forward
+algorithm, which can itself be expensive.}
+
+\foot{The routine \texttt{decode\_boxes} in
+\texttt{lab/stable\_readings.py} implements the search.
+Success under inconsistent inputs is no guarantee of global realizability.}
+
+\page{Individual sets}{06 \quad A small valuation scale}{One rounded reading can suffice}
+Take a restriction with \(m\le k\) columns. This time no smaller
+readings are available. Assume \(B\ge1\) bounds its finite
+increments, replacing a zero bound by one if necessary. Use the
+midpoint and put
+\[
+              \tau=\frac{1}{8kB^2},\qquad q=(1-\tau)^2 .
+\]
+Write \(Z\) for the true reading of this restriction.
+
+\band{\HH{Theorem B \quad Direct decoding}
+Given \(y\) with \(|y-Z|\le\tau/4\), report dependence if
+\(y<m-1/4\). Otherwise report the nearest integer to
+\((m-y)/\tau\). This integer equals the least full-column
+minor order of the restriction.}
+
+\head{Proof}
+Every pivot coordinate in (1) is at most one. In the dependent
+case, the coordinate sum is at most \(m-1\), so Cauchy gives
+\(Z\le\sqrt{m(m-1)}\le m-1/2\).
+
+For an independent set write \(d=\delta(S)\).
+Any single pivot chain with increments \(d_i\) gives
+\[
+     Z\ge\sum_i(1-\tau)^{d_i}\ge m-\tau d\ge m-1/8.
+\]
+For the upper bound take a common price. If \(\alpha_i\) are the
+Smith orders, then \(0\le\alpha_i\le B\) and \(\sum_i\alpha_i=d\).
+Thus
+\[
+ \begin{aligned}
+ Z&\le \sqrt{m\sum_i(1-\tau)^{2\alpha_i}}
+       \le \tfrac12\left(m+\sum_i(1-\tau)^{2\alpha_i}\right)\\
+  &\le m-\tau d+mB^2\tau^2\le m-\tau d+\tau/8 .
+ \end{aligned}
+\]
+The penultimate step uses the second-order Taylor upper bound on
+\([0,\tau]\). Since \(\tau\le1/8\), the two cases stay separated,
+and the rounding error in the second is at most \(3/8\).
+\emptyend
+
+\foot{This direct method tolerates errors of order \(1/(kB^2)\).
+With the smaller sets the uniform guarantee improves to order
+\(1/B\). Theorem B makes no optimality claim for an isolated set.}
+
+\page{Choosing a scale}{07 \quad Minimax separation}{Can several scales do better?}
+Fix \(a,k\), and allow the same absolute error at each observation.
+For a nonempty set \(Q\subset(0,1)\) of discounts use the sup norm
+over all the readings and all \(q\in Q\). Write
+\[
+         F(q)=H(q^{B-1})-H(q^B),\qquad G(q)=H(q^B).
+\]
+For \(B\ge1\) the sharp separation for this experiment is
+\[
+            \min\{\sup_{q\in Q}F(q),\ \sup_{q\in Q}G(q)\}.          \tag{4}
+\]
+Indeed the first differing restriction and its finite or infinite
+case are fixed across scales. The proof on page 4 bounds its
+distance at each scale. The same two examples give equality.
+
+\band{\HH{Theorem C \quad Optimal designs}
+For \(B\ge2\) let \(q_*\) be the unique solution in \((0,1)\) of
+\[
+     q\left(\frac{k-1+q^{B-1}}{k-1+q^B}\right)^{1-a}
+                          =\frac{B-1}{B}.
+\]
+\begin{itemize}
+\item If \(B\ge3\) or \(B=2,\ k=1\), just \(q_*\) achieves the
+all-scale separation \(F(q_*)\).
+\item For \(B=2,\ k>1\), the best single scale is the unique
+crossing \(F=G\) in \((q_*,1/2)\). Using both \(q_*\) and \(1/2\)
+achieves the strictly larger \(F(q_*)\).
+\item For \(B=1\), solve \(H(q)=H(1)/2\) for the best single scale.
+The all-scale separation is \(H(1)\), approached with two discounts
+tending to zero and one.
+\item For \(B=0\) each discount gives \(H(1)\).
+\end{itemize}}
+
+\head{Locating the maximum}
+For \(B\ge2\), put \(l=k-1,\ z=q^{B-1},\ v=q^B\).
+The left side of the equation for \(q_*\) has logarithmic
+derivative with respect to \(\log q\)
+\[
+        1+(1-a)\big((B-1)z/(l+z)-Bv/(l+v)\big)\ \ge\ a.
+\]
+It increases from zero to one. Differentiating \(F\) shows it rises
+up to \(q_*\) and falls thereafter. Thus (4) over all discounts
+is \(F(q_*)\).
+
+\page{Choosing a scale}{08 \quad Proof of Theorem C}{When the two gaps compete}
+It remains to compare the best finite gap with the gap to
+dependence. The function \(G\) increases strictly from zero to
+\(H(1)\). For \(k=1\), \(H(x)=x^a\), so at \(q_*\)
+\[
+            q_*^a=(B-1)/B,\qquad F(q_*)=G(q_*)/(B-1).
+\]
+This proves the claimed answer for \(k=1,\ B\ge2\).
+
+\head{Large increment bounds}
+Now \(l=k-1\ge1\). At the critical point,
+\[
+ \frac{B-1}{B}=q_*\left(\frac{l+z}{l+q_* z}\right)^{1-a}
+    \le q_*\frac{l+z}{l+q_* z}
+ \quad\Longrightarrow\quad q_*\ge\frac{(B-1)l}{Bl+z}.
+\]
+For \(B\ge3\) this is at least \(1/2\). Concavity gives
+\(H(v)\ge q_*H(z)\ge H(z)/2\).
+Thus \(F(q_*)\le G(q_*)\), as needed.
+
+\head{The exception at two}
+For \(B=2\), \(q_*<1/2\). At \(q_*\) the derivative equation
+becomes \(zH'(z)=2vH'(v)\). The ratio
+\[
+    \frac{H(x)}{xH'(x)}
+         =\int_0^1\left(\frac{l+tx}{l+x}\right)^{a-1}\,dt
+\]
+is strictly increasing in \(x>0\) because \(l>0\).
+It follows that \(H(z)>2H(v)\), so \(F(q_*)>G(q_*)\).
+At \(1/2\) the reverse strict inequality holds by strict concavity.
+On this interval \(F\) decreases and \(G\) increases. At the crossing,
+the minimum is maximal and strictly below \(F(q_*)\).
+Also \(G(1/2)>F(1/2)\). To see it suffices for the two-scale design,
+use \(H'(x)\) decreasing to get
+\[
+                F(q_*)\le H(z-v)\le H(1/4)=G(1/2)
+\]
+since \(z-v=q_*(1-q_*)\le1/4\).
+
+For \(B=1\) the two functions sum to \(H(1)\), and \(G\) increases
+from zero to \(H(1)\). This proves the remaining claims.
+\emptyend
+
+\foot{For the midpoint the critical equation and the crossing are
+algebraic. Rational discounts can approximate the optimum as closely
+as desired, retaining exact comparisons in the decoder.}
+
+\page{Exact data}{09 \quad A different limit}{One exact reading, with no order bound}
+Suppose \(a=1/2\) and \(1\le m\le k\) columns are measured.
+The size \(m\) is given, but no proper restrictions or bounds
+on the valuations are given.
+
+\band{\HH{Theorem D \quad One-set exact inverse}
+The single reading determines whether these columns are independent
+and, if they are, their least full-column minor order \(\delta\),
+provided either
+\begin{itemize}
+\item \(q\in(0,1)\) is transcendental, or
+\item \(q\in(0,1)\) is rational with reduced denominator exceeding
+\(C_k=(1+2k)^{4^k}\).
+\end{itemize}
+In the second case an exact radical input admits a terminating
+decoder. This very conservative bound is independent of the rows,
+the valuation orders, and the residue field.}
+
+\head{Continue a formula to one}
+By the finite formula in \MA{}, page 22, a reading is \(f(q)\) for
+a function
+\[
+ f(X)=\sum_C\sqrt{\Big(\sum_{i\in C}X^{h_i}\Big)
+                                   \Big(\sum_{j\in P_C}X^{d_j-h_j}\Big)} .
+\]
+Here the disjoint parts \(C\) cover the nonzero columns,
+\(P_C\subseteq C\) consists of pivots in a fixed basis chain,
+and \(d_j\) is its order increment at pivot \(j\). The heights \(h_i\)
+are integers. Continue this expression on \(X>0\) with positive
+square roots, even across changes of the optimal price.
+
+If the rank is \(r<m\), then \(f(1)=\sum_C\sqrt{|C||P_C|}
+\le\sqrt{mr}<m\). In full rank every column is a pivot and
+\[
+               f(1)=m,\qquad
+        2f'(1)=\sum_C\left(\sum_{i\in C} h_i+
+                    \sum_{j\in C}(d_j-h_j)\right)=\delta .
+\]
+The heights cancel. It remains to show equality at the one specified
+argument forces equality of the continued expressions.
+
+\foot{Keeping the chosen formula is essential to the argument.
+The actual optimal formula as a function of the discount may be
+piecewise algebraic.}
+
+\page{Exact data}{10 \quad Proof of Theorem D}{An arithmetic bound for radical identities}
+Take two expressions of the displayed form with at most \(k\)
+columns each. List all their radicands as \(R_1,\ldots,R_s\),
+where \(s\le2k\). These are Laurent polynomials with nonnegative
+integer coefficients. Write \(w_i=\sqrt{R_i(1)}\).
+By Cauchy, \(\sum_i w_i\le2k\).
+Form
+\[
+        P(X,T)=\prod_{\epsilon\in\{\pm1\}^s}
+                \left(T-\sum_{i=1}^s\epsilon_i\sqrt{R_i(X)}\right).
+\]
+Independent sign changes on formal variables permute the factors,
+so only even powers survive. Thus \(P\in\Z[X,X^{-1},T]\).
+Before substituting the radicands, weight a formal square root by
+\(w_i\) in the sum of absolute coefficients, and \(T\) by one.
+Submultiplicativity bounds this sum by
+\[
+                (1+\textstyle\sum_i w_i)^{2^s}\le C_k .
+\]
+Substitution cannot increase the bound since \(R_i\) has coefficient
+sum \(w_i^2\).
+
+\head{Avoiding accidental zeros}
+Write \(P=T^b P_0\), where \(P_0(X,0)\ne0\) as a Laurent polynomial.
+Exactly \(b\) of the signed sums vanish identically, by working in
+the integral domain of real analytic functions on \(X>0\).
+At the proposed \(q\), \(P_0(q,0)\ne0\). For rational \(q\) clear
+negative powers and use the rational root theorem on a polynomial
+whose leading coefficient has magnitude at most \(C_k\).
+Thus every signed sum vanishing at \(q\) vanishes identically.
+Apply this to the difference of the two expressions.
+\emptyend
+
+\band{\HH{A terminating search for rational \(q\)}
+Enumerate all disjoint parts on at most \(m\) labels, pivot subsets,
+and nonnegative integer heights and increments by increasing
+maximum entry. Include the empty expression. Test equality exactly.
+The actual expression occurs. Every match has the same continuation,
+even if it fails the price tests, so page 10 gives the answer.}
+
+\foot{The zero multiplicity argument allows identities among radicals
+already present for formal \(X\). Using only the constant coefficient
+of the product could lose all information.}
+
+\page{A sharp special case}{11 \quad A lower bound on exceptional scales}{When a rational discount fails}
+Take diagonal matrices with entries \(\pi^{d_i}\),
+\(d_i\in\Z_{\ge0}\). Their value is \(\sum_i q^{d_i/2}\).
+For rational \(q\) put \(x=\sqrt q\), and choose \(h=1\) when
+\(x\) is rational and \(h=2\) otherwise. Write
+\(x^h=u/v\) in lowest terms.
+
+\band{\HH{Proposition E \quad The exact diagonal cutoff}
+For fixed size \(m\), this value determines the exponent multiset
+if and only if \(m<u+v\). The very same cutoff holds for determining
+just the determinant order.}
+
+\head{A collision}
+Compare \(u\) copies of \(0\) and \(v\) copies of \(2h\) with
+\(u+v\) copies of \(h\). The discrepancy polynomial is
+\((X^h-1)(v X^h-u)\), zero at \(x\), with derivative
+\(h(v-u)>0\) at one. Pad both lists identically for larger sizes.
+In particular at \(q=1/4\), the triples \((0,2,2)\) and \((1,1,1)\)
+both give \(3/2\).
+
+\head{Why smaller collisions cannot occur}
+Take the difference of the two exponent polynomials, and write
+it as \(\sum_{j<h}X^j P_j(X^h)\). Each \(P_j(u/v)=0\) since
+\(1,x,\ldots,x^{h-1}\) are rationally independent.
+By Gauss's lemma \(P_j=(vX-u)U_j\) with integral \(U_j\).
+Equal sizes imply \(\sum_j U_j(1)=0\).
+
+If the difference is nonzero, the coefficients of the \(U_j\)
+include both signs. In some \(U_i\) take the first positive
+coefficient. At that index \(P_i\) has coefficient at most \(-u\).
+In some \(U_j\) take the last negative coefficient. One index
+later \(P_j\) has coefficient at most \(-v\). If these positions
+coincide, the same coefficient is at most \(-u-v\).
+Thus the negative mass is at least \(u+v\), proving \(m\ge u+v\).
+\emptyend
+
+\foot{For any finite list of rational discounts, multiply
+\(X-1\) by one factor \(v X^h-u\) for each. Its derivative at one
+is nonzero. The positive and negative parts give two equal-size lists
+defeating all these discounts simultaneously, at a larger size.}
+
+\page{Checks}{12 \quad Reproduction}{An example with certified errors}
+Let \(k=3,\ B=4,\ a=1/2,\ q=3/4\).
+For the extremal Vandermonde examples on page 5 the distances
+from the last independent reading are
+\[
+ \begin{array}{ll}
+ j=3 & \sqrt{465/64}-\sqrt{1779/256},\\[2pt]
+ j=\infty & \sqrt{1779/256}-\sqrt{6}.
+ \end{array}
+\]
+The first gap is smaller. A convenient rational lower bound
+is \(27/512\). Hence each interval of width at most \(1/20\)
+is sufficiently narrow for the decoder.
+
+\head{Reproduce the experiment}
+Run \texttt{python lab/stable\_readings.py} from the manuscript
+directory. The script computes actual minor orders of 24 matrices,
+including rectangular and rank-deficient inputs. On 210 readings
+it compares the exact and interval inverses, including truncated
+tables. At the smaller valuation scale of Theorem B it also tests
+the isolated decoder near both ends of the allowed error interval.
+It checks 100 sharp distances on the extremal examples.
+
+\head{What the Lean files prove}
+The standalone file \texttt{StableReadings.lean} combines three
+modules in the project. In the namespace
+\texttt{DegreeInvariants.Noise},
+\begin{itemize}
+\item \texttt{transport} proves the single-coordinate inequality (3)
+at \(a=1/2\).
+\item \texttt{at\_mean} proves the lower bound by the uniform
+last-place probabilities.
+\item \texttt{Coupling.sharp} and \texttt{two\_cases} give the exact
+lower bound and its dimension-free consequence under the coupled
+pivot hypotheses of page 3. The last theorem uses the Lean
+parameter \(B\) for the paper's \(B-1\).
+\end{itemize}
+The passage from matrices to that coupling, the general \(a\)
+argument, sharpness, and Theorems B--D and Proposition E are
+proved here in ordinary mathematics.
+
+\foot{The bridge to the valuation of a Jacobian determinant is
+developed in \Co{}. The finite price formula and its conventions
+are in \MA{} and \MM{}.}
+\end{document}

@@ -1,0 +1,773 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{Polar degrees and matroid determinants}
+\input{style}
+\usepackage{tikz}
+\newcommand{\muabs}{\mu^+}
+
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\pP}{\mathcal P}
+\newcommand{\bkws}{\href{https://arxiv.org/pdf/2609.34382\#page=22}{Briand, Kayser and Weigert, Conjectures 4.3 and 4.5}}
+\newcommand{\bkwsq}{\href{https://arxiv.org/pdf/2609.34382\#page=22}{\textit{Splitting the Matroid Determinant}}}
+\newcommand{\bkwp}{\href{https://arxiv.org/pdf/2606.26281\#page=35}{\textit{Polar Degrees of Matroids}, Remark 4.13}}
+\newcommand{\bkwth}{\href{https://arxiv.org/pdf/2609.34382\#page=2}{Briand, Kayser and Weigert, Theorem 1.1}}
+\newcommand{\bkwpt}{\href{https://arxiv.org/pdf/2606.26281\#page=32}{Briand, Kayser and Weigert, Theorem 4.9}}
+\newcommand{\KV}{\href{https://arxiv.org/pdf/1610.04584\#page=9}{Kummer and Vinzant, Corollary 3.7 in the preprint}}
+\newcommand{\BV}{\href{https://www.sciencedirect.com/science/article/pii/S0001870896915303}{Brylawski and Varchenko}}
+\newcommand{\BVt}{\href{https://link.springer.com/content/pdf/10.1007/s00026-026-00807-z.pdf\#page=8}{Hochst\"attler and Keip, Theorem 2.2}}
+\newcommand{\PS}{\href{https://arxiv.org/pdf/math/0410069\#page=3}{Proudfoot and Speyer, Lemma 2}}
+\newcommand{\dgk}{\href{https://arxiv.org/abs/1807.03295}{Dey, G\"orlach and Kaihnsa}}
+\newcommand{\eqsc}{\doteq}
+\hypersetup{pdftitle={Polar degrees and matroid determinants},
+pdfsubject={Positive powers, the reciprocal exponent and a two-step chain invariant}}
+\begin{document}
+\color{ink}
+
+\page{The conclusions}{Research manuscript \quad / \quad \mydate}{Polar degrees and matroid determinants}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}Positive powers see the components.\\
+The reciprocal determinant sees their flats.\par}
+
+Let \(L\subset\PP^{N-1}\) be a linear space of dimension \(r-1\)
+with loopless matroid \(M\). Write \(X_m=L^m\) for its coordinatewise
+\(m\)-th power. We study the two remaining cases in \bkwsq{} and
+the positive powers asked about in \bkwp{}.
+
+\band{\HH{Theorem A \quad All positive polar degrees}
+If \(M\) is connected and \(1\le r<N\), then for \(m\ge1\),
+\[
+   \boxed{\displaystyle
+    \mu_j(X_m)=\binom rj (m-1)^j m^{r-1-j},\qquad 0\le j<r .}
+\]
+Here \(\mu_0\) is the degree. For \(k\ge1\) the generalized matroid
+determinant \(E_{L,k}\) is the irreducible equation of the dual of
+\(X_{k+1}\), up to scale. Both degrees are \(rk^{r-1}\).}
+
+\head{Theorem B \quad Exponent minus one}
+For any loopless \(M\),
+\[
+   \boxed{\displaystyle
+    E_{L,-1}(z)\ \eqsc\
+    \prod_{F\ {\rm connected\ flat}}
+       \left(\sum_{i\in F}z_i\right)^{\beta(M|F)\,\muabs(M/F)}.}
+\]
+Here \(\beta\) is Crapo's beta invariant and \(\muabs\) is the
+absolute M\"obius number. This is the classical flag determinant of
+\BV{} after identifying its matrix. We also give a geometric argument
+that counts all points over a generic point of each factor.
+
+\head{Theorem C \quad Two observations suffice}
+The total exponent for each size \(|F|\) is determined by the
+rank counts of nested pairs. Ordinary Tutte data are insufficient.
+The same distinction persists for all negative powers after a
+known scaling. Seven rational points give an explicit example.
+
+\foot{Theorem A applies to the ambient space in Definition 2.6 of the
+source. Page 2 specifies the convention at a point. Theorems A and B
+answer \bkws{}, in reverse numerical order. We separate the
+classical inputs from the arguments given here.}
+
+\page{Definitions}{01 \quad The conventions}{From the matrix to a determinant}
+Work over an algebraically closed field of characteristic zero.
+Let \(A\) be a full-row-rank \(r\times N\) matrix, \(r\ge1\), with
+nonzero columns. Write \(\ell_i(v)=(A^{\mathsf T}v)_i\) on \(V=K^r\).
+Let \(L=\PP(\mathrm{row}(A))\), \(E=\{1,\ldots,N\}\) and
+\(r(F)=\dim\langle\ell_i:i\in F\rangle\).
+For an integer \(m\ne0\) take the image closure
+\[
+    X_m=\overline{\{[\ell_1(v)^m:\cdots:\ell_N(v)^m]:
+                              \text{all }\ell_i(v)\ne0\}} .
+\]
+When \(m>0\) the map is defined everywhere.
+It is finite since the ambient coordinatewise power map is finite.
+
+\band{\HH{The resultant}
+For an irreducible projective \(X\subseteq\PP^{N-1}\) of dimension
+\(r-1\), \(\res_X(U)\) denotes the irreducible polynomial on \(r\times N\)
+matrices vanishing when \(X\) contains a point \([x]\) with \(Ux=0\).
+Equivalently it is the Chow form in maximal minors.
+It has degree \(\deg X\) in each row. Put
+\[
+                      E_{L,m}(z)=\res_{X_m}(A\diag(z)).
+\]
+The symbol \(\eqsc\) means equality up to a nonzero scalar.}
+
+This is the convention of
+\href{https://arxiv.org/pdf/2609.34382\#page=6}{Briand, Kayser and Weigert, Definition 2.7 and Remark 2.8}.
+We use \(L\subseteq\PP^{N-1}\) also in Conjecture 4.5, in accordance
+with its preceding definitions. Its displayed ambient \(\PP^d\)
+would otherwise coincide with a space of dimension \(d\).
+
+\head{Polar indexing}
+For \(r<N\) let \(\cN_X\) be the closure of the incidence of smooth
+points and tangent hyperplanes. With \(H,U\) the two hyperplane
+classes on point and dual space, set
+\[
+          \mu_j(X)=\int_{\cN_X} H^{r-1-j}U^{N-r-1+j}.
+\]
+The dimension of this conormal variety is \(N-2\).
+For \(r=N=1\), the resultant is the one entry, with determinant
+\(z_1\) up to scale. There is no projective dual hypersurface in
+\(\PP^0\). That degenerate convention is kept separate.
+
+\foot{The polar index \(j\) used here is the index of \bkwp{}.
+The power parameter \(m\) can be negative, while \(k\) below is
+always positive.}
+
+\page{Positive powers}{02 \quad Proof of Theorem A}{The open conormal incidence}
+Assume \(M\) is connected and \(r<N\). Equivalently
+\[
+               r(F)+r(E\setminus F)>r
+               \quad(\varnothing\ne F\subsetneq E).
+\]
+Let \(f_m:\PP(V)\to X_m\) be the coordinatewise power parametrization.
+
+\head{Generic degree one}
+On the torus two points of \(L\) with the same image differ by a
+diagonal matrix of \(m\)-th roots of unity, up to a common scalar.
+There are finitely many such projective matrices.
+For each that does not stabilize \(L\), the points of \(L\)
+carried back to \(L\) form a proper linear subspace.
+
+If a diagonal matrix stabilizes \(L\), the induced linear map on the
+coordinate forms scales each \(\ell_i\) by its respective entry.
+In a minimal linear dependency all coefficients are nonzero and the
+dependency is unique up to scale. Thus the entries are equal along each
+circuit, and hence constant on the connected matroid. It follows that
+\(f_m\) is generically one-to-one. In characteristic zero it is
+birational onto its image. In particular \(\deg X_m=m^{r-1}\).
+Compare the coordinate-power analysis of \dgk{}.
+
+\band{\HH{A projective complete intersection to be checked}
+On \(\PP(V)\times\PP^{N-1,*}\) take the \(r\) scalar equations
+\[
+             \sum_{i=1}^N z_i\ell_i(v)^{m-1}\ell_i=0\quad\text{in }V^* .
+                                                                  \tag{1}
+\]
+They have bidegrees \((m-1,1)\). Over all \(v\) with nonzero
+coordinates they have rank \(r\) in \(z\), so they give a smooth
+irreducible projective bundle there, of dimension \(N-2\).}
+
+On a dense open subset the parametrization is an isomorphism onto
+a smooth open of \(X_m\). The differential of its homogeneous lift
+has components \(m\ell_i(v)^{m-1}\ell_i\).
+Consequently (1) describes the tangent hyperplanes, including the
+condition of containing the point by Euler's identity.
+The image of the open incidence is dense in the conormal variety.
+
+\foot{The openness assertion alone would not justify multiplying
+divisor classes. The issue is whether (1) has additional components
+outside this open set.}
+
+\page{Positive powers}{03 \quad Proof of Theorem A}{Connectedness removes every boundary component}
+Fix \(m\ge2\) and the exact vanishing set
+\(F=\{i:\ell_i(v)=0\}\), nonempty and proper.
+The parameter stratum has dimension at most \(r-1-r(F)\).
+The rank of (1) as a system in \(z\) is \(r(E\setminus F)\).
+Thus its incidence has dimension at most
+\[
+   r-1-r(F)+N-1-r(E\setminus F)
+    =N-2-\big(r(F)+r(E\setminus F)-r\big)<N-2.
+\]
+There are only finitely many strata. For \(m=1\) the equations have
+rank \(r\) everywhere.
+
+\band{\HH{The cycle class}
+Every component of the zero scheme of \(r\) equations in this smooth
+ambient variety has dimension at least \(N-2\).
+Thus the open projective bundle has exactly one closure component
+and there are no others. The intersection is proper and its generic
+multiplicity is one. With \(h\) the hyperplane class on \(\PP(V)\),
+its fundamental class is
+\[
+                            ((m-1)h+U)^r .
+\]
+The map \(f_m\times\mathrm{id}\) takes this cycle birationally to
+\(\cN_{X_m}\), and the first hyperplane class pulls back to \(mh\).}
+
+\head{Compute the polar degrees}
+The projection formula now gives
+\[
+ \begin{aligned}
+ \mu_j(X_m)
+   &= [h^{r-1} U^{N-1}]\, (mh)^{r-1-j} U^{N-r-1+j}
+                                               ((m-1)h+U)^r\\
+   &= \binom rj (m-1)^j m^{r-1-j}.
+ \end{aligned}
+\]
+Here brackets mean coefficient extraction. The last coefficient is
+\(r(m-1)^{r-1}\), positive for \(m\ge2\). The dual is therefore
+a hypersurface. In characteristic zero biduality identifies the
+general fiber over a smooth point of the dual with its unique
+tangent point in the original space. The coefficient is consequently
+the degree of the dual itself.
+
+\foot{For \(m=1\) use \(0^0=1\). The result gives the ordinary linear
+space. For \(m\ge2\) the singularities of the power image have
+already been accounted for by the conormal calculation.}
+
+\page{Positive powers}{04 \quad The resultant}{The whole determinant is one discriminant}
+Let \(m=k+1\), \(k\ge1\). A generic tangent hyperplane to
+\(X_{k+1}\) satisfies (1). Thus
+\[
+       A\diag(z)\big(\ell_i(v)^k\big)_{i\in E}=0 .
+\]
+The vector on the left before multiplication by the matrix represents
+a point of \(X_k\). Hence the irreducible equation of
+\(X_{k+1}^{\vee}\) divides \(E_{L,k}\).
+
+\band{\HH{There is no extra factor}
+The determinant is not identically zero.
+Take \(z_i=1\) on a column basis and \(0\) elsewhere.
+Then a point in the kernel would have \(\ell_i(v)=0\) on the basis,
+impossible in projective space.
+By the multidegree of the resultant,
+\[
+       \deg E_{L,k}=r\deg X_k=rk^{r-1}
+                               =\deg X_{k+1}^{\vee}.
+\]
+This proves \(E_{L,k}\eqsc\Delta(X_{k+1})\), where \(\Delta\)
+is the irreducible dual equation. \emptyend}
+
+This proves the positive-power part of \bkws{}.
+For \(k=1\) their Example 4.6 gives the argument using the basis
+generating polynomial
+\(\det(A\diag(z)A^{\mathsf T})\).
+The proof above handles all \(k\) by the same incidence computation.
+
+\head{A consequence for distance degree}
+For \(m\ge1\), summing the polar degrees gives
+\[
+     \operatorname{EDdeg}_{\rm gen}(X_m)
+        =\frac{(2m-1)^r-(m-1)^r}{m}.
+\]
+Indeed, in the expansion of \((m+(m-1))^r\) remove the term of
+index \(r\) and divide by \(m\).
+This is the Euclidean distance degree of the affine cone with a
+generic quadratic form. We use the polar-degree identity of
+\href{https://arxiv.org/abs/1309.0049}{Draisma, Horobe\c{t}, Ottaviani,
+Sturmfels and Thomas}. A fixed nongeneric form can lower the count.
+
+\foot{For \(r=2\) these are rational curves of degree \(m\) and
+class \(2(m-1)\). For \(r=3\), \(m=2\), the polar sequence is
+\(4,6,3\) and the generic distance degree is \(13\).}
+
+\page{Positive powers}{05 \quad Disconnected models}{The component formula}
+Write the matroid as a direct sum of \(c\) connected components
+with ranks \(r_i\) and ground sizes \(N_i\).
+The row space splits in the corresponding disjoint coordinate
+subspaces, so \(X_m\) is the projective join of their power images
+\(Y_i\). Every nonzero scalar admits an \(m\)-th root.
+For \(r<N\) put \(\pP_X(t)=\sum_j\mu_j(X)t^j\).
+
+\band{\HH{Corollary \quad Multiply the component polynomials}
+\[
+     \pP_{X_m}(t)=
+       \prod_{i=1}^c
+         \sum_{j=0}^{r_i-1}
+             \binom{r_i}{j}(m-1)^j m^{r_i-1-j}t^j.
+\]
+Thus the full sequence for positive powers depends only on the
+component ranks. A singleton coloop contributes the factor one.}
+
+\lead{Proof.}
+First omit the singleton coloops. On a dense open set the tangent
+space of the product of affine cones is the direct sum of the tangent
+spaces. Over \(\prod_i\cN_{Y_i}\) let \(S_i,T_i\) be the two
+tautological lines from the \(i\)-th point and hyperplane factors.
+Use the convention that projective bundles parametrize lines.
+Then
+\[
+        \PP(\oplus S_i)\ \times_{\prod\cN_{Y_i}}\ \PP(\oplus T_i)
+\]
+maps birationally to the conormal variety of the join. On the open
+set where all blocks are nonzero, the individual points and
+covectors are recovered by block projection. Its two tautological
+hyperplane classes are the pullbacks of \(H,U\).
+
+For \(H_i=-c_1(S_i)\), pushforward of the first hyperplane class
+to power \(c-1+a\) gives \(\sum_{\sum a_i=a}\prod H_i^{a_i}\),
+by the projective bundle formula. The other factor gives the same
+expression in \(U_i\). Only the terms of correct dimension on
+every conormal factor survive. This gives the product asserted above.
+Adding a linear vertex of vector dimension \(q\) replaces the first
+tautological line on the join by its sum with \(q\) trivial lines.
+The dual covector vanishes on the vertex. Pushing the first power
+down lowers it by \(q\) and leaves the same polynomial.
+
+\foot{The degree is \(m^{r-c}\), in agreement with the known degree of
+a coordinate power. For \(m\ge2\) the dual defect is \(c-1\).
+If all components are coloops, the image is the entire ambient space
+and its conormal in that space is empty.}
+
+\page{Positive powers}{06 \quad Components and determinants}{How the factors combine}
+Let \(E_i\) be the ground sets of the components, \(L_i\) their
+linear spaces, and let \(z_i\) denote the corresponding variable
+blocks. For each \(k\ge1\) we obtain
+\[
+         \boxed{\displaystyle
+        E_{L,k}(z)\ \eqsc\
+          \prod_{i=1}^c E_{L_i,k}(z_i)^{
+                          k^{\,r-c-r_i+1}}.}
+\]
+For a singleton coloop, \(E_{L_i,k}\) is its coordinate.
+
+\head{Support}
+Choose a basis of the row space adapted to the direct sum.
+Then \(A\diag(z)\) is block diagonal. A point in the join is in
+its kernel exactly when all its nonzero blocks satisfy the separate
+kernel conditions. The join contains each component, so a kernel
+point exists if and only if at least one component has such a point.
+Since the ground sets are disjoint and the component factors
+irreducible, these are exactly the factors.
+
+\head{Multiplicity}
+Every row from block \(i\) contributes degree \(\deg X_k=k^{r-c}\)
+in its variable block. Thus the total multidegree in \(z_i\) is
+\(r_i k^{r-c}\). The determinant is nonzero by the basis test on
+page 5. Each occurrence of the factor \(E_{L_i,k}\) contributes
+\(r_i k^{r_i-1}\). Division proves the formula.
+
+\band{\HH{Example}
+Take a rank-two connected component on three points and a singleton
+coloop. For \(k=3\), the positive determinant is a degree-six factor
+times the cube of the coloop variable. The image \(X_4\) is a cone
+over a rational quartic. Its polar polynomial is \(4+6t\).
+In contrast a connected rank-three configuration would have
+\(16+36t+27t^2\) for the same power.}
+
+\head{What the components do not decide}
+The component ranks determine these positive polar degrees.
+The coefficients of the actual dual equations still depend on the
+realization. For negative powers, even the polar degrees involve
+the characteristic polynomial, as proved in \bkwpt{}.
+
+\foot{The determinant factorization in the connected case concerns
+the dual hypersurface itself. For a disconnected matroid the dual may
+have higher codimension. The factors in the display refer to the
+separate component spaces.}
+
+\page{Exponent minus one}{07 \quad The first argument}{A basis indexed by flags}
+Write
+\[
+ \chi_M(t)=\sum_{S\subseteq E}(-1)^{|S|}t^{r-r(S)},\quad
+ \muabs(M)=(-1)^r\chi_M(0),\qquad
+ \beta(M)=(-1)^{r-1}\chi'_M(1)
+\]
+for \(r\ge1\), with \(\beta(\varnothing)=0,\ \muabs(\varnothing)=1\).
+The last invariant is positive precisely for nonempty connected
+loopless matroids. For a flat \(F\), \(\muabs(M/F)\) is the
+absolute M\"obius number of the interval from \(F\) to \(E\).
+
+Fix a linear order on \(E\). Remove the largest element from each
+circuit to obtain a broken circuit. An NBC basis is a basis containing
+no broken circuit. There are \(\muabs(M)\) such bases.
+Indeed in the alternating sum over spanning subsets for \(\muabs\),
+group by the greedily selected basis in increasing order.
+An unselected element dependent on the earlier basis elements has
+optional membership, so those terms cancel. Exactly NBC bases survive.
+
+\head{The flag vectors}
+Use the standard exterior coordinates on \(\bigwedge^r K^E\).
+Let \(\cB\) denote the set of bases and define
+\[
+ \mathcal H=\{w:\ w_J=0\text{ if }J\notin\cB,\quad \one\wedge w=0\}.
+\]
+For an NBC basis \(B=(b_1<\cdots<b_r)\), let \(D_i\) be the successive
+differences of \(\cl(b_1,\ldots,b_i)\), starting at \(\varnothing\).
+Set \(h_B=\one_{D_1}\wedge\cdots\wedge\one_{D_r}\).
+Its nonzero coordinates are signed transversals of the successive
+layers. Every transversal is independent by the flag property.
+Also \(\one=\sum_i\one_{D_i}\), so \(h_B\in\mathcal H\).
+
+\band{\HH{Lemma 1 \quad The \(h_B\) form a basis of \(\mathcal H\)}
+Each \(b_i\) is the largest element in \(D_i\), since any larger
+element there would give a broken circuit in \(B\). Hence \(B\)
+is the largest transversal and the rows are independent.
+For a non-NBC basis \(J\), choose \(e\notin J\) largest in its
+fundamental circuit. The \(J+e\) coordinate of \(\one\wedge w=0\)
+expresses \(w_J\) in terms of larger basis coordinates.
+Thus restriction to NBC coordinates is injective.}
+
+\foot{We may compare equal-size subsets by the largest element of their
+symmetric difference. Reversing the initial order changes the convention
+for broken circuits but leaves all factor exponents unchanged.}
+
+\page{Exponent minus one}{08 \quad From the Chow form to the flag form}{The determinant is a Gram determinant}
+Let \(H\) have the vectors \(h_B\) as rows, retaining only the
+basis columns \(J\in\cB\). For an \(r\times N\) matrix \(U\) set
+\[
+            R(U)=\det\left(
+            H\diag\left(\frac{\det U_J}{\det A_J}\right)_{J\in\cB}
+            H^{\mathsf T}\right).
+\]
+This is the reciprocal-space construction of \KV{} in flag
+coordinates. We give the verification over the field of page 2.
+
+\head{The correct degree and a nonzero value}
+The matrix has size \(\muabs(M)\), equal to the degree of \(X_{-1}\)
+by \PS{}. Every diagonal entry inside the formula is homogeneous
+of degree one in each row of \(U\). At \(U=A\), the matrix is
+\(HH^{\mathsf T}\). Its determinant is a positive integer over
+the reals by row independence, hence nonzero in characteristic zero.
+
+\band{\HH{Why the kernel condition forces vanishing}
+Suppose \(Ux=0\) at a torus point \([x]\in X_{-1}\).
+Take the Pl\"ucker vector of the row space of \(A\diag(x)\),
+\[
+                   w_J=\det A_J\prod_{i\in J}x_i .
+\]
+The row space contains \(\one\), since \((1/x_i)\) is in the row
+space of \(A\). Thus \(0\ne w\in\mathcal H\), so \(w=H^{\mathsf T}c\)
+for some \(c\ne0\) on the basis coordinates. After multiplying by the
+diagonal matrix and \(H\), the row indexed by \(B\) becomes
+\[
+   \sum_{J\in\cB}h_B(J)\det U_J\prod_{i\in J}x_i
+        =\det\left[\sum_{i\in D_j}x_i U_i\right]_{j=1}^r=0.
+\]
+Here \(U_i\) means a column. The identity is Cauchy--Binet.
+The columns inside the last determinant sum to \(Ux=0\).}
+
+The full incidence of \(([x],U)\) with \(Ux=0\) is a vector bundle
+over \(X_{-1}\). Its torus part is dense. Thus the irreducible
+resultant divides \(R(U)\). The degrees agree, proving equality
+up to scale.
+
+\foot{The concrete rows of \(H\) make the link with flag weights
+visible and avoid a choice of Pl\"ucker coordinates on a quotient
+Grassmannian when the specialized matrix loses rank.}
+
+\page{Exponent minus one}{09 \quad The classical factorization}{Substitution gives the flag matrix}
+Set \(U=A\diag(z)\). Every ratio in the preceding calculation
+reduces to a single monomial \(z_J=\prod_{i\in J}z_i\). Consequently
+\[
+               E_{L,-1}(z)\ \eqsc\
+                           \det(H\diag(z_J)H^{\mathsf T}).
+\]
+For two flags the corresponding entry is the signed sum of the
+weights of their common transversal bases. The signs compare the
+two orderings of the same basis. This is precisely the weighted
+flag form, in the NBC flag basis. Independent sign choices of rows
+do not change its determinant.
+
+\band{\HH{The known determinant formula}
+The flag determinant of \BV{} is the product over nonempty flats \(F\)
+of the linear weights \(z(F)=\sum_{i\in F}z_i\) raised to the powers
+\[
+                   \beta(M|F)\,|\mu(F,E)|
+                    =\beta(M|F)\,\muabs(M/F).
+\]
+For the flag-matrix statement see also \BVt{}.
+This gives Theorem B immediately.}
+
+If the flag matrix is stated for simple matroids, group each parallel
+class into one atom of weight equal to its sum. Every transversal
+chooses at most one element from each class. Summing over these choices
+gives exactly the simplified matrix, with the same signed products
+of orientations. The lattice of flats and all the required M\"obius
+and beta values are unchanged.
+
+\head{A two-by-two instance}
+For the three forms \(a,b,a+b\) there are two NBC flags.
+Use the order \(3<2<1\). With standard exterior columns
+\(12,13,23\) the flags beginning at \(3,2\) give
+\[
+        H=\begin{pmatrix}0&-1&-1\\-1&0&1\end{pmatrix},\qquad
+        H\diag(z_J)H^{\mathsf T}=
+        \begin{pmatrix}
+          z_1z_3+z_2z_3&-z_2z_3\\
+          -z_2z_3&z_1z_2+z_2z_3
+        \end{pmatrix}.
+\]
+Its determinant is \(z_1z_2z_3(z_1+z_2+z_3)\).
+
+\foot{The exponents on page 1 are therefore already present in the
+1997 determinant formula. The result for the specified Chow
+specialization can be read as an identification of the two matrices.
+We make no claim of a new flag determinant formula.}
+
+\page{A second argument}{10 \quad Geometry of the factors}{Count the whole fiber over a factor}
+The following proof of Theorem B does not use the flag determinant.
+It explains the two integer factors of the exponent separately.
+We may work over \(\C\) by embedding a field of definition finitely
+generated over \(\Q\) in \(\C\). Polynomial identities up to scale
+descend, for example by comparing normalized coefficients.
+
+\head{Support strata}
+A point \([x]\in X_{-1}\) with support \(G\) can occur only for
+a flat \(G\). Indeed in an affine lift approaching \(x\), the original
+coordinates \(1/x_i\) on \(G\) stay bounded. Every form in their
+span stays bounded too. All other reciprocal coordinates tending
+to zero require unbounded original coordinates.
+Conversely, for a flat \(G\), prescribe a point on the torus of the
+reciprocal restriction to \(G\), lift its inverse to \(V\), and add a
+large multiple of a general vector in the common kernel on \(G\).
+This realizes the point with the other coordinates zero.
+
+\head{The critical equations}
+Fix a connected flat \(F\ne\varnothing\). Choose generic \(z\) with
+\(z(F)=0\), avoiding every other nonempty subset-sum hyperplane.
+If \(A\diag(z)x=0\), pairing with a lift of the inverse coordinates
+on the support \(G\) gives \(z(G)=0\). Thus \(G=F\).
+On the projective arrangement complement of \(L|F\) the condition
+is precisely
+\[
+                       \sum_{i\in F} z_i\,d\ell_i/\ell_i=0 .
+\]
+The radial direction vanishes by \(z(F)=0\).
+
+\band{\HH{Number of points}
+Fix one nonzero coordinate to one. The other exponents \(z_i\)
+are independently generic. By
+\href{https://arxiv.org/pdf/1207.0553\#page=2}{Huh, Theorem 1},
+the number of critical points is the signed Euler characteristic.
+Inclusion--exclusion on the projective arrangement gives
+\[
+ \chi_{\rm top}=\sum_{S\subseteq F}(-1)^{|S|}(r(F)-r(S))
+                =\chi'_{M|F}(1).
+\]
+Thus there are \(\beta(M|F)\) distinct points.}
+
+\foot{A rank-one restriction has complement a point. The count is
+one even for a singleton, when its individual coefficient is zero.
+This is the number of incident points over a generic point of
+the specified hyperplane, not their intersection multiplicity.}
+
+\page{A second argument}{11 \quad The local factor}{Each point contributes the contraction degree}
+Use a lift of the inverse coordinates on \(F\) into \(V\) chosen by a
+fixed linear section. Let \(\lambda_j\) be the value of the \(j\)-th
+form on this lift, for \(j\notin F\). Near a point with support \(F\)
+the \(\lambda_j\) are regular. Work in a chart fixing one coordinate
+of \(F\) to one. Make the local changes
+\[
+           u_j=\frac{x_j}{1-\lambda_j x_j},\qquad
+           x_j=\frac{u_j}{1+\lambda_j u_j}\qquad(j\notin F).
+\]
+On the torus these subtract the chosen lift from the original
+parameter vector. The remaining vector runs in the common kernel
+of the forms on \(F\). By closure, these mutually inverse maps exhibit
+a neighborhood as an open part of the product of the smooth reciprocal
+stratum on \(F\) and the affine reciprocal cone of \(M/F\) at its vertex.
+For \(F=E\) the latter factor is a point. It follows that
+\[
+                       \operatorname{mult}_x X_{-1}=\muabs(M/F).
+\]
+Compare \href{https://arxiv.org/pdf/1108.2925\#page=15}{Sanyal,
+Sturmfels and Vinzant, Theorem 24} and
+\href{https://arxiv.org/pdf/2609.34382\#page=9}{Briand, Kayser and
+Weigert, Example 2.12}.
+
+\band{\HH{Why one adds the local multiplicities}
+In the full matrix space take the incidence
+\(I=\{([x],U):[x]\in X_{-1},\ Ux=0\}\).
+It projects properly and birationally onto the resultant hypersurface.
+Indeed two different projective points impose \(2r\) independent
+linear conditions together and vary in dimension \(2r-2\).
+Thus the generic point of the hypersurface has just one preimage,
+with field degree one in characteristic zero.}
+
+At \(U_0=A\diag(z)\) from page 11 the fiber is finite, so the map is
+finite over a neighborhood. The finite-map multiplicity formula,
+\href{https://arxiv.org/pdf/2609.34382\#page=11}{Theorem 2.15 in the
+source}, gives the resultant multiplicity as the sum upstairs of
+multiplicities of the pulled-back maximal ideal. These are at least
+the local multiplicities of \(I\) since the pulled-back ideals lie
+in the respective maximal ideals. The vector bundle description
+identifies the local multiplicities with those just computed.
+
+\foot{Linear substitution of the matrix entries can only increase the
+order of vanishing. We have therefore proved the lower bound
+\(\beta(M|F)\muabs(M/F)\) for every factor on page 1.}
+
+\page{The two-step invariant}{12 \quad Closing the degree count}{A formula with two nested sets}
+For an arbitrary subset \(A\) put
+\[
+       m(A)=\beta(M|A)\muabs(M/A),\qquad
+       W_M(t)=\sum_{A\subseteq E}m(A)t^{|A|}.
+\]
+The value is zero for nonflats because contraction then has a loop.
+It is zero for disconnected restrictions because their characteristic
+polynomial has a double root at one. Thus the coefficients group the
+proposed exponents by the size of the flat.
+
+\band{\HH{Theorem C \quad A two-step formula}
+\[
+  \boxed{\displaystyle
+ W_M(t)=(-1)^r\!
+  \sum_{\substack{B\subseteq T\subseteq E\\ r(T)=r}}
+       (-1)^{|B|}r(B)\,t^{|B|}(t-1)^{|T|-|B|}.}
+\]
+Hence the ordinary counts of nested pairs by size and rank
+determine this polynomial.}
+
+\lead{Proof.}
+Use the subset formulas
+\[
+ \begin{aligned}
+  \beta(M|A)&=(-1)^{r(A)}
+                 \sum_{B\subseteq A}(-1)^{|B|} r(B),\\
+  \muabs(M/A)&=(-1)^{r-r(A)}
+        \sum_{\substack{T\supseteq A\\r(T)=r}}(-1)^{|T|-|A|}.
+ \end{aligned}
+\]
+The first follows by differentiation for \(A\ne\varnothing\) and
+also gives zero at the empty set. In the product, fix \(B,T\) and
+sum over \(B\subseteq A\subseteq T\).
+Every element in \(B\) contributes \(t\).
+Each in \(T\setminus B\) contributes \(t\) if included and \(-1\)
+if excluded. This proves the formula. \emptyend
+
+\head{Finish the second proof of Theorem B}
+At \(t=1\) only \(B=T\) remains. Hence
+\(W_M(1)=r\,\muabs(M)\), exactly the total degree of the specialized
+resultant. It is nonzero, since its vanishing would require a support
+with zero weight sum even at a general \(z\), by page 11.
+Thus all lower bounds on page 12 are equalities and no other
+factor occurs. \emptyend
+
+\foot{In particular the beta factor is the number of points in
+the special intersection. The M\"obius factor measures the local
+geometry transverse to each of those points.}
+
+\page{The two-step invariant}{13 \quad An example of strictness}{Seven points with the same Tutte polynomial}
+Place five points in the plane \(z=0\), then place two more at
+heights one and two over the same point \(P\) in the plane.
+Homogenize to columns in \(\Q^4\). The two choices are
+\[
+\begin{array}{lll}
+\toprule
+ &\text{Five planar points}&P\\
+\midrule
+M_1&(0,0),(1,0),(2,0),(0,1),(2,1)&(0,-1)\\
+M_2&(j,j^2),\quad 0\le j\le4&(0,0)\\
+\bottomrule
+\end{array}
+\]
+Both configurations have exactly one collinear triple, nine
+coplanar quadruples and one coplanar five-set, with no four
+collinear. These counts determine all size and rank frequencies.
+In \(M_1\) the triple lies inside the five-set. In \(M_2\) it lies
+on the vertical line. The full verification is on page 9 of
+\textit{One flag apart}.
+
+\band{\HH{The grouped exponents differ}
+\[
+ \begin{aligned}
+   W_{M_1}(t)&=39t+2t^3+2t^4+2t^5+3t^7,\\
+   W_{M_2}(t)&=39t+3t^3       +3t^5+3t^7.
+ \end{aligned}
+\]
+Both have value \(48\) at one. Their difference is
+\(-t^3(t-1)^2\). Thus two-step counts are sufficient for \(W\)
+and one-step counts do not suffice.}
+
+\head{Check the difference directly}
+For a spanning \(T\) of size \(q\) the sum in Theorem C uses all
+ranks on subsets of \(T\). Only the rank deficiency of the unique
+triple or of a coplanar four- or five-set can change that sum between
+the two models. Each proper rank-three subset extends to its unique
+rank-three flat. Hence for quadruples the number in the unique
+coplanar five-set is five on either side, and for five-sets it is one.
+For the unique triple, of its four extensions to size four, all are
+coplanar in both models. Among its size-five extensions, one is
+coplanar on the first side and none on the second. This is the sole
+difference in the spanning counts. Substitution gives the displayed
+difference.
+
+\foot{The accompanying exact test uses rational coordinates, computes
+all ranks, and checks both the flat sum and the nested-pair expression.
+It also checks the factorization by an independent flag matrix.}
+
+\page{Consequences}{14 \quad Negative powers}{A single size distribution for every negative power}
+For \(k\ge1\), group the factors of \(E_{L,-k}\) by the size of
+their indexing flat. Give each factor weight equal to its exponent
+times its own homogeneous degree. Let \(W_{M,k}(t)\) record these
+weights, with \(t^{|F|}\) for the factor indexed by \(F\).
+
+\band{\HH{Corollary \quad The shape is independent of \(k\)}
+For a matroid of rank \(r\) with \(c\) connected components,
+\[
+            \boxed{\displaystyle
+                    W_{M,k}(t)=k^{\,r-c} W_M(t).}
+\]
+In particular the probability distribution obtained by dividing by
+the total degree is the same for all negative powers.}
+
+For \(k=1\) this is Theorem B. For \(k\ge2\), apply \bkwth{}
+to the multiplicity and \bkwpt{} to the degree of the factor.
+For each connected flat of rank \(f\), the two numbers are
+\[
+               k^{r-f-c+1}\muabs(M/F),
+       \qquad  k^{f-1}\beta(M|F),
+\]
+respectively. Their product gives the assertion for each flat.
+
+\head{A balancing identity}
+Every element \(i\) belongs to flats with total weight \(\muabs(M)\)
+in the \(k=1\) formula. Indeed \(E_{L,-1}\) has degree at most
+\(\muabs(M)\) in \(z_i\) by page 10. Choose the order with \(i\)
+largest. Every NBC basis contains \(i\), since otherwise its
+fundamental circuit would give a broken circuit in that basis.
+The corresponding columns of \(H\) are independent. Their contribution
+to the coefficient of the highest possible power of \(z_i\) cannot
+cancel, by Cauchy--Binet with squared integer minors.
+Thus the degree in \(z_i\) is exactly \(\muabs(M)\).
+Read the same degree in the factorization of Theorem B.
+
+In the normalized distribution every element therefore occurs with
+probability \(1/r\). The mean size of the indexing flat is \(N/r\),
+even though page 14 shows that the distribution is not determined
+by ordinary Tutte data.
+
+\foot{The negative-power formulas for \(k\ge2\) are inputs from the
+two papers of Briand, Kayser and Weigert. The normalization and
+the two-step recovery statement also cover exponent minus one.}
+
+\page{Recovering the answer}{15 \quad The hierarchy and the proof files}{What two observations of the forms suffice to do}
+Start from the matrix \(A\) of a rational realization.
+For every ordered pair \(B\subseteq T\) record the additions in
+size and rank at the two steps \(\varnothing\to B\to T\).
+Theorem B of \textit{One flag apart} constructs the action of
+a polynomial order at three sites. The order uses a block per pair,
+with an extra origin and a common gap in the evaluation orders.
+The exact value determines the multiset of these four increments.
+
+\band{\HH{The consequence for determinants}
+At a fixed total rank and size, the two-step value determines
+\(W_M(t)\), hence all the \(W_{M,k}(t)\).
+The number \(c\) of components is read from the ordinary Tutte
+polynomial, as the order of vanishing at zero of \(T_M(x,0)\).
+Indeed the polynomial is multiplicative and its lowest term for a
+nonempty connected loopless matroid is \(\beta(M)x\).
+The example on page 14 shows strictness over the first step.}
+
+This determines how degree is distributed by flat size.
+It need not identify the individual linear forms of the reciprocal
+determinant, since the chain count has discarded the labels.
+For labelled information, the two-power degree table in
+\textit{Changing the powers in reciprocal equations} recovers every
+rank and hence every exponent in Theorem B.
+
+\head{Formal and computational checks}
+In \texttt{FlatWeights.lean} and \texttt{FlatRecovery.lean},
+the statements \texttt{two\_steps}, \texttt{total\_weight} and
+\texttt{action\_to\_grouped} verify the subset identity, its
+specialization at one, and recovery from the chain scalar formula.
+They are valid in any commutative coefficient ring, including
+\(\Z[t]\). The geometric theorems on incidence, Chow forms and
+conormal classes are proved in the text.
+
+The command \texttt{python3 lab/determinants.py} computes the seven-point
+rank tables and all exponent weights. It compares the flag determinant
+with the product on two affine lines in weight space at enough exact
+samples to check every coefficient on those lines. It also computes
+the positive-power resultants for the forms \(x,y,x+y\) at
+\(k=1,\ldots,6\) and tests irreducibility, degree and dual tangencies.
+
+\foot{The three-site interpretation uses the rules stated in
+\textit{The information in three sites}. The algebraic statements
+are independent of those rules. A match to a conjecture does not
+establish priority. The flag determinant is a particularly important
+case where the factorization has a classical antecedent.}
+\end{document}

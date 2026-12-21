@@ -1,0 +1,605 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{Real roots and random signs}
+\input{style}
+\newcommand{\aaobs}{\mathcal H}
+\newcommand{\PG}{\mathcal P}
+\newcommand{\fbin}{\F_2}
+\newcommand{\ga}{\Gamma}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Degree}{\textit{How many different values?}}
+\newcommand{\QS}{\textit{The projections of a sparse system}}
+\newcommand{\Gue}{\href{https://arxiv.org/pdf/1409.6144\#page=5}{Gadouleau, Richard and Riis, Theorem 1}}
+\newcommand{\Odd}{\href{https://arxiv.org/pdf/1602.03586\#page=2}{Atkins, Rombach and Skerman, page 2}}
+\newcommand{\Fold}{\href{https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/9e341e30-a231-4891-a7ea-38cc3144dc7c/content\#page=74}{Rooney, \S4.3}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\hypersetup{pdftitle={Real roots and random signs},
+pdfsubject={Joint projection degrees, short binary circuits, and a strict hierarchy of root-count distributions}}
+\begin{document}
+\color{ink}
+
+\page{Results}{Research manuscript \quad / \quad \mydate}{Real roots and random signs}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}How much of a real root distribution is visible in low-order observations?\par}
+
+Start with \(x_1^2=\cdots=x_d^2=1\). A second group of \(m\)
+equations takes signed square roots of sparse polynomials on these
+\(2^d\) points. The complex degree is \(2^{d+m}\). With independent
+standard Gaussian coefficients in the sparse sums, the number \(R\)
+of real roots is random.
+
+\band{\HH{Three conclusions}
+\begin{enumerate}
+\item For the systems on page 2, the joint distribution of projection
+degrees on \(k\)-point subsets gives the \(k\)th binomial moment of
+\(R/2^m\). A placement of one observation tensor realizes these
+degrees.
+\item For the hyperplane systems on page 6, the observations through
+order \(k\) contain \emph{exactly} the binary circuits of size
+at most \(k\). This is equivalent to knowing the real root moments
+through order \(k\) for all subsystems. Every step is strict.
+\item Two sequences of systems can agree through arbitrarily many
+orders and have root-count laws tending to each other in total
+variation, while the ratio of their largest attainable real counts
+tends to infinity.
+\end{enumerate}}
+
+\head{One comparison}
+For \(d=m=5\) we give two systems of complex degree 1024.
+Their observations and all subsystem moments agree through order
+four. Their maximal real counts are \(512\) and \(320\).
+At order five the difference in their fifth moments is exactly
+\(46080\) in absolute value.
+
+\foot{Page 3 gives the law. Pages 6--11 prove the inverse result
+and the separation. Pages 12--14 connect the model with a
+five-cycle, general sparse projections and prior work. Throughout,
+a subsystem keeps all the \(x\)'s and retains selected child
+equations with just their own new variables.}
+
+\page{The family}{01 \quad A finite real problem}{Squaring the child variables}
+Use \(V=\fbin^d\) with its usual dot product. Fix subspaces
+\(U_i\le V\) and targets \(w_i\in V\), \(1\le i\le m\).
+Lift each binary exponent to its zero-one representative. Consider
+\[
+ x_j^2=1\quad(1\le j\le d),\qquad
+ y_i^2 x^{w_i}=\sum_{u\in U_i}c_{iu}x^u\quad(1\le i\le m).          \tag{1}
+\]
+The parent \(s\in V\) denotes \(x=(-1)^s\).
+The observation \(\pi_i(s)\in U_i^*\) sends \(u\) to \(u\cdot s\).
+It is surjective. Denote \(w_i\cdot s\) by \(b_i(s)\).
+With \(\lambda\in U_i^*\), define
+\[
+                 L_i(\lambda)=\sum_{u\in U_i} c_{iu}(-1)^{\lambda(u)}.
+\]
+Assume the coefficients and all \(L_i(\lambda)\) are nonzero.
+
+\head{The complex and real counts}
+There are exactly \(2^m\) simple complex lifts of every parent.
+The Jacobian is triangular with nonzero diagonal.
+This is also the generic BKK number \(2^{d+m}\), since the first
+binomials may have any generic nonzero constants and each generic
+child still has two roots.
+
+Write \(f_i(\lambda)\in\fbin\) for the sign bit of \(L_i(\lambda)\),
+with \(0\) meaning positive. A parent has real lifts precisely if
+\[
+             f_i(\pi_i(s))=b_i(s)\quad\text{for every }i.
+\]
+If it does then all \(2^m\) lifts are real. Write \(Z\) for the
+number of successful parents, so \(R=2^m Z\).
+
+\band{\HH{Why the predictions can be prescribed}
+The matrix \(((-1)^{\lambda(u)})_{\lambda,u}\) times its transpose
+is \(|U_i|I\) by character orthogonality. Thus every sign table
+is possible. Avoiding finitely many hyperplanes in the given
+orthants makes every input coefficient nonzero. For independent
+standard normal input coefficients, the table entries are independent
+centered Gaussians of variance \(|U_i|\). Their signs are independent
+fair bits, including between different \(i\).}
+
+\page{The probability law}{02 \quad One degree vector per subset}{The observations determine the moments}
+For \(A\subseteq V\) write
+\[
+    D_i(A)=|\pi_i(A)|,\qquad
+    D_i^+(A)=|(\pi_i,b_i)(A)|.
+\]
+Each is the degree of the reduced image of these parent points
+under monomial observations. Call \(A\) compatible if
+\(D_i^+(A)=D_i(A)\) for all \(i\).
+This means that no two parents in \(A\) demand different bits
+from the same table entry.
+
+\band{\HH{Theorem A \quad Exact distribution and maximum}
+Under the Gaussian model of page 2,
+\[
+ \boxed{\displaystyle
+   \EE z^Z=\sum_{A\ {\rm compatible}}(z-1)^{|A|}2^{-\sum_i D_i(A)}.}
+\]
+The largest possible \(R\) is \(2^m\max |A|\) over compatible sets.
+In particular the mean of \(R\) is \(2^d\), for every choice of
+observations and targets.}
+
+\lead{Proof}
+A compatible set prescribes precisely \(\sum_iD_i(A)\) different
+independent bits. An incompatible set can never succeed together.
+For a realization let \(S\) be its successful parent set. Expand
+\(z^{|S|}=\sum_{A\subseteq S}(z-1)^{|A|}\) and take expectations.
+The singleton terms give \(\EE Z=2^{d-m}\). Any compatible set can
+be made successful by filling in the unprescribed predictions.
+The inverse transform on page 2 realizes that choice. \emptyend
+
+\head{What is meant by order \(k\)?}
+For each \(j\le k\) keep the histogram, over \(j\)-element parent
+sets \(A\), of the \emph{joint} vector
+\((D_i(A),D_i^+(A))_{i=1}^m\).
+The observers keep their labels. The subsets do not.
+The coefficient of \((z-1)^j\) is \(\EE\binom Zj\), so these
+histograms determine all moments through order \(k\).
+Omitting observers gives the same assertion for every subsystem.
+
+\foot{The formula is finite and exact. It can require exponentially
+many subset types. It does not say that the full law is easy to compute.}
+
+\page{The tensor}{03 \quad How to measure the data}{Keep the observers, forget the parents}
+Use one tensor, with two copies of the sheet index \(s\) and
+an output for every observer. Include both ordinary and augmented
+observations. Its geometric-basis expression is
+\[
+ T=\sum_{s\in V}e_s^*\otimes e_s\otimes
+       \bigotimes_{i=1}^m
+       \big(e_{\pi_i(s)}^*\otimes e_{(\pi_i(s),b_i(s))}^*\big).
+\]
+It is the action on the split algebra of \(x_j^2=1\) by the
+idempotents of the reduced image algebras. This uses the complex
+parent fiber before any Gaussian coefficients are drawn.
+
+\head{The three sites}
+Restrict the two sheet indices to \(A\). Place them at \(0,a\),
+put one chosen output at \(1\), and all the others at \(a\).
+Inactive labels are redundant with the second copy. For an
+observation \(\pi\), the exponential placed value is
+\[
+         Z_a(A,\pi)=\sum_{\lambda\in\pi(A)}
+                             |\pi^{-1}(\lambda)\cap A|^a.
+\]
+Indeed each nonempty fiber is an identity matrix at width \(a\)
+with a common output, and the fibers add at width one.
+This applies with trivial valuation under the collinear rules of
+\SACref{}. See \Degree{}, pages 2--4.
+
+\band{\HH{Two recovery options}
+Any \(a\in(0,1)\) tests compatibility by equality of the ordinary
+and augmented readings, since splitting a fiber strictly increases
+the sum. For the degrees themselves through order \(k\), take
+\(a=1/v\) with \(v\ge2,\ k<2(2^v+2)\), by Theorem A of \Degree{}.
+For hyperplanes any interior site suffices, by page 6.}
+
+\head{Why forget the labels?}
+If all parent labels are retained, knowing for each pair which
+observations identify it already gives every partition.
+The strict hierarchy below concerns the amount left in joint
+histograms after the parent names are erased at each size.
+
+\page{Extrema}{04 \quad Two kinds of predictors}{The role of a binomial degeneration}
+Form a graph on the parents. Connect two different \(s,t\) if
+\(\pi_i(s)=\pi_i(t)\) but \(b_i(s)\ne b_i(t)\) for some \(i\).
+Compatible sets are exactly the independent sets. This is the
+guessing-graph description of fixed points, applied to the given
+linear observations. In the usual coordinate guessing game
+\(w_i\) is the \(i\)th unit vector and \(U_i\) is spanned by the
+coordinates visible to player \(i\). See \Gue{}.
+
+\head{Fine binomial patchworking}
+Give each coefficient a height and a nonzero real leading coefficient.
+We count the real branches for small positive deformation parameter
+and generic heights. In each parent equation both terms must tie.
+This fixes all parent weights. For a child equation, a unique
+monomial on the right has least cost at these weights. The left
+term must tie with it, determining the child weight. Thus there is
+one mixed point with determinant \(2^{d+m}\). Its binomial roots
+lift and exhaust the degree.
+
+For real parents the leading sign table of the right side has form
+\[
+                f_i(\pi_i(s))=\epsilon_i+u_i\cdot s,\qquad
+                    u_i\in U_i,\quad\epsilon_i\in\fbin .
+\]
+All such tables are attained by assigning the indicated leading
+terms and signs. If a parent equation admits no real solution the
+real count is zero, which cannot increase the maximum.
+
+\band{\HH{Exact maximum in fine binomial patchworking}
+The number of successful parents is at most the size of the
+largest compatible linear subspace of \(V\), and that size is
+attained. Indeed a nonempty solution set to affine sign equations
+is a translate of such a subspace. Conversely, on any compatible
+linear subspace \(W\), the linear function \(b_i|_W\) factors
+through \(\pi_i|_W\). Extend that linear function from \(\pi_i(W)\)
+to all \(U_i^*\) and use the corresponding leading term.}
+
+\foot{Thus this family distinguishes arbitrary predictions from linear
+ones in exactly the comparison of real-root counts used in
+\textit{Real roots beyond fine patchworking}.}
+
+\page{Hyperplanes}{05 \quad A sharp inverse problem}{When an observation hides one bit}
+Let \(v_1,\ldots,v_m\) be distinct nonzero vectors of \(V\).
+Take \(U_i=v_i^\perp\), and choose \(w_i\cdot v_i=1\).
+The observation \(\pi_i\) identifies precisely the pairs
+\(\{s,s+v_i\}\), which demand opposite bits.
+Thus \(D_i^+(A)=|A|\) and \(D_i(A)=|A|-e_i(A)\), where
+\(e_i(A)\) counts edges of color \(i\) inside \(A\).
+The single-site formula on page 4 becomes
+\[
+                  Z_a(A,\pi_i)=|A|-(2-2^a)e_i(A).
+\]
+Write \(G_J\) for the graph using colors in \(J\subseteq[m]\).
+Every color is a matching covering all vertices.
+
+\band{\HH{Theorem B \quad Exact meaning of order \(k\)}
+Fix \(d\), the ordered color labels and \(k\ge1\).
+The following information is equivalent.
+\begin{enumerate}
+\item The histograms on page 3 through size \(k\), or the analogous
+joint histograms of readings at \emph{any} one interior site.
+\item The circuits of the binary vector family \(v_i\) having size
+at most \(k\).
+\item The first \(k\) moments of the real count for each subsystem
+\(J\). Moments for \(|J|\le k\) already suffice.
+\end{enumerate}
+A circuit means a minimal nonempty set with sum zero.}
+
+\head{The independence polynomial}
+For each color and each edge, the random bit points that edge
+towards the successful endpoint. Success is being a sink in a
+uniform random orientation. On a compatible set all \(e_i\)
+vanish, so by Theorem A
+\[
+       \EE z^{Z_J}=I_{G_J}\big((z-1)2^{-|J|}\big),\qquad
+       I_G(q)=\sum_{A\ {\rm independent}} q^{|A|}.
+\]
+Here \(Z_J=2^{-|J|}R_J\). Hence the moments give exactly the
+independent set counts through size \(k\) for each subsystem.
+
+\page{Short relations}{06 \quad The proof of Theorem B}{What fits on a small set of parents?}
+Use \(j\le k\) ordered slots \(s_1,\ldots,s_j\).
+A possible equality has the form
+\[
+              s_a+s_b=v_i,\qquad a<b,\quad 0\le i\le m ,
+\]
+where \(v_0=0\) codes a repeated parent. Prescribe any list of
+these equalities. Regard them as edges with labels on the slots,
+allowing parallel edges.
+
+\head{The only tests are cycles}
+Choose a spanning tree in each component. After choosing one
+basepoint in \(V\) per component, tree edges determine all the
+remaining values there. Another edge checks whether its vector
+equals the sum on the tree path. This uses at most \(j\) labels
+including that edge. Delete zeros and cancel repeated labels in
+pairs. The sum vanishes exactly when the remaining set is a disjoint
+union of circuits. Indeed, if nonempty with sum zero, remove any
+minimal dependent subset, which itself sums to zero over \(\fbin\),
+and repeat.
+
+Every prescribed list therefore has zero solutions or \(2^{dc}\)
+solutions for \(c\) components including isolated slots. The short
+circuits determine which case holds. Inclusion-exclusion now
+determines the count of every \emph{exact} equality pattern,
+including all absent edges. Forbid repeated parents, collect by
+edge counts and divide by \(j!\). This recovers the histograms.
+
+\band{\HH{A direct inverse from the histograms}
+For a set of \(\ell\le k\) independent directions, seeing all their
+colors requires at least \(\ell+1\) parents. All edge differences
+on \(j\) vertices lie in the span of \(j-1\) basepoint differences.
+A circuit of length \(\ell\) appears on \(\ell\) vertices by taking
+the successive partial sums in any order, omitting the repeated
+endpoint. They are distinct by minimality. Thus the minimal color
+sets that appear on at most their own size of vertices are precisely
+the short circuits.}
+
+\foot{The Lean proof uses a linear generalization. On fixing the first
+slot, a tuple is a linear map on a space with \(j-1\) basis elements.
+The comparisons above specify its values on differences of basis
+vectors, with the first slot represented by zero.}
+
+\page{The first disagreement}{07 \quad Recovering circuits from moments}{One extra cycle gives an exact difference}
+By Theorem A the histograms give all required moments. To invert,
+examine color sets \(J\) in increasing size \(\ell\le k\).
+Discard sets containing a previously found circuit.
+The alternatives are now independence and a single circuit using
+all \(\ell\) labels. For \(\ell>d\) independence is impossible.
+For \(3\le\ell\le d\) compare with \(\ell\) independent coordinate
+directions in the same \(V\).
+
+\band{\HH{Lemma \quad Circuit minus independent model}
+Let \(I_j\) count independent vertex sets of size \(j\) in \(G_J\).
+The two models agree for \(j<\ell\), and
+\[
+   \Delta I_\ell=(-1)^\ell\,2^{d-1}(\ell-1)!,
+   \qquad
+   \Delta\EE R_J^\ell=(-1)^\ell\,2^{d-1}\ell!(\ell-1)! .
+\]}
+
+\lead{Proof}
+Use inclusion-exclusion on \(\ell\) ordered slots to forbid every
+equality on page 7 for labels \(J\cup\{0\}\).
+A term changes only if a simple cycle tests the unique new
+relation. That cycle must visit every slot, with every nonzero
+label used exactly once. For such a cycle there are \(2^d\)
+solutions in the circuit case and none in the independent case.
+
+No further equality can hold in such a solution. A chord gives a
+sum of between two and \(\ell-2\) distinct labels, which can be
+neither zero nor a single label by minimality. Parallel edges
+with different labels are inconsistent. Thus the changed terms
+are exactly the undirected spanning cycles, numbering
+\((\ell-1)!/2\), with \(\ell!\) labelings each and sign
+\((-1)^\ell\). Divide by \(\ell!\) for unordered subsets.
+
+The independence polynomial on page 6 gives
+\(\EE\binom{Z_J}{\ell}=2^{-\ell^2}I_\ell\).
+All lower terms in the conversion to powers cancel.
+Since \(R_J=2^\ell Z_J\), the second identity follows.
+This proves the lemma and Theorem B. \emptyend
+
+\foot{There is no label permutation in this inverse.
+It determines the labelled binary matroid once \(k\) reaches
+the largest possible circuit size \(\min(d+1,m)\).}
+
+\page{Strictness}{08 \quad Elementary pairs}{The cube and the folded cube}
+Let \(d=m\ge3\). Compare the following lists in \(V\).
+\[
+  B=(e_1,\ldots,e_m),\qquad
+  C=(e_1,\ldots,e_{m-1}, e_1+\cdots+e_{m-1}).
+\]
+Choose any allowed targets on page 6. Theorem B and the lemma
+prove strictness at every order \(m\ge3\). The step from one to
+two also holds in (1), by comparing two distinct directions with
+a repeated one. The matching edge counts on pairs detect this
+immediately. Their simple conflict graphs have different numbers
+of edges, so the second moments differ as well.
+
+\head{Maximum real counts for odd \(m=2h+1\)}
+The conflict graph for \(B\) is the ordinary cube. Its independence
+number is \(2^{m-1}\), attained by a parity class and bounded by
+a perfect matching. For \(C\) there are two copies of the cube
+modulo the all-ones vector. Each copy has independence number
+\[
+                  2^{m-2}-\tfrac12\binom{m-1}{h}.
+\]
+This folded-cube formula is classical. See \Fold{}. Here is a proof.
+
+The characters on the quotient are indexed by even subsets \(S\)
+of \([m]\), with adjacency eigenvalues \(m-2|S|\).
+There are no zero eigenvalues. An independent set spans a coordinate
+subspace totally isotropic for adjacency. Its size is at most the
+smaller of the two inertia counts. These counts equal the sums of
+\(\binom mj\) over the two parities of \(0\le j\le h\), by
+complementation. Pascal's identity gives the smaller as the stated
+number, using parity \(h-1\). All subsets of that parity and size
+at most \(h-1\) attain the bound. Distances are even and below
+\(m-1\), excluding both one and \(m-1\).
+
+\band{Multiply by \(2^m\) real lifts per successful parent. The maxima are
+\[
+             R_B^{\max}=2^{2m-1},\qquad
+             R_C^{\max}=2^{2m-1}-2^m\binom{m-1}h .
+\]}
+
+\page{The distributions}{09 \quad What is a typical count?}{Quantitative closeness of the two laws}
+Still take \(m=d\) with distinct directions. Let \(M=2^m\) and
+write \(a_j=\EE (Z)_j\), where
+\((Z)_j=Z(Z-1)\cdots(Z-j+1)\).
+Choose \(j\) independent uniform vertices with replacement.
+By page 6, \(a_j=j!I_j/M^j\) is exactly the probability that the
+vertices are distinct and independent. Thus
+\[
+   0\le a_j\le1,\qquad 1-a_j\le\binom j2(m+1)/M .
+\]
+The second bound is a union bound since a vertex and its neighbors
+occupy \(m+1\) positions. In particular \(\EE Z=1\) and
+\(\operatorname{Var}(Z)=1-(m+1)/M\).
+
+\head{Total variation}
+The total variation distance of two probability laws on the
+nonnegative integers is half the sum of the absolute differences
+of their masses. In the expansion in \((z-1)^j/j!\), the \(j\)th
+factor has coefficient absolute sum \(2^j/j!\). The Poisson law
+of mean one has \(a_j=1\) for every \(j\).
+The triangle inequality gives
+\[
+ \begin{aligned}
+   d_{\rm TV}(Z,\Pois(1))&\le e^2(m+1)/M,\\
+   d_{\rm TV}(Z_B,Z_C)&\le\tfrac12\sum_{j\ge m} 2^j/j! .
+ \end{aligned}
+\]
+The second bound uses equality through \(m-1\) and
+\(|a_j(B)-a_j(C)|\le1\). Scaling both counts by \(2^m\)
+preserves this distance.
+
+\band{\HH{The same limits coexist with a different optimum}
+For the cube the sink model is the usual pure-equilibrium count
+in a random binary game with independent continuous payoffs.
+The Poisson limit there has a substantial literature, surveyed in
+\href{https://arxiv.org/pdf/2406.09732\#page=4}{\textit{Finding
+pure Nash equilibria in large random games}}. Here the same elementary
+bound applies to every list of distinct directions. The smaller
+tail bound uses the shared circuit data.}
+
+\page{Amplification}{10 \quad Theorem C}{Close laws and an unbounded ratio of maxima}
+For each odd \(m\ge3\) take \(b=m^2\) disjoint copies of the
+first system on page 9, or \(b\) copies of the second.
+This is again (1), on \(mb\) parent and \(mb\) child variables,
+with each observer supported inside one block. The complex
+degree in either case is \(2^{2mb}\).
+
+\band{\HH{Theorem C}
+The two joint histograms agree through order \(m-1\), including
+joint readings on page 4. So do all the subsystem moments to
+this order. The full real counts satisfy
+\[
+ \begin{aligned}
+  d_{\rm TV}(R_{B,b},R_{C,b})
+     &\le\tfrac12m^2\sum_{j\ge m}2^j/j!\ \longrightarrow\ 0,\\
+  \frac{\max R_{B,b}}{\max R_{C,b}}&\ge e^m .
+ \end{aligned}
+\]}
+
+\lead{Proof}
+For a tuple of fewer than \(m\) slots, page 7 counts exact
+patterns block by block, including repeated block coordinates.
+The global number of tuples with specified block patterns is
+their product. Global distinctness says that no pair of slots
+coincides in every block. Each block pattern specifies the full
+partitions of these slots for its observers, hence all the claimed
+readings. Divide by the slot factorial after imposing distinctness.
+Apply Theorem A for the subsystem moments.
+
+The real count is a product of independent counts. For product
+laws total variation is at most the sum of the individual distances
+by a telescoping replacement of factors, and taking the product
+of the observed numbers cannot increase the distance. Apply page 10.
+
+Maxima multiply as the coefficients are disjoint.
+The central coefficient of \((1+x)^{m-1}\) is at least the average
+\(2^{m-1}/m\). Thus the ratio is at least
+\((1-1/m)^{-m^2}\ge e^m\). \emptyend
+
+\foot{In each block there are \(m\) parent \emph{variables} and
+\(2^m\) parent points. The amplified example uses a product for
+the unbounded ratio. The strict one-step examples on page 9 need
+only one block.}
+
+\page{A small distribution}{11 \quad A five-cycle}{Five real sign patterns out of thirty-two}
+Take five parent bits in a cycle. Let observer \(i\) see its two
+neighbors and predict its own bit, so
+\(U_i=\langle e_{i-1},e_{i+1}\rangle\), \(w_i=e_i\).
+There are 32 parents and 32 complex lifts of each.
+The following explicit system attains the maximum real count.
+\[
+     x_j^2=1,\qquad
+     y_i^2 x_i=1-x_{i-1}-x_{i+1}-x_{i-1}x_{i+1}.
+\]
+Its predictions are NOR. A parent succeeds exactly when its
+ones form a maximal independent set of the five-cycle.
+The masks in little-endian order are \(5,9,10,18,20\).
+The maximum of five successful parents is known from the binary
+guessing game, see \Odd{}. It is also verified by the table below.
+
+\head{All coefficients random as on page 2}
+There are twenty independent sign bits. Here are the moment sums
+and the resulting counts of tables out of \(2^{20}\). Blank
+higher rows would all be zero.
+\begin{center}
+\begin{tabular}{r|r|r|r}
+\toprule
+\(k\)&\(2^{20}\EE\binom Zk\)&\(2^{20}\Pr(Z=k)\)&\(R\) at \(Z=k\)\\
+\midrule
+0&1048576&300872&0\\
+1&1048576&487168&32\\
+2&344064&223024&64\\
+3&46080&34720&96\\
+4&2920&2760&128\\
+5&32&32&160\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\band{A compatible linear space has power-of-two size at most five,
+hence at most four. Two disjoint adjacent pairs can copy each other
+and the last bit can be fixed to zero. This attains four.
+The sharp fine patchworking count is therefore \(128\), compared
+with \(160\) for the displayed system.}
+
+\foot{One way to reproduce the middle columns is to enumerate
+compatible subsets with their numbers of used addresses, apply page 3,
+and invert the binomial transform. A second way is to enumerate
+the \(16^5\) lists of local Boolean functions directly.}
+
+\page{A wider bound}{12 \quad Return to sparse supports}{Signs in a general block decomposition}
+We use the setup and block construction of \QS{}, pages 3--7,
+for generic square systems with positive mixed volume. Let \(M\)
+be the character lattice. For each block \(b\), write
+\(L(b)=Q_b\oplus P_b^0\) for its row difference lattice, where
+\(Q_b\) is the part in the saturated lattice of its strict
+predecessors. The \(P_b^0\) together span a finite-index sublattice.
+Given the values on \(Q_b\), the block has \(m_b\) projected roots
+on \(P_b^0\). Use the same enumeration for identical parameters.
+
+\band{\HH{Proposition \quad A bound on all real sign choices}
+Let \(\alpha\) be the largest cardinality of a set of sign
+characters \(\sigma:M\to\{\pm1\}\) satisfying, for each pair
+of members and every block \(b\),
+\[
+  \left.\sigma\right|_{\sum_{a\le b}Q_a}
+  =\left.\sigma'\right|_{\sum_{a\le b}Q_a}
+   \quad\Longrightarrow\quad
+  \left.\sigma\right|_{P_b^0}=\left.\sigma'\right|_{P_b^0}.
+\]
+Here \(a\le b\) includes the block itself and its predecessors.
+The real torus count is at most \(\alpha\prod_b m_b\).}
+
+\lead{Proof}
+Group real solutions by their projected branch numbers.
+For two in one group, assume the left side at \(b\).
+Induct over the blocks up to \(b\). At a block \(a\), equality
+of previous projected values fixes the absolute values on their
+saturated span, since a positive real number has a unique positive
+root of each order. Agreement of signs on \(Q_a\) therefore fixes
+the whole parameter. Equal branch numbers give equal values on
+\(P_a^0\). This gives the implication. If the signs agree everywhere,
+the induction on all blocks gives equality of absolute values on
+\(M\), so the solutions coincide. Sum the bound over groups. \emptyend
+
+\foot{For (1) the projected degrees are one. Parent squares impose
+no sign restriction. The child block sees \(U_i\) modulo two and
+its new direction is \(2e_{y_i}+w_i\). Thus the bound is precisely
+the attainable maximum on page 3, including the \(2^m\) free
+child signs. We claim no general sharpness of the proposition.}
+
+\page{Checks and sources}{13 \quad Research status}{What the inverse theorem adds}
+\head{Known inputs}
+\begin{itemize}
+\item The finite Walsh transform and the guessing-graph
+characterization in \Gue{} underlie the extremal calculation.
+For the expectation of the fixed-point count in the ordinary
+coordinate model, see
+\href{https://doi.org/10.1103/PhysRevLett.119.028301}{\textit{Expected
+Number of Fixed Points in Boolean Networks with Arbitrary Topology}}.
+\item Random orientations and incompatible sink events occur, for
+example, in
+\href{https://arxiv.org/pdf/1611.01647\#page=11}{Guo, Jerrum and Liu,
+\S4.1}. The independence-polynomial identity follows by elementary
+event counting. The folded-cube extremum is a known spectral result.
+\end{itemize}
+
+\head{What could be new}
+The main research claims are the realization by the sparse family,
+the equivalence of anonymous observation histograms, short circuits
+and subsystem real-root moments, the exact first difference and the
+quantitative separation on page 11. They concern this specified
+distribution of coefficients and specified changes of subsystem.
+A single root-count polynomial for the whole system need not supply
+the labelled information used in Theorem B.
+
+\head{Reproducibility}
+The file \texttt{lab/random\_signs.py} computes the cycle law in
+two ways. It also checks the short-circuit formula, small projection
+histograms and the two optima for the examples.
+
+\band{\raggedright\HH{Lean coverage}
+The file \texttt{RandomSigns.lean} proves compatibility, the maximum criterion
+and the binomial moment identities for finite independent truth tables.
+\texttt{short\_iff\_consistent} identifies short linear relations
+by linear value tests. \texttt{Short.histogram} proves equality
+of counts even with forbidden equalities. These results cover
+arbitrary finite table sizes. The Gaussian reduction, the graph
+application, the cycle discrepancy and the estimates on distributions
+are written proofs.}
+
+\foot{The real versus complex distinction is also visible from
+ordinary multiplication rank. At each realization with no zero
+table entries it equals \((3\cdot2^{d+m}-R)/2\) over \(\R\)
+by Theorem D of \Degree{}.}
+\end{document}

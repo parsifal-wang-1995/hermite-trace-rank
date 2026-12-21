@@ -1,0 +1,685 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{Logarithmic Voronoi cells of the elliptope}
+\input{style}
+\usepackage{tikz}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\mi}{\mathcal I}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Voro}{\mathcal V}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\rr}{\rho_*}
+\newcommand{\AH}{\href{https://arxiv.org/pdf/2203.01487\#page=22}{Alexandr and Ho\c{s}ten, Conjecture 27}}
+\hypersetup{pdftitle={Logarithmic Voronoi cells of the elliptope},
+ pdfsubject={A classification in size three, with nonsemialgebraic likelihood regions in all larger sizes}}
+\begin{document}
+\color{ink}
+
+\page{Classification}{Research manuscript \quad / \quad \mydate}{Logarithmic Voronoi cells of the elliptope}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}When can polynomial inequalities describe
+the samples with a given maximum?\par}
+
+Let \(\mc_n\) be the positive definite correlation matrices of size
+\(n\). For \(A\in\mc_n\) its logarithmic Voronoi cell is
+\[
+ \Voro(A)=\{S\in\PD_n:A\text{ minimizes }
+       \log\det Y+\Tr(SY^{-1})\text{ over }Y\in\mc_n\}.
+\]
+Ties are included. This is the covariance likelihood convention.
+A set is semialgebraic if it is a finite Boolean combination of
+polynomial sign conditions with real coefficients.
+
+\band{\HH{Theorem 1 \quad Classification in size three}
+Draw an edge \(ij\) when \(A_{ij}\ne0\). Then
+\[
+  \boxed{\begin{gathered}
+    \Voro(A)\text{ is semialgebraic}\\
+       \Updownarrow\\
+    A\text{ has exactly one edge, of magnitude at least }
+                         3-2\sqrt2 .
+  \end{gathered}}
+\]
+In particular the cell is nonsemialgebraic for every connected
+pattern and also at the identity. This gives a proposed proof of
+\AH{} for general points of the elliptope.}
+
+\head{Theorem 2 \quad Larger correlation matrices}
+If a conditional three-variable correlation matrix obtained by
+conditioning on all the other variables has a nonsemialgebraic cell,
+then so does \(A\). In particular this holds for general \(A\) in
+every size \(n\ge3\), and for every \(A\) when \(n\ge5\).
+
+\head{Why critical points alone are insufficient}
+The critical equations are rational. To distinguish two local maxima
+one must compare their objective values. In the connected case we
+produce a moving tie where the determinant ratio varies.
+On an algebraic curve that would force the graph of a logarithm to
+satisfy a polynomial identity. The disconnected case has its own
+transition, governed by a scalar quadratic.
+
+\foot{Pages 2--6 prove the connected case. Pages 7--11 handle a single
+edge and the identity. Page 12 explains the higher-dimensional
+extension. The question concerns global maximizers. The number of
+critical points can stay constant while the maximizer changes.}
+
+\page{Set-up}{01 \quad The normal parameters}{Keep one critical point fixed}
+Let \(A\in\mc_n\) and write \(D=\diag(w_i)\).
+Stationarity at \(A\) in all symmetric directions of zero diagonal
+is equivalent to
+\[
+                  S=A+ADA,\qquad A^{-1}+D\succ0.
+\]
+Indeed the derivative matrix is \(A^{-1}-A^{-1}SA^{-1}\), which
+must be diagonal. The map from \(w\) to \(S\) is affine and
+injective, with a linear inverse on differences.
+In these coordinates the objective difference is
+\[
+ \ell_S(Y)-\ell_S(A)=
+  \log\frac{\det Y}{\det A}+\Tr(AY^{-1})-n+
+      \sum_i w_i\,\big((A-Y)Y^{-1}(A-Y)\big)_{ii}.                    \tag{1}
+\]
+This follows by multiplying out and using the common diagonal.
+The coefficient of each \(w_i\) is nonnegative, vanishing exactly
+when column \(i\) of \(Y\) agrees with that of \(A\).
+
+\head{A basic obstruction}
+A nonzero real polynomial cannot vanish on
+\((t,\log t)\) for infinitely many distinct \(t\)'s accumulating in
+\((0,\infty)\). Otherwise analyticity gives an identity and \(t=e^x\)
+turns it into \(\sum_j p_j(x)e^{jx}=0\). Divide by the largest
+exponential and let \(x\to+\infty\). A nonzero leading polynomial
+cannot tend to zero.
+
+\band{\HH{How the obstruction will be used}
+Suppose the cell is semialgebraic. Pull it back along a rational
+two-parameter family of samples, and take its relative boundary in
+an open parameter rectangle. This boundary has dimension at most one.
+If one adds candidate points given by polynomial equations with
+only finitely many choices per boundary parameter, the resulting set
+still has dimension at most one.
+
+Any pair of rational functions of these data has semialgebraic image
+of dimension at most one in the plane. Such a set is contained in
+the zero set of a nonzero polynomial. Thus it cannot contain the
+infinitely many points of the logarithm graph just described.}
+
+These are the projection and dimension properties of semialgebraic
+sets, or direct consequences of cell decomposition.
+We will impose only algebraic conditions when adding candidates.
+A logarithmic equality is used to show that the resulting image
+contains particular points.
+
+\foot{No transcendence result for individual logarithms would suffice
+here. The polynomials in the definition of a semialgebraic set are
+allowed arbitrary real coefficients.}
+
+\page{Connected case}{02 \quad Three variables}{Make one column expensive to move}
+Suppose the graph of \(A\) is connected. Relabel the variables so that
+\[
+ A=\begin{pmatrix}1&a&u\\a&1&v\\u&v&1\end{pmatrix},\qquad
+ u v(a-uv)\ne0 .
+\]
+If there are two edges, use their common vertex last.
+If there are three, at least one of the three conditional correlations
+is nonzero. Otherwise \(a=uv,\ u=av\) would force \(v^2=1\).
+Write
+\[
+ B=1-u^2,\quad C=1-v^2,\quad p=\frac{a-uv}{\sqrt{BC}},\qquad
+ l=(u/\sqrt B,v/\sqrt C)^{\mathsf T},\qquad
+ P_x=\begin{pmatrix}1&x\\x&1\end{pmatrix}.
+\]
+Thus \(0<|p|<1\). Set \(P=P_p,\ d=1-p^2\).
+
+\head{A congruence preserving likelihood comparisons}
+Subtract \(u,v\) times the third variable from the first two, then
+divide them by \(\sqrt B,\sqrt C\), respectively.
+The common congruence sends \(A\) to \(P\oplus1\).
+The transformed feasible matrices and their top Schur complement are
+\[
+ Y'=\begin{pmatrix}P_x-2\diag(l_i z_i)&z\\z^{\mathsf T}&1\end{pmatrix},
+ \qquad U=P_x-2\diag(l_i z_i)-zz^{\mathsf T}\succ0 .
+\]
+Here \(x\) and \(z\in\R^2\) are free. In particular the target is
+\((p,0)\). Conversely the original unit-diagonal conditions hold
+identically after the inverse congruence.
+
+\band{\HH{A two-parameter slice of the sample space}
+Choose
+\[
+ T=\diag(-1/2,-1/2+\delta),\quad N=P+PTP,\quad b=PTl,\quad
+       S'=\begin{pmatrix}N&b\\ b^{\mathsf T}&1/\epsilon\end{pmatrix}.
+\]
+These are exactly samples of (1) with \(w_1=T_{11}/B,\ w_2=T_{22}/C\)
+and \(w_3=1/\epsilon-1-l^{\mathsf T}Tl\).
+They are positive definite for small \(|\delta|\) and small
+\(\epsilon>0\), since \(N(0)=dI/2\).}
+
+\foot{The parameters are rational functions in the sense needed
+on page 2. The fixed numbers \(p,l,B,C\) are real constants.
+As \(\epsilon\) decreases the third coefficient in (1) tends to
+positive infinity.}
+
+\page{Connected case}{03 \quad The global comparison}{Only two local branches can win}
+Drop the term \(1/\epsilon\) independent of \(Y'\).
+By the block inverse formula the objective is
+\[
+  \Phi=\log\det U+
+       \Tr\bigl(U^{-1}(N-bz^{\mathsf T}-zb^{\mathsf T}
+                                   +zz^{\mathsf T}/\epsilon)\bigr).    \tag{2}
+\]
+At \(z=0,\delta=0\) it equals
+\(\psi(x)=\log(1-x^2)+d/(1-x^2)\).
+This has exactly two global minima, \(p,-p\), both with second
+derivative \(4p^2/d^2>0\).
+
+\head{Control of the full domain}
+The matrix in parentheses in (2) is
+\[
+        N-\epsilon bb^{\mathsf T}
+                   +\epsilon^{-1}(z-\epsilon b)(z-\epsilon b)^{\mathsf T}.
+\]
+For small parameters the first part is bounded below by \(cI\)
+for a fixed \(c>0\). The value at \((p,0)\) stays bounded.
+On that sublevel each eigenvalue \(\lambda\) of \(U\) is confined
+to a compact subset of \((0,\infty)\), since
+\(\log\lambda+c/\lambda\) is bounded below and tends to infinity
+at either endpoint. Also \(z-\epsilon b=O(\sqrt\epsilon)\).
+The formula for \(U\) now bounds \(x\).
+Minima exist and, as \((\delta,\epsilon)\to(0,0^+)\), every limit
+of them has \(z=0\) and \(x=\pm p\). Indeed the square term is
+nonnegative and the value at the fixed target tends to \(\psi(p)\).
+
+\band{\HH{Two and only two candidates for a global minimum}
+Near either limit point, multiply the \(z\)-gradient by
+\(\epsilon\). At \(\epsilon=0\) the resulting analytic system
+vanishes at \(z=0\) and its \(z\)-Jacobian there is
+\(2P_x^{-1}\). The implicit function theorem gives a unique nearby
+solution \(z=\epsilon w(x,\delta,\epsilon)\).
+Substitution in (2) gives an analytic reduced objective even at zero.
+Its \(x\)-derivative has a simple root near each of \(\pm p\).
+The branch near \(p\) is identically \((p,0)\) by stationarity.
+Denote the other by \((x_*,z_*)\).}
+
+\foot{The compactness argument excludes all other global minimizers
+uniformly in a sufficiently small rectangle. Both branches are strict
+local minima there by the positive \(z\)-block and the reduced second
+derivative. The score equations used for these branches are rational.}
+
+\page{Connected case}{04 \quad The local calculation}{Locate the tie and differentiate its determinant}
+Write \(R_x=P_x^{-1}\).
+At \(\delta=0\) the coefficient of \(\epsilon\) in
+\(\Phi(x,\epsilon w)\) is
+\[
+  w^{\mathsf T}R_xw-2w^{\mathsf T}(R_x b+c(x)l),\qquad
+  c(x)=\frac1{1-x^2}-\frac{d(1+x^2)}{2(1-x^2)^2}.
+\]
+Indeed \(c(x)\) is either diagonal entry of \(R_x-R_x N R_x\).
+Minimization gives
+\[
+ w_0(x)=c(x)P_x l-Pl/2,\qquad L(x)=w_0(x)^{\mathsf T}R_x w_0(x)
+\]
+and the correction to the reduced objective is \(-\epsilon L(x)\).
+At \(\epsilon=0\) the coefficient of \(\delta\) in the reduced
+objective minus its value at \(p\) is
+\(F(x)=(x-p)^2/(1-x^2)\), by evaluating the rank-one term in \(N\).
+Thus the difference has expansion
+\[
+          \psi(x)-\psi(p)+\delta F(x)-\epsilon L(x)
+                            +O((|\delta|+|\epsilon|)^2).
+\]
+
+\head{The equality curve}
+At the second branch its derivative in \(\delta\) is
+\(F(-p)=4p^2/d>0\) at the origin. There is an analytic equality
+curve \(\delta=\delta(\epsilon)\), starting at zero.
+The preferred branch switches across it, so its positive side in
+\(\epsilon\) is a boundary curve of the pulled-back cell.
+
+\band{\HH{First derivatives along this curve}
+At zero, with primes on \(x_*,z_*\) denoting differentiation in
+\(\epsilon\) along the tie, one obtains
+\[
+\begin{aligned}
+ z_*'&=w_0(-p)=-p(l_2,l_1)^{\mathsf T},\\
+ \delta'&=L(-p)/F(-p)=(l_1^2+l_2^2+2p l_1 l_2)/4,\\
+ x_*'&=\frac{L'(-p)-\delta'F'(-p)}{4p^2/d^2}
+                                      =-\frac{3+p^2}{2}l_1l_2 .
+\end{aligned}
+\]
+For the last equality use \(c(-p)=1/2\),
+\(c'(-p)=p(1+p^2)/d^2\), and \(F'(-p)=-4p(1+p^2)/d^2\).}
+
+\foot{The \(x\)-equation is differentiated after solving for \(z\).
+The first variation of the value itself has no term from \(x_*'\),
+since \(\psi'(-p)=0\).}
+
+\page{Connected case}{05 \quad The obstruction}{The determinant really changes}
+Along the equality curve, the determinant ratio is
+\(R(\epsilon)=\det U(x_*,z_*)/d\).
+The common congruence does not change this ratio.
+Differentiating \(\log\det U\) at \(P_{-p}\) gives
+\[
+ \boxed{\displaystyle
+    \left.\frac{d}{d\epsilon}\log R(\epsilon)\right|_0
+         =\frac{2p x_*'-2l^{\mathsf T}z_*'}{d}
+         =p l_1 l_2\ne0.}
+\]
+In particular \(R\) takes infinitely many distinct positive values
+accumulating at \(1\) in every sufficiently short positive interval.
+
+\head{Finish the connected case}
+Assume \(\Voro(A)\) semialgebraic. In the rectangle of page 4
+with \(\epsilon>0\), take the relative boundary of its inverse
+image under the rational sample map. Add variables \(x,z\) near
+the second limit point. Impose the score equations and the strict
+positive definite condition. Use a sufficiently small fixed box
+about \((-p,0)\), so by page 4 each parameter has at most one
+such solution. These tests are semialgebraic after clearing the
+nonzero denominators.
+
+Map these data to the pair
+\[
+   \left(\frac{\det Y'}{\det A'},\
+           \Tr\big(S'((A')^{-1}-(Y')^{-1})\big)\right),
+               \qquad A'=P\oplus1 .
+\]
+This map is rational. By equality of the two objectives, its image
+contains \((R(\epsilon),\log R(\epsilon))\) for the entire short
+positive curve. This contradicts the obstruction on page 2.
+It proves the connected case. \emptyend
+
+\band{\HH{One rational target}
+Take \(u=3/5,\ v=5/13,\ p=1/2\), so that
+\(a=uv+p\sqrt{BC}=3/5\).
+The three correlations are \(3/5,3/5,5/13\).
+The limiting derivative of the logarithmic ratio is
+\((1/2)(3/4)(5/12)=5/32\).}
+
+\foot{If ties are omitted from the definition, the same separating
+curve is still in the relative boundary. The proof here uses the
+closed comparison of page 1. The disconnected classification below
+uses that convention throughout.}
+
+\page{Disconnected case}{06 \quad Isolate a block}{Optimize the cross correlations exactly}
+Permutations and sign changes reduce the remaining targets to
+\(A=P_p\oplus1\), \(0\le p<1\).
+Write \(d=1-p^2,\ a_+=1+p,\ a_-=1-p\).
+All candidate samples are
+\[
+ S=T\oplus s,\qquad T=P_p+P_p\diag(\alpha,\beta)P_p\succ0,\quad s>0.
+\]
+Put \(v=1+\alpha+\beta\) and
+\(c=\lambda_{\min}(P_p^{-1/2}TP_p^{-1/2})\).
+The candidate covariance is
+\(Y=\left(\begin{smallmatrix}P_x&z\\z^{\mathsf T}&1\end{smallmatrix}\right)\).
+For fixed \(x\), let \(t=z^{\mathsf T}P_x^{-1}z\in[0,1)\).
+The minimum of the objective over this level is
+\[
+ \log(1-x^2)+\Tr(P_x^{-1}T)+\log(1-t)+
+                         \frac{s+t\,c(x)}{1-t},
+ \quad c(x)=\lambda_{\min}(P_x^{-1/2}TP_x^{-1/2}).
+\]
+Indeed the extra quadratic term is minimized in a smallest
+eigendirection. Differentiate in \(t\) to obtain the minimizing
+\(t=(1-s-c(x))_+\).
+
+\band{\HH{Reduced difference}
+Put \(y=1-x^2\), and \(\phi(u)=\log u+1-u\) for \(0<u<1\),
+\(\phi(u)=0\) for \(u\ge1\). The minimum difference from \(A\)
+for this \(x\) is
+\[
+   \log(y/d)+d/y-1+\frac{v(x-p)^2}{y}+\phi(s+c(x)).                 \tag{3}
+\]
+The trace term before optimizing is
+\(v+(d+v(x-p)^2)/y\).}
+
+\head{Two necessary conditions when \(p>0\)}
+The comparison with \(x=-p,z=0\) forces \(v\ge0\).
+Optimizing in \(t\) at \(x=p\) forces \(s+c\ge1\), or equivalently
+\[
+                  \diag(\alpha,\beta)+sP_p^{-1}\succeq0 .
+\]
+We shall prove that these two polynomial tests suffice exactly in
+the large-\(p\) range. For the small-\(p\) proof, including \(p=0\),
+it will be enough to use \(v>0\).
+
+\foot{The scalar \(v\) in the remainder of the proof is a sample
+parameter, independent of the \(v\) used for the earlier connected
+target.}
+
+\page{Disconnected case}{07 \quad Sufficient conditions}{An extremal sample on the boundary}
+Assume \(p>0,\ v\ge0,\ s+c\ge1\).
+For \(s\ge1\), (3) is nonnegative since \(\phi=0\)
+and \(-\log u+u-1\ge0\). This argument allows a semidefinite \(T\).
+
+Suppose \(s<1\). The objective difference at fixed \(Y\) is affine
+in \((\alpha,\beta,s)\), and the matrix inequality on page 7 is
+homogeneous. Follow the ray from the origin through the sample
+until \(s=1\) or \(\alpha+\beta=-1\), whichever comes first.
+Along this segment \(T\succeq(1-s)P_p\).
+By convexity of the inequalities it suffices to treat the origin
+and the endpoint. Singular samples at endpoints are used only in
+the affine comparison.
+
+\head{The origin}
+Here \(s=0,\ T=P_p\).
+In the common eigenbasis of \(P_p,P_x\) their eigenvalue ratios
+are \(r_\pm=(1\pm p)/(1\pm x)\).
+Before the gain \(\phi\), (3) is
+\(\sum_\pm(r_\pm-1-\log r_\pm)\).
+If the smaller ratio is below one, the gain cancels precisely its
+summand. Thus the difference is always nonnegative.
+
+\head{The endpoint \(v=0\)}
+It suffices to test the smallest permitted \(s=1-c\) by monotonicity
+of (3). Now \(T=d\diag(-\beta,-\alpha)\) and its trace is \(d\).
+Its generalized eigenvalues at \(p\) sum to one. Write
+\(q=c(1-c)=\det T/d\le d/4\). Direct solution of the quadratic gives
+\[
+         c(x)=\frac{d}{2y}\left(1-\sqrt{1-4qy/d}\right).
+\]
+This is increasing in \(y\), as is clear after rationalizing.
+If \(y\ge d\) there is no gain.
+For \(y<d\) the largest drop \(c-c(x)\) occurs at \(q=d/4\),
+since its derivative in \(q\) is
+\[
+            (1-4q)^{-1/2}-(1-4qy/d)^{-1/2}\ \ge\ 0.
+\]
+So the worst case is the balanced sample.
+
+\band{\HH{The only endpoint left to test}
+\[
+       T=\tfrac d2 I,\qquad \alpha=\beta=-1/2,\qquad
+                      s=a_+/2,\qquad |x|>p .
+\]}
+
+\foot{This reduction is a comparison of objective values throughout
+the feasible region. A check of the Hessian alone would only give
+necessary conditions.}
+
+\page{Disconnected case}{08 \quad Locate the threshold}{A quadratic decides the large-correlation case}
+At the endpoint on page 8 let
+\(T_0=1-|x|\in(0,a_-)\), the smaller eigenvalue of \(P_x\).
+Write \(b=d/2,\ s=a_+/2\). The larger eigenvalue of \(P_x\)
+is \(2-T_0\), and \(c(x)=b/(2-T_0)\).
+Here \(s+c(x)<1\), so the optimizing cross correlation is nonzero.
+
+\head{The reduced objective}
+After substituting its minimizing value in the page 7 formula,
+the objective, with the original additive constant, is
+\[
+              h(t)=\log((2s+b-st)t)+b/t+1,\qquad t=T_0 .
+\]
+At \(t=a_-\) the value is exactly the objective at \(A\).
+The derivative has the sign of
+\[
+             N(t)=-2s t^2+(2s+b+bs)t-b(2s+b) .
+\]
+The denominator is \(t^2(2s+b-st)>0\).
+An elementary calculation gives
+\[
+        N(a_-)=0,\qquad N'(a_-)=a_+(1-a_- -a_-^2/4).
+\]
+
+\band{\HH{The transition at \(\rr=3-2\sqrt2\)}
+When \(p\ge\rr\) this last derivative is nonnegative.
+Since the quadratic opens down, \(N(t)<0\) for all \(0<t<a_-\).
+It follows that \(h(t)>h(a_-)\) on this interval.
+Pages 7--8 prove the exact description, within the positive
+definite samples of the specified form,
+\[
+       \boxed{1+\alpha+\beta\ge0,\qquad
+                     \diag(\alpha,\beta)+sP_p^{-1}\succeq0 .}
+\]
+This is semialgebraic and includes equality at the threshold.}
+
+For \(p<\rr\) the derivative is negative.
+Immediately to the left of \(a_-\), \(N(t)>0\), so some feasible
+point has strictly smaller objective than \(A\).
+This conclusion also holds for \(p=0\), by the same endpoint
+calculation. We use the strict inequality to produce a family of
+ties at different samples.
+
+\foot{Failing the two proposed inequalities as a sufficient test
+would not by itself prove nonsemialgebraicity. The next two pages
+supply the needed logarithmic obstruction.}
+
+\page{Disconnected case}{09 \quad Small correlations, including zero}{A competitor with a nonzero cross correlation}
+Fix \(0\le p<\rr\) and use the two-parameter family
+\[
+          \alpha=\beta=(v-1)/2,\qquad 0<v\ll1 .
+\]
+In the common eigenbasis of \(P_x,P_p\), \(T\) has diagonal entries
+\[
+       a(v)=d/2+a_+^2v/2,\qquad b(v)=d/2+a_-^2v/2 .
+\]
+Thus \(c(p)=a_-/2+a_+v/2\), and \(s_0(v)=1-c(p)\).
+At \(s=s_0(v)\) the fixed strict improvement found on page 9
+persists by continuity. At \(s=1\) all competitors with \(z\ne0\)
+lose, and with \(z=0\) the last square in (3) gives strict
+inequality for \(x\ne p\).
+
+\head{The transition is interior}
+For \(v\) in a small closed interval of positive values,
+\(\inf_{|x|<1} c(x)>0\) uniformly, since \(P_x\preceq 2I\)
+and \(T\) has a uniform positive lower bound.
+Hence (3) is nonnegative for all \(s\) sufficiently close to one.
+By monotonicity and closedness there is a threshold
+\(s_*(v)\in(s_0(v),1)\) for membership in the cell.
+
+At this threshold a different global minimum exists.
+Approach from lower \(s\) with improving minimizers.
+Since the samples have a common positive lower bound and the
+correlation matrices are bounded, sublevels stay away from singular
+matrices by the same eigenvalue argument as on page 4.
+A limit cannot have \(x=p\), since \(s_*(v)+c(p)>1\)
+prevents any gain near \(p\). It must have \(z\ne0\), since the
+base difference in (3) is strictly positive for \(x\ne p\).
+
+\band{\HH{Two possible directions}
+Select the active eigenvector of \(P_x\) giving the smallest ratio.
+Call its sample eigenvalue \(a\), and the other \(b\).
+There are just two choices, interchanging \(a(v),b(v)\).
+Write \(t\in(0,2)\) for the inactive eigenvalue of \(P_x\).
+The determinant and the optimized objective at a tie are
+\[
+               D=(2s+a-st)t,\qquad \log D+1+b/t.
+\]
+For either direction the corresponding scalar function is minimized
+at the selected \(t\), since nearby points in that direction are
+also feasible and active. This remains true at a repeated ratio.}
+
+\foot{Consequently the derivative with respect to \(t\) must vanish.
+The target value is \(\log d+1+v+s\), by the trace on page 7.}
+
+\page{Disconnected case}{10 \quad The logarithmic obstruction}{The tied determinants cannot be constant}
+For either direction write \(a=e+\alpha_1 v,\ b=e+\beta_1 v\)
+with \(e=d/2,\ \alpha_1=A^2/2,\ \beta_1=B^2/2\), where
+\((A,B)=(a_+,a_-)\) or the reversed pair. The stationary and
+value equations are
+\[
+  D=(2s+a-st)t,\qquad
+  s=D(t-b)/t^3,\qquad \log(D/d)=s+v-b/t .                           \tag{4}
+\]
+
+\head{Finitely many ties at any fixed determinant}
+Fix \(D>0\), put \(c=\log(D/d)\), and substitute the middle
+equation in the other two. This gives \(g(t)v=f(t)\) and
+\(j(t)v=h(t)\) with
+\[
+\begin{aligned}
+ f&=D(2t^2-2t+e(2-t))-e t^3,&
+ g&=\alpha_1t^3-D\beta_1(2-t),\\
+ h&=c t^3+e t^2-D(t-e),&
+ j&=t^3-\beta_1t^2-D\beta_1 .
+\end{aligned}
+\]
+The coefficient of \(t^2\) in \(fj-gh\) is \(-D^2\beta_1\ne0\),
+so only finitely many \(t\)'s occur. If \(g=j=0\), use
+\(D\beta_1=t^2(t-\beta_1)\) to obtain
+\[
+      \alpha_1 t=(t-\beta_1)(2-t),\qquad (t-B)^2=0.
+\]
+This would force \(x=p\), excluded on page 10.
+Thus at least one equation determines \(v\).
+
+\band{\HH{Finish the small-correlation case}
+If the cell were semialgebraic, its boundary in our two-parameter
+family would be semialgebraic of dimension at most one.
+Adjoin either choice of direction and all stationary values
+\(t\in(0,2)\) from the first two equations of (4).
+There are at most two per direction, since the derivative numerator
+is the nonzero quadratic
+\(-2st^2+(2s+a+bs)t-b(2s+a)\).
+Map these candidates to \((D/d,s+v-b/t)\).
+The third equation places infinitely many distinct points of the
+logarithm graph in this image, by the preceding finiteness.
+The determinants stay bounded above and away from zero on our
+closed interval by compactness of the sublevels.
+This contradicts page 2.}
+
+\foot{This proves Theorem 1 in full. The semialgebraic candidate set
+used in the contradiction contains every tied candidate. There is no
+assumption that the comparison by a logarithm is semialgebraic.}
+
+\page{Larger sizes}{11 \quad Proof of Theorem 2}{Freezing all but three variables}
+Let \(J\) be a triple and \(B\) its conditional correlation matrix
+under \(A\). In (1) increase all outside coefficients to a common
+\(t\). The coefficients are nonnegative. Their simultaneous zero
+locus consists of the \(Y\)'s agreeing with \(A\) on every column
+outside \(J\). Call this the constrained family.
+
+Subtract the linear regression on the outside variables and rescale
+the three conditional standard deviations to one. Precisely, let
+\(R=\diag(\sqrt{C_{ii}})\) for the Schur complement \(C\)
+of the outside block of \(A\). The upper block of the common
+congruence is \(R^{-1}(I,-A_{J,J^c}A_{J^c,J^c}^{-1})\).
+On the constrained family this sends the three-variable block to
+a general correlation matrix, the target to \(B=R^{-1}CR^{-1}\),
+and the effective sample to \(B+B\diag(C_{ii}w_i)_{i\in J}B\).
+Thus the three-variable comparison is exactly the restriction of (1).
+
+\head{Recover the smaller cell by a closure}
+Project the full cell in its normal parameters onto \(w_J\).
+Intersect its closure with the open set where the effective sample
+is positive definite. This gives exactly the smaller cell in the
+displayed coordinates. One containment follows from the constrained
+comparison and continuity.
+
+For the reverse, take a smaller-cell parameter \(w_J\).
+For each \(0<\eta<1\) replace it by \((1-\eta)w_J\).
+In the constrained comparison this includes a positive weight
+\(\eta\) on the sample \(B\), so the target is the unique optimum
+and the objective Hessian there is positive definite.
+For large \(t\) the full sample is positive definite by its Schur
+complement. Fix one such \(t_0\). Sublevels at the target for
+\(t\ge t_0\) lie in a common compact subset by (1).
+Any improving sequence as \(t\to\infty\) must converge to the
+constrained optimum.
+
+\band{At the target the Hessian of the outside penalty has kernel
+exactly the tangent space to the constrained family, by the squares
+in (1). Adding a sufficiently large multiple therefore gives a
+positive definite Hessian. The target is a strict local minimum on
+one fixed neighborhood for that \(t\), and remains so for all larger
+\(t\) by monotonicity. This excludes the improving sequence.
+Let \(\eta\downarrow0\) to obtain the claimed closure.}
+
+\foot{Projections and closures preserve semialgebraicity. A single
+nonsemialgebraic conditional cell now suffices.}
+
+\page{Larger sizes}{12 \quad Consequences}{The role of the concentration graph}
+The inverse conditional covariance of a triple is the corresponding
+principal submatrix of \(A^{-1}\).
+Diagonal rescaling does not affect connectedness of a support graph.
+A positive definite matrix has disconnected graph exactly when it
+is block diagonal after permutation. This is unchanged by inversion.
+
+\head{Two ways to choose the triple}
+If the graph of \(A^{-1}\) has a component on at least three vertices,
+choose a vertex with two neighbors in that component.
+The three-vertex principal submatrix is connected, so the conditional
+correlation matrix is connected. By Theorem 1 its cell is
+nonsemialgebraic, hence so is the original cell.
+
+Otherwise every component has at most two vertices. For \(n\ge5\)
+there are at least three components. Take one vertex from each of
+three components. Their conditional correlation matrix is the
+identity, handled by the small-correlation case of Theorem 1.
+This proves Theorem 2. \emptyend
+
+\band{\HH{The resulting range}
+\begin{itemize}
+\item At \(n=3\) page 1 gives the complete classification.
+The connected case includes a Zariski open dense set of targets.
+\item At \(n=4\) only two independent correlated pairs, both of
+magnitude at least \(3-2\sqrt2\), can evade the reduction.
+The argument here leaves these cases open.
+\item At \(n\ge5\) every target in the positive definite part
+has a nonsemialgebraic cell.
+\end{itemize}}
+
+\head{Why this question belongs with degree counts}
+The covariance score equations and positivity tests can be expressed
+by polynomial equations and inequalities after denominators are cleared.
+Even when two candidate points are unique on their local branches,
+comparing their likelihoods can take us outside the semialgebraic
+category. In particular no finite collection of polynomial rank tests
+on the sample, with fixed real coefficients, can decide membership
+in the cells proved nonsemialgebraic here. Each rank condition is a
+finite Boolean combination of minor tests.
+
+\foot{This is a limitation on sample-dependent polynomial tests for
+global optimality. It is compatible with the algebraic invariants of
+generic critical counts studied in the companion papers.}
+
+\page{Sources and checks}{13 \quad Verification}{The distinction between a score and a tie}
+\raggedright
+\head{The original question}
+\href{https://arxiv.org/pdf/2203.01487\#page=6}{Yulia Alexandr and
+Serkan Ho\c{s}ten, \textit{Logarithmic Voronoi cells for Gaussian models}},
+define the cell by global maximization and prove its convexity.
+Their \href{https://arxiv.org/pdf/2203.01487\#page=17}{Theorem 24}
+treats the bivariate model. Their
+\href{https://arxiv.org/pdf/2203.01487\#page=22}{Conjecture 27}
+asks about general points of the size-three elliptope. The bivariate
+problem has a special symmetry at a switch. The two maximizers
+there can have identical determinants.
+
+\head{Nearby results}
+\href{https://arxiv.org/pdf/2012.03903\#page=22}{Am\'endola and
+Zwiernik, \textit{Likelihood geometry of correlation models}},
+Proposition 6.1 and the discussion that follows, distinguish the
+linear critical-point condition from global comparison.
+\href{https://arxiv.org/abs/2608.18434}{Alexandr,
+\textit{Boundaries of logarithmic Voronoi cells can be transcendental}},
+gives examples for discrete probability models. The covariance
+calculation here instead uses the sample-dependent determinant ratio
+of two competing correlation matrices.
+
+For the background on semialgebraic sets see
+\href{https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf}{Coste,
+\textit{An introduction to semialgebraic geometry}}.
+The projection and dimension arguments require only real
+polynomial inequalities, allowing arbitrary real coefficients.
+
+\band{\HH{Checks included with this manuscript}
+The file \texttt{lab/elliptope.py} verifies the first variation in
+(2), the two derivatives on page 5, the determinant derivative on
+page 6, the threshold quadratic and the two polynomial equations
+on page 11 by symbolic identities. In particular it verifies the
+nonzero coefficient in the elimination before imposing the
+logarithmic equality.}
+
+\head{Proof boundaries}
+These checks do not certify compactness or semialgebraicity.
+The argument uses the implicit function theorem in a small open
+rectangle, and the equal-value test only after establishing global
+competition. No generic complex likelihood count is used in the
+classification.
+
+\foot{This paper treats a limitation of algebraic degree data.
+The direction that provides the sample-dependent tie is geometric
+and is independent of the three-site axioms. The results and the
+classification are proposed for independent mathematical review.}
+\end{document}

@@ -1,0 +1,454 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{Real roots beyond fine patchworking}
+\input{style}
+\newcommand{\MVs}{\operatorname{MV}}
+\newcommand{\bp}{\mathcal B}
+\newcommand{\all}{\mathcal R}
+\newcommand{\td}{\textit{Counting mixed cells by tensor rank}}
+\newcommand{\ester}{\href{https://arxiv.org/pdf/1801.08260\#page=2}{Esterov, Definition 1.3 and Theorem 1.5}}
+\newcommand{\pt}{\href{https://arxiv.org/pdf/2612.02674\#page=4}{Bihan, Theorem 2.3}}
+\newcommand{\TR}{\operatorname{Tr}}
+\hypersetup{pdftitle={Real roots beyond fine patchworking},
+pdfsubject={An exponential separation for irreducible systems of quadrics and obstructions from trace forms}}
+\begin{document}
+\color{ink}
+
+\page{Main result}{Research manuscript \quad / \quad \mydate}{Real roots beyond fine patchworking}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}How much real geometry can be lost by passing to binomial cells?\par}
+
+For \(r\ge1\), consider a cycle of \(r\) blocks of quadrics, with
+indices modulo \(r\). All displayed coefficients are real and nonzero.
+\[
+ \begin{aligned}
+        x_i^2&=a_i+b_i y_{i+1},\qquad z_i^2=c_i+d_i y_{i+1},\\
+        y_i^2&=e_i x_i+f_i z_i+g_i x_i z_i .
+ \end{aligned}                                                    \tag{1}
+\]
+Write \(\all_r\) for the largest number of simple real torus roots.
+Write \(\bp_r\) for the largest such number produced by a fine
+regular mixed subdivision with binomial initial systems, in the
+sense on page 2.
+
+\band{\HH{Theorem A \quad Same supports, different counts}
+The BKK number is \(8^r\). We have
+\[
+        \boxed{\quad\bp_r=4^r+2^r,\qquad \all_r\ge6^r.\quad}
+\]
+Both constructions use the exact supports in (1). Thus
+\(\all_r/\bp_r\ge(3/2)^r/(1+2^{-r})\). Every tuple is reduced and
+irreducible with full symmetric generic monodromy.}
+
+\head{Can all \(8^r\) roots be real?}
+\lead{Theorem B}
+No. In fact \(\all_1=6,\ 36\le\all_2\le56\), and for \(r\ge3\)
+\[
+                      \all_r\le8^r-8^{r-2}.
+\]
+For one block the proof uses two moment inequalities. For longer
+cycles we exhibit a subspace on which the Hermite trace form vanishes.
+
+\foot{The comparison counts all real signs. It does not impose an
+upper bound on general degenerations, nonlinear initial systems
+or continuation outside the small-parameter regime.}
+
+\page{The comparison}{01 \quad Definitions}{Two ways of choosing coefficients}
+The first maximum allows all real nonzero coefficients.
+The second starts with a height on every term of every row.
+Give a term of height \(h\) a coefficient
+\(t^h(\gamma+o(1))\), where \(t>0\) tends to zero and
+\(\gamma\ne0\) is real. Work with heights inducing a fine regular
+mixed subdivision. In particular every fully mixed cell is the sum
+of one edge per row, with the active pair unique in each row.
+One can take rational heights by staying inside the same open cone.
+
+\head{What is counted at a cell?}
+For a weight \(p\), the cost of an exponent \(v\) is
+\(h+\langle v,p\rangle\). At a transverse tropical point each minimum
+is attained twice and the active differences form a nonsingular
+integer matrix \(D\) with one difference per row. The leading
+equations are \(X^D=b\) with \(b\) real and entrywise nonzero.
+The absolute values of a real solution are uniquely determined by
+\(D\log|X|=\log|b|\). Signs solve a linear system over \(\F_2\).
+
+\band{\HH{The two local degrees}
+A cell contributes \(d=|\det D|\) complex roots. Its real count is
+\[
+          0\quad\text{or}\quad 2^{3r-\rank_{\F_2}D},
+\]
+according to consistency of the signs. These are precisely the total
+and real counts in the corresponding finite character group.}
+
+Smith reduction gives the first formula. The logarithmic Jacobian
+is nonsingular at every leading root, so each lifts uniquely after
+scaling the variables by \(t^p\). Every real leading root has a real
+lift, and conversely. Summing the determinants gives mixed volume.
+For (1) this accounts for every root by page 3.
+
+\foot{See \BKK{}, the lifting argument in \pt{} for positive roots
+and \td{}, pages 8--10, for the character calculation and its
+interpretation by normalized evaluation matrices.}
+
+\page{The complex problem}{02 \quad Independence of the blocks}{Coupling preserves full degree}
+Use the weighted monomial order giving \(x,z\) weight 2 and \(y\)
+weight 3, with any monomial tie breaker. The leading monomials in
+(1) are the individual squares, pairwise coprime. Thus (1) is a
+Gr\"obner basis, with squarefree basis in the quotient. Its affine
+length is \(2^{3r}=8^r\).
+
+For generic coefficients all these solutions are simple and in the
+torus. Indeed page 4 gives one such example, which persists on an
+open neighborhood. Equivalently one can test the determinant of
+the trace pairing and of multiplication by each variable in this
+fixed basis. By \BKK{} the mixed volume is \(8^r\). A collection of
+simple real torus points of a special system persists under small
+generic real perturbations. This lets us use simple full fibers for
+all upper bounds.
+
+\head{Why the supports cannot be separated}
+Write \(X_i,Z_i,Y_i\) for the corresponding lattice unit vectors.
+The differences in the last equation include \(X_i,Z_i\) up to
+sign, and the first equation supplies \(Y_{i+1}\). Thus the joint
+difference lattice is the full lattice.
+
+Select one difference per support as follows.
+\[
+                 2X_i,\quad 2Z_i,\quad 2Y_i-X_i-Z_i .
+\]
+These form a rational basis. If a subtuple spans dimension equal
+to its cardinality, all its differences lie in the span of its
+selected basis vectors. Including the \(y_i\) equation forces
+both \(x_i,z_i\) equations, by the differences \(X_i,Z_i\).
+Including either of those forces the \(y_{i+1}\) equation, since
+\(Y_{i+1}\) has a nonzero coefficient there. The cycle forces every
+equation.
+
+\band{Every nonempty proper subtuple therefore spans dimension
+strictly larger than its size. By \ester{}, this tuple is reduced
+and irreducible and has the full symmetric group on \(8^r\) sheets
+as its generic geometric monodromy group.}
+
+\page{An explicit lower bound}{03 \quad Contraction on a disk}{Six choices per block}
+Take the same coefficient choice in every block,
+\[
+    x_i^2=1+y_{i+1}/100,\qquad z_i^2=1+y_{i+1}/50,\qquad
+    y_i^2=-x_i-z_i-x_i z_i.                                      \tag{2}
+\]
+We will count all complex solutions, with their real types.
+
+\head{A local analytic map}
+On the closed complex disk \(|u|\le2\), choose either sign
+\(\sigma,\tau\in\{\pm1\}\) for
+\[
+       X(u)=\sigma\sqrt{1+u/100},\quad Z(u)=\tau\sqrt{1+u/50},
+       \qquad F(u)=-X-Z-XZ .
+\]
+The square roots on the right start at \(1\).
+By rationalizing the difference,
+\(|X-\sigma|\le.02,\ |Z-\tau|\le.04\), since the principal
+square roots have positive real part. Thus
+\[
+ |F(u)-F(0)|\le.02+.04+.02\cdot1.04+.04<.13.
+\]
+Here \(F(0)\) is \(-3\) for the pair \((+,+)\), and \(1\) for
+each of the other three pairs. The two branches \(Y=\pm\sqrt F\)
+are analytic near the disk, nonzero, and satisfy \(|Y|<2\).
+Also \(|X'|\le1/(200\sqrt{.98})\) and
+\(|Z'|\le1/(100\sqrt{.96})\), so \(|Y'|<.03\).
+
+\head{Closing the cycle}
+Choose all three signs independently in each block. The map
+\(y\mapsto (Y_i(y_{i+1}))_i\) is a contraction of the closed
+polydisk in the sup norm. Its unique fixed point is simple,
+since identity minus its derivative is invertible. Elimination of
+the three local square roots uses only nonzero derivatives.
+Different choices give distinct solutions as all square roots
+are nonzero. This accounts for all \(8^r\).
+
+\band{For a real solution every pair must avoid \((+,+)\).
+Conversely for any such choices the real box is preserved, so the
+unique fixed point is real. There are exactly \(6^r\) real roots.}
+
+\page{A forced cell}{04 \quad The upper bound for fine liftings}{Every lifting has a distinguished point}
+Shift the height of each row so that its square has height zero.
+Write \(P_i,Q_i,R_i\) for the tropical coordinates of \(x_i,z_i,y_i\).
+For the square in every row to tie for the minimum, we require
+\[
+ \begin{aligned}
+  P_i&=\tfrac12\min(A_i,B_i+R_{i+1}),\\
+  Q_i&=\tfrac12\min(C_i,D_i+R_{i+1}),\\
+  R_i&=\tfrac12\min(E_i+P_i,F_i+Q_i,G_i+P_i+Q_i).
+ \end{aligned}
+\]
+Capital letters on the right other than \(P,Q,R\) are the
+corresponding relative heights. Substitute the first two lines
+into the third. The resulting map on \(R\) has sup norm Lipschitz
+constant at most \(1/2\). Thus the point exists and is unique.
+For a generic lifting there are no extra ties.
+
+\head{How much mixed volume is left?}
+Use indicators \(a'_i,b'_i\in\{0,1\}\) for the two choices of
+\(y_{i+1}\) over the constant. Write
+\((p_i,q_i)\in\{(1,0),(0,1),(1,1)\}\) for the last choice of term.
+The distinguished edge rows are
+\[
+   2X_i-a'_iY_{i+1},\quad 2Z_i-b'_iY_{i+1},\quad
+   2Y_i-p_iX_i-q_iZ_i .
+\]
+Eliminate \(X_i,Z_i\). This contributes a factor \(4^r\);
+the remaining map has rows \(2Y_i-\tfrac12 k_iY_{i+1}\)
+with \(k_i=p_i a'_i+q_i b'_i\).
+
+\band{\HH{Determinant and remainder}
+Expanding the cyclic determinant, the identity and the full cycle
+give
+\[
+             d_0=8^r-2^r\prod_i k_i,\qquad
+             8^r-d_0=2^r\prod_i k_i\le4^r .
+\]
+For \(r=1\) the two terms are in the same entry and the formula
+is unchanged. In particular this is always a transverse point
+when the choices are unique.}
+
+\foot{Generic heights suffice for the upper bound. Every fine
+regular subdivision is unchanged by sufficiently small perturbation
+of the heights inside its open cone.}
+
+\page{Sharpness}{05 \quad Parity of the forced cell}{The loss in the distinguished cell}
+Modulo 2 the last row of each block gives a nonzero vector on its
+own pair \(X_i,Z_i\). Thus the distinguished matrix has rank at
+least \(r\). If any \(k_i=0\), the remainder on page 5 is zero
+and the total real count is at most \(2^{2r}\).
+
+If the remainder is positive, every \(k_i>0\). Then at least one
+of \(a'_i,b'_i\) is one in each block, so all \(Y_{i+1}\) also
+occur as unit rows modulo 2. The rank is at least \(2r\), giving
+at most \(2^r\) real points in this cell. Even if the entire
+remainder is real, the count is at most \(2^r+4^r\).
+
+\head{One lifting attains the bound}
+Take
+\[
+ x_i^2=t^4+y_{i+1},\qquad z_i^2=t^3+y_{i+1},\qquad
+ y_i^2=x_i z_i+t x_i+t^2 z_i.                                   \tag{3}
+\]
+At the distinguished point all weights are zero. Here
+\(k_i=2\). The leading equations imply
+\(x_i^2=z_i^2=y_{i+1}\) and \(y_i^2=x_i z_i\). Over the reals,
+every \(y_i\) is positive, \(x_i=z_i\), and \(y_i^2=y_{i+1}\).
+Thus every \(y_i=1\), with two real choices per block.
+
+\band{\HH{The other points}
+In every block choose either of the following triples of weights
+and leading equations, independently of the other blocks.
+\[
+\begin{array}{c|ccc|lll}
+ &P_i&Q_i&R_{i+1}&\multicolumn{3}{c}{\text{leading equations}}\\
+\hline
+ A&1&1&2& x_i^2=y_{i+1}&z_i^2=y_{i+1}&z_i=-1\\
+ B&5/2&3/2&4& y_{i+1}=-1&z_i^2=1& x_i=-z_i
+\end{array}
+\]
+In the last row of (3) the square has cost at least four.
+The two active costs are two in case \(A\) and \(7/2\) in case \(B\).
+Each block contributes exactly two simple torus points, both real.}
+
+Thus \(2^r\) additional cells give \(4^r\) roots. All inequalities
+away from the active pairs are strict. A small generic height change
+keeps these cells. Their volumes exhaust \(8^r\), proving Theorem A.
+\emptyend
+
+\page{The trace test}{06 \quad The proof of Theorem B}{Finding a subspace of trace zero}
+Work in a simple real fiber of full length. For its real coordinate
+algebra \(A\), let \(\TR\) be the trace of multiplication. Every
+real point gives one positive square in the pairing
+\(\TR(fg)\), and every conjugate pair gives one positive and one
+negative square. Thus a totally isotropic subspace of dimension
+\(d\) forces at least \(d\) conjugate pairs. Its projection to the
+negative subspace must be injective.
+
+\head{A necessary condition for a diagonal contribution}
+Multiply two squarefree monomials. Denote the added exponents of
+\(x_i,z_i,y_i\) by \(X_i,Z_i,Y_i\in\{0,1,2\}\), now scalars.
+To contribute to the trace, multiplication by this product must
+return some basis word to itself in a path of reductions. Record
+the following counts on such a path.
+\begin{itemize}
+\item \(w_i\) reductions of \(y_i^2\) emit \(p_i\) copies of \(x_i\)
+and \(q_i\) of \(z_i\).
+\item \(A_i,B_i\) reductions of \(x_i^2,z_i^2\) emit a total
+of \(h_i\) copies of \(y_{i+1}\).
+\end{itemize}
+
+\band{\HH{Balance equations}
+All counts are nonnegative integers. Cancellation of the initial
+and final basis word gives
+\[
+\begin{gathered}
+  p_i,q_i\le w_i,\qquad w_i\le p_i+q_i,\qquad h_i\le A_i+B_i,\\
+  X_i+p_i=2A_i,\quad Z_i+q_i=2B_i,\quad Y_i+h_{i-1}=2w_i.
+\end{gathered}                                                   \tag{4}
+\]
+In particular \(h_i\le2+w_i\le3+h_{i-1}/2\), so every \(h_i\le6\)
+and \(w_i\le4\). Infeasibility of (4) proves vanishing for all
+coefficient choices.}
+
+\foot{The converse is unnecessary. Contributions from different
+paths may cancel. This argument uses the same squarefree quotient
+basis as the proof of the degree on page 3.}
+
+\page{Longer cycles}{07 \quad Three consecutive blocks}{A uniform loss of real roots}
+For \(r\ge3\) fix three consecutive blocks. Consider the subspace
+with monomial basis
+\[
+  z_1^{u} z_2^{v} y_3 \cdot m,\qquad u,v\in\{0,1\},
+\]
+where \(m\) is an arbitrary squarefree monomial on blocks \(4,\ldots,r\).
+These basis elements have disjoint exponent words.
+
+\head{Two steps reduce the possible input to the third}
+In any product from this basis, \(X_1=Y_1=X_2=Y_2=0\).
+The first block has \(w_1\le3\). As \(p_1\) is even, \(A_1\le1\).
+Also \(Z_1+q_1\le5\), so \(B_1\le2\) and \(h_1\le3\).
+
+Now \(w_2\le1\), giving \(A_2=0,B_2\le1\) and \(h_2\le1\).
+The third block has \(Y_3=2\), forcing \(w_3=1\).
+Both \(X_3,Z_3\) vanish, so \(p_3,q_3\) must be even.
+Neither can exceed one. This contradicts \(p_3+q_3\ge1\).
+
+\band{The subspace is totally isotropic of dimension \(4\cdot8^{r-3}\).
+This proves \(\all_r\le8^r-8^{r-2}\).}
+
+\head{Two blocks}
+An isotropic family of size four for \(r=2\) is
+\[
+                  y_1,\qquad y_1z_1x_2,\qquad z_1y_2,\qquad x_2y_2 .
+\]
+Here is a finite test for all its products. For each block choose
+\(w_i\in\{0,\ldots,4\}\). Let \(p_i,q_i\) be the largest numbers
+at most \(w_i\) with the parities of \(X_i,Z_i\), respectively.
+Reject negative choices or \(p_i+q_i<w_i\). Check
+\[
+       0\le 2w_{i+1}-Y_{i+1}\le (X_i+p_i+Z_i+q_i)/2.
+\]
+No pair of choices survives for any product. Using the largest
+emissions only relaxes the necessary inequalities, so this suffices.
+The file \texttt{CyclePairs.lean} proves infeasibility directly.
+This gives \(\all_2\le64-8=56\).
+
+\page{One block}{08 \quad A power-sum obstruction}{Two squares rule out eight real roots}
+Drop the block index in (1). Suppose all eight points are real and
+in the torus. Put \(A=a+by,\ C=c+dy\).
+The characteristic polynomial of multiplication by \(y\) is
+\[
+ H(y)=\!\prod_{\sigma,\tau=\pm1}
+ \left(y^2-e\sigma\sqrt A-f\tau\sqrt C-g\sigma\tau\sqrt A\sqrt C\right).
+\]
+Indeed, over \(\R[y]\) the first two equations give a free algebra
+of rank four. The last equation presents the quotient by its
+multiplication matrix, with determinant \(H\) by scalar extension
+to the generic splitting field. Smith reduction over \(\R[y]\)
+identifies this monic determinant with the characteristic polynomial,
+even if several points have the same \(y\) coordinate.
+
+The leading terms are \(y^8-2bdg^2y^6+\cdots\). Hence
+\(\TR(y)=0\) and \(\TR(y^2)=4bdg^2>0\).
+Change the sign of \(y\) if needed to make \(b,d>0\).
+Put \(L=|g|\sqrt{bd}\), scale \(y\) by \(L\), \(x\) by
+\(\sqrt{bL}\), \(z\) by \(\operatorname{sgn}(g)\sqrt{dL}\),
+and rename the coefficients. We now have \(b=d=g=1\).
+
+\head{The first four moments}
+Write \(S=a+c,\ E=e^2+f^2\). In the normalized polynomial the
+coefficients of \(y^5\) and \(y^4\) are
+\(-2(S+E)\) and \(1-2(ae^2+cf^2+ac)-8ef\). Newton's identities give
+\[
+ \begin{aligned}
+  &\TR(y)=0,\quad \TR(y^2)=4,\quad \TR(y^3)=6(S+E),\\
+  &\TR(y^4)=4+8(ae^2+cf^2+ac)+32ef.
+ \end{aligned} \tag{5}
+\]
+Also \(\TR(x)=\TR(z)=0\). For example for \(x\), equations (4)
+give \(2w=h\le w+1/2\), forcing \(w=0\), impossible by parity.
+Thus \(\TR(xz)=4,\ \TR(x^2)=8a,\ \TR(z^2)=8c\).
+Consequently \(a,c\ge0\) and \(0\le\TR((x-z)^2)=8(S-1)\).
+
+\page{The rank consequence}{09 \quad Proof and interpretation}{A gap in ordinary multiplication rank}
+On an all-real fiber every square has nonnegative trace. Apply
+this to \((y^2-\tfrac32(S+E)y-\tfrac12)^2\) and use (5).
+We get
+\[
+  2+9(S+E)^2\le\TR(y^4)\le4+2S^2+(8S+16)E,
+\]
+where the second inequality uses \(4ac\le S^2\),
+\(ae^2+cf^2\le SE\), and \(2ef\le E\). Subtracting gives
+\[
+    0\le2-7S^2+(16-10S)E-9E^2\le-4-(3E-1)^2.
+\]
+This contradiction rules out eight real points. Conjugation gives
+an even number on a simple full fiber, and page 4 attains six.
+This proves Theorem B. \emptyend
+
+\head{What changes at the tensor level?}
+Let \(N=8^r\) and let \(T\) be multiplication in a simple full
+fiber, as a real tensor. If \(R\) points are real, the algebra is
+\(\R^R\times\C^{(N-R)/2}\). Its real and complex ranks satisfy
+\[
+    \rank_{\C}T=N,\qquad \rank_{\R} T=N+(N-R)/2.
+\]
+See \textit{How many different values?}, Theorem D, for an elementary
+proof using the scalar action. The signature of the Hermite form
+is \(R=3\rank_{\C}T-2\rank_{\R}T\).
+
+\band{\HH{Exact penalty for fine patchworking relative to (2)}
+Relative to the explicit system on page 4, the least possible
+real multiplication rank in a fine binomial degeneration, measured
+on its small positive fibers, increases by exactly
+\[
+                          (6^r-4^r-2^r)/2 .
+\]
+The complex rank stays fixed. For \(r=2\) the two fiber counts are
+36 and 20, and the real ranks are 78 and 86.}
+
+\foot{Ordinary tensor rank, real signature and the placed value of
+a normalized evaluation matrix are different measurements. Page 11
+relates the last one to the local sign calculation.}
+
+\page{The comparison in context}{10 \quad What is intrinsic?}{Where cell information stops}
+For a fine lifting let \(L_Q\subset M=\Z^{3r}\) be the edge lattice
+at a cell and let \(\chi_Q\) be its coefficient character. The
+observation hierarchy in \td{} recovers the multiset of these
+lattices at a finite level. In particular it recovers the bound
+\[
+                     \sum_Q |M/(L_Q+2M)|
+\]
+on the real count for this subdivision. To count exactly one must
+also test whether \(\chi_Q\) is positive on \(L_Q\cap2M\).
+This is just the solvability condition for the sign equations
+on page 2. Signed trace probes in \td{} retain that information.
+
+\head{Why the coefficient chamber matters}
+In (2) the equations have three terms competing with \(y_i^2\).
+Their combined sign is positive at three of the four choices of
+\((x_i,z_i)\) near \((\pm1,\pm1)\). Selecting only one competing
+term can lose these possibilities. The uniform upper bound on
+page 6 also covers liftings whose other cells use different
+pairs of terms.
+
+\head{Scope and checks}
+The construction and sign bound use the classical Viro and
+mixed-volume methods, with the sources on pages 2--3. The research
+claims here are the sharp optimum for these supports, the
+unrestricted construction and the trace obstructions. We have no
+proof of the unrestricted optimum for \(r\ge2\).
+The first concrete question is whether more than 36 simple real
+points are possible for the six quadrics with \(r=2\).
+
+\band{\HH{Reproduction}
+\texttt{lab/patchworking.py} checks the cells, one-block eliminant,
+trace tests and rational coefficient bounds. The Lean file
+\texttt{RealPatchworking.lean} proves the integer obstructions from
+(4) and the real contradiction from (5) and the three second
+moments of \(x,z\). Identifying the trace with these equations,
+and the geometric claims about cells and lifts, are written proofs.}
+\end{document}

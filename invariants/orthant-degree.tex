@@ -1,0 +1,1193 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{The minimum degree of a real sign test}
+\input{style}
+\usepackage{tikz}
+\renewcommand{\mydate}{21 December 2026}
+\newcommand{\Cube}{\F_2^m}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\md}{\mathfrak d}
+\newcommand{\ordD}{\mathcal D}
+\newcommand{\Rc}{\mathcal R}
+\newcommand{\ww}{\widehat f}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\hc}{\mathcal H}
+\newcommand{\pf}{\textit{The information in three sites}}
+\newcommand{\mpa}{\href{https://arxiv.org/abs/alg-geom/9606004}{McCrory and Parusi\'nski}}
+\newcommand{\psz}{\href{https://arxiv.org/abs/alg-geom/9609002}{Parusi\'nski and Szafraniec}}
+\newcommand{\dnf}{\href{https://doi.org/10.1145/2840728.2840734}{Cohen and Shinkar}}
+\newcommand{\rankref}{\href{https://doi.org/10.1016/0304-3975(81)90070-0}{Alder and Strassen}}
+\hypersetup{pdftitle={The minimum degree of a real sign test},
+pdfsubject={Finite real fibers over orthants, affine covers, and a sharp four-label recovery theorem}}
+\begin{document}
+\color{ink}
+
+\page{The conclusion}{Research draft \quad / \quad Nonlinear algebra \quad / \quad \mydate}{The minimum degree of a real sign test}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}Which sign conditions can be encoded by a polynomial family of a given complex degree?\par}
+
+To ask if \(t_1,\ldots,t_m\) are all positive, with no \(t_i=0\),
+one can require real solutions of \(y_i^2=t_i\).
+This costs \(2^m\) complex solutions. Allow any number of unknowns
+and equations with real polynomial coefficients in the parameters.
+If the complex fiber is generically finite, no smaller degree works.
+
+\band{\HH{The general rule}\par
+Write a sign vector as a point of \(H=\Cube\), with \(1\) meaning
+negative. For a prescribed set \(S\) of signs, cover \(S\) by affine
+subspaces \(F\) contained in \(S\). Charge each one its index
+\(\cost(F)=2^m/|F|\). Then
+\[
+ \boxed{\displaystyle
+ \md(S)=\min_{\bigcup F=S}\sum_F \cost(F)}
+\]
+is exactly the smallest generic complex degree for real existence
+on \(S\). One univariate family attains it. The family can even
+have full symmetric geometric monodromy.}
+
+\head{What three sites recover}
+Label the allowed signs, and homogenize their binary vectors.
+For the associated evaluation tensor, the restriction readings
+on at most four labels determine \(\md\) for \emph{every} retained
+subset. Conversely those degrees determine the readings.
+In our eight-label example, exactly one quadruple changes.
+The minimum degree jumps from \(16\) to \(40\), although the
+full readings coincide. Products make the ratio \((5/2)^a\).
+
+\head{Counting all the real roots}
+If the whole table of real counts is prescribed, replace a union
+by a sum of weighted indicators. This yields a sharper condition
+than integrality of the sign expansion. The first obstruction uses
+four parameters. We classify that case on pages 18--20.
+
+\foot{Start with the example on page 3. The geometric argument is on
+pages 4--8. Matrix constraints appear on pages 10--11 and the
+three-site theorem on pages 12--14. See the last two pages for
+prior work and the boundary of the formal verification.}
+
+\page{Statements}{01 \quad The problem and the quantifiers}{A sheet budget and an existence region}
+Let \(m\ge1\), \(T=(\C^*)^m\), and let \(s(t)\in H=\Cube\) record
+the signs of a real parameter \(t\). Consider affine polynomial
+equations with parameters \(t\), defined over \(\R\). Distinguished
+open conditions \(g\ne0\) can be imposed by \(ug=1\). Assume the
+algebra of the geometric generic fiber is finite-dimensional.
+Let \(D\) count its distinct points. Its length is at least \(D\).
+
+An assertion holds \emph{generically across signs} if one nonzero
+polynomial in the parameters can be excluded, and it holds at
+\emph{every} real torus parameter left over. No open part of
+any orthant can be discarded. All real counts are of distinct
+points. Complex conjugate points are counted separately.
+
+\band{\HH{Theorem A \quad Exact count tables}\par
+A function \(f:H\to\Z_{\ge0}\) occurs generically across signs
+as the real count with \(D\) distinct geometric points if and only
+if there are nonempty affine subspaces \(F_1,\ldots,F_l\), allowing
+repetitions, and an integer \(b\ge0\) with
+\[
+ f=\sum_{i=1}^l [H:F_i]\one_{F_i},\qquad
+ D=\sum_{i=1}^l [H:F_i]+2b .                                      \tag{1}
+\]
+Here \([H:F]\) denotes the index of the translation space.
+For \(D>0\) the converse holds on the \emph{whole real torus}
+with simple nonzero roots of a monic polynomial of degree \(D\).
+It may be required that its geometric monodromy be \(S_D\).}
+
+\head{The existence problem}
+Suppose only \(\{s(t):\text{the fiber has a real point}\}=S\)
+is prescribed in the pointwise generic sense, and the positive
+counts may vary within an orthant. On page 4 we find one
+representative in each orthant whose counts have form (1).
+Consequently the minimum of \(D\), and also the minimum generic
+length, equal the cover cost on page 1. An empty cover costs zero.
+
+\foot{We optimize the number of sheets over parameters. We place no
+bound on degrees in the parameters, the number of equations, or the
+complexity of computing the coefficients. Positive-dimensional generic
+fibers fall outside the theorem.}
+
+\page{Eight labels}{02 \quad A complete example}{One missing plane costs 24 sheets}
+Identify a five-bit sign vector with an integer by assigning weight
+\(2^{j-1}\) to the \(j\)-th coordinate. Compare the following lists,
+in the indicated order.
+\[
+ \begin{array}{r|rrrr|rrrr}
+ \text{label}&1&2&3&4&5&6&7&8\\\hline
+ S&0&1&2&3&4&8&16&28\\
+ S'&0&1&2&3&4&8&16&29
+ \end{array}
+\]
+Four distinct points form a plane if and only if their bitwise
+exclusive-or is zero. The first four form a plane in both lists.
+The last four form one only in \(S\). There are no other planes.
+Indeed in the last three bit positions the last four labels give
+\(100,010,001,111\), whose only nonempty dependence uses all four.
+
+\begin{center}
+\begin{tikzpicture}[x=.89cm,y=.83cm,font=\sffamily\small]
+\foreach \x/\txt in {0/{16 sheets},8.6/{40 sheets}} {
+ \begin{scope}[shift={(\x,0)}]
+  \draw[draw=teal,fill=wash,line width=.9pt,rounded corners=3pt] (-.38,-.37) rectangle (2.2,1.5);
+  \foreach \i/\j/\v in {0/0/0,1.8/0/1,0/1.1/2,1.8/1.1/3}
+    \node[draw=teal,circle,fill=white,inner sep=2pt,minimum size=17pt] at (\i,\j) {\v};
+  \node[text=teal] at (.9,-.84) {8};
+  \node[font=\sffamily\bfseries] at (2.5,2.02) {\txt};
+ \end{scope}
+}
+\draw[draw=teal,fill=wash,line width=.9pt,rounded corners=3pt] (2.88,-.37) rectangle (5.52,1.5);
+\foreach \i/\j/\v in {3.3/0/4,5.1/0/8,3.3/1.1/16,5.1/1.1/28}
+  \node[draw=teal,circle,fill=white,inner sep=2pt,minimum size=17pt] at (\i,\j) {\v};
+\node[text=teal] at (4.2,-.84) {8};
+\foreach \y/\a/\b in {0/4/8,1.1/16/29}{
+ \draw[draw=copper,fill=stripe,line width=.9pt,rounded corners=3pt] (11.45,\y-.37) rectangle (14.1,\y+.37);
+ \node[circle,draw=copper,fill=white,inner sep=2pt,minimum size=17pt] at (11.9,\y) {\a};
+ \node[circle,draw=copper,fill=white,inner sep=2pt,minimum size=17pt] at (13.7,\y) {\b};}
+\node[text=copper] at (12.8,-.84) {16 + 16};
+\end{tikzpicture}
+\end{center}
+
+\head{Two matching lower bounds}
+A plane costs 8, a pair costs 16 and a singleton costs 32.
+No larger subspace fits. Assign price 2 to each point of \(S\).
+On \(S'\), use 2 on the first four and 8 on the last four.
+In either list the sum of prices on any allowed subspace is at
+most its cost. Summing over a cover proves
+\[
+                   \md(S)=16,\qquad \md(S')=40 .
+\]
+
+\head{What equations realize a block?}
+The first plane fixes the last three signs to positive. Use
+\(y_i^2=t_i\) for \(i=3,4,5\). The second plane of \(S\) fixes the
+first two signs to positive and imposes an odd number of negatives
+among the last three. Use square roots of \(t_1,t_2,-t_3t_4t_5\).
+Take the disjoint union of the two covers.
+
+\foot{The blocks in the picture are a partition for this example.
+Other optimal covers can overlap. Overlaps contribute once to
+existence and once per block to the count.}
+
+\page{The covering}{03 \quad Necessity, first step}{Choose the same radii in every orthant}
+The proof starts with an arbitrary family. Even wildly varying
+counts can be sampled simultaneously at the corners of a small box
+whose sides have different orders of magnitude.
+
+\head{Discard exceptional parameters}
+Over a nonempty Zariski open subset \(U\subset T\) we may work with
+a finite \'etale cover of degree \(D\) and the same geometric points.
+Here are the details. First replace the total space by its reduction.
+This does not change real or complex points in any fiber. Localize
+the base so each coordinate generator satisfies a monic relation,
+obtained over the function field and cleared of parameter denominators.
+After localization the algebra is finite. A basis over the function
+field gives a free basis after a further localization, by expressing
+a finite generating set in that basis. Characteristic zero makes
+the reduced generic algebra separable. Invert the discriminant of
+its trace pairing. Equivalently, choose a separating element, express
+all generators in its powers, and invert the discriminant of its
+monic separable polynomial. These operations can be performed over
+\(\R\). For \(D=0\) simple localization gives the empty family.
+
+Analytically, simple roots give local sections by the implicit
+function theorem, so we have a covering with a conjugation action.
+Include the exceptional set of the prescribed real test when choosing
+a nonzero real Laurent polynomial \(P\) with \(\{P\ne0\}\subset U\).
+
+\band{\HH{One torus avoiding every exception}\par
+Choose \(w_i>0\) so all exponent vectors in \(P\) have distinct
+dot products with \(w\). On the torus \(|t_i|=\epsilon^{w_i}\)
+the term with smallest dot product dominates the sum of the
+absolute values of the others, for sufficiently small \(\epsilon>0\).
+This persists on a product of thin open annuli about those circles.
+All signs occur at the same radii in this product.}
+
+\head{The only topological input}
+The product retracts to a torus. Its fundamental group is
+\(\Z^m\). Based at the positive corner, let \(T_i\) be the
+permutation of the \(D\) sheets for a positive loop in coordinate
+\(i\). These permutations commute. Complex conjugation induces
+an involution \(c\) at the basepoint and \(cT_i c=T_i^{-1}\).
+
+\foot{A torus in parameter space is used to transport a finite set.
+No nondegeneracy of a Newton system is needed for this lower bound.}
+
+\page{The fixed points}{04 \quad Necessity, second step}{One orbit gives one affine subspace}
+Write \(T^s=\prod_i T_i^{s_i}\) with bit representatives
+\(s_i=0,1\). Identify the fiber at sign \(s\) with the positive
+fiber by half turns. In this identification conjugation acts by
+\(T^{-s}c\). Indeed the conjugate path makes the opposite half
+turns, and the return path completes the negative loops. The two
+permutations \(T^{-s}c\) and \(T^s c\) are conjugate by \(T^s\).
+Real solutions are the fixed points.
+
+\head{An orbit exchanged with another}
+Let \(G\) be the finite abelian group generated by the \(T_i\).
+The involution \(c\) permutes its orbits. An exchanged pair gives
+no fixed points at any sign and costs an even number of sheets.
+
+\head{An orbit preserved by conjugation}
+Choose an origin on such an orbit. It becomes a finite abelian
+group \(B=G/\operatorname{Stab}(x)\) with translations \(u_i\)
+generating \(B\). The relation with conjugation gives
+\[
+             c(y)=b-y,\qquad
+             T^s c(y)=b+\sum_i s_i u_i-y .
+\]
+The equation for a fixed point is
+\[
+                  2y=b+\sum_i s_i u_i .                         \tag{2}
+\]
+The map \(H\to B/2B\) defined by the \(u_i\) is a surjective
+binary linear map. Solvability therefore cuts out one nonempty
+affine subspace \(F\) of index \(|B/2B|\).
+
+\band{\HH{The multiplicity is forced}\par
+On \(F\) the number of solutions of (2) is
+\[
+                  |B[2]|=|B/2B|=[H:F].
+\]
+The orbit has \(|B|\) sheets. The excess \(|B|-|B[2]|\)
+is nonnegative and even, since inversion pairs the remaining
+elements. Equality holds precisely when \(2B=0\).}
+
+Summing proves necessity in (1). If only existence is known, the
+union of these affine subspaces is the specified set \(S\).
+In particular \(\sum_s f(s)/2^m\) is the number of preserved
+\(G\)-orbits on this torus.
+
+\foot{In a minimum-degree construction for existence, each orbit
+must be preserved, have exponent dividing two, and contribute to
+a minimum cover. This is a rigidity statement about local monodromy.}
+
+\page{Arithmetic ranks}{05 \quad An invariant of the same cover}{An average from two scalar extensions}
+Let \(X\) be the set of \(D\) sheets on page 5. There is a direct
+rank interpretation of the preceding argument. We spell out the
+fields because the choice matters.
+
+\head{A local splitting field}
+Choose an even \(N\) divisible by all the orders of the \(T_i\).
+Pull the product of annuli back by \(t_i=z_i^N\). The new domain
+is again a connected product of annuli. All sheets become
+single-valued by the monodromy criterion. Let \(L\) be its field
+of meromorphic functions. The deck group \(P=(\Z/N)^m\) acts
+by coordinate rotations, and the real structure acts on functions
+by \(u(z)\mapsto\overline{u(\bar z)}\). The generated group is
+\(\Gamma=P\rtimes\langle c\rangle\), with \(c\) acting by inversion.
+Artin's fixed-field theorem gives a finite Galois extension
+\(L/K\), where \(K=L^\Gamma\).
+
+Form the degree-\(D\) \'etale \(K\)-algebra \(E=(L^X)^\Gamma\)
+using the permutation action and the field action together. It
+is the local algebra of the sheets. Indeed, for any subgroup \(J\),
+each orbit gives one factor over \(L^J\), isomorphic to the field
+fixed by a point stabilizer in \(J\). This follows by evaluating
+an equivariant function at one representative per orbit.
+Consequently the ordinary multiplication rank over \(L^J\) is
+\[
+                  R_J=2D-\#(X/J).
+\]
+This uses the product-of-fields formula over an infinite field
+(\rankref{}, \bms{}, and interpolation).
+
+\band{\HH{All affine averages}\par
+For \(F=s_0+W\subset H\) let \(P_W\) be the inverse image of \(W\)
+under \(P\to H\) and \(J=\langle P_W,T^{s_0}c\rangle\), with
+\(T^{s_0}\) here denoting the deck rotation.
+\[
+   \boxed{\displaystyle
+     \frac1{|F|}\sum_{s\in F} f(s)=2D-2R_J+R_{P_W}.}             \tag{3}
+\]
+Burnside's lemma gives the average number of fixed points in the
+nonrotation coset as \(2\#(X/J)-\#(X/P_W)\). Each parity class
+occurs equally often, and adding even rotations gives conjugate
+involutions. This proves (3).}
+
+\foot{The two fields are \(L^J\) and \(L^{P_W}=L^J(\mathrm i)\).
+They depend on the chosen annuli. The ranks
+over the original rational function field can differ.}
+
+\page{Realization}{06 \quad Sufficiency, first step}{A single univariate equation for all signs}
+For each flat choose \(r\) independent binary equations
+\(\alpha_i\cdot s=b_i\). Put
+\[
+              g_i(t)=(-1)^{b_i}t^{\alpha_i}.
+\]
+On the real torus, square roots of all the \(g_i\) exist precisely on
+that flat. We want their \(2^r\) choices to be distinct even after
+projection to a single coordinate, for \emph{every} real parameter.
+
+\head{Separate the magnitudes}
+Define positive rational coefficients on the real torus by
+\[
+ c_1=\frac{1}{1+g_1^2},\qquad
+ c_i=\frac{c_{i-1}g_{i-1}^2}{4(1+g_{i-1}^2)(1+g_i^2)}
+        \quad (i>1).
+\]
+If \(a_i=c_i\sqrt{|g_i|}\), then \(a_1\le1\) and
+\(a_{i+1}\le a_i/4\). The two inequalities follow from
+\(u^{1/2},u^{3/2}\le1+u^2\) for \(u>0\).
+
+\band{\HH{The factor belonging to one flat}\par
+Choose real centers \(b=5,10,15,\ldots\), a different one for
+each copy of each flat. Use the polynomial
+\[
+       \prod_{\sigma\in\{\pm1\}^r}
+         \left(X-b-\sum_{i=1}^r\sigma_i c_i\sqrt{g_i}\right).   \tag{4}
+\]
+It has rational-function coefficients by invariance under independent
+formal sign changes. For \(r=0\) use \(X-b\). Each root lies within
+\(4/3\) of its center. The first term where two choices differ
+dominates the remaining differences, so all roots are distinct.
+If any \(g_i<0\), the first imaginary summand dominates the remaining
+imaginary parts. There are then no real roots.}
+
+Use \((X-b)^2+1\) at fresh centers for the \(b\) extra pairs in (1).
+Multiply the factors. If \(Q(t)\) is a common positive denominator,
+then \(Q^D P(X/Q)\) is monic with polynomial coefficients and has
+the same counts and simplicity on the real torus. Its
+constant coefficient is nonzero there.
+
+\foot{No extraction of radicals is needed to build (4). Replace
+\(p(X)\) by \(p(X+\sqrt u)p(X-\sqrt u)\), with \(u=c_i^2g_i\),
+one step at a time. See \texttt{lab/orthant\_families.py}.}
+
+\page{Irreducibility}{07 \quad Sufficiency, second step}{Forcing full symmetric monodromy}
+Here is a useful strengthening. Let \(P_0(t,X)\) be \emph{any} monic
+polynomial of degree \(D\ge2\) with simple nonzero roots on the real
+torus. We can impose \(S_D\) as geometric monodromy while preserving
+every real count. Work with polynomial coefficients.
+
+\head{Prescribe local cycles away from the real locus}
+For each distinct \(k\in\{D,D-1,2\}\) with \(k\ge2\), take a different
+\(h_k=t_1^2+a_k\), \(a_k\ge1\). Choose them coprime to
+\(P_0(t,0)\disc_X(P_0)\). The Chinese remainder theorem gives
+a monic \(P_1\) coefficientwise congruent modulo \(h_k^2\) to
+\[
+                (X^k+h_k)\prod_{j=1}^{D-k}(X-j).
+\]
+Write \(H_0=\prod_k h_k\) and \(P_v=P_0+v(P_1-P_0)\).
+Use the polynomial
+\(\Delta(v)=P_v(t,0)\disc_X(P_v)=\sum_j A_j(t)v^j\).
+Set
+\[
+  B=1+\sum_{j\ge1}(1+A_j^2),\qquad
+  \lambda=\frac{A_0^2}{A_0^2+H_0^2 B^2}.
+\]
+
+\head{Protect the real fibers}
+At every real torus parameter, \(0<\lambda<1\) and
+\(\lambda\le |A_0|/(2B)\). For \(0\le v\le\lambda\),
+\(\left|\Delta(v)-A_0\right|\le\lambda\sum_{j\ge1}|A_j|<|A_0|\).
+The real count cannot change along the interpolation. The denominator
+of \(\lambda\) is positive there.
+
+\head{Read the cycles}
+Generically on each complex component of \(h_k=0\), \(\lambda\equiv1\)
+modulo \(h_k^2\). Fix generic other coordinates. Near a simple zero
+of \(h_k\), the \(D-k\) roots away from zero are unramified. At
+\(X=0\) the parameter derivative is nonzero and the specialized
+polynomial has order \(k\). The implicit function theorem makes the
+projection locally a unit times \(X^k\), giving a \(k\)-cycle.
+A \(D\)-cycle gives transitivity. For \(D>2\) a \((D-1)\)-cycle
+gives double transitivity, which together with a transposition
+gives \(S_D\). The case \(D=2\) is immediate.
+
+\foot{Clear denominators as on page 7. This is invertible over the
+parameter field, preserving monodromy. A linear polynomial has
+trivial monodromy \(S_1\). This completes Theorem A.}
+
+\page{Sparse degree}{08 \quad What the minimum measures}{A sharp mixed-volume bound}
+Let a square system in unknowns \(x_1,\ldots,x_N\), with parameter
+\(t\), have a finite generic torus fiber. Suppose its real torus fiber
+is nonempty exactly for the prescribed signs \(S\), generically
+across signs. Write \(P_1,\ldots,P_N\) for its generic Newton
+polytopes in the unknowns.
+
+\band{\HH{Corollary B \quad The optimal mixed volume}\par
+Normalize mixed volume by \(\mathrm{MV}(\Delta_N,\ldots,\Delta_N)=1\).
+Then
+\[
+    \md(S)\le D\le\text{generic torus length}
+                        \le\mathrm{MV}(P_1,\ldots,P_N).           \tag{5}
+\]
+For \(S\ne\varnothing\) all three inequalities can be equalities
+even with geometric monodromy \(S_D\).}
+
+The first bound follows by imposing the open conditions on page 2.
+The last is the upper bound in \BKK{}. The construction on pages
+7--8 has Newton interval \([0,D]\) in \(X\). For fixed larger \(N\)
+adjoin the equations \(x_j-1=0\) for the remaining independent
+coordinates. Their segments leave the mixed volume equal to \(D\).
+
+\head{A conjunction versus a disjunction}
+A single allowed orthant is a singleton. It forces \(2^m\) sheets and
+all are real there at the minimum. At the other extreme consider
+\(S=H\setminus\{0\}\), the condition that at least one parameter
+be negative. Each affine subspace missing zero is contained in a
+hyperplane \(\ell(s)=1\), since one can separate a point from a
+linear subspace in the binary quotient. Replacing it by that
+hyperplane can only lower the cost.
+
+The selected \(\ell\)'s must span the dual. Otherwise a nonzero
+common kernel vector is missed. Coordinate tests attain the bound,
+so the exact degree of this disjunction is \(2m\). In contrast,
+a fixed parity of any nonempty set of signs costs two.
+
+\foot{The bound is on the cost of realizing a sign test by a finite
+family of equations. It gives no lower bound on the runtime of testing
+signs directly, or on algorithms that observe the roots individually.}
+
+\page{Positive definiteness}{09 \quad Algebraic statistics}{Is the Cholesky degree necessary?}
+For a real symmetric \(n\)-by-\(n\) matrix \(M\), ask for a system
+of polynomial equations with a real solution exactly when \(M\)
+is positive definite. Work on a nonempty Zariski open set of
+matrices. Allow auxiliary variables but require the complex fiber to
+be generically finite.
+
+\band{\HH{Corollary C \quad Positive definite matrices}\par
+The optimal complex degree is \(2^n\). Cholesky factorization with
+unrestricted signs on the diagonal attains this value. More
+generally, a prescribed set of inertia indices \(J\subseteq
+\{0,\ldots,n\}\) has exact minimum
+\[
+           \md\bigl(\{s\in\F_2^n:\wt(s)\in J\}\bigr).            \tag{6}
+\]
+Here the index counts negative eigenvalues.}
+
+\head{Why restriction to diagonal matrices alone could fail}
+All diagonal matrices might lie in the exceptional set of a proposed
+family. Use the birational chart
+\[
+                    M=L\diag(t_1,\ldots,t_n)L^{\mathsf T},
+\]
+where \(L\) is lower unitriangular. Symmetric elimination gives this
+chart and its rational inverse wherever the leading principal minors
+are nonzero. The \(t_i\) are successive ratios of those minors,
+starting with denominator 1. Sylvester's law of inertia gives (6)
+as a condition on their signs.
+
+For a proposed generic test, pull back its finite cover locus and
+the good set for its real behavior to this chart. Fix one real \(L\)
+for which the complement still cuts out a proper algebraic subset
+of the \(t\)-space. Such choices form a nonempty open set, by looking
+at the coefficients of an exceptional polynomial in \(t\). The
+degree on this slice is unchanged there. Apply Theorem A.
+
+\head{Attaining the bound}
+Conversely insert the rational pivots in the family on page 7 and
+clear denominators. For the positive definite case one can simply
+use \(M=CC^{\mathsf T}\) with \(C\) lower triangular. In the chart,
+\(C=L\diag(\sqrt{t_i})\) with independent choices of the \(n\) signs.
+Every triangular solution occurs in this way.
+
+\foot{For a constrained covariance model the pivots may satisfy
+relations. This lower bound concerns a generic symmetric matrix.
+A model with dependent pivots requires a separate argument.}
+
+\page{Prescribing inertia}{10 \quad An exact finite problem}{Which eigenvalue counts cost the most?}
+Fix exactly \(j\) negative eigenvalues and put \(r=\min(j,n-j)\).
+Changing \(M\) to \(-M\) reduces to the layer of weight \(r\).
+Let \(C(n,r)\) be the least number of matchings of \(r\) disjoint
+pairs on \(n\) labels whose transversals cover all \(r\)-subsets.
+A transversal chooses one member in each pair and no other label.
+Take \(C(n,0)=1\).
+
+\band{\HH{Proposition D \quad A formula for one inertia class}\par
+The optimal complex degree in this layer is
+\[
+                       2^{n-r}C(n,r).                            \tag{7}
+\]
+In particular, \(C(n,1)=\lceil n/2\rceil\) for \(n\ge2\).
+For \(r=2\), the transversals are the four edges of a 4-cycle.}
+
+\lead{Proof.}
+Parameterize any contained affine subspace by coordinates
+\(b_i+\ell_i(x)\) over \(\F_2\). The expression
+\[
+          \sum_i(-1)^{b_i}(-1)^{\ell_i(x)}=n-2r
+\]
+is constant. Orthogonality forces each nonzero form \(\ell_i\) to
+occur equally often with either sign. Pair these occurrences.
+Pair every remaining constant one with a constant zero, possible
+since \(r\le n/2\). Allowing independent flips in the resulting
+\(r\) pairs enlarges the original flat to a transversal family of
+dimension \(r\), reducing its cost. Conversely every such family
+is a legal flat. This proves (7). \emptyend
+
+\head{The first nontrivial design}
+By \href{https://doi.org/10.4153/CMB-1975-123-4}{Sch\"onheim
+and Bialostocki, Theorem 3}, for \(n\ge4\)
+\[
+   C(n,2)=
+   \left\lceil \frac n4\left\lceil\frac{n-1}2\right\rceil\right\rceil
+       +\one_{\{n\equiv3\pmod8\}} .
+\]
+For matrix sizes \(4,5,6\) the optimal degrees are \(8,24,80\).
+A direct search over all affine covers gives these same answers.
+
+\foot{Covering a Hamming layer by affine subspaces is a familiar
+problem in the study of DNF of parities. The geometric step here
+assigns a sheet cost to the cover and allows arbitrary competing
+polynomial families. See \dnf{}.}
+
+\page{Three sites}{11 \quad The observed columns}{How to detect a plane in four labels}
+Now suppose the signs themselves are hidden. The ambient dimension
+\(m\) is given. The allowed signs are indexed by a list \(E\) with an
+unknown injection \(h:E\hookrightarrow H\). Form the matrix and tensor
+\[
+    v_i=(1,h(i)),\qquad V=(v_i)_{i\in E},\qquad
+    C(V)=\sum_{i\in E}v_i\otimes e_i\otimes e_i .
+\]
+Use constant entries in \(\F_2[[u]]\), with \(0<|u|<1\).
+In the notation of \pf{}, let \(Z(A)\) be the exponential midpoint
+reading of the restriction to \(A\), at the three sites \(0,1/2,1\).
+We assume the placed tensor rules stated in that paper.
+
+\head{The minors are especially simple}
+The maximum absolute determinant on a prescribed set of columns
+equals 1 for independence and 0 otherwise. All nonzero constants
+are units. One can use every binary linear functional as a row
+without changing these maxima. This makes independent columns
+interpolate by the identity matrix, as in the Lean proof.
+
+\band{\HH{A direct reading rule}\par
+For \(1\le |A|\le3\) we have \(Z(A)=|A|\). For \(|A|=4\),
+\[
+    Z(A)^2=\begin{cases}
+       12 &\text{if the four signs form an affine plane},\\
+       16 &\text{otherwise}.
+    \end{cases}                                                   \tag{8}
+\]
+Indeed a dependence must involve an even number of columns.
+Two distinct columns are independent, so the only possible relation
+uses all four and says exactly that their sum is zero.}
+
+For clarity, the midpoint formula for a constant matrix gives
+\(Z(A)^2=nr\) if \(n=|A|\), \(r=\rank V_A\), and some distribution
+on bases includes each label with probability \(r/n\).
+A full independent set has this property. On a four-point
+plane use the four triples equally. Page 13 gives a proof.
+
+\foot{The field with two elements records the parity of half turns.
+The scale \(u\) can be changed freely here. A different valued
+arithmetic model can carry additional information.}
+
+\page{The inverse}{12 \quad Why four labels suffice}{Read every minimum degree}
+A nonempty subset of \(H\) is affine precisely when it is closed
+under \(x+y+z\). To see this, translate one of its points to zero.
+For distinct \(x,y,z\), completion requires a fourth distinct
+point. Repeated arguments give a point already present.
+
+\band{\HH{Theorem E \quad Sharp recovery}\par
+For two injections of the same labels into \(H\), the following
+data determine each other.
+\begin{enumerate}
+\item The labelled three-site readings through subset size four.
+\item All label sets whose images are affine subspaces.
+\item The minimum complex degree for real existence on each
+retained set of signs.
+\end{enumerate}
+Knowing just the degrees in item 3 for four-element sets suffices.
+The data also determine the attainable count tables supported on
+the labels, with the exact permitted degrees.}
+
+\lead{Proof.}
+Test each triple for completion inside the proposed subset, using
+(8). The affine subspaces give (1) and every cover problem. For
+the reverse, four points cost \(2^{m-2}\) if they form a plane.
+Otherwise every allowed piece has at most two points. Two pairs
+are optimal and cost \(2^m\). Thus the four-point degrees give
+(8) and all smaller readings. \emptyend
+
+\head{The balanced-bases computation}
+For a positive price vector with \(\sum_i d_i=1\), let
+\(L_k=\max_{|B|=k}\prod_{i\in B}1/d_i\), over independent \(B\)
+in the chosen \(n\) labels. Then \(L_0=1\), and the squared
+reading is the infimum of \(\sum_{k=1}^r L_k/L_{k-1}\) by the
+midpoint minor formula. A distribution as on page 12 gives
+\[
+ \log L_r\ \ge\ -\frac rn\sum_i\log d_i\ \ge\ r\log n .
+\]
+The arithmetic mean of the \(r\) ratios is at least their geometric
+mean, hence at least \(n\). Uniform prices give equality.
+
+\foot{All restrictions here concern labels, while the tensor has
+three sites throughout. The two-site ranks of all labelled
+restrictions also detect the planes. The result identifies the exact
+amount of labelled information needed for an optimization problem.}
+
+\page{Sharpness}{13 \quad Same full reading}{An exponential separation}
+Return to page 3. In either list, deleting any of the four pairs of
+labels \(\{i,i+4\}\) for \(1\le i\le4\) leaves a basis.
+Indeed the last three coordinates on the retained last three
+points give a basis of \(\F_2^3\), and the first three retained
+points are affinely independent in the first two coordinates.
+Thus \(Z^2=8\cdot6=48\) on both full lists. The first three
+restriction levels also agree, while the last quadruple has
+squared readings \(12\) and \(16\).
+
+\band{\HH{Theorem F \quad Products}\par
+Use \(a\) independent copies and concatenate sign vectors.
+The full squared reading is \(8^a(5a+1)\) on both lists.
+The degree costs are exactly
+\[
+                     \md(S^a)=16^a,\qquad \md((S')^a)=40^a .
+\]}
+
+\head{Why both cost bounds multiply}
+Cartesian products of covers give the upper bound. Multiply the
+nonnegative prices of page 3 across coordinates. Each projection
+\(F_j\) of a contained affine subspace \(F\) is a contained affine
+subspace. The price on \(F\) is bounded by the price on
+\(\prod F_j\), hence by \(\prod [H:F_j]\le[H^a:F]\).
+The total price is the product of the original totals.
+
+\head{Why the full readings agree}
+In either factor, averaging the intersections with the four bases
+shows that any affine \(q\)-space meets the list in at most
+\(8(1+q)/6\) points. For an affine \(q\)-space in the product, let
+\(q_i\) be the successive increments of the dimensions of its
+projections to initial blocks. Each nonempty fiber at step \(i\)
+is a \(q_i\)-space in the next block. Its intersection bound gives
+\[
+        |F\cap S^a|/8^a \le
+        \prod_i(1+q_i)/6^a \le (1+q)/(1+5a),
+\]
+and likewise for \(S'\). The last inequality follows since
+\(\prod_i(1+x_i)/(1+\sum_i x_i)\) increases in each \(x_i\ge0\).
+The product spans. These inequalities place the constant vector
+\((1+5a)/8^a\) in the matroid base polytope.
+
+\foot{For the base-polytope description, order any linear objective
+and use the greedy basis. It attains every prefix rank, hence the
+support bound by summation by parts. Convex separation gives the
+required distribution. Apply the preceding page.}
+
+\page{Growth}{14 \quad Large sets of accepted signs}{How large can the cost be?}
+Let \(M_m=\max_{S\subseteq H}\md(S)\). For absolute positive constants
+\(c,C\) and large \(m\),
+\[
+       c\,\frac{4^m}{m^2(\log_2 m)^2}\le M_m\le
+       C\,\frac{4^m}{m^2}.                                      \tag{9}
+\]
+The lower example can have exactly half the cube, the same full
+reading and the same first three levels as a set of cost at most 8.
+
+\head{Lower bound}
+Choose exactly \(2^{m-1}\) points uniformly. There are at most
+\(2^{m(k+1)}\) affine \(k\)-spaces by choice of an origin and
+directions. The chance of containing one specified space is at most
+\(2^{-2^k}\). Take \(k=\lceil\log_2(4m\log_2 m)\rceil\).
+With probability tending to one no such space fits. Each block
+then has at most \(2^k\) points, costing at least \(2^{m-k}\).
+
+For the reading, every subspace of dimension \(q\le m-2\) meets
+any half-cube in fraction at most \(2^{q+1-m}\) of the selected
+points, at most \((q+1)/(m+1)\) for large \(m\).
+For hyperplanes, the probability of containing at least \(3/4\)
+of the sample is exponentially small in \(2^m\), by the hypergeometric
+tail bound or by counting subsets. A union bound suffices. Compare
+with \(\{0,e_1,e_2,e_3\}\times\F_2^{m-3}\), a half-cube of cost at
+most 8 by two pairs times the full cube. Both factors have balanced
+bases. Page 14 applies, with the respective dimensions in place of 5.
+
+\head{Upper bound}
+A set of density \(\alpha\) contains an affine subspace of size
+at least \(c_0 m/(1+\log_2(1/\alpha))\). Indeed a random affine
+\(k\)-cube, allowing dependent directions, lies in the set with
+probability at least \(\alpha^{2^k}\), by successively averaging
+the two translates and applying Cauchy--Schwarz. The probability
+of dependent directions is at most \(2^{k-m}\). Choose \(2^k\)
+just below \(m/(2+2\log_2(1/\alpha))\), or use one point.
+Greedily remove these subspaces. At densities between \(2^{-j-1}\)
+and \(2^{-j}\) charge at most \(O(2^m(j+2)^2/m^2)\) per removed
+point. Sum over at most \(2^{m-j}\) such points in each range.
+
+\foot{This is a weighted version of the large-flat arguments for
+DNF of parities. The remaining logarithmic gap in (9) is open here.}
+
+\page{Linear information}{15 \quad Recovering a count table}{What do the arithmetic ranks determine?}
+Return to a common torus of parameters as on page 4. Its count
+table is \(f\), even if real counts at other radii differ. Write
+\[
+    \chi_a(s)=(-1)^{a\cdot s},\qquad
+    \ww(a)=2^{-m}\sum_{s\in H}f(s)\chi_a(s).
+\]
+For \(a\ne0\), \(\ww(a)\) is half the difference of the averages
+on the two parallel hyperplanes \(a\cdot s=0,1\).
+Thus (3) determines every coefficient using subgroups attached
+to one parity at a time.
+
+\band{\HH{Proposition G \quad The coordinate hierarchy}\par
+If one can prescribe at most \(k\) coordinate signs and average
+over the others, the resulting data are equivalent to all
+\(\ww(a)\) with \(\wt(a)\le k\). The hierarchy is strict even for
+a single irreducible quadratic with a constant generic degree.}
+
+\lead{Proof.}
+Fix a coordinate set \(I\), average out its complement and expand
+\(f\) in the characters \(\chi_a\). The surviving terms are precisely
+the ones supported inside \(I\). Fourier inversion on \(\F_2^I\)
+gives the equivalence. For \(|I|=k+1\), the two equations
+\[
+                     y^2=\pm\prod_{i\in I}t_i
+\]
+have count functions \(1\pm\chi_{\one_I}\). The product has an odd
+order along each selected coordinate divisor, so both quadratics
+are geometrically irreducible over the parameter space. \emptyend
+
+\head{Two different inverse questions}
+Coordinate averages refer to a particular finite family and its
+real counts. The four-label theorem refers to \emph{all possible}
+families that realize subregions of a given sign configuration.
+The labels in that theorem are chambers. Here the selected
+objects are parameter coordinates.
+
+\foot{The ambient field in (3) is part of the construction.
+Ordinary ranks record orbit counts after extension. The three-site
+measurements in (8) instead record the dependence of labels.
+Both constructions have a specified input and an explicit inverse.}
+
+\page{The first obstruction}{16 \quad Necessary sign tests}{A nonnegative table that no family realizes}
+Call \(f\) \emph{effective} if it occurs in (1) for some \(D\).
+For an affine subspace \(F=s_0+W\) the normalized Fourier transform
+of its contribution is
+\[
+    \widehat{[H:F]\one_F}(a)=
+    \begin{cases}
+        \chi_a(s_0)&a\in W^\perp,\\
+        0&\text{otherwise}.
+    \end{cases}                                                   \tag{10}
+\]
+All Fourier coefficients must be integers. This also follows by
+diagonalizing a trace form and restricting each sign to a torus
+with dominant monomials. There is a converse through three bits,
+but the following four-bit table violates it.
+
+\band{\HH{A table on sixteen orthants}\par
+Set \(m=4\) and use Hamming weight \(\wt\).
+\[
+ \begin{array}{c|ccccc}
+ \wt(s)&0&1&2&3&4\\\hline
+ f(s)&12&4&0&0&4\\
+ \ww(s)&2&1&1&0&0
+ \end{array}
+\]
+The transform follows by expanding
+\(2+\sum_i\chi_{e_i}+\sum_{i<j}\chi_{e_i+e_j}\).
+In particular all its coefficients are nonnegative integers.}
+
+\head{An obstruction that persists in every degree}
+The support \(B=\{0,e_1,e_2,e_3,e_4,\one\}\) contains no affine
+plane. Its six points sum to zero and deleting any two distinct
+points leaves a nonzero sum. Every permitted flat has size at most
+two. Its index is 8 or 16. Any real count realized by such pieces
+is divisible by 8 on each sign, contradicting the entry 4.
+
+This table is a sum of signs of actual monomials, hence an
+algebraically constructible function on the torus. The obstruction
+is to its realization as the cardinality of a generically finite
+real fiber. Doubling the entire table removes the obstruction.
+
+\foot{One realization of \(2f\) pairs the eight tokens consisting of
+three zeros and the five other support points. A pair of different
+locations costs 8. A repeated location gives a singleton of cost 16.}
+
+\page{The four-bit criterion}{17 \quad A complete classification}{When integer Fourier coefficients suffice}
+\band{\HH{Theorem H}\par
+Let \(f:H\to\Z_{\ge0}\) have integer normalized Fourier coefficients.
+For \(m\le3\) it is effective. For \(m=4\) it is effective exactly
+when at least one of the following holds.
+\begin{enumerate}
+\item Every \(\lfloor f(s)/4\rfloor\) is even.
+\item The set \(U=\{s:f(s)\ge4\}\) contains an affine plane.
+\end{enumerate}
+For four bits every such table becomes effective after doubling.}
+
+\head{Necessity in dimension four}
+If \(U\) contains no plane, no index-four block can occur.
+The combined contribution of index-one and index-two blocks must
+be below four at each point. Indeed, four or more units there
+require four constant blocks, two constants and a hyperplane,
+or two hyperplanes through that point. In each case their common
+part contains a plane. All remaining contributions are multiples
+of eight. This proves the necessity.
+
+\head{Remove the first two binary digits}
+Since every character is \(1\) modulo two, the parity \(c\in\{0,1\}\)
+of \(f\) is constant. The low bit \(u\) of \((f-c)/2\) is affine
+over \(\F_2\). This follows by writing
+\(\chi_a(s)=1-2(a\cdot s\bmod 2)\) in the integer expansion.
+Consequently
+\[
+               f=c+2u+4g,\qquad g(s)=\lfloor f(s)/4\rfloor .
+\]
+The low part is effective, using constants and at most one
+hyperplane block. The residual \(4g\) still has integral transform.
+
+For \(m\le2\) the singleton contributions divide four. For \(m=3\)
+the sum of \(g\) is even by the constant Fourier coefficient.
+Pair the tokens of \(g\) arbitrarily. A pair at distinct locations
+is an affine line of index four. A repeated location gives one
+singleton of index eight. This proves the assertion through three bits.
+
+\foot{For \(m=4\), the high part \(g\) has more structure. The
+next page uses only affine planes, pairs and singletons to realize
+it whenever the two tests allow it.}
+
+\page{The four-bit proof}{18 \quad The remaining two digits}{Why the six-point case is decisive}
+On four bits, integrality of the transform of \(4g\) implies
+\[
+              \sum_s g(s)\equiv0\pmod4,\qquad
+              \sum_{\{s:s_i=1\}}g(s)\equiv0\pmod2\quad(1\le i\le4).
+\]
+Use the constant coefficient and subtract each coordinate
+coefficient from it. Write \(g=\one_B+2v\). Thus \(|B|\) is even
+and its elements sum to zero in \(H\). Its support together with
+that of \(v\) is \(U\).
+
+\head{Case 1 \quad The size of B is divisible by four}
+Partition \(B\) into planes. A set of size at least eight contains
+a plane, since there are only fifteen nonzero pair sums and two
+different pairs with a common sum must be disjoint. Removing a
+plane preserves zero sum. The last four points with zero sum form
+a plane. This realizes \(4\one_B\). There is an even number of tokens
+in \(v\), so \(8v\) is realized by pairing as on page 17.
+
+\head{Case 2 \quad The size of B is six or ten}
+These are the only remaining possibilities. Two distinct points
+cannot sum to zero, and the whole cube sums to zero. The number
+of tokens of \(v\) is odd.
+
+If \(|B|=6\), it contains no plane. Unless there is a token \(p\)
+of \(v\) outside \(B\), the second test on page 18 fails and the
+first fails too. Choose such a \(p\). If \(|B|=10\), take any token
+\(p\). Remove one plane from \(B\), requiring it to contain \(p\)
+if \(p\in B\). To see existence in that case, translate \(p\)
+to zero. The nine other points contain \(a,b,a+b\) since a
+sum-free subset has size at most eight. We are left with a
+six-point set \(B'\) missing \(p\). For the first case take \(B'=B\).
+
+Each point outside \(B'\) is the sum of a triple of its points.
+Indeed the twenty triples have sums outside \(B'\). Equal sums
+require complementary triples, as follows by symmetric difference.
+There are ten complementary pairs and ten outside points.
+Adjoin \(p\) to both triples summing to it. The resulting two
+planes realize \(4\one_{B'}+8\one_{\{p\}}\). Pair the remaining
+tokens. \emptyend
+
+\foot{For the doubling assertion, remove twice the low part. Every
+residual \(8g\) is realized by pairs since the sum of \(g\) is even.}
+
+\page{The additive structure}{19 \quad Exact generators}{Which tables cannot be split?}
+Consider the monoid of nonnegative integer tables on the four-cube
+whose normalized Fourier coefficients are integers. Addition is
+pointwise. The following is its minimal additive generating set.
+
+\band{\HH{Corollary I \quad Exactly 2,995 indecomposable tables}\par
+\begin{itemize}
+\item The 307 affine contributions \([H:F]\one_F\).
+\item The 2,688 exceptional tables
+\(4\one_B+8\one_{\{p\}}\), where \(B\) is a six-element set
+of zero sum and \(p\in B\).
+\end{itemize}
+Only the first group occurs as an indecomposable real count table.}
+
+\lead{Proof.}
+The algorithm on pages 18--19 handles every case except when
+\(|B|=6\) and all \(v\)-tokens are in \(B\). In that case keep one
+token \(p\) and pair all the rest. What remains is precisely the
+exceptional table in the statement. Conversely its Fourier
+coefficients are integral. To check this, the sum of \(g\) is a
+multiple of four, and the sum on every linear half-space is even
+because \(\sum_{s\in B}s=0\).
+
+Every nonzero table in this monoid has a positive integer mean.
+An affine contribution has mean one, so it cannot split. An
+exceptional one has mean two. A splitting would have two terms of
+mean one. By the generation just proved both would be affine
+contributions, impossible on this six-point support.
+
+\head{Counting the generators}
+The numbers of affine subspaces of dimensions \(0,1,2,3,4\) are
+\(16,120,140,30,1\), using linear subspaces and their cosets.
+Among six-element sets the number of zero sums is
+\[
+     \frac1{16}\left[\binom{16}{6}
+        +15\,[z^6](1+z)^8(1-z)^8\right]=448 .
+\]
+This is the character filter for zero sum. Each set has six
+choices of the distinguished point \(p\).
+
+\foot{For more parameters any restriction to an affine four-cube
+must satisfy Theorem H. Indeed intersecting an affine contribution
+with a smaller affine space gives zero or an integer multiple of
+an affine contribution on that space.}
+
+\page{Local and global}{20 \quad Another hierarchy is strict}{Every proper restriction can pass}
+\band{\HH{Theorem J \quad Failures in every dimension}\par
+For each \(m\ge4\) there is a nonnegative integer table with
+integer Fourier coefficients such that all its restrictions to
+proper affine subspaces are effective and the whole table is
+ineffective. Twice the table is effective.}
+
+A restriction to \(d\) parameters uses the index in the smaller
+cube \(\F_2^d\). The theorem concerns the existence of a realization
+in some degree. The degrees of the smaller realizations need not
+match. It suffices to test all affine hyperplanes by the restriction
+property on page 20. Integer Fourier coefficients also persist
+under restriction, since every character restricts to a signed
+character.
+
+\head{Four and at least six}
+For \(m=4\), use page 17 and Theorem H.
+For \(m\ge6\) take
+\[
+     B=\{0,e_1,\ldots,e_6,e_1+\cdots+e_6\}
+       \subseteq H,\qquad f=2^{m-2}\one_B .
+\]
+No four distinct points of \(B\) have sum zero. In fact the only
+nonempty affine dependence is the sum of all eight homogenized
+points. Thus any affine subspace contained in \(B\) has at most two
+points, so every nonzero contribution has size at least \(2^{m-1}\).
+
+On the other hand, every hyperplane meets \(B\) in an even number
+of points. For a linear form, sum its values on \(B\) and use
+\(\sum_{s\in B}s=0\). The other coset also has even size.
+This proves integrality of \(\ww(a)\), since the signed sum on \(B\)
+is divisible by four. On any hyperplane the points can be paired,
+and the index of each pair there is \(2^{m-2}\), exactly as required.
+The same pairing in the full space realizes twice the table.
+
+\head{Why there is no conflict with Theorem E}
+Theorem E uses incidences among four \emph{labels} to find all
+admissible blocks. It can then solve a global integer problem.
+Theorem J concerns separate realizations on subspaces of the
+\emph{parameter cube}. They need not fit together in one family.
+
+\foot{The eight-point set needs six independent directions.
+The missing dimension five requires a different construction,
+given on the next page.}
+
+\page{Five parameters}{21 \quad An explicit obstruction}{One inconsistent choice of lifts}
+Use the integer notation from page 3, putting the last bit in
+position 16. In the first four coordinates take a six-point set
+\(Q\) and a disjoint plane \(P\),
+\[
+      Q=\{0,1,2,4,8,15\},\qquad P=\{3,5,10,12\}.
+\]
+Let \(B=Q\times\F_2\). Lift \(P\) to \(C=\{19,5,10,12\}\).
+Their last bits have odd sum. In particular, no affine function
+on \(P\) has exactly these last bits. Set
+\[
+                 f=4\one_B+8\one_C+16\one_{\{19\}} .
+\]
+
+\head{Integrality}
+The total is 96. On a vertical hyperplane the number from \(B\)
+is divisible by four because \(Q\) has even intersection with
+every hyperplane. The number from \(C\) is even by projection
+onto \(P\). On a graph of an affine function the number from \(B\)
+is six, and the number from \(C\) is odd. In both cases the sum
+on that hyperplane is divisible by 16, proving Fourier integrality.
+
+\head{All 62 hyperplanes work}
+A hyperplane in the four-cube meets \(Q\) in two or four points.
+Indeed the intersection is even, and neither half contains \(Q\)
+since it spans. Thus each vertical hyperplane contains a pair of
+points of \(Q\) lifted with both last bits, giving a plane.
+Each graph contains at least seven support points, so again there
+is a plane by pair sums in the graph. Theorem H applies.
+
+\band{\HH{The global obstruction}\par
+A 3-space in \(B\cup C\) projecting to a plane would require
+both lifts at every point of a plane inside \(Q\), which is
+impossible. If it projects injectively, its image is a hyperplane
+containing at most four points of \(Q\). It would therefore need
+every lift in \(C\), violating the affine relation on \(P\).}
+
+Every available contribution is now divisible by eight, yet
+\(f=4\) on \(B\). Doubling works by pairing \(Q\) and taking
+both lifts of each pair to form planes. Pair the four locations
+of \(C\) and add one singleton at 19. \emptyend
+
+\foot{The argument applies without a degree limit. The obstruction
+is present even when auxiliary variables and additional nonreal
+sheets are allowed.}
+
+\page{Uniform multiples}{22 \quad The size of the obstruction}{How much scaling restores realizability?}
+Let \(a_m\) be the least positive integer such that \(a_m f\) is
+effective for every nonnegative integer table with integer
+Fourier coefficients on the \(m\)-cube.
+
+\band{\HH{Theorem K \quad The exponential rate}\par
+One has \(a_1=a_2=a_3=1\), \(a_4=2\), and
+\[
+  2^{m-O(\sqrt{m\log m})}\le a_m\le2^{m-3}\quad(m\ge3),
+  \qquad \lim_{m\to\infty} a_m^{1/m}=2 .
+\]
+The same exponential rate holds if every Fourier coefficient
+must also be nonnegative.}
+
+\lead{Upper bound.}
+Remove \(c+2u\) as on page 18. The remaining \(4g\) has integral
+mean, so the sum of \(g\) is divisible by \(2^{m-2}\).
+Pair its tokens. The index of a pair is \(2^{m-1}\), giving the
+stated multiplier. The small cases follow from pages 17--19.
+
+\lead{Lower bound.}
+Choose \(\ell=2^k\le m\) and \(r=\lfloor m/\ell\rfloor\).
+With \(w=\wt(s)\) take
+\[
+       f(s)=\prod_{j=1}^{r}(2w-2j\ell)(2w-2j\ell-2).
+\]
+The pairs of consecutive integer factors after removing the twos
+give nonnegativity. The identity \(2w=m-\sum_i\chi_{e_i}(s)\)
+gives integer Fourier coefficients. At zero the order of divisibility
+by two is \(b=(k+2)r+v_2(r!)\le(k+3)r\), for \(k\ge1\).
+
+Any binary linear space of dimension at least \(\ell\) has a nonzero
+word of weight divisible by \(\ell\). To see this, the coefficient of
+\(T^{2^i}\) in \((1+T)^w\) modulo two is bit \(i\) of \(w\), by binary
+expansion. It is an elementary symmetric polynomial of degree \(2^i\)
+in the coordinates. The indicator modulo two that the first \(k\)
+bits vanish has degree at most \(\ell-1\). Its sum on the space is
+zero modulo two, since every monomial misses a free coordinate.
+The zero word is already one solution.
+
+\foot{Hence each allowed flat through zero costs a multiple of
+\(2^{m-\ell+1}\). Any multiplier must supply at least \(m-\ell+1-b\)
+factors of two. Choose \(\ell\) within a factor two of
+\(\sqrt{m\log_2 m}\). Adding a large multiple of \(2^m\one_{\{0\}}\)
+makes every Fourier coefficient nonnegative without changing \(b<m\)
+or the support.}
+
+\page{Two notions of cost}{23 \quad Quadratic forms and finite fibers}{The spectral bound can be exponentially low}
+Let \(\ordD(f)\) be the least degree for an effective \emph{count}
+table. By (10), every affine contribution has Fourier norm
+\(\sum_a|\ww(a)|\) equal to its index. Consequently
+\[
+                \ordD(f)\ge\sum_a|\ww(a)| .
+\]
+The right side has a direct geometric interpretation. On the real
+torus use diagonal forms with entries \(\pm t^\alpha\). The least
+dimension realizing \(f\) as their signature is exactly this norm,
+by repetition of the signed characters. Even allowing arbitrary
+rational quadratic forms does not help. Diagonalize over \(\R(t)\)
+and choose radii as on page 4 for all numerators, denominators and
+the change of basis. Every nonzero entry then has the sign of one
+signed monomial at the selected corners.
+
+\band{\HH{A gap with finite costs on both sides}\par
+On three bits take \(C=\{0,e_1,e_2,e_3\}\), \(f=4\one_C\).
+Two pairs realize \(f\). For \(a\) disjoint copies use the table
+\(g(s_1,\ldots,s_a)=\prod_i f(s_i)\). Then
+\[
+              \ordD(g)=8^a,\qquad \sum_u|\widehat g(u)|=6^a .
+\]}
+
+\lead{Proof.}
+The normalized coefficient of \(f\) at weight \(j\) is \(2-j\).
+Sum the absolute values with the binomial multiplicities, then use
+multiplicativity on disjoint coordinates. Each affine subspace
+contained in \(C\) has at most two points, hence any contained in
+\(C^a\) has at most \(2^a\) points by projection. It must cost at
+least \(4^a\) and at least \(2^a\) such pieces are needed. Products
+of the two pairs give equality and the required counts. \emptyend
+
+\head{Why the distinction matters}
+A trace form of a finite cover realizes its real counts as a
+signature. The converse can fail in every degree, as on page 17.
+Even when it succeeds, the smallest quadratic form giving the
+signature need not be the trace form of an equally small cover.
+
+\foot{Both bounds here concern dimension over the parameter field.
+No assertion is made about the time needed to compute a minimal
+cover or an ordinary tensor rank.}
+
+\page{Prior work}{24 \quad How to assess the results}{Where the proposed contribution lies}
+\head{Three existing theories}
+\lead{Real algebraic geometry.}
+\mpa{} introduced the calculus of algebraically constructible
+functions. \href{https://arxiv.org/pdf/alg-geom/9609002\#page=11}{Parusi\'nski
+and Szafraniec, Theorem 6.1}, identify these functions with finite
+sums of polynomial signs. For the generic fan criterion see
+\href{https://arxiv.org/pdf/0807.4203\#page=23}{McCrory and
+Parusi\'nski, Theorem 4.8}. On a sign cube with one dominating
+monomial per polynomial, the resulting linear test is precisely
+integer Fourier coefficients. The divisibility bound for a singleton
+orthant follows already from this test.
+
+\lead{Boolean functions.}
+A disjunction of conjunctions of parity tests describes a union of
+binary affine subspaces. The number of subspaces is central in
+\dnf{} and in \href{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2026.112}
+{Riazanov, Sofronova and Sokolov}.
+Here codimension \(r\) costs \(2^r\) sheets. The methods in (9)
+adapt the standard large-subspace and counting arguments.
+The four-cycle covering theorem on page 11 is classical.
+
+\lead{Tensor and field theory.}
+\ATG{} and \SAC{} motivate the placed functional.
+The midpoint identity is proved from explicit rules in \pf{}.
+The orbit dictionary for finite \'etale algebras is classical,
+as in \stacks{03QR}{Stacks, Lemma 58.2.2}. Formula (3) combines
+this dictionary with multiplication complexity and Burnside's lemma.
+
+\band[stripe]{\HH{What to scrutinize first}\par
+The proposed results are the \emph{nonnegative} affine decomposition
+with exact sheet costs, the uniform realization with prescribed
+geometric monodromy, and the four-label inverse with explicit degree
+separations. Theorems H, J and K measure how much the decomposition
+adds to the usual sign test. The elementary building blocks have
+older sources. This comparison cannot establish publication priority.}
+
+\foot{A useful terminology check for further searches is to compare
+positive sums of Pfister signatures, effective permutation characters,
+and finite projections of real algebraic sets. The proof here works
+with the actual finite fibers and a common product of annuli.}
+
+\page{Checks and limits}{25 \quad Reproduction and next questions}{How to check the claims}
+\head{Formal proofs}
+Use \texttt{lean/standalone.py} to produce the file
+\texttt{OrthantDegree.lean}. Its main results lie in the
+namespace \texttt{DegreeInvariants.Chamber}.
+\begin{itemize}
+\item \texttt{Transport.profile} proves (1) from a finite action
+with commuting turns, their half-turn labels modulo doubling,
+and conjugation reversing the action.
+\item \texttt{classification} and \texttt{least\_degree} give both
+directions for a list of stable orbits and pairs of exchanged
+sheets. \texttt{inverse} relates the resulting marked-region
+budgets to the actual three-site restrictions under the tensor laws.
+\item \texttt{Eight.comparison} and \texttt{Eight.only\_one} check the
+two full readings, all restrictions through four and the two
+exact minimum costs. The use of all dual functionals on page 12
+makes the comparison independent of a row basis.
+\end{itemize}
+The analytic covering reduction and the construction of a
+polynomial family are written proofs. A finite-action theorem
+alone does not deduce those geometric steps.
+
+\head{Exact calculations}
+\texttt{python3 -B lab/chamber\_profiles.py} computes optimal covers,
+checks all 2,048 possible parity supports of \(g\) on four bits,
+and tests 15,488 cases after reduction to at most one extra pair of
+tokens. It also checks the small obstruction examples.
+\texttt{python3 -B lab/orthant\_families.py} builds the two polynomials
+of degrees 16 and 40 at each of the 32 unit sign vectors. It checks
+squarefreeness, nonzero constant terms and real root counts exactly.
+It tests the interpolation in a symbolic quartic case. These finite
+runs complement the uniform proofs.
+
+\head{Questions left open}
+How large can the minimum on the \(m\)-cube be within the logarithmic
+gap of (9)? What is the correct second-order term in \(\log_2 a_m\)?
+For a prescribed support in parameter space, which costs remain
+attainable with a bounded degree in those parameters?
+
+\foot{The degree in this problem is a minimum over realizations.
+A given model may have larger degree. A single observed real fiber
+does not determine the minimum or the family of all counts.}
+\end{document}

@@ -1,0 +1,707 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{Modes on a variance hyperplane}
+\input{style}
+\usepackage{tikz}
+\renewcommand{\mydate}{21 December 2026}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\RS}{\textit{The real spectrum of a diagonal covariance model}}
+\newcommand{\MS}{\textit{Polar degrees from real covariance critical points}}
+\newcommand{\EF}{\href{https://arxiv.org/pdf/2011.14182\#page=3}{Eur, Fife, Samper and Seynnaeve, Theorem 1.4}}
+\newcommand{\STZ}{\href{https://msp.org/astat/2020/11-1/astat-v11-n1-p03-s.pdf\#page=15}{Sturmfels, Timme and Zwiernik}}
+\newcommand{\ZUR}{\href{https://arxiv.org/abs/1408.5604}{Zwiernik, Uhler and Richards}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\realpart}{\operatorname{Re}}
+\newcommand{\mpoly}{\mathsf M}
+\newcommand{\mmax}{g}
+\hypersetup{pdftitle={Modes on a variance hyperplane},
+ pdfsubject={Positive definite critical points, sharp maximum counts and an exact four-way tie}}
+\begin{document}
+\color{ink}
+
+\page{The answer}{Research manuscript \quad / \quad \mydate}{Modes on a variance hyperplane}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}How many best estimates can one sample have?\par}
+
+Let \(I,J\) partition \(n=p+q\) coordinates into two nonempty
+sets of sizes \(p,q\). Model the diagonal of a covariance matrix by
+\[
+         y_i>0,\qquad \sum_{i\in I} y_i=\sum_{j\in J} y_j .
+\]
+For data \(s_i>0\), maximize the Gaussian likelihood, or equivalently
+minimize \(f_s(y)=\sum_i(\log y_i+s_i/y_i)\).
+Label the sides so that \(\sum_I s_i<\sum_J s_j\).
+
+\band{\HH{Theorem A \quad Sharp bounds on the indicated data cone}\par
+For this \emph{fixed} model, the following are exact maxima.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+ Quantity&Maximum\\
+\midrule
+ Positive definite critical points&\(2^p-1\)\\
+ Local likelihood maxima&\(\mmax(p)\)\\
+ Simultaneous global likelihood maxima&\(\mmax(p)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(\mmax(1)=1,\ \mmax(2)=2\), and \(\mmax(p)=p+1\)
+for \(p\ge3\). The first bound includes multiplicities.
+The global bound allows an exceptional sample giving a tie.}
+
+\head{Why the side matters}
+The full complex degree is \(D=2^{n-1}-1\), independent of the
+sample. The sharp positive count depends only on the number of
+entries on the side with the smaller observed total. Interchange
+\(I,J\) for the opposite strict inequality. Equal totals give the
+unique real critical point \(y=s\).
+
+The proof picks out \(2^p-1\) complex sheets by a condition on
+square roots. Within that set, real points are precisely positive
+points. The remaining roots cannot be statistical optima.
+
+\foot{For \(s=(1,1,1,T)\), page 2 gives seven rational critical points
+at \(T=14\) and four global maximizers at an explicitly specified
+nearby algebraic value of \(T\).}
+
+\page{The first example}{01 \quad Four variances}{A transition with four equal optima}
+Set \(y_4=y_1+y_2+y_3\), \(s=(1,1,1,T)\).
+At \(T=14\) all seven complex critical points are positive and rational.
+The table lists representatives with all permutations of the first
+three coordinates understood. The index counts negative directions
+of \(f_s\). Thus index zero gives a local likelihood maximum.
+\begin{center}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+ First three entries&Fourth&Count&Index&\(\prod y_i\)\\
+\midrule
+ \((23/12,23/12,23/12)\)&\(23/4\)&1&0&\(279841/6912\)\\
+ \((5/2,5/3,5/3)\)&\(35/6\)&3&1&\(4375/108\)\\
+ \((3,3/2,3/2)\)&6&3&0&\(81/2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+At a stationary point \(\sum_i s_i/y_i=4\), so comparing the
+products suffices. The symmetric point wins by a small margin.
+There are also three strict local maxima with a different value.
+
+\band{\HH{An exact global tie}\par
+Let \(x>2\) be the root near \(2.079485433\) of
+\[
+               x^4+32x^3-30x^2-72x-27=0 .
+\]
+At \(T=7+2x+6/x\), we have
+\[
+             14.044300046<T<14.044300047 .
+\]
+The four global optima have first three entries
+\[
+  \left(\tfrac{T+9}{12},\tfrac{T+9}{12},\tfrac{T+9}{12}\right)
+  \quad\text{or a permutation of}\quad
+  (1+x,1+1/x,1+1/x).
+\]
+Each fourth entry is the sum of its first three.}
+
+\foot{The exact tie is proved against \emph{all} positive parameters
+in \texttt{VarianceTie.lean}. Theorem \texttt{four\_optima}
+bounds the fourth sample entry and proves the cardinality.
+The rational table concerns the distinct sample \(T=14\).}
+
+\page{Reduction}{02 \quad One constraint}{One multiplier and a choice of signs}
+Write \(d_i=1\) on \(I\), \(d_j=-1\) on \(J\), and
+\(a_i=s_i,\ b_j=s_j\) on the respective sides.
+The critical equations on the invertible locus are
+\[
+        s_i=y_i-\lambda d_i y_i^2,\qquad \sum_i d_i y_i=0 .          \tag{1}
+\]
+There are no solutions with a zero coordinate when \(s_i\ne0\).
+A general hyperplane constraint with coefficients of both signs and
+no zeros reduces to this one by scaling each variance and its sample
+by the absolute value of its coefficient. An unconstrained coordinate
+simply satisfies \(y_i=s_i\).
+
+\head{Two identities at real solutions}
+Summing after multiplication by \(d_i\), or dividing by \(y_i\),
+gives
+\[
+   \lambda\sum_i y_i^2=\sum_J b_j-\sum_I a_i,\qquad
+                     \sum_i s_i/y_i=n.
+\]
+Thus \(\lambda>0\) in our strict data cone. All real entries on
+\(I\) are positive. Put \(t=4\lambda\),
+\(z_i=1-2\lambda d_i y_i\). Equation (1) becomes
+\[
+ \begin{aligned}
+       z_i^2&=1-a_i t\qquad(i\in I),&
+       z_j^2&=1+b_j t\qquad(j\in J),\\
+                  \sum_i z_i&=n,&
+       y_i&=\frac{2(1-z_i)}{t d_i}.
+ \end{aligned}                                                     \tag{2}
+\]
+A positive solution has \(0<t\le t_*=(\max a_i)^{-1}\) and
+\(z_j=+\sqrt{1+b_jt}\) on \(J\).
+
+\band{\HH{One real equation for each subset \(L\subseteq I\)}\par
+Declare the large roots to be those with \(i\in L\), so
+\(\sigma_i=-1\) on \(L\) and \(+1\) elsewhere in \(I\). Solve
+\[
+       F_L(t)=\sum_I\sigma_i\sqrt{1-a_i t}
+                   +\sum_J\sqrt{1+b_jt}-n=0 .                      \tag{3}
+\]
+At the right endpoint distinct sign choices can give the same point.}
+
+\foot{Equation (2) at \(t=0\) has a formal all-positive square-root
+solution. It gives no solution of (1) in the strict data cone.}
+
+\page{The positive count}{03 \quad A holomorphic separation}{A complex set of the right size}
+For complex \(t\), use the principal square roots on \(J\), so
+\(\realpart z_j>0\). Their common domain is the slit plane
+\[
+                 \Omega=\C\setminus(-\infty,-1/\max b_j].
+\]
+On \(I\) take all sign choices at once. The product \(G(t)=
+\prod_{L\subseteq I}F_L(t)\) is holomorphic on \(\Omega\). The
+symmetry in every pair of opposite roots makes it polynomial in
+the radicands on \(I\). It is single-valued even where a radicand
+on \(I\) vanishes.
+
+\band{\HH{Theorem B \quad The number in the chosen branches}\par
+For \(\sum_I a_i<\sum_J b_j\), the function \(G\) has exactly
+\(2^p\) zeros in \(\Omega\) counted with multiplicities.
+One is a simple zero at zero. The other \(2^p-1\) are the scheme
+length of the solutions of (1) with \(\realpart z_j>0\) for all
+\(j\in J\). Among real solutions this condition is equivalent
+to positive definiteness.}
+
+\head{Why a product gives the local length}
+At a finite \(t_0\in\Omega\), work over the discrete valuation
+ring of holomorphic germs in \(t-t_0\).
+Adjoin the \(p\) variables \(z_i\) with the monic quadratic
+relations in (2). The resulting algebra is free of rank \(2^p\).
+The determinant of multiplication by
+\[
+                     \sum_I z_i+\sum_J\sqrt{1+b_jt}-n
+\]
+is \(G\), by splitting over a generic point. The cokernel is the
+quotient by the sum relation. Its length is the zero order of
+the determinant by Smith reduction. For \(t_0\ne0\) the analytic
+change (2) is reversible, including at a double square root on \(I\).
+
+\foot{The next page proves the zero count. The principal roots
+on \(J\) are just a device for distinguishing the statistically
+feasible part of the real fiber. Every original complex solution,
+including those outside the chosen branches, counts toward \(D\).}
+
+\page{The zero count}{04 \quad Proof of Theorem B}{Move one side of the sample to zero}
+Replace \(a_i\) by \(\tau a_i\), \(0\le\tau\le1\).
+The strict inequality of the totals persists. We show the zeros
+of the product stay in a common compact subset of \(\Omega\).
+
+\head{No escape through the cut}
+At an interior point of the negative slit the upper boundary values
+of all the terms from \(I\) are real, while the imaginary parts
+on \(J\) are nonnegative and at least one is positive. The lower
+bank has the opposite signs. At the finite endpoint even the
+all-plus choice is strictly negative. Indeed on the interval from
+that endpoint to zero the all-plus function is concave, vanishes
+at zero and has derivative
+\((\sum_J b_j-\tau\sum_I a_i)/2>0\) there.
+This excludes convergence to any finite point of the cut, uniformly
+by compactness in \(\tau\).
+
+\head{No escape to infinity}
+If a sequence of zeros had \(|t|\to\infty\), pass to a subsequence
+with \(\tau\to\tau_0\) and divide (3) by the principal \(\sqrt t\).
+Each \(J\)-term tends to \(\sqrt{b_j}\) even along a bank of the
+slit. Each \(I\)-term has square tending to \(-\tau_0 a_i\),
+so its subsequential limit is purely imaginary. The positive real
+part of the resulting sum is impossible.
+
+\band{\HH{Compute at \(\tau=0\)}\par
+The equation for \(L\) is
+\[
+                \sum_J\sqrt{1+b_j t}=q+2|L|.
+\]
+For nonreal \(t\) every imaginary part has the same strict sign.
+On the real interval of the domain the sum is strictly increasing.
+There is exactly one simple root, nonnegative, for each \(L\).}
+
+The argument principle on a fixed contour in the slit plane
+enclosing the common compact set gives the count for \(\tau=1\).
+There only \(F_\varnothing\) vanishes at zero and its derivative
+is positive. Page 4 proves the assertions on length. \emptyend
+
+\page{Real spectra}{05 \quad What is achievable?}{Exact ranges on each side}
+Let \(R\) count real invertible solutions and \(P\) positive
+definite solutions. In this section take samples in the strict cone
+at which the full complex degree \(D=2^{p+q-1}-1\) is attained by
+distinct points. The formula follows from \EF{} or the projective
+bundle in \RS{}.
+
+\band{\HH{Corollary 1}\par
+On the indicated cone, the ranges of three statistics are
+\[
+\begin{array}{rcl}
+   P&\in&\{1,3,\ldots,2^p-1\},\\
+   R&\in&\{1,3,\ldots,2^{p+q-1}-1\},\\
+   R-P&\in&\{0,2,\ldots,2^{p+q-1}-2^p\}.
+\end{array}
+\]
+Each list is exact separately. In particular \(R=D\) forces
+\(P=2^p-1\). If \(q=1\), then \(P=R\) throughout this cone.}
+
+\lead{Proof.}
+Theorem B gives a conjugation-invariant collection of \(2^p-1\)
+points. It contains precisely the \(P\) feasible real points among
+its real members. Its complement has even size and contains all
+indefinite real points. A solution on the edge of the complex slit
+could lie in the complement. This does not affect the bound or
+parity. When \(q=1\) the complement is empty.
+
+Near a positive sample in the model we have \(P=R=1\).
+The near sample can be chosen inside the strict cone. Give the
+largest sample order of magnitude to a coordinate on \(J\) in the
+separated experiment of \MS{}. Then \(R=D\). A path in this open
+convex cone can be chosen with just the ordinary crossings proved
+in \RS{}, Theorem B for hyperplanes. At each crossing \(P\) or
+\(R-P\) changes by two. Thus all three lists are attained, with
+rational samples available by openness. \emptyend
+
+\foot{For \(p=q=1\) the model is a line and the count is one
+directly. The positive upper bound for arbitrary data, including a
+fiber with multiple points, follows directly from Theorem B.}
+
+\page{Inertia}{06 \quad From zeros to modes}{Which crossings give a minimum?}
+Initially take generic data. Choose the \(a_i\) distinct and avoid
+a zero at \(t_*\) in (3). These conditions are available in every
+open set, since changing one \(b_j\) moves each endpoint value
+strictly. Avoid degenerate critical points as well.
+All positive solutions are then indexed by interior roots of (3).
+
+\head{A rank-one restriction of a quadratic form}
+The ambient Hessian of \(f_s\) at a positive solution is diagonal
+with entries
+\[
+          h_i=\frac{2s_i-y_i}{y_i^3}
+                       =\frac{1-2\lambda d_i y_i}{y_i^2}
+                       =\frac{z_i}{y_i^2}.
+\]
+There are \(k=|L|\) negative entries.
+The normal to the constraint for this bilinear form is
+\((d_i/h_i)_i\). Its squared value is \(B=\sum_i1/h_i\).
+If \(B=0\), this normal lies in the restricted kernel.
+As we have excluded degeneracy, restriction removes one negative
+direction precisely if \(B<0\).
+
+\head{Evaluate the squared value}
+Along a choice of roots of the individual quadratics, differentiate
+with respect to \(\lambda\). Then
+\(
+   z_i\,\dd y_i/\dd\lambda=d_i y_i^2
+\).
+The derivative of \(\sum d_i y_i\) is \(B\). By (2) the sum itself
+is \(-2F_L(t)/t\), so at a root \(B=-8F_L'(t)/t\).
+
+\band{\HH{Index formula}\par
+At a simple interior root,
+\[
+       \operatorname{ind}(f_s|_{d^\perp})=
+       \begin{cases}k-1&F_L'(t)>0,\\
+                     k&F_L'(t)<0 .
+       \end{cases}
+\]
+Thus a minimum comes from \(L=\varnothing\) or an upward
+crossing for a singleton \(L\).}
+
+\foot{A positive sample has at least one global optimum on the
+model. Each scalar term is bounded below and diverges at both
+zero and positive infinity, so every nonempty sublevel is compact.}
+
+\page{Mode bound}{07 \quad Proof of the upper bound}{One exceptional sign choice}
+Write \(M\) for the index of the largest \(a_i\).
+For \(L=\varnothing\), strict concavity and the sign at zero
+give one positive root if \(F_\varnothing(t_*)<0\) and none
+otherwise. For \(L=\{i\}\) with \(i\ne M\), the positive curvature
+from the negative square root is dominated by the negative curvature
+from the \(M\)-term. The function is strictly concave and has at
+most one upward crossing.
+
+\head{The remaining singleton}
+For \(F_{\{M\}}\), divide its second derivative by
+\(a_M^2/(4(1-a_M t)^{3/2})\). This gives
+\[
+ 1-\sum_{i\ne M,\ i\in I}\frac{a_i^2}{a_M^2}
+          \left(\frac{1-a_M t}{1-a_i t}\right)^{3/2}
+  -\sum_{j\in J}\frac{b_j^2}{a_M^2}
+          \left(\frac{1-a_M t}{1+b_j t}\right)^{3/2}.
+\]
+Each subtracted term decreases. Thus the derivative can decrease
+and then increase. There are at most two upward crossings.
+The second one would force a positive endpoint, since it lies on
+the final increasing part. Now
+\(F_{\{M\}}(t_*)=F_\varnothing(t_*)\).
+
+\band{The empty and exceptional singleton choices together
+supply at most two minima. For \(p\le2\) the exceptional function
+is strictly increasing, since its positive first derivative term
+dominates the at most one negative term. The two choices then supply
+at most one. Adding the \(p-1\) other singletons proves the claimed
+bound \(\mmax(p)\).}
+
+\head{Exceptional samples}
+The set of positive critical points is finite by Theorem B.
+Every local minimum is consequently isolated and strict. Take
+pairwise disjoint compact balls in the feasible domain with objective
+strictly higher on their boundaries. Each ball retains a minimum
+under small perturbations of the sample. Perturbing to the generic
+case proves the upper bound for every sample in the strict cone.
+
+\foot{This bounds local and hence global likelihood maxima. We next
+construct samples for which the global count alone reaches the bound.}
+
+\page{A symmetric family}{08 \quad Sharpness}{One sample parameter}
+Take \(a_i=1\) on \(I\), \(b_j=T/q\) on \(J\), with \(T>p\).
+At a positive stationary point set \(Y=\sum_I y_i=\sum_J y_j\).
+All \(J\)-entries solve the same strictly increasing quadratic on
+the positive half-line. They are all \(Y/q\).
+
+The symmetric point has every \(I\)-entry equal to
+\[
+             y_0=\frac{p^2+qT}{p(p+q)} .
+\]
+Indeed \(\sum_i s_i/y_i=n\) fixes this value and the multiplier
+equations hold. It is a strict minimum for \(T<T_0\), where
+\[
+                 T_0=2p+p^2/q .
+\]
+Then \(y_0<2\) and all diagonal Hessian entries are positive.
+For \(T>T_0\), it has index \(p-1\). The zero-sum directions in
+\(I\) are negative and those in \(J\) positive. The remaining
+radial direction is positive and orthogonal to both groups.
+
+\head{At two distinct entries on \(I\)}
+If \(k\) of the \(I\)-entries take the large value, denote the ratio
+of large to small by \(x>1\). The quadratic equations give
+\[
+        y_{\rm small}=1+1/x,\quad y_{\rm large}=1+x,\quad
+        \lambda=x/(1+x)^2,\quad Y=(1+1/x)(p-k+kx).
+\]
+The only remaining equation is \(T=Y+\lambda Y^2/q\).
+
+\band{\HH{The complete parametrization}\par
+For each \(1\le k<p\), every solution of
+\[
+ qT_k(x)= k(k+q)x+\frac{(p-k)(p-k+q)}x+2k(p-k)+pq ,
+ \qquad T_k(x)=T
+\]
+gives \(\binom pk\) distinct positive critical points.
+Together with the symmetric point these are all possibilities.}
+
+\foot{Although some data entries agree, all the roots at
+\(x>1\) have nonzero \(z_i\). The calculation on page 7 applies
+whenever the scalar root is simple.}
+
+\page{All the indices}{09 \quad The symmetric phase diagram}{Where new critical points appear}
+Every \(T_k\) has \(T_k(1)=T_0\). Its stationary ratio satisfies
+\[
+        x_k^2=\frac{(p-k)(p-k+q)}{k(k+q)} .
+\]
+There is a turn for \(x>1\) precisely when \(k<p/2\).
+In that case the lowest sample sum on this branch is
+\[
+    T_k^{\min}=p+\frac{2k(p-k)+
+                2\sqrt{k(k+q)(p-k)(p-k+q)}}q .
+\]
+The thresholds increase strictly with \(k<p/2\), since the product
+under the root equals \(k(p-k)\big(k(p-k)+q(p+q)\big)\).
+
+In (3) the partial derivative with respect to \(T\) is positive
+at any interior root. Along a branch
+\(t=4x/(1+x)^2\) decreases. Differentiating (3) along it shows
+that \(F_L'(t)\) has the sign of \(T_k'(x)\).
+Thus before the turn the index is \(k\), and after it the index
+is \(k-1\).
+
+\band{\HH{Corollary 2 \quad Positive counts by index}\par
+Use \(u\) for the index variable. Away from the displayed
+thresholds and \(T_0\), the positive Morse polynomial is
+\[
+ \mpoly_T(u)=
+ \begin{cases}
+  \displaystyle 1+(1+u)
+         \sum_{\substack{1\le k<p/2\\T>T_k^{\min}}}
+                    \binom pk u^{k-1} & p<T<T_0,\\[6pt]
+  \displaystyle\frac{(1+u)^p-1}{u} & T>T_0 .
+ \end{cases}
+\]
+In the second case the symmetric point supplies the last term.
+In particular \(2^p-1\) positive points occur.}
+
+\foot{For \(p=1\) the count is one. For \(p=2,\ T>T_0\)
+the two minima differ by exchanging the coordinates and have the
+same global value. This gives sharpness of both mode bounds for
+\(p\le2\). The case \(p\ge3\) requires a second comparison.}
+
+\page{Global modes}{10 \quad Proof of the global bound}{When the large entry starts to win}
+Assume \(p\ge3\). Any point with two or more large entries and
+\(x>1\) has a negative direction obtained by moving two large
+coordinates in opposite directions. Hence the only candidates
+for a global minimum are the symmetric point and the \(p\)
+permutations on the increasing branch of \(T_1\), allowing the
+turning point for the moment.
+
+\head{At the lower endpoint}
+Write \(x_*=x_1\), \(T_*=T_1^{\min}\).
+Let \(y(x)\) denote the stationary family on this branch.
+At fixed sample sum \(T\), differentiating its objective gives
+\[
+          \frac{\dd}{\dd x}f_T(y(x))
+               =q\big(T_1(x)-T\big)\,\frac{Y'(x)}{Y(x)^2}.
+\]
+This follows by subtracting the stationary differential at \(T_1(x)\).
+Since \(Y'(x_*)=1-(p-1)/x_*^2>0\), at \(T=T_*\) the objective
+along the family increases through \(x_*\). The turning point is
+not a local minimum. The symmetric point alone wins.
+
+\head{At the upper endpoint}
+At \(T=T_0\) all \(I\)-entries of the symmetric point are 2.
+Along a direction in \(I\) with sum zero the quadratic variation
+vanishes. The third derivative of \(\log y+1/y\) at 2 is
+\(-1/8\). The direction \((1,1,-2,0,\ldots,0)\) has nonzero
+sum of cubes, so the symmetric point cannot be a local minimum.
+There the large branch wins strictly.
+
+\band{\HH{There is exactly one tie}\par
+Along either stationary family the derivative of the optimized
+objective with respect to \(T\) is \(q/Y\).
+Writing \(u_i=y_i/Y\) on \(I\) gives
+\(nY=qT+\sum_I1/u_i\), strictly greater on the asymmetric
+branch by Cauchy--Schwarz. Its advantage therefore increases
+strictly from one endpoint to the other.}
+
+\foot{Continuity gives one interior tie with exactly \(p+1\)
+global minima. They are all nondegenerate. This proves Theorem A.
+The \(p+1\) local minima persist for nearby data even after
+breaking the symmetry.}
+
+\page{The equality equation}{11 \quad An exact parameter for the tie}{Compare determinants}
+At a stationary point the trace part of the objective is \(n\).
+Thus two such points tie precisely when their determinants agree.
+Put \(n=p+q\), \(x>x_*\), \(a=1+1/x\) and \(T=T_1(x)\).
+For the symmetric point and the branch with one large root,
+respectively, the two determinants are
+\[
+       V_0=\frac{p^q}{q^q}y_0^n,\qquad
+       V_1=\frac{x(p-1+x)^q}{q^q}a^n.
+\]
+Consequently the unique tie in \(x_*<x<x_*^2\) is algebraic.
+The upper endpoint comes from the second root of \(T_1(x)=T_0\).
+It is the unique root in this interval of
+\[
+ (pn(1+x))^n x(p-1+x)^q -
+    p^q\left((q+1)x^2+(pn+2p-2)x+(p-1)(n-1)\right)^n=0.           \tag{4}
+\]
+
+\head{Three coordinates against one}
+For \(p=3,\ q=1\), let \(x>2\) solve the quartic on page 2.
+Now \(x_*=\sqrt3,\ x_*^2=3\), and
+\[
+  V_1-V_0=-\frac{(x-1)^3(x+3)}{432x^4}
+                     (x^4+32x^3-30x^2-72x-27).
+\]
+The alternate ratio is \(3/x\).
+The excess of its determinant over that at \(x\) is
+\(2(x^2-3)^3/(27x^3)>0\).
+This also gives a proof of the tie using only the classification
+of stationary points and existence of a global optimizer.
+
+\band{The Lean argument proves existence of a quartic root with
+\[
+              2.07948543303\le x\le2.07948543304 .
+\]
+It compares all stationary points at that sample and proves that
+every global optimum is stationary by differentiating the objective.}
+
+\foot{The elimination in (4) also has roots outside the stated
+interval, including the symmetric collision \(x=1\). The location
+of the desired root is part of the identification.}
+
+\page{At the collision}{12 \quad The exceptional sample sum}{How many critical points merge?}
+At \(T=T_0\), the symmetric point has all \(I\)-entries equal
+to 2 and all \(J\)-entries equal to \(2p/q\). The kernel of the
+restricted Hessian has dimension \(p-1\). The quadratic terms on
+\(I\) vanish, and a tangent vector with all \(J\)-entries zero
+must have sum zero on \(I\).
+
+\band{\HH{Proposition 3 \quad Local algebraic multiplicity}\par
+At this point the length of the local critical algebra is
+\[
+  \boxed{\displaystyle 2^{p-1}+
+       \begin{cases}
+          0 & p\text{ odd},\\
+          \tfrac12\binom{p}{p/2} & p\text{ even}.
+       \end{cases}}
+\]
+This is the Milnor number of the isolated critical point of a
+local holomorphic determination of the objective.}
+
+\lead{Proof.}
+In (2) all \(z_i\) for \(i\in I\) vanish there.
+The \(J\)-roots are uniquely determined on the chosen branches.
+Use the local parameter \(h\) with \(t=1-h^2\) in the norm on
+page 4. Each of the \(2^p\) factors becomes
+\[
+            h\sum_{i\in I}\sigma_i
+                 +q\sqrt{1+(T_0/q)(1-h^2)}-n .
+\]
+Its order is one unless the sum of signs vanishes, in which
+case it is two. The order of the product in \(t-1\) is half the
+resulting sum. The local length statement on page 4 applies
+because all the choices in this norm give the same point at
+\(t=1\). Elimination of the multiplier is regular by a single
+nonzero coordinate of (1). This identifies the length with the
+dimension of the local Jacobian algebra on the model. \emptyend
+
+\foot{With \(\binom p{p/2}\) interpreted as zero for odd \(p\),
+the extra half-binomial term is the number of balanced sign
+patterns modulo reversal. Each gives a pair of square-root branches
+under perturbation of \(T\).}
+
+\page{A real change of index}{13 \quad The case \(p=3,\ q=1\)}{Seven real points on both sides}
+For \(p=3\), the first turn is at \(T_*=7+4\sqrt3\).
+The next collision is at \(T_0=15\). The function on the
+one-large-entry branch is \(T_1(x)=2x+7+6/x\).
+
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=1.16cm]
+ \clip (-.2,-.72) rectangle (4.62,3.44);
+ \draw[ink,->] (.55,0)--(4.38,0) node[below left]{ratio \(x\)};
+ \draw[ink,->] (.65,-.12)--(.65,3.13) node[left]{\(T\)};
+ \foreach \s/\lbl in {.45/14,1.45/15,2.45/16} {
+   \draw[lightline] (.65,\s)--(4.17,\s);
+   \node[left] at (.64,\s) {\(\lbl\)};
+ }
+ \draw[teal,very thick,domain=1:1.73205,samples=80] plot (\x,{2*\x-6.55+6/\x});
+ \draw[copper,very thick,domain=1.73205:4.02,samples=80] plot (\x,{2*\x-6.55+6/\x});
+ \fill[ink] (1.73205,.3782) circle (2pt);
+ \node[below] at (1.73,.38){\(\sqrt3\)};
+ \fill[ink] (2.07949,.4943) circle (2pt);
+ \draw[ink] (2.1,.49)--(2.55,.23);
+ \node[right] at (2.55,.23) {global tie};
+ \node[right,teal] at (1.12,1.14) {index one};
+ \node[right,copper] at (2.91,1.15) {index zero};
+ \foreach \r in {1,3,4}{
+    \draw[ink] (\r,0)--(\r,-.08);
+    \node[below] at (\r,-.08) {\(\r\)};
+ }
+\end{tikzpicture}
+\end{center}
+
+The increasing branch gives three minima. On the other branch
+the exceptional coordinate becomes the \emph{small} entry as one
+passes through the symmetric ratio. Those three solutions have
+index one on both sides of \(15\). The symmetric point changes
+index from zero to two.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Range &Distinct real&Minima&Index polynomial\\
+\midrule
+ \(3<T<T_*\)&1&1&\(1\)\\
+ \(T_*<T<15\)&7&4&\(4+3u\)\\
+ \(T>15\)&7&3&\(3+3u+u^2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here every real solution is feasible. At \(15\) the symmetric
+point has multiplicity four, accompanied by the three remaining
+minima. The cubic trace rank is seven on both adjacent intervals
+and four at the collision.
+
+\foot{The generic degree of the projective reciprocal is three.
+Thus the number of local likelihood maxima at an arbitrary
+sample can exceed that degree. Page 1 of \MS{} uses explicitly
+separated samples.}
+
+\page{Products}{14 \quad Local and global bounds}{An exponential gap at rational samples}
+Use \(m\) independent copies of the preceding four-variance model
+as blocks of one diagonal covariance model. Every block has one
+linear constraint. Use the same sample in each block.
+The objective is the sum of the component objectives.
+All coordinates, including the fitted variances of the different
+blocks, retain their labels.
+
+\band{\HH{Corollary 4}\par
+With the rational sample \(T=14\) there are \(7^m\) simple
+critical points, all positive definite. The polynomial of their
+negative indices is \((4+3u)^m\), so \(4^m\) are local likelihood
+maxima. The reciprocal degree is \(3^m\).
+With the algebraic sample of page 2 there are precisely \(4^m\)
+simultaneous global likelihood maxima.}
+
+\lead{Proof.}
+The equations split and the Hessians form direct sums.
+The one-block result therefore gives the polynomial and all the
+counts immediately. A global optimizer is precisely a tuple of
+global optimizers of the single-block problems.
+The matroid is the direct sum of \(m\) copies of \(U_{3,4}\).
+Its characteristic polynomial is the product of their characteristic
+polynomials, so the absolute constant coefficient is \(3^m\).
+This is the degree of the projective reciprocal. \emptyend
+
+\head{Reading the collision}
+Near \(T=15\) one can retain the individual critical points
+as branches over \(T-15\). Four of them have the same center.
+Their tangent vectors give three vertices and their centroid.
+The orders of all pair differences coincide, yet a determinant
+on three points distinguishes this configuration from a
+one-coordinate projection.
+
+The companion paper \textit{Four critical points at a time}
+describes the sign patterns at general \(p\) and proves how
+the four-label observations determine the whole restriction
+hierarchy in that family.
+
+\foot{The gap \((4/3)^m\) concerns a proposed use of the reciprocal
+degree as a bound on the number of modes. It is not a violation
+of the bound by the complex critical degree, which is \(7^m\).}
+
+\page{Checks and context}{15 \quad How to read the evidence}{An exact example and a general theorem}
+\head{Context}
+Questions about several local maxima in Gaussian covariance
+likelihood appear in \ZUR{} and in the numerical study of \STZ{}.
+The generic complex count for this model follows from \EF{}.
+The separation into the \(J\)-branches, the two maxima in Theorem A
+and the explicit tie are the questions investigated here.
+A search for related results does not establish priority.
+
+\head{In Lean}
+The namespace \texttt{DegreeInvariants.Variance} contains
+the following proofs for the three-against-one example.
+\begin{itemize}
+ \item \texttt{seven} counts all solutions at \(T=14\) over every
+ field of characteristic zero. \texttt{stationary\_iff},
+ \texttt{second} and \texttt{indices} identify the score, the
+ second variation and the negative indices.
+ \item \texttt{exists\_best} bounds the scalar sublevels and gives
+ existence of a global optimum. \texttt{Best.critical} uses the
+ first derivative condition. \texttt{classify} and \texttt{best\_iff}
+ reduce global comparison to explicit algebraic identities.
+ \item \texttt{four\_optima} and \texttt{many\_optima} count all
+ global maxima, including the products. The standalone file
+ is \texttt{VarianceModes.lean}.
+\end{itemize}
+
+\band{\HH{A separate rational calculation}\par
+Run \texttt{python3 -B lab/variance\_modes.py}.
+For the rational example it computes the inertia of the restricted
+Hessian using a null-space basis. It also isolates the transition
+in (4) for 48 pairs of group sizes and evaluates the polynomial
+norm at the collision for 21 pairs.}
+
+\foot{The holomorphic separation and sharp upper bounds for general
+\(p,q\) are written proofs. The numerical ranges in Corollary 1
+use the hyperplane branching theorem in \RS{}. The general proofs
+are independent of the finite grid of tests.}
+
+\end{document}

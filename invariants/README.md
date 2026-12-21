@@ -1,5 +1,11 @@
 # What does a degree leave out?
 
+**New research collection** · [What three sites recover](research-guide.pdf) · [All papers and scope](RESEARCH.md) · [The hierarchy](hierarchy.pdf) · [Exact computation](central-level.pdf) · [Branch filtrations](branch-filtrations.pdf) · [Sharp copy budgets](repetition-bounds.pdf) · [Lean](lean/README.md) · [Checks](checks/README.md)
+
+The extension compares the information in a single degree, labelled restrictions and repeated whole branches. In the [five-point example](research-guide.pdf#page=3), changing one triple changes three complex critical degrees by 1, 4 and 9. For two branches of fixed indices an adaptive design needs only a bounded number of scalar queries to recover the entire multibranch Hilbert function.
+
+## The two original recovery questions
+
 **A family of ranks recovers the exponent lattice. One exact three-site value recovers how the local orders are grouped.** Both assertions need structure beyond the number of roots. The first uses marked coefficients. The second uses the action of integral functions on the individual sheets.
 
 [Two-page introduction](start-here.pdf) · [Inverse support paper](recovering-supports.pdf) · [Three-site paper](three-sites.pdf) · [Proof and literature review](AUDIT.md) · [Lean proofs](lean/) · [Exact examples](verification.txt)

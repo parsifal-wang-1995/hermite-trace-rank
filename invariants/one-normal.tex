@@ -1,0 +1,342 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{Critical data and duality}
+\input{style}
+\newcommand{\Lam}{\Lambda}
+\hypersetup{pdftitle={One normal or two?},pdfsubject={What is invariant in mixed critical counts}}
+\begin{document}
+\color{ink}
+
+\page{The answer}{Mathematical addendum \quad / \quad \mydate}{One normal or two?}
+\thispagestyle{empty}
+\textbf{Likelihood and squared distance share a conormal variety.}
+The two degrees count different projections of it.
+Exchanging a point with a normal on an affine cone preserves both
+of the associated data vectors. It gives no general interchange
+between the two degrees.
+
+Let \(X\subseteq\C^n\) be an irreducible closed variety meeting
+the coordinate torus. Use the complex bilinear dot product, with
+no conjugation. Write
+\[
+ \Lam_X=\overline{\{(x,\xi):x\in X_{\rm sm},\
+                      \xi\cdot T_xX=0\}}\subseteq\C^n\times\C^n .
+\]
+This is the closure of a vector bundle of dimension \(n\).
+At a smooth point with all coordinates nonzero, the two critical
+conditions on a tangent vector \(v\) are
+\[
+       \sum_i\frac{p_i}{x_i}v_i=0,\qquad
+       \sum_i(s_i-x_i)v_i=0 .
+\]
+The first is the logarithmic likelihood condition on the affine
+torus. The second uses squared distance to \(s\), for the metric
+specified above.
+
+\band{\HH{Two different comparison problems}
+
+\textbf{A shared normal.} Observe both data vectors from one pair
+\((x,\xi)\) by setting \(p=x\odot\xi\), \(s=x+\xi\), where
+\(\odot\) denotes coordinatewise multiplication. This asks which
+two observations could have the same differential at \(x\).
+
+\textbf{Independent normals.} Require only the same critical point.
+Allow \(p=x\odot\xi\), \(s=x+\nu\), where \(\xi,\nu\) are independently
+normal at \(x\). This is the setup relevant to the earlier mixed
+count of \(19\) or \(10\).}
+
+\head{Conclusions}
+With positive affine likelihood degree the shared observations generically
+recover \(x,\xi\) and determine \(X\). On cones there is a precise
+duality ambiguity. With independent normals and unrestricted data,
+the old surface has mixed degree \(19\). Its value \(10\) describes
+an additional specialization of the likelihood data.
+
+\foot{The likelihood here is \(\sum_i p_i\log x_i\) on an affine torus.
+For projective statistical models one must account for normalization.
+See \href{https://arxiv.org/abs/1305.7462}{Huh and Sturmfels} and
+\href{https://arxiv.org/abs/1405.5143}{Rodriguez}.}
+
+\page{Shared information}{01 \quad A common normal covector}{How much does the pair of data determine?}
+Consider the finite map of the full ambient space
+\[
+          F(x,\xi)=(x+\xi,x\odot\xi),\qquad J_X=F(\Lam_X).
+\]
+Indeed \(x_i,\xi_i\) are the two roots of \(T^2-s_iT+p_i\).
+The fibers as sets are the orbits of the \(2^n\) coordinate swaps
+\(\tau_I\) interchanging \(x_i,\xi_i\) for \(i\in I\).
+The image \(J_X\) is closed and irreducible.
+
+\band{\HH{Proposition 1 \quad Generic recovery}
+Suppose \(\Lam_X\to\C^n\), \((x,\xi)\mapsto x\odot\xi\), is dominant.
+Then \(\Lam_X\to J_X\) is birational. Among irreducible closed
+varieties, \(J_X\) determines \(X\) in the given coordinates.}
+
+\lead{Proof.}
+Suppose another \(Y\) has \(J_Y=J_X\).
+Then \(\Lam_Y\subseteq\bigcup_I\tau_I\Lam_X\).
+Irreducibility and dimension imply equality with one member.
+Conormal varieties are invariant under scaling their normal variable.
+Conjugate this scaling on \(\Lam_Y\) by \(\tau_I\) and apply it
+to the zero section \((x,0)\) of \(\Lam_X\). The result shows that
+\(X\) is invariant under simultaneous rescaling of its coordinates in
+\(I\). At a smooth point the derivative of this rescaling is tangent.
+Pairing it with \(\xi\) gives the identity
+\[
+                       \sum_{i\in I}p_i=0
+                    \qquad\text{on }\Lam_X .
+\]
+Dominance forces \(I=\varnothing\). This proves recovery of \(X\).
+Applying the same argument with \(Y=X\) excludes any nonempty swap
+preserving \(\Lam_X\). The intersections with its other translates
+are proper closed subsets. A general fiber of \(F|_{\Lam_X}\) is
+therefore a singleton, giving birationality in characteristic zero.
+\emptyend
+
+\head{A small example}
+On \(x_1+x_2=1\), the normal is \((r,r)\). Thus
+\(s_1+s_2=1+2r\) and \(p_1+p_2=r\).
+For \(r\ne0\), \(x_i=p_i/r\). The likelihood and distance degrees
+both equal one here. No prime is involved in recovering the common
+point.
+
+\foot{A dominant map from \(\Lam_X\) to the likelihood data has generic
+finite nonempty fibers, which is the positive-degree condition used here.
+The metric identifies the ambient vector and covector spaces.}
+
+\page{The ambiguity}{02 \quad Partial coordinate swaps}{Duality occurs exactly on cone factors}
+Let \(P_I\) denote coordinate projection onto the \(I\) subspace.
+For a cone \(V\), write \(V^\vee\) for the closure of all its normal
+vectors, using the ambient pairing. This includes the conventions
+that the duals of a whole vector space and the origin are each other.
+
+\band{\HH{Proposition 2 \quad Classifying the ambiguity}
+For irreducible closed \(X,Y\) one has \(J_X=J_Y\) exactly when,
+for some coordinate splitting \(I,I^c\),
+\[
+                   X=V\times W,\qquad Y=V^\vee\times W
+\]
+where \(V\) is a cone in the \(I\)-coordinates. The empty set gives
+\(X=Y\). Neither factor needs to be smooth everywhere.}
+
+\lead{Proof.} As on page 2 there is a swap \(\tau_I\Lam_X=\Lam_Y\).
+The conormal variety is Lagrangian for
+\(\omega=\sum_i dx_i\wedge d\xi_i\). Indeed the one-form
+\(\sum_i\xi_i dx_i\) vanishes on its dense smooth bundle, hence so
+does its exterior derivative on the smooth locus.
+
+At \((x,0)\) with \(x\) smooth, the tangent space is
+\(T_xX\times(T_xX)^\perp\). Pulling \(\omega\) back by \(\tau_I\)
+reverses its sign on the swapped coordinates. Testing on
+\((v,0),(0,w)\) gives
+\[
+                  (v-2P_Iv)\cdot w=0
+          \quad(v\in T_xX,\ w\in(T_xX)^\perp).
+\]
+Thus \(P_I T_xX\subseteq T_xX\). For general \(x\), the dimensions
+of the two projected tangent spaces equal those of the corresponding
+image closures \(V,W\), by generic smoothness. They sum to \(\dim X\).
+Since \(X\subseteq V\times W\), irreducibility implies equality.
+The scaling argument of page 2 shows that \(V\) is a cone.
+
+Finally \((v,\xi)\mapsto(\xi,v)\) sends \(\Lam_V\) to
+\(\Lam_{V^\vee}\). To see this, \(v\cdot\xi=0\) by radial tangency.
+Differentiating gives \(v\cdot d\xi=0\) since \(\xi\cdot dv=0\).
+At general points \(d\xi\) spans the tangent space of the image by
+generic smoothness. Taking closures and comparing dimensions gives
+equality. Conormals of products multiply, proving both directions.
+\emptyend
+
+\foot{This is ordinary conormal biduality applied to one coordinate
+factor. Both \(s\) and \(p\) are fixed by the swap. Complex conjugation
+is a separate operation that detects real points.}
+
+\page{A common cone}{03 \quad Degrees of the shared observation}{A dual sequence with two endpoints}
+Let \(C\subseteq\C^{n+1}\) be an irreducible cone.
+On \(\Lam_C\) take \(k\) general affine linear conditions on \(p\)
+and \(n+1-k\) on \(s\). Write \(b_k(C)\) for the number of pairs
+so obtained, with multiplicity. Equivalently compactify the graph in
+a product of projective spaces and take these multidegrees on the
+data factors. General independent conditions of total codimension
+\(n+1\) miss the images of lower-dimensional boundary subsets.
+
+Write \(X\) for the affine chart of \(C\) with \(x_0=1\), keeping
+nonzero coordinates for likelihood. Suppose it meets this torus and
+its logarithmic critical problem has positive finite generic degree.
+
+\band{\HH{Proposition 3 \quad The two ends of the sequence}
+\[
+ b_0(C)=\ED(C),\qquad b_n(C)=2\ML(X),\qquad b_{n+1}(C)=0 .
+\]
+Here \(\ED(C)\) uses the cone in its ambient metric, with value zero
+if the projection is nondominant. For every \(k\),
+\[
+                          b_k(C)=b_k(C^\vee).
+\]}
+
+\lead{Proof.} The first equality is the definition of the distance
+projection. Radial tangency gives \(\sum_i p_i=0\), proving the
+last vanishing. The swap on the conormal variety from page 3
+preserves both observations, giving duality.
+
+Taking \(n\) conditions on \(p\) fixes a general point of its sum-zero
+hyperplane. Quotient its fiber by
+\((x,\xi)\mapsto(\lambda x,\lambda^{-1}\xi)\).
+Since the coordinates of \(p\) are nonzero, the chart \(x_0=1\)
+provides a section. The remaining equations on that chart are the
+logarithmic critical conditions with weights \(p_1,\ldots,p_n\).
+The radial equation supplies \(p_0=-\sum_{i>0}p_i\).
+
+On each resulting orbit a general condition \(L(s)=c\) reads
+\[
+                 L(x)\lambda^2-c\lambda+L(\xi)=0 .
+\]
+Both end coefficients are nonzero generically, giving two solutions.
+Any part over the excluded singular locus of the base has dimension
+below \(n+1\) and is avoided by the complete intersection.\emptyend
+
+\foot{For the classical duality of distance degrees see
+\href{https://arxiv.org/pdf/1309.0049\#page=21}{Draisma et al., Theorem 5.2}.
+For likelihood via an augmented conormal variety see
+\href{https://arxiv.org/pdf/1405.5143\#page=6}{Rodriguez, Theorem 4}.
+The display above uses the indicated affine chart and cone metric.}
+
+\page{A parabola}{04 \quad A direct calculation}{Which distance degree is dual?}
+Consider the cone \(C\) over \(z=1-x^2\). It has equation
+\(x^2+wz-w^2=0\) in coordinates \(w,x,z\).
+On a dense open of its conormal variety use the parametrization
+\[
+   (aX(t),bY(t)),\qquad
+   X(t)=(1,t,1-t^2),\qquad Y(t)=(-1-t^2,2t,1).
+\]
+Indeed \(Y\) is a gradient at \(X\).
+The dual cone is parametrized by \(bY(t)\). Its chart with first
+coordinate one is \(u^2+4v(v+1)=0\).
+
+\head{The mixed calculation}
+The cross product is
+\[
+       X(t)\times Y(t)=(2t^3-t,\ t^4-2,\ t^3+3t).
+\]
+For fixed general \(s\) the condition that \(s\) is in the span of
+\(X,Y\) is therefore a quartic. The cross product never vanishes
+at finite \(t\). This gives \(b_0=4\).
+
+With two general affine conditions on \(s=aX+bY\), solve for
+\(a=A(t)/D(t)\), \(b=B(t)/D(t)\). Cramer's rule gives
+\(\deg D=4\), \(\deg A,\deg B\le2\).
+A single condition \(L(p)=c\) becomes
+\[
+       A(t)B(t)\,L(-1-t^2,2t^2,1-t^2)-cD(t)^2=0 .
+\]
+Its degree is eight. At the finitely many roots of \(D\), the two
+projected vectors are generically nonzero and proportional.
+A general right side avoids their span, so neither numerator vanishes
+there. Choose \(L\) to avoid zero there as well. This proves \(b_1=8\).
+The chart of the parabola has likelihood degree two by differentiating
+\(p_1\log t+p_2\log(1-t^2)\).
+
+\band{\HH{The result and its scope}
+\[
+        (b_0,b_1,b_2,b_3)(C)=(4,8,4,0)=(b_0,b_1,b_2,b_3)(C^\vee).
+\]
+The two affine charts both have likelihood degree two. Their affine
+distance degrees are three and four. The parabola gives a cubic in
+\(t\). For the ellipse put \(V=v+1/2\). The critical equations give
+\(u=s_1/(1+\lambda)\), \(V=(s_2+1/2)/(1+4\lambda)\).
+Substitution in \(u^2+4V^2=1\) gives a quartic for generic data.}
+
+\foot{The full cone and an affine section of it are different distance
+problems. Specifying the ambient quadratic form and the affine chart
+prevents an erroneous conclusion about their degrees.}
+
+\page{Independent normals}{05 \quad The earlier comparison}{A canonical count with two normals}
+Now allow two unrelated normal vectors at the same smooth torus point
+of a \(d\)-dimensional \(X\subseteq\C^n\).
+The incidence of triples \((x,\xi,\nu)\) is a vector bundle over this
+open subset of \(X\) of total dimension \(2n-d\).
+For \(0\le k\le d\) count intersections with \(n-d+k\) general affine
+conditions on \(p=x\odot\xi\) and \(n-k\) on \(s=x+\nu\).
+These numbers are invariant multidegrees of the graph closure with
+the stated maps and compactifications.
+
+With both projections dominant, \(k=0\) gives the distance degree.
+Indeed fixing \(s\) leaves one independent normal \(\xi\) above each
+critical point. The remaining \(n-d\) general conditions on \(p\)
+determine it uniquely. The assumption on the torus ensures that
+coordinatewise multiplication by \(x\) is invertible.
+For \(k=d\) the symmetric argument gives the likelihood degree.
+
+\head{A surface in four-space}
+Take \(X=(x,y,1-x^2,1-y^3)\). For likelihood data \(p\) and distance
+data \(s\), the equations for independent criticality are
+\[
+ \begin{aligned}
+ (1-x^2)p_1-2x^2 p_3&=0,&
+ (1-y^3)p_2-3y^3 p_4&=0,\\
+ s_1-2x s_3&=-x+2x^3,&
+ s_2-3y^2s_4&=y-3y^2+3y^5 .
+ \end{aligned}
+\]
+The endpoint counts are \(15\) and \(6\).
+For \(k=1\) the data \(p,s\) each lie on a general affine line.
+Substitute \(p=P+tP'\), \(s=S+uS'\) into the two pairs of
+equations. Eliminating \(t\) and \(u\) separately by determinants
+gives curves of bidegree \((2,3)\) and \((3,5)\) on
+\(\PP^1\times\PP^1\).
+
+\band{\HH{The unrestricted middle value}
+\[
+             (2,3)\cdot(3,5)=2\cdot5+3\cdot3=19 .
+\]
+The next page checks the boundary and explains the nine missing
+solutions in the older specialization.}
+
+\foot{A count here is a count of triples, including the data values.
+On general lines the data are unique over each of the solutions.
+These data conditions differ from the shared-normal problem of page 4.}
+
+\page{The lost nine}{06 \quad A specialization of the data}{Where the calculation changes}
+The likelihood determinant in the preceding calculation is a general
+linear combination of \(1,x^2,y^3,x^2y^3\).
+Indeed the two affine functions in each row after substitution have
+arbitrary coefficients in \(1,x^2\) and \(1,y^3\), respectively.
+Taking the determinant gives arbitrary coefficients of the four
+products by a \(2\)-by-\(2\) matrix factorization.
+
+The distance determinant does not vanish identically on either
+infinity divisor. Its restrictions there are nonzero multiples of the
+direction coefficients \(S'_2-3y^2 S'_4\) or \(S'_1-2xS'_3\),
+homogenized to the relevant degrees. Its intersection with any
+excluded coordinate divisor is finite for general data. The independent
+likelihood curve is basepoint free and misses this finite set.
+Each pair of vanishing direction coefficients also gives only finitely
+many possible spurious determinant solutions. The other general
+determinant avoids them, since it has no fixed affine basepoint.
+This proves the count on page 6.
+
+\head{The older restricted family}
+Write \(r_i=p_i,\ v_i=p_{i+2}\) and \(a_1=2,a_2=3\). Impose
+\(r_i+a_i v_i+h r_i=1\). Then \(r_i=x_i^{a_i}/(1+h x_i^{a_i})\).
+Fix \(s_3,s_4\) and take one affine condition on each of
+\((r_1,r_2)\), \((s_1,s_2)\). The two equations have the forms
+\[
+  A\frac{x^2}{1+hx^2}+B\frac{y^3}{1+hy^3}=C,\qquad
+  D g_1(x)+E g_2(y)=F
+\]
+where \(\deg g_1=3,\ \deg g_2=5\).
+At \(h\ne0\) the first equation after clearing denominators generically
+has a nonzero \(x^2y^3\) coefficient. At \(h=0\) it vanishes.
+
+\band{\HH{Local intersection length at the corner}
+Use \(u=1/x,\ v=1/y\) at the corner. At \(h=0\) the curves have
+leading equations \(A v^3+B u^2-Cu^2 v^3=0\) and
+\(D'v^5+E'u^3+\text{higher terms}=0\), with \(D'E'\ne0\).
+The first has one branch with orders \(\ord u=3,\ \ord v=2\).
+On it the second has order \(\min(10,9)=9\).
+Thus the finite count is \(19-9=10\).}
+
+\foot{For general constants no other boundary intersections occur.
+At \(h\ne0\) the simultaneous finite poles form a fixed finite set
+missed by the independent distance curve. The earlier example is a
+specialization of the incidence problem, and its generic degree is stable.}
+\end{document}

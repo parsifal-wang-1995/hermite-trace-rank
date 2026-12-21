@@ -1,0 +1,996 @@
+✔ [7707/7747] Built DegreeInvariants.RectangleExtension (1.8s)
+✔ [7709/7747] Built DegreeInvariants.PairFormula (2.1s)
+✔ [7711/7747] Built DegreeInvariants.SpreadFlags (2.2s)
+✔ [7713/7747] Built DegreeInvariants.ResidualOrders (2.4s)
+✔ [7715/7747] Built DegreeInvariants.PriceComparison (1.0s)
+✔ [7717/7747] Built DegreeInvariants.SpreadBounds (2.3s)
+✔ [7719/7747] Built DegreeInvariants.PriceEnvelope (1.9s)
+✔ [7721/7747] Built DegreeInvariants.PriceCorners (2.1s)
+✔ [7723/7747] Built DegreeInvariants.ScalarOptimum (1.9s)
+✔ [7725/7747] Built DegreeInvariants.MatrixSubmodular (2.1s)
+✔ [7727/7747] Built DegreeInvariants.DualOptimum (1.9s)
+✔ [7729/7747] Built DegreeInvariants.SplitPrices (1.9s)
+✔ [7731/7747] Built DegreeInvariants.GlobalPrice (1.2s)
+✔ [7733/7747] Built DegreeInvariants.MatrixSeparation (1.9s)
+✔ [7735/7747] Built DegreeInvariants.MatrixGeometry (2.1s)
+✔ [7737/7747] Built DegreeInvariants.RepeatedValue (2.1s)
+✔ [7739/7747] Built DegreeInvariants.CentralTheorem (2.1s)
+✔ [7741/7747] Built DegreeInvariants.ShiftedPairs (2.0s)
+✔ [7743/7747] Built DegreeInvariants.TwoToThree (2.1s)
+✔ [7745/7747] Built DegreeInvariants (3.3s)
+Build completed successfully (7747 jobs).
+'DegreeInvariants.multiplication_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.multiplication_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.rank_of_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.inverse_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.recover_supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Sheets.vary_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Sheets.Data.cleared.same_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Sheets.Data.point.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Sheets.Generated.etale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Sheets.Data.lift_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Sheets.Data.rank_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Sheets.Data.recover_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Three.block_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Three.inertia_filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.midpoint_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Contacts.contact_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Three.recover_from_evaluations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Three.newton_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Three.Branch.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Three.Branch.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Three.recover_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Three.reading_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Three.three_site_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.SignProduct.collision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.prime_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Three.prime_three_site_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.small_prime_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Restriction.matrix_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Restriction.one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Restriction.finite_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Restriction.certified_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Prices.chain_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Prices.submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Prices.nested_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Principal.exists_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Principal.Base.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Principal.Base.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Principal.Base.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Principal.slope_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Windows.card_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Density.polynomial_prime_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Principal.uniform_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Density.graded_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Gap.gap_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Gap.gap_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Chains.chain_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Chains.rank_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Chains.rank_word_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Chains.rank_word_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Chains.block_deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Chains.interleaved_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Chains.interleaved_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Chains.one_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Genus.rank_axioms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Genus.lower_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Genus.factorial_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Genus.two_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Genus.tutte_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Genus.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Genus.rational_one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Likelihood.real_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Likelihood.negative_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Likelihood.chamber_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Covariance.root_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Covariance.scaled_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Covariance.census_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Covariance.all_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Covariance.one_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reciprocal.binary_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reciprocal.support_iff_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reciprocal.binary_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PowerLevels.power_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PowerLevels.degrees_iff_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Determinant.two_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Determinant.total_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Determinant.action_to_grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reciprocal.spanning_ne_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reciprocal.mixed_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reciprocal.mixed_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reciprocal.action_to_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Marginal.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reconstruction.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reconstruction.matching_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reconstruction.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reconstruction.sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reconstruction.problem_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Genus.joint_iff_tutte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Genus.joint_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Genus.joint_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Genus.joint_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Restriction.exact_matrix_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Genus.joint_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Genus.degree_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Digits.first_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Digits.unique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Digits.test_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Digits.effect_iff_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Digits.gaussian_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Digits.spans_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Digits.outcome_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Digits.bit_iff_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Digits.census_iff_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Affine.Score.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Affine.unique_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Affine.score_lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Affine.count_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Affine.generic_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Affine.one_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.poly_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.poly_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.overlap_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.change_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.recover_intersections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.transpose_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.degrees_iff_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Gap.signed_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.packed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.layer_complements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.strata_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.euler_iff_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.integral_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.integral_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.integral_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.integral_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.root_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Digits.product_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Digits.parity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Digits.parity_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.overlap_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.integral_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.weight_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Overlap.sharp_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reciprocal.two_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reciprocal.two_power_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reciprocal.invisible_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reciprocal.Grid.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reciprocal.Grid.identical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Reciprocal.power_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.RandomModulus.probability_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.RandomModulus.rank_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.RandomModulus.denominator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.RandomModulus.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.RandomModulus.reading_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.RandomModulus.probability_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.RandomModulus.probability_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.RandomModulus.series_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.RandomModulus.digits_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.RandomModulus.moment_iff_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.RandomModulus.moment_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Ingleton.five_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Ingleton.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Ingleton.cap_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Ingleton.modular_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Ingleton.strict_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Ingleton.of_modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Ingleton.optimized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.MixedLinear.field_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.MixedLinear.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.MixedLinear.test_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.MixedLinear.entropy_as_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.MixedLinear.all_mixtures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.MixedLinear.one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.MixedLinear.outside_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.MixedLinear.abelian_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Projected.CoverRank.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Projected.PositiveTuple.least_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Projected.Coordinates.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Projected.Coordinates.restrict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Projected.Blocks.compare_ideal' depends on axioms: [propext, Classical.choice]
+'DegreeInvariants.Projected.Blocks.Incidence.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Projected.Models.degree_times_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Projected.Catalogue.Supports.all_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.FiberRank.rotation_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.FiberRank.split_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.FiberRank.action_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.FiberRank.real_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.FiberPowers.trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.FiberPowers.power_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.FiberPowers.weight_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.FiberPowers.rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.FiberPowers.below_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.FiberPowers.unique_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.FiberPowers.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.FiberPowers.exact_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.FiberPowers.midpoint_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Tropical.symmetric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Tropical.subspace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Tropical.Cells.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Tropical.Cells.edge_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Tropical.continuous_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Tropical.Cells.initial_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Tropical.Cells.nonsingular_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Tropical.Cells.binomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Tropical.Cells.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Dictionaries.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Dictionaries.rank_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Dictionaries.ratio_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Dictionaries.SmithTests.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Dictionaries.signed_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.LocalSparse.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.LocalSparse.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.LocalSparse.length_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.LocalSparse.ten_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.LocalSparse.rational_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.LocalSparse.jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.LocalSparse.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.QuadraticCycle.no_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.QuadraticCycle.three_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.QuadraticCycle.pair_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.QuadraticCycle.Balance.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Signs.consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Signs.count_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Signs.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Signs.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Signs.short_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Signs.Short.histogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Pivots.supporting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Pivots.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.NewtonBalls.unique_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.NewtonBalls.of_residuals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.NewtonBalls.covariance_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.NewtonBalls.sparse_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.NewtonBalls.distinct_simple_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Noise.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Noise.supporting_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Noise.at_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Noise.Coupling.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Noise.two_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Reciprocal.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Reciprocal.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Reciprocal.even_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Polarized.reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Poincare.Contacts.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Poincare.Contacts.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Poincare.Contacts.smooth_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Poincare.TwoGroups.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Splits.laminar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Splits.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Splits.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Splits.parabola' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Splits.antipode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Splits.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Splits.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Splits.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Splits.one_per_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Splits.prefix_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Queries.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Queries.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Conductor.Queries.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.BranchPrices.Active.expose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.BranchPrices.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.BranchPrices.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.BranchDigits.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.BranchDigits.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.BranchPhases.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Fourier.reduce_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Fourier.chebotarev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.BranchQuotas.rado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PairProfiles.Event.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PairProfiles.Trace.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PairProfiles.pair_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PairProfiles.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.OddPackets.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PairProfiles.two_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PairProfiles.top_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.CopyBound.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.CopyBound.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PriceDescent.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PriceDescent.near_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PriceDescent.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PriceDescent.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PriceDescent.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PriceDescent.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Doubled.named' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Doubled.no_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.DoubleRat.marked_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.DoubleRat.irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.DoubleRat.no_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.DoubleRat.named' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.CopyBound.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.CopyBound.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.CopyBound.needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Adaptive.first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Adaptive.signed_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Adaptive.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Adaptive.halves_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Adaptive.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Adaptive.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Adaptive.quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Adaptive.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Adaptive.changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Sturm.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Five.parabola0_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Five.parabola1_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Five.parabola2_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Five.triple0_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Five.triple1_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Five.triple2_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PairBudget.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PairBudget.second_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PairBudget.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PairBudget.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.PairBudget.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.Step.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.Step.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.Laws.integral_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.Laws.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.Laws.extract_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.Laws.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.exists_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.Run.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.Run.finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.Run.relative_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.Laws.price_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.Laws.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.placed_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.weighted_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.Weighted.per_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.Weighted.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.Weighted.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Diagonal.Weighted.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.left_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.right_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.Geometry.from_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.Geometry.from_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.Geometry.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.Scale.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.Balance.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.linear_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.exact_on_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.rounded_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.central_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.Family.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.Family.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.Family.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.Family.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.Data.scaled_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.Data.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.Data.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.principal_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.Family.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.Data.per_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.central_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.equal_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.spread_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.compact_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.max_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.optimal_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.global_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.adjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.Depth.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.compatible_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.matrix_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.matrix_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.continuous_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.selected_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.repeated_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.Data.threshold_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.finite_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.repeated_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.pair_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.pair_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.depth_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.from_pair_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeInvariants.Grid.repeated_from_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified axiom lists for 377 declarations.
+replaying DegreeInvariants.FlatWeights
+replaying DegreeInvariants.AffineScore
+replaying DegreeInvariants.Residues
+replaying DegreeInvariants.AbelianCone
+replaying DegreeInvariants.Binary
+replaying DegreeInvariants.GridPlane
+replaying DegreeInvariants.ReadingGap
+replaying DegreeInvariants.FiveCounts
+replaying DegreeInvariants.PrimeSeparation
+replaying DegreeInvariants.PowerCriterion
+replaying DegreeInvariants.RankParity
+replaying DegreeInvariants.AffineNear
+replaying DegreeInvariants.Monomial
+replaying DegreeInvariants.TropicalCells
+replaying DegreeInvariants.LatticeTests
+replaying DegreeInvariants.ProbeTransfer
+replaying DegreeInvariants.MixedCone
+replaying DegreeInvariants.FourWitness
+replaying DegreeInvariants.FrameCode
+replaying DegreeInvariants.RootIndependence
+replaying DegreeInvariants.LatticeSection
+replaying DegreeInvariants.ThreeSites
+replaying DegreeInvariants.IngletonConvolution
+replaying DegreeInvariants.ShortRelations
+replaying DegreeInvariants.MatrixSeparation
+replaying DegreeInvariants.Multiplication
+replaying DegreeInvariants.SharpSite
+replaying DegreeInvariants.RealCovariance
+replaying DegreeInvariants.JointHierarchy
+replaying DegreeInvariants.ChainRecovery
+replaying DegreeInvariants.CentralReading
+replaying DegreeInvariants.ActiveMinors
+replaying DegreeInvariants.SturmCompute
+replaying DegreeInvariants.PivotIteration
+replaying DegreeInvariants.Hierarchy
+replaying DegreeInvariants.FiberRecovery
+replaying DegreeInvariants.IncidentLines
+replaying DegreeInvariants.JointMoments
+replaying DegreeInvariants.MobiusNonzero
+replaying DegreeInvariants.LiftSize
+replaying DegreeInvariants.GaussianScore
+replaying DegreeInvariants.FanoBounds
+replaying DegreeInvariants.StableReadings
+replaying DegreeInvariants.GaussianFaces
+replaying DegreeInvariants.Inertia
+replaying DegreeInvariants.CellTests
+replaying DegreeInvariants.MomentCancellation
+replaying DegreeInvariants.PairLoss
+replaying DegreeInvariants.SplitEvents
+replaying DegreeInvariants.SignedTests
+replaying DegreeInvariants.JointValue
+replaying DegreeInvariants.GlobalPrice
+replaying DegreeInvariants.AffineChart
+replaying DegreeInvariants.CentralTheorem
+replaying DegreeInvariants.OddMoments
+replaying DegreeInvariants.MixedLattice
+replaying DegreeInvariants.SignProduct
+replaying DegreeInvariants.Weaken
+replaying DegreeInvariants.LinearRadicals
+replaying DegreeInvariants.PrimeRecovery
+replaying DegreeInvariants.PivotLower
+replaying DegreeInvariants.ScoreInfinity
+replaying DegreeInvariants.FiberTable
+replaying DegreeInvariants.EulerRanks
+replaying DegreeInvariants.PrimeFourier
+replaying DegreeInvariants.SymmetricRows
+replaying DegreeInvariants.GenusBound
+replaying DegreeInvariants.ComplementQueries
+replaying DegreeInvariants.EulerCode
+replaying DegreeInvariants.Sublinear
+replaying DegreeInvariants.Face
+replaying DegreeInvariants.PolynomialPrime
+replaying DegreeInvariants.MirrorProfiles
+replaying DegreeInvariants.PrincipalCuts
+replaying DegreeInvariants.BlockOrigins
+replaying DegreeInvariants.Marked
+replaying DegreeInvariants.NoPole
+replaying DegreeInvariants.FiberAction
+replaying DegreeInvariants.FlatRecovery
+replaying DegreeInvariants.PencilCoordinates
+replaying DegreeInvariants.CompleteTuples
+replaying DegreeInvariants.ScaleScore
+replaying DegreeInvariants.SlopeProfile
+replaying DegreeInvariants.TwoGroups
+replaying DegreeInvariants.Linearization
+replaying DegreeInvariants.Factors
+replaying DegreeInvariants.Overlap
+replaying DegreeInvariants.ScaleSeparation
+replaying DegreeInvariants.PriceElimination
+replaying DegreeInvariants.TightSupports
+replaying DegreeInvariants.PointCount
+replaying DegreeInvariants.TropicalTails
+replaying DegreeInvariants.OverlapStars
+replaying DegreeInvariants.PriceComparison
+replaying DegreeInvariants.SparseLabels
+replaying DegreeInvariants.PriceDescent
+replaying DegreeInvariants.DegreeRecursion
+replaying DegreeInvariants.SpreadFlags
+replaying DegreeInvariants.BoxClipping
+replaying DegreeInvariants.CycleTrace
+replaying DegreeInvariants.Graded
+replaying DegreeInvariants.FaceQuadratics
+replaying DegreeInvariants.FiberPartition
+replaying DegreeInvariants.Torus
+replaying DegreeInvariants.DiagonalExtraction
+replaying DegreeInvariants.ScoreBalls
+replaying DegreeInvariants.BranchPhases
+replaying DegreeInvariants.AffineConjugation
+replaying DegreeInvariants.GapPolynomials
+replaying DegreeInvariants.ProjectionRanks
+replaying DegreeInvariants.ComplementaryOrders
+replaying DegreeInvariants.MinorPricing
+replaying DegreeInvariants.ProbabilityHierarchy
+replaying DegreeInvariants.AdaptiveCharges
+replaying DegreeInvariants.CornerRank
+replaying DegreeInvariants.Recovery
+replaying DegreeInvariants.ExactMultisets
+replaying DegreeInvariants.IngletonValue
+replaying DegreeInvariants.PairBudgets
+replaying DegreeInvariants.SplitPrices
+replaying DegreeInvariants.Simultaneous
+replaying DegreeInvariants.SignedGap
+replaying DegreeInvariants.Rational
+replaying DegreeInvariants.IngletonProjection
+replaying DegreeInvariants.Labelling
+replaying DegreeInvariants.RepeatedValue
+replaying DegreeInvariants.SparseMarginals
+replaying DegreeInvariants.DegreeTest
+replaying DegreeInvariants.PrincipalBases
+replaying DegreeInvariants.EulerHierarchy
+replaying DegreeInvariants.NextGenus
+replaying DegreeInvariants.SignMoments
+replaying DegreeInvariants.IngletonCap
+replaying DegreeInvariants.GridGaps
+replaying DegreeInvariants.Support
+replaying DegreeInvariants.Toggle
+replaying DegreeInvariants.DegreeDigit
+replaying DegreeInvariants.DoubledRational
+replaying DegreeInvariants.PriceEnvelope
+replaying DegreeInvariants.NewtonBalls
+replaying DegreeInvariants.SpreadBounds
+replaying DegreeInvariants.SignTables
+replaying DegreeInvariants.Interpolation
+replaying DegreeInvariants.PencilSamples
+replaying DegreeInvariants.CopyWindows
+replaying DegreeInvariants.TwinMargin
+replaying DegreeInvariants.RankCertificate
+replaying DegreeInvariants.InvisibleLine
+replaying DegreeInvariants.Matching
+replaying DegreeInvariants.GapJensen
+replaying DegreeInvariants.ActionRecovery
+replaying DegreeInvariants.CopyBound
+replaying DegreeInvariants.RandomModulus
+replaying DegreeInvariants.Variations
+replaying DegreeInvariants.Assembly
+replaying DegreeInvariants.HierarchyResults
+replaying DegreeInvariants.MixedDegrees
+replaying DegreeInvariants.PrimeWindows
+replaying DegreeInvariants.RealCritical
+replaying DegreeInvariants.GridTies
+replaying DegreeInvariants.CellRanks
+replaying DegreeInvariants.Wire
+replaying DegreeInvariants.PriceCells
+replaying DegreeInvariants.PositiveSample
+replaying DegreeInvariants.PrincipalPrice
+replaying DegreeInvariants.Placed
+replaying DegreeInvariants.DiagonalRules
+replaying DegreeInvariants.OddPackets
+replaying DegreeInvariants.RankWords
+replaying DegreeInvariants.GapRecovery
+replaying DegreeInvariants.Pencils
+replaying DegreeInvariants.TransportFrames
+replaying DegreeInvariants.GridOptimum
+replaying DegreeInvariants.PrimeBlocks
+replaying DegreeInvariants.CyclePairs
+replaying DegreeInvariants.GridDegree
+replaying DegreeInvariants.TriangularPowers
+replaying DegreeInvariants.Initial
+replaying DegreeInvariants.ExactPrice
+replaying DegreeInvariants.DualRanks
+replaying DegreeInvariants.BinaryPowers
+replaying DegreeInvariants.IntegralGauge
+replaying DegreeInvariants.GenericParity
+replaying DegreeInvariants.TwoInputs
+replaying DegreeInvariants.PriceCorners
+replaying DegreeInvariants.Constant
+replaying DegreeInvariants.DualOptimum
+replaying DegreeInvariants.Direct
+replaying DegreeInvariants.PivotMinimum
+replaying DegreeInvariants.BinaryRecovery
+replaying DegreeInvariants.Eliminant
+replaying DegreeInvariants.FrameIso
+replaying DegreeInvariants.PlacedTests
+replaying DegreeInvariants.RankFlats
+replaying DegreeInvariants.ContinuousKernel
+replaying DegreeInvariants.RationalRank
+replaying DegreeInvariants.Census
+replaying DegreeInvariants.PencilReality
+replaying DegreeInvariants.OutsideClasses
+replaying DegreeInvariants.GenusSeparation
+replaying DegreeInvariants.OddSplits
+replaying DegreeInvariants.TropicalBound
+replaying DegreeInvariants.MatrixSubmodular
+replaying DegreeInvariants.Radicals
+replaying DegreeInvariants.MinorWeights
+replaying DegreeInvariants.Newton
+replaying DegreeInvariants.TransposeOverlap
+replaying DegreeInvariants.GridFamily
+replaying DegreeInvariants.MixedTests
+replaying DegreeInvariants.RatioTrace
+replaying DegreeInvariants.Branch
+replaying DegreeInvariants.ResidualOrders
+replaying DegreeInvariants.PowerTrace
+replaying DegreeInvariants.SubsetMatrices
+replaying DegreeInvariants.Price
+replaying DegreeInvariants.CosetFibers
+replaying DegreeInvariants.SpanMoments
+replaying DegreeInvariants.ProbeOutcome
+replaying DegreeInvariants.MomentHierarchy
+replaying DegreeInvariants.BaseChange
+replaying DegreeInvariants.PivotUpper
+replaying DegreeInvariants.DoubledBranch
+replaying DegreeInvariants.BranchDigits
+replaying DegreeInvariants.Midpoint
+replaying DegreeInvariants.PriceGrid
+replaying DegreeInvariants.TableCounts
+replaying DegreeInvariants.Uncrossing
+replaying DegreeInvariants.ScalarOptimum
+replaying DegreeInvariants.DegreeFlags
+replaying DegreeInvariants.PrimeDensities
+replaying DegreeInvariants.BranchQuotas
+replaying DegreeInvariants.RectangleExtension
+replaying DegreeInvariants.PositiveMoment
+replaying DegreeInvariants.OddPrices
+replaying DegreeInvariants.MatrixGeometry
+replaying DegreeInvariants.OddBounds
+replaying DegreeInvariants.MixedChains
+replaying DegreeInvariants.OneStep
+replaying DegreeInvariants.PolarizedCode
+replaying DegreeInvariants.DegreeHierarchy
+replaying DegreeInvariants.BranchPrices
+replaying DegreeInvariants.Interleaving
+replaying DegreeInvariants.MixedBounds
+replaying DegreeInvariants.SturmLists
+replaying DegreeInvariants.WeightedStarts
+replaying DegreeInvariants.NearbyRoots
+replaying DegreeInvariants.BlockPaths
+replaying DegreeInvariants.CycleMoments
+replaying DegreeInvariants.SectorChanges
+replaying DegreeInvariants.RoundedSupply
+replaying DegreeInvariants.TropicalProduct
+replaying DegreeInvariants.ScoreSolutions
+replaying DegreeInvariants.PairProfiles
+replaying DegreeInvariants.TailDigits
+replaying DegreeInvariants.TwentyBranches
+replaying DegreeInvariants.DenominatorRank
+replaying DegreeInvariants.WhitneyTable
+replaying DegreeInvariants.BudgetSteps
+replaying DegreeInvariants.SturmRoots
+replaying DegreeInvariants.EulerRemainders
+replaying DegreeInvariants.GridPartition
+replaying DegreeInvariants.ActivePairs
+replaying DegreeInvariants.SturmRemainder
+replaying DegreeInvariants.Distribution
+replaying DegreeInvariants.TenRoots
+replaying DegreeInvariants.PowerTransform
+replaying DegreeInvariants.TropicalKernel
+replaying DegreeInvariants.FiveMinima
+replaying DegreeInvariants.MomentBlocks
+replaying DegreeInvariants.Restriction
+replaying DegreeInvariants.DecicLift
+replaying DegreeInvariants.RationalPencils
+replaying DegreeInvariants.MomentGap
+replaying DegreeInvariants.Evaluation
+replaying DegreeInvariants.FiniteCertificate
+replaying DegreeInvariants.PairFormula
+replaying DegreeInvariants.Contacts
+replaying DegreeInvariants.RealPencilRank
+replaying DegreeInvariants.FaceList
+replaying DegreeInvariants.TwoToThree
+replaying DegreeInvariants.AffineParity
+replaying DegreeInvariants.PrimeLead
+replaying DegreeInvariants.SmoothContacts
+replaying DegreeInvariants.PowerClasses
+replaying DegreeInvariants.LinearProbes
+replaying DegreeInvariants.AdaptiveWalls
+replaying DegreeInvariants.Etale
+replaying DegreeInvariants.PivotBounds
+replaying DegreeInvariants.GenusData
+replaying DegreeInvariants.FlagCancellation
+replaying DegreeInvariants.SmallRows
+replaying DegreeInvariants.Threshold
+replaying DegreeInvariants.ShiftedPairs
+replaying DegreeInvariants.Profile
+replaying DegreeInvariants
+replaying DegreeInvariants.FlatWeights
+replaying DegreeInvariants.AffineScore
+replaying DegreeInvariants.Residues
+replaying DegreeInvariants.AbelianCone
+replaying DegreeInvariants.Binary
+replaying DegreeInvariants.GridPlane
+replaying DegreeInvariants.ReadingGap
+replaying DegreeInvariants.FiveCounts
+replaying DegreeInvariants.PrimeSeparation
+replaying DegreeInvariants.PowerCriterion
+replaying DegreeInvariants.RankParity
+replaying DegreeInvariants.AffineNear
+replaying DegreeInvariants.Monomial
+replaying DegreeInvariants.TropicalCells
+replaying DegreeInvariants.LatticeTests
+replaying DegreeInvariants.ProbeTransfer
+replaying DegreeInvariants.MixedCone
+replaying DegreeInvariants.FourWitness
+replaying DegreeInvariants.FrameCode
+replaying DegreeInvariants.RootIndependence
+replaying DegreeInvariants.LatticeSection
+replaying DegreeInvariants.ThreeSites
+replaying DegreeInvariants.IngletonConvolution
+replaying DegreeInvariants.ShortRelations
+replaying DegreeInvariants.MatrixSeparation
+replaying DegreeInvariants.Multiplication
+replaying DegreeInvariants.SharpSite
+replaying DegreeInvariants.RealCovariance
+replaying DegreeInvariants.JointHierarchy
+replaying DegreeInvariants.ChainRecovery
+replaying DegreeInvariants.CentralReading
+replaying DegreeInvariants.ActiveMinors
+replaying DegreeInvariants.SturmCompute
+replaying DegreeInvariants.PivotIteration
+replaying DegreeInvariants.Hierarchy
+replaying DegreeInvariants.FiberRecovery
+replaying DegreeInvariants.IncidentLines
+replaying DegreeInvariants.JointMoments
+replaying DegreeInvariants.MobiusNonzero
+replaying DegreeInvariants.LiftSize
+replaying DegreeInvariants.GaussianScore
+replaying DegreeInvariants.FanoBounds
+replaying DegreeInvariants.StableReadings
+replaying DegreeInvariants.GaussianFaces
+replaying DegreeInvariants.Inertia
+replaying DegreeInvariants.CellTests
+replaying DegreeInvariants.MomentCancellation
+replaying DegreeInvariants.PairLoss
+replaying DegreeInvariants.SplitEvents
+replaying DegreeInvariants.SignedTests
+replaying DegreeInvariants.JointValue
+replaying DegreeInvariants.GlobalPrice
+replaying DegreeInvariants.AffineChart
+replaying DegreeInvariants.CentralTheorem
+replaying DegreeInvariants.OddMoments
+replaying DegreeInvariants.MixedLattice
+replaying DegreeInvariants.SignProduct
+replaying DegreeInvariants.Weaken
+replaying DegreeInvariants.LinearRadicals
+replaying DegreeInvariants.PrimeRecovery
+replaying DegreeInvariants.PivotLower
+replaying DegreeInvariants.ScoreInfinity
+replaying DegreeInvariants.FiberTable
+replaying DegreeInvariants.EulerRanks
+replaying DegreeInvariants.PrimeFourier
+replaying DegreeInvariants.SymmetricRows
+replaying DegreeInvariants.GenusBound
+replaying DegreeInvariants.ComplementQueries
+replaying DegreeInvariants.EulerCode
+replaying DegreeInvariants.Sublinear
+replaying DegreeInvariants.Face
+replaying DegreeInvariants.PolynomialPrime
+replaying DegreeInvariants.MirrorProfiles
+replaying DegreeInvariants.PrincipalCuts
+replaying DegreeInvariants.BlockOrigins
+replaying DegreeInvariants.Marked
+replaying DegreeInvariants.NoPole
+replaying DegreeInvariants.FiberAction
+replaying DegreeInvariants.FlatRecovery
+replaying DegreeInvariants.PencilCoordinates
+replaying DegreeInvariants.CompleteTuples
+replaying DegreeInvariants.ScaleScore
+replaying DegreeInvariants.SlopeProfile
+replaying DegreeInvariants.TwoGroups
+replaying DegreeInvariants.Linearization
+replaying DegreeInvariants.Factors
+replaying DegreeInvariants.Overlap
+replaying DegreeInvariants.ScaleSeparation
+replaying DegreeInvariants.PriceElimination
+replaying DegreeInvariants.TightSupports
+replaying DegreeInvariants.PointCount
+replaying DegreeInvariants.TropicalTails
+replaying DegreeInvariants.OverlapStars
+replaying DegreeInvariants.PriceComparison
+replaying DegreeInvariants.SparseLabels
+replaying DegreeInvariants.PriceDescent
+replaying DegreeInvariants.DegreeRecursion
+replaying DegreeInvariants.SpreadFlags
+replaying DegreeInvariants.BoxClipping
+replaying DegreeInvariants.CycleTrace
+replaying DegreeInvariants.Graded
+replaying DegreeInvariants.FaceQuadratics
+replaying DegreeInvariants.FiberPartition
+replaying DegreeInvariants.Torus
+replaying DegreeInvariants.DiagonalExtraction
+replaying DegreeInvariants.ScoreBalls
+replaying DegreeInvariants.BranchPhases
+replaying DegreeInvariants.AffineConjugation
+replaying DegreeInvariants.GapPolynomials
+replaying DegreeInvariants.ProjectionRanks
+replaying DegreeInvariants.ComplementaryOrders
+replaying DegreeInvariants.MinorPricing
+replaying DegreeInvariants.ProbabilityHierarchy
+replaying DegreeInvariants.AdaptiveCharges
+replaying DegreeInvariants.CornerRank
+replaying DegreeInvariants.Recovery
+replaying DegreeInvariants.ExactMultisets
+replaying DegreeInvariants.IngletonValue
+replaying DegreeInvariants.PairBudgets
+replaying DegreeInvariants.SplitPrices
+replaying DegreeInvariants.Simultaneous
+replaying DegreeInvariants.SignedGap
+replaying DegreeInvariants.Rational
+replaying DegreeInvariants.IngletonProjection
+replaying DegreeInvariants.Labelling
+replaying DegreeInvariants.RepeatedValue
+replaying DegreeInvariants.SparseMarginals
+replaying DegreeInvariants.DegreeTest
+replaying DegreeInvariants.PrincipalBases
+replaying DegreeInvariants.EulerHierarchy
+replaying DegreeInvariants.NextGenus
+replaying DegreeInvariants.SignMoments
+replaying DegreeInvariants.IngletonCap
+replaying DegreeInvariants.GridGaps
+replaying DegreeInvariants.Support
+replaying DegreeInvariants.Toggle
+replaying DegreeInvariants.DegreeDigit
+replaying DegreeInvariants.DoubledRational
+replaying DegreeInvariants.PriceEnvelope
+replaying DegreeInvariants.NewtonBalls
+replaying DegreeInvariants.SpreadBounds
+replaying DegreeInvariants.SignTables
+replaying DegreeInvariants.Interpolation
+replaying DegreeInvariants.PencilSamples
+replaying DegreeInvariants.CopyWindows
+replaying DegreeInvariants.TwinMargin
+replaying DegreeInvariants.RankCertificate
+replaying DegreeInvariants.InvisibleLine
+replaying DegreeInvariants.Matching
+replaying DegreeInvariants.GapJensen
+replaying DegreeInvariants.ActionRecovery
+replaying DegreeInvariants.CopyBound
+replaying DegreeInvariants.RandomModulus
+replaying DegreeInvariants.Variations
+replaying DegreeInvariants.Assembly
+replaying DegreeInvariants.HierarchyResults
+replaying DegreeInvariants.MixedDegrees
+replaying DegreeInvariants.PrimeWindows
+replaying DegreeInvariants.RealCritical
+replaying DegreeInvariants.GridTies
+replaying DegreeInvariants.CellRanks
+replaying DegreeInvariants.Wire
+replaying DegreeInvariants.PriceCells
+replaying DegreeInvariants.PositiveSample
+replaying DegreeInvariants.PrincipalPrice
+replaying DegreeInvariants.Placed
+replaying DegreeInvariants.DiagonalRules
+replaying DegreeInvariants.OddPackets
+replaying DegreeInvariants.RankWords
+replaying DegreeInvariants.GapRecovery
+replaying DegreeInvariants.Pencils
+replaying DegreeInvariants.TransportFrames
+replaying DegreeInvariants.GridOptimum
+replaying DegreeInvariants.PrimeBlocks
+replaying DegreeInvariants.CyclePairs
+replaying DegreeInvariants.GridDegree
+replaying DegreeInvariants.TriangularPowers
+replaying DegreeInvariants.Initial
+replaying DegreeInvariants.ExactPrice
+replaying DegreeInvariants.DualRanks
+replaying DegreeInvariants.BinaryPowers
+replaying DegreeInvariants.IntegralGauge
+replaying DegreeInvariants.GenericParity
+replaying DegreeInvariants.TwoInputs
+replaying DegreeInvariants.PriceCorners
+replaying DegreeInvariants.Constant
+replaying DegreeInvariants.DualOptimum
+replaying DegreeInvariants.Direct
+replaying DegreeInvariants.PivotMinimum
+replaying DegreeInvariants.BinaryRecovery
+replaying DegreeInvariants.Eliminant
+replaying DegreeInvariants.FrameIso
+replaying DegreeInvariants.PlacedTests
+replaying DegreeInvariants.RankFlats
+replaying DegreeInvariants.ContinuousKernel
+replaying DegreeInvariants.RationalRank
+replaying DegreeInvariants.Census
+replaying DegreeInvariants.PencilReality
+replaying DegreeInvariants.OutsideClasses
+replaying DegreeInvariants.GenusSeparation
+replaying DegreeInvariants.OddSplits
+replaying DegreeInvariants.TropicalBound
+replaying DegreeInvariants.MatrixSubmodular
+replaying DegreeInvariants.Radicals
+replaying DegreeInvariants.MinorWeights
+replaying DegreeInvariants.Newton
+replaying DegreeInvariants.TransposeOverlap
+replaying DegreeInvariants.GridFamily
+replaying DegreeInvariants.MixedTests
+replaying DegreeInvariants.RatioTrace
+replaying DegreeInvariants.Branch
+replaying DegreeInvariants.ResidualOrders
+replaying DegreeInvariants.PowerTrace
+replaying DegreeInvariants.SubsetMatrices
+replaying DegreeInvariants.Price
+replaying DegreeInvariants.CosetFibers
+replaying DegreeInvariants.SpanMoments
+replaying DegreeInvariants.ProbeOutcome
+replaying DegreeInvariants.MomentHierarchy
+replaying DegreeInvariants.BaseChange
+replaying DegreeInvariants.PivotUpper
+replaying DegreeInvariants.DoubledBranch
+replaying DegreeInvariants.BranchDigits
+replaying DegreeInvariants.Midpoint
+replaying DegreeInvariants.PriceGrid
+replaying DegreeInvariants.TableCounts
+replaying DegreeInvariants.Uncrossing
+replaying DegreeInvariants.ScalarOptimum
+replaying DegreeInvariants.DegreeFlags
+replaying DegreeInvariants.PrimeDensities
+replaying DegreeInvariants.BranchQuotas
+replaying DegreeInvariants.RectangleExtension
+replaying DegreeInvariants.PositiveMoment
+replaying DegreeInvariants.OddPrices
+replaying DegreeInvariants.MatrixGeometry
+replaying DegreeInvariants.OddBounds
+replaying DegreeInvariants.MixedChains
+replaying DegreeInvariants.OneStep
+replaying DegreeInvariants.PolarizedCode
+replaying DegreeInvariants.DegreeHierarchy
+replaying DegreeInvariants.BranchPrices
+replaying DegreeInvariants.Interleaving
+replaying DegreeInvariants.MixedBounds
+replaying DegreeInvariants.SturmLists
+replaying DegreeInvariants.WeightedStarts
+replaying DegreeInvariants.NearbyRoots
+replaying DegreeInvariants.BlockPaths
+replaying DegreeInvariants.CycleMoments
+replaying DegreeInvariants.SectorChanges
+replaying DegreeInvariants.RoundedSupply
+replaying DegreeInvariants.TropicalProduct
+replaying DegreeInvariants.ScoreSolutions
+replaying DegreeInvariants.PairProfiles
+replaying DegreeInvariants.TailDigits
+replaying DegreeInvariants.TwentyBranches
+replaying DegreeInvariants.DenominatorRank
+replaying DegreeInvariants.WhitneyTable
+replaying DegreeInvariants.BudgetSteps
+replaying DegreeInvariants.SturmRoots
+replaying DegreeInvariants.EulerRemainders
+replaying DegreeInvariants.GridPartition
+replaying DegreeInvariants.ActivePairs
+replaying DegreeInvariants.SturmRemainder
+replaying DegreeInvariants.Distribution
+replaying DegreeInvariants.TenRoots
+replaying DegreeInvariants.PowerTransform
+replaying DegreeInvariants.TropicalKernel
+replaying DegreeInvariants.FiveMinima
+replaying DegreeInvariants.MomentBlocks
+replaying DegreeInvariants.Restriction
+replaying DegreeInvariants.DecicLift
+replaying DegreeInvariants.RationalPencils
+replaying DegreeInvariants.MomentGap
+replaying DegreeInvariants.Evaluation
+replaying DegreeInvariants.FiniteCertificate
+replaying DegreeInvariants.PairFormula
+replaying DegreeInvariants.Contacts
+replaying DegreeInvariants.RealPencilRank
+replaying DegreeInvariants.FaceList
+replaying DegreeInvariants.TwoToThree
+replaying DegreeInvariants.AffineParity
+replaying DegreeInvariants.PrimeLead
+replaying DegreeInvariants.SmoothContacts
+replaying DegreeInvariants.PowerClasses
+replaying DegreeInvariants.LinearProbes
+replaying DegreeInvariants.AdaptiveWalls
+replaying DegreeInvariants.Etale
+replaying DegreeInvariants.PivotBounds
+replaying DegreeInvariants.GenusData
+replaying DegreeInvariants.FlagCancellation
+replaying DegreeInvariants.SmallRows
+replaying DegreeInvariants.Threshold
+replaying DegreeInvariants.ShiftedPairs
+replaying DegreeInvariants.Profile
+replaying DegreeInvariants
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 72295 declarations with no errors

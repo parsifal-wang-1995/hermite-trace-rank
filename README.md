@@ -6,6 +6,12 @@ One integer tensor has rank **12 over the complex numbers** and **17 over the re
 
 > This is an expository connection between Hermite's theorem and known multiplication and tensor rank formulas. No priority is claimed. References to earlier explicit statements of the signature identity are welcome.
 
+## A hierarchy of three-site measurements
+
+**[Read the short guide](invariants/research-guide.pdf)** · [Research index](invariants/RESEARCH.md) · [Lean proof map](invariants/lean/README.md) · [Verification](invariants/checks/README.md)
+
+One triple in two five-point configurations changes three algebraic degrees by 1, 4 and 9. The [restriction theorem](invariants/hierarchy.pdf) explains why the whole action can miss it. A [weighted principal partition](invariants/central-level.pdf) computes the contribution of each column. With access limited to whole branches, [repeated actions](invariants/branch-filtrations.pdf) recover the Hilbert function of a reduced complex curve. [How many copies recover a curve?](invariants/repetition-bounds.pdf) studies what the reconstruction costs. These are research drafts with separate written proofs, formal results and exact examples.
+
 ## Two inverse questions about polynomial systems
 
 **[Start with two pages](invariants/start-here.pdf)** · [Reading guide](invariants/) · [Proof and literature review](invariants/AUDIT.md) · [Lean proofs](invariants/lean/) · [Exact examples](invariants/verification.txt)

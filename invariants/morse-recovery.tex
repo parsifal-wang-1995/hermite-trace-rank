@@ -1,0 +1,1297 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{Polar degrees from real critical points}
+\input{style}
+\usepackage{tikz}
+\renewcommand{\mydate}{21 December 2026}
+\newcommand{\VC}{\href{https://sigma-journal.com/2011/032/sigma11-032.pdf\#page=14}{Varchenko, Theorem 2.9}}
+\newcommand{\ZS}{\href{https://sites.math.duke.edu/~ezra/PCMI2004/stanley.jcp.pdf\#page=21}{Zaslavsky's theorem}}
+\newcommand{\EF}{\href{https://arxiv.org/pdf/2011.14182\#page=3}{Eur, Fife, Samper and Seynnaeve, Theorem 1.4}}
+\newcommand{\BK}{\href{https://arxiv.org/pdf/2606.26281\#page=3}{Briand, Kayser and Weigert, Theorem A}}
+\newcommand{\BE}{\href{https://arxiv.org/pdf/2606.26281\#page=30}{their Theorem 4.6}}
+\newcommand{\CSM}{\href{https://arxiv.org/pdf/1707.07303\#page=6}{L\'opez de Medrano, Rinc\'on and Shaw, Definition 2.8}}
+\newcommand{\CD}{\href{https://arxiv.org/pdf/1707.07303\#page=21}{their Theorem 5.8}}
+\newcommand{\LW}{\href{https://arxiv.org/pdf/2105.07449\#page=10}{Lindberg, Nicholson, Rodriguez and Wang, Theorem 2.13}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\hy}{\mathcal H}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\DF}{\mathsf D}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mors}{\mathsf M}
+\newcommand{\pack}{\mathcal V}
+\newcommand{\mpath}{\mathcal T}
+\newcommand{\realcone}{\R^{E}}
+\newcommand{\tmin}{\mathsf c}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\proj}{\operatorname{pr}}
+\hypersetup{pdftitle={Polar degrees from real covariance critical points},
+pdfsubject={Negative indices, ordered valuations and recovery from a single three-site value}}
+\begin{document}
+\color{ink}
+
+\page{First result}{Research manuscript \quad / \quad \mydate}{Polar degrees from real covariance critical points}
+\thispagestyle{empty}
+{\sffamily\bfseries\Large\color{teal}What is a polar coefficient counting over the reals?\par}
+
+Let \(L\subset\R^n\) be an \(r\)-plane, \(1\le r<n\), on which no
+coordinate vanishes identically. Form the projective reciprocal
+\(X=\overline{\{[1/y_1:\cdots:1/y_n] : y\in L_\C,\ \prod y_i\ne0\}}\).
+Take positive data \(s_i=c_i\eps^{w_i}\), with
+\(w_1<\cdots<w_n\) nonnegative integers and \(c_i>0\).
+
+\band{\HH{Theorem A \quad A real interpretation of the polar polynomial}\par
+For every sufficiently small \(\eps>0\), the complex score equations of
+\[
+          f_s(y)=\sum_i\left(\log|y_i|+\frac{s_i}{y_i}\right),
+                 \qquad y\in L,\quad \prod y_i\ne0
+\]
+have only simple real solutions. Let \(m_j\) count the points where the
+restricted Hessian has \(j\) negative eigenvalues.
+Index the projective polar degrees by \(\mu_0=\deg X\). Then
+\[
+                \boxed{\quad \mu_j(X)=2^j m_j
+                              \qquad (0\le j<r).\quad}
+\]
+The \(m_j\) are independent of the priority order and the positive
+constants. The required smallness of \(\eps\) can depend on both.}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+What changes in the count? & What it gives\\
+\midrule
+Keep only local minima, \(m_0\) & Linear likelihood with generic normalization\\
+Count each point once, \(\sum_jm_j\)& Diagonal covariance likelihood degree\\
+Count it \(2^j\) times, \(\sum_j2^jm_j\)& Generic distance degree of \(X\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The index is taken on \emph{all} real sign chambers. Only \(y>0\)
+gives a statistical covariance. Page 4 shows how much can be lost
+by confusing those two domains.
+
+\foot{The known complex formulas of \EF{} and \BK{} identify the degrees.
+The argument here constructs a real experiment and classifies each
+critical point. The second result recovers the entire labelled matroid.}
+
+\page{Second result}{01 \quad What the solutions remember}{A single sample recovers every rank}
+Choose an order of the coordinates. Along one of the real solution
+branches let \(\nu_i=\ord_\eps y_i\). Each value is one of the data
+exponents \(w_p\). Thus \(\nu_i=w_{p(i)}\) defines a map from
+labels to labels. Let \(M\) be the matroid of the coordinate forms of
+\(L\) and let \(r(S)\) be their rank on \(S\).
+
+\band{\HH{Theorem B \quad Direct inversion}\par
+For every subset of coordinates,
+\[
+ \boxed{\displaystyle
+          r(S)=\max_{\text{branches}}\#\{\nu_i:i\in S\}.}
+\]
+The maximum is unchanged if we keep only the local minima.
+For \(S\ne\varnothing\) there is a sharper inverse,
+\[
+   \max_{\text{branches}}\min_{i\in S}\nu_i
+                 =w_{\min\cl_M(S)}.
+\]
+Knowing the latter numbers for \(|S|\le k\) is equivalent to knowing
+all ranks through size \(k+1\).}
+
+\head{Where the three sites enter}
+Let \(D_s=\diag(s)\), \(D_y=\diag(y)\). Take a direct sum of
+the matrices \([1]\oplus D_sD_y\), one per critical point, with a
+third leg that retains the point label. A single exact midpoint
+value of this tensor determines \(M\), for one explicit choice of
+the \(w_i\) made before seeing \(L\). The converse holds as well.
+
+\head{A sharp hierarchy}
+Keep every critical point and restrict the matrices to selected
+coordinates. In rank \(r\), all such measurements through size
+\(r-1\) suffice. In general \(r-2\) can fail, even with the full
+distributions of the inverse Hessian orders and the Morse indices.
+The examples work over \(\Q\) and in every rank \(r\ge3\).
+
+\foot{There are two distinct measurements here. The elementary
+maximum on the top line needs only the orders. Pages 17--20 explain
+how a placed tensor retains their joint distribution.}
+
+\page{Setting}{02 \quad The equations}{One model, three degree questions}
+Let \(E\) be a finite ordered set of size \(n\).
+Write \(L=\{(\ell_i(u))_{i\in E}:u\in V\}\), with \(V\) a real
+\(r\)-dimensional vector space and the nonzero \(\ell_i\) spanning
+\(V^*\). Parallel labels are allowed. Put \(y_i=\ell_i(u)\).
+On the real hyperplane complement, \(f_s\) is twice the negative
+Gaussian log likelihood up to a constant and choice of sample scale
+on the positive region, extended by the real logarithm of the absolute
+value. Its rational differential gives the equations
+\[
+   \boxed{\quad \sum_{i\in E}
+              \left(\frac{s_i}{y_i^2}-\frac1{y_i}\right)\ell_i=0 .
+                                                              \quad} \tag{1}
+\]
+Over \(\C\) we use (1). Both the variables and the differential
+make sense without any choice of logarithm.
+
+\head{The relevant generic degrees}
+A critical degree means the length of the finite complex critical
+scheme at generic data, on the specified open set. In a computation
+one can impose \(x_i y_i=1\) before clearing any denominators. This
+keeps the coordinate boundary out of the scheme.
+
+For \(x_i=1/y_i\), the other two equations in the table on page 1
+have the same form as (1) after changing the powers. The three
+coefficient patterns multiply the covectors \(\ell_i\) by
+\[
+    u_i x_i-c_i',\qquad s_i x_i^2-x_i,\qquad
+                     H_i x_i^3-L_i' x_i^2 .
+\]
+The first uses an independent normalizing covector
+\(\sum c_i'\ell_i\). The last comes from a diagonal quadratic
+distance to a target with entries \(L_i'/H_i\).
+
+\band[stripe]{\HH{Scope of the equality}\par
+The point sets of those three systems can be different. Theorem A
+gets the three generic numbers from the Hessians of just (1).
+It requires a real linear model, with diagonal covariance and a
+specified choice of data. A general nonlinear model would require a
+separate argument.}
+
+\foot{The rank, the equations and the indices are invariant under
+changing the basis of \(V\). A reorientation of a coordinate can
+change which critical points are statistically feasible.}
+
+\page{Numerical example}{03 \quad One sample for two configurations}{What the indices predict on five forms}
+Use \(y_i=u+a_i v+b_i w\). Compare the following lists of pairs.
+\[
+ \begin{aligned}
+    A&=((0,0),(1,1),(2,4),(3,9),(4,16)),\\
+    B&=((0,0),(1,0),(2,0),(0,1),(1,3)).
+ \end{aligned}
+\]
+In \(B\) just the first three labels are collinear.
+In both models take the same positive sample
+\[
+                  s=(200^4,\,200^3,\,200^2,\,200,\,1).
+\]
+Multiplying the entire sample and all \(y_i\) by a common positive
+factor preserves (1) and its inertia. Thus the successive ratios
+are those of the powers \(1,\eps,\ldots,\eps^4\) with \(\eps=1/200\).
+
+\band{\HH{Exact critical point counts}\par
+\begin{center}
+\begin{tabular}{@{}lrrrcrrr@{}}
+\toprule
+  &\multicolumn{3}{c}{All real points}& &
+               \multicolumn{3}{c}{Positive definite}\\
+\cmidrule{2-4}\cmidrule{6-8}
+ Index&0&1&2&&0&1&2\\
+\midrule
+ \(A\)&6&8&3&&3&2&0\\
+ \(B\)&5&6&2&&2&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two polar polynomials are \(6+16t+12t^2\) and
+\(5+12t+8t^2\). The three evaluations at \(0,\tfrac12,1\)
+give \((6,17,34)\) and \((5,13,25)\).}
+
+\head{Why fixing the data matters}
+For the sample \((13,17,19,23,29)\), each model has only one real
+covariance critical point. The complex counts are still 17 and 13.
+Both samples have positive entries. A real-root count at arbitrary
+data is consequently a different problem from the generic degree.
+
+\foot{Here the signs, all 30 Hessian indices, and the three
+comparisons at the marked systems have Lean certificates.
+See page 15. The number 200 is sufficient in these two examples.
+No threshold for general configurations is inferred from it.}
+
+\page{The idea}{04 \quad Before the proof}{Three solutions on three forms}
+For \(L=\{(u,v,u+v)\}\), order the labels as written and take
+\(s=(1,\eps,\eps^2)\). Far from the last two hyperplanes, the limiting
+objective is \(\log|uv(u+v)|+1/u\). Put \(u=a\), \(v=az\).
+The limit splits into
+\[
+       3\log|a|+1/a+\log|z|+\log|1+z|.
+\]
+The unique critical point is at \(a=1/3,\ z=-1/2\). The radial
+direction gives a positive second derivative, the other a negative one.
+
+\begin{center}
+\begin{tikzpicture}[x=3.15cm,y=.68cm]
+ \draw[ink,->] (-1.55,0) -- (.52,0) node[right] {\(z\)};
+ \foreach \t/\txt in {-1/{-1},0/0} {
+    \draw[copper,thick] (\t,-.24)--(\t,.24);
+    \node[below,ink] at (\t,-.23) {\(\txt\)};
+ }
+ \draw[teal,line width=2.4pt] (-.98,0)--(-.02,0);
+ \fill[teal] (-.5,0) circle (2.5pt);
+ \draw[teal] (-.5,.16)--(-.5,1.06);
+ \node[above,teal] at (-.5,1.06) {index one};
+ \draw[copper,->] (-1.37,1.16)--(-1.02,.32);
+ \draw[copper,->] (.36,1.16)--(.02,.32);
+ \node[above,copper] at (-1.37,1.12) {minimum};
+ \node[above,copper] at (.36,1.12) {minimum};
+\end{tikzpicture}
+\end{center}
+
+The other two solutions approach the ends of this interval. Near
+\(v=0\), use \(u=a,\ v=\eps b\). Up to a constant the limit is
+\(2\log|a|+1/a+\log|b|+1/b\), with a minimum at \(a=1/2,\ b=1\).
+Near \(u+v=0\), use \(u=a,\ u+v=\eps^2 b\) to get the same limit.
+
+\band{\HH{One row per solution branch}\par
+\begin{center}
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+ \(y_1\) order&\(y_2\) order&\(y_3\) order&Index&Signs\\
+\midrule
+  0&0&0&1&\(+-+\)\\
+  0&1&0&0&\(+++\)\\
+  0&0&2&0&\(+-+\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each pair has two distinct orders on some row. No row separates
+all three labels. This is the rank-two matroid on three points.}
+
+\foot{The two minima are on different real sign chambers.
+Here the polar polynomial \(2+2t\) is obtained from a critical point
+on an interval together with one contribution from each end.}
+
+\page{Indexing the solutions}{05 \quad Flags and smaller arrangements}{A list of blocks with their multiplicities}
+For \(F\subseteq E\), set \(K(F)=\bigcap_{i\in F}\ker\ell_i\).
+A flat records every form vanishing on \(K(F)\). Equivalently
+\(F=\cl_M(F)\), where closure means linear span among the given labels.
+Consider the strict flags of flats
+\[
+     E=F_0\supsetneq F_1\supsetneq\cdots\supsetneq F_l=\varnothing .
+\]
+Write \(G_j=F_{j-1}\setminus F_j\). Keep a flag exactly when
+\(e_j=\min F_{j-1}\) belongs to \(G_j\) for every \(j\). The leaders
+\(e_1,\ldots,e_l\) then increase. Put
+\[
+  M_j=(M|F_{j-1})/F_j,\quad r_j=r(F_{j-1})-r(F_j),\quad
+  W_j=\frac{K(F_j)}{K(F_{j-1})}.
+\]
+The forms of \(G_j\) restricted to \(W_j\) represent \(M_j\).
+They span its dual and are all nonzero. The symbol \(\beta\)
+denotes Crapo's beta invariant. In positive rank \(h\) our conventions
+are
+\[
+ \chi_N(t)=\sum_{A\subseteq E(N)}(-1)^{|A|}t^{h-r_N(A)},\qquad
+ \beta(N)=(-1)^{h-1}\chi_N'(1).
+\]
+
+\band{\HH{Proposition 1 \quad Classification of the branches}\par
+For each retained flag, choose independently one bounded chamber in
+each decone \(\{\ell_{e_j}=1\}\subset W_j\). This gives precisely one
+branch per choice. The invariants of that flag are
+\[
+ \begin{aligned}
+       \text{number of branches}&=\prod_{j=1}^l\beta(M_j),\\
+       \ord_\eps y_i&=w_{e_j}\qquad(i\in G_j),\\
+       \text{negative index}&=r-l .
+ \end{aligned}
+\]
+The signs of the entries on each block agree with the chosen chamber.}
+
+\foot{For rank one the slice is a single point and has one chamber.
+Parallel forms can contribute a constant on the slice.
+Every flag of rank-one steps satisfying the leader condition occurs.}
+
+\page{Separating scales}{06 \quad Proof of Proposition 1}{A different scale on each block}
+For the proof allow a slightly more general objective
+\[
+      f_{s,L'}=\sum_i\left(L_i'\log|y_i|+\frac{s_i}{y_i}\right),
+                         \qquad L_i'>0 ,
+\]
+and replace \(1/y_i\) by \(L_i'/y_i\) in (1).
+Take a complement \(V_j\) of \(K(F_{j-1})\) in \(K(F_j)\).
+This identifies \(V_j\) with \(W_j\) and gives
+\(V=\bigoplus_j V_j\). Set \(a_j=w_{e_j}\) and make the substitution
+\[
+             u=\sum_j\eps^{a_j}v_j,\qquad v_j\in V_j.
+\]
+For \(i\in G_j\), every \(V_k\) with \(k<j\) is killed by \(\ell_i\).
+Consequently
+\[
+          y_i=\eps^{a_j}h_i,\qquad
+          h_i=\ell_i(v_j)+\sum_{k>j}\eps^{a_k-a_j}\ell_i(v_k).
+                                                               \tag{2}
+\]
+Only the leader of a block has \(w_i=a_j\).
+The real objective after subtracting a constant in \(\eps\) is
+\[
+    \sum_j\sum_{i\in G_j}
+     \left(L_i'\log|h_i|+\frac{c_i\eps^{w_i-a_j}}{h_i}\right).
+\]
+Where the leading forms are nonzero this has a smooth limit. The
+rational gradient in the \(v_j\) has a holomorphic extension in
+complex variables there. For \(\eps\ne0\), vanishing of the new
+gradient is equivalent to the original score equations.
+
+\band{\HH{At the limiting parameter}\par
+The objective separates into one function on each \(V_j\),
+\[
+       f_j(v)=\sum_{i\in G_j} L_i'\log|\ell_i(v)|
+                         +\frac{c_{e_j}}{\ell_{e_j}(v)} .
+\]
+This separation follows directly from (2). The smaller problems
+can be solved before any of their critical points are lifted.}
+
+\foot{The coordinates \(y_i\) in this paper always mean the covariance
+entries. Passing to the reciprocals reverses all orders. The sample
+exponents \(w_i\) increase with the chosen label order.}
+
+\page{The limiting equations}{07 \quad Proof of Proposition 1}{A radial minimum and a chamber maximum}
+Fix one block, write its leader as \(e\), and put
+\(v=a z\), \(a=\ell_e(v)\), \(\ell_e(z)=1\). With
+\(B=\sum_{i\in G} L_i'\), the function becomes
+\[
+       B\log|a|+c_e/a
+                      + \sum_{i\in G}L_i'\log|\ell_i(z)|.
+\]
+The unique radial critical point \(a=c_e/B\) is positive,
+with second derivative \(B/a^2\).
+
+\head{Every tangential critical point is real}
+This part is classical, see \VC{}. Here is a proof in the present
+coordinates. If \(z=x+\mathrm i y\) is a complex solution, \(y\)
+is tangent to the real slice. Evaluate the logarithmic differential
+on \(y\) and take imaginary parts. The result is
+\[
+                   -\sum_{i\in G} L_i'
+                   \frac{\ell_i(y)^2}{|\ell_i(z)|^2}=0.
+\]
+All \(L_i'\) are positive and the forms span. Hence \(y=0\).
+The same expression in any nonzero real tangent vector gives a
+strictly negative Hessian at a real point.
+
+On a bounded chamber, the logarithmic sum tends to minus infinity
+at the boundary. It attains a unique maximum by strict concavity.
+On an unbounded chamber there is a nonzero recession direction.
+The derivative in this direction is strictly positive since all signed
+forms are nondecreasing and at least one increases. Thus the
+tangential critical points are exactly the bounded chambers.
+
+\band{\HH{How many chambers?}\par
+In rank \(h\), the decone is essential of dimension \(h-1\).
+Its characteristic polynomial is \(\chi_N(t)/(t-1)\), by pairing each
+subset with its toggle at \(e\). A subset contributes on the slice
+precisely if it does not span \(e\). By \ZS{}, the number of bounded
+regions is \((-1)^{h-1}\chi_N'(1)=\beta(N)\).}
+
+\foot{The argument also works in dimension zero. The tangent space
+is then zero, the radial variable is the only variable, and
+\(\beta(N)=1\).}
+
+\page{Completeness}{08 \quad Proof of Proposition 1}{Why there are no extra branches}
+The Morse index of a limiting block is \(r_j-1\). The limiting
+Hessian is block diagonal and invertible. The implicit function
+theorem gives a unique analytic solution near each chosen limiting
+point. It is real for real \(\eps\) by conjugation. Different flags
+give different order vectors, and different chambers give different
+leading points. By continuity the index after lifting is
+\(\sum_j(r_j-1)=r-l\).
+
+\head{Consider any sequence of complex solutions}
+Suppose \(\eps\downarrow0\) along this sequence. Pass to a
+subsequence on which all ratios \(|y_i|/|y_k|\) converge in
+\([0,\infty]\). Group comparable coordinates, from largest to
+smallest. Let their scales be \(\rho_1,\ldots,\rho_l\), choosing the
+modulus of one member per group. Thus
+\(\rho_{j+1}/\rho_j\to0\). Take a further subsequence so the
+coordinates in each group divided by its scale have nonzero limits.
+
+Every suffix \(F_j\) of strictly smaller groups is a flat. A linear
+combination of its entries is \(o(\rho_j)\) and cannot equal an
+earlier coordinate. Choose the \(V_j\) of page 7. In the decomposition
+\(u=\sum_j u_j\), the quotients \(u_j/\rho_j\) are bounded and converge
+after extraction. Indeed, start with the smallest group. The forms
+of \(G_l\) control all of \(V_l\). At each earlier step the later
+components are already \(o(\rho_j)\). Thus the normalized limits
+of \(G_j\) are the values at a single vector in \(V_j\).
+
+\band{\HH{The scale is forced}\par
+Restrict the score to \(V_j\) and multiply by \(\rho_j\).
+Later groups vanish identically. Proceed from largest to smallest.
+Once the preceding groups have their asserted scales, they contribute
+\(O(\rho_j/\rho_k)\to0\) for \(k<j\).}
+
+\foot{The ordering of the blocks at this point comes only from their
+sizes. The leader condition will follow from the score equations.}
+
+\page{Completeness}{09 \quad End of the proof}{Only the earliest label can balance a block}
+Let \(e=\min G_j\) for the block currently under consideration.
+On the normalized coordinates \(h_i'=y_i/\rho_j\) the surviving
+equation on \(V_j\) is
+\[
+    \sum_{i\in G_j}\left(
+          \frac{c_i\eps^{w_i}}{\rho_j(h_i')^2}
+                          -\frac{L_i'}{h_i'}\right)\ell_i=o(1).
+\]
+All \(h_i'\) converge to nonzero numbers. If
+\(\eps^{w_e}/\rho_j\to\infty\), dividing by that factor leaves a
+single nonzero covector. If it tends to zero, the limiting equation
+is logarithmic alone. Evaluating it on the normalized limiting vector
+gives \(-\sum_{i\in G_j}L_i'\), which cannot vanish.
+
+Therefore \(\rho_j\) is comparable to \(\eps^{w_e}\).
+This argument applies after taking any subsequential limit of their
+ratio, including zero and infinity. It justifies the induction on
+page 9. The ordering by size now forces the block minima to increase.
+Thus each \(e_j\) is the first element left in the whole suffix
+\(F_{j-1}\).
+
+\band{\HH{Exhaustion}\par
+Use the actual powers \(\eps^{w_{e_j}}\) in (2) and pass to the
+limit. This gives precisely the systems on page 8. Local uniqueness
+excludes any further sequence. Thus for every sufficiently small
+positive \(\eps\) the classification is exhaustive. This proves
+Proposition 1. \emptyend}
+
+\head{Uniformity of the conclusion}
+For a fixed configuration the proof is uniform when the positive
+constants \(c_i,L_i'\) range over a compact subset of the positive
+orthant. Use a convergent subsequence of constants in the argument
+above and the implicit function theorem with parameters. It also
+applies simultaneously to the finitely many nonempty coordinate
+restrictions, on their respective image spaces.
+
+\foot{For covariance the known complex degree could also give
+exhaustion by counting the constructed branches. The scale proof
+keeps separate the analytic construction and the polynomial identity.
+It extends to the sparse systems on pages 26--27.}
+
+\page{The Hessians}{10 \quad A sign on a cone of flags}{The index and the orders agree}
+Let \(H_y\) denote the Hessian in any fixed basis of \(V\) at a
+branch \(y\). Write \(D=\bigoplus_j\eps^{w_{e_j}}I_{r_j}\) in the
+splitting of page 7. The rescaled Hessian \(B=D^\top H_y D\) has
+an invertible block diagonal reduction modulo \(\eps\). Thus
+\[
+                 H_y^{-1}=D B^{-1}D^\top .
+\]
+Over \(\R[[\eps]]\), the Smith orders of this last matrix are
+\(2w_{e_j}\), each with multiplicity \(r_j\). To see this, eliminate
+the first block by a congruence. In the lower-left multipliers each
+ratio of two scales is integral, since later scales have larger order.
+The Schur complement of \(B^{-1}\) again has invertible block diagonal
+reduction. Repeat the argument.
+
+\band{\HH{A numerical test of the index}\par
+Count the distinct Smith orders in the inverse Hessian. Subtract that
+number from \(r\). The result is the Morse index. The same answer
+comes from the number of distinct orders among the \(y_i\) themselves.
+This uses the separated experiment.}
+
+\head{A signed count on a flag}
+A flag with \(l\) blocks gives a cone of dimension \(l-1\) in the
+fine Bergman fan modulo constants. For that cone, the weight in the
+matroid Chern--Schwartz--MacPherson cycle of dimension \(l-1\) is
+\[
+               (-1)^{r-l}\prod_{j=1}^l\beta(M_j).
+\]
+This is the formula of \CSM{}.
+Proposition 1 realizes that weight as the sum of the signs of
+\(\det H_y\) among the branches with the prescribed order vector,
+when the leader condition holds.
+
+Every flag can be tested by placing its blocks in order of priority.
+A zero weight means that at least one limiting slice has no bounded
+chamber. A single priority tests only its compatible flags.
+
+\foot{The signed weights and the relation between CSM degrees and
+the shifted characteristic polynomial are classical inputs.
+See \CD{}. The critical-point construction provides the signs
+and the real representatives in this experiment.}
+
+\page{The polynomial}{11 \quad A combinatorial proof}{Sum over the first block}
+For a loopless matroid of rank \(r\) put
+\[
+   \DF_M(x,y)=\sum_{S\subseteq E}(-1)^{r+|S|}
+                         (x+y)^{r(S)}y^{r-r(S)}.
+\]
+Use \(\DF_\varnothing=1\).
+Let \(e=\min E\) and let \(F\) run over flats avoiding \(e\).
+Then
+\[
+   \DF_M(x,y)=\sum_F x\,y^{r-r(F)-1}\beta(M/F)\DF_{M|F}(x,y).
+                                                              \tag{3}
+\]
+The right hand side is exactly the recursion from Proposition 1.
+Each block supplies one positive direction and \(r_j-1\) negative
+directions.
+
+\head{Proof of (3)}
+Write \(\mu\) for the M\"obius function of the flat lattice. For
+each flat \(B\),
+\(\sum_{F\supseteq B}\chi_{M/F}(t)=t^{r-r(B)}\) by M\"obius
+inversion. Given \(S\subseteq E\setminus\{e\}\), subtract this
+identity for \(B=\cl(S\cup e)\) from the one for \(B=\cl(S)\),
+and differentiate at \(1\). Here \(S\cup e\) abbreviates
+\(S\cup\{e\}\). We get
+\[
+        \sum_{F\supseteq S,\ e\notin F}\chi'_{M/F}(1)
+                                  =r(S\cup e)-r(S).
+\]
+In the expansion of (3) this sum multiplies
+\[
+           (-1)^{r-1+|S|}x(x+y)^{r(S)}y^{r-r(S)-1}
+\]
+when \(e\notin\cl(S)\). This gives exactly the paired terms for
+\(S,S\cup e\) on the left. If \(e\in\cl(S)\) there is no such
+flat and the two terms cancel. \emptyend
+
+\band{\HH{Consequence}\par
+With \(m_j\) as on page 1 we have the homogeneous identity
+\[
+          \boxed{\displaystyle
+              \DF_M(x,y)=\sum_{j=0}^{r-1}m_j x^{r-j}y^j .}
+\]
+In particular the numbers of points by index are independent
+of the order, although the flags themselves depend on it.}
+
+\page{Polar degrees}{12 \quad End of Theorem A}{Reading the familiar degrees}
+Define the Morse polynomial \(P_M(t)=\sum_jm_jt^j\).
+Write \(\overline\chi_M(z)=\chi_M(z)/(z-1)\). Page 12 gives
+\[
+ P_M(t)=\DF_M(1,t)=(-1-t)^{r-1}
+                      \overline\chi_M\left(\frac{t}{1+t}\right).
+\]
+By \BK{}, the polar polynomial of the reciprocal space for \(r<n\)
+is \(P_M(2t)\). This proves Theorem A. \emptyend
+
+\head{At zero}
+\(P_M(0)=(-1)^r\chi_M(0)=\deg X\).
+One can see the linear likelihood count from
+\(\sum_i a_i\ell_i/y_i=q\), with nonzero generic \(a_i\) and a
+generic covector \(q\). Pairing with \(u\) normalizes
+\(q(u)=\sum_i a_i\). This is the logarithmic critical equation
+on a normalized linear model. The generic count is its reciprocal
+degree, by a generic linear projection after diagonal scaling, or
+by the chamber count on the generic affine slice. In the latter
+argument, exactly the nonspanning subsets contribute to the affine
+characteristic polynomial at \(1\). Their alternating sum is
+\(-\chi_M(0)\). The number of minima is precisely this degree.
+
+\head{At one}
+\(P_M(1)=(-2)^r\chi_M(1/2)\) is the reciprocal ML degree of
+a diagonal concentration space, equivalently the ML degree of
+its diagonal covariance space, by \EF{}. Equation (1) attains it
+over the reals. The solutions persist on a Euclidean open set of
+positive data by simplicity and the parameter argument on page 10.
+
+\head{At two}
+\(P_M(2)=\sum_j\mu_j(X)\) is the distance degree for a generic
+quadratic metric, by \BE{}. The distance degree at a fixed standard
+metric may be smaller. No assertion on the number of real distance
+critical points is implicit in this specialization.
+
+\foot{When \(r=n\), equation (1) is diagonal and has one critical
+point, a minimum. The order formulas remain valid. The stated
+projective polar theorem is used only for \(r<n\).}
+
+\page{Positive solutions}{13 \quad Statistical feasibility}{What a bounded face contributes}
+Suppose the positive chamber in \(L\) is nonempty. Within each block
+the radial coordinate is positive. There is exactly one branch
+positive on every coordinate of that block if its positive decone
+chamber is nonempty and bounded. Otherwise there is none. For a
+fixed flag multiply these zero-or-one tests.
+
+\band{\HH{Corollary \quad A face vector in general position}\par
+Assume \(M=U_{r,n}\), so every \(r\) forms are independent. Form the
+polyhedron
+\[
+             P_e=\{u:\ell_e(u)=1,\ \ell_i(u)\ge0
+                                      \text{ for all }i\},\quad e=\min E .
+\]
+Then the number of positive definite critical points of index \(j\)
+equals the number of nonempty bounded faces of \(P_e\) of dimension
+\(j\), with \(P_e\) itself included when bounded.}
+
+\lead{Proof.}
+A proper flat \(F\) avoiding \(e\) is independent. On \(F\) the
+remaining equations decouple. Their leading solution is positive
+and has index zero. The first block restricts to the slice of
+\(K(F)\) at \(\ell_e=1\). Its positive chamber is the relative
+interior of the face whose exact set of vanishing labels is \(F\).
+When nonempty this face has dimension \(r-|F|-1\), the index
+of the critical point. Conversely every bounded face has an exact
+active set of this kind. \emptyend
+
+\head{In particular}
+There is one positive local likelihood maximum near each vertex.
+The other feasible critical points are classified by higher
+dimensional bounded faces. For the first configuration on page 4
+there are three vertices and two bounded edges. Its unbounded
+two-dimensional region contributes no positive point of index two.
+
+\foot{The corollary applies to separated samples. Even on a fixed
+pencil, varying the sample can change the positive count.
+For arbitrary real models the feasibility test involves signs.
+The unoriented matroid in Theorem B controls the full real count.}
+
+\page{Proof by certificates}{14 \quad Checking the example}{From the eight equations to an index}
+The calculation on page 4 has two independent projections onto
+\(z=x_1v\) with \(x_i=1/y_i\). Both give the same primitive
+polynomial up to sign. Here is the proof chain used for Lean.
+
+\begin{enumerate}
+\item Put \(t=x_1,\ r'=tw,\ h_i=1+a_i z+b_i r'\).
+Choose a Gale basis \(C\) of the two relations on the five rows.
+The score becomes a linear system in \(t\) and two auxiliary
+unknowns \(\alpha\),
+\[
+              s_i t + h_i^2(C\alpha)_i=h_i .
+\]
+Two polynomial identities among the maximal minors give
+\(p(z)=0\) and \(r' Q(z)=N(z)\), with denominators certified nonzero.
+\item Three pivot rows give an inverse by Cramer's rule.
+Two divisibilities by \(p\) check the remaining equations.
+Coprimality tests over \(\Q\) are proved using one good reduction
+at \(101\), also used to check squarefreeness. This proves the
+univariate description of the actual quotient.
+\item Sturm counts and disjoint sign-changing intervals give
+one real point per interval. The radial identity
+\(t\sum_i s_i/h_i=5\) yields all \(x_i=t/h_i\).
+The interval computations round outwards on \(2^{-512}\Z\).
+\item For each point the three leading principal minors of
+\[
+    H=\sum_i (2s_i x_i-1)x_i^2\,
+              (1,a_i,b_i)^{\mathsf T}(1,a_i,b_i)
+\]
+have certified nonzero signs. Sign changes starting with \(+1\)
+count the negative directions by an explicit triangular
+congruence. Lean identifies this form with the actual second
+directional derivative.
+\end{enumerate}
+
+\band{The polynomials have degrees 17 and 13. The full sign tables
+agree with independent enumeration of the chambers on all the
+flags. The counts at this sample do not require an asymptotic
+approximation to a root.}
+
+\foot{The second projection and the boundary factors are treated in
+\textit{A determinant for reciprocal scores}. The common prime is a
+shortcut for verifying identities over characteristic zero.}
+
+\page{Real ranks}{15 \quad Two different quadratic forms}{What the Hermite trace can see}
+For a fixed zero-dimensional real system, let \(A\) be its finite
+quotient and consider the cubic trace tensor
+\[
+                       T(a,b,c)=\Tr_A(m_{abc}).
+\]
+Write \(D\) for the number of distinct complex points, \(R\)
+for the number of real ones and \(K\) for its real tensor rank.
+The Hermite trace pairing is \((a,b)\mapsto T(a,b,1)\).
+The classical trace theorem and the multiplication-rank bound give
+\[
+ \rank_\C T_\C=D,\qquad K=R+3\frac{D-R}{2},\qquad
+             \sig T(-,-,1)=3D-2K=R .
+\]
+These equalities use distinct points even in a nonreduced quotient.
+Nilpotents lie in the radical, and positive local multiplicities
+rescale the trace blocks. The real and complex field blocks have
+real multiplication ranks one and three.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ Model and covariance sample&\(D\)&\(R\)&\(K\)&
+           positive points\\
+\midrule
+ \(A\), separated&17&17&17&5\\
+ \(B\), separated&13&13&13&3\\
+ \(A\), \((13,17,19,23,29)\)&17&1&25&1\\
+ \(B\), \((13,17,19,23,29)\)&13&1&19&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\band[stripe]{\HH{What changes when the tensor changes}\par
+On the first two rows the cubic trace is equivalent over \(\R\)
+to a sum of distinct coordinate cubes. Its rank gives the total
+real count. To obtain the polar coefficients, one can keep the
+negative index of the objective \emph{separately at each point},
+or the joint orders measured below. The Hessian of the objective
+and the trace pairing have different domains.}
+
+\foot{See \Hermite{}, the rank bound in \bms{} and the accompanying
+\texttt{HermiteRanks.lean}. Positivity in each one-real-point case
+also follows by existence of a minimum on the nonempty positive
+chamber, where every scalar term diverges at zero and at infinity.}
+
+\page{Direct inversion}{16 \quad Proof of Theorem B}{Why a maximum of counts gives the rank}
+Work over the field of Laurent series at \(\eps=0\).
+For every branch let \(p(i)=e_j\) on \(G_j\).
+These maps are idempotent, with \(p(i)\le i\).
+They are the only data needed in the inverse.
+In particular the actual leading coefficients play no role here.
+
+\head{An upper bound on every branch}
+Take a set of labels with pairwise distinct orders. If the
+\(\ell_i\) in this set satisfied a nontrivial linear relation, the
+corresponding series \(y_i\) would satisfy it with constant
+coefficients. The term of least order among the nonzero terms could
+not cancel. Hence the chosen forms are independent. This proves
+\[
+       \#\{p(i):i\in S\}=\#\{\nu_i:i\in S\}\le r(S).
+\]
+
+\head{One minimum attains the bound on any prescribed set}
+Extend a basis of \(S\) to a basis \(B\) of all the forms.
+Write \(\ell_e\), with \(e=\min E\), in this basis.
+Choose \(b\in B\) with nonzero coefficient, and take
+\(F=\cl(B\setminus\{b\})\). This is a hyperplane flat excluding
+\(e\), whose complement contains just the one member \(b\)
+of \(B\).
+
+Repeat inside \(F\) with the remaining basis and the earliest
+remaining label. Every step drops rank by one, and selects one
+new member of \(B\). By Proposition 1 the resulting flag occurs
+with multiplicity one. Each of its blocks has no negative direction.
+It separates the whole basis and hence the chosen basis of \(S\).
+This proves the first formula of Theorem B. \emptyend
+
+\band{\HH{A distinction about labels}\par
+The labels of the coordinates must be fixed across the experiment.
+The critical points themselves may be permuted freely.
+For each \(S\) one takes the maximum over the same collection
+of rows. The maximizing row can depend on \(S\).}
+
+\foot{The order maps form a multiset \(\pack_M\). Proposition 1
+determines it from the ordered matroid. This page proves the
+converse, already from its support on minima.}
+
+\page{One more label}{17 \quad The sharper inverse}{The least element of each closure}
+For nonempty \(S\) put \(c(S)=\min\cl_M(S)\).
+On any branch, expressing \(\ell_{c(S)}\) in the span of \(S\) gives
+\[
+      \min_{i\in S}\nu_i\le \nu_{c(S)}\le w_{c(S)}.
+\]
+As long as the current leader is strictly earlier than \(c(S)\),
+there is a hyperplane flat avoiding that leader and containing \(S\).
+Indeed extend a basis of \(S\) together with that leader to a basis
+and remove the leader. Repeat inside the hyperplane. When the
+leader is \(c(S)\), every cut avoiding it removes at least one
+member of \(S\). Complete the flag by rank-one steps. The maximum
+of the minima is therefore exactly \(w_{c(S)}\), already on minima.
+
+\band{\HH{The shift by one}\par
+For any two loopless matroids on the same ordered labels, equality
+of \(c(S)\) for \(1\le |S|\le k\) is equivalent to equality of
+every rank through size \(k+1\).}
+
+\lead{Proof.}
+Ranks through \(k+1\) decide whether each element is in \(\cl(S)\).
+Conversely proceed by increasing set size, and at a fixed size by
+increasing smallest label. Singletons have rank one. Write a set
+as \(S\cup\{a\}\), with \(a\) its smallest label.
+If \(S\) is dependent, take a basis of it, reducing the size.
+
+Suppose \(S\) is independent. If \(c(S)>a\), the rank increases.
+If \(c(S)=a\), the rank stays fixed. In the remaining case put
+\(b=c(S)<a\). Replace one element of \(S\) by \(b\) to get an
+independent set \(T\) with the same span, testing independence by
+the known ranks at size \(|S|\). Such a replacement exists by
+basis exchange. Then
+\(
+   r(S\cup\{a\})=r(T\cup\{a\})
+\)
+and the latter has smaller first label. This proves the inverse.
+\emptyend
+
+\foot{This equivalence is for the extrema. A whole distribution
+of orders can contain further information. On one label the
+extremum already tells where its parallel class first appears.}
+
+\page{The tensor}{18 \quad The measurement}{Multiply by the fitted covariance}
+Work over \(O=\R[[\eps]]\), with the separated input and the analytic
+branches of Proposition 1. Let \(Y\) denote their finite set. For
+each \(y\in Y\) let \(A_y=[1]\oplus D_sD_y\) on the free module
+with one affine unit and the \(n\) coordinates. For a set \(S\)
+of retained coordinates, restrict the two matrix indices to the
+unit and \(S\). Form the three-site tensor
+\[
+    \mpath_S=\sum_{y\in Y}\sum_{i\in\{*\}\sqcup S}
+                a_{yi}\, e_{yi}\otimes f_{yi}\otimes g_y,\qquad
+        a_{y*}=1,\quad a_{yi}=s_i y_i\quad (i\in S).
+\]
+Use distinct matrix spaces for different \(y\). Intrinsically, over
+the split normalization \(O^Y\), the map takes a scalar function
+on \(Y\) and a vector field on \(Y\), applies \(A_y\) to the vector
+and multiplies by the scalar pointwise. The displayed tensor uses
+the component bases of this bilinear map.
+
+\band{\HH{One scalar per coordinate restriction}\par
+Put the matrix indices at \(0,\tfrac12\) and the sheet label at \(1\).
+With scalar log value \(-\ord_\eps\) and \(q=e^{-2}\) the exponential
+placed value is
+\[
+ \boxed{\displaystyle
+      Z_M(S)=\sum_{p\in\pack_M}
+                  \sqrt{1+\sum_{i\in S} q^{w_i+w_{p(i)}}}.}       \tag{4}
+\]
+Each square root is the adjacent-site matrix rule, and their sum
+is the three-site direct sum rule of \SACref{}.}
+
+The unit gives a constant coefficient for each sheet. The sample
+itself supplies the label through \(s_i\). No rank function or
+index is used to form the matrices. All \(y\) are retained, including
+the indefinite critical points.
+
+\foot{The formula defines the number independently of existence
+of placed functionals. The passage from the tensor to (4) assumes
+the stated rules. See \texttt{MorseResponse.lean} for the assumptions.
+The valuation is the sample parameter. No choice of a prime occurs.}
+
+\page{One exact value}{19 \quad Proof of the one-sample inverse}{Separate the labels and then the sheets}
+Number the \(n\) labels \(0,\ldots,n-1\) for this formula. Take
+\[
+       h_i=i+2n i^2,\qquad B=1+n+2n^3,\qquad w_i=B+h_i.
+\]
+Then \(0\le h_i<B\). The pair sum \(h_i+h_j\) determines the
+unordered pair. Reduction modulo \(2n\) gives \(i+j\), and
+subtraction gives \(i^2+j^2\). The leader is the smaller member
+of the pair, including the possibility \(p(i)=i\).
+
+\band{\HH{Theorem C \quad Exact information in (4)}\par
+For every \(S\), its one scalar \(Z_M(S)\) determines, and is
+determined by, the multiset of maps \(p|_S\) with multiplicity.
+In particular \(Z_M(E)\) determines the labelled rank table.}
+
+\lead{Proof.}
+The radicands are evaluations of polynomials
+\(A(X)=1+X^D P(X)\), with \(D=2B\) and \(\deg P<D\).
+The pair sums just proved show that a polynomial determines
+its restricted map.
+
+Two distinct such polynomials \(A,A'\) have different square
+classes in \(\Q(X)\). Otherwise \(AA'=W^2\) for a polynomial
+\(W\), normalized by \(W(0)=1\), with \(\deg W<2D\).
+The square of \((A+A')/2\) differs from \(W^2\) by
+\((A-A')^2/4\), divisible by \(X^{2D}\).
+Factoring the difference of squares shows
+\(W=(A+A')/2\), forcing \(A=A'\).
+
+Because \(e^{-2}\) is transcendental, the square classes stay
+distinct over \(\Q(q)\). In the finite multiquadratic extension
+the radicals belong to distinct sign characters. They are linearly
+independent over the base field. Thus (4) determines every
+multiplicity. Page 17 finishes the proof. \emptyend
+
+\foot{Exact injectivity is the assertion. A floating point value can
+lose all but the leading integer at these exponents. The proof gives
+no efficient decoding algorithm for a measured decimal.}
+
+\page{Comparisons}{20 \quad What is lost by merging sites?}{Keeping the data for a point together}
+The measurements \(Z_M(S)\) through \(|S|\le k\) give all
+the extrema on page 18. Thus they recover every rank through
+\(k+1\). In rank at most \(k+1\) these determine the rank of every
+set by maximizing the size of an independent subset. One can
+also use the single scalar \(Z_M(E)\) if allowed the full tensor.
+
+\head{What the three flattenings contain}
+For the first index against the other two, the nonzero rows of
+\(\mpath_E\) have disjoint supports. Their Smith orders are one zero
+per point and the pooled list of all \(w_i+w_{p(i)}\). The second
+flattening gives the same list. For the sheet index against the
+matrix indices each disjoint row contains a unit, so all orders
+are zero. These two-site lists are insensitive to which entries of
+different rows originally belonged to one point.
+
+For a prescribed \(S\), a different matrix with one row per sheet
+and disjoint columns containing just \(y_i,\ i\in S\), has Smith
+orders \(\min_{i\in S}\nu_i\). Hence the extremum operation also
+has a two-site implementation when every prescribed restriction is
+available. The access rule matters.
+
+\band{\HH{An unlabelled count from the inverse Hessians}\par
+In (4) use \([1]\oplus H_y^{-1}\) in place of \(A_y\).
+The radicand becomes
+\[
+                      1+\sum_j r_j q^{2w_{e_j}} .
+\]
+The same gap proof recovers every multiplicity of the lists of rank
+jumps, including repeated exponents. Each list gives the index and
+therefore the polar polynomial after counting all the lists.}
+
+\foot{The Hessian measurement is invariant under a fixed change of
+basis in \(V\), since it acts by integral isomorphisms for the sample
+valuation. The next page compares it to the full covariance response.}
+
+\page{Two configurations}{21 \quad A concrete loss of information}{Two models with 99 real points each}
+Here are rational rows for two models of rank three.
+The notation \(i j k\) in the text denotes a dependent triple.
+Use the following table. Interchange rows 2 and 3 in the second
+model \emph{before} forming the last three rows.
+\begin{center}
+\begin{tabular}{@{}rll@{}}
+\toprule
+ Labels&Rows&Construction\\
+\midrule
+1&\((1,2,4)\)&First in the order\\
+2, 3&\((0,1,0),(0,0,1)\)&Two directions\\
+4, 5&\((1,0,0),(1,1,0)\)&First side\\
+6, 7&\((1,0,1),(1,1,1)\)&Opposite side\\
+8, 9, 10&\(v_1+v_2,\ v_1+2v_4,\ v_1+5v_5\)&Three further points\\
+\bottomrule
+\end{tabular}
+\end{center}
+The triples \(128,149,\{1,5,10\}\) are common. The remaining
+lists, by taking \(3\)-row determinants, are
+\[
+  A\quad 245,\ 267,\ 346,\ 357,\qquad
+  B\quad 345,\ 367,\ 246,\ 257 .
+\]
+Only \(A\) has a triple all of whose members belong to three
+triples. The matroids are nonisomorphic even after relabelling.
+
+\band{\HH{The data that coincide}\par
+Both index distributions are \((29,49,21)\).
+All three flattenings have identical Smith lists, even if we pool
+separately at each index. The distributions of the inverse Hessian
+Smith lists, retaining the grouping by point, are also identical.}
+
+To distinguish the models, test coordinates 4 and 5 together.
+Their closure first meets label 2 in \(A\), label 3 in \(B\).
+Thus \(Z_M(\{4,5\})\) differs. So does \(Z_M(E)\).
+
+\foot{See page 23 for the proof. The script \texttt{lab/morse\_flags.py} also enumerates
+the flags, performs both inversions and checks the index counts.}
+
+\page{Changing a basis}{22 \quad A local calculation}{What a circuit-hyperplane changes}
+Suppose two loopless rank-\(r\) matroids agree on all sets except
+certain \(r\)-sets avoiding the first label \(e\).
+Each change is between a basis and a circuit-hyperplane \(C\).
+Let \(p=\min C\). Write \([a]\) for one occurrence of a leader map.
+The signed change in \(\pack\), counted towards dependence, is
+\[
+    \boxed{\displaystyle \Delta_C=
+     \sum_{A\subsetneq C\setminus\{p\}}[\psi_A]
+                         -\sum_{A\subsetneq C}[\phi_A].}             \tag{5}
+\]
+Here \(\phi_A\) fixes \(A\) and sends every other label to \(e\).
+The map \(\psi_A\) fixes \(A\), sends \(C\setminus A\) to \(p\),
+and sends the outside of \(C\) to \(e\).
+Add the signed changes for all exceptional sets.
+
+\lead{Proof.}
+Expand by the first retained flat \(F\subseteq E\setminus\{e\}\)
+as on page 12. One may include every such subset, since a nonflat
+gives loops and zero beta. For \(F\subsetneq C\) the restriction to
+\(F\) is free and has its one identity map. In the expansion
+\[
+ \beta(M/F)=(-1)^{r-r(F)}
+       \sum_{T\subseteq E\setminus F}(-1)^{|T|}r(F\cup T),
+\]
+the term \(F\cup T=C\) decreases by one. These losses add, even
+if \(F\) is shared. For \(F=C\) the basis side has beta zero.
+The dependent side has beta one, and restriction \(U_{r-1,r}\).
+Its proper flats avoiding \(p\) are the proper subsets of
+\(C\setminus\{p\}\), all free with contraction beta one.
+Strict supersets of \(C\) span on both sides. This proves (5).
+
+\foot{On page 22, the negative terms agree in their jump counts
+because each pair occurs equally often. Positive terms agree because
+each choice of \(p\) and a single tail label occurs equally often.
+For a single observed coordinate the terms depend only on \(p\)
+and on its membership in \(C\), retaining the index. The corresponding
+multiplicities agree.}
+
+\page{Sharpness}{23 \quad A pair in every rank}{How a parity change can stay invisible}
+Fix \(r\ge3\). Work in the dual of \(\Q^r\) with standard basis
+\(a_1,\ldots,a_r\) and cyclic indices. Take the first label
+\(e=\sum_j2^{j-1}a_j\). It is followed by \(r\) ordered pairs
+\[
+             v_i^+=a_i-a_{i+1},\qquad v_i^-=a_i+a_{i+1}.
+\]
+Interchange the two vectors assigned to the last pair of labels to
+obtain the second configuration. One may orient the rows to be
+positive at \((1,2,\ldots,2^{r-1})\), keeping the same matroid.
+
+\head{Their rank difference}
+With some pairs omitted the graph of selected edges is a union of
+paths. Along each path the coordinates on a common kernel vector are
+equal up to sign. A doubled edge forces its component to zero.
+A free component gives one dimension, detected by the first row
+\(e\), since a signed sum of distinct powers of two cannot vanish.
+The same statement holds for isolated vertices.
+
+With every pair represented, a doubled edge forces zero everywhere.
+A transversal with one member from each pair has a common kernel
+line precisely when the product of its transition signs is positive.
+The first row again detects this line. Thus the only differences
+are the transversals \(C\) without \(e\). Each is a circuit-hyperplane
+on the dependent side, as every proper subset is independent and
+every further row kills the kernel. The sign of the change alternates
+when any one choice is switched.
+
+\band{\HH{Theorem D \quad The last necessary coordinate}\par
+All distributions of \(p|_S\) for \(|S|\le r-2\) agree between
+these models, even separately at each Morse index. So do the full
+distributions of the inverse Hessian Smith lists.
+At \(|S|=r-1\) some joint distributions differ.}
+
+\foot{The constructions have \(2r+1\) labels. They are labelled
+examples. The next page also gives nonisomorphic examples with
+\(3r+1\) labels. The order of labels is fixed in both experiments.}
+
+\page{Sharpness}{24 \quad Proof of Theorem D}{Cancel the missing pair}
+Let \(S\) have at most \(r-2\) elements. Some pair other than
+the first pair contains no observed element. In (5) switch the
+choice on that pair, carrying \(A\) along by the switch.
+The leader \(p=\min C\) stays fixed. All values on \(S\) agree.
+The two transversals have opposite signs and cancel.
+
+In a negative term, the rank jumps are \(r-|A|\) at \(e\)
+and one at every element of \(A\). In a positive term they are
+one at \(e\), \(r-1-|A|\) at \(p\), and one at the members of
+\(A\). This proves the assertion with the indices retained.
+For the jump lists themselves, fix \(A\) in the negative terms
+and fix \(p,A\) in the positive terms. In each case at least one
+pair is still unspecified. Sum first over its two choices.
+
+To separate the models, take the positive labels of the last
+\(r-1\) pairs. Their closure acquires one of the two labels of
+the first pair, with different choices in the two models. Page 18
+proves the separation. \emptyend
+
+\head{Removing the possibility of relabelling}
+Append one parallel copy of the first label of each pair, placed
+after every original label. The union of the two-element parallel
+classes has ranks \(r-1\) and \(r\), respectively. The matroids
+are now nonisomorphic. The flags and their weights are unchanged
+under simplification. Every copied coordinate has the order of its
+original. Thus the lower bound persists.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Rank&Original labels&Real critical points&First separating size\\
+\midrule
+3&7&33&2\\
+4&9&255&3\\
+5&11&1,705&4\\
+6&13&10,575&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\foot{The script \texttt{lab/morse\_sharp.py} checks every indicated
+marginal. Adding independent direct summands preserves the examples,
+since the score system on a direct sum is a product. This gives
+strict examples at every smaller positive level too.}
+
+\page{Sparse extensions}{25 \quad A real construction beyond covariance}{Replace the power by a sparse polynomial}
+For each \(i\) choose a finite set \(A_i\subseteq\{2,3,\ldots\}\)
+with maximum \(d_i\), ordering labels by nonincreasing \(d_i\).
+In place of (1) use
+\[
+   \sum_i\left(\sum_{m\in A_i} c_{im}
+          \frac{\eps^{w_i(m-1)}}{y_i^m}-\frac{L_i'}{y_i}\right)
+                                      \ell_i=0,\qquad L_i'>0 .
+\]
+All \(c_{im}\) are real and nonzero. The log term is unchanged.
+For each possible leader \(e\), assume that the finitely many
+radial equations on blocks \(G\) led by \(e\),
+\[
+              \sum_{m\in A_e} c_{em} t^{m-1}
+                    =B_G,\qquad B_G=\sum_{i\in G} L_i',             \tag{6}
+\]
+are squarefree. Their roots are nonzero, and \(t\) is the reciprocal
+radial variable.
+
+\band{\HH{Proposition 2 \quad Unequal degrees}\par
+For sufficiently small \(\eps>0\), the number of complex solutions is
+\[
+            \sum_{\cF}\prod_j (d_{e_j}-1)\beta(M_j).
+\]
+The number of real solutions is obtained by replacing each
+\(d_{e_j}-1\) by the real count in (6) for that block.}
+
+\lead{Proof.}
+Substitution (2) leaves a single nonlinear polynomial per block.
+On the decone the logarithmic tangential equation is unchanged.
+The radial equation is (6), hence all limiting points are simple.
+In the exhaustion argument a high term is now proportional to
+\((\eps^{w_i}/\rho_j)^{m-1}\).
+When \(\eps^{w_e}/\rho_j\to\infty\), divide by the leader's
+highest power. Every other term vanishes after division because
+\(d_i\le d_e\) and \(w_i>w_e\) for every other member. The other
+cases on page 10 are unchanged. Conjugation and uniqueness classify
+the lifts. \emptyend
+
+\foot{A system with all \(d_i=3\) here has a linear lower term.
+The distance system on page 3 has a quadratic lower term.
+The sparse extension applies to the former.}
+
+\page{Mixed volume}{26 \quad Retain the coefficient structure}{A sharp binomial count on every block}
+In (6) order the exponents as \(0=b_0<b_1<\cdots<b_k=d_e-1\),
+and let \(g_j=b_j-b_{j-1}\). In the one-dimensional normalization
+the Newton length is \(d_e-1\), the BKK count. One choice of
+coefficients attains
+\[
+                 \sum_{j=1}^k\gcd(2,g_j)
+\]
+real roots for every \(B_G>0\) in the finite list. In particular
+if every gap is one or two, the entire system admits a real simple
+fiber of full degree.
+
+\lead{Construction.}
+In (6), after moving \(B_G\) to the left, choose the coefficient
+of \(t^{b_j}\) for \(j>0\) to be
+\((-1)^{j+1}\eta^{b_j^2}\) for small positive \(\eta\).
+At \(t=\eta^{-(b_j+b_{j-1})}u\), exactly the consecutive terms
+\(j-1,j\) minimize the exponent of \(\eta\).
+The limiting binomial has \(g_j\) nonzero simple roots with
+\(\gcd(2,g_j)\) real. They lift at distinct scales and exhaust
+the Newton length. Choose \(\eta\) first and then \(\eps\).
+
+\head{The complex count in a second form}
+For a subset \(S\) write \(a(S)\) for the least product of
+the \(d_i\) over bases of \(S\). Then the count on page 26 is
+\[
+                      \sum_{S\subseteq E}(-1)^{r+|S|}a(S).
+\]
+Pair the two terms with and without \(e=\min E\), an element
+of largest cost. If \(S\) spans \(e\), adding it leaves \(a(S)\)
+unchanged by greedy selection. Otherwise it multiplies the product
+by \(d_e\). The derivative sum on page 12 gives the recursion
+\((d_e-1)\sum_{F:e\notin F}\beta(M/F)\DF(F)\)
+for this alternating sum \(\DF\), proving the claim.
+
+\foot{The comparison with \LW{} concerns sparse likelihood counts.
+Here a direct BKK calculation holds on the limiting radial equations.
+The coefficients in the full cleared system obey additional relations.}
+
+\page{Arithmetic choice}{27 \quad A finite alternative}{Can the discount be rational?}
+For fixed \(n\), there are finitely many possible radicands on
+page 20. The same separation can be achieved by a rational
+discount \(q=1/N\) chosen once from \(n\). This is a numerical
+specialization of (4). It requires the tensor laws at the new scale
+if one wants the placed interpretation there.
+
+\band{\HH{Proposition 3}\par
+There are infinitely many integers \(N>1\) for which every pair of
+distinct possible radicands \(A(1/N),A'(1/N)\) has product
+outside \((\Q^\times)^2\).}
+
+\lead{Proof.}
+For each pair the rational function \(A(1/T)A'(1/T)\) has a
+nonconstant irreducible numerator factor of odd multiplicity.
+Indeed the numerator before reversal has constant coefficient one,
+and page 20 excludes a square even up to a constant factor. Reversal
+preserves the nonzero roots and their multiplicities.
+
+Choose a primitive integer factor \(g\) of this kind. Infinitely
+many primes divide some nonzero value of \(g\) at an integer.
+To see it, assume all such primes divide an integer \(P\).
+For \(g(b)=c\ne0\), the polynomial
+\(g(b+cPT)/c\) has integer coefficients and is one modulo \(P\).
+An integer value of absolute value greater than one is impossible.
+
+Use a distinct prime per pair. Avoid the finitely many bad primes
+of the leading and constant coefficients, discriminants, contents
+and pairwise resultants of the distinct factors for that pair.
+A root of \(g\) modulo the prime is now nonzero and simple.
+Choose a lift modulo its square that is no longer a root. This
+forces the product valuation to be odd. Combine the congruences
+for \(N\) by the Chinese remainder theorem. \emptyend
+
+\foot{The primes in this argument separate finitely many algebraic
+numbers simultaneously. The covariance, linear likelihood and
+distance degrees still come from the same rank function. The
+construction supplies no small bound on \(N\).}
+
+\page{Relation to earlier work}{28 \quad What the argument adds}{What was already known?}
+\head{Counts and arrangements}
+The endpoint at \(d=2\) and all the common-power counts with a
+linear lower term follow from \EF{}. The generic distance and polar
+formulas are due to \BK{} and \BE{}. The tangential calculation uses
+\VC{} and \ZS{}. The beta weights on flags are precisely the
+weights of \CSM{}. Related degeneration methods in likelihood
+geometry are developed in
+\href{https://arxiv.org/abs/2107.10518}{\textit{Likelihood Degenerations}}.
+
+\head{Arithmetic tensor geometry}
+We use the collinear rules of \SAC{}. The elementary square-class
+argument on page 20 is shared with \textit{One flag apart}. On a
+matrix with freely available labelled restrictions, the older
+hierarchy in \textit{The information in three sites} recovers
+minimum minor orders. Here the input to the measurement is formed
+from the critical points of one sample. Subsets of labels refer to
+coordinates of the model.
+
+\band{\HH{Claims worth checking independently}\par
+The substantive assertions are the all-real classified experiment,
+the realization of the polar coefficients by its Morse indices,
+the inverse from the critical orders, and the sharp coordinate
+threshold for that inverse. The numerical equality of generic
+degrees alone follows by algebra from the published formulas and
+preprints above. No claim of priority is based on a literature search.}
+
+\head{A limit of the interpretation}
+The proof constructs a sample with a particular distribution
+of Hessian indices. The distribution can change even among
+samples attaining the full real count.
+The companion study of a variance hyperplane gives a model with
+seven real positive points at which the index counts are
+\((4,3,0)\) instead of the separated \((3,3,1)\).
+Thus even the total number of real roots does not fix the index
+distribution at arbitrary data.
+
+\foot{The application to sparse systems uses the one-dimensional
+case of \BKK{}. The real count there is for a specified choice of
+coefficients. No general equality between real root counts and
+mixed volumes is used.}
+
+\page{Reproducibility}{29 \quad How to check this paper}{Proofs, examples and their boundaries}
+\head{The ordered combinatorics}
+In the Lean project the namespace \texttt{DegreeInvariants.Morse}
+starts from finite rank axioms. The multiset \texttt{sheets} is
+defined recursively using the beta invariant computed by finite
+differences. Its positivity on rank-one blocks and nonnegativity
+in general are proved. The theorems \texttt{polynomial} and
+\texttt{polar} work over any commutative ring.
+
+\texttt{full\_maximum}, \texttt{minima} and \texttt{shift} prove
+the two rank inverses, including the extra label. The theorems
+\texttt{Experiment.recover} and \texttt{Experiment.sufficient}
+give the whole and restricted three-site inverses.
+They take the order and frequency conclusions of Proposition 1
+and the stated tensor laws as inputs.
+
+\head{The original score equations}
+In \texttt{DegreeInvariants.Eliminant}, see
+\texttt{ParabolaIndices.indices}, \texttt{TripleIndices.indices}
+and \texttt{index\_polynomial}. The last result identifies the
+full two-power transform of the rank table with the actual real
+index polynomial. The two specified samples and both configurations
+are defined in the sources. The interval checker proves the index
+by the dimension of a maximal negative definite subspace.
+
+\band{\HH{Independent computations}\par
+Run the following from \texttt{invariants/}.
+\begin{flushleft}\ttfamily\small
+python3 -B lab/morse\_flags.py\\
+python3 -B lab/morse\_sharp.py\\
+python3 -B lab/critical\_certificates.py\\
+python3 -B lab/morse\_certificates.py
+\end{flushleft}
+The last two scripts compare the regenerated Lean inputs byte
+for byte. The standalone files are \texttt{CovarianceRecovery.lean}
+and \texttt{FivePointMorse.lean}.}
+
+\foot{The general analytic convergence argument, the geometric
+interpretation of polar degrees, and the construction of the
+sharp examples are written proofs. A finite certificate for a
+specified sample settles the assertion at that sample only.}
+
+\end{document}

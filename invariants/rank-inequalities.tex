@@ -1,0 +1,360 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\runningtitle}{Rank inequalities for evaluation actions}
+\input{style}
+\newcommand{\MA}{\textit{The information in three sites}}
+\newcommand{\FT}{\textit{Changing the valued field}}
+\newcommand{\ME}{\textit{Three sites beyond field ranks}}
+\newcommand{\AbS}{\textit{One bit beyond field ranks}}
+\newcommand{\MC}{\href{https://arxiv.org/pdf/1310.5957\#page=1}{Mat\'u\v s and Csirmaz, \textit{Entropy region and convolution}}}
+\newcommand{\ig}{\mathcal I}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\lin}{\mathcal L}
+\newcommand{\rankc}{\mathcal C}
+\newcommand{\Conv}{\mathbin{*}}
+\hypersetup{pdftitle={Rank inequalities for evaluation actions},
+pdfsubject={A sharp ordinary rank summand, entropy bounds and preservation of Ingleton under modular convolution}}
+\begin{document}
+\color{ink}
+
+\page{Main theorem}{Research manuscript \quad / \quad \mydate}{Rank inequalities for evaluation actions}
+\thispagestyle{empty}
+{\sffamily\bfseries\LARGE\color{teal}An optimized value remembers a sharp fraction of ordinary rank.\par}
+
+Let \(V\) be a finite integral matrix over a real-valued
+nonarchimedean field. For each column set \(S\) let \(r(S)\)
+be its rank and \(Z(S)\) the exponential value of
+\(\sum_{i\in S} V_i\otimes e_i\otimes e_i\) at \(0,a,1\),
+with \(0<a<1\) and scale \(s>0\).
+Use the least valuation \(\delta(S)\) of a full-column minor.
+Put \(\delta(\varnothing)=0\) and
+\[
+  b=\max_{A+i\ {\rm independent},\ i\notin A}
+                 \big(\delta(A+i)-\delta(A)\big),\qquad
+  \ee=a e^{-sb/a}.
+\]
+An empty maximum here is zero.
+
+\band{\HH{Theorem A \quad A quantitative rank test}
+The table
+\[
+                       \boxed{\quad Z-\ee r\quad}
+\]
+is in the closed cone of finite Shannon entropy vectors. It also
+satisfies every instance of Ingleton's inequality. In equal
+characteristic it is a finite nonnegative sum of subspace rank
+functions over the prime field. The coefficient \(\ee\) is best
+possible as a uniform function of \(a,s,b\), even for
+submodularity alone.}
+
+\head{Why keep track of the coefficient?}
+Let \(L\) have integer coefficients and \(L(h)\ge0\) be an entropy
+inequality, or an Ingleton inequality. Then
+\[
+            L(Z)\ge\ee L(r)\ge0,\qquad L(Z)<\ee\ \Longrightarrow\
+                                                         L(r)=0.
+\]
+The conclusion also works for all linear rank inequalities in the
+indicated equal characteristic. Page 8 gives a concrete test.
+
+\foot{The inverse theorem supplies the determinant data defining
+\(b\). The sharpness examples are on page 7. The placed interpretation
+uses the collinear axioms. The numerical result applies directly to
+the variational formula on page 2.}
+
+\page{The matrix term}{01 \quad A finite conic decomposition}{Reading rank from the last linear piece}
+Delete zero columns temporarily. Write \(XY\) for union or join.
+Given prices \(u_i\) and a list \(A\), form
+\[
+ H_A(z)=\max_{B\subseteq A}
+       \left(\sum_{i\in B}u_i-s\delta(B)+z|B|\right),\qquad
+ R(A)=\frac1a\int_{\R} e^{-z/a}H_A(z)\,dz.
+\]
+A dependent set has \(\delta=+\infty\).
+The list may contain several priced copies of each column.
+If \(\beta_j\) are the successive differences of the minimum costs
+\(s\delta(B)-\sum_{i\in B}u_i\) by size, Smith reduction gives
+\(H_A(z)=\sum_j(z-\beta_j)_+\). For real shifts use a weighted
+Gauss extension, or the priced-order formula of \FT{}.
+Thus \(R(A)=a\sum_j e^{-\beta_j/a}\).
+By \MA{}, pages 7--10, and \FT{}, pages 8--9,
+\[
+          Z(S)=\min_{u\in\R^S}\left[R(S)+(1-a)
+                       \sum_{i\in S} e^{-u_i/(1-a)}\right].          \tag{1}
+\]
+
+\head{A nonnegative list of prices}
+Collect the finitely many optimal prices of all subsets. Each is
+nonnegative. Indeed by the coordinate monotonicity in \MA{},
+page 8, its share \(e^{-u_i/(1-a)}\) is at most
+\(Z(\{i\})=e^{-s\delta(\{i\})}\le1\).
+From now on every copy takes a price from this list.
+
+\band{\HH{The exact tail}
+For \(z\ge sb\), adding any available independent extension
+cannot lower the objective in \(H_A\). The same \(b\) works with
+copies because an independent set uses distinct original columns.
+Consequently \(H_A(z)=H_A(sb)+(z-sb)r_0(A)\), where \(r_0\)
+denotes rank on copies. The integral over this tail is
+\[
+                e^{-sb/a}H_A(sb)+\ee r_0(A).
+\]}
+
+\foot{Every increment in \(b\) is nonnegative by expansion along
+the added column and integrality. The value group need not be discrete.}
+
+\page{The minimum}{02 \quad Keeping a positive summand}{Why optimization cannot spend this rank}
+For each fixed \(z\) the table \(H_A(z)\) is a finite nonnegative
+combination of subspace ranks in equal characteristic, and of
+logarithmic subgroup sizes for finite abelian groups in mixed
+characteristic, by \FT{}, Corollary 3. There are only finitely many
+breakpoints in \(z\) across all sublists. Below the first breakpoint
+the function is zero, and between breakpoints interpolate linearly.
+The positive integral and the exact tail therefore give
+\[
+                           R=\ee r_0+R'
+\]
+with \(R'\) a finite nonnegative sum of the indicated type.
+
+\head{From real prices to a finite choice}
+Write the prices as \(u_1<\cdots<u_l\), and set
+\(D_S=S\times[l]\), \(D=D_E\) on the full ground set \(E\).
+Define
+\[
+ c_j=(1-a)e^{-u_j/(1-a)},\quad d_j=c_{j-1}-c_j\ (j>1),
+ \qquad d_1>R(D).
+\]
+Give copy \((i,j)\) capacity \(d_j\).
+For a nonnegative capacity list \(d\) define modular convolution
+\[
+       (f\Conv d)(X)=\min_{A\subseteq X}
+                                      \left(f(A)+\sum_{i\in X-A}d_i\right).
+\]
+
+\band{\HH{The identity used below}
+\[
+        Z(S)=\ee r(S)+c_l |S|+(R'\Conv d)(D_S).                      \tag{2}
+\]
+In the minimum for \(R\) or \(R'\), every first copy must occur,
+since omitting one already costs more than using everything.
+At a fixed label, lower copies than the highest chosen one may all
+be added for free. Only the highest price matters in a nonzero
+minor, and the rank term is unchanged. For a prefix ending in \(j\)
+the omitted cost is \(c_j-c_l\). The minimum with \(R\) therefore
+gives (1) after adding the modular term. In every such choice
+\(r_0(A)=r(S)\), proving (2).}
+
+\foot{Restore zero columns by ignoring their labels in all terms,
+including the modular term. If every column vanishes the claim is
+immediate.}
+
+\page{Entropy}{03 \quad Why Shannon inequalities hold}{A proof with finite random functions}
+For a finite random vector \((X_i)_{i\in D}\) use
+\(h(A)=H(X_A)\) in natural units. The closed conic hull of these
+tables is the almost-entropic cone. Subgroup log sizes of finite
+abelian groups have this form up to scaling. Take a uniform random
+character and restrict it to the indicated subgroups. Every marginal
+is uniform on its support by character extension.
+Subspace ranks can likewise use finite fields, by specializing
+finitely many generating matrices while preserving all zero and
+required nonzero minors as in \AbS{}, page 10.
+
+\head{The closure property}
+The almost-entropic cone is closed under modular convolution.
+See \MC{}, citing Mat\'u\v s, \textit{Two constructions on limits
+of entropy functions}, Theorem 2. We give a direct proof in the
+needed case. By approximation of the scalar coefficients and
+positive rescaling, it suffices to treat one table whose marginals
+are all uniform on their supports. Integer sums are obtained by
+independent products, and the finite minimum is continuous.
+
+Take \(n\) independent copies. For each coordinate independently
+choose a random map to \(\lceil e^{nd_i}\rceil\) bins, assigning
+each input word an independent uniform bin. For every fixed choice
+of maps the joint entropy on \(S\) is at most
+\(n(h\Conv d)(S)+|S|\log2\), by retaining the original words
+on any \(A\subseteq S\) and only the bins elsewhere.
+
+\band{\HH{A simultaneous lower bound}
+For two independent samples the expected collision probability
+of the bin tuple on \(S\) is at most
+\[
+    \sum_{A\subseteq S}e^{-n(h(A)+d(S-A))}
+                      \le2^{|S|}e^{-n(h\Conv d)(S)} .
+\]
+Indeed, if the exact matching set is \(A\), use the probability
+\(e^{-nh(A)}\) of agreement on \(A\), then the independent bin
+probabilities outside it. By Markov and a union bound one
+deterministic choice works within factor \(2^{|D|+1}\) of these
+bounds for every \(S\).}
+
+Shannon entropy is at least minus log collision probability by
+Jensen. Divide by \(n\) and pass to the limit. Grouping the copies
+and adding the modular term in (2) preserve the cone. \emptyend
+
+\page{Ingleton}{04 \quad A separate closure theorem}{Five minima on a lattice}
+For a monotone submodular \(f\) on a lattice, consider Ingleton's
+inequality for arbitrary \(A,B,C,D\), with \(AB=A\vee B\).
+\[
+ f(AB)+f(AC)+f(AD)+f(BC)+f(BD)
+     \ge f(A)+f(B)+f(CD)+f(ABC)+f(ABD).                            \tag{3}
+\]
+Dimensions or log subgroup sizes on the lattice of subspaces or
+abelian subgroups satisfy (3). In fact write \(U=A\wedge B\).
+Modularity gives \(f(A)+f(B)-f(AB)=f(U)\). Also
+\(f(AC)+f(BC)-f(ABC)\ge f(UC)\), and similarly for \(D\).
+Finally \(f(UC)+f(UD)\ge f(U)+f(CD)\).
+
+\band{\HH{Lemma \quad Capping an increment}
+If \(f\) satisfies (3) universally, so does the monotone submodular
+function
+\[
+                  Q(X)=\min\{f(Xe), f(X)+t\}.
+\]
+Here \(e\) is any fixed lattice element and \(t\) any real number.}
+
+\lead{Proof}
+Monotonicity is immediate. For submodularity compare the two
+choices at \(X\) and \(Y\). If both use \(f(\cdot e)\), use
+\((Xe)\wedge(Ye)\ge(X\wedge Y)e\). If just \(X\) does, use
+\((Xe)\wedge Y\ge X\wedge Y\) and pay \(t\) at the meet.
+The case paying twice follows from submodularity of \(f\).
+
+Set \(g(X)=f(Xe)-f(X)\), which decreases under inclusion by
+submodularity. Then \(Q(X)=f(X)+\min(g(X),t)\).
+In the left side of (3) for \(Q\), call a term \emph{kept} when it
+uses \(g(X)\), and \emph{capped} when it pays \(t\).
+Either choice works at a tie. On the right we may use either
+upper bound independently.
+
+\foot{Page 6 matches the terms. The proof works without normalized
+values or disjointness assumptions on \(A,B,C,D\). It is formalized
+in \texttt{FiveMinima.lean} and \texttt{IngletonProjection.lean}.}
+
+\page{The matching}{05 \quad Why Ingleton survives}{At most two exceptional terms}
+\lead{At most two kept}
+Start with (3) for \(f\). Match each kept left pair into a distinct
+one of \(ABC,ABD\) containing it. Diminishing returns pays the
+matched right increment, and all other increments are bounded
+by \(t\). This works except when the kept terms are precisely
+\(AC,BC\) or \(AD,BD\). For the first exception apply (3)
+to \(A,B,Ce,D\), which changes just those two terms on the left
+and \(CD,ABC\) on the right. Pay \(t\) at the three remaining
+terms on each side. For the other exception use \(De\).
+
+\lead{At most two capped}
+Start with (3) for \(f\) after adjoining \(e\) to all four
+arguments. Match the capped left pairs into distinct contained
+singletons \(A,B\) and also cap those right terms. A replacement
+of \(g\) by \(t\) on the right saves at least as much as its
+matched change on the left. Keep the other right terms at the
+uncapped upper bound. The exceptions are capped pairs \(AC,AD\)
+or \(BC,BD\). Use (3) with \(e\) adjoined to \(B\) alone in the
+first case, to \(A\) alone in the second. This proves the lemma.
+\emptyend
+
+\head{Applying the lemma to a single coordinate}
+For a label \(i\) and \(t\ge0\), the desired update is
+\[
+                  f'(S)=\min(f(S),f(S-i)+t).
+\]
+On the product lattice with a bit use
+\(\widetilde f(X,b)=f(X)+bt\), \(b=0,1\).
+Apply the lemma with \(e=(\{i\},1)\), evaluate at
+\((S-i,\mathbf1_{i\in S})\), and subtract \(t\).
+Direct substitution gives \(f'(S)\). The pullback preserves joins.
+All terms of (3) use joins, and the same number of terms occurs
+on both sides. Submodularity follows too, by monotonicity since
+a join-preserving pullback sends a meet below the meet of images.
+
+\band{Applying the coordinate update successively gives \(f\Conv d\)
+by expanding the minima. Nonnegative sums and grouping preserve
+the three properties. Formula (2) now proves the Ingleton part
+of Theorem A.}
+
+\page{Sharpness}{06 \quad A family of evaluation matrices}{Why no larger coefficient works}
+First finish the equal-characteristic assertion. In (2) the
+nonnegative coefficients of the finitely many linear ranks and
+capacities vary in a rational polyhedral cone once one minimizer
+for each subset is specified. The formula is linear there, so
+rational points suffice by conic decomposition. Clear denominators
+and realize sums by direct sums of subspaces. For integer
+capacities keep that many generic vectors from each space.
+The independent representative argument on page 11 of \MA{} gives
+the rank \((R'\Conv d)(S)\) on every subset simultaneously.
+One may work over the algebraic closure of the prime field and
+restrict scalars from a finite extension containing all the chosen
+entries. This changes ranks by one common factor.
+
+\head{An asymptotically sharp sequence}
+Fix \(b\ge0\). Over \(\C((t))\) use \(v(t)=b\) for \(b>0\),
+and \(v(t)=1\) for \(b=0\).
+Take \(l+1\) distinct complex numbers as nodes of an \(l\)-row
+Vandermonde matrix with powers \(0,\ldots,l-1\).
+Multiply the last row by \(t\) if \(b>0\).
+All sets of at most \(l-1\) columns have \(\delta=0\), and each
+\(l\)-set has \(\delta=b\). Put \(q=e^{-sb/a}\).
+
+The minor table is invariant under all permutations, so the
+unique minimizing prices are equal within each subset. Optimizing
+the common shift gives, by (1),
+\[
+       Z_{l-1}=l-1,\qquad
+       Z_j=j^{1-a}(l-1+q)^a\quad(j=l,l+1).
+\]
+Take two \(l\)-sets with intersection of size \(l-1\).
+The submodularity slack for ordinary rank is one. The slack for
+the placed values is
+\[
+              2Z_l-Z_{l-1}-Z_{l+1}=a q+O(1/l).
+\]
+Indeed \(j(1-u/j)^a=j-au+O(1/j)\) for fixed \(u\), here
+\(1-q\) and \(2-q\). This proves the sharpness assertion. \emptyend
+
+\foot{In this family the first \(l-1\) levels are independent of
+\(b\). The first hidden order controls the best possible uniform
+constant in the rank test.}
+
+\page{A usable test}{07 \quad Reading the inequalities}{From a small slack to exact independence}
+For disjoint \(S,T\), the integer
+\(r(S)+r(T)-r(ST)\) is the dimension of the common column span,
+meaning the intersection of the spans of the two groups. Hence
+\[
+      Z(S)+Z(T)-Z(ST)<a e^{-sb/a}
+       \quad\Longrightarrow\quad
+      \operatorname{span} V_S\cap\operatorname{span} V_T=0 .
+\]
+Only the restriction to \(ST\) is needed for \(b\). With an upper
+bound \(B\) on that \(b\), one can safely replace it by \(B\).
+If estimates of the three values have absolute error at most
+\(\xi\), add \(3\xi\) to the estimated slack before testing.
+
+\band{\HH{Example}
+Take the columns \((1,0),(1,t^2)\) over \(\C((t))\), at \(a=1/2\),
+\(s=\log2\) and \(v(t)=1\). The singleton values are one and
+the pair value is \(\sqrt{2(1+2^{-4})}=\sqrt{17/8}\).
+The displayed small-slack test is sufficient only. Here the
+spans are independent, but the visible loss \(2-\sqrt{17/8}\)
+is larger than the threshold \(1/32\). The pair of integral
+lattices still interacts at low precision.}
+
+\head{Which implications are strict?}
+At zero slack the integral splitting result in \MA{}, page 12,
+is stronger. In mixed characteristic, membership of \(Z\)
+in the cone generated by field ranks would also be stronger
+than the inequalities proved here. The explicit counterexample
+in \ME{} shows why that conclusion cannot be included.
+
+\head{Reproducibility}
+The Lean file \texttt{RankInequalities.lean} proves the matching,
+the projection and single-coordinate results, closure under modular
+convolution and the quantitative Ingleton implication for (2) with
+any positive rank coefficient. The integral, entropy realization,
+choice of the coefficient and sharpness proof are mathematical
+arguments in this note. The numerical procedures in
+\texttt{lab/placed.py} use the midpoint convention.
+
+\foot{The independent mathematical content to check is the passage
+from the priced matrix to the inequalities, especially the precise
+tail and the projection lemma. The entropy closure theorem and the
+classical Ingleton bound for subgroup ranks are credited inputs.}
+\end{document}
