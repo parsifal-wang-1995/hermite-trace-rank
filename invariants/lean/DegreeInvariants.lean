@@ -77,3 +77,5 @@ public import DegreeInvariants.OddPencil
 public import DegreeInvariants.VarianceProducts
 
 public import DegreeInvariants.CubeRecovery
+
+public import DegreeInvariants.CovarianceJets

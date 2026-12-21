@@ -20,3 +20,7 @@ The real residue orientation is classical. The test compares this sign relation 
 The statistical construction first realizes finite jets by exact moment matching. A Dirichlet mean supplies positivity on a sufficiently fine grid. The analytic argument then removes the truncation by a coordinate change and a sample deformation. The explicit grid is large. Determining the smallest number of coordinates for positive jet realization remains a separate problem.
 
 The new claims are research drafts with written proofs. Exact finite checks and Lean coverage must be read separately. No priority claim is made.
+
+### Lean verification of the orientation example
+
+The two new modules built with Lean 4.37.0 and the pinned Mathlib revision. The combined Mathlib-only file passed independently. Its [13 reports](invariants/checks/covariance-jets.txt) contain only standard axioms. The analytic realization theorem is outside this formal scope. The proof source caught an incorrect sign in the initial transcription of the central sample correction. The checked expression agrees with the independent symbolic solver.

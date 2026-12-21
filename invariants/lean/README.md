@@ -2,6 +2,20 @@
 
 This is a standalone Lake project. It pins Lean and mathlib to **v4.37.0**. All names below are in `DegreeInvariants`. The [project entry point](DegreeInvariants.lean) imports the proof modules for both original questions and the subsequent research collection. The [axiom audit](Check.lean) lists the results selected for a second check.
 
+## Positive probes and the ten-coordinate model
+
+[PositiveProbes.lean](DegreeInvariants/PositiveProbes.lean) proves the scalar relation test and reconstruction up to reversal from comparisons with one reference. The reduction of the conductor calculation to this relation is in [the foundation paper](../../foundation/evaluation.pdf#page=27).
+
+[CovarianceJets.lean](DegreeInvariants/CovarianceJets.lean) checks positivity, mass, the three homogeneous moment identities for the logarithm, the four leading critical directions, the relation coefficients and the two determinant sign chambers of [the statistical application](../../applications/statistics/indices.pdf#page=22). Substitute `u = c(1-c)` and `v = c²(1-c)t`. The positivity proof covers a box containing the whole parameter range. These results do not formalize local analytic finiteness, versality or the entire application.
+
+To reproduce the [13 axiom reports](../checks/covariance-jets.txt) independently of other local modules, use the pinned toolchain and dependencies.
+
+```sh
+lake build DegreeInvariants.CovarianceJets
+python3 -B standalone.py CovarianceJets > .lake/CovarianceJets.lean
+lake env lean -DautoImplicit=false .lake/CovarianceJets.lean
+```
+
 ## Run the checks
 
 From this directory, with Lean available through [elan](https://github.com/leanprover/elan), run

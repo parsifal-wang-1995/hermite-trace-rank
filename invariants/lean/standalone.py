@@ -12,6 +12,24 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PACKAGES = {
+    "CovarianceJets": (
+        ["CovarianceJets"],
+        [
+            "Orientation.probe_iff",
+            "Orientation.unique_slope",
+            "Orientation.relative_signs",
+            "Jets.mass",
+            "Jets.positive_weights",
+            "Jets.parameter_bounds",
+            "Jets.first",
+            "Jets.second",
+            "Jets.third",
+            "Jets.directions",
+            "Jets.circuit",
+            "Jets.jac_signs",
+            "Jets.one_probe",
+        ],
+    ),
     "CollisionRecovery": (
         ["CubeRecovery"],
         [

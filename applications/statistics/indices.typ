@@ -481,4 +481,4 @@ The moment calculation gives positive diagonal data in a fixed linear covariance
 == Reproduction
 Run #raw("python3 -B invariants/lab/covariance_jets.py") at the repository root. It solves the moment equations over the rationals, verifies the cubic independently by expanding the profiled likelihood, and checks the two chambers. The same script finds positive simplex weights for two variables through degrees four and five and three variables through degree three. The degree-two simplex grid in three variables has a negative weight. Full interpolation rank by itself cannot certify positivity.
 
-All existence and obstruction results here are written proofs. Finite examples do not address priority, and the fine grid bound is only sufficient.
+The Lean module #raw("CovarianceJets.lean") proves the homogeneous identities through degree three, positivity, the four leading directions and their determinant signs. The general existence and obstruction arguments are written proofs. Finite examples do not address priority, and the fine grid bound is only sufficient.

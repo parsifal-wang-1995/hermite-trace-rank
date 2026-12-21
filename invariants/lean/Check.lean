@@ -582,3 +582,17 @@ import DegreeInvariants
 #print axioms DegreeInvariants.Collision.recover_all
 #print axioms DegreeInvariants.Collision.higher
 #print axioms DegreeInvariants.Collision.recovered_distance
+
+#print axioms DegreeInvariants.Orientation.probe_iff
+#print axioms DegreeInvariants.Orientation.unique_slope
+#print axioms DegreeInvariants.Orientation.relative_signs
+#print axioms DegreeInvariants.Jets.mass
+#print axioms DegreeInvariants.Jets.positive_weights
+#print axioms DegreeInvariants.Jets.parameter_bounds
+#print axioms DegreeInvariants.Jets.first
+#print axioms DegreeInvariants.Jets.second
+#print axioms DegreeInvariants.Jets.third
+#print axioms DegreeInvariants.Jets.directions
+#print axioms DegreeInvariants.Jets.circuit
+#print axioms DegreeInvariants.Jets.jac_signs
+#print axioms DegreeInvariants.Jets.one_probe
