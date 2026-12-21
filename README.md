@@ -44,6 +44,8 @@ The [caustic proof](foundation/evaluation.pdf#page=54) addresses the inequality 
 
 **[The real central inverse](foundation/evaluation.pdf#page=99)** isolates the remaining sign choices. Fix the Milnor algebra, its centered function class, and the nonsingular quadratic data. At Hessian corank $k$ there are at most $2^k$ real right classes, or $2^{k-2}$ when the mark is nonzero. Both bounds are sharp. The real signs come from the [irreducible factors of a determinant](foundation/evaluation.pdf#page=104). In particular the marked algebra suffices in corank two with nonzero mark.
 
+**[Which gradient line is measured?](foundation/evaluation.pdf#page=111)** For an explicit sequence of plane singularities the integral action along a general gradient line determines the analytic type of the central complex curve. At one exceptional slope the same action is compatible with arbitrarily many independent parameters of that type. The leading critical heights agree and separate every sheet. [A 49-sheet example](foundation/evaluation.pdf#page=123) and [exact computations](foundation/check_plane.py) give the first case.
+
 ## Real algebraic geometry and statistics
 
 **[Critical points of linear covariance models](applications/statistics/indices.pdf)** applies the foundation to likelihoods. The [application guide](applications/README.md) links the proofs, solvers and exact examples.

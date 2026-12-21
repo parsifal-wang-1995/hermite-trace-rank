@@ -48,6 +48,8 @@ The construction starts with [multiplication on the normalization](#1-why-an-act
 | [Height class, pp. 94–98](evaluation.pdf#page=94) | A real special algebra with its centered height class in the $X_{9+k}$ or $J_{10+k}$ series, $k>0$ | A canonical socle generator and the continuous modulus with all signs. [Exact reconstruction](check_socle.py) from multiplication matrices. |
 | [Real forms, pp. 99–107](evaluation.pdf#page=99) | A real Milnor algebra, its centered mark and nonsingular quadratic ranks | A finite classification by sign orbits, with sharp bounds $2^k$ and $2^{k-2}$ for nonzero mark at corank $k$. [Seven exact examples](check_forms.py). |
 | [Reduction of the lift, pp. 108–109](evaluation.pdf#page=108) | The two reductions of the relative stationary height | A test for lifting a prescribed map, and the precise dimension of the freedom when the mark is forgotten. |
+| [One plane algebra, pp. 110–118](evaluation.pdf#page=111) | The full special multiplication table with the mark omitted | $(m-2)^2+1$ independent mark parameters and a polynomial family of $m-3$ distinct analytic curve types at fixed gradient ideal. |
+| [The slope test, pp. 119–123](evaluation.pdf#page=119) | The integral evaluation action along one gradient line in this family | The central contact class for general slopes, and an unbounded family with identical action at slope one. [Exact calculations](check_plane.py). |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 

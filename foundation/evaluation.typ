@@ -22,7 +22,7 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
 #band[*The distinction.* The tensor determines the order up to relabelling. Its table of readings on labelled subsets at one interior placement determines precisely the colengths of the projected orders. These two answers differ already on three sheets. If we may append a specified row of function values, equality of one scalar before and after tests whether that function belongs to the order.]
 
 == The route through the paper
-#table(columns: (13%, 29%, 58%), stroke: none, inset: 3.5pt,
+#table(columns: (13%, 29%, 58%), stroke: none, inset: 3.15pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2–9]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
  [#link(<scale>)[10–17]], [Scale variation], [Second variation and statistical examples.],
@@ -41,7 +41,8 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
  [#link(<sampling>)[84–86]], [Measurement], [A positive scale and smaller parameter spaces.],
  [#link(<jets>)[87–93]], [Higher jets], [Colength, discriminants and real contact bounds.],
  [#link(<socle>)[94–98]], [The height class], [A real modulus in two infinite plane series.],
- [#link(<realforms>)[99–109]], [Real right classes], [A sharp sign bound for the central germ.])
+ [#link(<realforms>)[99–109]], [Real right classes], [A sharp sign bound for the central germ.],
+ [#link(<plane>)[110–123]], [Plane contact classes], [Recovery in general directions and an exceptional family.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
@@ -1904,7 +1905,7 @@ Indeed in common minimal coordinates the condition is $H=F'-F in I^2$. Write $H=
 == Splitting off squares
 Even if a given equivalence mixes the split variables and the remaining ones, restrict it to zero values of the split variables on its source. The images of the split target coordinates lie in the source critical ideal there, by the chain rule and the invertible quadratic form. Their squares vanish modulo $I^2$. The map on the remaining variables induces the given isomorphism and is invertible in minimal presentation. Conversely a minimal equivalence extends by a linear isometry of the split terms.
 
-Consequently the right classes with the specified abstract marked algebra are exactly the orbits in $U_h(RR)$ under $"Aut"(R,h)(RR)$. The next pages give the components of this space without tracing paths between the lifts.
+Consequently the right classes with the specified abstract marked algebra are exactly the orbits in $U_h (RR)$ under $"Aut"(R,h)(RR)$. The next pages give the components of this space without tracing paths between the lifts.
 
 #pagebreak()
 #tag[THE TANGENT TO THE ORBIT   /   102]
@@ -1921,14 +1922,14 @@ In particular the stabilizer is finite. The possible isomorphisms induced on the
 
 All assertions hold over $CC$ as well. Every complex orbit in $U_h$ is open by the differential calculation and local closedness of algebraic orbits. The nonempty open subset $U_h$ of an affine space is irreducible, hence there is just one complex orbit. This recovers the existence implication of the classical marked theorem [10]. It does not assert that every marked isomorphism lifts.
 
-Over $RR$ distinguish $G$ from the ordinary identity component of its real points. The latter has open orbits by the real inverse function theorem. These orbits are connected and partition $U_h(RR)$ into open pieces, so are precisely its connected components. It remains to describe those pieces algebraically.
+Over $RR$ distinguish $G$ from the ordinary identity component of its real points. The latter has open orbits by the real inverse function theorem. These orbits are connected and partition $U_h (RR)$ into open pieces, so are precisely its connected components. It remains to describe those pieces algebraically.
 
 #pagebreak()
 #tag[THE SOLVABLE GROUP   /   103]
 = A torus controls the components
 Schulze's solvability theorem [21] applies to the zero-dimensional complete intersection $R_C=R ⊗_RR CC$. Hence $G$ is solvable. Indeed Lie's theorem triangularizes its complex Lie algebra in the faithful representation on $R_C$. The corresponding flag is preserved by the connected group, since its stabilizer has the full Lie algebra.
 
-Choose $F_0 in U_h(RR)$ and let $H$ be its finite stabilizer in $G$. By the orbit calculation we have $U_h=G slash H$ as varieties over $RR$. We use the usual algebraic homogeneous space. The isomorphism can be checked after complexification by [22]. Surjectivity from $G(RR)$ on real points is not assumed.
+Choose $F_0 in U_h (RR)$ and let $H$ be its finite stabilizer in $G$. By the orbit calculation we have $U_h=G slash H$ as varieties over $RR$. We use the usual algebraic homogeneous space. The isomorphism can be checked after complexification by [22]. Surjectivity from $G(RR)$ on real points is not assumed.
 
 Let $V$ be the unipotent radical of $G$ and $T=G slash V$ its torus quotient [22]. Write $overline(H)$ for the image of $H$ in $T$. Then
 #band[$ rho: U_h arrow.r B=T slash overline(H) $
@@ -1964,7 +1965,7 @@ We show that the projection on page 103 is onto on real points with connected re
 $ overline(w u)=w^(-1) v u=w u. $
 This gives a real point in the fiber. Every other real point in it is a translate by a real element of $V$, again by uniqueness. Polynomial powers give a real path from the identity to each such element.
 
-The projection is open on real points by the submersion theorem. A connected component of $U_h(RR)$ is open and is a union of full fibers. Its image is connected and open, and these images are disjoint. They are exactly the components of $B(RR)$. By page 104 there are $2^a$ and the signs of the fixed factors distinguish them.
+The projection is open on real points by the submersion theorem. A connected component of $U_h (RR)$ is open and is a union of full fibers. Its image is connected and open, and these images are disjoint. They are exactly the components of $B(RR)$. By page 104 there are $2^a$ and the signs of the fixed factors distinguish them.
 
 == Allowing all automorphisms
 A real automorphism preserving the mark acts by an affine automorphism of $W_h$ preserving the determinant complement. It therefore permutes the irreducible factors up to constant multiples, and on the fixed factors these constants are real. It acts on the sign patterns by permutation and sign changes. By page 102 each pattern already forms one orbit of the ordinary identity component. This proves the asserted finite classification and the first upper bound on page 99.
@@ -2038,3 +2039,265 @@ Each gradient block is the gradient of $f_i$ multiplied by a unit with positive 
 Replace each $f_i$ by a generically simple deformation with zero central constant, for instance by adding independent linear perturbations. The unit calculation is unchanged. All $G_lambda$ have the same relative critical ideal, the same evaluation action and the same real Morse indices on nearby simple real points. Indeed at a critical point the Hessian is block diagonal with positive multiples of the separate Hessians. The heights themselves vary.
 
 The statistical realization on pages~173–180 of the companion applies to this joint family near a chosen parameter, with $k=2r$, $M=10^r$. A common scale and the additional positive square preserve the distinction. This is ambiguity for the full unmarked action, even before passing to any scalar measurements.
+
+#pagebreak()
+#part[X   /   What a direction remembers about a plane germ][THE PLANE DETERMINANT   /   110]
+= In the plane the mark has one linear test <plane>
+Suppose a plane Milnor algebra $R$ in minimal coordinates has a nonconstant element of $cal(K)=ker d$. Denote the residue-zero part by $K$. Fix a potential $f$ and write $I=J(f)$ for the ideal of state derivatives. By page 106 there is no positive-dimensional torus in the algebraic identity component of the automorphism group. The proof there uses only the existence of a nonzero element of $K$.
+
+#band[*Plane criterion.* For a stationary function $g$ write $nabla g=C nabla f$. Then $L([g])="tr"(C(0))/2$ is a well-defined linear form on $K$ and
+$ det C(0)=L([g])^2. $
+In particular the admissible centered marks are exactly the complement of one hyperplane.]
+
+*Proof.* Suppose $C(0)$ has distinct eigenvalues over $CC$. The two analytic eigenline fields of the transpose are transverse near the origin. Take first integrals of these two nonsingular line fields as coordinates. Then $g_x=lambda f_x$ and $g_y=nu f_y$ for distinct analytic eigenvalues. Equality of mixed derivatives gives $f_(x y)=a f_x+b f_y$ since $lambda-nu$ is a unit.
+
+Let $p=f_x (x,0)$, $q=f_y (0,y)$. Integrate the mixed derivative in $y$ and $x$ respectively to recover $f_x,f_y$ from $p,q$. The ideal $(p,q)$ is generated by pure powers up to units, allowing an absent generator. Both integrations send this monomial ideal into $frak(m)(p,q)$. Iterating the two integral equations gives $f_x=p$, $f_y=q$ modulo $frak(m)(p,q)$, since the remainders gain an order at each step. Thus $I=(p,q)$, contradicting page 106 by the Euler derivation.
+
+Hence the eigenvalues coincide. On $W_0$ the determinant vanishes identically. Otherwise by page 104 its nonzero polynomial would have no factors, yet vanish at zero. Thus the trace vanishes there as well. This proves the claim. #h(1fr) □
+
+#pagebreak()
+#tag[ONE FIXED PLANE ALGEBRA   /   111]
+= Contact equivalence can depend on the arc
+A weaker question than recovering a function is recovering its zero hypersurface, allowing multiplication by any analytic unit as well as a coordinate change. We call this contact equivalence. We will work even over $CC$, with explicit examples defined over $RR$.
+
+For $m>=4$ put
+$ n=2m, quad Z=(x y)^m, quad s=x+y, quad f=x^n+2 y^n+Z s. $
+Let $R$ be its Milnor algebra, $h=[f]$ and $K$ the centered kernel on page 110.
+
+#band[*Plane theorem.* The Milnor number is $(2m-1)^2$ and
+$ dim K=(m-2)^2+1, quad dim "im"(K arrow.r R slash (h))=m-3. $
+There is a polynomial family of $m-3$ parameters, containing $f$, with exactly the same gradient ideal, in which distinct parameters are never contact equivalent. All the Tjurina numbers equal $(2m-1)^2-(m-1)(m-2)$.]
+
+Now give the complete integral evaluation action on the critical points of
+$ F_a=f+t(x+a y) $
+after a common splitting. No height vector is given. Among plane potentials realizing this action consider the contact class of the central function, after subtracting its constant.
+
++ Outside a finite set of slopes $a$ the action determines this class.
++ For $a=1$ a family of $floor((m-2)/2)$ parameters with pairwise distinct contact classes gives the very same action. All critical heights separate. Even their labelled leading coefficients and all their pairwise orders agree.
+
+These statements concern comparison over the same parameter. Over $CC$ a contact equivalence identifies the reduced hypersurface germs. By the Mather–Yau theorem [10, I, Theorem 2.26], inequivalent members also have nonisomorphic Tjurina algebras. Thus the unmarked action in the second case even misses the isomorphism type of a natural quotient of the special algebra.
+
+#pagebreak()
+#tag[THE TWO TRUNCATIONS   /   112]
+= A square of monomials inside the algebra
+Use $P=(m+1)x+m y$, $Q=m x+(m+1)y$. The initial derivatives of $f$ generate $(x^(n-1),y^(n-1))$ and form a regular sequence. Thus $R$ has basis $x^i y^j$ for $0<=i,j<=n-2$ and the corresponding graded quotient. For example any cancellation of lowest terms of derivative multiples can be removed to the next order by subtracting the exact Koszul relation. In $R$ we have
+$ x^n=-Z P/n, quad 2 y^n=-Z Q/n, quad h=-Z s/n. $
+
+#band[Multiplication by $Z$ identifies
+$ B=CC[x,y] slash (x^(m-1),y^(m-1)) quad "with the module" quad Z R. $]
+Indeed $x^(2m-1)y^m$ becomes a sum of terms divisible by $x^(m-1)y^(2m)$ upon using the first derivative. A second reduction, now using the other derivative, puts it in $frak(m)^2 x^(2m-1)y^m R$. Thus it vanishes, and likewise with the variables interchanged. The surviving rectangle consists of independent basis monomials.
+
+== Locating every stationary mark
+We claim $K subset.eq Z R$. Work modulo $Z R$. In addition to $x^n=y^n=0$, the boundary relations are
+$ x^(n-1)=-x^(m-1)y^(m+1)/2, quad
+ y^(n-1)=-x^(m+1)y^(m-1)/4. $
+The monomials of the original basis outside the rectangle remain a basis. A position in it can receive at most two contributions from a power series. Besides its own coefficient, the only possibility is one boundary substitution in the displayed formulas. A second substitution reaches a vanishing power.
+
+In a stationary lift both $x partial_x$ and $y partial_y$ of the lift vanish in this quotient. At a position receiving two contributions the two exponent vectors are linearly independent. One coordinate strictly increases and the other strictly decreases. Thus both contributions vanish. The same holds for a single contribution except at the constant, proving the claim.
+
+#pagebreak()
+#tag[HOMOGENEOUS EQUATIONS   /   113]
+= Producing functions with a common gradient ideal
+For $d>=1$ take homogeneous forms $U,V$ of degree $d-1$. Write $N=n+d-1$, $T=P U+Q V$, $theta=x partial_x$, and set
+$ C_d=mat(U+x U_x/n, y V_x/n; x U_y/n, V+y V_y/n), $
+$ g_d=x^n U+2 y^n V+frac(N,n(N+1)) Z T. $
+Use the linear test
+#band[$ E=(N+1)((n P-(m+1)x)U-m x V)-N m T+theta T=0. $]
+If it holds, direct differentiation gives
+$ nabla g_d=C_d nabla f, quad [g_d]=-frac(Z T,n(N+1)) " in " R. $
+Indeed the two derivative equations on the pure powers hold identically. For the remaining terms the first discrepancy multiplied by $x$ is $-Z E/(n(N+1))$. The second multiplied by $y$ is its negative by Euler's identity. The mark formula follows from page 112.
+
+== Necessity in low degrees
+Subtract the constant from a stationary lift $g$. Its terms below degree $n$ vanish. At the first step $d=1$, then successively for $d<=m-2$, suppose the remainder starts in degree $N$. Its degree-$N$ part must have the form $x^n U+2y^n V$. In fact both its derivatives belong to the initial ideal. A monomial outside $(x^n,y^n)$ could only have both exponents at least $n-1$, impossible in this range.
+
+In $nabla g=C nabla f$ the matrix must start in degree at least $d-1$ and that component must be $C_d$. Any discrepancy at these orders would be a syzygy of the initial derivatives with coefficients of degree below $n-1$. This proves the first step of the coefficient comparison. The next degree will force $E=0$.
+
+#pagebreak()
+#tag[NECESSITY AND DIMENSION   /   114]
+= The two rows at the next degree
+At degree $n+d-1$ in the gradient, the two derivatives of the next term of $g$ must equal $C_d nabla (Z s)$ modulo the initial ideal. All monomials in this column are standard since their exponents are at most $m+d<=n-2$. The first row is divisible by $x^(m-1)y^m$ and the second by $x^m y^(m-1)$.
+
+A term contributing to one of these rows must be divisible by $Z$ before differentiation. Terms outside $(x^n,y^n)$ and not divisible by $Z$ must vanish since they have at least one standard derivative. Hence the required two rows must be precisely the gradient of $Z W$ for a form $W$ of degree $d$. Euler's identity forces $W=N T/(n(N+1))$ and the first equation forces $E=0$. Subtract $g_d$ and continue.
+
+For $d=1$ the test gives $U=V$, hence a multiple of $f$. For $d=2,dots,m-2$ the test will leave exactly $d-1$ parameters. After the last subtraction the possible term in degree $n+m-2$ consists only of multiples of $x^n,y^n$. Those multiples gain an order in $R$. Thus in $Z B$ this final part of the *class* starts at degree $m-1$ in $B$.
+
+== The linear calculation to be used
+#band[For $2<=d<=2m-4$, the solutions of $E=0$ map isomorphically onto the list of the $d-1$ mixed coefficients of $T$, omitting only $x^d$ and $y^d$.]
+
+In particular at $d>=m-1$ the discarded pure powers already vanish in $B$. Hence all of the higher part described above is attainable. Pages 115–116 give the linear calculation, including a check that no rank is lost for any $m$.
+
+#pagebreak()
+#tag[THE MIXED COEFFICIENTS   /   115]
+= A determinant of order two
+Fix $2<=d<=2m-4$. There are $2d$ coefficients in $U,V$ and $d+1$ equations in $E=0$, so it suffices to prove injectivity on the mixed coefficients. Eliminate $V$ from $T=P U+Q V$ and the equation on page 113. Write
+$ A=2m^2 (m+1), quad Delta=n P Q-(n+1)x y=A(x+y)^2-x y. $
+Then
+$ (N+1) Delta U=B_0 T-Q theta T, quad
+ B_0=m((N+1)x+N Q). $
+Conversely divisibility of the right side by $Delta$ suffices. Indeed the two linear equations have determinant up to sign $(N+1) Delta$, and the other Cramer numerator is then divisible as well since $Q$ is coprime to $Delta$.
+
+== Testing a pure pair
+If $T=b x^d+c y^d$ then at both roots of $Delta(x,1)$ we must have
+$ b x^d (B_0-d Q)+c B_0=0. $
+The roots are conjugate. Neither is real since the discriminant is $1-4 A$. The two functions of $x$ multiplying $b,c$ have real coefficients. We show their quotient is nonreal at the root in the upper half-plane, so the equations at the two roots are independent even over $CC$.
+
+Put $u=1/sqrt(4A-1)$, $phi=arctan u$. That root and the two factors there are
+$ z=(-1+i u)/(1+i u)=-exp(-2i phi), quad
+ Q(z,1)=frac(1+(2m+1)i u,1+i u), $
+$ B_0 (z,1)=m frac(-1+i a u,1+i u), quad a=1+2N(m+1). $
+Here $i$ denotes the imaginary unit. In particular neither coefficient of the two equations vanishes.
+
+The phase estimate on the next page is only needed for the dimension count. The individual deformations on page 121 can be verified directly from the coefficient test on page 113.
+
+#pagebreak()
+#tag[THE RANK IN ALL DEGREES   /   116]
+= A strict phase inequality
+The quotient on page 115 has argument modulo $pi$
+$ -2d phi+arctan(a u)-arctan(b u), quad
+ b=frac(m a-d(2m+1),m+d). $
+Indeed this follows by taking the arguments of $z^d$ and $(B_0-d Q)/B_0$. Here $0<b<a$ since $m>=4$ and $2<=d<=2m-4$. Moreover $2d phi<pi/2$ since $phi<u$ and $4m u<1$.
+
+Write $T_0=4A-1$. For the positive difference of the two arctangents we have
+$ tan(arctan(a u)-arctan(b u))
+=frac(d(a+2m+1) u,(m+d)+a(m a-d(2m+1))u^2)
+<d tan(2phi). $
+For the last strict comparison use $tan(2phi)=2u/(1-u^2)$. Clearing denominators leaves the positive difference
+$ 2(m+d)T_0+2a(m a-d(2m+1))-(a+2m+1)(T_0-1) $
+$ =4(d-1)(m+1)(2d m^2-d+4m^3+2m^2-2m). $
+Convexity gives $d tan(2phi)<=tan(2d phi)$. Thus the argument lies strictly between $-pi/2$ and zero. The pure pair must be zero. The determinant calculation then gives $U=V=0$, proving the assertion on page 114. #h(1fr) □
+
+== Counting the marks
+The contribution in degree one in $B$ is one. Up to degree $m-2$ no truncation occurs. In degrees $d>=m-1$ every surviving monomial is mixed, so pages 113–115 give every class there. We obtain
+#band[$ dim K=1+sum_(d=2)^(m-2)(d-1)+sum_(d=m-1)^(2m-4)(2m-3-d)
+=1+(m-2)^2. $]
+The marked classes that generate are exactly those with a nonzero coefficient in degree one, since this coefficient is supplied by a multiple of $f$ and all other derivative matrices vanish at the origin.
+
+#pagebreak()
+#tag[THE CONTACT PARAMETERS   /   117]
+= Quotienting by multiplication by units
+In the module of page 112 we have $h R=Z s B$ and
+$ B slash (s) ≃ CC[x] slash (x^(m-1)), quad y=-x. $
+This gives $dim h R=(m-1)(m-2)$. The image of $K$ in the Tjurina algebra $R slash (h)$ lies in the span of $Z x^d$ for $2<=d<=m-2$. We show that it fills this span. It suffices to obtain $T(1,-1)!=0$ in each of these degrees on page 113.
+
++ At $d=2$, take $U=m(2m+3)x/((m+1)(2m+1))+y$ and $V=U(y,x)$. Direct substitution gives $E=0$ and $T(1,-1)=-2/((m+1)(2m+1))$.
++ At $d=3$, take $V=-U(y,x)$ and
+$ U=-frac(m(m+2),(m+1)^2)x^2+frac(2x y,4m^3+8m^2+2m-1)+y^2. $
+Again $E=0$ and $T(1,-1)$ equals
+$ frac(2(2m+3)(2m^2-1),(m+1)^2(4m^3+8m^2+2m-1)). $
++ For $d>=4$ prescribe $T=Delta^2 (x-y)^(d-4)$ and use the two linear equations on page 115. Divisibility holds and $Delta(1,-1)=1$.
+
+== The family
+Choose one such pair for each available degree. Use arbitrary scalars $b_d$ in
+$ f_b=f+sum_(d=2)^(m-2) b_d g_d. $
+Its gradient ideal is $I$ since the matrix relating the gradients is the identity at zero. Its mark generates $Z(s+"higher terms")B$ up to a nonzero scalar. The quotient of $B$ by the parenthesized function still has length $m-1$. Indeed eliminate $y=-x+O(x^2)$ and impose $x^(m-1)=0$, which already kills $y^(m-1)$. This proves the Tjurina count throughout.
+
+The calculation gives the contact tangent directions. We still have to exclude separate points in the same contact orbit.
+
+#pagebreak()
+#tag[SEPARATING THE ORBITS   /   118]
+= No two parameters give equivalent curves
+Suppose $f_c=u (f_b ∘ phi)$ for a unit and a change of state coordinates. In degree $n$ the linear substitution must preserve $x^n+2 y^n$ up to a scalar. The determinant of its Hessian is proportional to $(x y)^(n-2)$, so the substitution preserves or exchanges the two axes.
+
+In degree $n+1$ reduce modulo $(x^(n-1),y^(n-1))$. Only $Z(x+y)$ remains on both sides. Indeed higher terms in the coordinate change of the degree-$n$ form, and the first change of the unit, are killed. The two nonzero coefficients force the two axis multipliers to be equal. Exchange is then impossible because the leading coefficients are $1,2$. Comparing the two degrees now forces both the common multiplier and $u(0)$ to equal one.
+
+== Taking a logarithm in finite jets
+Let $d$ be the first differing parameter. Work through degree $n+d$. The operator $L:p mapsto u (p ∘ phi)$ is unipotent, with $L-1$ raising order. Its finite logarithm applied to $f_b$ belongs to $(f_b)+I$ in these jets. To see this, the binomial powers $L^t$ are polynomial in $t$ and satisfy
+$ L^t (p q) L^t (1)= L^t (p)L^t (q) $
+for every nonnegative integer, hence identically. Differentiating at zero gives a derivation plus a multiplication operator. This proves the membership claim.
+
+But $(L-1) f_b=f_c-f_b$. The first term has degree $n+d-1$ and belongs to $(x^n,y^n)$. Applying $L-1$ once more gives only multiples of $x^(n-1),y^(n-1)$ in degree $n+d$, hence zero modulo $I$ to this precision. The same is true of the first term of $g_(d+1)$. Higher terms disappear. The logarithm therefore gives the nonzero multiple of $Z T$ on page 113 in degree $n+d$.
+
+In $B$ the lowest term of a multiple of the mark of $f_b$ in this degree must be divisible by $s$, since $d<=m-2$ and no truncation has yet occurred. This contradicts $T(1,-1)!=0$. #h(1fr) □
+
+#pagebreak()
+#tag[THE DIRECTION TEST   /   119]
+= Which marks extend along a gradient line?
+For $F_a=f+t(x+a y)$ set $I_a=J(F_a)$ using only the two state derivatives. Let $K_a$ be the centered special marks of stationary functions along this family. We determine the image of $K_a$ in $R slash (h)$. When the generic fiber is simple, this is precisely the reduction of the stationary order of page 40, followed by removing constants and projecting to the Tjurina algebra.
+
+#band[For $2<=d<=m-2$ include the line generated by $Z x^d$ precisely when the following linear tests have a solution,
+$ E=0, quad U_y=a V_x, quad T(1,-1)!=0. $
+The direct sum of the included lines is exactly the image in question.]
+
+*Proof.* Let a stationary lift have gradient $C(x,y,t) nabla F_a$. Comparing coefficients of $t$ shows that $C(x,y,0)(1,a)^("T")$ must be a gradient modulo $I$. In the low degrees on pages 113–114 the successive homogeneous terms of the matrix are $C_d$. Indeed the initial gradients have no syzygy of coefficient degree below $n-1$. Thus the indicated column of each $C_d$ must be an exact gradient. The difference of the two cross derivatives is
+$ (1-1/n)(U_y-a V_x). $
+Terms of $I$ have too high an order to affect this condition. The only possible images of the special mark are consequently the stated lines, by page 117.
+
+Conversely when the equality holds take a homogeneous polynomial $H_d$ with gradient $C_d (1,a)^("T")$. Then $g_d+t H_d$ has gradient $C_d nabla F_a$ exactly. This supplies the line whenever the last inequality holds. #h(1fr) □
+
+The same necessity holds after replacing $t$ by $w^e$ for any integer $e>=1$. Compare the coefficient of $w^e$ instead. This matters when the only observations are on the split disk.
+
+#pagebreak()
+#tag[GENERAL DIRECTIONS   /   120]
+= Most slopes recover the contact class
+The two equalities on page 119 give $2d$ equations for the $2d$ coefficients of $U,V$. We show the determinant is nonzero at $a=0$. This specialization is just a test of a polynomial. We do not require a simple deformation at zero slope.
+
+Order coefficients by increasing power of $x$ and set
+$ e_j=m(N(m+1)-j), quad h_j=(m+1)(N m-j). $
+In the row list for $E$ beginning at row zero, the coefficient of $x^j y^(d-1-j)$ in $U$ contributes $e_(d-1-j),h_(d-1-j)$ to rows $j,j+1$. In $V$ it contributes $-h_j,-e_j$. This follows by expansion of page 113. Now $U_y=0$ leaves only $U=u x^(d-1)$. Successive rows force all coefficients of $V$ below $x^(d-1)$ to vanish. The last two rows give $u=0$ and the last coefficient of $V$ zero because $e_0=h_0$ and $e_(d-1)-h_(d-1)=d-1!=0$.
+
+== Why the algebra of the arc suffices
+Outside the finitely many roots of these determinants, page 119 gives zero image. Consider a plane potential with the same split integral action as $F_a$. Theorem A identifies the orders. For $a!=0$ the splitting and generic simplicity are verified on page 122. Lift the algebra isomorphism to state coordinates over the split disk as on page 31. Its special function $G$ has gradient ideal $I$ and lies in $(f)+I$ after subtraction of the constant. Its degree-$n$ part is $lambda (x^n+2y^n)$ with $lambda!=0$. In fact
+$ G=lambda f+H, quad H=beta f+v^("T") nabla f, quad beta(0)=0, quad v(0)=0. $
+For $beta$ use the degree-one mark in $B$ from page 116. For $v$ use the order of the derivatives.
+
+Along $G_r=lambda f+r H$, the gradient change has constant matrix $lambda$ times the identity, so is invertible. Write
+$ H=frac(beta,lambda+r beta) G_r+frac(lambda,lambda+r beta) v^("T") nabla f. $
+Rewrite the last term in $nabla G_r$ and integrate the negative vector field. The remaining multiple of $G_r$ integrates to a unit. This proves contact equivalence.
+
+#pagebreak()
+#tag[AN EXCEPTIONAL DIRECTION   /   121]
+= An explicit solution in every even degree
+Take $a=1$. Write $z=x-y$, $s=x+y$ as before. The equation $U_y=V_x$ is equivalent to $U=L_x,V=L_y$ for a homogeneous form $L$ of degree $d$. Its contribution to $T$ is
+$ T=(n+1)s L_s+z L_z. $
+The action of $E$ on the monomial $s^(d-j) z^j$ of $L$, from page 113, is
+$ n/2 (d-j)(d-j-1)s^(d-j-1)z^(j+1) $
+$ +n/2 j ((n+d)(n+1)+d-j-1) s^(d-j+1) z^(j-1). $
+A zero prefactor means the term is omitted. For example, substitute $P=((n+1)s+z)/2$, $Q=((n+1)s-z)/2$ in the two rows on page 113 to obtain these expressions.
+
+#band[There is one solution line. Put $L=sum_j c_j s^(d-j) z^j$ with $c_0=1$, all odd coefficients zero, and
+$ c_(j+2)=-frac((d-j)(d-j-1)c_j,(j+2)((n+d)(n+1)+d-j-3)) $
+for even $j<=d-2$.]
+Indeed the first equation kills $c_1$ and the others give precisely this recurrence. The last potential term vanishes by the factor $(d-j)(d-j-1)$. Thus $T(1,-1)=2^d d c_d$ is nonzero exactly in even degrees.
+
+The homogeneous primitive in the converse on page 119 can be taken as $(N/n)L$, by Euler's identity. Consequently the following family, with a parameter for each even $d$ in the stated range, has exactly the same relative critical ideal as $F_1$,
+$ F_1+sum_(2<=d<=m-2, d " even") b_d (g_d+t N_d L_d/n), quad N_d=n+d-1. $
+Indeed each $C_d$ vanishes at the origin. By page 118 distinct parameters give inequivalent central curves. This realizes all $floor((m-2)/2)$ of the independent contact directions found by the test.
+
+#pagebreak()
+#tag[SEPARATED HEIGHTS   /   122]
+= What the leading values miss
+Set $t=w^(n-1)$, $x=w X$, $y=w Y$. For $a!=0$ the leading critical points of $F_a$ are the grid
+$ n X^(n-1)=-1, quad 2n Y^(n-1)=-a. $
+The leading derivative matrix is invertible at every grid point. Each therefore lifts analytically and the count on page 111 proves exhaustion. The critical heights have leading polynomial in order $n$ given by $(n-1)(X+a Y)/n$. Distinctness holds except at finitely many slopes, by comparing the two finite lists of differences after taking $(n-1)$st powers.
+
+At $a=1$ all the sums $X+Y$ are nonzero and pairwise distinct. Equality of two different sums would put $2^(-1/(n-1))$ in the cyclotomic field of the $(n-1)$st roots of unity. Its inverse has degree $n-1$ by Eisenstein, whereas that field has degree strictly smaller. Nonvanishing follows already from the absolute values. There is one real grid point and its Hessian is positive definite on either real half-arc. The family on page 121 preserves the index by continuity of its invertible gradient matrix along the parameter segment.
+
+== Exact order of first disagreement
+Suppose two parameters first differ at degree $d$. On the very same labelled solutions the first difference, divided by that parameter difference, occurs in order $n+d-1$ with coefficient vector
+$ X^n U+2Y^n V+N_d L_d/n=frac(n-1,n)L_d (X,Y). $
+The grid equations and homogeneity give the equality. The vector is nonconstant since $d<n-1$ and grid interpolation is injective through that degree. Thus the order is exact also after centering. Even the height power orders on every subset have the same Smith lists throughout the family, by Vandermonde and the common order $n$ of every pairwise gap.
+
+The full unmarked action distinguishes the general and exceptional directions, since the set of possible central contact classes is an invariant of that action. This proves the assertions of page 111. #h(1fr) □
+
+#pagebreak()
+#tag[THE FIRST EXAMPLE   /   123]
+= A calculation with 49 sheets
+Put $m=4$. Here $n=8$, $Z=x^4 y^4$ and the entire contact image has dimension one. The construction at slope one takes
+$ L=(x+y)^2-(x-y)^2/89, quad U=L_x, quad V=L_y. $
+Form $g_2$ on page 113 with $N=9$. Every member of
+$ x^8+2y^8+Z(x+y)+t(x+y)+b(g_2+9t L/8) $
+has the same critical ideal over the disk. The special Tjurina number is 43, and the Tjurina algebra distinguishes every two values of $b$. Over $t=w^7$ the leading heights have order eight. Their first difference on changing $b$ occurs in order nine. At slope two the degree-two determinant is nonzero, so page 120 applies.
+
+== Repeating the checks
+#table(columns: (12%, 18%, 18%, 26%, 26%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [$m$], [Milnor], [Tjurina], [Centered marks], [Contact image],
+ [4], [49], [43], [5], [1],
+ [5], [81], [69], [10], [2],
+ [6], [121], [101], [17], [3],
+ [7], [169], [139], [26], [4],
+ [8], [225], [183], [37], [5])
+
+The program #raw("check_plane.py") computes the last three columns by ordinary jet reduction. For the last column subtract the dimension of the intersection of the centered kernel with $h R$, using the differential restricted to that ideal. It also checks the homogeneous equations, the exact identities on the gradient line and the leading height calculation. The option #raw("--pencil 6") prints the slope determinants for $m=6$.
+
+#band[*Statistical reading.* Locally in all the parameters at once, the uniform theorem on pages~173–180 of the companion realizes the family on page 121 by positive samples in one rational three-dimensional diagonal covariance model, up to the common positive scale, additive term and scale square. The residual plane contact distinction survives. The order and its matching of the critical points survive by the chain rule.]
