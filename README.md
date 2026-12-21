@@ -34,6 +34,10 @@ The [same-height example](applications/statistics/indices.pdf#page=47) explains 
 
 ### How many variances are needed?
 
+For **arbitrary analytic unfoldings**, the [optimal size theorem](applications/statistics/indices.pdf#page=74) gives a single rational model of $m$ variances for both real forms $xy^2\pm x^{m-1}$ of $D_m$ for every $m\ge 6$. Its construction uses the pencil inverse. The [one-variable result](applications/statistics/indices.pdf#page=81) gives the same optimal count for $A_m$ when $m\ge4$. The minimum here concerns unfolding control. The choice of center can depend on the form.
+
+[An exact seven-entry example](applications/statistics/indices.pdf#page=80) and the [model generator and interval verifier](invariants/lab/d_models.py) give concrete positive samples. Run `python3 -B invariants/lab/d_models.py 7 10` to print the rational slopes and brackets for two sizes.
+
 [Sharp model sizes](applications/statistics/indices.pdf#page=63) separate control up to analytic coordinate changes from control of every jet coefficient. One rational model with **five variances** realizes the three four-value classes if the center may move. Six are necessary and sufficient to include both real cubic types at the same center. One [six-entry model](applications/statistics/indices.pdf#page=66) also realizes both real forms of $D_5$ and $D_6$ with their analytic unfoldings.
 
 The [five-entry quartic obstruction](applications/statistics/indices.pdf#page=68) has a [computer-assisted proof](invariants/lab/quartic_obstruction.py) by exact open-cell decomposition and Sturm counts. It separates the [two signs of a five-sheet potential](applications/statistics/indices.pdf#page=73). They have the same integral critical action and identical determinant signs, but require five and six variances respectively.
@@ -85,6 +89,7 @@ python3 -B invariants/lab/four_heights.py
 python3 -B invariants/lab/check_four_heights.py
 python3 -B invariants/lab/minimal_models.py
 python3 -B invariants/lab/quartic_obstruction.py
+python3 -B invariants/lab/d_models.py
 python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
 python3 -B invariants/lab/quartic_design.py
@@ -92,6 +97,6 @@ python3 -B invariants/lab/pencil_inverse.py
 python3 -B invariants/lab/check_pencil_solver.py
 ```
 
-The build checks bookmarks and pagination. The examples use exact arithmetic except for the separate high-precision solver tests. [Typst source of the main paper](foundation/evaluation.typ) · [Typst source of the statistics chapter](applications/statistics/indices.typ). The earlier TeX and Lean projects have their own build instructions.
+The build checks bookmarks and pagination. The pencil solver has separate high-precision tests. The $D_m$ model search proposes numerical candidates, then verifies the resulting rational data by integer interval arithmetic. [Typst source of the main paper](foundation/evaluation.typ) · [Typst source of the statistics chapter](applications/statistics/indices.typ). The earlier TeX and Lean projects have their own build instructions.
 
 The [Lean verification record](invariants/checks/README.md) covers 560 selected declarations, 401 modules replayed by each kernel checker and 75,717 declarations checked by Nanoda including dependencies. The 33 standalone packages also compiled separately. These counts apply to the formal results listed in the [proof map](invariants/lean/README.md), not to every written theorem.

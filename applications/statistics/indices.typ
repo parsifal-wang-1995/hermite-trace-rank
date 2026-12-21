@@ -29,7 +29,7 @@ Four is sharp for the labelled indices with these marking conventions. Without a
 
 *The global inverse, pages 28–40.* For pencils, prescribing all feasible critical locations determines the normalized slopes and group masses. A second inverse uses their likelihood gaps. The valuations of the gaps recover the evaluation hierarchy through a contact tree.
 
-*Sharp size bounds, pages 63–73.* Five variances realize all three four-value classes in one model if the center may move. Six realize both real forms of each of $D_4,D_5,D_6$. A quartic inequality supplies the critical lower bound.
+*Sharp size bounds, pages 63–73.* Five variances suffice for all three four-value classes with moving centers. Pages 74–81 give optimal sizes for arbitrary unfoldings in the full $A$ and $D$ series.
 
 == What changes with parity?
 For odd $p$, the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9 respectively. Both tests detect rectangles in a sign cube. Their counts recover the distances that control inertia.
@@ -1367,3 +1367,145 @@ All points lift analytically and exhaust the local algebra of length five. The l
 #band[Even the full integral action and all the determinant signs miss this statistical distinction. The signed height mark distinguishes the potentials. The minimum-size obstruction uses the quartic term of the likelihood and the sample moment equations.]
 
 [I] C. W. Brown, #link("https://www.algebra.uni-linz.ac.at/people/mkauers/risc-stuff/issac2013usb/papers/p133-brownA.pdf#page=1")[*Constructing a single open cell in a cylindrical algebraic decomposition*]. The two-variable projection test on page 70 is included in full in the accompanying script.
+
+#pagebreak()
+#tag[74   /   THE ENTIRE D SERIES]
+= Optimal size for all higher D types
+The preceding small models suggest a uniform problem. How many entries does a fixed rational model need to realize both signs of a prescribed $D$ singularity and all small analytic deformations? Now the pencil inverse on page 28 supplies the starting point of a construction in three model dimensions.
+
+#band[*Optimal unfolding theorem.* For every $n>=6$ there exists one rational linear diagonal covariance model with exactly $n$ entries realizing both
+$ D_n^plus.minus : quad x y^2 plus.minus x^(n-1) $
+and arbitrary analytic unfoldings of either, near positive center points in the model, using strictly positive samples. Allow a change of state coordinates, a common additive parameter term and the positive scale square. No smaller model realizes arbitrary unfoldings of even one of the two forms.]
+
+The same model includes both signs of every $D_j$ with $4<=j<n$. To see this add an arbitrarily small nonzero multiple of $x^(j-1)$ to the normal form. This gives the lower type, by taking a univariate root of the remaining unit and rescaling $y$. A versal unfolding of the lower type occurs by using the corresponding lower monomials as further parameters in the original unfolding.
+
+== Lower bound
+The critical algebra has basis $1,x,dots,x^(n-2),y$. Include all the nonconstant basis elements as independent infinitesimal perturbations. Their classes must come from sample variations modulo constants. Coordinate changes contribute state derivatives. Even an allowed overall rescaling contributes no additional direction since the central form belongs to its gradient ideal by the weighted Euler identity.
+
+With $N$ variances the sample has only $N-1$ effective parameters. The diagonal of the observed covariance is sufficient and common scaling changes the profile only by a constant. Consequently $N>=n$. This bound is for unfolding control. Pages 63–73 additionally rule out some individual germs at small sizes.
+
+== The construction
+The case $n=6$ was proved on page 67. For $n>=7$ we use $d=n-2$ distinct first coordinates. One is shared by a line node and the two off-axis nodes. We will arrange two different centers in the same model by splitting a double zero of a coefficient of the univariate profile.
+
+#pagebreak()
+#tag[75   /   CENTERED PENCIL COEFFICIENTS]
+= A single equation for the central point
+For distinct first coordinates $a_i$ with positive relative multiplicities $gamma_i$ summing to one, and positive group masses $W_i$ of sum one, use
+$ S(z)=sum_i W_i/(1+a_i z), quad
+ B(z)=product_i (1+a_i z)^(-gamma_i), quad F=log(S/B). $
+These are the one-dimensional functions of page 18. With $d$ distinct coordinates put
+$ P(u)=product_i (1+a_i u)^(1-gamma_i), quad
+ C_j (u)=frac(P^((j))(u),j! P(u)), $
+where the superscript in parentheses denotes differentiation. At center $u$ all $1+a_i u$ must be positive. The new coordinates are $s_i=a_i/(1+a_i u)$.
+
+The numerator of the sum of fractions multiplied by $product_i(1+s_i z)$ is an arbitrary polynomial through degree $d-1$ with constant one if signed masses are allowed. This follows by the Vandermonde matrix, or by evaluating at the poles. With $P(u+z)/P(u)$ in the denominator, the requirement that the profile vanish through degree $d-1$ therefore fixes the numerator to $sum_(j<d) C_j (u) z^j$ and determines the masses as
+$ W_i=frac(sum_(j=0)^(d-1)(-1)^j C_j (u) s_i^(d-1-j),product_(l!=i)(s_i-s_l)). $
+This formula includes zero coordinates by continuity.
+
+#band[Vanishing through degree $d$ requires exactly $C_d (u)=0$. At such a point the next profile coefficient is $-C_(d+1)(u)$. A simple zero therefore gives axis order $d+1=n-1$, and opposite crossings give opposite signs.]
+
+Centering the first coordinates by their uniform mean with multiplicities changes $z$ by a fractional linear substitution tangent to the identity, since the common factor cancels between $S$ and $B$. Thus it preserves the order and first nonzero coefficient. As in page 66, the off-axis pair can be rescaled in the second coordinate to have slopes $plus.minus 1$.
+
+#pagebreak()
+#tag[76   /   RESERVING POSITIVE MASS]
+= A symmetric starting pencil
+Let $m=2p+1$ be the largest odd integer at most $d$. Thus $m>=5$. Use $m$ groups with multiplicities one except at the middle group, whose multiplicity is $n-2p$, either three or four. Prescribe $2m-3$ critical directions at zero by the pencil theorem on page 28. The solution is symmetric by reflection and uniqueness. Its slopes are zero and $plus.minus a_i$, $0<a_1<dots<a_p=1$. Changing the sign convention on the direction has no effect here. The profile vanishes through degree $2m-3$ with the next coefficient nonzero.
+
+#band[*Central mass.* The mass $W_0$ at zero satisfies $W_0>=1/(2p)>1/n$.]
+
+*Proof.* By the jet matching $S=B$ through degree $2m-3$, the moments of the squared slope with the prescribed sample masses, through degree $2p-1$, have generating series
+$ product_(i=1)^p (1-a_i^2 z)^(-1/n). $
+Represent these moments by $U V$ with $0<=V<=1$ independent of the arcsine variable $U=sin^2 theta$ for uniform angle $theta$. Indeed take $V$ to be a Dirichlet mean of the numbers $a_i^2$ and zero with parameters $1/n$ and $1/2-p/n$ at zero. Their total is $1/2$. The proof on page 19 with that total gives
+$ 𝔼 (1-z V)^(-1/2)=product_i (1-a_i^2 z)^(-1/n). $
+The conditional average of $1/(1-z U V)$ is the left integrand, by the binomial series for the even sine moments.
+
+Use the polynomial $R(x)=(1-x) product_(i<p)(1-x/a_i^2)^2$. It has degree $2p-1$, equals one at zero, vanishes at all other squared slopes and is nonnegative on the unit interval. Thus $W_0=𝔼 R(U V)$. For fixed $V$, replace the angle average by the $2p$ angles $pi j/(2p)$ with $0<=j<2p$. This is exact since the frequencies in $2theta$ have magnitude less than $2p$. The term at zero contributes $1/(2p)$ and every other term is nonnegative. #h(1fr) □
+
+#pagebreak()
+#tag[77   /   MOVING THE GROUPS]
+= Why the moment equations have full rank
+For arbitrary positive multiplicity fractions let $mu_k$ be the coefficient of $z^k$ in $B(-z)$. Put
+$ E_k=sum_i W_i a_i^k-mu_k, quad k>=1. $
+Vanishing through degree $j$ means $E_1=dots=E_j=0$. This also describes a pencil with coincident groups.
+
+#band[*Rank lemma.* At a matching solution with $m$ distinct coordinates, variations of masses and positions of the merged groups give independent differentials of $E_1,dots,E_j$ whenever $j<=2m-3$ and these equations hold.]
+
+*Proof.* A dependence determines a polynomial $f$ of degree at most $j$ by combining the monomials of the corresponding degrees. Mass variations of sum zero force $f$ constant on the nodes. Subtract that constant. To differentiate the target moments, note that $partial_(a_i) B(-z)=gamma_i z B(-z)/(1-a_i z)$. Hence the derivative of the combination in position $a_i$ is
+$ W_i f'(a_i)-gamma_i sum_l W_l frac(f(a_i)-f(a_l),a_i-a_l), $
+where a repeated argument gives the derivative. This uses moment matching through degree $j-1$. As $f$ vanishes at the nodes the result reduces to
+$ (W_i-gamma_i W(a_i)) f'(a_i), $
+where $W(a_i)$ denotes the total mass there. For a merged group the coefficient is strictly positive. The polynomial must have a double zero at every distinct node, so it is zero. #h(1fr) □
+
+== Splitting the middle group when needed
+The goal is exactly $d$ line coordinates, with one distinguished group of multiplicity three and all other multiplicities one. For $d=m$ the groups on page 76 already have that pattern. If $d=m+1$, split the middle group of four into groups of multiplicities three and one still at zero. Allocate more than $1/n$ but less than $W_0$ to the distinguished group, which is possible by page 76.
+
+In either case $d+1<=2m-3$. The equations through $d+1$ define a smooth local solution manifold by the rank lemma, even before separating the two middle positions. We now choose a point on this manifold with the required strict properties.
+
+#pagebreak()
+#tag[78   /   A DOUBLE ZERO]
+= Choosing a nonsymmetric solution
+Denote the distinguished coordinate by $a_*$ and put $b=a_*-sum_i gamma_i a_i$. On the manifold of page 77 we require all $d$ coordinates distinct, $b != 0$, and $E_(d+2) != 0$. The distinguished mass must stay above $1/n$ and every other mass positive.
+
+For the last moment condition, if $d+2<=2m-3$, its differential is nonzero on the tangent space by the rank lemma. In the remaining case $n=8$, $d+2=2m-2$ and the moment is already nonzero by the exact multiplicity on page 76. In the split case the difference of the two coincident coordinates has nonzero differential on the tangent space. Indeed one may move just one of them and correct the equations using merged variations, which preserve that difference.
+
+== Moving away from the mean
+Suppose $d b$ were a linear combination of the constraint differentials. As on page 77 this would give a polynomial $f$ vanishing at the nodes. The coefficient of a common movement of the middle groups forces $f'(0)=1/W_0$. In the split case the movement of the single extra group alone would require
+$ (W_"extra"-gamma_"extra" W_0) f'(0)=-gamma_"extra", $
+contradicting its strictly positive mass.
+
+In the unsplit case each outer derivative $f'(a_i)$ must be negative. Yet $f$ is a product of the monic node polynomial and a polynomial of degree at most one since $d=m$. At the nodes the derivative of the monic polynomial alternates in sign. On either side with at least three nodes, this would require two sign changes of the linear factor. When $p=2$, the required signs of that factor in order are $-,+,+,+,-$, again impossible.
+
+There is thus a tangent vector avoiding the finitely many proper hyperplanes for the required variations. Follow a small analytic curve tangent to it, preserving the strict mass conditions. We now have $d$ distinct slopes and $b != 0$. Since the profile vanishes through $d+1$ and has a nonzero coefficient of degree $d+2$, the function $C_d (u)$ on page 75 has a double zero at $u=0$ and $C_(d+2)(0) != 0$.
+
+#pagebreak()
+#tag[79   /   TWO SIGNS IN ONE MODEL]
+= Splitting the zero and lifting the samples
+Move any one slope $a_i$ of the configuration on page 78. The derivative of $C_d (0)$ is the coefficient of degree $d-1$ of
+$ (1-gamma_i)P(z)/(1+a_i z). $
+Replace $P$ through this degree by the numerator on page 75. Using the displayed mass formula there gives
+$ (1-gamma_i)(-1)^(d-1) W_i product_(j!=i)(a_i-a_j) != 0. $
+Hence for one sign of a small slope change the double zero of $C_d$ splits into two simple real zeros, by solving for the slope as a function of $u$ at a nondegenerate extremum. The conditions persist on an open set of slopes. Choose rational slopes there.
+
+At each zero take the masses on page 75. The sign of the distinguished displacement from the mean is unchanged, the center is positive, and the distinguished group still has mass greater than $1/n$. Realize its three entries by a line node at that first coordinate and a pair there with second slopes $plus.minus 1$. Give each off-axis node mass $1/(2n)$ and leave the balance to the line node. All other nodes are on the line. The resulting cubic has mixed coefficient $-b/n$ in centered coordinates, recalculating $b$ at the new center. The axis coefficients of degree $d+1$ have opposite signs. Thus page 66 gives both real forms of $D_n$.
+
+== Unfolding control at either center
+The critical basis is $1,x,dots,x^d,y$. Directional sample derivatives together with constants span the reciprocal functions of the nodes divided by the same unit $S_w$. The $d$ line nodes span independent jets through $x^(d-1)$ by Vandermonde. Subtract the two off-axis reciprocals to get $y$ up to a unit. Their sum minus twice the reciprocal at the distinguished line node gives $y^2$ up to a unit, which supplies the missing $x^d$. Here $x y=0$ and $y^2$ is a nonzero constant multiple of $x^d$ in the critical algebra. Thus the span is full. Apply page 21. This finishes the proof of the optimal unfolding theorem. #h(1fr) □
+
+#pagebreak()
+#tag[80   /   A RATIONAL EXAMPLE]
+= Seven entries and two opposite signs
+Here is an explicit model for page 74. Use five line slopes obtained by dividing the integers
+$ -1000949449239, quad -586626929364, quad 500000000,  586626929364, quad 999043587998 $
+by $10^12$. At the third slope add the two entries with second coordinates $plus.minus 1$. The centers are the variances $1+u a_i$ with the corresponding multiplicities.
+
+#band[There is one simple zero of $C_5$ in each of
+$ 10^(-7)[-11640,-11638], quad 10^(-7)[9117,9119]. $
+The first gives $D_7^-$, the second $D_7^+$. The positive sample at each zero is given by the group formula on page 75 and the split on page 79.]
+
+== Exact interval verification
+For each rational interval compute $s_i=a_i/(1+u a_i)$ with positive denominator and multiply the series
+$ product_i (1+s_i z)^(1-gamma_i) $
+through degree $d+1$. The coefficients are $C_j (u)$. Check opposite signs of $C_d$ at the endpoints and a strict sign for $C_(d+1)$ throughout. The identity
+$ C'_d=(d+1) C_(d+1)-C_1 C_d $
+makes every zero simple with the same crossing orientation, hence unique in the interval. Bound the masses from page 75 on the whole interval. Subtract $1/n$ from the distinguished mass before checking positivity. Finally check the centered displacement and the sign of the axis coefficient after the required reflection.
+
+The script #text(font: "DejaVu Sans Mono", size: 9pt)[d_models.py] verifies both intervals directly, and can also construct further examples. Its search uses high-precision arithmetic to propose rational slopes and brackets. Its verifier recomputes the signs from these inputs alone, with outward-rounded integer interval operations. The search was successful for every size from seven through twenty-four. The general existence argument is independent of the search precision.
+
+== A distinction about the center
+Within a given model the central sample and critical covariance can change between the two signs. The normalized weights specify the sample after diagonal division. To obtain the original diagonal data multiply each such weight by $n$ and its center variance.
+
+#pagebreak()
+#tag[81   /   THE A SERIES]
+= The same method in one variable
+Let $A_m$ mean a residual critical point of order $m+1$ in a single state variable. For even $m$ the two signs are equivalent by reflection. For odd $m$ the sign of the first nonconstant term matters. Retain the convention about positive scaling and an additive parameter term.
+
+#band[*Pencil corollary.* For $m>=4$ a single rational pencil with $m$ variances realizes every real form of $A_m$ and its analytic unfoldings. This is the minimum number for unfolding control, even allowing larger linear diagonal models.]
+
+*Proof.* Use $m$ distinct slopes of multiplicity one. By page 28 choose a pencil with a critical point of multiplicity exactly $m+1$ at zero, possible since $m+1<=2m-3$. Prescribe any remaining critical directions away from zero. The profile has first nonzero term of degree $m+2$ and all masses are positive.
+
+Use page 75 with $d=m$. The coefficient $C_m (u)$ has a double zero. The nonzero slope derivative on page 79 gives nearby rational slopes with two simple real zeros, opposite leading signs and positive masses. Now all $m$ slopes are distinct and the Vandermonde matrix gives all jets through degree $m-1$, which suffice for the critical quotient. Apply the flow argument of page 21. The lower bound is the same parameter count as on page 74. #h(1fr) □
+
+== Small residual orders
+For $A_2$ three entries suffice. Take slopes $(-4/3,-1/3,5/3)$ and masses $(2/27,13/18,11/54)$. The first nonzero term is $-40 x^3/81$. For the positive $A_3$ use slopes $(-1,0,1)$ and masses $(1/6,2/3,1/6)$, giving $x^4/9$ first. Both span the required quotient. A two-entry pencil has at most one simple critical direction by page 29.
+
+The negative $A_3$ needs four entries. With three, a singular model must be a pencil. A triple critical direction would exhaust the numerator degree, so would be the only stationary direction. The profile tends to positive infinity at either positive-domain endpoint since the pole of the positive sample sum has order one and the geometric mean has smaller pole order. Thus this is a minimum. For sufficiency use the $A_4$ unfolding above and add a small negative quartic term with its two lower nonconstant parameters.

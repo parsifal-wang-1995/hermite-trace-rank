@@ -82,3 +82,9 @@ The [independent check](invariants/lab/check_four_heights.py) covers the symboli
 The [quartic lower bound](applications/statistics/indices.pdf#page=68) is computer-assisted. The [certificate](invariants/lab/quartic_obstruction.py) constructs the projection factors and checks 352 open cells. The 74 with five distinct real nodes are disjoint from the 100 with negative target. The singular parameter chart, reducible conics and repeated nodes are treated separately in the text. This proof uses SymPy rational polynomial arithmetic, not Lean. The equality case has a triple linear factor in the cubic.
 
 A five-sheet family and its negative have identical integral critical algebras and the same Hessian determinants. Their minimum variance counts differ. This obstruction concerns positive data in linear diagonal covariance models. It does not bound general covariance models.
+
+### Optimal unfolding size throughout the A and D series
+
+The [existence proof](applications/statistics/indices.pdf#page=74) combines the pencil inverse with a bound on the middle group mass from arcsine quadrature. A moment differential separates the middle group and moves it away from the mean. A double zero in a single derivative then yields two centers of opposite sign in a common rational model. The parameter lower bound applies to the entire unfolding problem. For higher types it gives no lower bound of that size on a single germ considered in isolation.
+
+The [model search](invariants/lab/d_models.py) uses mpmath for candidates. It verifies rational brackets using integer interval arithmetic with directed rounding, independently of the search recurrence. Both signs passed for each size 7 through 24. The seven-entry example is verified without numerical search. The [pencil corollary](applications/statistics/indices.pdf#page=81) treats the A series by the same coefficient equation.

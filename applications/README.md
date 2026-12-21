@@ -27,6 +27,8 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [Covariance realization and ambiguity, pp. 60–62](statistics/indices.pdf#page=60) | A single ten-variance model realizes all these classes. Even the full stationary height order can coincide. [Calculator](../invariants/lab/four_heights.py) and [independent checks](../invariants/lab/check_four_heights.py). |
 | [Minimum model sizes, pp. 63–67](statistics/indices.pdf#page=63) | Five entries suffice for all three four-value classes with moving centers. A single six-entry model includes both real forms of each of $D_4,D_5,D_6$. [Exact constructions](../invariants/lab/minimal_models.py). |
 | [The quartic obstruction, pp. 68–73](statistics/indices.pdf#page=68) | The sharp quartic inequality for five entries uses an [exact finite computation](../invariants/lab/quartic_obstruction.py). It distinguishes the two signs of a potential with identical critical action. |
+| [All higher D types, pp. 74–80](statistics/indices.pdf#page=74) | For each $m\ge6$ one rational model of $m$ entries realizes both real forms of $D_m$ with all unfoldings. The lower bound is sharp. [Generator and integer interval tests](../invariants/lab/d_models.py). |
+| [The A series, p. 81](statistics/indices.pdf#page=81) | A rational pencil with $m$ variances is optimal for unfolding control of $A_m$ for $m\ge4$. The smaller types have explicit exceptions. |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 
