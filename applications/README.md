@@ -8,6 +8,15 @@
 
 The score equations supply a finite algebra. The first variation of its evaluation action gives projected colengths. For a symmetric variance hyperplane collision these detect rectangles among sign directions. Folded Hamming distance then determines the inertia on each real side.
 
+### Choose a question
+
+* For **real recovery**, start with the [variance hyperplane](statistics/indices.pdf#page=3), compare the [four-height inverse](statistics/indices.pdf#page=50), then see why the ambiguity can [grow in products](statistics/indices.pdf#page=102).
+* For **covariance pencils**, first decide what can vary. The [global inverse](statistics/indices.pdf#page=28) moves both slopes and masses. The [local inverse](statistics/indices.pdf#page=110) holds slopes fixed. The latter recovers the nonreal contacts at the maximal real count.
+* For **model construction**, start with [one model for a bounded family](statistics/indices.pdf#page=17). The [almost-linear bound](statistics/indices.pdf#page=126) uses a quotient of the gradient ideal. The [quintic construction](statistics/indices.pdf#page=140) treats the stronger requirement of controlling all coefficients in fixed coordinates.
+* For **global enumeration**, the [adjugate calculation](statistics/indices.pdf#page=146) uses general symmetric matrices and a generic sample. Its local corrections only need two ranks at each matrix.
+
+### Results and proof sources
+
 | Question | Result |
 | --- | --- |
 | [Odd group size, pp. 3–5](statistics/indices.pdf#page=3) | Four-sheet sets through the symmetric branch suffice. An external mark is necessary. |
@@ -56,7 +65,23 @@ The underlying statistical arguments form three parts of a single story.
 2. [Moving the sample](../invariants/real-spectrum.pdf) uses simple branching to interpolate real counts. Comparing two evaluation orders distinguishes genuine branching from projection artifacts.
 3. [Variance hyperplanes](../invariants/variance-modes.pdf) give sharp bounds by root counting and inertia. The symmetric collision supplies the germ for the application above.
 
-### Try the inverse
+### Sharp initial sizes and examples
+
+For each bound in the table one rational three-dimensional model realizes all real analytic germs in two variables with isolated complex critical point through that Milnor number, including analytic unfoldings. The center and the positive sample may vary. The equivalence preserves the base and allows a parameter function and an extra positive square.
+
+| Milnor bound | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Minimum number of entries | 4 | 4 | 5 | 5 | 6 | 6 | 7 | 8 | 9 |
+
+The [ninth case](statistics/indices.pdf#page=96) covers the real modulus of every binary quartic with distinct complex projective roots. Run the following from the repository root to obtain the seven-entry and ten-entry models for the two signs of the D series, the recorded sample enclosures, and the center for $-(x^4-8x^2y^2+y^4)$.
+
+```sh
+python3 -B invariants/lab/d_models.py 7 10
+python3 -B invariants/lab/exceptional_centers.py --samples
+python3 -B invariants/lab/quartic_family.py four -4
+```
+
+### Try the pencil inverse
 
 Run from the repository root with the paper dependencies installed.
 

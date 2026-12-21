@@ -2,6 +2,14 @@
 
 **[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Exact examples](check_orders.py)
 
+The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. The paper then asks three further questions.
+
+* [When do two analytic families agree?](evaluation.pdf#page=30) Keep the order, centered heights and nonsingular quadratic data. A joint test on one good arc suffices under the identity of the critical-value polynomials over the whole base. The [trace formulation](evaluation.pdf#page=34) uses the differential of the Lyashko–Looijenga map.
+* [Which real indices are determined?](evaluation.pdf#page=44) The relative differential kernel gives admissible stationary heights. A determinant selects generating heights. The residue forms on the Smith blocks give the individual indices. [Separate observations can fail](../applications/statistics/indices.pdf#page=102) even with all the numerical heights.
+* [Which multiplicities survive passage to the special algebra?](#9-removing-the-versal-family) A generic deformation of its equations and the symmetric and exterior squares of a probe recover the four principal bifurcation multiplicities.
+
+## Theorem index
+
 | Result | What is observed | What it determines |
 | --- | --- | --- |
 | [A, p. 3](evaluation.pdf#page=3) | Integral restriction between equal-rank actions | Inclusion of split orders up to a permutation |
@@ -155,7 +163,7 @@ $$
 C(f)=2D,\qquad M(f)=\binom{\mu}{2}+\sum_{i<j}c_{ij}-3D.
 $$
 
-The [proof for the caustic](evaluation.pdf#page=54) uses a generic inverse branch and a bound on its Jacobian. It answers the inequality in [Vassiliev, p. 2](https://arxiv.org/pdf/1701.03909#page=2). The [Maxwell formula](evaluation.pdf#page=60) uses the classical multiplicities three and two of the critical-value discriminant. The additional step is to recover every pairwise height order from the critical positions.
+The [proof for the caustic](evaluation.pdf#page=54) uses a generic inverse branch and a bound on its Jacobian. It answers the inequality in [Vassiliev, p. 2](https://arxiv.org/pdf/1701.03909#page=2). Equality in $C(f)\le n\mu(1-\mu^{-1/n})$ holds exactly when the first nonzero homogeneous part has an isolated critical point. The [Maxwell formula](evaluation.pdf#page=60) uses the classical multiplicities three and two of the critical-value discriminant. The additional step is to recover every pairwise height order from the critical positions.
 
 For $\mu>1$ the [minimum Maxwell multiplicity](evaluation.pdf#page=63) is $\binom{\mu-1}{2}$. It is attained exactly at corank one or at corank two with nonzero cubic after splitting. [Exact checks](../invariants/lab/bifurcation.py) compute the two discriminants and Hessian norm from elimination and verify a second calculation in a different parameter.
 

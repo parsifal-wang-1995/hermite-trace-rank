@@ -1,6 +1,8 @@
-"""Build the main paper and the statistics chapter with Typst and check pagination."""
+"""Build both Typst manuscripts and verify their pagination and navigation."""
+from argparse import ArgumentParser
 import os
 from pathlib import Path
+import re
 
 import pymupdf
 import typst
@@ -11,6 +13,10 @@ GUIDES = {
     "foundation/evaluation": (2, 10, 18, 27, 30, 35, 40, 44, 54, 59, 63, 68, 73, 80, 84, 87),
     "applications/statistics/indices": (2, 17, 28, 41, 47, 63, 90, 102, 110, 121, 126, 140, 146),
 }
+PARTS = {
+    "foundation/evaluation": (1, 2, 18, 30, 40, 54, 73, 87),
+    "applications/statistics/indices": (1, 2, 17, 28, 41, 47, 63, 90, 102, 110, 126, 146),
+}
 
 
 # Both drafts carry this release date. Pin the metadata to make rebuilds
@@ -18,7 +24,7 @@ GUIDES = {
 RELEASE_EPOCH = 1797811200  # 2026-12-21 UTC
 
 
-def build(stem, pages):
+def build(stem, pages, check_only=False):
     src = ROOT / (stem + ".typ")
     data, warnings = typst.compile_with_warnings(
         str(src), timestamp=int(os.environ.get("SOURCE_DATE_EPOCH", RELEASE_EPOCH))
@@ -26,26 +32,44 @@ def build(stem, pages):
     if warnings:
         raise ValueError(warnings)
     with pymupdf.open(stream=data, filetype="pdf") as doc:
-        if len(doc) != pages or len(doc.get_toc()) < pages:
+        toc = doc.get_toc()
+        if len(doc) != pages or tuple(p for level, _, p in toc if level == 1) != PARTS[stem]:
             raise ValueError(f"Check pagination and bookmarks in {stem}")
-        guide = tuple(link["page"]+1 for link in doc[0].get_links() if "page" in link)
+        if [p for level, _, p in toc if level == 2] != list(range(1, pages+1)):
+            raise ValueError(f"Every page must have a level-two bookmark in {stem}")
+        guide = tuple(link["page"]+1 for link in doc[0].get_links()
+                      if link.get("page", -1) > 0)
         if guide != GUIDES[stem]:
             raise ValueError(f"Check reading guide destinations in {stem}: {guide}")
+        sections = src.read_text(encoding="utf-8").split("#pagebreak()")
+        if len(sections) != pages:
+            raise ValueError(f"Check manual page breaks in {stem}")
         for i, page in enumerate(doc, start=1):
-            if len(page.get_text()) < 1100 or not any(
-                level == 1 and number == i for level, _, number in doc.get_toc()
-            ):
+            if len(page.get_text()) < 1100:
                 raise ValueError(f"Check layout in {stem}, page {i}")
-        for page in doc:
+            targets = [link["page"]+1 for link in page.get_links() if "page" in link]
+            if 1 not in targets or not all(1 <= p <= pages for p in targets):
+                raise ValueError(f"Check internal links in {stem}, page {i}")
+            if i > 1:
+                references = re.findall(r"[Pp]ages? (\d+)(?:–(\d+))?", sections[i-1])
+                for start, end in references:
+                    if int(start) not in targets or end and not int(start) <= int(end) <= pages:
+                        raise ValueError(f"Check reference to {start} in {stem}, page {i}")
             for box in page.get_text("blocks"):
                 if box[0] < 40 or box[2] > 557:
                     raise ValueError(f"Check horizontal overflow in {stem}, page {page.number+1}")
     pdf = src.with_suffix(".pdf")
     if not pdf.exists() or data != pdf.read_bytes():
+        if check_only:
+            raise ValueError(f"Rebuild differs from {pdf}. Check the compiler and fonts.")
         pdf.write_bytes(data)
-    print(f"Built {stem}.pdf ({pages} pages)")
+    action = "Verified" if check_only else "Built"
+    print(f"{action} {stem}.pdf ({pages} pages)")
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="compare bytes without writing")
+    args = parser.parse_args()
     for name, count in PAPERS.items():
-        build(name, count)
+        build(name, count, check_only=args.check)

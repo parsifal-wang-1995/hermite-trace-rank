@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import os
+import posixpath
 import re
 import shutil
 import subprocess
@@ -125,6 +126,11 @@ def build(papers):
 
 def verify_sources(papers):
     for file in (
+        "../README.md",
+        "../foundation/README.md",
+        "../applications/README.md",
+        "../RESEARCH-LOG.md",
+        "../BACKGROUND.md",
         "README.md",
         "RESEARCH.md",
         "AUDIT.md",
@@ -418,6 +424,19 @@ def write_zip(path, root, entries):
     with zipfile.ZipFile(path) as archive:
         assert archive.testzip() is None
         assert len(archive.infolist()) == len(entries)
+        paths = set(archive.namelist())
+        for name in paths:
+            if not name.endswith(".md"):
+                continue
+            for url in MDLINK.findall(archive.read(name).decode("utf-8")):
+                if "://" in url or url.startswith("#"):
+                    continue
+                target = posixpath.normpath(
+                    posixpath.join(posixpath.dirname(name), url.partition("#")[0])
+                )
+                assert target in paths or any(p.startswith(target+"/") for p in paths), (
+                    path, name, target
+                )
         print(f"Verified {path.name}, {len(entries)} files.")
 
 
@@ -460,6 +479,8 @@ def bundle(papers, groups, out):
         for rel in ("foundation/evaluation.pdf", "applications/statistics/indices.pdf")
     }
     readme = """# Three-site recovery
+
+[Foundation](foundation/evaluation.pdf) · [Statistics chapter](applications/statistics/indices.pdf)
 
 [Guide and central papers](Three-site-recovery.pdf) · [Proof map](lean/README.md) · [Kernel checks](checks/lean.txt) · [Standalone checks](checks/standalone.txt)
 
@@ -529,12 +550,35 @@ The proof map specifies the boundary of the formalization. The midpoint price fo
     for p in papers:
         for path in [p.pdf, p.source]:
             others[path.name] = path
+    # Earlier proofs linked from the applications guide but outside the volume.
+    for stem in ("morse-recovery", "real-spectrum", "variance-modes", "orthant-degree"):
+        for ext in ("tex", "pdf"):
+            path = HERE / f"{stem}.{ext}"
+            others[path.name] = path
+    # Include both active manuscripts with their own build and check commands.
+    # Keep the stable archive paths so the reading guides work after extraction.
+    sources = {}
+    for mask in (
+        "foundation/*.py", "foundation/*.typ", "foundation/README.md",
+        "applications/statistics/*.typ", "applications/README.md",
+        "paper-requirements.txt", "build_papers.py", "verify_papers.py",
+        "RESEARCH-LOG.md", "BACKGROUND.md", "check.py", "expected-output.txt",
+        "hermite-trace-rank.tex", "hermite-trace-rank.pdf", "requirements.txt",
+        "degrees-before-solving/*.md", "degrees-before-solving/*.py",
+        "degrees-before-solving/*.tex", "degrees-before-solving/*.pdf",
+        "degrees-before-solving/*.txt",
+    ):
+        for path in HERE.parent.glob(mask):
+            sources[path.relative_to(HERE.parent).as_posix()] = path
+    home = (HERE.parent / "README.md").read_text(encoding="utf-8")
     full = out / "Three-site-research.zip"
     write_zip(
         full,
         "three-site-research",
         {
-            "README.md": readme.replace(
+            "README.md": home + "\n\n" + readme.replace(
+                "# Three-site recovery", "## Archived volumes and standalone proofs"
+            ).replace(
                 "(lean/README.md)", "(invariants/lean/README.md)"
             )
             .replace("(checks/", "(invariants/checks/")
@@ -546,6 +590,7 @@ The proof map specifies the boundary of the formalization. The midpoint price fo
             "Collected-studies.pdf": complete,
             **generated,
             **current,
+            **sources,
             **{
                 "invariants/" + key: path for key, path in {**project, **others}.items()
             },

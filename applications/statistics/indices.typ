@@ -4,7 +4,7 @@
 #set page(paper: "a4", margin: (x: 22mm, top: 23mm, bottom: 22mm),
  header: [#text(font: "Libertinus Serif", size: 9pt, fill: teal)[FINITE FIBERS   /   ARITHMETIC TENSOR GEOMETRY #h(1fr) RESEARCH DRAFT]],
  footer: context [#line(length: 100%, stroke: 0.45pt + rgb("#c7d9d6"))
- #text(font: "Libertinus Serif", size: 9pt)[21 December 2026 #h(1fr) Evaluation and recovery   /   #counter(page).display()]])
+ #text(font: "Libertinus Serif", size: 9pt)[21 December 2026 #h(1fr) #link(<contents>)[Contents]    /    Evaluation and recovery   /   #counter(page).display()]])
 #set text(font: "Libertinus Serif", size: 11.6pt, fill: ink)
 #set par(leading: 0.64em, justify: true)
 #show heading: set text(font: "Libertinus Serif", fill: teal)
@@ -14,7 +14,7 @@
 #let band(body) = block(width: 100%, fill: rgb("#eaf5f2"), inset: 11pt, radius: 3pt, body)
 #let tag(body) = text(font: "Libertinus Serif", size: 10pt, weight: "bold", fill: teal, body)
 #tag[01   /   MAIN QUESTION]
-= Critical points of linear covariance models
+= Critical points of linear covariance models <contents>
 When real critical points meet, how much of their Morse theory can we read from the lattice of functions on the solutions? We study a variance hyperplane with $p$ equal sample entries on one side and $q$ on the other. The sample sum on the second side crosses a critical value. We ask for the indices of the individual solutions, with their labels retained but their coordinates hidden.
 
 #band[*Recovery theorem.* At the symmetric collision on page 3, let $q>=1$ and $p>=4$. Specify the real side. The following three-site observations determine which sheets are real, their Morse indices and every restricted Smith list.
@@ -46,7 +46,22 @@ For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale 
 The common input is the evaluation action in *Evaluation actions on finite fibers*. For the fixed pencil the last inverse recovers its full restriction table from real height gaps at the maximal real count, with a mean position in one parity.
 
 #pagebreak()
-#tag[02   /   THE GENERAL COMPARISON]
+#set heading(offset: 1)
+// A nonbreaking space keeps references to the companion outside this rule.
+// The title page has one level-two entry. Each subsequent page has one too.
+#show regex("[Pp]ages? [0-9]+(–[0-9]+)?"): it => context {
+ let n = int(it.text.split(" ").last().split("–").first())
+ let dest = query(heading.where(level: 2)).at(n - 1).location()
+ link(dest, it)
+}
+#show heading.where(level: 2): set text(size: 21pt, fill: ink)
+#show heading.where(level: 3): set text(size: 14pt, fill: teal)
+#let part(title, running) = {
+ show heading.where(level: 1): it => tag(running)
+ heading(level: 1, title)
+}
+
+#part[I   /   Evaluation and real recovery][02   /   THE GENERAL COMPARISON]
 = The lattice behind an action <readings>
 Let $O$ be a discrete valuation ring with uniformizer $tau$, $v(tau)=1$, and fraction field $K$. Split a finite generically étale algebra over $K$ and label its sheets by $E$. Choose an order in $O^E$ of full rank. Evaluate generators as the rows of $V$ and denote its columns by $v_i$. For $S subset.eq E$ let $M_S$ be the projected row module. Then
 $ delta(S) = "length"_O (O^S slash M_S) = min_(abs(I)=abs(S)) v(det V_(I,S)). $
@@ -235,7 +250,7 @@ Write $Y_s$ for the action after lowering each sheet's valuation by half its Hes
 
 #band[*Centered list.* For $0<=j<=D$, take $j-D/2$ with multiplicity $binom(D,j)$, then add $B$ further zeros. This is the entire centered Smith list for either parity.]
 
-In the odd case this follows immediately by the common shift in the binomial list. Suppose $p=2k$. For $x>=0$, page 20 of the foundation paper asks for the multibranch Hilbert function with branch precisions
+In the odd case this follows immediately by the common shift in the binomial list. Suppose $p=2k$. For $x>=0$, page~20 of the foundation paper asks for the multibranch Hilbert function with branch precisions
 $ l_U=ceil(k-1/2-x), quad l_B=ceil(k-2x). $
 Negative precisions are zero. We have $l_U>=l_B$ after truncation and $l_U<=k$. This follows by comparing the arguments when $x>=1/2$, and checking the ceilings below $1/2$.
 
@@ -244,7 +259,7 @@ In the chart with last sign positive, the balanced directions are the $k$-subset
 
 Let $P$ be the degree at most $k-1$ space on the full sign cube. Its orthogonal complement for ordinary summation is $chi P$ where $chi$ is the product of all signs. This follows by complementing character supports. A vector in $P$ supported only on the balanced layer is orthogonal to $chi P$, whose projection there is onto. It must vanish. Thus restriction to the unramified directions is injective on $P$.
 
-At every radial degree below $l_U$, unramified outputs already give the full rank of that degree. The Hilbert function at these precisions is therefore exactly the one with $l_U$ on every line. The counting identity on page 20 gives the same strictly negative orders as in the unramified binomial calculation. Self-duality supplies the positives. The remaining $B$ entries are zero. #h(1fr) □
+At every radial degree below $l_U$, unramified outputs already give the full rank of that degree. The Hilbert function at these precisions is therefore exactly the one with $l_U$ on every line. The counting identity on page~20 gives the same strictly negative orders as in the unramified binomial calculation. Self-duality supplies the positives. The remaining $B$ entries are zero. #h(1fr) □
 
 #pagebreak()
 #tag[13   /   FROM VARIATION TO INERTIA]
@@ -322,7 +337,7 @@ Run #raw("anchored_indices.py") and #raw("centered_collision.py") in #raw("invar
 ]
 
 #pagebreak()
-#tag[17   /   LOCAL REALIZATION]
+#part[II   /   Realization by positive samples][17   /   LOCAL REALIZATION]
 = How general are critical collisions? <realization>
 The hyperplane model has strong symmetries. To decide how far to generalize its inverse, we need to know which critical point configurations are possible in a linear covariance model. Here we allow more diagonal entries, keeping the dimension of the model fixed.
 
@@ -465,7 +480,7 @@ One could try to distinguish the two chambers by selecting more elaborate evalua
 
 #band[*Obstruction.* No such procedure terminating on every allowed real $c$ can recover the absolute alternating count on page 23. This remains true with any fixed countable collection of such observations supplied first.]
 
-*Proof.* For each nonzero formal Laurent series with coefficients rational in $c$, the leading coefficient has only finitely many zeros and poles. Exclude these, and also the poles of all higher coefficients, a countable set. Then the order is constant. Apply this to all minors of a query. Identically zero series remain zero. The formulas on pages 6–7 of the foundation paper determine the entire answer from these valuations.
+*Proof.* For each nonzero formal Laurent series with coefficients rational in $c$, the leading coefficient has only finitely many zeros and poles. Exclude these, and also the poles of all higher coefficients, a countable set. Then the order is constant. Apply this to all minors of a query. Identically zero series remain zero. The formulas on pages~6–7 of the foundation paper determine the entire answer from these valuations.
 
 Follow the path of generic answers. Each stage discards at most countably many real numbers. If the procedure never halts on that path, every input outside their countable union follows it forever, a contradiction. At termination both open parameter intervals still contain inputs with that transcript. Their correct answers differ. #h(1fr) □
 
@@ -531,7 +546,7 @@ Consequently the derivative of $(1-1/n)log D-log C$ is a constant divided by $D 
 The script #raw("optimal_jets.py") checks exact moment systems, including a sparse cubic calculation in 32 variables. The one-variable Chebyshev identity is also checked by #raw("pencil_inverse.py").
 
 #pagebreak()
-#tag[28   /   A GLOBAL INVERSE IN DIMENSION TWO]
+#part[III   /   Pencils with moving slopes][28   /   A GLOBAL INVERSE IN DIMENSION TWO]
 = Prescribing the whole critical fiber <moving>
 In a two-dimensional covariance model one can go beyond a local realization. Here the pencil and sample are both allowed to vary. We specify the normalizations carefully because uniqueness depends on them.
 
@@ -753,7 +768,7 @@ Between two ordered critical tuples, integration on the segment gives an average
 The script #raw("pencil_solver.py") implements both inverses by continuation and damped Newton iteration. It checks the output from the original positive masses, independently of the equations used during continuation. For four equal groups and height gaps $(0.1,0.1,0.2,0.2)$ it gives slopes approximately $(-1,-0.806895,0.772924,1)$ and masses $(0.009906,0.431856,0.551341,0.006897)$. All three minima have equal height. This rounded example illustrates the theorem. Numerical residuals provide no interval certificate.
 
 #pagebreak()
-#tag[41   /   APPENDIX TO THE REALIZATION THEOREM]
+#part[IV   /   Positive designs and quartic jets][41   /   APPENDIX TO THE REALIZATION THEOREM]
 = An asymptotically sharp bound <designs>
 Let $N_k (d)$ be the smallest number of diagonal entries for the open jet property of page 18, with rational directions and positive rational baseline weights. The explicit grid on page 19 is much larger than the dimension lower bound.
 
@@ -862,7 +877,7 @@ All limiting masses are positive. First choose $epsilon$ small and then $h$ smal
 The script #raw("quartic_design.py") checks the polynomial inequalities and solves exact rational systems in dimensions two through eight. The limiting proof allows the scale separation to depend on dimension.
 
 #pagebreak()
-#tag[47   /   MATCHING THE CRITICAL VALUES]
+#part[V   /   The real inverse for four critical heights][47   /   MATCHING THE CRITICAL VALUES]
 = Identical critical values in two chambers <ambiguity>
 Can the actual critical values supply the real information missing on page 23? Keep the same ten variances and the same normalization of the samples. Put
 $ c_- = 9/14, quad c_+ = 9/7, quad b=-81/686, quad
@@ -912,10 +927,10 @@ Let $O=RR\{t\}$ denote convergent series, and use the common height labels. With
 $ L_c= "span"_O {bold(1), t X,t Y,t^2 Y^2}. $
 Indeed its generators differ from the lifted functions by terms absorbed in $t^2 O^4$, as seen on page 23. Modulo $t^2$ the linear terms fill the hyperplane orthogonal to $(-2(1-c),-2c,1,1)$. The two hyperplanes are different. Their sum fills the full first-order space. Hence
 #band[$ delta(L_-)=delta(L_+)=4, quad delta(L_-+L_+)=3. $
-The distance on page 32 of the foundation paper is two. One joint reading distinguishes the orders even though every separate restriction agrees.]
+The distance on page~32 of the foundation paper is two. One joint reading distinguishes the orders even though every separate restriction agrees.]
 
 == A second failure of separate comparisons
-Use the moment differential on page 34 of the foundation paper, with centered heights $h_i$. Write $z_i=h_i/t^3$ and label its four columns by the powers $j=0,1,2,3$ of $h$. For a nonempty column set $J$ the projected colength of either trace lattice is
+Use the moment differential on page~34 of the foundation paper, with centered heights $h_i$. Write $z_i=h_i/t^3$ and label its four columns by the powers $j=0,1,2,3$ of $h$. For a nonempty column set $J$ the projected colength of either trace lattice is
 $ 3 sum_(j in J) j + cases(1 & quad J={1}, 0 & quad abs(J)=1 " otherwise", 1 & quad abs(J)=2, 3 & quad abs(J)=3, 5 & quad abs(J)=4.) $
 
 Here is a direct check. Remove $t^(3j)$ from column $j$. At zero the $z_i$ equal $(alpha,beta,gamma,gamma)$ obtained by subtracting the mean from $epsilon(0,-1/6,b,b)$. The first row is $U_j=alpha^j+beta^j+2gamma^j$ at zero. Only $U_1$ vanishes. The second row divided by $t$ gives $V_j=beta^j+2c gamma^j$. Substitution gives $V_1 != 0$ and $U_i V_j-U_j V_i != 0$ for every $i<j$ and both $c$. The third row has order at least two since the last two limiting heights coincide. The first, second and fourth rows attain order three on every triple, since every three powers give an invertible evaluation matrix on $alpha,beta,gamma$ by substitution.
@@ -923,7 +938,7 @@ Here is a direct check. Remove $t^(3j)$ from column $j$. At zero the $z_i$ equal
 The full Vandermonde adds one order after column scaling. Before scaling its order is $19$. Thus each trace lattice has colength $23$ and their sum has colength $22$. The exact script #text(font: "DejaVu Sans Mono", size: 9pt)[marked_critical.py] checks the minors and the sample lift through degree eleven.
 
 == Choosing a scale
-At the midpoint put $r=exp(-2s)$. The ordinary orders and their sum have colengths depending only on subset size. The sum has Smith list $(0,1,1,1)$. Thus the distance on page 35 of the foundation paper equals $4(sqrt(1+3r)-1-r)$ by the uniform optimizer. It reaches $1/3$ at $r=5/12$ by differentiation. A threshold of $1/6$ distinguishes this pair from equality if each of the three readings has absolute error below $1/24$.
+At the midpoint put $r=exp(-2s)$. The ordinary orders and their sum have colengths depending only on subset size. The sum has Smith list $(0,1,1,1)$. Thus the distance on page~35 of the foundation paper equals $4(sqrt(1+3r)-1-r)$ by the uniform optimizer. It reaches $1/3$ at $r=5/12$ by differentiation. A threshold of $1/6$ distinguishes this pair from equality if each of the three readings has absolute error below $1/24$.
 
 #pagebreak()
 #tag[50   /   THE FOUR-VALUE INVERSE]
@@ -953,7 +968,7 @@ $ (x^3+y^3)/3 quad "or" quad x^3/3-x y^2, $
 according to whether it has one or three real roots. Indeed a projective map matching the triples compatibly with conjugation is real, and real scalars have cube roots. One may remove all higher central terms by the flow argument of page 20. Explicitly, if they form $R$, then $R in (x,y)^2(nabla D)$ since the quadratics generate all cubics. Also $nabla R$ is a matrix vanishing at zero times $nabla D$. The segment $D+s R$ therefore admits a trivializing vector field vanishing to second order.
 
 == Keeping the parameters
-A basis of the central critical algebra is $1,x,y,Q$, with $Q=x y$ in the first normal form and $Q=x^2+y^2$ in the second. Apply the finite-generation and flow argument on page 33 of the foundation paper. Every family is equivalent over the base to
+A basis of the central critical algebra is $1,x,y,Q$, with $Q=x y$ in the first normal form and $Q=x^2+y^2$ in the second. Apply the finite-generation and flow argument on page~33 of the foundation paper. Every family is equivalent over the base to
 $ D+a(t)Q+b(t)x+c(t)y+d(t), $
 with $a,b,c$ zero at the origin. On complexification both cases have coordinates in which the cubic part is $(X^3+Y^3)/3$ and the quadratic part a multiple of $X Y$. In the second case use constant multiples of $x plus.minus i y$.
 
@@ -1069,7 +1084,7 @@ The Hessian cannot have rank zero. The Taylor expansion would then be a homogene
 $ lambda y^2/2 + a x^2 y+b x y^2+c y^3. $
 Here $a != 0$, since otherwise the line would be critical. On the line the $y$-partial is $a x^2$. It cannot vanish at a second point. This proves that the entire group meets at $p$.
 
-A proper collision is therefore of size two or three and has Hessian corank one. Remove the nonsingular square and use the univariate normal form with derivative monic up to sign, of degree equal to the local length, with the next-to-leading coefficient zero. This follows by rescaling the leading univariate term by an analytic root of a unit and applying the flow argument on page 33 of the foundation paper to the classes $1,x,dots,x^(m-1)$ at length $m$. On a real split fiber the critical points in a triple alternate in index, with the extremum in the middle. The two outer points are the two saddles.
+A proper collision is therefore of size two or three and has Hessian corank one. Remove the nonsingular square and use the univariate normal form with derivative monic up to sign, of degree equal to the local length, with the next-to-leading coefficient zero. This follows by rescaling the leading univariate term by an analytic root of a unit and applying the flow argument on page~33 of the foundation paper to the classes $1,x,dots,x^(m-1)$ at length $m$. On a real split fiber the critical points in a triple alternate in index, with the extremum in the middle. The two outer points are the two saddles.
 
 #pagebreak()
 #tag[58   /   PROOF OF DESCENT]
@@ -1095,7 +1110,7 @@ Two solutions of the same class are analytically equivalent over any common base
 $ delta(S)=b_m d+sum_(i<j, i comma j in S) c_(i j). $
 The Hessian order at $i$ is $2d+sum_(j!=i)c_(i j)$. Thus every ordinary and centered restriction reading follows from the descent rule.]
 
-*Proof.* In scaled coordinates split the limiting groups into local factors. The local orders of the colliding factors are univariate, so the Vandermonde formula gives the sum of extra contacts, and differentiation gives the incident sum at a point. Undoing the scaling multiplies the four evaluation rows of the basis on page 51 by powers with exponents $0,d,d,2d$. It adds $4d$ to the full colength and $2d$ to each Hessian determinant order. Pairs use the order of the coordinate difference. Triples follow by deleting the complementary point and subtracting its Hessian order, by the conductor formula on page 19 of the foundation paper. #h(1fr) □
+*Proof.* In scaled coordinates split the limiting groups into local factors. The local orders of the colliding factors are univariate, so the Vandermonde formula gives the sum of extra contacts, and differentiation gives the incident sum at a point. Undoing the scaling multiplies the four evaluation rows of the basis on page 51 by powers with exponents $0,d,d,2d$. It adds $4d$ to the full colength and $2d$ to each Hessian determinant order. Pairs use the order of the coordinate difference. Triples follow by deleting the complementary point and subtracting its Hessian order, by the conductor formula on page~19 of the foundation paper. #h(1fr) □
 
 For distinct germs, after a common splitting the number of different scalar tables is one plus the number of outer gap orders strictly greater than $r$. Indeed an extra contact at an end occurs exactly when that end is an extremum and its gap has higher order. If only one end has higher order, only that choice is detected. If both do, the two groups are disjoint and the three possibilities separate.
 
@@ -1130,7 +1145,7 @@ Their absolute alternating counts are two, two and zero. Thus even the entire al
 
 *Proof.* After scaling, the limiting points are all distinct. Page 53 gives three nonparallel configurations whose relations $rho$ are different even up to scaling. In each case write $H=rho^⊥$. The original order is exactly $O bold(1)+t H+t^2 O^4$ as on page 23, using $H$ over the residue field. It is therefore the same order as the one obtained by keeping the directions fixed. The stationary order is intrinsic, so compute it on these four straight lines.
 
-Take Taylor terms in total degree in the two state variables and $t$. On inserting the four fixed directions multiplied by $t$, each homogeneous term gives a polynomial on the directions stationary at all four, of degree at most that total degree. Up through degree two such a polynomial is constant, since its affine derivatives vanish at four points spanning the plane. In degree three the only possibilities modulo constants are multiples of the cubic on page 52. Conversely that cubic lifts by homogenization. All orders at least four are available by the bound on page 43 of the foundation paper, since the ordinary conductors are two and the largest Jacobian Smith exponent is one. This proves the claim. #h(1fr) □
+Take Taylor terms in total degree in the two state variables and $t$. On inserting the four fixed directions multiplied by $t$, each homogeneous term gives a polynomial on the directions stationary at all four, of degree at most that total degree. Up through degree two such a polynomial is constant, since its affine derivatives vanish at four points spanning the plane. In degree three the only possibilities modulo constants are multiples of the cubic on page 52. Conversely that cubic lifts by homogenization. All orders at least four are available by the bound on page~43 of the foundation paper, since the ordinary conductors are two and the largest Jacobian Smith exponent is one. This proves the claim. #h(1fr) □
 
 The three pairwise distances are equal at every placement and scale, since any two distinct hyperplanes span the entire first-order space. The midpoint formula and the noise tolerance on page 49 apply to every pair.
 
@@ -1159,7 +1174,7 @@ The script #text(font: "DejaVu Sans Mono", size: 9pt)[four_heights.py] evaluates
 For a separate test the script constructs $204$ rational families from the slopes of the three other critical points seen from a fourth. It computes the gradient, Jacobian and the entire colength table from coordinates. These checks use no numerical tolerance. The existence and classification for general analytic germs use the proofs on pages 51–59.
 
 #pagebreak()
-#tag[63   /   MINIMUM MODEL SIZE]
+#part[VI   /   Sharp model sizes and simple types][63   /   MINIMUM MODEL SIZE]
 = How many variances does a singularity need? <sizes>
 Ten entries on page 22 control the entire cubic jet. The inverse problem of page 50 only needs control up to analytic changes of coordinates. That distinction changes the minimum. We allow linear spaces of diagonal covariance matrices, strictly positive samples and an interior critical point. Count the number $n$ of diagonal entries. Remove nonsingular squares and allow positive rescaling and an additive parameter function, as on page 17.
 
@@ -1681,7 +1696,7 @@ In the double-root case, if the fifth coefficient also vanishes, the transformed
 The two $D_6$ forms supply both lower $D$ types with both signs by the deformation on page 74. The two $E_6$ forms occur separately. All arguments preserve the base and the nonsingular quadratic data. The lower bound is page 74 applied to any one of the length-six cases. This proves the uniform theorem. #h(1fr) □
 
 #pagebreak()
-#tag[90   /   A SHARP UNIFORM COUNT]
+#part[VII   /   Uniform models through Milnor number nine][90   /   A SHARP UNIFORM COUNT]
 = One model for every germ up to a bound <uniform>
 Fix $M>=1$. Let $N(M)$ be the least number of diagonal entries in one rational three-dimensional linear covariance model that realizes *all* two-variable real analytic germs of complex Milnor number at most $M$ with all their analytic unfoldings. We require a single isolated central critical point locally. As on page 82 use strictly positive data, allow the center to vary, and keep both original state variables with their quadratic signs. The statistical model adds one positive scale square.
 
@@ -1914,9 +1929,9 @@ The lower $A,D,E$ types are included by the deformations on page 95. Pages 96–
 Choose the chart and parameter on page 97. The command #raw("python3 -B invariants/lab/quartic_family.py four -4") selects the quartic $-(x^4-8 x^2 y^2+y^4)$. The program first verifies the path and then isolates the required center by rational bisection. At each comparison the sign is known before squaring. It prints the bracket and outward intervals for the nine center variances and the corresponding original sample entries.
 
 #pagebreak()
-#tag[102   /   UNBOUNDED AMBIGUITY]
+#part[VIII   /   Ambiguity of the separate scalar tables][102   /   UNBOUNDED AMBIGUITY]
 = What all separate readings can miss <product>
-The one-model theorem at nine lets us return to the inverse problem of the opening pages. Fix the exact critical values, including their labels. Keep the ordinary and centered scalar hierarchies and all the analogous hierarchies of stationary values of any jet order, as defined on page 41 of the foundation paper. Can we at least count the local minima?
+The one-model theorem at nine lets us return to the inverse problem of the opening pages. Fix the exact critical values, including their labels. Keep the ordinary and centered scalar hierarchies and all the analogous hierarchies of stationary values of any jet order, as defined on page~41 of the foundation paper. Can we at least count the local minima?
 
 #band[*Product theorem.* For each $r>=1$, one fixed rational model of $9r$ diagonal entries has positive analytic sample paths with $9^r$ simple real critical points near their respective centers. The following data can be made identical along all these paths.
 + The entire list of labelled analytic critical heights, pairwise distinct for small positive parameter.
@@ -2058,7 +2073,7 @@ $ (1+6z+2z^2)^j(2+5z+2z^2)^(r-j). $
 Evaluation at zero and minus one proves the product theorem. #h(1fr) □
 
 #pagebreak()
-#tag[110   /   A FIXED COVARIANCE PENCIL]
+#part[IX   /   Fixed pencils and sample restrictions][110   /   A FIXED COVARIANCE PENCIL]
 = How many critical points can stay real? <fixed>
 In the two global inverses on pages 28–37 the slopes move. Now fix all $m$ distinct slopes and their multiplicities. Vary only the positive group masses of sum one. Suppose the central profile has a critical point of multiplicity $mu>=2$ in the feasible interval. Work locally there with coordinate $x=v-v_0$. In particular $mu<=2m-3$. Put
 $ r=min(mu,m-1), quad nu=mu-r, quad
@@ -2259,7 +2274,7 @@ Their difference gives the claim. #h(1fr) □
 #pagebreak()
 #tag[121   /   BIFURCATIONS IN SAMPLE SPACE]
 = The four multiplicities at fixed slopes <bifurcations>
-Keep the pencil fixed as on page 110. Complexify the sample germ at the positive center. Consider the four reduced loci from pages 54, 60 and 62 of the foundation paper for the local critical points alone. They record degeneracy, equal values of two Morse points, one value midway between two others, and equality of two disjoint pair sums. The last three loci are closed from the simple locus. Write $C,M,U,W$ for their ordinary complex multiplicities.
+Keep the pencil fixed as on page 110. Complexify the sample germ at the positive center. Consider the four reduced loci from pages~54, 60 and 62 of the foundation paper for the local critical points alone. They record degeneracy, equal values of two Morse points, one value midway between two others, and equality of two disjoint pair sums. The last three loci are closed from the simple locus. Write $C,M,U,W$ for their ordinary complex multiplicities.
 
 #band[*Fixed pencil multiplicities.* At every local collision of multiplicity $mu>=2$, the normalized sample space has the four versal multiplicities of $A_mu$. Explicitly
 $ C=mu-1, quad M=binom(mu-1,2), quad
@@ -2283,25 +2298,25 @@ In the coordinates on page 18 consider any diagonal model with an isolated compl
 
 *Proof.* Before normalization the profile derivatives in the sample coordinates are proportional to
 $ 1/((1+v_i dot x) S_w (x)). $
-The common factor $1/S_w$ is a unit. The geometric series of the remaining functions span all jets through degree $q-1$ by the evaluation rank. The scaling variation is constant, so normalization and adjoining one give the same space. These jets therefore span every algebra quotient of the critical algebra of length at most $q$. Apply the small quotient criterion on pages 85–86 of the foundation paper. The omitted scale square changes none of the loci. #h(1fr) □
+The common factor $1/S_w$ is a unit. The geometric series of the remaining functions span all jets through degree $q-1$ by the evaluation rank. The scaling variation is constant, so normalization and adjoining one give the same space. These jets therefore span every algebra quotient of the critical algebra of length at most $q$. Apply the small quotient criterion on pages~85–86 of the foundation paper. The omitted scale square changes none of the loci. #h(1fr) □
 
 == Specialization to one shape variable
 For the fixed pencil, page 111 supplies all jets through degree $m-1$. Thus $m>=8$ suffices. If $mu<=m$ the family is already versal up to constants because the univariate critical quotient has basis through degree $mu-1$. This leaves $4<=m<=7$ and
 $ m<mu<=2m-3. $
 Consequently $5<=mu<=11$ and the sample directions independently control at least the first $r=floor((mu+2)/2)$ nonconstant jets.
 
-The actual multiplicities for this list come from the same four measurements on page 73 of the foundation paper as in a versal family. We verify that restriction adds no repetition of the defining divisors, then check their orders on a generic sample line.
+The actual multiplicities for this list come from the same four measurements on page~73 of the foundation paper as in a versal family. We verify that restriction adds no repetition of the defining divisors, then check their orders on a generic sample line.
 
 #pagebreak()
 #tag[123   /   WEIGHTED INITIAL EQUATIONS]
 = Reducing the small cases to seven lines
 Work over $CC$ and change the central state coordinate so the function is $X^(mu+1)/(mu+1)$ up to a constant. Take the versal family
 $ F=X^(mu+1)/(mu+1)+sum_(j=1)^(mu-1) u_j X^j. $
-Use weight one on $X$ and $mu+1-j$ on $u_j$. The map from the actual sample family to this unfolding exists by the flow on page 33 of the foundation paper. Its first $r$ coefficients are submersive by page 111 and reduction in the central algebra. Use these as coordinates on a transverse sample slice. The remaining coefficients vanish at the origin, so their substituted weights are strictly higher than their assigned weights.
+Use weight one on $X$ and $mu+1-j$ on $u_j$. The map from the actual sample family to this unfolding exists by the flow on page~33 of the foundation paper. Its first $r$ coefficients are submersive by page 111 and reduction in the central algebra. Use these as coordinates on a transverse sample slice. The remaining coefficients vanish at the origin, so their substituted weights are strictly higher than their assigned weights.
 
 The four reduced versal equations can be taken as weighted homogeneous polynomials. The caustic equation is the discriminant of $F'$. For the Maxwell equation multiply
 $ (F(X_i)-F(X_j))/(X_i-X_j)^3 $
-over unordered pairs of critical points. Each quotient is polynomial in the labelled roots by integrating the monic derivative between them. The product is symmetric and its square is the value discriminant divided by the cube of the caustic equation. For the other two products use page 62 of the foundation paper. Thus the weights of the four equations are
+over unordered pairs of critical points. Each quotient is polynomial in the labelled roots by integrating the monic derivative between them. The product is symmetric and its square is the value discriminant divided by the cube of the caustic equation. For the other two products use page~62 of the foundation paper. Thus the weights of the four equations are
 $ mu(mu-1), quad mu(mu-1)(mu-2)/2, quad
 3(mu+1)binom(mu,3), quad 3(mu+1)binom(mu,4). $
 
@@ -2317,7 +2332,7 @@ Keep $u_1,dots,u_r$ and let $Q$ be monic with roots all sums of two critical val
 where $U,W$ here denote the mixed and pure equations.]
 Overlapping pairs account for $mu-2$ copies of the ordinary discriminant. Two doubled labels contribute one, and comparisons of a double and a pair sharing that label contribute two more.
 
-Vary $u_1$ for odd $mu$, $u_2$ for even $mu$. Fix the remaining coordinates to the entries in their own positions in $(2,3,5,7,11,13)$, truncated to length $r$. Write $w$ for the weight of the varied coordinate. Its axis has a simple configuration away from zero with all pair sums distinct. Indeed the heights up to scaling are either the $mu$-th roots of unity or zero together with the $(mu-1)$-st roots. In both cases the group has odd order. Use the chord argument on page 69 of the foundation paper. An equality $0+z_i=z_j+z_k$ among distinct unit roots would also require a primitive sixth root as a ratio.
+Vary $u_1$ for odd $mu$, $u_2$ for even $mu$. Fix the remaining coordinates to the entries in their own positions in $(2,3,5,7,11,13)$, truncated to length $r$. Write $w$ for the weight of the varied coordinate. Its axis has a simple configuration away from zero with all pair sums distinct. Indeed the heights up to scaling are either the $mu$-th roots of unity or zero together with the $(mu-1)$-st roots. In both cases the group has odd order. Use the chord argument on page~69 of the foundation paper. An equality $0+z_i=z_j+z_k$ among distinct unit roots would also require a primitive sixth root as a ratio.
 
 Thus every weighted equation has its entire degree in the varying coordinate, with constant leading coefficient. For $R=binom(mu+1,2)$ the discriminant degree is $R(R-1)(mu+1)/w$. The maximum possible number of distinct zeros is the sum of the four weights on page 123 divided by $w$.
 
@@ -2333,7 +2348,7 @@ All seven attain the maximum already modulo 10009. This gives squarefreeness of 
 #pagebreak()
 #tag[125   /   MULTIPLICITY IN THE ORIGINAL SAMPLE]
 = From the certificate to a generic perturbation
-The program #raw("invariants/lab/pencil_divisors.py") checks page 124 with integer arithmetic. It evaluates the resultant of $Q$ and $Q'$ at consecutive residues starting at zero, using one more point than its degree. Newton sums of the derivative roots, multiplication by the scaled height modulo $F'$ and the symmetric-square trace identity on page 78 of the foundation paper supply $Q$. The program interpolates the resultant by forward differences. Its nonzero leading coefficient and the degree of its greatest common divisor with its derivative give the two rows of the table.
+The program #raw("invariants/lab/pencil_divisors.py") checks page 124 with integer arithmetic. It evaluates the resultant of $Q$ and $Q'$ at consecutive residues starting at zero, using one more point than its degree. Newton sums of the derivative roots, multiplication by the scaled height modulo $F'$ and the symmetric-square trace identity on page~78 of the foundation paper supply $Q$. The program interpolates the resultant by forward differences. Its nonzero leading coefficient and the degree of its greatest common divisor with its derivative give the two rows of the table.
 
 All degrees are below the prime. The number of distinct zeros cannot increase on this reduction with degree preserved, by the rank of the Sylvester matrix with the derivative. Equality with the characteristic-zero upper bound follows. This finishes the reducedness test.
 
@@ -2347,7 +2362,7 @@ All pair differences and mixed relations have order $1+1/mu$. For pure relations
 Thus the loss of real critical points in a fixed pencil is compatible with equality of all four complex multiplicities. The restriction on real counts depends on the number of independently adjustable low jets.
 
 #pagebreak()
-#tag[126   /   UNIFORM SIZE IN HIGH DEGREE]
+#part[X   /   Uniform growth and quintic designs][126   /   UNIFORM SIZE IN HIGH DEGREE]
 = Almost linear growth in the Milnor bound <sparse>
 Controlling every Taylor coefficient of degree at most $M+1$ costs order $M^k$ diagonal entries in a model with $k$ shape variables. The unfolding question of page 17 allows a change of state coordinates. Its cost has a different growth rate.
 
@@ -2715,7 +2730,7 @@ The full evaluation matrix is now invertible by its support blocks. All correcti
 The program #raw("invariants/lab/quintic_design.py") verifies the local determinants, cancellations, velocities and size inequalities. It also constructs examples in dimensions two through six with $21,56,126,252,462$ nodes respectively. The numerical proposals use $h=1/8$, $delta=10^(-5)$ and $eta=10^(-10)$. After rounding the nodes to rationals, the program recomputes every target moment and solves the full system by exact triangular blocks. It checks the original equations and strict positivity. The proof for arbitrary $k$ uses the successive limits and does not assume these particular scales suffice in every dimension.
 
 #pagebreak()
-#tag[146   /   GENERAL SYMMETRIC MODELS]
+#part[XI   /   The degree of a general symmetric model][146   /   GENERAL SYMMETRIC MODELS]
 = The global degree at size six <adjugate>
 Now allow an arbitrary general complex linear subspace $L$ of the symmetric $n$ by $n$ matrices, of dimension $m=s+1$. We count all complex critical points at a general symmetric sample $S$. This changes the question from local realization on a diagonal model to the generic maximum likelihood degree $g_m(n)$ of a linear *covariance* model.
 
@@ -2749,7 +2764,7 @@ and zero in the remaining cases with $b>0$.]
 Indeed $F$ vanishes on every corank at least two. At corank one its nonvanishing is exactly $b=0$. On invertible matrices the hyperplane in inverse coordinates is smooth before restriction and meets a general linear section transversely. At $(1,1)$ the kernel condition is transverse. The remaining strata have codimension at least three. Thus the projective hypersurface is reduced. A general point section with $s=0$ is immediate. The Euler characteristic of the smooth complement is the first term by adjunction. Apply the projective smoothing formula [P] to a Whitney refinement and subtract $chi(Z_(1,0))$. Pages 148–149 justify the local values, which are constant across the refinement.
 
 == A scalar implementation
-Over $CC[[t]]$ take the row lattice of the vertical stack of $X+t^n S$ and $t^(n+1) I$. Its Smith orders are zero $n-j$ times, $n$ repeated $j-b$ times, and $n+1$ repeated $b$ times by elimination of the invertible block. Thus the colength $n j+b$ encodes both ranks. As on page 84 of the foundation paper, with interior site $a$ and scale $sigma=a/(4n(n+1)^2)$ round $(n-Z_sigma)/sigma$ to the nearest integer. This supplies the local input before Euler integration.
+Over $CC[[t]]$ take the row lattice of the vertical stack of $X+t^n S$ and $t^(n+1) I$. Its Smith orders are zero $n-j$ times, $n$ repeated $j-b$ times, and $n+1$ repeated $b$ times by elimination of the invertible block. Thus the colength $n j+b$ encodes both ranks. As on page~84 of the foundation paper, with interior site $a$ and scale $sigma=a/(4n(n+1)^2)$ round $(n-Z_sigma)/sigma$ to the nearest integer. This supplies the local input before Euler integration.
 
 [P] L. Maxim, #link("https://people.math.wisc.edu/~lmaxim/vanishing.pdf#page=23")[*Notes on vanishing cycles and applications*], Theorem 5.4.
 

@@ -5,7 +5,7 @@
 #set page(paper: "a4", margin: (x: 22mm, top: 23mm, bottom: 22mm),
  header: [#text(size: 9pt, fill: teal)[ARITHMETIC TENSOR GEOMETRY   /   NONLINEAR ALGEBRA #h(1fr) RESEARCH DRAFT]],
  footer: context [#line(length: 100%, stroke: 0.5pt + rgb("#c7d9d6"))
- #text(size: 9pt)[Evaluation actions on finite fibers #h(1fr) 21 December 2026    /    #counter(page).display()]])
+ #text(size: 9pt)[Evaluation actions on finite fibers #h(1fr) #link(<contents>)[Contents]  ·  21 December 2026    /    #counter(page).display()]])
 #set text(font: "Libertinus Serif", size: 11.8pt, fill: ink)
 #set par(leading: 0.61em, justify: true)
 #show heading: set text(fill: teal, size: 14pt)
@@ -14,7 +14,7 @@
 #let band(body) = block(width: 100%, fill: rgb("#eaf5f2"), inset: 10pt, radius: 3pt, body)
 #let tag(body) = text(size: 10pt, weight: "bold", fill: warm, body)
 #tag[FOUNDATIONS   /   01]
-= Evaluation actions on finite fibers
+= Evaluation actions on finite fibers <contents>
 How much of a degenerating polynomial system survives passage to a tensor? How much survives a second passage from that tensor to a number?
 
 Consider a finite flat family over a discrete valuation ring with split, reduced generic fiber. Its integral functions act on its normalization. Each sheet supplies a one-dimensional eigenline, and multiplication preserves that line. Recording the input and output of this action at separate sites gives a canonical three-legged tensor up to integral changes of basis.
@@ -44,7 +44,22 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
 #pagebreak()
-#tag[CONSTRUCTION   /   02]
+#set heading(offset: 1)
+// A nonbreaking space keeps references to the companion outside this rule.
+// The title page has one level-two entry. Each subsequent page has one too.
+#show regex("[Pp]ages? [0-9]+(–[0-9]+)?"): it => context {
+ let n = int(it.text.split(" ").last().split("–").first())
+ let dest = query(heading.where(level: 2)).at(n - 1).location()
+ link(dest, it)
+}
+#show heading.where(level: 2): set text(size: 22pt, fill: ink)
+#show heading.where(level: 3): set text(size: 14pt, fill: teal)
+#let part(title, running) = {
+ show heading.where(level: 1): it => tag(running)
+ heading(level: 1, title)
+}
+
+#part[I   /   From integral orders to scalar readings][CONSTRUCTION   /   02]
 = Why the same label appears twice <action>
 Let $O$ be a discrete valuation ring with fraction field $K$, uniformizer $t$ and $v(t)=1$. Let $A$ be a finite flat commutative unital $O$-algebra of rank $n>0$ with $A ⊗_O K ≃ K^E$, where $E$ has size $n$. The primitive factors label the geometric sheets. Each element of $A$ is integral over $O$ and each of its coordinates belongs to $O$. Flatness gives an injection. The integral closure is $B=O^E$, since its elements are integral over $O$ and it is integrally closed in $K^E$.
 
@@ -341,7 +356,7 @@ On four lines the colength is three or four. The second case detects a rectangle
 Repeating a column leaves its span unchanged. In the action each copy occupies a new coordinate in both sheet legs. Even one primitive column repeated $m$ times has reading $m^(1-a)$ by the identity wire rule. Thus the choice of allowed measurements matters. The branch filtration study uses repeated observations with the same multiplicity on all sheets of one branch to recover a multibranch Hilbert function. It needs the grouping and the branch indices as additional inputs.
 
 #pagebreak()
-#tag[CURVE SINGULARITIES   /   18]
+#part[II   /   Critical curves and real orientation][CURVE SINGULARITIES   /   18]
 = First variation and the discriminant <curves>
 Let $A$ be the complete local ring of a reduced complex curve germ, finite flat of rank $N$ over $O=CC[[t]]$. Write its normalization as $B=⨁_i CC[[u_i]]$ with $t=u_i^(e_i)$ on branch $i$. There are $r$ branches and $sum_i e_i=N$. Set $Delta=dim_CC (B slash A)$ and let $mu_C$ denote the Milnor number of the curve germ.
 
@@ -473,7 +488,7 @@ In this residue space take the leading coefficients at order $-1/L$ of vectors i
 *Limit.* The objectives $x^3/3-t^2 x plus.minus (y^3/3-t^2 y)$ have the same four labelled critical sections and the same Jacobian orders. On $(t,t)$ the first index goes from two to zero, while the second stays one. Even the entire valuation table misses these signs.
 
 == What the integral tensor contributes
-If the real order is local with real residue field and split over $RR((t))$, Theorem A recovers it up to permutation. Choose any generator of its trace dual in the generic algebra. It differs from $1/J$ by a unit of the order. All coordinates of that unit have the same nonzero residue, so its sign is common near zero. The generator therefore determines the index parities up to simultaneous reversal, and the absolute alternating count exactly. Pages 14–15 of the statistics chapter exhibit two paths in one covariance model where scalar readings lose even that absolute count.
+If the real order is local with real residue field and split over $RR((t))$, Theorem A recovers it up to permutation. Choose any generator of its trace dual in the generic algebra. It differs from $1/J$ by a unit of the order. All coordinates of that unit have the same nonzero residue, so its sign is common near zero. The generator therefore determines the index parities up to simultaneous reversal, and the absolute alternating count exactly. Pages~14–15 of the statistics chapter exhibit two paths in one covariance model where scalar readings lose even that absolute count.
 
 
 #pagebreak()
@@ -546,7 +561,7 @@ Fix one interior placement and one positive scale. Let $f_i$ denote the single s
 #band[$ "Does some real " z>0 " leave the full reading unchanged?" $]
 The extension of the coefficient ring to split the sheets is faithfully flat, so membership of this row descends to the original order. Theorem C applies over the extension, with valuation measured in base units. The answer is yes precisely for opposite signs of $rho_i,rho_j$. In that case the unique successful value is $-rho_i/rho_j$. All failing choices generate the same larger lattice: the span of the supported rows modulo the order is one dimensional over the real residue field and killed by $t$.
 
-The positive quantifier is essential. This is a test of intersection with an open cone, or equivalently a sign test on a relation found by linear algebra. It does not give a sampling algorithm for locating an unknown isolated real value of $z$. The statistics chapter, page 24, proves a precise obstruction to replacing this input by fixed rational probes.
+The positive quantifier is essential. This is a test of intersection with an open cone, or equivalently a sign test on a relation found by linear algebra. It does not give a sampling algorithm for locating an unknown isolated real value of $z$. The statistics chapter, page~24, proves a precise obstruction to replacing this input by fixed rational probes.
 
 == Counts on either real side
 For a gradient family take $lambda=1/J$ with $J$ the Hessian determinant. On a real half-branch let $epsilon$ be the sign of $u_i$ and $eta$ the sign of $t$. On that side there is one point per choice with $eta=alpha_i epsilon^(e_i)$. At that point
@@ -573,7 +588,7 @@ The theorem is about binary queries, allowing complete unsigned information and 
 [9] J. Montaldi and D. van Straten, #link("https://download.uni-mainz.de/mathematik/Algebraische%20Geometrie/DvS-Publikationen/One-forms%20on%20singular%20curves%20and%20the%20topology%20of%20real%20curve%20singularities%20-%201990.pdf#page=9")[*One-forms on singular curves and the topology of real curve singularities*], especially §1 and Corollary 2.8. The binary comparison with evaluation measurements uses the earlier membership theorem. The real orientation is additional structure on the normalization.
 
 #pagebreak()
-#tag[MARKED ACTIONS   /   30]
+#part[III   /   Analytic equivalence and a distance on orders][MARKED ACTIONS   /   30]
 = Recovering an analytic family <families>
 Let $F(x,u)$ be real or complex analytic with an isolated complex critical point in the state variables at $u=0$, $x=0$. The parameters $u$ range in a smooth germ. Write $O$ for their analytic local ring, $S=O\{x\}$ for the ambient analytic ring and
 $ I_F=(nabla_x F), quad A_F=S slash I_F, quad n="rank"_O A_F. $
@@ -628,7 +643,7 @@ $ delta(L)+delta(M)-2delta(L+M)
 = ℓ((L+M) slash (L ∩ M)). $
 Here $delta$ denotes full colength. This is a metric on labelled full lattices. Indeed write it as the sum of $ℓ(L slash (L ∩ M))$ and the reverse term. Each satisfies the directed triangle inequality by inserting a third lattice $N$, first intersecting with $N$ and then with $M$. With a splitting extension divide lengths by the ramification index.
 
-Thus the test also has a classical implementation by minors. The additional measurement is joint. Neither the full reading nor the table of all restrictions of each order separately supplies the stacked reading. The statistics chapter, pages 47–48, gives a pair with the same four distinct heights and different absolute local degrees.
+Thus the test also has a classical implementation by minors. The additional measurement is joint. Neither the full reading nor the table of all restrictions of each order separately supplies the stacked reading. The statistics chapter, pages~47–48, gives a pair with the same four distinct heights and different absolute local degrees.
 
 == What the arc cannot test
 Let $F=x^3/3-u_1 x$ and $G=x^3/3-(u_1+u_2^q)x$ with $q>=1$. Their restrictions agree on $u_2=0$, where the critical values separate generically. Their full polynomials are $z^2-4u_1^3/9$ and $z^2-4(u_1+u_2^q)^3/9$. Thus the global polynomial identity cannot be replaced by a test on this arc, even together with jets of any fixed order if $q$ is free to grow.
@@ -763,7 +778,7 @@ The product uses the paired labels, and $(L+M) ⊗ R=L ⊗ R+M ⊗ R$ in the pro
 [12] C. Orum and C. A. Joslyn, #link("https://arxiv.org/pdf/0903.2679#page=3")[*Valuations and metrics on partially ordered sets*], Proposition 1, for the classical metric construction in the finite case.
 
 #pagebreak()
-#tag[ADMISSIBLE HEIGHTS   /   40]
+#part[IV   /   Stationary heights and Morse indices][ADMISSIBLE HEIGHTS   /   40]
 = Which functions can be critical values? <stationary>
 Work over a real or complex analytic disk with local ring $O$. Let $S=O\{x_1,dots,x_k\}$ and let $A=S slash I$ be local, finite flat and generically simple, with $I=(G_1,dots,G_k)$ a complete intersection. Write $G$ as a column. A function $F$ is stationary on this scheme if each state derivative belongs to $I$. Generation of the entire ideal will be tested separately. Use relative differentials over $O$ throughout.
 
@@ -871,7 +886,7 @@ Add the index of any quadratic part removed earlier. In particular the mark in $
 == Every compatible assignment
 Fix the real order and vary the mark. Form the indicated real symmetric matrices of linear forms in the coordinates of $P slash t P$. Their symmetry also holds for singular choices by the same differentiated identity. The attainable lists of indices are exactly the simultaneous inertia patterns off $det R=0$. This is a finite real algebraic feasibility problem. A single height variable in this vector space must work on every branch.
 
-By the statistical realization theorem on pages 17–21 of the application, every such pattern for fixed $k$ and bounded rank occurs locally at positive data in one rational covariance model. The additional square is positive. The realized heights are subject to the positive scale and common additive term of that theorem.
+By the statistical realization theorem on pages~17–21 of the application, every such pattern for fixed $k$ and bounded rank occurs locally at positive data in one rational covariance model. The additional square is positive. The realized heights are subject to the positive scale and common additive term of that theorem.
 
 #pagebreak()
 #tag[FINITE HEIGHT DATA   /   46]
@@ -1010,7 +1025,7 @@ By page 50 the central gradient matrix in these coordinates is diagonal. Its ent
 [14] Giambò, Piccione and Portaluri, #link("https://comptes-rendus.academie-sciences.fr/mathematique/articles/10.1016/j.crma.2004.01.004/")[*Computation of the Maslov index and the spectral flow via partial signatures*].
 
 #pagebreak()
-#tag[GENERIC DEFORMATIONS   /   54]
+#part[V   /   Caustic, Maxwell and Stokes multiplicities][GENERIC DEFORMATIONS   /   54]
 = Multiplicity of the caustic <caustic>
 Let $f:(CC^n,0) arrow.r (CC,0)$ have an isolated critical point of Milnor number $mu$. The *caustic* of a versal deformation is the reduced locus of parameters with a degenerate critical point nearby. Let $C(f)$ be its multiplicity at the origin, zero for the empty germ. Vassiliev [15, p. 2] asks whether $C(f)<=n mu$ in general. The following argument gives an affirmative answer.
 
@@ -1369,7 +1384,7 @@ It eliminates $y$ from the first critical equation over the punctured disk and o
 These checks compare particular lines with the generic answers. The proof of the general counts is on pages 59 and 62 and 68–71.
 
 #pagebreak()
-#tag[FROM THE SPECIAL FIBER   /   73]
+#part[VI   /   Four measurements of a Milnor algebra][FROM THE SPECIAL FIBER   /   73]
 = Four measurements of the Milnor algebra <four>
 An input on page 59 still involved a whole versal deformation. We can remove it for the four principal bifurcation loci. Let $A_0$ be the abstract complex Milnor algebra of length $mu$. We do not specify a class of the potential in it. Use any minimal analytic complete intersection presentation with equations $G$ and take the generic line $G(x)=t a$.
 
@@ -1604,7 +1619,7 @@ At the fold retain the derivative in its null direction and the values on the di
 Off the caustic, take any two distinct relations as projective weight vectors. Their differentials are independent by surjectivity onto the values on the union of their supports, of size at most $2l$. A single relation is transverse for the same reason. This proves the assertion about reduced pullbacks and finishes the criterion. #h(1fr) □
 
 #pagebreak()
-#tag[STATIONARY JETS   /   87]
+#part[VII   /   Higher stationary jets][STATIONARY JETS   /   87]
 = Colength and a truncated de Rham complex <jets>
 Return to the complete intersection $A=S slash I$ on the split disk on page 40, with $k>=1$ state variables. Write $D=delta(A)$ and $P_m$ for the order of values with state derivatives of orders one through $m$ zero on the scheme. For $0<=j<=min(k,m)$ take
 $ C_m^j=(S slash I^(m+1-j)) ⊗_O Λ^j O^k, $
@@ -1633,7 +1648,7 @@ For positive $m$ the correction vanishes in one variable. It is strictly positiv
 == A product example
 Take $x^p=t^p, y^q=t^q$ with $p>=q>=2$. For character $(i,j)$ in the standard box $0<=i<p,0<=j<q$, the least interpolation degree stationary through $m$ is
 $ i+j+m max(p bold(1)_(i>0), q bold(1)_(j>0)). $
-Indeed on the directions use character averaging. A representative is $X^i Y^j R(X^p-1,Y^q-1)$. The Taylor coefficients of $R$ through total degree $m$ are forced by the product $(1+u)^(-i/p)(1+v)^(-j/q)$. Truncation attains the bound, and the required pure coefficient in a variable of largest active degree forces it. Homogenize with $t$ as in the statistics chapter, page 109. Summing the degrees gives $ℓ H^1(C_m)=m q(p-1)(q-1)$.
+Indeed on the directions use character averaging. A representative is $X^i Y^j R(X^p-1,Y^q-1)$. The Taylor coefficients of $R$ through total degree $m$ are forced by the product $(1+u)^(-i/p)(1+v)^(-j/q)$. Truncation attains the bound, and the required pure coefficient in a variable of largest active degree forces it. Homogenize with $t$ as in the statistics chapter, page~109. Summing the degrees gives $ℓ H^1(C_m)=m q(p-1)(q-1)$.
 
 #pagebreak()
 #tag[DISCRIMINANTS OF HIGHER JETS   /   89]
