@@ -42,6 +42,8 @@ The [caustic proof](foundation/evaluation.pdf#page=54) addresses the inequality 
 
 **[A real modulus in the height class](foundation/evaluation.pdf#page=94)** links the same construction to individual normal forms. In the $X_{9+k}$ and $J_{10+k}$ series for $k>0$, multiplication specifies a canonical generator of the socle. The centered height in that coordinate recovers a parameter that is absent from the unmarked algebra. The [decoder](foundation/check_socle.py) works directly with two multiplication matrices and the mark.
 
+**[The real central inverse](foundation/evaluation.pdf#page=99)** isolates the remaining sign choices. Fix the Milnor algebra, its centered function class, and the nonsingular quadratic data. At Hessian corank $k$ there are at most $2^k$ real right classes, or $2^{k-2}$ when the mark is nonzero. Both bounds are sharp. The real signs come from the [irreducible factors of a determinant](foundation/evaluation.pdf#page=104). In particular the marked algebra suffices in corank two with nonzero mark.
+
 ## Real algebraic geometry and statistics
 
 **[Critical points of linear covariance models](applications/statistics/indices.pdf)** applies the foundation to likelihoods. The [application guide](applications/README.md) links the proofs, solvers and exact examples.

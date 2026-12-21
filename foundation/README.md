@@ -2,11 +2,12 @@
 
 **[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Exact examples](check_orders.py)
 
-The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. The paper then asks three further questions.
+The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. The paper then asks four further questions.
 
 * [When do two analytic families agree?](evaluation.pdf#page=30) Keep the order, centered heights and nonsingular quadratic data. A joint test on one good arc suffices under the identity of the critical-value polynomials over the whole base. The [trace formulation](evaluation.pdf#page=34) uses the differential of the Lyashko–Looijenga map.
 * [Which real indices are determined?](evaluation.pdf#page=44) The relative differential kernel gives admissible stationary heights. A determinant selects generating heights. The residue forms on the Smith blocks give the individual indices. [Separate observations can fail](../applications/statistics/indices.pdf#page=102) even with all the numerical heights.
 * [Which multiplicities survive passage to the special algebra?](#9-removing-the-versal-family) A generic deformation of its equations and the symmetric and exterior squares of a probe recover the four principal bifurcation multiplicities.
+* [How many real functions have a given marked special algebra?](evaluation.pdf#page=99) The stationary lifts carry a determinant. Its absolutely irreducible real factors give the independent signs before allowing marked automorphisms. The [unmarked example](evaluation.pdf#page=109) has exponentially many continuous parameters.
 
 ## Theorem index
 
@@ -45,6 +46,8 @@ The construction starts with [multiplication on the normalization](#1-why-an-act
 | [Smaller deformations, pp. 85–86](evaluation.pdf#page=85) | Parameter directions surjective on every quotient through length four, six or eight | Equality of reduced multiplicities for the corresponding loci in the actual parameter space |
 | [Stationary jets, pp. 87–93](evaluation.pdf#page=87) | The truncated de Rham complex and all triple depths | An exact colength formula and a height discriminant estimate with distinct real and complex constants |
 | [Height class, pp. 94–98](evaluation.pdf#page=94) | A real special algebra with its centered height class in the $X_{9+k}$ or $J_{10+k}$ series, $k>0$ | A canonical socle generator and the continuous modulus with all signs. [Exact reconstruction](check_socle.py) from multiplication matrices. |
+| [Real forms, pp. 99–107](evaluation.pdf#page=99) | A real Milnor algebra, its centered mark and nonsingular quadratic ranks | A finite classification by sign orbits, with sharp bounds $2^k$ and $2^{k-2}$ for nonzero mark at corank $k$. [Seven exact examples](check_forms.py). |
+| [Reduction of the lift, pp. 108–109](evaluation.pdf#page=108) | The two reductions of the relative stationary height | A test for lifting a prescribed map, and the precise dimension of the freedom when the mark is forgotten. |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 

@@ -20,7 +20,7 @@ TOPICS = {
         "centered_orders", "centered_collision",
     ),
     "marks": (
-        "foundation/check_heights", "foundation/check_socle", "oriented_probes", "marked_critical",
+        "foundation/check_heights", "foundation/check_socle", "foundation/check_forms", "oriented_probes", "marked_critical",
         "jet_contacts", "anchored_indices", "morse_separation",
     ),
     "bifurcations": (

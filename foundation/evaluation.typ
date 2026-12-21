@@ -22,7 +22,7 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
 #band[*The distinction.* The tensor determines the order up to relabelling. Its table of readings on labelled subsets at one interior placement determines precisely the colengths of the projected orders. These two answers differ already on three sheets. If we may append a specified row of function values, equality of one scalar before and after tests whether that function belongs to the order.]
 
 == The route through the paper
-#table(columns: (13%, 29%, 58%), stroke: none, inset: 4.1pt,
+#table(columns: (13%, 29%, 58%), stroke: none, inset: 3.5pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2–9]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
  [#link(<scale>)[10–17]], [Scale variation], [Second variation and statistical examples.],
@@ -40,7 +40,8 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
  [#link(<newton>)[80–83]], [Newton diagrams], [Symbolic ranks and a closed homogeneous formula.],
  [#link(<sampling>)[84–86]], [Measurement], [A positive scale and smaller parameter spaces.],
  [#link(<jets>)[87–93]], [Higher jets], [Colength, discriminants and real contact bounds.],
- [#link(<socle>)[94–98]], [The height class], [A real modulus in two infinite plane series.])
+ [#link(<socle>)[94–98]], [The height class], [A real modulus in two infinite plane series.],
+ [#link(<realforms>)[99–109]], [Real right classes], [A sharp sign bound for the central germ.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
@@ -620,7 +621,7 @@ For $0<=r<=1$ take $F_r=F+r H$ and integrate the analytic vector field
 $ X_r=-(1+r C)^(-"T") v. $
 The inverses exist near the origin uniformly in $r$. The field fixes the origin and vanishes on the critical scheme, so the local flow exists up to time one and induces the identity there. Along the flow the derivative of $F_r$ is zero. Restoring the quadratic variables proves the assertion with the prescribed isomorphism. #h(1fr) □
 
-For one complex function, the marked Milnor algebra criterion is classical [10]. The square of the critical ideal also appears in Joyce's critical charts [11]. Here we use relative derivatives. Generic simplicity makes the relative conormal map injective, so equality in the critical algebra already forces equality modulo the square in the common coordinates.
+For one complex function, the marked Milnor algebra criterion is classical [10]. Page 99 gives the real sign test with fixed quadratic data. The square of the critical ideal also appears in Joyce's critical charts [11]. Here we use relative derivatives. Generic simplicity makes the relative conormal map injective, so equality in the critical algebra already forces equality modulo the square in the common coordinates.
 
 == Where generic simplicity enters
 Without it a prescribed algebra automorphism need not lift. For the constant family $F=x^3$ the algebra is $O[x] slash (x^2)$. Its automorphism $x mapsto 2x$ fixes the zero height. Any equivalence preserving $F$ has linear coefficient whose cube is one at the central point, excluding this automorphism. This example concerns lifting a given isomorphism. The unmarked existence of an equivalence is a different assertion.
@@ -1801,10 +1802,10 @@ All reductions weakly increase ordinary degree. The last nonzero power of the ma
 = A normalization using only products
 Here is an algorithm on the abstract algebra. Write $T=frak(m) slash frak(m)^2$. Relations of degree $j$ mean the kernel of $"Sym"^j T arrow.r frak(m)^j slash frak(m)^(j+1)$.
 
-+ For $p=4$, the two cubic relations have a common linear factor. Take its line for $bar(Y)$. Choose a complementary direction $bar(X)$ with $bar(X) bar(Y)^2=0$ in degree three.
-+ For $p=3$, take the line whose square generates the quadratic relation for $bar(Y)$. Any complementary direction $bar(X)$ works.
++ For $p=4$, the two cubic relations have a common linear factor. Take its line for $overline(Y)$. Choose a complementary direction $overline(X)$ with $overline(X) overline(Y)^2=0$ in degree three.
++ For $p=3$, take the line whose square generates the quadratic relation for $overline(Y)$. Any complementary direction $overline(X)$ works.
 
-In the first case the relations are $x y^2,y^3-h x^2 y$. They specify the $y$-line and then the $x$-line uniquely. In the second they specify the $y$-line. Lift $bar(X)$ arbitrarily to $X$. Choose a lift $Y$ of $bar(Y)$ in the annihilator of $frak(m)^l$ with $l=4$ for $p=4$, $l=5$ for $p=3$. Such lifts exist by page 95. Compute $H,S$ by
+In the first case the relations are $x y^2,y^3-h x^2 y$. They specify the $y$-line and then the $x$-line uniquely. In the second they specify the $y$-line. Lift $overline(X)$ arbitrarily to $X$. Choose a lift $Y$ of $overline(Y)$ in the annihilator of $frak(m)^l$ with $l=4$ for $p=4$, $l=5$ for $p=3$. Such lifts exist by page 95. Compute $H,S$ by
 $ Y^(p-1) equiv H X^2 Y mod frak(m)^4, quad X Y^2 equiv S X^(n-1) mod frak(m)^n. $
 These equations specify nonzero numbers, as proved on page 97.
 
@@ -1856,3 +1857,184 @@ $ omega=b/(4 (5/2)^5 d^4). $
 The companion constructs one positive covariance model for every real value of this nonzero invariant and both choices of $c$.]
 
 The same unmarked family of critical ideals can occur for any two positive multiples of a potential. Their height vectors scale. The mark measures precisely this distinction for the normal forms on page 94. This computation concerns the special algebra. The equivalence of entire generically simple families still uses the relative data of Theorem L.
+
+#pagebreak()
+#part[IX   /   Real forms of a marked Milnor algebra][THE REAL CENTRAL INVERSE   /   99]
+= How many real functions can remain? <realforms>
+In Theorem L generic simplicity gives a unique stationary lift modulo the square of the critical ideal. On a special fiber alone this uniqueness can fail. We describe the exact extra information for a single real analytic function with isolated complex critical point.
+
+Split off nonsingular squares, keep their positive and negative ranks fixed, and subtract the critical value. Write $k$ for the remaining number of variables, the Hessian corank, $R$ for the real Milnor algebra and $h in R$ for the centered class of the function. Use real analytic right equivalence. The scale of the function is fixed.
+
+#band[*Real classification theorem.* For fixed $(R,h)$ there are at most $2^k$ right-equivalence classes. For $h!=0$ necessarily $k>=2$ and there are at most $2^(k-2)$. Both bounds are attained at every allowed $k$. In particular a nonzero centered mark determines the real right class in corank two once its algebra and the nonsingular quadratic part are given.]
+
+More precisely, form the affine space of stationary lifts of $h$ and the determinant polynomial on it defined on page 100. Count its distinct complex irreducible factors preserved up to scalar by complex conjugation. Choose real representatives. If the determinant is nonzero as a polynomial, every choice of their signs occurs. The signs distinguish the connected components of the generating locus exactly. The ordinary right classes are the orbits of these sign choices under the real automorphisms of $(R,h)$.
+
+== Why the qualification about automorphisms?
+For $x^3$ the two leading signs lie in distinct components of lifts with identified algebra. Reflection identifies the two functions. For $x^4$ both signs remain distinct even after allowing every automorphism. Multiplicity of a determinant factor does not count as another sign.
+
+The argument for the signs is classical algebraic group theory applied to the stationary lift space. The evaluation action supplies the algebra and can retain the lift in a generically simple family. Pages 108–109 explain the distinction between these inputs.
+
+#pagebreak()
+#tag[STATIONARY LIFTS   /   100]
+= An affine space of stationary lifts
+Use a minimal presentation $R=S slash I$ with $S=RR\{x_1,dots,x_k\}$, $I subset.eq frak(m)^2$, $frak(m)=(x)$, and $I=(G_1,dots,G_k)$ primary to $frak(m)$. The equations form a regular sequence. Write $cal(K)=ker(d\:R arrow.r Omega^1_(R slash RR))$. For $h in cal(K)$ of residue zero form
+$ W_h={F in S slash I^2 : F mod I=h, quad nabla F=0 mod I}. $
+This is a nonempty affine space. In fact a lift of $h$ has gradient in the image of the conormal map. Subtract an element of $I$ to kill that gradient modulo $I$. Use the same construction after complexification.
+
+== The determinant
+For any representative in $S$ write $nabla F=C_F G$ with $G$ a column and put
+#band[$ D(F)=det C_F (0), quad U_h={F in W_h:D(F)!=0}. $]
+As on page 44, this matrix is well defined since differentiation sends $I^2$ into $frak(m) I$. Its entries are affine linear on $W_h$. Nakayama identifies $U_h$ with precisely the lifts having gradient ideal $I$. If $D$ vanishes identically the mark has no such realization. Otherwise there is a real point since the real affine space is Zariski dense. At $k=0$ the determinant is one and the result is immediate.
+
+All these tests are finite. If the length is $mu$, then $frak(m)^(2mu) subset.eq I^2$. Polynomials of degree below $2mu$ suffice. A change of minimal presentation identifies the lift spaces by substitution. The determinant changes by a nonzero constant factor, coming from changes of basis of the cotangent space and of $I slash frak(m) I$.
+
+The kernel $cal(K)$ is taken on the special algebra. It can contain nonconstant elements even though the scheme is supported at one point. The class on page 95 is an example.
+
+#pagebreak()
+#tag[WHAT AN ISOMORPHISM MUST PRESERVE   /   101]
+= One layer more for a specified map
+An algebra isomorphism lifts to a local analytic coordinate change in minimal presentations. Choose representatives of the images of the state coordinates. Their linear parts are independent on cotangent spaces. This identifies the defining ideals by the inverse function theorem and the given isomorphism.
+
+The induced map on stationary lifts is independent of the choice. Changing the representatives by elements of $I$ changes a stationary function by an element of $I^2$ by Taylor expansion. Thus the automorphism group of $R$ acts by substitution, transporting the mark as well. Its action on the finite space of stationary classes modulo $I^2$ is algebraic, since fixed linear sections for representatives and finite polynomial substitution suffice.
+
+#band[*Prescribed map.* With matching quadratic data, an isomorphism carrying the centered mark is induced by a right equivalence if and only if it carries the stationary class modulo the square of the defining ideal.]
+
+Indeed in common minimal coordinates the condition is $H=F'-F in I^2$. Write $H=v^("T") nabla F$ with entries of $v$ in $I$. Differentiating the quadratic expression gives $nabla H=B nabla F$ with $B(0)=0$. The flow on page 31 gives a right equivalence inducing the identity on $R$. Necessity follows directly from the independence of the lift.
+
+== Splitting off squares
+Even if a given equivalence mixes the split variables and the remaining ones, restrict it to zero values of the split variables on its source. The images of the split target coordinates lie in the source critical ideal there, by the chain rule and the invertible quadratic form. Their squares vanish modulo $I^2$. The map on the remaining variables induces the given isomorphism and is invertible in minimal presentation. Conversely a minimal equivalence extends by a linear isometry of the split terms.
+
+Consequently the right classes with the specified abstract marked algebra are exactly the orbits in $U_h(RR)$ under $"Aut"(R,h)(RR)$. The next pages give the components of this space without tracing paths between the lifts.
+
+#pagebreak()
+#tag[THE TANGENT TO THE ORBIT   /   102]
+= Every generating lift has an open orbit
+Let $G$ now denote the algebraic identity component of $"Aut"(R)$, defined over $RR$. Its Lie algebra is $"Der"(R)$, by the product rule for infinitesimal automorphisms. Every derivation kills $cal(K)$ by the universal property of differentials. Hence $G$ fixes it pointwise. Indeed stabilizers have full Lie algebra and algebraic groups in characteristic zero are smooth.
+
+Take a generating lift $F$. Its derivatives supply a free $R$-basis for $I slash I^2$. Write an arbitrary difference over the same mark as
+$ H=sum_i v_i partial_i F quad mod I^2, quad v in R^k. $
+Its gradient modulo $I$ is $("Hess" F)v$. Thus $H$ is stationary precisely when the assignment $x_i mapsto v_i$ defines a derivation of $R$. These are exactly the conditions obtained by differentiating the relations $partial_j F=0$.
+
+#band[The differential of the orbit map at the identity is an isomorphism
+$ "Der"(R) arrow.r T_F W_h, quad v mapsto sum_i v_i partial_i F. $
+In particular the stabilizer is finite. The possible isomorphisms induced on the critical algebra by right symmetries form a finite group.]
+
+All assertions hold over $CC$ as well. Every complex orbit in $U_h$ is open by the differential calculation and local closedness of algebraic orbits. The nonempty open subset $U_h$ of an affine space is irreducible, hence there is just one complex orbit. This recovers the existence implication of the classical marked theorem [10]. It does not assert that every marked isomorphism lifts.
+
+Over $RR$ distinguish $G$ from the ordinary identity component of its real points. The latter has open orbits by the real inverse function theorem. These orbits are connected and partition $U_h(RR)$ into open pieces, so are precisely its connected components. It remains to describe those pieces algebraically.
+
+#pagebreak()
+#tag[THE SOLVABLE GROUP   /   103]
+= A torus controls the components
+Schulze's solvability theorem [21] applies to the zero-dimensional complete intersection $R_C=R ⊗_RR CC$. Hence $G$ is solvable. Indeed Lie's theorem triangularizes its complex Lie algebra in the faithful representation on $R_C$. The corresponding flag is preserved by the connected group, since its stabilizer has the full Lie algebra.
+
+Choose $F_0 in U_h(RR)$ and let $H$ be its finite stabilizer in $G$. By the orbit calculation we have $U_h=G slash H$ as varieties over $RR$. We use the usual algebraic homogeneous space. The isomorphism can be checked after complexification by [22]. Surjectivity from $G(RR)$ on real points is not assumed.
+
+Let $V$ be the unipotent radical of $G$ and $T=G slash V$ its torus quotient [22]. Write $overline(H)$ for the image of $H$ in $T$. Then
+#band[$ rho: U_h arrow.r B=T slash overline(H) $
+is a smooth surjection of varieties. Its complex fibers carry a simply transitive action of $V(CC)$.]
+Indeed two cosets with the same projection differ by a left translation in $V$ and an element of $H$ on the right. No stabilizer meets $V$ nontrivially since finite-order unipotent matrices in characteristic zero are identities. Smoothness follows from the quotient maps, or from surjectivity of the differential at the identity and translation. The quotient of a torus by a finite subgroup is a torus, as seen on its character lattice.
+
+Over $CC$ the dimension of $B$ is the rank of $G$, meaning the dimension of a maximal torus. The action of this torus on the cotangent space of $R_C$ is faithful. An automorphism acting trivially there acts identically on each graded piece for the maximal ideal, hence is unipotent. A torus element is semisimple.
+
+[21] M. Schulze, #link("https://arxiv.org/pdf/0909.1471#page=2")[*A solvability criterion for the Lie algebra of derivations of a fat point*], Corollary 2.
+
+[22] J. S. Milne, #link("https://www.jmilne.org/math/Books/iAG2022.pdf#page=153")[*Algebraic Groups*], Corollary 7.13 and #link("https://www.jmilne.org/math/Books/iAG2022.pdf#page=347")[Theorem 16.33].
+
+#pagebreak()
+#tag[THE FACTORS OF THE DETERMINANT   /   104]
+= Independent coordinates on the torus
+Factor $D$ over $CC$ on the affine space $W_h$. Denote the distinct irreducibles by $p_1,dots,p_l$, each normalized to equal one at $F_0$. Their classes form a free basis of the multiplicative group of regular units on $U_h$ modulo constants. This follows immediately by localizing a polynomial ring at $D$.
+
+The same group of units is the character lattice of $B_C$. To see this pull a unit back along $G_C arrow.r U_(h,C)$. By [22] the group $G_C$ as a variety is a product of its unipotent radical and a maximal torus. The unipotent group is an affine space in exponential coordinates. In characteristic zero exponential and logarithm on unipotent groups and their Lie algebras are inverse polynomial maps, by triangularization. Equivalently the powers of each unipotent element extend to its full polynomial one-parameter subgroup.
+
+A unit on this product is a scalar times a Laurent monomial from the torus. Invariance under right multiplication by $H$ means exactly that this character of $T_C$ is trivial on $overline(H)$. Conversely every such character pulls back from $B_C$ and gives a unit on $U_(h,C)$. Normalization at the identity removes the scalar.
+
+#band[Thus $l=dim B$, and the list $(p_i)$ is exactly the projection $rho$ in character coordinates. In particular $l<=k$. The degree bound also follows from the determinant of size $k$.]
+
+== Conjugate factors
+Normalization at a real point makes conjugation act by a permutation of these coordinates. Write $a$ for the number of fixed factors and $b$ for the number of conjugate pairs. On real points we obtain
+$ B(RR) ≃ (RR^*)^a times (CC^*)^b. $
+Only the fixed factors can give sign choices. For example a real polynomial irreducible over $RR$ but splitting into two conjugate factors contributes a single complex coordinate. Its zero set need not separate the real generating locus.
+
+#pagebreak()
+#tag[ALL SIGN PATTERNS   /   105]
+= Why every sign occurs
+We show that the projection on page 103 is onto on real points with connected real fibers. Fix a real point of $B$ and a complex point $u$ above it. There is a unique $v in V(CC)$ with $overline(u)=v u$. Then $overline(v) v=1$ by freeness. Let $w=v^(1/2)$ be the unipotent square root. This element belongs to $V$ since the polynomial powers of $v$ belong to $V$ at all integer arguments, hence at all arguments. We have $overline(w)=w^(-1)$ and
+$ overline(w u)=w^(-1) v u=w u. $
+This gives a real point in the fiber. Every other real point in it is a translate by a real element of $V$, again by uniqueness. Polynomial powers give a real path from the identity to each such element.
+
+The projection is open on real points by the submersion theorem. A connected component of $U_h(RR)$ is open and is a union of full fibers. Its image is connected and open, and these images are disjoint. They are exactly the components of $B(RR)$. By page 104 there are $2^a$ and the signs of the fixed factors distinguish them.
+
+== Allowing all automorphisms
+A real automorphism preserving the mark acts by an affine automorphism of $W_h$ preserving the determinant complement. It therefore permutes the irreducible factors up to constant multiples, and on the fixed factors these constants are real. It acts on the sign patterns by permutation and sign changes. By page 102 each pattern already forms one orbit of the ordinary identity component. This proves the asserted finite classification and the first upper bound on page 99.
+
+#band[*A decision procedure.* Compute $W_h$ by linear equations and factor the determinant. To check any proposed action on its real factors, the entries of an invertible multiplication-preserving matrix on $R$ must fix $h$ and induce the indicated polynomial identities up to scalars of the prescribed signs. This is a finite real algebraic feasibility test.]
+
+The open-orbit step is also why a determinant factor of even multiplicity may carry a necessary sign, even when the determinant itself has constant sign.
+
+#pagebreak()
+#tag[THE EFFECT OF A NONZERO MARK   /   106]
+= A drop of two in the bound
+Assume $h!=0$ in the maximal ideal of $R$. Let a maximal complex torus of $G_C$ have dimension $r$. Choose an eigenbasis of the cotangent space with characters $w_1,dots,w_k$ and lift its vectors to eigenvectors in the maximal ideal. This is possible by diagonalizability. The weights span rank $r$ by faithfulness on page 103. These generators give an equivariant minimal power series presentation of $R_C$.
+
+Since $G_C$ fixes $h$, at least one nonconstant monomial of weight zero survives. Indeed expand $h$ in a finite spanning set of monomials in the generators and project to the zero weight space. The relation among the weights implies $r<=k-1$.
+
+== Excluding equality
+If $r=k-1$, the integer relations among the $w_i$ are generated by a single primitive vector $v$. It can be chosen nonnegative by the weight-zero monomial. Any two monomials of the same weight then have exponents differing by an integer multiple of $v$, so one divides the other.
+
+The defining ideal is monomial. To see this, truncate above the nilpotence order and separate the weight components of any relation. Each nonzero component factors into the least monomial in its chain and a unit. The least monomial therefore belongs to the ideal, as do all the others. Terms beyond the truncation already vanish.
+
+But a monomial quotient admits the ordinary Euler derivation. In characteristic zero its kernel consists only of constants. This contradicts the nonzero centered element $h$ annihilated by every derivation. We conclude
+#band[$ a<=r<=k-2. $]
+For $k=2$ the group $G$ is then unipotent. Its real points act simply transitively on the generating lifts with fixed mark, since the finite stabilizer is trivial. A prescribed marked isomorphism may still require correction. There is a unique correction in $G(RR)$ making it liftable.
+
+This is a statement about one germ. For an entire generically simple family the distinction disappears at the level of prescribed maps by Theorem L.
+
+#pagebreak()
+#tag[SHARPNESS   /   107]
+= Signs that no coordinate change identifies
+Choose distinct even exponents $d_1,dots,d_l>=8$. Use
+$ F_e=F_0+sum_(i=1)^l e_i z_i^(d_i), quad e_i in {1,-1}. $
+For the first bound take $l=k$ and omit $F_0$. For the nonzero-mark bound take $l=k-2$ and use $F_0=y^4+x^2 y^2+x^5$ in the two remaining variables. In either family the gradient ideal is independent of the signs and so is the centered mark. In the second it is nonzero by page 95.
+
+Suppose $F_e=F_(e') ∘ phi$. Restrict to the $j$-th source axis $z_j=t$. Every target derivative evaluated there has order at least $d_j-1$ by the chain rule and invertibility of $D phi$. Hence a target coordinate of order at least two contributes to the derivative along the axis only in order at least $d_j$.
+
+The two target coordinates of $F_0$, when present, have order at least two on this axis. Their sixth powers vanish in the common critical algebra. Since the ideal on this axis is $(t^(d_j-1))$ and $d_j-1>6$, a linear term would be impossible. Among the power coordinates, a linear term is possible only for $d_i>=d_j$. A larger exponent cannot contribute to the desired coefficient. Thus the unique coordinate with $d_i=d_j$ gives
+$ e_j=e'_j (partial_(z_j) phi_j (0))^(d_j). $
+All signs must agree. This proves sharpness in both cases. #h(1fr) □
+
+== A small calculation
+The program #raw("check_forms.py") takes a derivative ideal and computes the kernel of its Hessian on $R$, the matrices on page 100 and the determinant on that affine space. For $x^3+y^3$ it gets $(1+3u)(1+3v)$ in the two effective directions. For $x^3-3x y^2$ it gets $(1+3u)^2+9v^2$, with one conjugate pair. The first has four sign components and the second has one. Reflections identify all four in the first example. For $F_0$ the determinant is constant and for $F_0+z^4$ it has one real linear factor.
+
+#pagebreak()
+#tag[THE INPUT FROM THE ACTION   /   108]
+= Specializing two kinds of height data
+Return to a generically simple critical order $A$ over a real analytic disk, with parameter $t$ and minimal presentation $S slash I$ as on page 40. Let $R=A slash t A$. The action supplies this algebra, after descent if necessary. In the stationary order $P$ on page 40 center the height by subtracting its normalized trace.
+
+There are two reductions. Its image in $R$ is $h$, the mark on page 99. Its class in $P slash t P$ retains the stationary lift modulo the square. Indeed the relative gradient map from $S slash I^2$ to $A^k$ has kernel identified with $P$ by page 40. Its image is free over the disk, so taking the special fiber gives an injection
+$ P slash t P arrow.r (S slash I^2) slash t(S slash I^2). $
+The target is the special presentation modulo the square of its defining ideal. Thus this second reduction supplies a point of $W_h$. By page 101 it tests the lifting of a specified isomorphism of special algebras.
+
+#band[For ordinary right equivalence of the central germs, the second reduction can be replaced by the real factor signs of page 105, allowing the action of marked automorphisms. In corank two with nonzero $h$ even these signs are unnecessary. The quadratic data are retained throughout.]
+
+== What multiplication alone leaves open
+For fixed real $R$ admitting a potential, vary the centered mark. Its allowed locus is a nonempty Zariski open set in the residue-zero part of $cal(K)$. Choose linear sections of $W_h$ in $h$, then expand the determinant in the difference variables. At least one coefficient must be nonzero at the chosen $h$. This is also sufficient over the reals.
+
+The algebraic identity component fixes $cal(K)$, so the entire automorphism group has finite image on this vector space. Hence the dimension of the continuous freedom at fixed multiplication is exactly $dim cal(K)-1$. Over each marked class only the finite ambiguity above remains. In particular, any local family of pairwise distinct mark parameters survives up to a finite identification.
+
+#pagebreak()
+#tag[THE LIMIT OF AN UNMARKED ACTION   /   109]
+= Exponentially many independent coefficients
+One can keep the entire critical scheme fixed while varying all the continuous parameters of page 108. Let $f=y^4+x^2 y^2+x^5$ and let $R_0$ be its Milnor algebra. It has length ten, and
+$ ker(d\:R_0 arrow.r Omega^1_(R_0))=⟨ 1,[f] ⟩. $
+For example, compute the kernel by reducing the ordinary derivatives of the basis on page 95 modulo the image of the Hessian, as verified over the rationals by #raw("check_forms.py"). For tensor products the kernel is the tensor product of the kernels. Indeed the two differential components take values in separate summands, and the two kernels intersect in the tensor product.
+
+Use $r$ disjoint pairs of variables. For copies $f_i$ form
+$ G_lambda=sum_(emptyset != S subset.eq {1,dots,r}) lambda_S product_(i in S) f_i, quad lambda_({i})>0. $
+Each gradient block is the gradient of $f_i$ multiplied by a unit with positive constant term. The Milnor algebra is $R_0^(⊗ r)$ and the nonempty products of the classes give a basis of the centered kernel. The coefficients therefore give $2^r-1$ independent mark parameters. Only a finite group can identify them. An open set around a point outside the fixed spaces of all nonidentity transformations has no identifications after shrinking. Even up to a common positive rescaling there are $2^r-2$ parameters, by the same argument in projective space.
+
+== A common deformation
+Replace each $f_i$ by a generically simple deformation with zero central constant, for instance by adding independent linear perturbations. The unit calculation is unchanged. All $G_lambda$ have the same relative critical ideal, the same evaluation action and the same real Morse indices on nearby simple real points. Indeed at a critical point the Hessian is block diagonal with positive multiples of the separate Hessians. The heights themselves vary.
+
+The statistical realization on pages~173–180 of the companion applies to this joint family near a chosen parameter, with $k=2r$, $M=10^r$. A common scale and the additional positive square preserve the distinction. This is ambiguity for the full unmarked action, even before passing to any scalar measurements.
