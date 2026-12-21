@@ -1,11 +1,15 @@
 """Exact checks of the complementary decoder at rank six and the cutoff in general."""
 
+import sys
 from functools import cmp_to_key, lru_cache
 from itertools import combinations, product
 from math import inf
+from pathlib import Path
 
 from e6_orientation import recover
 from flint import fmpq_poly
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "foundation"))
 from signed_lattice import (
     SignedLattice,
     complementary_split,

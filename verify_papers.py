@@ -36,7 +36,7 @@ TOPICS = {
     "heights": (
         "four_heights", "check_four_heights", "matched_quartics", "d_inverse",
         "check_d_contacts", "check_d_orientation", "exceptional_heights",
-        "check_e6_orientation",
+        "check_e6_orientation", "check_exceptional_coefficients",
     ),
     "jets": (
         "covariance_jets", "optimal_jets", "quartic_design", "quintic_design",

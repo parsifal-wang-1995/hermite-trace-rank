@@ -27,7 +27,7 @@ Four is sharp for the labelled indices with these marking conventions. Without a
 For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9. Both tests detect rectangles in a sign cube. For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch.
 
 == From the evaluation action to statistical questions
-#table(columns: (16%, 84%), stroke: none, inset: 2.6pt,
+#table(columns: (16%, 84%), stroke: none, inset: 2.35pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<readings>)[2–16]], [Recovering real indices by projected colengths and the Hessian.],
  [#link(<realization>)[17–27]], [Realization within fixed bounds, with unfoldings and a scale square.],
@@ -49,7 +49,8 @@ For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale 
  [#link(<darcs>)[203–210]], [Unequal rates. Contacts, descent and the opposite real side.],
  [#link(<fourtest>)[211–218]], [A sharp fourth-label test for the full real inverse.],
  [#link(<einverse>)[219–229]], [The exceptional real inverses. Certified four-label comparisons.],
- [#link(<esix>)[230–232]], [Four labels for arbitrary real height germs at $E_6$.])
+ [#link(<esix>)[230–232]], [Four labels for arbitrary real height germs at $E_6$.],
+ [#link(<coefficients>)[233–249]], [Numerical probes at the first weighted separation.])
 
 The common input is the evaluation action in *Evaluation actions on finite fibers*. For the fixed pencil the last inverse recovers its full restriction table from real height gaps at the maximal real count, with a mean position in one parity.
 
@@ -4419,3 +4420,300 @@ This is exactly the seven-word list on page 227, so the decoder also works for t
 The signed projections through four labels recover the signed valuation set on all six by pages~158–159 of the foundation paper. For these conclusions it is enough to work with minors and signs in the classical critical algebra. The placed scalar interpretation supplies a measurement of each required colength and positive feasibility test. The assertion about the right class on page 219 still uses the specified boxes.
 
 #raw("invariants/lab/e6_orientation.py") implements this rule with arbitrary input labels. The chart calculation tests all 41 representatives. The independent #raw("check_e6_orientation.py") uses minors over the rational polynomial ring on 71 arcs, including 50 with ties. For both signs it compares the recovered indices to the Hessians. It also reconstructs the full signed generators from the smaller projections.
+
+#pagebreak()
+#part[XVIII   /   Numerical coefficients at the first separation][233   /   BEYOND THE HEIGHT BOXES]
+= A four-label inverse with coefficients <coefficients>
+Take a real analytic family as on page 219 with $n$ simple real sheets off the center. We work on a common splitting disk with fixed central type and quadratic summands. Retain every label, including at ties. The question here is recovery over the splitting disk, allowing further finite ramification.
+
+Take the ordinary scalar table and the labelled height germs. In a test on page 211 with $gamma_J>0$ keep the unique successful *real coefficient*, allowing either sign. This is a stronger observation than the binary answer. It can equally be read by taking a ratio of minors on the ordinary critical order.
+
+#band[*Exceptional recovery theorem.* At the first weighted rescaling that separates any heights, suppose each limiting critical point has Hessian corank at most one. Then the coefficients on projections through *four labels* determine the real right class and all labelled indices. The hypothesis itself is decided by the unaugmented observations on page 234.]
+
+In particular this holds for every set of distinct first heights, with no box, general position or separation condition. It also holds whenever each first height occurs at most three times. In the case of distinct limiting positions only $2n-5$ coefficients are needed, including any required to fix the orientation. The scalar table can be truncated through four labels in ranks six and seven and five labels in rank eight by page~159 of the foundation paper.
+
+== The proof
+The first three rows of the evaluation action recover the affine coordinates of the limiting points up to a triangular change. When points coincide, determinants recover tangent directions and in some cases a quadratic coefficient as well. Rigidity of the critical equations then fixes the first polynomial. The local height inverses at its critical points determine the entire arc.
+
+The signed test of page 230 for the $E_6$ indices continues to apply without the hypothesis on this page. For the present proof we use the actual coefficients and treat all three types together.
+
+#pagebreak()
+#tag[234   /   A TEST ON THE ORIGINAL ORDER]
+= Is every remaining cluster curvilinear?
+Let $u>v$ denote the weights of $X,Y$ on page 220 and $D$ the weight of the polynomial. Use $nu$ for order on the disk. Subtract one common height germ, for example the first entry $h_1$. Put
+$ D s=min_(i!=j) nu(h_i-h_j), quad H_i=t^(-D s)(h_i-h_1). $
+At least one difference is nonzero by page 221. Take $s$ integral by ramification and use the same units throughout. Scale the states by $x=t^(s u)X$, $y=t^(s v)Y$ and divide the centered potential by $t^(s D)$.
+
+This gives an analytic arc in the polynomial family on page 220. Indeed its heights stay bounded, so properness on page 221 bounds the coefficients, which were Laurent series. Its points stay bounded by the elimination polynomial and $X^2=-A(Y)$. Call the limiting polynomial $F$.
+
+Two labels belong to the same limiting position precisely when $H_i(0)=H_j(0)$ and $delta(i j)>s v$. The second condition says that the limiting $Y$ coordinates coincide. Two distinct critical points above the same $Y$ must have opposite nonzero $X$ and different values. This proves the rule. Each cluster size is the local length by flatness.
+
+== A correction for the contacts
+For a pair in different clusters set $c_(i j)=0$. Within a cluster of size two use $c_(i j)=nu(H_i-H_j)/3$. Within one of size at least three use $c_(i j)=delta(i j)-s v$. Put $c(S)=sum_({i,j} subset.eq S)c_(i j)$. With $w_j$ the ordered monomial weights on page 220 the criterion is
+#band[$ delta(E)=s sum_j w_j+c(E). $]
+The colength on the left minus the first summand is exactly the colength of the scaled critical order. In the monomial basis one removes the row factors $t^(s w_j)$, and in the scaled order the clusters split as a direct product. Page 235 identifies the contribution of each factor.
+
+#pagebreak()
+#tag[235   /   ONE RESIDUAL VARIABLE]
+= What a cluster contributes
+At a critical point of $F$ with local length $m>=2$ and Hessian corank one, eliminate the nondegenerate variable analytically, including the parameters. In a local coordinate $z$ the residual function has type $A_m$. This means that at the center it starts, after its constant, with a nonzero multiple of $z^(m+1)$. The projected scaled order is monogenic, with colength the sum of the pair contacts in $z$, by Vandermonde.
+
+If $m=2$, the difference of its two critical values has order three times their contact. This follows by integration of the derivative, a unit times the product of the two linear factors. If $m>=3$, then $X!=0$ at the center of this cluster. Indeed $X=0$ at a singular point forces $A'=0$. In corank one the $Y$ second derivative is then nonzero. Elimination of $Y$ leaves the cubic $X^3/3$ at the first nonzero degree. Consequently at $m>=3$ one can use $Y$ itself for $z$. Differences of $X$ are multiples of differences of $Y$ with integral coefficients. The original pair colength is exactly $s v+nu(Y_i-Y_j)$.
+
+#band[Thus each curvilinear cluster contributes exactly the sum of its $c_(i j)$. A point of corank two contributes strictly less.]
+
+For the last assertion the length is at least four, since the partials have no linear terms and remove at most two independent quadratics. Project the scaled points to a general linear form. Its contacts are the minima of the two coordinate contacts, at most $delta(i j)-s v$. The suborder it generates has colength their sum. Inclusion in the scaled order is strict because a single generator cannot generate the special algebra of embedding dimension two. This proves the test on page 234.
+
+== Inside a cluster
+Assume the test succeeds from now on. For $m>=3$ even the order of the scaled $Y_i$ on the real side is available up to reversal by triple signs, since $Y$ dominates every original difference. For $m=2$ use a linear coordinate nonzero on the Hessian kernel. Its two leading differences are along that kernel in the scaled plane. In particular the contact in this coordinate is known even at a horizontal tangent.
+
+#pagebreak()
+#tag[236   /   MINORS WITH REPEATED POSITIONS]
+= The leading determinants
+Take the ordered monomials of page 220. For $j$ labels $S$ write $M_j(S)$ for the first $j$ monomials evaluated on the *scaled* sheets, with labels as columns in a specified order. Define
+$ r_j(S)=[t^(c(S))] det M_j(S). $
+
+In each cluster write the two coordinates of its scaled points as analytic functions of the local variable on page 235 and of the parameter. This uses the analytic critical graph. Replace repeated columns of the cluster by successive divided differences in that variable, starting at order zero. The determinant loses the Vandermonde product within the cluster, of valuation exactly its contribution to $c(S)$. The resulting columns tend to the successive Taylor coefficients of the evaluated functions. This follows for powers by polynomial division, or for analytic functions by Cauchy integration on a fixed small circle.
+
+#band[For every $j$-set one has
+$ delta(S)>=s sum_(l<=j)w_l+c(S), $
+with equality precisely when $r_j(S)!=0$.]
+
+Indeed every other minor has the same contact lower bound after the row factors are removed. Its total row weight is strictly higher. This proves the claim, allowing arbitrary coincidences and vanishing minors.
+
+== One exchange
+Let $S=J i,T=J k$ give equality with $abs(J)=j-1$. Use the same order on $J$ in the two determinants, then append the distinguished column. Since $c$ is a sum of nonnegative pair contributions,
+$ gamma_J>=s(w_(j+1)-w_j)+c_(i k)>0. $
+Here $j<n$. The coefficient in the test on $J i k$ with $i$ first and $k$ second is
+$ r_j(T) slash r_j(S). $
+To see this take the first $j$ original rows and expand their determinant on $J$ and a variable last label along that column. Divide by $t^(delta(J))$. This is an integral combination of rows, zero on $J$, attaining both coordinate minima of page~146 of the foundation paper. Their normalized ratio is the stated one, hence also the coefficient by page~151 there.
+
+#pagebreak()
+#tag[237   /   RECONSTRUCTION IN THE PLANE]
+= Recovering positions and tangents
+First suppose there are at least two distinct limiting $Y$ coordinates. Compare two possible families with the same observations. The nonzero $r_2$ on pairs of distinct centers are ordinary differences of $Y$. All are comparable by exchanges since any two bases of a matrix are connected by basis exchanges. They give $Y$ up to a common affine change. In a cluster with nonhorizontal tangent the leading coefficient of an internal $Y$ difference at order $c_(i j)$ is obtained in the same units by comparing with a pair to a different $Y$ center. Zero in this test recognizes a horizontal tangent.
+
+The $r_3$ on distinct centers are affine area determinants in coordinates $(Y,X)$. If the centers span the plane, these nonzero determinants are connected by the same exchange argument. They give the row $X$ up to scaling and addition of $1,Y$ combinations, by taking one base triangle. In the collinear case subtract a linear function of $Y$ so the centers have $X=0$.
+
+#band[The common ambiguity is a triangular affine change
+$ Y mapsto d Y+e, quad X mapsto a X+b Y+c, quad a d!=0. $]
+
+For an internal pair $i,j$ at a center $P$ and a label at another center $Q$, the determinant in that order is
+$ r_3(i,j,k)=theta_Y (X_Q-X_P)-theta_X (Y_Q-Y_P), $
+where $theta=[t^(c_(i j))]((Y_j,X_j)-(Y_i,X_i))$. In the spanning case every nonzero determinant of this form can be compared with a base triangle containing $i,k$. With $theta_Y$ known, any $Q$ at a different $Y$ recovers $theta_X$, including when the determinant vanishes.
+
+If the centers are collinear, their $Y$ coordinates are pairwise distinct. Nonzero determinants for a given internal pair are connected by changing the outside label. For pairs at different centers compare $i,j,k$ and $i,k,l$ with $k,l$ the second pair. This puts all nonzero transverse components in common units. If none occur, the tangent lines are already known. This proves the assertion in every case.
+
+#pagebreak()
+#tag[238   /   ONE MORE COEFFICIENT]
+= Reading the quadratic term of a graph
+At a cluster of size at least three write the scaled critical graph for $F_X=0$ locally as
+$ X=X_P+q_1(Y-Y_P)+q_2(Y-Y_P)^2+dots. $
+The first coefficient specifies the tangent on page 237. For three labels at that center the confluent determinant on page 236 is
+$ r_3(i,j,k)=q_2 product_(alpha<beta) [t^(c_(alpha beta))](Y_beta-Y_alpha), $
+in the order of those labels. The product is nonzero. If one other center lies off the tangent, the triple can be compared with a triple using that center and the first two labels. This recovers $q_2$ in the same affine coordinates. A zero is detected by the colength test alone.
+
+#band[In particular two possible first polynomials can be compared in coordinates with identical positions, tangent lines and, wherever this argument applies, second coefficients.]
+
+For the proof we will only require the second coefficient at clusters of length at least four. Page 241 excludes a possible alignment that could interfere with these measurements at lengths four and five.
+
+== Distinct positions
+In this case at most $n-2$ ratios choose $Y$. Fix a nonzero difference and compare all other positions to its first endpoint using the second endpoint as reference. A vanishing difference is already known. There is a base triangle since the full evaluation matrix is invertible by page 220. Fix the $X$ values there by a triangular affine change. Through a pair of its vertices with distinct $Y$ one area determinant comparison then determines each additional $X$. Thus $n-3$ more ratios suffice.
+
+No slope in this reasoning presupposes distinct projections to $Y$ away from the base pair. One can also implement every step by comparing nonzero determinants and detecting zeros from the table. The remaining problem is whether different potentials in these triangular coordinates could give the same measurements. We first treat the case of clusters of size at most five.
+
+#pagebreak()
+#tag[239   /   RIGIDITY OF THE FIRST POLYNOMIAL]
+= A five-dimensional space of differences
+Let $F$ be the first limiting polynomial. Let $L$ be a second one brought into the coordinates of $F$ by page 237. Thus $L$ still has weight at most $D$. Assume at least two distinct $Y$ coordinates and local lengths at most five. At lengths four and five use the matching quadratic coefficients on page 238, justified on page 241. Write $I$ for the gradient ideal of $F$.
+
+#band[At every common position $P$ one has $L-F in frak(m)_P I_P$ in the local analytic ring.]
+
+The critical values agree there. For a simple point use $I_P=frak(m)_P$. At a multiple point choose a direction transverse to the common kernel as first variable and write $z$ for the parameter along the kernel. In the cases requiring quadratic agreement take the first variable in the $X$ direction. Solving out the first derivative gives a graph $x=g(z)$ for $F$, and $x=h(z)$ for $L$, in coordinates centered at the position. The two functions are sums of their residual functions and a unit times the square of the difference from their respective graphs.
+
+The residual functions differ by order at least $m+1$ at length $m$. By the common tangent we have $g-h=O(z^2)$, improved to $O(z^3)$ for $m=4,5$. Thus $L-F$ lies in
+$ (x-g,z)(x-g,z^m)=frak(m)_P I_P. $
+This proves the assertion, valid also at a horizontal tangent of length two.
+
+== Global membership
+The finite algebra is a product of the local algebras after complexification, and all support points are real. Hence $L-F in I$. Reduction with the highest weighted parts on page 220 uses multipliers of weights at most $u$ and $v$ for $F_X,F_Y$, respectively. The remainder is zero by independence of the basis. Since $v<u<2v$, this gives
+$ L-F=V dot nabla F, quad V=(a X+b Y+c,d Y+e). $
+The two partials minimally generate the local ideal at every position, since it has finite colength in the plane. Thus the local assertion says exactly that $V(P)=0$ at all these positions.
+
+#pagebreak()
+#tag[240   /   COLLINEAR SUPPORT]
+= When an affine field can remain
+If the centers span the plane, the vector field on page 239 is zero. If the centers are collinear they lie on a graph $X=ell(Y)$ since at least two have different $Y$. The only possible nonzero field is a constant multiple of $(X-ell(Y),0)$.
+
+At a multiple point let $T$ span the common Hessian kernel. Differentiate the gradient of $L-F=V dot nabla F$ along $T$ at the center. The two terms involving $V(P)$ and $(D^2 F)T$ vanish. The left side also vanishes. Consequently
+$ (D^2 F)(D V)T=0. $
+If $V$ is nonzero, every such tangent is therefore parallel to the line or horizontal.
+
+#band[Then $ell^2+A$ has a double zero at every multiple point, in addition to its zeros at all simple points.]
+
+For tangency to the line use differentiation of $F_X$. For a horizontal kernel one has $X=A'=0$. These zeros exceed the degree bound. Indeed their count is at least four unless there are only two positions, one simple and one multiple. In that case $n<=6$ under the length bound, so the degree bound is two. Hence $A=-ell^2$.
+
+If $ell$ is nonzero as a polynomial, consider the opposite branch $X=-ell(Y)$. The restriction of $F_Y$ to it has degree three at $E_6$ and four at $E_8$, with nonzero highest coefficient. The case $E_7$ is already impossible from $deg A=3$. All roots would have to be at the intersection of the two lines. There $X=A'=P'=0$, so $P''!=0$ by the corank condition. The root is simple, a contradiction.
+
+== The remaining symmetry
+For $ell=0$ the field only changes the coefficient of $X^3$. An extra constant rescaling of $X$ restores equality without moving any center or changing $Y$. When two first polynomials in the normal forms of page 220 agree after a triangular change, comparing the cubic and the coefficient of $X^2$ fixes the first coordinate. The leading and next pure powers of $Y$, or of $A$ in type $E_7$, fix the second one up to the reflection at $E_6$. This is the symmetry on page 222.
+
+#pagebreak()
+#tag[241   /   AVAILABILITY OF THE QUADRATIC COEFFICIENT]
+= A line tangent at a large cluster
+We justify the comparison used on page 239. Suppose a cluster of length at least four has all other centers on its tangent. Keep at least two distinct $Y$ coordinates. Make an affine substitution $z=X-ell(Y)$ for the line and translate and rescale $Y$ so the large cluster is at zero. The polynomial has the form
+$ F=k z^3/3+L(Y)z^2+U(Y)z+R(Y), $
+where $L$ is affine, $L(0)!=0$, and $deg U<=3$. We have $U=O(Y^2)$ by tangency. The critical graph has $z=O(Y^2)$, so the restriction $R$ is constant through degree three. Also $R'$ vanishes at every other center. It cannot be identically zero since some first heights differ.
+
+This excludes $E_6,E_7$ by $deg R<=4$. At $E_8$ there are just two positions. Take the second at one, so $R'$ is a nonzero multiple of $Y^3(Y-1)$. Now $U$ is a multiple of $Y^2(Y-1)$, necessarily nonzero since the quartic of $R$ must cancel on the critical graph. Rescale the polynomial and $z$ to make both multiples one.
+
+#band[If both lengths are at least two, this configuration is impossible.]
+
+Substitution of the critical graph at either point with $L$ nonzero gives the residual function
+$ R-U^2/(4L)-k U^3/(24 L^3)-k^2 U^4/(64 L^5)+O(U^5). $
+This follows by solving $2L z+k z^2+U=0$ at $z=0$. Cancellation at zero forces $L(0)=-1$. At one, the Hessian determinant must vanish. Since $R''(1)=U'(1)=1$, this forces $L(1)=1/2$.
+
+The residual coefficient of $Y^5$ at zero is now $3/40$, so the length there is four. The other length must be four as well. But its cubic and quartic coefficients in $Y-1$ are
+$ 1/2-k/3, quad -k^2/2+k-3/4. $
+They cannot vanish together. This proves the assertion, in particular excluding the alignment at lengths four and five when all lengths are at most five.
+
+#pagebreak()
+#tag[242   /   THE HIGHEST LOCAL LENGTHS]
+= Normalizing a long univariate cluster
+Continue with at least two distinct $Y$ coordinates. A curvilinear cluster of length at least six is possible here only in $E_7$ or $E_8$. Call it $P$. Use $w=X_P!=0$ and write $z=Y-Y_P$. Introduce $d,e,f$ by
+$ U(z)=-A(Y)/w^2=1+2d z+(d^2+2e)z^2+2(f+d e) z^3. $
+Thus $X slash w=sqrt(U)=1+d z+e z^2+f z^3+dots$ on the critical graph. Put $Q=P_0'(Y) slash w^3$ where $P_0$ denotes the pure polynomial called $P$ on page 220.
+
+#band[At length $m$ the difference $Q-sqrt(U) U'$ has order $m$.]
+
+This is the remaining critical equation. The coefficients of $sqrt(U)U'$ at degrees four, five and six are, respectively,
+$ 5e(d e+2 f), quad -2(e^3-3f^2), quad -7f(d f+e^2). $
+They follow by squaring the series for the graph. Thus $e^3=3f^2$ in all these cases. Neither $e$ nor $f$ vanishes, since otherwise $U$ would be a square of a linear polynomial and the displayed difference would vanish identically.
+
+At $E_7$ the polynomial $Q$ is cubic or lower. Thus $f=-d e/2$ and $e=3d^2/4$. At $E_8$ and length seven use $d f+e^2=0$, giving $e=d^2/3$, $f=-d^3/9$. In both situations the shape is unique after rescaling $z$ to make $d=1$. In the rescaled variable use the derivative of $P_0 slash w^3$ in that variable for $Q$.
+
+Indeed $U$ and the truncation $Q$ determine $F$ up to an additive constant, the factor $w^3$ and a triangular change. The unique remaining point is simple. The two distinct first heights fix the factor and the constant. The real normal form comparison on page 240 applies. As the two centers have different $Y$, their labels fix the orientation of $Y$ as well.
+
+#pagebreak()
+#tag[243   /   SIX AT ONE POSITION IN RANK EIGHT]
+= Two simple points or a double point
+For $E_8$ with $m=6$ rescale the coordinate $z$ on page 242 by $f slash e$, so that $e=f=3$. Denote the new $d$ by $k$. Then
+$ U=1+2k z+(k^2+6)z^2+6(k+1)z^3, $
+and $Q$ is the quartic truncation of $sqrt(U)U'$. The elimination polynomial in these coordinates is
+$ Q^2-U(U')^2=z^6 R_2(z), $
+$ R_2(z)=&2025(k+2)^2 z^2+216(k^3+3k^2+8k+21) z \
+ &+252 k(k+3). $
+Here $k!=-2$ by the nonzero quartic coefficient. Page 241 and its proof show that a center off the tangent is available. With three centers the bound on $deg R'$ there already gives this. Thus page 238 applies.
+
+== Two simple points
+Match the quadratic graphs as on page 239. There $L-F$ now vanishes to order at least six on the graph of $F$ at the large cluster, so belongs to $I$, enough for the vector field formula. The field vanishes at both simple points. At the large cluster its value is tangent since $nabla(L-F)=0$ there.
+
+If the simple points have different $Y$, the second component of the field is zero everywhere. Thus it also vanishes at the large cluster, whose tangent is nonhorizontal. Apply the argument on page 240. Its degree count here uses three centers including a multiple point.
+
+Otherwise the field has a constant direction, being a constant vector times $Y-Y_0$ where $Y_0$ is the shared coordinate of the simple points. On $X=g(Y)$ at the large cluster the gradient of $L-F$ vanishes to order at least three by the matching graphs. The first component in the differentiated field formula gives
+$ 2g(Y)(V_X-g'(Y)V_Y)=O((Y-Y_P)^3), $
+where subscripts on $V$ indicate its components. Since $Y_P!=Y_0$ and $g$ has nonzero quadratic coefficient, a nonzero constant direction is impossible. The field is again zero.
+
+#pagebreak()
+#tag[244   /   THE REMAINING DOUBLE POINT]
+= A quartic separating the shapes
+If the remaining center is double, $R_2$ on page 243 has a double root. Its discriminant is
+$ 11664(2k+7)^2 B(k), quad B(k)=k^4-k^3-24k^2-36k+36. $
+At $k=-7/2$ the root $b=14/45$ has $Q(b)=U'(b)=0$ and $U(b)=832/6075$. These give distinct simple points at the same projection, already treated. Thus $B(k)=0$. Write
+$ b=-4(k^3+3k^2+8k+21) slash (75(k+2)^2). $
+At all four roots of $B$ we have $b U'(b)!=0$.
+
+== An observable quantity
+Let $X=g(Y)$ be the graph at the large cluster, and $Q_0$ the other center. Put $Delta=Y_(Q_0)-Y_P$. Use the quantity
+$ T=frac(X_(Q_0)-X_P-q_1 Delta,q_2 Delta^2), $
+with the coefficients of page 238.
+The denominator is nonzero. All triangular changes cancel, so pages 237–238 recover this number. In the coordinates of page 243,
+$ T=(Q(b) slash U'(b)-1-k b) slash (3 b^2). $
+
+#band[The four values of $T$ at the roots of $B$ are distinct. They are the roots of
+$ 3T^4+30T^3-150T^2+100T-375=0. $]
+
+For verification work modulo $B$ over the rationals. The denominator of $b$ and the elements $b,U'(b)$ have gcd one with $B$ after clearing denominators. Form the matrix of multiplication by the displayed expression for $T$ on $1,k,k^2,k^3$. Its characteristic polynomial is the displayed quartic divided by three, with gcd one with its derivative. This four-dimensional calculation is included in the checks on page 249.
+
+Consequently the parameter $k$ is determined. As on page 242 there are only two centers. Their different heights fix the scalar and their positions fix the orientation. This finishes all cases with at least two different $Y$ coordinates.
+
+#pagebreak()
+#tag[245   /   A SINGLE PROJECTED POSITION]
+= Two centers over one coordinate
+Suppose now the limiting $Y$ coordinates all coincide. The two centers have $X=plus.minus w!=0$ and different heights. Write $z=Y-Y_0$ at this coordinate. Both $A'$ and $P'$ vanish there. Write
+$ A=-w^2+a z^2+b z^3. $
+If $A$ is constant, then $P'$ is a pure power with all its roots at this coordinate. This gives $3+3$ in $E_6$ or $4+4$ in $E_8$ with $Y_0=0$. The difference of heights fixes $abs(w)$ and the labels at the two centers. The lower height is at positive $X$.
+
+Otherwise choose $w$ to refer to the larger cluster. Indeed the residual derivatives are $P'+A' X$ on the two branches. Their difference has order one or two, so the smaller length is at most two. The coefficients in $X A'$ on the branch at $w$, starting in degree one, are
+$ 2a w, quad 3b w, quad -a^2 slash w, quad -5a b slash (2w), $
+$ -(a^3+6b^2 w^2) slash (4w^3), quad -7a^2 b slash (8w^3). $
+
+#band[The other possibilities are exactly $5+1$ at $E_6$ and $5+2$ at $E_7$.]
+
+If $a!=0$ the two lengths must be one and $n-1$, since otherwise their sum is too small. At $E_7$ the fourth coefficient cannot cancel as $b=1$. At $E_8$ cancellation of the fourth requires $b!=0$ and the sixth then cannot cancel. At $E_6$ necessarily $b=0$, $Y_0=0$, $a^2=sigma w$ and $P'=sigma z^3-2a w z$.
+
+If $a=0$ and $b!=0$ the lengths are two and $n-2$. A common linear term of $P'$ would prevent this. At $E_8$ the quartic coefficient cannot cancel. At $E_7$ we have $b=1$, $Y_0=0$ and $P'=-3w z^2$. The two first heights in each case fix $w$ with sign and the additive constant. We next resolve the remaining signs using the smaller observations.
+
+#pagebreak()
+#tag[246   /   ORIENTING THE CLUSTERS]
+= The local order on the common projection
+In each cluster on page 245 the limiting $X$ is nonzero, so $Y$ is a local coordinate. The original triple tests give the order of the actual $Y$ positions up to reversal within each cluster. The residual derivative in the scaled variable is an analytic unit times the product of the $m$ linear factors in this cluster. Its sign factor is the sign of the central coefficient of degree $m$ in that derivative.
+
+Consequently at the leftmost point the sign of the second derivative is the sign factor times $(-1)^(m-1)$. It is positive exactly when the height increases to the next point. For even $m$ this comparison fixes the orientation if the factor is known. For odd $m$ it determines the factor even without an orientation. The residual indices in either order are determined by the adjacent comparisons. Add a negative direction exactly on the branch with $X<0$.
+
++ For $4+4$ both factors are positive. For $5+1$ the fifth coefficient on page 245 fixes the sign of $a$. A reversal in the large cluster is permitted by the central reflection.
++ For $3+3$ compare area determinants using two labels at the first center and one at the second, then one at the first and two at the second, keeping one label in each. The two nonzero determinants on page 236 are the corresponding leading $Y$ differences times the common $X$ gap up to the ordering signs. This fixes the relative orientation, leaving just the common reflection.
+
+== Five and two in rank seven
+The two-point order is fixed as above. At the large center the limiting graph is $X=w-Y^3 slash (2w)+dots$. Take four labels there, then exchange the fourth for a label at the other center. Use $r_4$ on page 236 with rows $1,Y,X,Y^2$. The first determinant is a fixed nonzero multiple of the six leading pair differences, by the cubic coefficient. The second is a fixed nonzero multiple of the three differences of the retained triple, by the gap to $-w$. Reversing the five-point order changes just the second sign.
+
+The needed ratio sign would use five labels directly. Its complementary test uses four. All index parities were already determined above, so the identity on page~157 of the foundation paper gives the required sign from the smaller test. This fixes the last orientation.
+
+#pagebreak()
+#tag[247   /   FROM FIRST POSITIONS TO ENTIRE ARCS]
+= Why the local inverses suffice
+We have matched the first polynomials, after reflection if allowed. At different limiting $Y$ coordinates page 237 aligns the orders within all clusters of size at least three. Indeed a leading internal difference can be compared to a difference to another center. Both are dominated by the $Y$ coordinate on the original disk. Cases with only one limiting $Y$ were treated on page 246.
+
+At each limiting position of local length $m$ take a miniversal base of the function germ, including the constant. The map from a neighborhood of the first polynomial in the family of page 220 to the product of these local bases is an analytic isomorphism of germs. Indeed analytic versality on page 21 gives the local maps. Their differentials are projection of the monomial variations to the respective critical algebras. The full algebra is the product of these algebras and those monomials are a basis. Apply the inverse function theorem.
+
+== A real inverse in one variable
+After splitting, the local bases can use the centered univariate polynomial with leading term $epsilon Z^(m+1)/(m+1)$, $epsilon=plus.minus 1$, and all terms through degree $m-1$. For $m>=3$ choose the coordinate increasing in $Y$ on the critical graph. Its order on the sheets is the one already determined. For $m=2$ the two heights themselves fix the order once the cubic sign is chosen. At $m=1$ there is just the height parameter.
+
+On ordered simple real roots of the derivative with zero sum and an arbitrary constant, the ordered value map has invertible differential by polynomial evaluation. It is proper over the region of strict alternating adjacent comparisons specified by the sign. Indeed bounded values bound the positions by dilation. In a contrary normalized limit all critical values would be equal, forcing a pure power by counting multiplicities. Root collisions give adjacent ties. The source is connected and the target convex, so the map is one-to-one. Nonadjacent ties are allowed.
+
+This recovers every local base parameter at each small positive time. Hence the scaled parameter germs agree, and undoing the scaling proves the theorem on page 233. The index is the sum of the known transverse index and the one-variable index. The fixed models of page 229 apply to these families as well. #h(1fr) □
+
+#pagebreak()
+#tag[248   /   INTERPOLATING THE FIRST POLYNOMIAL]
+= From proof to linear equations
+Assume two distinct first $Y$ coordinates occur and every local length is at most five. The reconstruction of the first polynomial can then be implemented by linear algebra after obtaining the ratios on pages 236–238.
+
+Choose scales for the nonzero $r_2$ and $r_3$ separately. Use single exchanges starting from a minor with at least two different centers. Within a multiple cluster, internal edges with a nonzero tangent component can be changed one endpoint at a time. This gives the links between different internal pairs in the collinear argument on page 237. At least one nonzero area involving two centers exists. Otherwise all centers and all tangents are on one line, excluded by the line argument on page 240, including its horizontal double-line case.
+
+Using one representative per center, take $i,j$ at different $Y$. Set $Y_i=X_i=X_j=0$. For the other coordinates use
+$ Y_k=r_2(i,k), quad X_k=r_3(i,j,k) slash Y_j. $
+These choices are compatible because the scaling of the $X$ row remains free after fixing the units of $Y$. Form a parametrized polynomial graph $b(z)$ at each cluster of length $m$, with Taylor terms through degree $l=floor(m/2)$. Use the position alone at a simple point, the tangent at length two or three and also the quadratic term at four or five. At a horizontal length-two point use $X$ as parameter.
+
+#band[For the unknown polynomial $L$ of weight at most $D$, impose
+$ L(b(z)) equiv H_i (0) mod z^(m+1), quad
+ nabla L(b(z)) equiv 0 mod z^(l+1). $]
+
+The true polynomial satisfies these equations by the critical graph expansion. For any solution, comparison with the exact graph leaves the first congruence unchanged, since the displacement and gradient both have order at least $l+1$ and $2l+2>=m+1$. Thus its difference from the true polynomial is in the local ideal on page 239. The Hessian still kills the required tangent. Pages 239–240 therefore prove uniqueness, with only the free cubic on the double line, which can be set to $X^3/3$. This interpolation does not require guessing the normalizing triangular change.
+
+#pagebreak()
+#tag[249   /   AN EXAMPLE AND CHECKS]
+= A five-label sign from four labels
+In rank seven take $s=1$ and give the polynomial on the scaled disk by
+$ F_t=X^3/3-X+(X-1)B, quad B=Y^3-147t^2 Y-286t^3. $
+The two derivatives give $X^2=1-B$ and $(X-1)(Y^2-49t^2)=0$. The first cluster has $X$ tending to one and $Y slash t$ in the order
+$ -11,-7,-2,7,13. $
+Use labels 1 through 5 in that order. The second cluster has $X$ tending to negative one and $Y slash t=-7,7$ on labels 6 and 7. On the original disk the full colength is $28+10+1=39$ by page 234. The indices in this label order are $1,0,1,0,1,1,2$, by the two Hessian entries on $Y=plus.minus 7t$ and the negative determinant on $X=1$.
+
+For the distinguished pair $4,6$ consider $J={1,2,3}$ and $K={5,7}$. With the determinant orientations of page 236 the coefficient on $J$ is
+$ frac(r_4(1,2,3,6),r_4(1,2,3,4))=frac(4,18 dot 14 dot 9)=1/567. $
+Indeed the cubic graph coefficient is $-1/2$ and the $X$ gap is $-2$. The complementary coefficient is
+$ frac(r_3(5,7,6),r_3(5,7,4))=7/3. $
+Its positive sign and the opposite index parities determine the first sign. Three of the labels have the identical height $-2/3$ in scaled units.
+
+== Reproduction
+#raw("invariants/lab/exceptional_coefficients.py") implements the test, position recovery and rational interpolation on page 248. The remaining normalizations and local inverses are mathematical arguments. #raw("check_exceptional_coefficients.py") checks the computations on pages 241–245 symbolically, both ratios here by exact series, 15 product configurations and five polynomial interpolations. One interpolation splits a length-four cluster. Newton lifting after scaling the local roots gives precision 44 in that example, beyond its full minor order 36. Sign-only recovery of the whole class outside the boxes of page 219 is not asserted.
