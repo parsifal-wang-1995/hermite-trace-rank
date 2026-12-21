@@ -28,6 +28,7 @@ For fixed residual dimension and a bound on the Milnor number a single rational 
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<readings>)[2]], [Compute a measurement and solve a symmetric variance example.],
  [#link(<realization>)[17]], [Build one covariance model before choosing the germ.],
+ [#link(<cubic-model>)[323]], [Realize every real $P_8$ unfolding with eight variances.],
  [#link(<nine>)[96]], [Realize the plane family through length nine on nine variances.],
  [#link(<lower>)[173]], [Bound the growth of model size in fixed dimension.],
  [#link(<ambiguity>)[47]], [See identical critical values with different indices.],
@@ -36,7 +37,7 @@ For fixed residual dimension and a bound on the Milnor number a single rational 
  [#link(<simple>)[273]], [Find the exact cutoffs by simple type and real form.],
  [#link(<quartic-inverse>)[280]], [Recover a continuous modulus at arbitrary collision rates.],
  [#link(<cubic-inverse>)[297]], [Recover the cubic family in three variables at arbitrary rates.],
- [#link(<routes>)[323]], [Index of all topics and the symmetric recovery theorem.])
+ [#link(<routes>)[329]], [Index of all topics and the symmetric recovery theorem.])
 
 The likelihood convention throughout is minimization of the negative log likelihood. The assertions about germs and Morse indices are local.
 
@@ -5943,7 +5944,139 @@ One fixed rational covariance model can exhibit both sides of the example, with 
 As a separate check, $p$ splits into six distinct linear factors modulo 499. In this specialization the code tests all 256 colengths for both signs, equality on all seventy four-sets, and 120 five-label comparisons per sign. The analytic lifting, equality for every stationary order and general classification are written proofs.
 
 #pagebreak()
-#part[Guide   /   Topics and the variance example][323   /   TOPIC INDEX]
+#part[XXIII   /   An optimal model for ternary cubics][323   /   EIGHT VARIANCES]
+= A fixed model for the entire real $P_8$ family <cubic-model>
+The realization on page 322 allows many diagonal entries. How small can the model be if we ask for every central smooth ternary cubic and all its analytic unfoldings? The central position may move as in the plane results on page 90.
+
+#band[*Optimal realization.* Eight variances are necessary and sufficient. The following one rational four-dimensional diagonal covariance space works. Its rows have the form $(1,a,b,c)$ with
+$ (a,b,c)=(-1/2,0,0), quad (1/2,0,0), $
+$ (-1,-2,0), quad (-1,1,plus.minus 1), $
+$ (1,4,0), quad (1,-2,plus.minus 2). $
+The central samples lie on one explicit rational path of strictly positive samples. General analytic unfoldings use sample changes in the same model, including changes that break the symmetry of the path.]
+
+In particular the two families on page 318 occur in a model of the smallest possible size for versal realization. One can even use the same factor for both likelihoods. The real equivalence allows the one positive scale square and a parameter-dependent additive term. This statement concerns the $P_8$ family. Page 322 also treats other types at length eight.
+
+== Why the number is optimal
+The sample of a diagonal model contributes at most one real parameter per diagonal entry. Simultaneous scaling is absorbed by scaling the state and adding a constant. At a central function of Milnor number eight the general unfolding requires seven independent directions modulo the gradient ideal and constants. Differentiate a proposed realization of a miniversal family at zero. State changes contribute only to the gradient ideal, and the central function itself has zero class by the homogeneous Euler identity. Thus the sample must supply all seven directions. This is the argument on page 74.
+
+For the upper bound use two groups of one row and two groups of three. The transverse coordinates in a three-row group form a triangle. Its second and third moments give the two transverse terms in a real Hesse cubic. The motion of the center gives the last direction in the Milnor algebra.
+
+#pagebreak()
+#tag[324   /   A PATH WITH ZERO HESSIAN]
+= Two triangles and two singletons
+In group order take
+$ a=(-1/2,1/2,-1,1), quad r=(0,0,1,-2), quad n=(1,1,3,3). $
+Let $49/100<=u<=11/20$. Use the central variances $d_i=1+u a_i$ throughout each group. Write $M$ for the average with group probabilities $m_i=n_i/8$. After diagonal division at this center take
+$ X_i=a_i slash d_i-M(a slash d), quad Z_i=r_i slash d_i. $
+Separate the scale and write the normalized variances as one plus linear forms. In the first two groups use $X_i x$. In each triple take $X_i x+Z_i L_j$ with
+$ L_1=-2y, quad L_2=y+sqrt(3)z, quad L_3=y-sqrt(3)z. $
+This just scales the last state and permutes the last two rows if necessary. Subtracting the mean in $X$ changes the basis by the scale direction. Thus the linear model is fixed.
+
+#band[Choose a signed group functional $N$ by
+$ N(1)=1, quad N(X)=N(X^2)=N(Z^2)=0. $
+Use group masses $W_i=(m_i+N_i)/2$, spread equally within each group. The actual sample entry is $8 d_i W_i slash n_i$.]
+
+The four equations are nonsingular. In the indicated row order their determinant is $36 slash ((4-u^2)(1-u^2))^2$. Page 326 verifies positivity. With $R=y^2+z^2$ and $T=y^3-3y z^2$ the within-triple averages of $L,L^2,L^3$ are $0,2R,-2T$. Hence the means of all normalized linear forms vanish for $M$, and the first and second moments vanish for $N$. Page 64 gives zero gradient and Hessian for the profile.
+
+== The remaining cubic
+Put $H=M+3N$. The cubic of the profile is minus one sixth of
+$ A x^3+B x R+C T, $
+$ A=H(X^3), quad B=6H(X Z^2), quad C=-2H(Z^3). $
+All three coefficients are rational functions of $u$. The overall factor can be absorbed by a real cube root.
+
+#pagebreak()
+#tag[325   /   THE REAL MODULUS]
+= The Hesse parameter of the profile
+A smooth real plane cubic is real projectively equivalent to a member
+$ v_1^3+v_2^3+v_3^3-3k v_1 v_2 v_3=0, quad k in RR, quad k!=1. $
+See A. Bonifant and J. Milnor, #link("https://content.ems.press/assets/public/full-texts/serials/lem/63/1/15340/online/10.4171-lem-63-1-2-2.pdf#page=33")[*On real and complex cubic curves*, Theorem 6.3]. A scalar on the equation is absorbed by scaling all three variables. Thus this classification applies to the leading function in real linear coordinates.
+
+In the forms on page 324 set $v_j=x+L_j$. The Hesse polynomial becomes
+$ 3(1-k)x^3+9(2+k)x R-6(1-k)T. $
+When $A C!=0$, rescale $x$ and the pair $y,z$ by real cube roots to reduce the two pure coefficients to one.
+
+#band[The coefficient still to be matched is
+$ lambda=B slash root(3,A C^2), quad
+ lambda(k)=frac(3(2+k),root(3,4)(1-k)). $
+It suffices to traverse the whole real line with nonzero derivative. The value $-3 slash root(3,4)$ corresponds to the singular triangle $v_1 v_2 v_3=0$ and is skipped for smooth cubics.]
+
+== Locating the center
+Page 326 gives a zero $u_C$ of $C$ and a later zero $u_A$ of $A$. In the open interval between them, $A>0,C<0$. There $B$ has a unique zero. The coefficient $lambda$ decreases strictly from positive infinity to negative infinity. Thus for each $k$ one solves
+$ 4 (1-k)^3 B^3=27(2+k)^3 A C^2 $
+in this interval. There is exactly one solution, including at $k=-2$ where $B=0$.
+
+It follows that the central cubic covers the required family. Higher order terms of the central germ are removable by page 298. The choice of coordinates fixes a real identification with the prescribed function. To get all its unfoldings we still need a differential calculation, since varying a single parameter only covers the modulus.
+
+#pagebreak()
+#tag[326   /   A RATIONAL SIGN CERTIFICATE]
+= One interval for all smooth real classes
+Define two rational functions, differentiating in $u$,
+$ E=3C(X_4-X_3)+B(Z_4-Z_3), $
+$ J=3A C B'-B(C A'+2A C'). $
+The first tests sample changes within the triples. The second tests variation of the modulus, since
+$ lambda'=J slash (3 A C root(3,A C^2)). $
+
+Here is an exact sign calculation using only the four equations on page 324. For each rational function in the table, reduce to lowest terms with denominator positive at the left endpoint. For a numerator or denominator $P$ of degree $d$ use the coefficient list in *increasing* powers of $v$ of
+$ (100+100v)^d P((49+55v) slash (100+100v)). $
+The denominator lists are strictly positive. The table gives the numbers of positive then negative coefficients of the numerator. No coefficient is zero.
+
+#table(columns:(54%,23%,23%),stroke:none,inset:4pt,
+ fill:(x,y)=>if calc.even(y){rgb("#eaf5f2")},
+ [Function],[Positive],[Negative],
+ [$W_i-n_i slash 64$, $i=1,2$],[6],[0],
+ [$W_i-n_i slash 64$, $i=3,4$],[5],[0],
+ [$A$],[6],[1],
+ [$B$],[2],[3],
+ [$C$],[1],[5],
+ [$E$],[0],[6],
+ [$J$],[16],[0])
+
+To reproduce the lists without inversion set $p=Z_3^2 slash Z_4^2$. Then
+$ N_3=frac(X_1 X_2,(X_3-X_1)(X_3-X_2)-p(X_4-X_1)(X_4-X_2)), quad N_4=-p N_3. $
+Use the constant and linear equations for $N_1,N_2$. This is also checked by independent matrix inversion in the script on page 328.
+
+Descartes' rule gives one positive root for each of the three mixed lists. Direct substitution gives $C(1/2)<0<B(1/2)$ and $B(13/25)<0<A(13/25)$. Hence $u_C<1/2<u_B<13/25<u_A$. The table proves the derivative assertion of page 325 and the uniform strict mass bound $W_i slash n_i>1/64$.
+
+#pagebreak()
+#tag[327   /   SAMPLE DERIVATIVES]
+= Six directions below the cubic
+At a selected smooth cubic consider the critical algebra of the profile with its maximal ideal filtration. Its associated graded algebra is the quotient by the three partial derivatives of the cubic, by the regular sequence argument on page 298. The dimensions are $1,3,3,1$. We need the sample derivatives and one to span. Multiplying by the unit $S_w$ on page 18 replaces their span by that of the reciprocals of the eight normalized linear factors. For a factor $1+l$ use $1-l+l^2$ through degree two.
+
+== Group averages
+The derivatives of the cubic give, in degree two,
+$ 3A x^2=-B R, quad 3C(y^2-z^2)=-2B x y, quad 3C y z=B x z. $
+A quadratic basis is $R,x y,x z$. The averages of the reciprocals within each group have lower terms $1-X_i x$ and quadratic term $X_i^2 x^2+2 Z_i^2 R$. Thus they span three directions through degree two. Indeed the three rows
+$ 1, quad X, quad 2 Z^2-B X^2 slash (3A) $
+are independent by the four-row determinant on page 324.
+
+== Within each triangle
+Use the contrasts $(-1/3,1/6,1/6)$ and $(0,1,-1) slash (2 sqrt(3))$. They give $y,z$ respectively on the three forms $L_j$. Applied to their squares they give $-(y^2-z^2)$ and $2y z$. For either $w=y$ or $w=z$ the resulting reciprocal combination through degree two is therefore
+$ -Z_i w+2Z_i (X_i+B Z_i slash (3C))x w. $
+
+#band[For each $w$ the two triangles supply both the linear and the quadratic direction, since both radii are nonzero and $E!=0$ by page 326. Together with the averages this gives rank seven modulo the third power of the maximal ideal.]
+
+This accounts for six nonconstant directions. The only remaining class is cubic. The calculation with quadratic relations is valid modulo the third power regardless of the higher terms of the profile.
+
+#pagebreak()
+#tag[328   /   THE LAST DIRECTION]
+= Motion of the center supplies the socle
+Differentiate the normalized profile along the path of page 324. Modulo the gradient ideal and constants this is a sample variation. Indeed all other changes come from the choice of state coordinates, the critical scale and an additive function. The separated scale variable can be set to zero. The profile along the path has no constant, linear or quadratic terms, so its derivative starts with the cubic having coefficients $-(A',B',C') slash 6$.
+
+#band[This cubic is nonzero in the graded quotient. The invariant cubics in the ideal of the leading derivatives are spanned in coefficient coordinates by
+$ (3A,B,0), quad (0,2B,3C). $
+Adjoining $(A',B',C')$ gives determinant $-3J!=0$.]
+
+In fact a cubic in that ideal is a linear vector field applied to the leading cubic. Average the field over the permutations of the three $L_j$. For an invariant cubic this does not change the result. A matrix commuting with these permutations acts separately by scalars on the $x$ axis and the transverse plane, by a rotation through a third of a turn and a reflection. These are the two displayed directions.
+
+Thus the sample variations and one span the full algebra by page 327. Apply the analytic flow on page 21 at the chosen center. Strict positivity persists on shrinking parameter neighborhoods, and the uniform dimension and optimality assertions of page 323 follow. #h(1fr) □
+
+== Two explicit statistical centers
+The top cubic of page 318 is $-2x^3+6 epsilon x z^2+y^3$. At $epsilon=1$ it has $k=-2$, since it is $y^3-2T(x,z)$ in the notation of page 324. At $epsilon=-1$ it is $y^3-(x+z)^3-(x-z)^3$ and has $k=0$. The corresponding $u$ are about $0.5103133841$ and $0.5026750278$.
+
+#raw("invariants/lab/ternary_cubic.py") verifies the sign certificate and two direct jet rank calculations. With #raw("--hesse") and a rational $k$ it returns a polynomial and an isolating interval for the center. The optional #raw("--csv") exports its nodes and approximate positive central samples. The sample deformations follow by analytic versality.
+
+#pagebreak()
+#part[Guide   /   Topics and the variance example][329   /   TOPIC INDEX]
 = Topics and the variance example <routes>
 #table(columns: (16%, 84%), stroke: none, inset: 1.75pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
@@ -5972,7 +6105,8 @@ As a separate check, $p$ splits into six distinct linear factors modulo 499. In 
  [#link(<exceptional-full>)[250–272]], [All exceptional arcs. Four labels for indices, five for the class.],
  [#link(<simple>)[273–279]], [Sharp cutoffs for all real simple types with and without the real form.],
  [#link(<quartic-inverse>)[280–296]], [The first continuous quartic family and its sharp inverse.],
- [#link(<cubic-inverse>)[297–322]], [Cubics in three variables and the sharp five-label inverse.])
+ [#link(<cubic-inverse>)[297–322]], [Cubics in three variables and the sharp five-label inverse.],
+ [#link(<cubic-model>)[323–328]], [Eight variances for the entire real ternary cubic family.])
 
 When real critical points meet, how much of their Morse theory can we read from the lattice of functions on the solutions? We study a variance hyperplane with $p$ equal sample entries on one side and $q$ on the other. The sample sum on the second side crosses a critical value. We ask for the indices of the individual solutions, with their labels retained but their coordinates hidden.
 

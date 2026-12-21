@@ -4,7 +4,7 @@
 
 ## 1. Real critical points and statistical models
 
-**[Critical points of linear covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ) · [Topic index](statistics/indices.pdf#page=323)
+**[Critical points of linear covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ) · [Topic index](statistics/indices.pdf#page=329)
 
 The score equations supply a finite algebra. The first variation of its evaluation action gives projected colengths. For a symmetric variance hyperplane collision these detect rectangles among sign directions. Folded Hamming distance then determines the inertia on each real side.
 
@@ -14,7 +14,7 @@ For a simple central singularity, the [table of sharp label cutoffs](statistics/
 
 * For **real recovery**, start with the [variance hyperplane](statistics/indices.pdf#page=3), compare the [four-height inverse](statistics/indices.pdf#page=50), then compare ambiguity [in products](statistics/indices.pdf#page=102) and [at one fixed positive sample](statistics/indices.pdf#page=192). For arbitrary height germs see [signed recovery in the D series](statistics/indices.pdf#page=211), [numerical recovery in the exceptional types](statistics/indices.pdf#page=250), [the quartic modulus](statistics/indices.pdf#page=280) and [the ternary cubic modulus](statistics/indices.pdf#page=297).
 * For **covariance pencils**, first decide what can vary. The [global inverse](statistics/indices.pdf#page=28) moves both slopes and masses. The [local inverse](statistics/indices.pdf#page=110) holds slopes fixed. The latter recovers the nonreal contacts at the maximal real count.
-* For **model construction**, start with [one model for a bounded family](statistics/indices.pdf#page=17). The [single-logarithm bound](statistics/indices.pdf#page=173) applies a weighted sampling theorem to the [gradient quotient](statistics/indices.pdf#page=127). The [sextic construction](statistics/indices.pdf#page=184) treats the stronger requirement of controlling all coefficients in fixed coordinates.
+* For **model construction**, start with [one model for a bounded family](statistics/indices.pdf#page=17). For the [real ternary cubic family](statistics/indices.pdf#page=323), one four-dimensional model with eight variances is optimal. The [single-logarithm bound](statistics/indices.pdf#page=173) applies a weighted sampling theorem to the [gradient quotient](statistics/indices.pdf#page=127). The [sextic construction](statistics/indices.pdf#page=184) treats the stronger requirement of controlling all coefficients in fixed coordinates.
 * For **global enumeration**, the [adjugate calculation](statistics/indices.pdf#page=146) uses general symmetric matrices and a generic sample. Its local corrections only need two ranks at each matrix. The draft obtains **5,289** at size six and dimension seventeen. [Sturmfels, Timme and Zwiernik, Table 1](https://arxiv.org/pdf/1909.00566#page=9) report 5,341. The [Newton certificate](../invariants/score-certificate.pdf) proves the lower bound 5,289 independently. The equality and discrepancy remain research claims for review.
 
 ### Results and proof sources
@@ -68,6 +68,17 @@ For a simple central singularity, the [table of sharp label cutoffs](statistics/
 | [The quartic inverse, pp. 280–296](statistics/indices.pdf#page=280) | A continuous modulus in two residual variables. Four labels are necessary and sufficient for the indices and right class throughout $X_9$. [Symbolic checks](../invariants/lab/check_quartic_inverse.py) cover the two-position charts, residual coefficients and lower example. |
 | [The ternary cubic inverse, pp. 297–317](statistics/indices.pdf#page=297) | At $P_8$ the exact cutoff is five for indices and analytic right equivalence, allowing arbitrary contact orders and a hidden real form. An exterior label gives measurements in the kernel plane at $D_4,D_5,E_6$. [Complementary tests](statistics/indices.pdf#page=315) recover the last Hessian sign. |
 | [A nested obstruction, pp. 318–322](statistics/indices.pdf#page=318) | Two arcs with identical height germs and integral orders on every four-set, with an $E_6$ and an $A_2$ cluster at first separation. All separate stationary scalar tables agree. [Exact lifting and tests](../invariants/lab/check_cubic_inverse.py) with optional CSV output. |
+| [An optimal ternary cubic model, pp. 323–328](statistics/indices.pdf#page=323) | A rational space of eight variances realizes every real $P_8$ class. Analytic sample changes span the full deformation space. The [center solver](../invariants/lab/ternary_cubic.py) also verifies the sign and jet certificates. |
+
+To reproduce the two statistical centers in the five-label example, run from the repository root
+
+```sh
+python3 -B invariants/lab/ternary_cubic.py --hesse=-2 --csv Hesse-minus2.csv
+python3 -B invariants/lab/ternary_cubic.py --hesse=0 --csv Hesse-zero.csv
+python3 -B invariants/lab/check_cubic_inverse.py --csv Cubic-inverse.csv
+```
+
+The first two commands print exact algebraic center descriptions and export decimal approximations of the positive samples. The last exports rational coefficients of the two scaled polynomial families in a shared root basis. These files concern different coordinates. The passage between the unfoldings is the local analytic existence argument on [page 328](statistics/indices.pdf#page=328).
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 

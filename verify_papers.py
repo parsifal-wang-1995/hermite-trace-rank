@@ -47,7 +47,7 @@ TOPICS = {
     "sizes": (
         "minimal_models", "quartic_obstruction", "small_universal", "d_models",
         "exceptional_models", "exceptional_centers", "quartic_family", "length_ten",
-        "weighted_cubic",
+        "weighted_cubic", "ternary_cubic",
     ),
     "degree": ("adjugate_smoothing", "kernel_polynomial", "certify_scores --workers 4"),
 }
