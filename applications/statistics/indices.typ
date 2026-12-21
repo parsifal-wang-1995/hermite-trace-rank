@@ -37,7 +37,7 @@ For odd $p$, the two colengths on four sheets are 3 and 4. At the midpoint scale
 For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch. Pages 6–10 give the inverse including the residual ambiguity in the choice of lifts.
 
 == What the full action sees
-Pages 11–13 connect the full action to the discriminant and a sharp bound on the alternating Morse count. The proof uses the evaluation action of the foundation paper. The classical route uses projected colengths and the Hessian. Pages 14–15 show why the family matters. Two sample paths in a single product model have identical scalar hierarchies but different absolute alternating counts. Pages 47–49 keep even the exact critical values fixed. Pages 50–62 classify the four-value inverse for $D_4$ and identify precisely which classes these observations separate.
+Pages 11–13 connect the full action to the discriminant and a sharp bound on the alternating Morse count. The proof uses the evaluation action of the foundation paper. The classical route uses projected colengths and the Hessian. Pages 14–15 show why the family matters. Two sample paths in a single product model have identical scalar hierarchies but different absolute alternating counts. Pages 47–49 keep even the exact critical values fixed. Pages 50–62 classify the four-value inverse for $D_4$. Pages 102–109 give unbounded ambiguity even with exact heights and every stationary order read separately.
 
 #pagebreak()
 #tag[02   /   THE GENERAL COMPARISON]
@@ -1906,3 +1906,147 @@ The lower $A,D,E$ types are included by the deformations on page 95. Pages 96–
 
 == Reconstructing an example
 Choose the chart and parameter on page 97. The command #raw("python3 -B invariants/lab/quartic_family.py four -4") selects the quartic $-(x^4-8 x^2 y^2+y^4)$. The program first verifies the path and then isolates the required center by rational bisection. At each comparison the sign is known before squaring. It prints the bracket and outward intervals for the nine center variances and the corresponding original sample entries.
+
+#pagebreak()
+#tag[102   /   UNBOUNDED AMBIGUITY]
+= What all separate readings can miss
+The one-model theorem at nine lets us return to the inverse problem of the opening pages. Fix the exact critical values, including their labels. Keep the ordinary and centered scalar hierarchies and all the analogous hierarchies of stationary values of any jet order, as defined on page 41 of the foundation paper. Can we at least count the local minima?
+
+#band[*Product theorem.* For each $r>=1$, one fixed rational model of $9r$ diagonal entries has positive analytic sample paths with $9^r$ simple real critical points near their respective centers. The following data can be made identical along all these paths.
++ The entire list of labelled analytic critical heights, pairwise distinct for small positive parameter.
++ The ordinary and Hessian-centered evaluation readings on every labelled subset, at every collinear interior placement and positive scale.
++ The corresponding ordinary restriction tables of every stationary height order $P_m$, $m>=1$.
+
+Yet for each $0<=j<=r$ one of the paths has exactly $2^(r-j)$ local minima and absolute alternating Morse count $3^j$.]
+
+The model is the direct product of $r$ copies of page 96. The real answer is local at a single collision for each sample path. We always use the positive parameter side and known positive extra scale directions. The theorem separates measurements of the individual orders. A comparison that stacks generators from two orders, as in Theorem M of the foundation paper, uses additional data.
+
+== The two ingredients
+First we need real quartics in two different chambers with a common open set of critical-value vectors. We construct them by letting one critical point go to infinity. A separate exact example uses the same nine rational heights on both sides.
+
+Second, Cartesian products introduce restrictions that need not be products of subsets. Agreement of the original tables alone would not prove the result. We use the monodromy of the nine critical points to make every needed rank generic in both chambers simultaneously. This also handles all orders of stationary interpolation.
+
+#pagebreak()
+#tag[103   /   A LIMITING QUARTIC]
+= Eight finite critical points
+We seek two open sets of quartics with the same attainable heights and different indices. The following limiting polynomial has a double direction at infinity. Choose $a$ between $0.7712$ and $0.7713$ with
+$ 2a^3(a+2)=1+2a, quad k=(1+2a)/6. $
+The endpoints bracket a root. Set
+$ g(x)=-x^4+4(1-a)x^3/3+2a x^2-k, quad
+ q(x)=x^2+s x+1/10. $
+Then $g'=-4x(x+a)(x-1)$ and the critical values at $-a,0,1$ are $0,-k,k$.
+
+Put $f=g+q^2=c x^3+b x^2+d x+e$, so $c=2s+4(1-a)/3$, $b=s^2+2a+1/5$, $d=s/5$ and $e=1/100-k$. Choose $0.36<s<0.38$ so that
+$ f(-b/(3c))=e-(b d)/(3c)+(2b^3)/(27c^2)=0. $
+Indeed substituting the bounds on $a$ gives positive sign at $0.36$ and negative at $0.38$. Throughout, $q>0$, $c>0$ and $b^2>3c d$. The two critical values of $f$ are therefore opposite, by reflection in its inflection point.
+
+#band[The quartic
+$ F_0(x,y)=g(x)+(y^2-q(x))^2=f(x)-2q(x)y^2+y^4 $
+has eight finite simple real points. Their multiset of critical values is invariant under negation.]
+
+At $y=0$ we get the two points of $f$. The second derivative in $y$ is $-4q$, so these are a maximum and a saddle. At $y=plus.minus sqrt(q)$ we get the three critical points of $g$ twice. The transverse second derivative is $8q$, giving two minima and four saddles. Thus the index counts in orders zero, one and two are $(2,5,1)$ for the eight points. Equality of some heights at this stage poses no problem because the points are all simple.
+
+#pagebreak()
+#tag[104   /   THE NINTH POINT]
+= Matching an open set of exact heights
+Add $epsilon x^4$ to $F_0$ and vary independently the eight coefficients of
+$ 1,x, y^2,x y^2,x^2 y^2, y,x y,x^2 y. $
+Write $F$ for this family. On the eight points of page 103 the evaluations are invertible. The first two handle the axis points. The three terms divisible by $y^2$ interpolate the symmetric remainders at three distinct first coordinates, and the last three interpolate the antisymmetric part. This is the differential of the eight critical values.
+
+== One escaping critical point
+At $epsilon=0$ the two homogenized cubic derivatives meet at infinity at $[1:0:0]$. In coordinates $v=y/x$, $w=1/x$ the two linear terms at the original polynomial are $3c w$ and $-4v$. The intersection is simple. The eight varying coefficients preserve this point at $epsilon=0$, and leave the linear system invertible nearby. The implicit functions satisfy
+$ w=-4epsilon/(3c)+O(epsilon^2), quad v=O(epsilon). $
+Indeed no added term contributes a linear $v$ or $w$ to the first homogenized equation. In particular $y$ stays bounded. The ninth height is
+$ H=-frac(27c^4,256 epsilon^3)+O(epsilon^(-2)). $
+For $F$ the two principal Hessian entries at this point have respective leading signs $"sign"(epsilon)$ and negative, with orders $-1,-2$ in $epsilon$. The mixed entry has order at least $-1$. The point is a saddle for $epsilon>0$ and a maximum for $epsilon<0$.
+
+For either $F$ or $-F$, replace its escaping height $h$ by $(-1/h)^(1/3)$ with the real cube root. This extends analytically across zero with nonzero derivative, of opposite signs in the two families. Together with the eight finite heights it gives local coordinates in both cases by the block derivative above. Label the finite points to match their limiting values. Take the new ninth coordinate small and positive. Thus $F$ with positive $epsilon$ and $-F$ with negative $epsilon$ realize a common open set of height lists and have counts $(2,6,1)$ and $(2,5,2)$. The respective leading quartics have four and two real lines and no multiple complex line. We may take all nine heights distinct.
+
+#pagebreak()
+#tag[105   /   AN EXACT PAIR]
+= A verifiable nine-point example
+One can check the separation without taking a limit. Write
+$ H=e x^4+c x^3+b x^2+v x+w + (p x^2+q x+r)y^2+(l x^2+m x+z)y+y^4 $
+with $c=1.032622535$ and $b=1.874808635$, both exact rationals. Use the nine remaining coefficients and the eighteen state coordinates as unknowns. Match the following list for $H$ in the first system and $-H$ in the second.
+#band[$ -10^11, -0.424, -0.4234, -0.4144, -0.0001,  0.0002, 0.41435, 0.4235, 0.4241. $]
+All decimals in the targets are exact. Include the two first derivatives at each point for a square system of size 27. The script #text(font: "DejaVu Sans Mono", size: 9pt)[matched_quartics.py] contains the two rational seed lists and certifies solutions by the contraction argument on page 88.
+
+#table(columns: (24%, 46%, 30%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [System], [Indices in the order above], [Leading term],
+ [$H$], [$(1,0,0,1,1,1,2,1,1)$], [$e>0$],
+ [$-H$], [$(0,1,1,0,1,1,1,2,2)$], [$e<0$])
+
+The program takes two rational updates with a numerically proposed inverse rounded to a rational matrix. Acceptance uses interval arithmetic alone. The cube radius is $10^(-42)$, with contraction factor below $10^(-36)$ and displacement below $10^(-69)$. The bound on $1-C D H$ for the system implies that the proposed left multiplier $C$ is invertible. The checks also give $p<0$, $p^2>4e$, nonzero Hessian determinants with the stated indices, and absolute affine determinants greater than $1/100$ for every triple.
+
+The nine points exhaust each gradient system by the leading quartic and Bézout. The explicit example is for the single-factor calculation on page 106. The simultaneous statements for arbitrary products and jet orders use generic choices in the open sets on page 104.
+
+#pagebreak()
+#tag[106   /   NINE EVALUATION ROWS]
+= Why the basic hierarchies agree
+Let $F$ be a real quartic with simple leading lines, nine real simple critical points $p_i$ and no three of the points collinear. The expression
+$ f(x,y,t)=t^4 F(x/t,y/t) $
+is polynomial. Its critical points are $t p_i$, values $t^4 F(p_i)$ and Hessian determinants $t^4 J_i$, where $J_i=det "Hess" F(p_i)$. All points belong to the one central germ, of length nine. Page 96 therefore gives a positive statistical realization in the same rational model for both choices of page 105. One can match the common additive term by rescaling each sample as on page 60.
+
+#band[The ordinary Smith list on any nonempty subset is the corresponding prefix of
+$ (0,1,1,2,2,2,3,3,4). $
+The centered list subtracts two from every entry. The absolute alternating counts are three and one.]
+
+*Proof.* On the directions the ranks of evaluation by degree at most $j$ on all nine points are $1,3,6,8,9$ through degree four. Indeed the leading gradient cubics are a regular sequence. Reduction by them gives the filtered dimensions of the quotient by the actual derivatives, since the nine distinct points already give dimension nine.
+
+The residue relation is $sum_i P(p_i)/J_i=0$ through degree three. For each homogeneous term this follows by applying the relative trace dual identity to the corresponding function on the scaled family. The order of the trace would be negative if the sum did not vanish. Thus the unique relation at degree three has full support and every eight columns are independent.
+
+Any three points are affinely independent. Any five are independent on quadratics by separating each point with two lines through the others. If a conic vanished on six, multiply it by all affine forms and apply the residue relation. Independence on the three remaining points forces vanishing on those too, a contradiction. Thus every restriction has the ranks obtained by truncating the full ranks at the subset size. Substituting $t p_i$ and comparing image dimensions modulo powers of $t$ gives the lists as on page 3. #h(1fr) □
+
+#pagebreak()
+#tag[107   /   LABELLED QUARTICS]
+= Full monodromy of the critical points
+Let $U$ be the open set of complex polynomials of degree four in two variables with squarefree leading form and nine simple critical points. It is a nonempty Zariski open set in affine space of dimension fifteen. The critical points form a finite étale cover of degree nine. Indeed they stay away from infinity by the leading condition, and the two cubic equations meet transversely.
+
+#band[The cover obtained by ordering all nine points is irreducible. In particular any nonempty real open chart of fully labelled quartics with all points real is Zariski dense in this cover.]
+
+*Proof.* Over two distinct ordered positions the two gradient equations at each give four independent linear equations on the coefficients. Send the positions to $(0,0),(1,0)$ by an affine change. The terms $x,y,x^2,x y$ suffice. Thus the incidence is a vector bundle over an irreducible base before the restriction to $U$. Its nonempty restriction remains irreducible. Monodromy on points is doubly transitive.
+
+For a transposition, fix a sufficiently small $a>0$ and take
+$ x^4/4-x^3/3+y^4/4-y^2/2+a x y^2. $
+The axis has a double critical point at zero and a simple one at one. Off the axis,
+$ y^2=1-2a x, quad x^2(x-1)+a(1-2a x)=0. $
+There are six simple points. Two roots of the cubic are asymptotic to $plus.minus sqrt(a)$ and the third tends to one. Adding $-u x$ and circling $u=0$ interchanges just the two near the origin. Double transitivity now gives every transposition.
+
+The action on orderings is transitive, so that cover is connected. It is smooth, hence irreducible. On a real chart, analytic continuation in the fifteen coefficient variables proves the density assertion. #h(1fr) □
+
+[K] F. Sottile and T. Yahl, #link("https://arxiv.org/pdf/2108.07905#page=8")[*Galois Groups in Enumerative Geometry and Applications*], for this general method of computing monodromy. The incidence and the simple branch above concern the gradient system itself.
+
+#pagebreak()
+#tag[108   /   MATCHING GENERIC RANKS]
+= Generic choices under an exact constraint
+The nine heights are submersion coordinates on each of two full real charts near a matched pair on page 104. This follows already from the nine-parameter inverse there. Alternatively, their differential is evaluation through degree four, of rank nine by the two leading cubics. Keep all fifteen coefficients. By shrinking, each chart has coordinates consisting of the same open ball of height lists and six free real variables.
+
+For each of $r$ independent blocks, choose the two quartics with common heights and independent free variables. The matching space is locally a product of open balls. Choosing either quartic in each block gives one of $2^r$ projections. Every projection is open into the product of $r$ real labelled charts.
+
+#band[Fix any countable collection of matrices of polynomials in the $r$ quartics and their labelled critical coordinates. There exist matched choices for which each matrix has the same rank under *all* $2^r$ projections.]
+
+*Proof.* The complex product of the ordered covers is irreducible by page 107. For each matrix the locus of maximal rank is nonempty Zariski open, by the minors. It is dense on every real open chart by the same continuation argument as before. Its inverse image under each open projection is open dense on the matching space. Apply the Baire category theorem to the countable intersection.
+
+We can require all $9^r$ sums of heights, with one summand from each block, to be distinct. Each forbidden coincidence is a proper linear equation in the independent height lists. #h(1fr) □
+
+== Scope
+Each rank test is applied to one chosen tuple at a time. The argument includes all tests specified in advance with rational polynomial entries. Applied to one-row matrices of coefficients, it even gives equality of valuations of any fixed countable collection of rational expressions in these data and $t$, wherever defined. Take coefficients in $t$ in their numerators and denominators. Signs and comparisons involving the two tuples together are outside this argument.
+
+#pagebreak()
+#tag[109   /   STATIONARY INTERPOLATION]
+= Passing to every jet order
+For any selection of factors write $p_i$ for the product points indexed by words of length $r$. Use the scaled polynomials of page 106 and negate both choices in each block. Take the average of the $r$ summands. All $9^r$ critical points $t p_i$ are simple for $t!=0$, with determinant orders $4r$. Their heights are $-t^4$ times the matched averages.
+
+Let $D_(m,d)$ evaluate all state derivatives of orders one through $m$ at *all* $p_i$ on polynomials of degree at most $d$. Let $V_(S,d)$ evaluate values on a subset $S$ in that same basis. Put
+$ a_(m,d)(S)="rank" binom(D_(m,d),V_(S,d))-"rank" D_(m,d), $
+where the first matrix stacks rows. Use no derivative rows for $m=0$. These are countably many polynomial rank tests on page 108.
+
+#band[The image of the projection of $P_m$ on $S$ modulo $t^k$ has real dimension $sum_(0<=d<k) a_(m,d)(S)$.]
+Indeed, collect a convergent series in $(x,t)$ by total degree $d$. A piece is $t^d Q_d (x/t)$ with $deg Q_d<=d$. A derivative of order $l<=d$ on the sheets is $t^(d-l)$ times the derivative on the directions. Higher orders vanish. Thus each degree independently requires $Q_d in ker D_(m,d)$. Every finite set of compatible pieces is realized by their sum. Evaluation on that kernel has the displayed rank difference.
+
+These dimensions for every $k$ determine every projected Smith list by successive differences. The centered ordinary lists shift by $-2r$. The foundation comparison gives the asserted scalar readings.
+
+Finally page 96 realizes each factor in the same rational model. Invertible analytic state changes preserve all $P_m$ by composition. A scale square also preserves them by restriction to zero and extension independent of that variable. Rescale positive samples as on page 60 to match constants exactly. The Morse polynomial of the full model, including the positive scale directions, is
+$ (1+6z+2z^2)^j(2+5z+2z^2)^(r-j). $
+Evaluation at zero and minus one proves the product theorem. #h(1fr) □

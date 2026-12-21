@@ -6,7 +6,7 @@ import pymupdf
 import typst
 
 ROOT = Path(__file__).resolve().parent
-PAPERS = {"foundation/evaluation": 53, "applications/statistics/indices": 101}
+PAPERS = {"foundation/evaluation": 53, "applications/statistics/indices": 109}
 
 
 # Both drafts carry this release date. Pin the metadata to make rebuilds

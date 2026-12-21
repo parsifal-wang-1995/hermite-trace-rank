@@ -26,6 +26,8 @@ The first ambiguity occurs on three sheets. The families with roots `(0,t,2t)` a
 
 The [same-height example](applications/statistics/indices.pdf#page=47) explains why a joint comparison matters. Two positive sample paths in one model have exactly the same four distinct critical values and the same separate scalar tables. On one side of the collision the lowest stationary point is a strict local minimum for one path and a saddle for the other.
 
+The [product theorem](applications/statistics/indices.pdf#page=102) shows that the ambiguity can grow without bound. In a single model of $9r$ variances, the same $9^r$ distinct labelled heights and the same scalar tables for all subsets and every stationary jet order allow between one and $2^r$ local minima, attaining each power of two. An [explicit pair](invariants/lab/matched_quartics.py) has nine matching rational values and absolute local degrees three and one. The proof for arbitrary products uses full monodromy of the labelled gradient points.
+
 ## The four-value inverse
 
 [Four real critical values of a $D_4$ family](applications/statistics/indices.pdf#page=50) give three real classes after finite ramification when the values are generically distinct. The possible index lists in increasing height order are $(0,1,1,1)$, $(1,1,1,2)$ and $(0,1,1,2)$ after removal of the nonsingular quadratic part. A [degree-nine equation](applications/statistics/indices.pdf#page=54) gives the affine configurations. The [descent rule](applications/statistics/indices.pdf#page=56) computes the least ramification and every projected colength from consecutive gap orders, also allowing permanent ties.
@@ -104,6 +106,7 @@ python3 -B invariants/lab/small_universal.py
 python3 -B invariants/lab/exceptional_models.py
 python3 -B invariants/lab/exceptional_centers.py
 python3 -B invariants/lab/quartic_family.py
+python3 -B invariants/lab/matched_quartics.py
 python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
 python3 -B invariants/lab/quartic_design.py
