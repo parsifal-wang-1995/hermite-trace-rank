@@ -34,7 +34,8 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
  [#link(<inertia>)[44–53]], [Real Morse indices], [Generation of a gradient ideal, precision, minimal data and product orders.],
  [#link(<caustic>)[54–58]], [Caustic], [A bound for the multiplicity in a versal deformation and its equality case.],
  [#link(<maxwell>)[59–62]], [Maxwell and Stokes], [Heights on generic lines, pair readings and linear relations.],
- [#link(<polar>)[63–67]], [The polar curve], [A sharp Maxwell minimum and a contact estimate on every subset.])
+ [#link(<polar>)[63–67]], [The polar curve], [A sharp Maxwell minimum and a contact estimate on every subset.],
+ [#link(<pham>)[68–72]], [Pham singularities], [All four multiplicities from a product of roots of unity.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
@@ -1255,3 +1256,110 @@ has order $(2m-2)(p-1)/mu$ since $x^(p-1)$ has leading term $-y^m/m$. The homoge
 For $p>m+1$ there are $m$ sheets of position order $1/m$ with distinct leading $y$ and determinant order $2-2/m$. The other $(p-1)(m-1)$ sheets have $x$-order $1/(p-1)$ and $y$-order $r=(p-2)/((p-1)(m-1))$. Their determinant order is $1+(m-2)r$. Each of the $p-1$ leading $x$-values gives $m-1$ different leading $y$-values. Within such a group contact is $r$ by the first gradient equation. All other pairs involving this second collection have contact $1/(p-1)$. Now use W.
 
 #text(size: 10pt)[The script #raw("invariants/lab/bifurcation.py") checks fifteen gradient lines by resultants and ten of the corresponding polar projections independently.]
+
+#pagebreak()
+#tag[PHAM SINGULARITIES   /   68]
+= Stokes multiplicities from a product of roots <pham>
+Consider a Pham singularity
+$ f(x)=sum_(i=1)^n x_i^(a_i+1)/(a_i+1), quad mu=product_i a_i. $
+Discard quadratic summands. Thus $a_i>=2$. Put $rho_i=1/a_i$ in increasing order, allowing ties. Label the critical points by $z$ in the grid $E=product_i mu_(a_i)$, where $mu_a$ denotes the group of complex $a$-th roots of unity.
+
+#band[*Grid formula.* On a general versal line the evaluation order is that of the points $(t^(rho_i) z_i)_i$. For any nonzero weight vector $w$ on the labels, the contracted order on page 59 is
+$ lambda(w)=min_(0<=beta_i<a_i) {sum_i rho_i beta_i : sum_(z in E) w_z z^beta != 0}. $]
+
+*Proof.* Use a polynomial versal deformation on a general line, with critical equations $x_i^(a_i)=t B_i (x)$ and $B_i (0)!=0$. Choose analytic $a_i$-th roots of the units $B_i$. The coordinate change $x_i arrow.r x_i/B_i (x)^(1/a_i)$ has invertible linear part and carries all equations to the product model. Evaluations of the monomials in the given box are a basis. The character table is invertible, so the minimum is finite. #h(1fr) □
+
+This works on the full line even when the unperturbed product has extra cancellations. A relation among the *values of an additive potential* on a rectangle may hold identically for pure linear perturbations. Page 59 instead uses derivatives in the entire versal space, whose evaluation order we have just computed.
+
+[15] gives the caustic, Maxwell and mixed Stokes counts for Pham germs and the pure Stokes count in one variable and for two odd derivative exponents. We derive one counting formula for the pure locus in arbitrary dimension and parity. It involves products over the coordinates rather than a search over the $mu$ points.
+
+#pagebreak()
+#tag[FOUR LABELS   /   69]
+= Which moments can be first?
+For a tuple of four grid points use signs $(+,+,-,-)$ in order. Write $lambda$ for the minimum weight of a monomial with nonzero signed sum. Allow repeated labels for now, taking $lambda=infinity$ if all sums vanish. The entries in a single coordinate have one of the following types.
+
+#table(columns: (14%, 53%, 33%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Type], [Ordered entries], [Number at exponent $a$],
+ [$C$], [All the same], [$a$],
+ [$P$], [$(x,y,x,y)$ with $x!=y$], [$a(a-1)$],
+ [$Q$], [$(x,y,y,x)$ with $x!=y$], [$a(a-1)$],
+ [$R$], [$(x,-x,y,-y)$ with $y!=plus.minus x$], [$a(a-2)$ for even $a$, else zero],
+ [$D$], [The signed first moment is nonzero], [All remaining choices])
+
+Indeed two unordered pairs on the unit circle with the same nonzero sum are the same chord, including a collapsed chord. If the sum is zero, each pair is antipodal.
+
+#band[Let $d,p,q,r$ be the least coordinate weights $rho_i$ of types $D,P,Q,R$ respectively, using infinity for an absent type. Then
+$ lambda=min(d,2r,p+q,p+r,q+r). $]
+
+*Proof.* Type $D$ gives a first moment and type $R$ gives a nonzero second moment. A coordinate of type $P$ and one of type $Q$ have a signed product equal up to sign to the product of the two nonzero differences. For a type $R$ coordinate paired with $P$ or $Q$ the analogous product uses $x-y$ or $x+y$ from $R$, also nonzero.
+
+Conversely any monomial cheaper than the displayed minimum avoids $D$. If it uses $R$ it can use only one such variable to power one and constants. Otherwise it uses just constants and at most one of the two matching types. Its signed sum is zero in each case. #h(1fr) □
+
+For mixed signs $(2,-1,-1)$ and three distinct points the least weight is simply the first coordinate weight where they are not all equal. A point on the circle cannot be the midpoint of two different points on it.
+
+#pagebreak()
+#tag[PURE STOKES FORMULA   /   70]
+= A count without listing quadruples
+For $j=2,3,4$ let $B_j (u)$ count ordered tuples of $j$ distinct points with $lambda>=u$, using a pair difference, the mixed relation and the pure relation respectively. Use $u>0$ and write $(v)_j=v(v-1) dots (v-j+1)$. Let $I={i:rho_i<u}$ and $L={i:rho_i<u/2}$. Put $b=product_(i in I)a_i$, $h=mu/b$. The pair and triple counts are $B_j (u)=b(h)_j$ for $j=2,3$.
+
+Let $s_i$ be the number of choices at coordinate $i$ other than type $D$, namely $2a_i^2-a_i$ plus $a_i(a_i-2)$ for even $a_i$. Count all quadruples before deleting coincidences. Coordinates outside $I$ have $h^4$ choices together. For each $i in L$ put $J_i={j in I:j>i, rho_j<u-rho_i}$.
+
+#band[*Theorem Z.* The unrestricted count $A$ satisfies
+$ A/h^4= product_(i in L) a_i product_(j in I without L)s_j
+ + sum_(i in L) 2 a_i (a_i-1)
+ (product_(j<i) a_j) (product_(j in J_i) a_j^2)
+ (product_(j in I, j>i, j in.not J_i) s_j). $
+The desired count is
+$ B_4 (u)= A-(2mu^2-mu)-(4mu-3) B_2 (u)-2B_3 (u). $]
+
+*Proof.* The first term has constant entries on $L$. In the sum, $i$ is the first nonconstant coordinate. It must have type $P$ or $Q$ by page 69. For $j in J_i$ only that matching type and constants are possible. Every remaining active coordinate can use all types except $D$. The strict cutoffs account for ties.
+
+Exactly $2mu^2-mu$ tuples have the same two multisets. With three distinct labels, repeating across signs contributes $4(mu-2) B_2$ and repeating on one side contributes $2B_3$. With two distinct labels remaining, the patterns of multiplicities three and one or two on each side of opposite sign contribute $4 B_2+B_2$. This proves the subtraction. #h(1fr) □
+
+#pagebreak()
+#tag[INTEGRATING THE COUNT   /   71]
+= Four multiplicities for every grid
+Form the sorted set $0=u_0<u_1<dots<u_s$ consisting of zero, the coordinate weights and all sums of two coordinate weights, permitting repetition. For $j=2,3,4$ put
+$ T_j=(mu)_j+sum_(l=1)^s (u_l-u_(l-1)) B_j (u_l). $
+On distinct tuples all weights are finite by the character table. The list contains every possible first nonzero weight by page 69. Thus the sum adds up $1+lambda$ over the ordered tuples.
+
+#band[For every list of positive integer derivative exponents the four multiplicities are
+$ C=sum_i mu(1-1/a_i), quad M=(T_2-3C)/2, quad
+ "mixed"=T_3/2, quad "pure"=T_4/8. $]
+
+The first follows from the diagonal Hessian for a linear perturbation. The next is W. For the last two apply X. A mixed relation occurs twice among ordered triples. A pure relation occurs eight times by interchange within each pair and interchange of the two pairs. Repeated numerical weights in different coordinates pose no difficulty.
+
+#table(columns: (26%, 11%, 11%, 13%, 16%, 23%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Exponents], [$mu$], [$C$], [$M$], [Mixed], [Pure],
+ [$(2,2)$], [4], [4], [3], [18], [5],
+ [$(2,3)$], [6], [7], [10], [80], [62],
+ [$(4,4)$], [16], [24], [114], [2100], [6850],
+ [$(3,4,6)$], [72], [162], [2778], [209076], [3620127])
+
+== Calculation
+Run #raw("python3 -B invariants/lab/pham_stokes.py 3 4 6") for the last row. Prefix products evaluate page 70 using at most a linear number of integer products and divisions per threshold, with binary searches for the cutoffs. There are at most quadratically many thresholds in the number of coordinates. The bit lengths of the counts grow with $log mu$.
+
+Without arguments the program checks [15, Theorems 3–5] for 199 univariate cases and 231 odd plane cases. Independently it enumerates signed tuples up to symmetry on 32 small grids and checks every tail count by direct evaluation of the character table in cyclotomic fields.
+
+#pagebreak()
+#tag[INDEPENDENT ELIMINATION   /   72]
+= Checking the counts without labelling
+Let $P$ be the monic critical-value polynomial and $Q$ the monic polynomial at the pair sums $h_i+h_j$ for $i<j$. Put $P_2(z)=2^mu P(z/2)$. Suppose the arc meets the simple locus and avoids all the relations generically. Write $A=v("disc" P)$. In the versal base let $U$ and $W$ denote the orders along the arc of the reduced mixed and pure equations.
+
+#band[$ U=v("Res"(Q,P_2))-A, quad
+ W=(v("disc" Q)-(mu-2) A)/2. $]
+
+*Proof.* In the resultant a repeated label in $h_i+h_j-2h_k$ supplies one of $plus.minus(h_i-h_j)$. Taking both possibilities accounts for $A$. In the pair-sum discriminant every two overlapping pairs leave an ordinary difference. For any two labels the shared third index can be chosen in $mu-2$ ways. The disjoint pairs give the square of the pure equation by the argument of X. #h(1fr) □
+
+These identities work directly on the coefficients. For instance, with $p_j=sum h_i^j$ and $p_0=mu$, the $k$-th power sum of the roots of $Q$ is
+$ 1/2 (sum_(j=0)^k binom(k,j)p_j p_(k-j)-2^k p_k). $
+Newton identities give $Q$.
+
+== A separate check
+The script #raw("invariants/lab/stokes_resultants.py") perturbs each plane example by
+$ -t(2x+3y+5x^2/2+7y^2/2+11x y). $
+It eliminates $y$ from the first critical equation over the punctured disk and obtains $P$ by a resultant. For three univariate examples it uses $-t(2x+3x^2/2)$. It then computes the orders above for seven examples through nine sheets. At a singular constant Sylvester matrix, replace the dependent rows by their relations with the independent rows and divide each by its largest common power of the parameter. This records the determinant order exactly and terminates for a nonzero determinant.
+
+These checks compare particular lines with the generic answers. The proof of the general counts is on pages 59 and 62 and 68–71.

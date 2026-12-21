@@ -30,6 +30,7 @@
 | [W, pp. 59–61](evaluation.pdf#page=59) | The full and pair readings on that same line | Maxwell multiplicity and its bounds at fixed caustic multiplicity |
 | [X, p. 62](evaluation.pdf#page=62) | Linear combinations of evaluation columns on a generic versal line | Multiplicities of generalized Stokes sets |
 | [Y, pp. 63–67](evaluation.pdf#page=63) | Two projections of the polar curve and a stationary contact bound | The sharp Maxwell minimum at fixed Milnor number, with equality cases |
+| [Z, pp. 68–72](evaluation.pdf#page=68) | The derivative exponents of a Pham germ | All four bifurcation multiplicities, including pure Stokes relations in arbitrary dimension and parity |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 
@@ -154,3 +155,5 @@ The [proof for the caustic](evaluation.pdf#page=54) uses a generic inverse branc
 For $\mu>1$ the [minimum Maxwell multiplicity](evaluation.pdf#page=63) is $\binom{\mu-1}{2}$. It is attained exactly at corank one or at corank two with nonzero cubic after splitting. [Exact checks](../invariants/lab/bifurcation.py) compute the two discriminants and Hessian norm from elimination and verify a second calculation in a different parameter.
 
 For a general linear relation between heights the [contracted column formula](evaluation.pdf#page=62) uses the full versal line. This distinction matters when a perturbation by linear functions preserves extra cancellations.
+
+For a Pham germ the order on that line is a product of univariate orders. The [counting formula](evaluation.pdf#page=70) handles the exceptional cancellation when two antipodal pairs have equal sum. The [calculator](../invariants/lab/pham_stokes.py) tests its counts against character sums in cyclotomic fields. A [second check](../invariants/lab/stokes_resultants.py) uses the discriminant of the polynomial of pair sums. Both inputs and outputs are exact.

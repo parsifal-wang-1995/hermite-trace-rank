@@ -16,6 +16,8 @@ $$
 
 The first answers the inequality asked on [page 2 of Vassiliev’s paper](https://arxiv.org/pdf/1701.03909#page=2). The second is sharp for every $\mu$. [Pages 63–67](foundation/evaluation.pdf#page=63) characterize equality by comparing two projections of the same polar curve. [Exact eliminations](invariants/lab/bifurcation.py) test the formulas. The proofs also give classical computations using discriminants and colengths.
 
+For [Pham singularities](foundation/evaluation.pdf#page=68), a change of coordinates turns the entire evaluation order into a product of grids of roots of unity. [The calculator](invariants/lab/pham_stokes.py) computes the caustic, Maxwell, mixed and pure Stokes multiplicities in any dimension, including even derivative exponents. For $x^4/4+y^5/5+z^7/7$, run `python3 -B invariants/lab/pham_stokes.py 3 4 6`.
+
 ## What the tensor remembers
 
 **[The main paper](foundation/evaluation.pdf)** starts from the regular representation and asks how much survives two successive operations. Passing to an integral evaluation tensor preserves the split order up to isomorphism. Passing on to its scalar values retains exactly the projected colengths when every labelled restriction is available at one interior placement.
@@ -120,6 +122,8 @@ python3 -B invariants/lab/exceptional_centers.py
 python3 -B invariants/lab/quartic_family.py
 python3 -B invariants/lab/matched_quartics.py
 python3 -B invariants/lab/bifurcation.py
+python3 -B invariants/lab/pham_stokes.py
+python3 -B invariants/lab/stokes_resultants.py
 python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
 python3 -B invariants/lab/quartic_design.py
