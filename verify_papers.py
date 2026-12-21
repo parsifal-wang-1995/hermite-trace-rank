@@ -19,7 +19,8 @@ TOPICS = {
         "foundation/check_orders", "foundation/check_metric", "foundation/check_signed",
         "foundation/check_sparse_probes", "foundation/check_recognition",
         "foundation/check_ordinary_inverse",
-        "check_adaptive_filtration", "check_branch_counts", "second_variation", "centered_orders", "centered_collision",
+        "check_adaptive_filtration", "check_branch_counts", "check_retained_branch",
+        "second_variation", "centered_orders", "centered_collision",
     ),
     "marks": (
         "foundation/check_heights", "foundation/check_socle", "foundation/check_forms",
