@@ -1,6 +1,12 @@
-# What does a degree leave out?
+# Technical archive
 
-**New research collection** · [What three sites recover](research-guide.pdf) · [All papers and scope](RESEARCH.md) · [The hierarchy](hierarchy.pdf) · [Exact computation](central-level.pdf) · [Branch filtrations](branch-filtrations.pdf) · [Sharp copy budgets](repetition-bounds.pdf) · [Lean](lean/README.md) · [Checks](checks/README.md)
+[Current foundation](../foundation/evaluation.pdf) · [Statistical application](../applications/statistics/indices.pdf) · [Repository guide](../README.md)
+
+This directory preserves earlier article paths, computations and formal proofs. The common construction and active development are in the two linked drafts.
+
+## What does a degree leave out?
+
+**Earlier collection** · [What three sites recover](research-guide.pdf) · [All papers and scope](RESEARCH.md) · [The hierarchy](hierarchy.pdf) · [Exact computation](central-level.pdf) · [Branch filtrations](branch-filtrations.pdf) · [Sharp copy budgets](repetition-bounds.pdf) · [Lean](lean/README.md) · [Checks](checks/README.md)
 
 The extension compares the information in a single degree, labelled restrictions and repeated whole branches. In the [five-point example](research-guide.pdf#page=3), changing one triple changes three complex critical degrees by 1, 4 and 9. For two branches of fixed indices an adaptive design needs only a bounded number of scalar queries to recover the entire multibranch Hilbert function.
 

@@ -129,6 +129,41 @@ def coplanar():
     assert sp.factor(M[:, [0, 1, 2, 5]].subs(h, 1).det()) == -4 * (r - u) ** 2
 
 
+def plane_pair():
+    """Check both cubic starting configurations and the rational chart on p. 188."""
+    import sympy as sp
+
+    x, y = sp.symbols("x y")
+    for sign, expected in ((1, [0, 1, 1, 1]), (-1, [1, 2, 1, 1])):
+        q = sign * sp.sqrt(3)
+        f = x**3 / 3 - x * y**2 + q * y**2 - x
+        P = sp.Matrix([[1, 0], [-1, 0], [q, sp.sqrt(2)], [q, -sp.sqrt(2)]])
+        assert sp.Matrix([[1, u, v, v * v] for u, v in P.tolist()]).det() != 0
+        inertia = []
+        for (u, v), h in zip(P.tolist(), (-2, 2, 0, 0), strict=True):
+            point = {x: u, y: v}
+            assert 3 * f.subs(point).expand() == h
+            assert all(f.diff(z).subs(point) == 0 for z in (x, y))
+            H = sp.hessian(f, (x, y)).subs(point)
+            inertia.append(1 if H.det() < 0 else (0 if H[0, 0] > 0 else 2))
+        assert inertia == expected
+        frame = sp.Matrix([P.row(1) - P.row(0), P.row(2) - P.row(0)])
+        a, b = (P.row(3) - P.row(0)) * frame.inv()
+        assert all(sp.simplify(v).is_zero is False for v in (a, b, a - 1, b - 1, a + b - 1))
+        X, Y = P.row(0) + sp.Matrix([[x, y]]) * frame
+        g = f.subs({x: X, y: Y}, simultaneous=True).expand()
+        C = g.coeff(x, 2).coeff(y, 1)
+        A = -C * b * (2 * a + b - 1) / (a * (a - 1))
+        B = -C * a * (a + 2 * b - 1) / (b * (b - 1))
+        normalized = (
+            -sp.Rational(2, 3)
+            + A * (x**3 / 3 - x**2 / 2)
+            + B * (y**3 / 3 - y**2 / 2)
+            + C * x * y * (x + y - 1)
+        )
+        assert sp.simplify(g - normalized) == 0
+
+
 def inertia():
     # A symmetric block with all zero diagonals.
     for k in range(2, 10):
@@ -140,6 +175,7 @@ if __name__ == "__main__":
         raise SystemExit("Verification requires Python assertions.")
     inertia()
     coplanar()
+    plane_pair()
     total = 0
     for k, d, s in [(2, 3, 1), (2, 3, 3), (2, 4, 2), (2, 5, 2), (3, 3, 2), (4, 3, 2), (3, 4, 1)]:
         cost, fails = case(k, d, s)

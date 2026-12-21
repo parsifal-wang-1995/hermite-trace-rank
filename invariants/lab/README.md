@@ -1,4 +1,6 @@
-# Exact examples for What three sites recover
+# Exact computations
+
+For the two current papers see the [verification commands](../../README.md#reproduce-the-current-papers) and [complete list of check groups](../../verify_papers.py). The original examples and their individual commands follow.
 
 Start in the parent directory, `invariants/`, with Python 3.11 or newer. The [guide](../research-guide.pdf) explains the motivating computations. The [index](../RESEARCH.md) links the proofs. Use an environment with assertions enabled.
 

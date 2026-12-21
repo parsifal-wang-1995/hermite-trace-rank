@@ -1,8 +1,8 @@
 # Evaluation actions on finite fibers
 
-**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Exact examples](check_orders.py)
+**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=189) · [Exact examples](check_orders.py)
 
-The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. The paper then asks four further questions.
+The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. For a first application follow the [numerical coefficient](evaluation.pdf#page=151) to the [marked reconstruction theorem](evaluation.pdf#page=174). With one common contact order, the sharp label cutoff is two more than the residual dimension. The [statistics chapter](../applications/statistics/indices.pdf#page=273) also treats unequal rates in the simple and plane quartic families. Four other uses of the same action follow.
 
 * [When do two analytic families agree?](evaluation.pdf#page=30) Keep the order, centered heights and nonsingular quadratic data. A joint test on one good arc suffices under the identity of the critical-value polynomials over the whole base. The [trace formulation](evaluation.pdf#page=34) uses the differential of the Lyashko–Looijenga map.
 * [Which real indices are determined?](evaluation.pdf#page=44) The relative differential kernel gives admissible stationary heights. A determinant selects generating heights. The residue forms on the Smith blocks give the individual indices. [Separate observations can fail](../applications/statistics/indices.pdf#page=102) even with all the numerical heights.
@@ -68,6 +68,8 @@ The construction starts with [multiplication on the normalization](#1-why-an-act
 | [Realizability, pp. 186–187](evaluation.pdf#page=186) | A leading configuration and proposed height germs | A finite interpolation criterion and the exact number of constraints. [Examples and precision checks](check_ordinary_inverse.py). |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
+
+The [plane cubic calculation](evaluation.pdf#page=188) completes the sharpness proof for two variables. It gives two local inverses of the same ordered heights. The full [ordinary inverse checks](check_ordinary_inverse.py) include the initial configurations and their rational coordinates.
 
 ## 1. Why an action appears
 

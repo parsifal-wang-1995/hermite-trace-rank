@@ -1,5 +1,7 @@
 # Research log
 
+The entries below follow the investigation in chronological order. For the current statements use the [foundation theorem index](foundation/README.md) and [applications guide](applications/README.md). Later results can settle questions recorded as open in earlier entries.
+
 ## 21 December 2026 · Real structure and critical orders
 
 The starting point is [the two-path example](applications/statistics/indices.pdf#page=14). It has identical scalar restriction data and distinct absolute local degrees. The goal is to identify exactly what real data close the gap, and how often these phenomena arise in actual statistical models.
@@ -313,4 +315,4 @@ After the first rescaling, affine areas recover positions and calibrated differe
 
 [Part XV](foundation/evaluation.pdf#page=174) applies in every residual dimension $k\ge2$ with a smooth projective tangent cone of degree $d$ and common pair contact $s$. The [Lê–Saito–Teissier criterion](https://arxiv.org/pdf/1202.5177#page=2) excludes a spurious rescaling with only one limiting point. The smallest projection cutoff is $k+2$ for the scalar readings and successful coefficients with height data. These give the affine configuration. Linear interpolation recovers indices, then the full action from a sharp finite height jet. A known action has an exact neighborhood of height changes preserving it, given by the stationary order.
 
-The [realization criterion](foundation/evaluation.pdf#page=186) counts the independent conditions on proposed higher coefficients. The label lower bound uses symmetric monodromy on the residual critical points after imposing equality of two critical values. It persists with generic row observations over a preassigned countable coefficient field. The [solver](foundation/ordinary_inverse.py) and [checks](foundation/check_ordinary_inverse.py) include reconstruction from rational data, three rejected height jets and six changes to the full order invisible on every proper projection. The general position argument is a written proof.
+The [realization criterion](foundation/evaluation.pdf#page=186) counts the independent conditions on proposed higher coefficients. The label lower bound uses symmetric monodromy on the residual critical points after imposing equality of two critical values. It persists with arbitrary fixed additional rows over a preassigned countable coefficient field. The [solver](foundation/ordinary_inverse.py) and [checks](foundation/check_ordinary_inverse.py) include reconstruction from rational data, three rejected height jets and six changes to the full order invisible on every proper projection. The general position argument is a written proof.

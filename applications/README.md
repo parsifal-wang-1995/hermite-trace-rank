@@ -4,7 +4,7 @@
 
 ## 1. Real critical points and statistical models
 
-**[Critical points of linear covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ)
+**[Critical points of linear covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ) · [Topic index](statistics/indices.pdf#page=297)
 
 The score equations supply a finite algebra. The first variation of its evaluation action gives projected colengths. For a symmetric variance hyperplane collision these detect rectangles among sign directions. Folded Hamming distance then determines the inertia on each real side.
 
@@ -12,10 +12,10 @@ For a simple central singularity, the [table of sharp label cutoffs](statistics/
 
 ### Choose a question
 
-* For **real recovery**, start with the [variance hyperplane](statistics/indices.pdf#page=3), compare the [four-height inverse](statistics/indices.pdf#page=50), then compare ambiguity [in products](statistics/indices.pdf#page=102) and [at one fixed positive sample](statistics/indices.pdf#page=192). For the sharp cutoff with arbitrary height germs see [signed recovery](statistics/indices.pdf#page=211).
+* For **real recovery**, start with the [variance hyperplane](statistics/indices.pdf#page=3), compare the [four-height inverse](statistics/indices.pdf#page=50), then compare ambiguity [in products](statistics/indices.pdf#page=102) and [at one fixed positive sample](statistics/indices.pdf#page=192). For arbitrary height germs see [signed recovery in the D series](statistics/indices.pdf#page=211), [numerical recovery in the exceptional types](statistics/indices.pdf#page=250) and [the quartic modulus](statistics/indices.pdf#page=280).
 * For **covariance pencils**, first decide what can vary. The [global inverse](statistics/indices.pdf#page=28) moves both slopes and masses. The [local inverse](statistics/indices.pdf#page=110) holds slopes fixed. The latter recovers the nonreal contacts at the maximal real count.
 * For **model construction**, start with [one model for a bounded family](statistics/indices.pdf#page=17). The [single-logarithm bound](statistics/indices.pdf#page=173) applies a weighted sampling theorem to the [gradient quotient](statistics/indices.pdf#page=127). The [sextic construction](statistics/indices.pdf#page=184) treats the stronger requirement of controlling all coefficients in fixed coordinates.
-* For **global enumeration**, the [adjugate calculation](statistics/indices.pdf#page=146) uses general symmetric matrices and a generic sample. Its local corrections only need two ranks at each matrix.
+* For **global enumeration**, the [adjugate calculation](statistics/indices.pdf#page=146) uses general symmetric matrices and a generic sample. Its local corrections only need two ranks at each matrix. The draft obtains **5,289** at size six and dimension seventeen. [Sturmfels, Timme and Zwiernik, Table 1](https://arxiv.org/pdf/1909.00566#page=9) report 5,341. The [Newton certificate](../invariants/score-certificate.pdf) proves the lower bound 5,289 independently. The equality and discrepancy remain research claims for review.
 
 ### Results and proof sources
 

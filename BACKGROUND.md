@@ -1,4 +1,8 @@
-# Can tensor rank count real roots?
+# Background on real tensor rank
+
+The [current foundation](foundation/evaluation.pdf) studies actions throughout a collision. The example below concerns one reduced fiber and explains the original connection with counting real solutions.
+
+## Can tensor rank count real roots?
 
 One integer tensor has rank **12 over the complex numbers** and **17 over the real numbers**. The difference counts five conjugate pairs. That leaves $12-2\cdot5=2$ real solutions of a likelihood system. The two solutions can also be read off from a shortest real decomposition.
 

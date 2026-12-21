@@ -1,4 +1,6 @@
-# What three sites recover
+# Earlier work on three-site measurements
+
+The [foundation paper](../foundation/evaluation.pdf) gives the current comparison theorem. Its [application](../applications/statistics/indices.pdf) studies real critical points. Use this archive for the earlier proofs, especially the results on repeated whole branches.
 
 [**Read the 12-page guide**](research-guide.pdf) · [The main theorem](hierarchy.pdf) · [Exact computation](central-level.pdf) · [Curve rings](branch-filtrations.pdf) · [Copy budgets and adaptive recovery](repetition-bounds.pdf) · [Lean](lean/README.md) · [Computations](lab/README.md) · [Verification records](checks/README.md)
 

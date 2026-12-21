@@ -15,41 +15,28 @@
 #let tag(body) = text(size: 10pt, weight: "bold", fill: warm, body)
 #tag[FOUNDATIONS   /   01]
 = Evaluation actions on finite fibers <contents>
-How much of a collision survives passage to a tensor? What does its scalar retain?
+Which parts of a collision can be recovered from measurements on small labelled subsets? Begin with a finite flat family over a discrete valuation ring $O$ whose generic fiber splits into distinct points $E$. Integral functions form an order $A subset.eq O^E$. Let them act by multiplication on the normalization, keeping input and output separate. In the sheet basis this gives the tensor
+$ C(A)=sum_(i in E) "ev"_i ⊗ e_i^* ⊗ e_i. $
 
-Consider a finite flat family over a discrete valuation ring with split, reduced generic fiber. Its integral functions act on its normalization. Each sheet supplies a one-dimensional eigenline, and multiplication preserves that line. Recording the input and output of this action at separate sites gives a canonical three-legged tensor up to integral changes of basis.
+#band[*The dictionary.* The full action determines the order up to relabelling. At a fixed interior placement the scalar table of all restrictions is equivalent to the projected colengths. Over the real disk this is exactly the set of unsigned valuation vectors. Positive tests add the signs. Recording the successful coefficient itself can also recover ratios of leading determinants.]
 
-#band[*The distinction.* The tensor determines the order up to relabelling. The scalar table on labelled subsets at one interior placement determines the projected colengths. Over the real disk it gives exactly the unsigned valuation set. Positive tests recover its signed version. Appending an arbitrary row tests membership in the order itself.]
+== When does a small part determine the whole?
+Take an analytic potential in $k>=2$ residual variables. Suppose its central leading form of degree $d>=3$ has smooth projective zero set. Let all $(d-1)^k$ critical points be real and simple on one side with a common pair order $s$. Give the split quadratic ranks. The reconstruction theorem gives a sharp cutoff of *$k+2$ labels* for the scalar and numerical tests with marked heights. Heights through order $d s$ give all Morse indices. Heights modulo $t^((k(d-2)+d-1)s)$ give the labelled integral action.
 
-== The route through the paper
-#table(columns: (13%, 29%, 58%), stroke: none, inset: 1.65pt,
+#table(columns: (12%, 88%), stroke: none, inset: 4pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
- [#link(<action>)[2–9]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
- [#link(<scale>)[10–17]], [Scale variation], [Second variation and statistical examples.],
- [#link(<curves>)[18–26]], [Critical curves], [Hilbert functions and a real index bound.],
- [#link(<orientation>)[27–29]], [Real orientation], [Positive probes recover sign data at a sharp binary cost.],
- [#link(<families>)[30–34]], [Analytic equivalence], [A joint comparison with given critical values.],
- [#link(<metric>)[35–39]], [A distance on orders], [Submodularity and the first order of disagreement.],
- [#link(<stationary>)[40–43]], [Stationary heights], [The relative differential kernel, interpolation by jets and conductor exponents.],
- [#link(<inertia>)[44–53]], [Real Morse indices], [Generation of a gradient ideal, precision, minimal data and product orders.],
- [#link(<caustic>)[54–58]], [Caustic], [A bound for the multiplicity in a versal deformation and its equality case.],
- [#link(<maxwell>)[59–62]], [Maxwell and Stokes], [Heights on generic lines, pair readings and linear relations.],
- [#link(<polar>)[63–67]], [The polar curve], [A sharp Maxwell minimum and a contact estimate on every subset.],
- [#link(<pham>)[68–72]], [Pham singularities], [All four multiplicities from a product of roots of unity.],
- [#link(<four>)[73–79]], [The Milnor algebra], [Four full readings on a generic line from the abstract special algebra.],
- [#link(<newton>)[80–83]], [Newton diagrams], [Symbolic ranks and a closed homogeneous formula.],
- [#link(<sampling>)[84–86]], [Measurement], [A positive scale and smaller parameter spaces.],
- [#link(<jets>)[87–93]], [Higher jets], [Colength, discriminants and real contact bounds.],
- [#link(<socle>)[94–98]], [The height class], [A real modulus in two infinite plane series.],
- [#link(<realforms>)[99–109]], [Real right classes], [A sharp sign bound for the central germ.],
- [#link(<plane>)[110–123]], [Plane contact classes], [Recovery in general directions and an exceptional family.],
- [#link(<contact>)[124–133]], [Principal ideals], [Contact uniqueness and three full readings.],
- [#link(<reciprocal>)[134–144]], [Reciprocal directions], [All stationary orders of a weighted $D_n$ family.],
- [#link(<signed>)[145–159]], [Signed tropicalization], [Generators, sparse probes and duality on small projections.],
- [#link(<recognition>)[160–173]], [Gradient orders], [One stationary reading and the signed inverse problem.],
- [#link(<ordinary>)[174–187]], [The marked inverse], [Affine configurations, height precision and sharpness.])
+ [#link(<action>)[2]], [Construct the action and prove integral recovery.],
+ [#link(<comparison>)[7]], [Invert the placed scalar by ordinary determinantal ideals.],
+ [#link(<signed>)[145]], [Pass from colengths to real tropical data.],
+ [#link(<coefftest>)[151]], [Separate a binary sign test from a numerical measurement.],
+ [#link(<families>)[30]], [Match the order and critical heights under analytic equivalence.],
+ [#link(<stationary>)[40]], [Test which heights can be stationary on a fixed scheme.],
+ [#link(<four>)[73]], [Extract discriminant multiplicities from the special algebra.],
+ [#link(<recognition>)[160]], [Recognize the gradient orders in a prescribed Smith family.],
+ [#link(<ordinary>)[174]], [Reconstruct the marked action and prove the two sharp bounds.],
+ [#link(<routes>)[189]], [Index of all topics, including contact classes and jet orders.])
 
-The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
+The placement calculation assumes the local functional rules on pages 4–6. The corresponding determinant calculations work over the valuation ring directly.
 
 #pagebreak()
 #set heading(offset: 1)
@@ -165,7 +152,7 @@ At a maximizer of the first display involving $P$, all frequencies are positive.
 
 #pagebreak()
 #tag[COMPARISON   /   07]
-= What the scalar table remembers
+= What the scalar table remembers <comparison>
 Return to a full lattice $L subset.eq O^E$ with generating matrix $V$. Write $L_S$ for its projection. Then $delta(S)="length"_O (O^S slash L_S)$ by Smith reduction. Write $Z_s (S)$ for the reading on $S$.
 
 #band[*Theorem B.* At any fixed $a,s$ in the stated ranges and any cutoff $k$, three labelled tables on $abs(S)<=k$ determine each other. They are the readings $Z_s (S)$, the colengths $delta(S)$ and the Smith lists on the projected lattices.]
@@ -282,7 +269,7 @@ There are finitely many subsets. Discard those absent near zero. Any two candida
 = The minimum norm behind variation
 Fix distinct points $p_i$ in an affine space over a field $k$. Evaluate polynomials over $k[[t]]$ on the sections $t p_i$. The resulting order is local since the sections have the same center and the row module contains a power of $t$ times the normalization by interpolation. More explicitly, elements with nonzero common residue are units by the characteristic polynomial of multiplication. All other elements lie in the kernel of reduction to that residue.
 
-For $S subset.eq E$ let $H_j (S)$ be the rank of polynomials of degree at most $j$ on those points. The Smith multiplicity of $j$ is $H_j (S)-H_(j-1) (S)$ with $H_(-1)=0$. Indeed, in coefficient degree $j$ the possible evaluations are exactly the span of monomials of degree at most $j$, independently at each degree. Truncate modulo $t^b$ and take differences as in the statistics chapter. Thus
+For $S subset.eq E$ let $H_j (S)$ be the rank of polynomials of degree at most $j$ on those points. The Smith multiplicity of $j$ is $H_j (S)-H_(j-1) (S)$ with $H_(-1)=0$. Indeed, in coefficient degree $j$ the possible evaluations are exactly the span of monomials of degree at most $j$, independently at each degree. The length modulo $t^b$ of the image is $sum_(j<b) H_j (S)$, with increment the number of Smith orders below $b$. Thus
 $ delta(S)=sum_(j>=0) (abs(S)-H_j (S)). $
 
 == The increments have a fixed multiset
@@ -1656,7 +1643,7 @@ For positive $m$ the correction vanishes in one variable. It is strictly positiv
 == A product example
 Take $x^p=t^p, y^q=t^q$ with $p>=q>=2$. For character $(i,j)$ in the standard box $0<=i<p,0<=j<q$, the least interpolation degree stationary through $m$ is
 $ i+j+m max(p bold(1)_(i>0), q bold(1)_(j>0)). $
-Indeed on the directions use character averaging. A representative is $X^i Y^j R(X^p-1,Y^q-1)$. The Taylor coefficients of $R$ through total degree $m$ are forced by the product $(1+u)^(-i/p)(1+v)^(-j/q)$. Truncation attains the bound, and the required pure coefficient in a variable of largest active degree forces it. Homogenize with $t$ as in the statistics chapter, page~109. Summing the degrees gives $ℓ H^1 (C_m)=m q(p-1)(q-1)$.
+Indeed on the directions use character averaging. A representative is $X^i Y^j R(X^p-1,Y^q-1)$. The Taylor coefficients of $R$ through total degree $m$ are forced by the product $(1+u)^(-i/p)(1+v)^(-j/q)$. Truncation attains the bound, and the required pure coefficient in a variable of largest active degree forces it. After $x=t X,y=t Y$ each coefficient of $t^h$ has degree at most $h$, and every such polynomial lifts by homogenization. Summing the degrees gives $ℓ H^1 (C_m)=m q(p-1)(q-1)$.
 
 #pagebreak()
 #tag[DISCRIMINANTS OF HIGHER JETS   /   89]
@@ -2805,7 +2792,7 @@ At the opposite extreme, evaluate the powers of a single coordinate on the posit
 
 #pagebreak()
 #tag[LOCAL SIGN TESTS   /   151]
-= Two useful forms of the positive test
+= Two useful forms of the positive test <coefftest>
 In full rank there is a shorter description of the bit on page 146. Put $S=J i j$, $d_i=delta(S)-delta(S without {i})$, and similarly for $j$. Suppose
 $ gamma=delta(S)-delta(J)-m_i (J)-m_j (J)>0. $
 The normalized pair in the proof on page 146 projects onto each copy of $O$ and has colength $gamma$. Hence it has the form
@@ -3077,7 +3064,9 @@ The values of $f$ cannot all coincide. Otherwise $X(Q(X)-c)-lambda$ would have a
 
 Indeed at the origin the two equations have independent quadratic parts in the central variables, $x y$ and $y^2$. In the central function the coefficient of $x y^2$ is $lambda$, and smaller weights have vanished. Thus the quadratic parts of its derivatives are $lambda y^2$ and $2lambda x y$ plus a possible multiple of $y^2$ in the second. This proves generation by Nakayama and proves the converse since without that coefficient the first derivative has zero quadratic part. The central leading form is
 $ lambda (x y^2+H_n (0) x^(r+1) slash (r+1)). $
-It has type $D_n$. Higher weights can be removed as on page~83 of the statistics chapter, using the basis $1,x,dots,x^r,y$.
+It has type $D_n$. The basis $1,x,dots,x^r,y$ has weights below $d_*$. For $F_u=f_0+u H$ with this principal form and higher remainder $H$, write $I_q$ for terms of weight at least $q$. For $q>d_*$,
+$ I_q subset.eq sum_i I_(q-d_*+w_i) partial_i F_u+I_(q+1) $
+by homogeneous reduction, with state weights $w_i$. Iterate until the last ideal lies in $(x,y)I_(d_*+1)$. Nakayama expresses $H$ by the derivatives with coefficients vanishing at zero. Their negative flow removes $H$, working locally in $u$ along $[0,1]$.
 
 == Independence of the presentation
 A minimal set of generators of the special maximal ideal lifts to analytic coordinates in any minimal presentation by the inverse function theorem. A redundant generator can be replaced by its difference from an expression in those coordinates. Its equation is then obtained by adding a square. Thus a gradient realization would give one in the presentations used here, by splitting and adding squares. The reciprocal presentation is minimal. This completes the proof on page 160. #h(1fr) □
@@ -3163,7 +3152,7 @@ Assume the ordinary table on page 160. The signed triple observations recover th
 
 In the bases on pages 161–162 order the rows by increasing weight, placing $x^p$ before $y$ in a tie. On the polynomial side each leading prefix is a Vandermonde matrix. In the reciprocal case the prefixes through size $p+1$ are the same. Every later leading prefix of size $j$ has determinant, up to a common sign for that size,
 $ product_(i in S) (1/u_i) product_(i<l " in " S) (u_l-u_i) $
-on a $j$-set $S$, by moving the reciprocal row and multiplying the columns by their nodes. Thus only the side of the pole can matter. Indeed all conditional differences are successive exponent gaps. At a strict step after $j$ rows, the binary answers on $j+1$ labels are ratios of the two $j$-minors with a common ordered prefix of $j-1$ columns, as on page~225 of the statistics chapter. The answers and the colengths give the whole signed set by page 145.
+on a $j$-set $S$, by moving the reciprocal row and multiplying the columns by their nodes. Thus only the side of the pole can matter. Indeed all conditional differences are successive exponent gaps. At a strict step after $j$ rows, the binary answers on $j+1$ labels are ratios of the two $j$-minors with a common ordered prefix of $j-1$ columns, by expanding the cofactor relation after setting the prefix entries to zero in the leading space, as on page 151. The answers and the colengths give the whole signed set by page 145.
 
 #pagebreak()
 #tag[SHARP SIGNED TESTS   /   169]
@@ -3279,7 +3268,7 @@ The first observations give the affine configuration at the common separation sc
 = A homogeneous tangent cone
 Translate the critical branch at the first label to zero on the splitting disk and subtract its value. Let $f$ be the central homogeneous part of degree $d$. Its partial derivatives form a homogeneous regular sequence. Their quotient has Hilbert series
 $ (1+z+dots+z^(d-2))^k, $
-of total dimension $n$ and last degree $L$. The same representatives give a basis at the central germ with higher terms. Indeed their spanning follows by increasing the weight of the remainder as on page~83 of the statistics chapter. For independence, cancellations of the first terms of the partials are generated by the Koszul relations. Lift these relations on the full partials to increase the order of the coefficients until the lowest degree in question is reached. Nakayama and flatness lift the basis over the disk.
+of total dimension $n$ and last degree $L$. The same representatives give a basis at the central germ with higher terms. Reduce one degree at a time up to $L$. For the rest $frak(m)^(L+1) subset.eq (nabla F_0)+frak(m)^(L+2)$ by the same reduction, so Nakayama gives spanning. For independence, cancellations of the first terms of the partials are generated by the Koszul relations. Lift these relations on the full partials to increase the order of the coefficients until the lowest degree in question is reached. Nakayama and flatness lift the basis over the disk.
 
 == Detecting the scale from the critical points
 Write $c_alpha(t)$ for the coefficients in the translated function. Take the smallest ratio
@@ -3299,7 +3288,7 @@ A subset of $j$ labels has colength at least $(j-1)s$, with equality exactly whe
 
 #band[Choose one affine basis, using the colengths. At most $k(n-k-1)$ numerical coefficients on $k+2$ labels recover the configuration up to a common affine change.]
 
-Take the basis to zero and the $k$ coordinate vectors. For another label replace one of the latter by this label. Its corresponding coordinate is zero if the new set is dependent. Otherwise it is the ratio of the new oriented simplex determinant to the old. These leading determinants come from the unit and all linear rows. On their union any full minor must use at least one row of weight at least $2s$ after the linear rows. Thus the conditional difference is at least $s$. Expansion in the last column gives the measured coefficient as on page~236 of the statistics chapter.
+Take the basis to zero and the $k$ coordinate vectors. For another label replace one of the latter by this label. Its corresponding coordinate is zero if the new set is dependent. Otherwise it is the ratio of the new oriented simplex determinant to the old. These leading determinants come from the unit and all linear rows. On their union any full minor must use at least one row of weight at least $2s$ after the linear rows. Thus the conditional difference is at least $s$. In scaled coordinates take the affine form vanishing on the $k$ shared moving vertices, one at the old vertex. Its coefficients are integral by independence. Multiply it by $t^s$ to lift it. Its two remaining values after division by $t^s$ give the pair on page 151, with residue ratio as claimed.
 
 == First heights
 The values of $P$ at these positions are the coefficients of the centered heights at order $d s$. They are not all equal. If they were, the difference from this constant would be an affine field applied to $P$, by the degree property. Differentiating at the simple critical points forces the field to vanish there. It must be zero since they span. Hence the first separation order of the heights is exactly $d s$.
@@ -3384,7 +3373,9 @@ We prepare a configuration with two different Morse indices at equal height. We 
 
 For a starting example at $d=3,k>=3$ sum the cubics $a_i(x_i^3/3-x_i)$ with positive $a_i$, $a_1=a_2+a_3$. Take the first three critical coordinates to be $(-1,1,1)$ and $(1,-1,-1)$ respectively, keeping the other signs positive. These two values coincide and the numbers of negative directions are one and two.
 
-For $d>=4$ use a sum of univariate polynomials of degree $d$ with simple real critical points. In one variable take two minima of unequal values. In a second take a maximum and a minimum and rescale by a positive factor so the height differences cancel. All other coordinates can be held the same. Such univariate data exist by the ordered value argument on page~247 of the statistics chapter. The degrees of the variables are the same, so the projective top part is smooth.
+For $d>=4$ use a sum of univariate polynomials of degree $d$ with simple real critical points. In one variable take two minima of unequal values. In a second take a maximum and a minimum and rescale by a positive factor so the height differences cancel. All other coordinates can be held the same. The projective top is smooth. For the minima use the derivative
+$ (x^2-1)(x-b) product_(j=2)^(d-3) (1-x slash j), quad -1<b<1. $
+The minima at $plus.minus 1$ have equal value precisely for the mean of $x$ on this interval with weight $(1-x^2) product_j (1-x slash j)$. Use any other $b$ here.
 
 == The system with two marks
 By an affine change and subtraction of a constant, fix the two points at $P=0$ and $Q=e_1$ with value zero. Consider the complex vector space of polynomials of degree at most $d$ with vanishing values and gradients at $P,Q$. Restrict to the open set with smooth projective top and simple critical points. The other $n-2$ points form a finite étale cover. Finiteness follows by homogeneous reduction or projective closure using the top derivatives, and the Jacobian test gives étaleness.
@@ -3412,14 +3403,14 @@ Hence for $d>=4$ the full rank always holds. For cubics the loss of at most one 
 = Keeping just one double critical point
 We show that within the marked space one can make a simple fold at a further point, keeping all other points simple. We can fix any two distinct marked positions first and take them to $0,e_1$ at the end.
 
-For cubics take the first $k-1$ variables $x$ and a cubic $G(x)$ with simple critical points, smooth projective top and two marked points of equal height. In the first two variables use the example $C_q$ on page~267 of the statistics chapter, marking its tied points. Use independent cubics with simple critical points in the remaining variables. There is a further critical point $R$ off the line of the marks. Normalize the marked height to zero.
+For cubics take the first $k-1$ variables $x$ and a cubic $G(x)$ with simple critical points, smooth projective top and two marked points of equal height. In the first two variables use $C_q$ on page 188, marking its tied points. Use independent cubics with simple critical points in the remaining variables. There is a further critical point $R$ off the line of the marks. Normalize the marked height to zero.
 
 Take a last coordinate $z$ and an affine function $L(x)$ vanishing at $R$ and no other critical point. Use
 $ G(x)+z^3/3+epsilon z^2 L(x). $
 For small nonzero $epsilon$ the point $(R,0)$ is a fold. Each other point over $z=0$ is simple, and each gives one further simple point on $z=-2epsilon L(x)$ by the implicit function theorem. These exhaust the length. Adding a small multiple of $z M(x)$ with $M$ affine and zero at the marks but nonzero at $R$ opens the fold.
 
 == Degrees four and higher
-Take $G(x)$ a sum of $k-1$ univariate polynomials of degree $d$ with simple critical points. Arrange a pair of equal values using two equal minima in the first variable. Let $H(z)$ have degree $d$ with a simple critical point at zero and one double critical point at one, all others simple. Mark the two points of $G$ at $z=0$ and adjust the common constant.
+Take $G(x)$ a sum of $k-1$ univariate polynomials of degree $d$ with simple critical points. Arrange a pair of equal values using the equal minima on page 181 in the first variable. Let $H(z)$ have degree $d$ with a simple critical point at zero and one double critical point at one, all others simple. Mark the two points of $G$ at $z=0$ and adjust the common constant.
 
 For $G+H$ choose any one point $R$ of $G$ and let $L$ vanish only there among those points. Add
 $ epsilon z^2 (z-1)L(x)+a z^2 (z-1)^2. $
@@ -3452,10 +3443,10 @@ Prescribe the initial values plus distinct rational multiples of $t^q$, with $q>
 
 #band[Every projection on at most $k+1$ labels agrees integrally. Every scalar table of every separate stationary order also agrees, even after adjoining arbitrary common rows with entries in $K[[t]]$. The labelled indices differ.]
 
-For the integral projections the unit and linear rows already generate all rows agreeing modulo $t^s$ by affine independence. For the scalar assertions the automorphism preserves every valuation of every minor. Compute the stationary tables by taking the kernel of the derivative columns as on page~229 of the statistics chapter. The same additional rows have zero derivative entries. The two exchanged labels have different indices and distinct actual height germs. Hence the labelled integral actions differ by Theorem L as well.
+For the integral projections the unit and linear rows already generate all rows agreeing modulo $t^s$ by affine independence. For the scalar assertions the automorphism preserves every valuation of every minor. Indeed for stationarity through any order $m$ take monomials generating the evaluations of values and jets through $m$ on the positions. A finite list suffices by reduction in each variable modulo the product of the $(m+1)$st powers of its linear factors. Eliminate the derivative columns by integral row operations to obtain the value lattice of stationary functions. The field map commutes with this calculation, and scalar extension to the real valuation ring preserves the resulting Smith lists. The two exchanged labels have different indices and distinct actual height germs. Hence the labelled integral actions differ by Theorem L as well.
 
 == The plane cubic
-Here $k=2,d=3$. Use four real heights algebraically independent over $K$, in increasing order. In the two singleton solutions on pages~52–53 of the statistics chapter the positions are in affine general position and have different labelled indices. Normalize the first three positions to the affine frame used there. The fourth position, the scale and the additive constant are algebraically independent over $K$, since the four heights are rational functions of those four numbers. Thus the two fields in this case are isomorphic over $K$ by matching those parameters, with each labelled height fixed. Scale as before. This proves the same assertions and completes the label lower bound of page 174. #h(1fr) □
+For $k=2,d=3$ use the two cubics of page 188 with the same four distinct real heights and different labelled indices. The isomorphism of their coefficient fields fixes those heights and matches the labelled positions. Scale directly, without further perturbation. The same proof applies and completes the label lower bound of page 174. #h(1fr) □
 
 #pagebreak()
 #tag[REALIZABILITY   /   186]
@@ -3488,4 +3479,59 @@ For instance take a sum of two primitives of polynomials with simple real roots 
 == Reproduction
 #raw("foundation/ordinary_inverse.py") implements the frame, inertia calculation, interpolation constraints and reconstruction over rational coefficients. It takes the affine independence tests and the successful coefficients, with heights as polynomials in the splitting parameter. The returned module generators are used together with $t^(L s) O^n$. They do not require choosing how to continue the height series above the input precision.
 
-#raw("foundation/check_ordinary_inverse.py") exercises seven examples in two through four variables. A separate elimination tests membership in the original order one digit at a time. In six examples a change at the final order is detected on the whole set but on no proper subset. The three examples with a nonempty obstruction range reject an incompatible height jet. The planar rank calculations on page 182 are also checked symbolically. The general position and monodromy arguments for sharpness are written proofs.
+#raw("foundation/check_ordinary_inverse.py") exercises seven examples in two through four variables. A separate elimination tests membership in the original order one digit at a time. In six examples a change at the final order is detected on the whole set but on no proper subset. The three examples with a nonempty obstruction range reject an incompatible height jet. The planar ranks on page 182 and both cubics on page 188 are checked symbolically. The general position and monodromy arguments for sharpness are written proofs.
+#pagebreak()
+#tag[THE EXCEPTIONAL PAIR   /   188]
+= Four critical points of a plane cubic
+We supply the plane calculation needed on page 185. For $q=plus.minus sqrt(3)$ set
+$ C_q=x^3/3-x y^2+q y^2-x. $
+The four labelled critical points are
+$ (1,0), quad (-1,0), quad (q,sqrt(2)), quad (q,-sqrt(2)). $
+Their values in order are $-2/3,2/3,0,0$. The last two Hessians have negative determinant. At the first two points the diagonal entries are $2x,2(q-x)$. Thus changing $q$ changes both of the first two indices. The homogeneous cubic has three distinct projective roots.
+
+#band[Vary the coefficients of $1,x,y,y^2$. The derivative of the four labelled values is evaluation, invertible since a linear combination vanishing on the first two points and then on the last two has all coefficients zero. Both solutions persist for the same open set of values.]
+
+No three positions are collinear and the lines of two disjoint pairs are never parallel. These open conditions hold by inspection for both configurations. Choose a common value tuple in the open set algebraically independent over the countable field $K$.
+
+== A rational description
+Send the first three points by an affine map to $0,(1,0),(0,1)$ and write the fourth as $(a,b)$. Vanishing of the first three gradients leaves exactly
+$ c+A(x^3/3-x^2/2)+B(y^3/3-y^2/2)+C x y(x+y-1). $
+At the last point the remaining equations are
+$ A a(a-1)=-C b(2a+b-1), quad B b(b-1)=-C a(a+2b-1). $
+None of the factors on the left multiplying $A,B$ vanishes, by the two open conditions. All four values are therefore the same rational expressions in $a,b,C,c$ for each solution. These four parameters must themselves be algebraically independent. Matching them gives a field isomorphism over $K$ that fixes every labelled height. Affine normalization preserves the indices by congruence. This gives the two normalized configurations required on page 185.
+
+#pagebreak()
+#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   189]
+= Topics and dependencies <routes>
+Begin with the integral action, then choose an observation. Direct determinant calculations use no placement assumption. The first column links to the start of each topic.
+
+#table(columns: (13%, 29%, 58%), stroke: none, inset: 1.65pt,
+ fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
+ [#link(<action>)[2–9]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
+ [#link(<scale>)[10–17]], [Scale variation], [Second variation and statistical examples.],
+ [#link(<curves>)[18–26]], [Critical curves], [Hilbert functions and a real index bound.],
+ [#link(<orientation>)[27–29]], [Real orientation], [Positive probes recover sign data at a sharp binary cost.],
+ [#link(<families>)[30–34]], [Analytic equivalence], [A joint comparison with given critical values.],
+ [#link(<metric>)[35–39]], [A distance on orders], [Submodularity and the first order of disagreement.],
+ [#link(<stationary>)[40–43]], [Stationary heights], [The relative differential kernel, interpolation by jets and conductor exponents.],
+ [#link(<inertia>)[44–53]], [Real Morse indices], [Generation of a gradient ideal, precision, minimal data and product orders.],
+ [#link(<caustic>)[54–58]], [Caustic], [A bound for the multiplicity in a versal deformation and its equality case.],
+ [#link(<maxwell>)[59–62]], [Maxwell and Stokes], [Heights on generic lines, pair readings and linear relations.],
+ [#link(<polar>)[63–67]], [The polar curve], [A sharp Maxwell minimum and a contact estimate on every subset.],
+ [#link(<pham>)[68–72]], [Pham singularities], [All four multiplicities from a product of roots of unity.],
+ [#link(<four>)[73–79]], [The Milnor algebra], [Four full readings on a generic line from the abstract special algebra.],
+ [#link(<newton>)[80–83]], [Newton diagrams], [Symbolic ranks and a closed homogeneous formula.],
+ [#link(<sampling>)[84–86]], [Measurement], [A positive scale and smaller parameter spaces.],
+ [#link(<jets>)[87–93]], [Higher jets], [Colength, discriminants and real contact bounds.],
+ [#link(<socle>)[94–98]], [The height class], [A real modulus in two infinite plane series.],
+ [#link(<realforms>)[99–109]], [Real right classes], [A sharp sign bound for the central germ.],
+ [#link(<plane>)[110–123]], [Plane contact classes], [Recovery in general directions and an exceptional family.],
+ [#link(<contact>)[124–133]], [Principal ideals], [Contact uniqueness and three full readings.],
+ [#link(<reciprocal>)[134–144]], [Reciprocal directions], [All stationary orders of a weighted $D_n$ family.],
+ [#link(<signed>)[145–159]], [Signed tropicalization], [Generators, sparse probes and duality on small projections.],
+ [#link(<recognition>)[160–173]], [Gradient orders], [One stationary reading and the signed inverse problem.],
+ [#link(<ordinary>)[174–188]], [The marked inverse], [Affine configurations, height precision and sharpness.])
+
+#band[*Two ways to continue.* For the real inverse problem follow pages 30–53, then pages 145–151 and 174–188. For deformation invariants follow pages 18–26, then pages 54–93. The statistical examples are applications of these constructions.]
+
+The companion *Critical points of linear covariance models* starts with an explicit model. Its realization theorem transfers the local theory to positive samples. Its final parts allow arbitrarily many distinct separation orders in the simple and plane quartic families.

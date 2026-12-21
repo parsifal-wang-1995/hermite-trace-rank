@@ -8,14 +8,18 @@ import pymupdf
 import typst
 
 ROOT = Path(__file__).resolve().parent
-PAPERS = {"foundation/evaluation": 187, "applications/statistics/indices": 296}
+PAPERS = {"foundation/evaluation": 189, "applications/statistics/indices": 297}
 GUIDES = {
+    "foundation/evaluation": (2, 7, 145, 151, 30, 40, 73, 160, 174, 189),
+    "applications/statistics/indices": (2, 17, 96, 173, 47, 102, 233, 273, 280, 146, 297),
+}
+INDEXES = {
     "foundation/evaluation": (2, 10, 18, 27, 30, 35, 40, 44, 54, 59, 63, 68, 73, 80, 84, 87, 94, 99, 110, 124, 134, 145, 160, 174),
     "applications/statistics/indices": (2, 17, 28, 41, 47, 63, 90, 102, 110, 121, 126, 140, 146, 155, 173, 184, 192, 203, 211, 219, 230, 233, 250, 273, 280),
 }
 PARTS = {
-    "foundation/evaluation": (1, 2, 18, 30, 40, 54, 73, 87, 94, 99, 110, 124, 134, 145, 160, 174),
-    "applications/statistics/indices": (1, 2, 17, 28, 41, 47, 63, 90, 102, 110, 126, 146, 155, 173, 184, 192, 203, 219, 233, 250, 273, 280),
+    "foundation/evaluation": (1, 2, 18, 30, 40, 54, 73, 87, 94, 99, 110, 124, 134, 145, 160, 174, 189),
+    "applications/statistics/indices": (1, 2, 17, 28, 41, 47, 63, 90, 102, 110, 126, 146, 155, 173, 184, 192, 203, 219, 233, 250, 273, 280, 297),
 }
 
 
@@ -41,6 +45,10 @@ def build(stem, pages, check_only=False):
                       if link.get("page", -1) > 0)
         if guide != GUIDES[stem]:
             raise ValueError(f"Check reading guide destinations in {stem}: {guide}")
+        index = tuple(link["page"]+1 for link in doc[guide[-1]-1].get_links()
+                      if link.get("page", -1) > 0)
+        if index[:len(INDEXES[stem])] != INDEXES[stem]:
+            raise ValueError(f"Check topic index destinations in {stem}: {index}")
         sections = src.read_text(encoding="utf-8").split("#pagebreak()")
         if len(sections) != pages:
             raise ValueError(f"Check manual page breaks in {stem}")

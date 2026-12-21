@@ -13,49 +13,32 @@
 #show link: set text(fill: teal)
 #let band(body) = block(width: 100%, fill: rgb("#eaf5f2"), inset: 11pt, radius: 3pt, body)
 #let tag(body) = text(font: "Libertinus Serif", size: 10pt, weight: "bold", fill: teal, body)
-#tag[01   /   MAIN QUESTION]
+#tag[01   /   STATISTICAL APPLICATION]
 = Critical points of linear covariance models <contents>
-When real critical points meet, how much of their Morse theory can we read from the lattice of functions on the solutions? We study a variance hyperplane with $p$ equal sample entries on one side and $q$ on the other. The sample sum on the second side crosses a critical value. We ask for the indices of the individual solutions, with their labels retained but their coordinates hidden.
+Suppose we can observe likelihood values at labelled solutions of the score equations, but the coordinates of the solutions are hidden. When the solutions meet, can we tell which are local minima? Can we recover the analytic family?
 
-#band[*Recovery theorem.* At the symmetric collision on page 3, let $q>=1$ and $p>=4$. Specify the real side. The following three-site observations determine which sheets are real, their Morse indices and every restricted Smith list.
+The input from *Evaluation actions on finite fibers* is the action of integral functions on the sheets. On a subset read the scalar of the restricted action, equivalently the colength of the projected order. In the numerical test keep the real coefficient that makes a specified two-entry row belong to this order. A positive answer alone gives less information.
 
-+ For odd $p$, mark the symmetric branch and read only four-element sets containing it.
-+ For even $p$, read all subsets through size four. No mark is needed.
+#band[*A sharp cutoff.* Suppose all nearby critical points are real and simple on a chosen side. Give their labelled height germs and the ranks of the split quadratic part. For any central $A,D,E$ singularity of Milnor number at least two the scalar and numerical tests through four labels determine all Morse indices. Four also suffice for the analytic right class except at $E_8$, where five are necessary and sufficient. At $X_9$ four suffice for both, even with the real quartic hidden.]
 
-Four is sharp for the labelled indices with these marking conventions. Without a mark in the odd case even the full hierarchy cannot assign them.]
+== Why these questions occur in statistics
+For fixed residual dimension and a bound on the Milnor number a single rational diagonal covariance model realizes all these local problems with strictly positive samples. The extra scale variable contributes a positive square. This transfers both the recovery theorems and their obstructions to statistical models.
 
-For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9. Both tests detect rectangles in a sign cube. For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch.
-
-== From the evaluation action to statistical questions
-#table(columns: (16%, 84%), stroke: none, inset: 1.75pt,
+#table(columns: (12%, 88%), stroke: none, inset: 4.6pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
- [#link(<readings>)[2–16]], [Recovering real indices by projected colengths and the Hessian.],
- [#link(<realization>)[17–27]], [Realization within fixed bounds, with unfoldings and a scale square.],
- [#link(<moving>)[28–40]], [Moving pencils. Two global inverses from positions and likelihood gaps.],
- [#link(<designs>)[41–46]], [Moment designs for the realization theorem.],
- [#link(<ambiguity>)[47–62]], [Equal heights with different indices. The complete four-value inverse at $D_4$.],
- [#link(<sizes>)[63–89]], [Minimum model sizes and positive samples for the simple types.],
- [#link(<uniform>)[90–101]], [One model per Milnor bound through nine, including the quartic modulus.],
- [#link(<product>)[102–109]], [Unbounded ambiguity with identical heights and stationary scalar tables.],
- [#link(<fixed>)[110–120]], [Fixed pencils, sharp counts and the local height inverse.],
- [#link(<bifurcations>)[121–125]], [Caustic, Maxwell and Stokes multiplicities in the fixed sample space.],
- [#link(<sparse>)[126–139]], [Uniform realization by matching an entire hyperbolic cross.],
- [#link(<quintic>)[140–145]], [Exact minimum for quintic jets in every dimension.],
- [#link(<adjugate>)[146–154]], [General symmetric models and the disputed count at size six.],
- [#link(<ten>)[155–172]], [The sharp size at ten and the first nonzero central height class.],
- [#link(<lower>)[173–183]], [A single logarithm and its necessity for independent sampling.],
- [#link(<sextic>)[184–191]], [The exact minimum for sextic jets in every dimension.],
- [#link(<dinverse>)[192–202]], [All real $D_n$ height inverses at one center. A sharp triple test.],
- [#link(<darcs>)[203–210]], [Unequal rates. Contacts, descent and the opposite real side.],
- [#link(<fourtest>)[211–218]], [A sharp fourth-label test for the full real inverse.],
- [#link(<einverse>)[219–229]], [The exceptional real inverses. Certified four-label comparisons.],
- [#link(<esix>)[230–232]], [Four labels for arbitrary real height germs at $E_6$.],
- [#link(<coefficients>)[233–249]], [Numerical probes at the first weighted separation.],
- [#link(<exceptional-full>)[250–272]], [All exceptional arcs. Four labels for indices, five for the class.],
- [#link(<simple>)[273–279]], [Sharp cutoffs for all real simple types with and without the real form.],
- [#link(<quartic-inverse>)[280–296]], [The first continuous quartic family and its sharp inverse.])
+ [#link(<readings>)[2]], [Compute a measurement and solve a symmetric variance example.],
+ [#link(<realization>)[17]], [Build one covariance model before choosing the germ.],
+ [#link(<nine>)[96]], [Realize the plane family through length nine on nine variances.],
+ [#link(<lower>)[173]], [Bound the growth of model size in fixed dimension.],
+ [#link(<ambiguity>)[47]], [See identical critical values with different indices.],
+ [#link(<product>)[102]], [Understand why separate scalar tables can still fail.],
+ [#link(<coefficients>)[233]], [Read a numerical coefficient at the first separation.],
+ [#link(<simple>)[273]], [Find the exact cutoffs by simple type and real form.],
+ [#link(<quartic-inverse>)[280]], [Recover a continuous modulus at arbitrary collision rates.],
+ [#link(<adjugate>)[146]], [Distinguish the global count of complex solutions.],
+ [#link(<routes>)[297]], [Index of all topics and the symmetric recovery theorem.])
 
-For the general real inverse start with the last entry. The common input is the evaluation action in *Evaluation actions on finite fibers*.
+The likelihood convention throughout is minimization of the negative log likelihood. The assertions about germs and Morse indices are local.
 
 #pagebreak()
 #set heading(offset: 1)
@@ -1825,7 +1808,7 @@ The next case requires another argument. At length nine an isolated binary quart
 
 #pagebreak()
 #tag[96   /   THE FIRST CONTINUOUS FAMILY]
-= Nine variances still suffice
+= Nine variances still suffice <nine>
 Length nine introduces a real modulus. The new central forms are the homogeneous binary quartics with four distinct complex projective roots, called $X_9$. We give a rational one-parameter path of positive samples in a single model covering their entire real classification. The same model will realize the isolated types required at length nine.
 
 #band[*Uniform theorem at nine.* In the sense of page 90, $N(9)=9$. Take the following nine rows $(1,a_i,b_i)$, specified by $(1000 a_i,1000 b_i)$,
@@ -5531,3 +5514,44 @@ The statistical realization is available in one fixed nine-entry model by pages 
 
 == Verification
 #raw("invariants/lab/check_quartic_inverse.py") verifies the graph substitutions on pages 291–292, the pure power and zero-curvature calculations on page 289 and the exterior polynomial on page 295. A second check encloses all five exterior positions by rational intervals and excludes zero from each of the ten area determinants. The classification of the limiting configurations, analytic parameter recovery and descent are written arguments.
+#pagebreak()
+#part[Guide   /   Topics and the variance example][297   /   TOPIC INDEX]
+= Topics and the variance example <routes>
+#table(columns: (16%, 84%), stroke: none, inset: 1.75pt,
+ fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
+ [#link(<readings>)[2–16]], [Recovering real indices by projected colengths and the Hessian.],
+ [#link(<realization>)[17–27]], [Realization within fixed bounds, with unfoldings and a scale square.],
+ [#link(<moving>)[28–40]], [Moving pencils. Two global inverses from positions and likelihood gaps.],
+ [#link(<designs>)[41–46]], [Moment designs for the realization theorem.],
+ [#link(<ambiguity>)[47–62]], [Equal heights with different indices. The complete four-value inverse at $D_4$.],
+ [#link(<sizes>)[63–89]], [Minimum model sizes and positive samples for the simple types.],
+ [#link(<uniform>)[90–101]], [One model per Milnor bound through nine, including the quartic modulus.],
+ [#link(<product>)[102–109]], [Unbounded ambiguity with identical heights and stationary scalar tables.],
+ [#link(<fixed>)[110–120]], [Fixed pencils, sharp counts and the local height inverse.],
+ [#link(<bifurcations>)[121–125]], [Caustic, Maxwell and Stokes multiplicities in the fixed sample space.],
+ [#link(<sparse>)[126–139]], [Uniform realization by matching an entire hyperbolic cross.],
+ [#link(<quintic>)[140–145]], [Exact minimum for quintic jets in every dimension.],
+ [#link(<adjugate>)[146–154]], [General symmetric models and the disputed count at size six.],
+ [#link(<ten>)[155–172]], [The sharp size at ten and the first nonzero central height class.],
+ [#link(<lower>)[173–183]], [A single logarithm and its necessity for independent sampling.],
+ [#link(<sextic>)[184–191]], [The exact minimum for sextic jets in every dimension.],
+ [#link(<dinverse>)[192–202]], [All real $D_n$ height inverses at one center. A sharp triple test.],
+ [#link(<darcs>)[203–210]], [Unequal rates. Contacts, descent and the opposite real side.],
+ [#link(<fourtest>)[211–218]], [A sharp fourth-label test for the full real inverse.],
+ [#link(<einverse>)[219–229]], [The exceptional real inverses. Certified four-label comparisons.],
+ [#link(<esix>)[230–232]], [Four labels for arbitrary real height germs at $E_6$.],
+ [#link(<coefficients>)[233–249]], [Numerical probes at the first weighted separation.],
+ [#link(<exceptional-full>)[250–272]], [All exceptional arcs. Four labels for indices, five for the class.],
+ [#link(<simple>)[273–279]], [Sharp cutoffs for all real simple types with and without the real form.],
+ [#link(<quartic-inverse>)[280–296]], [The first continuous quartic family and its sharp inverse.])
+
+When real critical points meet, how much of their Morse theory can we read from the lattice of functions on the solutions? We study a variance hyperplane with $p$ equal sample entries on one side and $q$ on the other. The sample sum on the second side crosses a critical value. We ask for the indices of the individual solutions, with their labels retained but their coordinates hidden.
+
+#band[*Recovery theorem.* At the symmetric collision on page 3, let $q>=1$ and $p>=4$. Specify the real side. The following three-site observations determine which sheets are real, their Morse indices and every restricted Smith list.
+
++ For odd $p$, mark the symmetric branch and read only four-element sets containing it.
++ For even $p$, read all subsets through size four. No mark is needed.
+
+Four is sharp for the labelled indices with these marking conventions. Without a mark in the odd case even the full hierarchy cannot assign them.]
+
+For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9. Both tests detect rectangles in a sign cube. For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch.
