@@ -30,6 +30,12 @@ The external starting points are [Arithmetic tensor geometry](https://github.com
 
 The [three-sheet example](foundation/evaluation.pdf#page=9) separates the first two rows. The roots $(0,t,2t)$ and $(0,t,3t)$ give identical scalar tables and nonisomorphic orders. The same additional row distinguishes them.
 
+## The inverse from small projections
+
+The [marked reconstruction theorem](foundation/evaluation.pdf#page=174) starts with $k\ge2$ residual variables and a degree $d$ tangent cone smooth in projective space. Suppose all $(d-1)^k$ critical points are real and simple with a common pair contact $s$. The ordinary scalar readings and the actual successful two-entry coefficients through **$k+2$ labels** recover the leading configuration. This cutoff is sharp even when the full labelled heights are given. With the heights through order $ds$ one obtains every Morse index. With heights modulo $t^{(k(d-2)+d-1)s}$ one recovers the entire integral action.
+
+The [solver](foundation/ordinary_inverse.py) uses affine determinant ratios and successive interpolation. A [degree-five example](foundation/evaluation.pdf#page=187) separates existence of the proposed heights from recovery of the order. The [exact checks](foundation/check_ordinary_inverse.py) change a single last coefficient while preserving every proper integral projection. See the [statistical results](#real-algebraic-geometry-and-statistics) for arbitrary rates in the simple types and the full quartic family.
+
 ## From the action to nonlinear algebra
 
 **[Which orders can be critical points?](foundation/evaluation.pdf#page=160)** For $n\ge5$ suppose every projected Smith list is the corresponding prefix of $0,a,\ldots,(n-2)a$ with one additional entry $(n-2)a/2$, sorted. The stationary order is the kernel of relative differentiation. The original order comes from a gradient exactly when the **second stationary exponent equals $(n-1)a$**. One [full scalar reading](foundation/evaluation.pdf#page=165) of the stationary order suffices. Even all ordinary initial spaces can miss the decision. The [signed test](foundation/evaluation.pdf#page=168) settles the weaker question of whether *some* gradient could give the same observations. [Exact algorithm](foundation/recognition.py) · [Checks](foundation/check_recognition.py).

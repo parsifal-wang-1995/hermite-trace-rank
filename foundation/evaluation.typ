@@ -22,7 +22,7 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
 #band[*The distinction.* The tensor determines the order up to relabelling. The scalar table on labelled subsets at one interior placement determines the projected colengths. Over the real disk it gives exactly the unsigned valuation set. Positive tests recover its signed version. Appending an arbitrary row tests membership in the order itself.]
 
 == The route through the paper
-#table(columns: (13%, 29%, 58%), stroke: none, inset: 1.9pt,
+#table(columns: (13%, 29%, 58%), stroke: none, inset: 1.65pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2–9]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
  [#link(<scale>)[10–17]], [Scale variation], [Second variation and statistical examples.],
@@ -46,7 +46,8 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
  [#link(<contact>)[124–133]], [Principal ideals], [Contact uniqueness and three full readings.],
  [#link(<reciprocal>)[134–144]], [Reciprocal directions], [All stationary orders of a weighted $D_n$ family.],
  [#link(<signed>)[145–159]], [Signed tropicalization], [Generators, sparse probes and duality on small projections.],
- [#link(<recognition>)[160–173]], [Gradient orders], [One stationary reading and the signed inverse problem.])
+ [#link(<recognition>)[160–173]], [Gradient orders], [One stationary reading and the signed inverse problem.],
+ [#link(<ordinary>)[174–187]], [The marked inverse], [Affine configurations, height precision and sharpness.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
@@ -3252,3 +3253,239 @@ Solve with these columns to cancel the derivatives of $f$ on page 172. All corre
 In every rank take reciprocal constants $v_i=1/u_i$ distinct, nonzero and summing to zero. At rank five require $H_3!=0$, for instance take $1,2,3,4,-10$ for the $v_i$. Vary one $v_i$ by $t^l$ for $l>=1$. Then $e=d_*+max(0,m-l)$ by page 167. A sufficiently small nonzero constant variation gives the upper endpoint.
 
 All perturbations with $l>=1$ preserve every signed projection and even all initial linear spaces. Indeed a conditional sign or ratio is needed only at a strict step, where the two leading minors on page 168 compute the actual residue ratio. Apply page 149. Thus if $m>=2$ those data can miss the existence of a potential even for complete intersections with the same special algebra.
+
+#pagebreak()
+#part[XV   /   From small projections back to the action][THE MARKED INVERSE   /   174]
+= An inverse in every dimension <ordinary>
+Consider an analytic potential on a disk. Remove the nonsingular quadratic directions, retaining their ranks. In $k>=2$ residual variables assume the first homogeneous part at the central point has degree $d>=3$ and its gradient has no nonzero complex zero. The central germ may have higher terms. Put
+$ n=(d-1)^k, quad L=k(d-2). $
+On the chosen side let all $n$ critical sheets be real and simple. Use common splitting units with parameter $t$. Assume all ordinary pair colengths equal one integer $s>0$.
+
+Give the ordinary scalar readings on labelled projections through a size cutoff. At a positive conditional difference retain also the actual successful real coefficient of page 151, with either sign. For heights subtract the first label's height throughout. Use the marked values over the same splitting as the order.
+
+#band[*Reconstruction theorem.* The sharp label cutoff is $k+2$. With this cutoff the following assertions hold.
++ The height coefficients through order $d s$ determine every Morse index and the central homogeneous part up to linear equivalence.
++ The heights modulo $t^T$ recover the entire integral evaluation action with its labels, where
+$ T=(L+d-1)s. $
++ The complete height germs recover the analytic right class over the original base, up to a parameter-dependent additive term.]
+
+In the band the observations on the indicated projections are always supplied. The sharpness for the indices persists even with the full labelled height germs, all integral projections through $k+1$ and the entire scalar tables at every separate stationary order. Page 180 gives a separate sharpness result for height precision in recovering the order.
+
+== The geometric meaning of the data
+The first observations give the affine configuration at the common separation scale. One linear system gives a polynomial with these positions as its simple critical points and the assigned leading heights. Higher coefficients are then determined successively modulo coordinate changes. The proof uses the stationary order on page 40 to describe exactly which choices of higher heights give the same integral action.
+
+#pagebreak()
+#tag[WHY ONE SCALE SUFFICES   /   175]
+= A homogeneous tangent cone
+Translate the critical branch at the first label to zero on the splitting disk and subtract its value. Let $f$ be the central homogeneous part of degree $d$. Its partial derivatives form a homogeneous regular sequence. Their quotient has Hilbert series
+$ (1+z+dots+z^(d-2))^k, $
+of total dimension $n$ and last degree $L$. The same representatives give a basis at the central germ with higher terms. Indeed their spanning follows by increasing the weight of the remainder as on page~83 of the statistics chapter. For independence, cancellations of the first terms of the partials are generated by the Koszul relations. Lift these relations on the full partials to increase the order of the coefficients until the lowest degree in question is reached. Nakayama and flatness lift the basis over the disk.
+
+== Detecting the scale from the critical points
+Write $c_alpha(t)$ for the coefficients in the translated function. Take the smallest ratio
+$ r=min_(2<=abs(alpha)<d) nu(c_alpha) slash (d-abs(alpha)). $
+The minimum is finite since the branch is simple away from zero. Scale the variables by $t^r$ and divide the function by $t^(d r)$ after ramification. On bounded sets the limiting polynomial $P$ has top part $f$, a nonzero lower term and a critical point at zero. No critical sheet escapes to infinity in these units. Otherwise at its smaller position order the gradient of $f$ alone would have to vanish on a nonzero vector.
+
+#band[The polynomial $P$ has another critical point. Hence $r=s$ and the limiting positions are all distinct.]
+
+Suppose zero were its only critical point over $CC$. Its local length would be $n$ by reduction with the highest parts of the derivatives. Thus $H(z,w)=w^d P(z slash w)$ is a family of isolated singularities of constant Milnor number at zero. By the #link("https://arxiv.org/pdf/1202.5177#page=2")[Lê–Saito–Teissier criterion, as stated by Plénat and Trotman] the ratio $abs(H_w) slash norm(nabla_z H)$ tends to zero. Along $z=w u$ it is constant for any noncritical $u$, forcing $d P(u)=u dot nabla P(u)$. This contradicts the lower term. All the critical positions of $P$ are accounted for by the sheets by conservation of local length. This proves the assertion.
+
+#pagebreak()
+#tag[THE FIRST OBSERVATIONS   /   176]
+= An affine configuration from the probes
+Write $u_i$ for the distinct limiting critical points on page 175. They span the affine space. Indeed the gradient ideal of $P$ is radical, and contains no nonzero polynomial of degree below $d-1$. Here and below reduction by the highest parts has the following degree property. A polynomial of degree at most $h$ vanishing at the points is in the gradient ideal with multipliers of degree at most $h-d+1$. Cancel any excess highest degrees in a presentation by lifting homogeneous Koszul relations. This terminates by decreasing degree.
+
+A subset of $j$ labels has colength at least $(j-1)s$, with equality exactly when it is affinely independent. Subtract one column in each minor. Equality can use just the unit and linear functions, and is attained by them precisely with this independence.
+
+#band[Choose one affine basis, using the colengths. At most $k(n-k-1)$ numerical coefficients on $k+2$ labels recover the configuration up to a common affine change.]
+
+Take the basis to zero and the $k$ coordinate vectors. For another label replace one of the latter by this label. Its corresponding coordinate is zero if the new set is dependent. Otherwise it is the ratio of the new oriented simplex determinant to the old. These leading determinants come from the unit and all linear rows. On their union any full minor must use at least one row of weight at least $2s$ after the linear rows. Thus the conditional difference is at least $s$. Expansion in the last column gives the measured coefficient as on page~236 of the statistics chapter.
+
+== First heights
+The values of $P$ at these positions are the coefficients of the centered heights at order $d s$. They are not all equal. If they were, the difference from this constant would be an affine field applied to $P$, by the degree property. Differentiating at the simple critical points forces the field to vanish there. It must be zero since they span. Hence the first separation order of the heights is exactly $d s$.
+
+In particular if only this class of germs is specified, the ratio of the first height order to the pair order gives $d$ and the rank gives $k$. In a fixed number of state variables the split quadratic ranks already give $k$.
+
+#pagebreak()
+#tag[INTERPOLATING A POTENTIAL   /   177]
+= The leading polynomial and its Hessians
+Seek a polynomial $P$ of degree at most $d$ with all the assigned values and zero first derivatives at the recovered positions. The linear system is consistent by page 175. A difference of solutions vanishes at all the positions, so it is $V dot nabla P$ with $V$ affine. At each position its gradient is the invertible Hessian times the value of $V$. Thus $V$ is zero as on page 176.
+
+#band[The unique solution determines the central form by its homogeneous part of degree $d$. The negative ranks of its Hessians, plus the negative rank removed by splitting, give the actual indices.]
+
+The state scaling has a positive factor on the chosen parameter side. The scaled Hessians are nonsingular at zero and their inertia is constant there. This proves the first assertion of page 174. It uses only the real coefficients and an elementary interpolation problem once the configuration has been measured.
+
+== The full lattice in the same coordinates
+Take a homogeneous basis modulo the partials of the central form, with degrees $e_1<=dots<=e_n$. On the original disk it gives evaluation rows
+$ t^(s e_j) V_j(t) $
+in coordinates with the first point translated to zero. The matrix $V(0)$ is invertible by reduction at the distinct positions. Its columns are labelled as in the original problem. In particular
+$ c=L s $
+is the largest Smith order and $t^c O^n$ is contained in the order. Each individual conductor also equals $c$, by the inverse Hessian determinant on page 27.
+
+The top degree occurs once. The other leading rows have a normal vector with all coordinates nonzero. Indeed take the leading terms of the inverse Hessian determinants after multiplication by $t^c$. They pair to zero with every row of smaller weight by integrality of the trace pairing. Thus every proper projection contains $t^((L-1)s)$ times its entire normalization, using those $n-1$ rows. This gain of one homogeneous degree will matter for sharpness.
+
+#pagebreak()
+#tag[THE HIGHER COEFFICIENTS   /   178]
+= A finite reconstruction of the order
+Work on the splitting disk. In the scaled variables the potential, after centering its heights, has the form
+$ P(z)+sum_(q>=1) t^q P_q(z), quad deg P_q<=d+floor(q slash s). $
+The bound follows from undoing the scaling. An affine change in the scaled variables lifts integrally, with the translation multiplied by $t^s$. Fix the affine coordinates on page 176 once.
+
+#band[At step $q$ compute the critical heights of the polynomial already constructed through degree $q-1$ in $t$. On the $n$ positions $u_i$ interpolate the missing height coefficients of order $q$ in scaled units by a polynomial $P_q$ of the displayed degree. *Any* solution works.]
+
+To prove this, suppose the true potential has been matched through the previous step by an analytic state change. Since the scaled critical points are simple they lift by the implicit function theorem. Changing the next coefficient by $R$ changes the corresponding height coefficients exactly by $R(u_i)$, since the first derivatives vanish. This gives consistency. A discrepancy vanishing on the positions is
+$ V(z) dot nabla P(z), quad deg V<=1+floor(q slash s) $
+by page 176. Correct it by a state change $z mapsto z plus.minus t^q V(z)$. In the unscaled variables each correction term of degree $m$ has a factor $t^(q+s-s m)$ of nonnegative order. The state derivative at the total origin is the identity. Thus the correction is analytic, and future steps still satisfy the degree condition.
+
+== The stopping rule
+Run this for $q<(L-1)s$, omitting zero. The normalized positions now agree with the true positions in the new coordinates modulo $t^((L-1)s)$. Undoing the scale gives agreement modulo $t^c$ with $c=L s$. The candidate polynomial in the original variables has the same central form of degree $d$ and the same leading positions, so its order too contains $t^c O^n$. Evaluating the coordinates themselves in the two orders proves equality. No infinite composition of coordinate changes is used. The highest height coefficient requested has original order $d s+(L-1)s-1=T-1$.
+
+#pagebreak()
+#tag[THE FIBERS OF RECONSTRUCTION   /   179]
+= Exactly which height changes are invisible?
+Keep the leading configuration in one affine frame and the heights through order $d s$. Write $A$ for the order at one given height vector $h$, and
+$ P_A=ker(d\:A arrow.r Omega^1_(A slash O)). $
+The following comparison is on the splitting disk. Constants may be restored in the height vectors.
+
+#band[Within these leading data, a second height vector $h'$ gives the same labelled integral action if and only if
+$ h'-h in P_A. $
+Every such stationary change agreeing through order $d s$ occurs.]
+
+Necessity is immediate by page 40. For sufficiency lift the stationary difference to an analytic function on the original state space with gradient zero on the same sheets, using Theorem O. In its expansion with weights one on $t$ and $s$ on the states there can be no nonzero term of weight at most $d s$. Indeed set $t=1$ in the first nonzero part of such a weight. Its values and all state derivatives vanish on the $u_i$, contradicting uniqueness on page 177. Use the centered state coordinates of the reconstruction for this argument.
+
+Add this lift to the original potential. The central homogeneous part is unchanged, the marked positions are all stationary, and the central length is still $n$. Hence these points account for the whole gradient order. This realizes $h'$. Any other family with the same leading data and these heights has exactly this order by page 178. This proves both assertions.
+
+== Why the full height germs give analytic equivalence
+In comparing families over a common base we now have equality of labelled lattices on the splitting disk. The deck action on the labels is already visible. Subtract the centroid of the positions in the original variables, which is analytic on the base by the trace. If the base parameter is $t^e$, a rotation by an $e$th root $zeta$ multiplies all the centered leading positions by $zeta^s$. These positions are distinct, so the permutation is determined in any affine frame. Conjugation fixes the labels since all the series are real on the chosen side. Theorem L now gives the required analytic equivalence on the original disk.
+
+#pagebreak()
+#tag[SHARPNESS OF THE HEIGHT PRECISION   /   180]
+= One last coefficient can be necessary
+At the scaled polynomial $P$ of page 177 put $J=det D^2 P$. On the unscaled order the first stationary conductor $d_i (1)$ satisfies
+$ (L+d-2)s<=d_i (1)<=T. $
+Indeed the Hessian is $t^((d-2)s)$ times an invertible matrix, and differentiating its determinant in state variables costs at most another $s$ in the logarithmic derivative of page 43. Equality at the top holds exactly where $nabla J(u_i)!=0$.
+
+Such a position always exists. If all these derivatives vanished, the polynomial
+$ J-(z dot nabla J) slash L $
+of degree below $L$ would give the same values as $J$. But the first $n-1$ rows on page 177 are orthogonal to $(1 slash J(u_i))_i$, whereas the values of $J$ give a pairing of $n$.
+
+#band[If $T-1>d s$, the precision on page 178 is sharp at *every* leading configuration. Even every proper integral projection and every numerical coefficient test on the full set can be kept the same.]
+
+Work on the splitting disk as base. At a label with top conductor change its height by $t^(T-1)$, leaving all other heights fixed. To see existence, on the scaled disk vary $P$ or the actual scaled potential by coefficients of a basis of degrees at most $L$ from page 177. The value derivative is invertible. Thus the prescribed change is obtained with coefficients divisible by $t^q$, $q=(L-1)s-1$. Undoing the scaling is integral since $d s+q-L s=(d-1)s-1>0$.
+
+By page 179 the action changes. Yet each original position changes only at order $s+q=c-1$ or higher. Every proper projection agrees by the last paragraph on page 177. On the full set the colength is unchanged and each probe compares two proper minors, or equivalently uses the leading trace-dual ratios on page 157, unchanged because the leading Hessians agree. This proves sharpness. When $T-1=d s$ there is no additional precision beyond the initial height data.
+
+#pagebreak()
+#tag[THE LABEL LOWER BOUND   /   181]
+= A real pair with the same first height
+We prepare a configuration with two different Morse indices at equal height. We need the further condition that *every* $k+1$ positions be affinely independent. For $k=d-1=2$ we will instead give a separate cubic argument on page 185.
+
+#band[For $k>=2,d>=3$ outside that exception there is a polynomial of degree $d$ with smooth projective top part, all $n$ critical points real and simple, two marked points of equal value and different indices, and the stated affine independence.]
+
+For a starting example at $d=3,k>=3$ sum the cubics $a_i(x_i^3/3-x_i)$ with positive $a_i$, $a_1=a_2+a_3$. Take the first three critical coordinates to be $(-1,1,1)$ and $(1,-1,-1)$ respectively, keeping the other signs positive. These two values coincide and the numbers of negative directions are one and two.
+
+For $d>=4$ use a sum of univariate polynomials of degree $d$ with simple real critical points. In one variable take two minima of unequal values. In a second take a maximum and a minimum and rescale by a positive factor so the height differences cancel. All other coordinates can be held the same. Such univariate data exist by the ordered value argument on page~247 of the statistics chapter. The degrees of the variables are the same, so the projective top part is smooth.
+
+== The system with two marks
+By an affine change and subtraction of a constant, fix the two points at $P=0$ and $Q=e_1$ with value zero. Consider the complex vector space of polynomials of degree at most $d$ with vanishing values and gradients at $P,Q$. Restrict to the open set with smooth projective top and simple critical points. The other $n-2$ points form a finite étale cover. Finiteness follows by homogeneous reduction or projective closure using the top derivatives, and the Jacobian test gives étaleness.
+
+The example gives a nonempty real open subset where every point is real and the two specified indices persist. We will show that the monodromy on the remaining points is symmetric. This lets us impose the affine independence simultaneously for every labelling.
+
+#pagebreak()
+#tag[MONODROMY WITH TWO MARKS   /   182]
+= Two further critical points
+Call two different remaining points $R,S$. We first prove double transitivity. Generically neither point lies on the marked line. On that line with coordinate $x$, the polynomial $x^2(x-1)^2$ and the transverse terms $x(x-1)y_j$ give independent gradient conditions at a further point, except at the midpoint where we lose one. Since $k>=2$, counting also the one position parameter excludes this incidence generically. For cubics, three critical points on a line would force a critical line.
+
+For $k>=3$ consider first affinely independent $P,Q,R,S$. The four first jets are freely prescribable by cubics. For each vertex multiply an arbitrary affine function by the square of an affine function equal to one there and zero at the other three. Thus prescribing the two extra gradients imposes $2k$ independent conditions. The incidence over this open set of positions is a vector bundle.
+
+== What if the four lie in a plane?
+The coplanar condition costs $k-2$ dimensions, including zero when $k=2$. Fix a plane and use coordinates
+$ P=(0,0), quad Q=(1,0), quad R=(r,1), quad S=(s,h), quad h!=0. $
+The transverse gradient entries can all be varied independently by a transverse coordinate times $y$ times an affine function. In the plane use
+$ x(x-1)y, quad x y^2, quad y^2, quad y^3. $
+For $h!=1$ the last two give both $y$ derivatives. The first two give both $x$ derivatives except when $2s-1=h(2r-1)$. In this exception $x y^3$ supplies the missing direction. For $h=1$ we have $r!=s$, so the first two still give both $x$ derivatives and $x y^2 (y-1)$ supplies the extra $y$ derivative.
+
+Hence for $d>=4$ the full rank always holds. For cubics the loss of at most one occurs on a locus of codimension at least one more, and $k>=3$. Thus when $k>=3$ no coplanar incidence is dominant. For $k=2$ the plane calculation itself gives the vector bundle. In either case the ordered pair cover has only one dominant component. Every component is dominant by finite étaleness, proving the assertion.
+
+#pagebreak()
+#tag[ONE TRANSPOSITION   /   183]
+= Keeping just one double critical point
+We show that within the marked space one can make a simple fold at a further point, keeping all other points simple. We can fix any two distinct marked positions first and take them to $0,e_1$ at the end.
+
+For cubics take the first $k-1$ variables $x$ and a cubic $G(x)$ with simple critical points, smooth projective top and two marked points of equal height. In the first two variables use the example $C_q$ on page~267 of the statistics chapter, marking its tied points. Use independent cubics with simple critical points in the remaining variables. There is a further critical point $R$ off the line of the marks. Normalize the marked height to zero.
+
+Take a last coordinate $z$ and an affine function $L(x)$ vanishing at $R$ and no other critical point. Use
+$ G(x)+z^3/3+epsilon z^2 L(x). $
+For small nonzero $epsilon$ the point $(R,0)$ is a fold. Each other point over $z=0$ is simple, and each gives one further simple point on $z=-2epsilon L(x)$ by the implicit function theorem. These exhaust the length. Adding a small multiple of $z M(x)$ with $M$ affine and zero at the marks but nonzero at $R$ opens the fold.
+
+== Degrees four and higher
+Take $G(x)$ a sum of $k-1$ univariate polynomials of degree $d$ with simple critical points. Arrange a pair of equal values using two equal minima in the first variable. Let $H(z)$ have degree $d$ with a simple critical point at zero and one double critical point at one, all others simple. Mark the two points of $G$ at $z=0$ and adjust the common constant.
+
+For $G+H$ choose any one point $R$ of $G$ and let $L$ vanish only there among those points. Add
+$ epsilon z^2 (z-1)L(x)+a z^2 (z-1)^2. $
+This preserves the marks and the critical point $(R,1)$. Choose $a=O(epsilon^2)$ to keep its Schur complement zero, possible since the derivative in $a$ is two. Its third derivative after splitting stays nonzero. Every other fold opens to first order by $L$. Smoothness at infinity persists. Varying the coefficient of $z^2$ now opens the single remaining fold without changing the marks.
+
+In both constructions a loop gives a transposition. With page 182 this proves full symmetric monodromy.
+
+#pagebreak()
+#tag[THE ORDERED CONFIGURATION   /   184]
+= A label exchange over the given field
+The ordered cover with the two fixed marks is irreducible by pages 182–183. Indeed it is smooth and connected. The residual positions always span the affine space. To see this recall that $L=k(d-2)>=3$ here. If an affine function vanished at all remaining points, its values would be supported at the two marks. Pair with each affine function using the inverse Hessian determinants. The pairing vanishes by page 177 since the product has degree at most two. Independent values at the two marks force the original affine function to vanish everywhere.
+
+Consequently there exists an affine basis avoiding the marks, one including exactly either prescribed mark, and one including both. For each case use the spanning set just proved. By monodromy every given choice of $k+1$ labels of that kind is generically independent. These are finitely many open conditions. The real open subset on page 181 is Zariski dense since it is open in the real part of a smooth variety of full dimension. This proves the assertion there.
+
+== Letting the marked positions vary
+Allow the two labelled marks to move, still at value zero. The ordered incidence remains irreducible, since affine transformations and the preceding fixed-mark incidence map onto it. It is smooth by the independent conditions on the two first jets and simplicity of the other points.
+
+#band[Fix any countable subfield $K$ of $RR$. We can choose the real example so that its coefficient field over $K$, including all labelled positions, has an automorphism fixing the polynomial, interchanging the two marks and leaving the other labelled positions fixed.]
+
+Indeed choose a point generic over $K$ in the indicated real open set of the moving incidence. Each proper closed condition over $K$ has empty interior there and there are only countably many defining polynomials. The resulting evaluation embeds the function field into $RR$. The exchange is a rational automorphism on the ordered incidence, so it induces the required field automorphism. It need not preserve the order of the field. In particular it can interchange two real critical points with different Morse indices.
+
+The use of moving marks is important for this last argument. Points fixed to be rational would have no such field symmetry.
+
+#pagebreak()
+#tag[SHARPNESS FOR THE LABELS   /   185]
+= Making the two heights different
+Use the example on page 184 and one basis modulo the gradient, of degree at most $L$, chosen from monomials using the polynomial alone. In scaled coordinates vary the polynomial by coefficients on this basis. The differential of the ordered critical values is the evaluation matrix, which is invertible.
+
+Prescribe the initial values plus distinct rational multiples of $t^q$, with $q>L s$. Use two assignments of the limiting positions to the labels, interchanging just the marked pair of equal value. The implicit function theorem gives two analytic solutions with these very same assigned value germs. All Taylor coefficients at the second are obtained from those at the first by the field automorphism. Indeed the system defining them has fixed coefficients and the recursion starts at the exchanged labelled points. Undo the scaling by multiplying the potential by $t^(d s)$ and substituting $z=x slash t^s$. Even higher basis terms are integral because of the choice of $q$.
+
+#band[Every projection on at most $k+1$ labels agrees integrally. Every scalar table of every separate stationary order also agrees, even after adjoining arbitrary common rows with entries in $K[[t]]$. The labelled indices differ.]
+
+For the integral projections the unit and linear rows already generate all rows agreeing modulo $t^s$ by affine independence. For the scalar assertions the automorphism preserves every valuation of every minor. Compute the stationary tables by taking the kernel of the derivative columns as on page~229 of the statistics chapter. The same additional rows have zero derivative entries. The two exchanged labels have different indices and distinct actual height germs. Hence the labelled integral actions differ by Theorem L as well.
+
+== The plane cubic
+Here $k=2,d=3$. Use four real heights algebraically independent over $K$, in increasing order. In the two singleton solutions on pages~52–53 of the statistics chapter the positions are in affine general position and have different labelled indices. Normalize the first three positions to the affine frame used there. The fourth position, the scale and the additive constant are algebraically independent over $K$, since the four heights are rational functions of those four numbers. Thus the two fields in this case are isomorphic over $K$ by matching those parameters, with each labelled height fixed. Scale as before. This proves the same assertions and completes the label lower bound of page 174. #h(1fr) □
+
+#pagebreak()
+#tag[REALIZABILITY   /   186]
+= Which analytic height germs can occur?
+Prescribe distinct real positions $u_i$ in one affine frame and centered analytic heights $h_i$ divisible by $t^(d s)$ on the splitting disk. Keep $k,d,s,n$ as on page 174. Require an ordinary central germ of degree $d$ and these limiting positions at scale $s$. The leading homogeneous form itself is free.
+
+#band[*Finite existence test.* Require the interpolation on page 177 to succeed with invertible Hessians. Then run the height interpolation on page 178 only at the positive integers $q<(L-d)s$. The data occur exactly when all these steps succeed.]
+
+First, smoothness of the projective top is automatic in the leading test. Homogenize the $k$ derivatives to degree $d-1$. If there were a common zero at infinity, perturb these homogeneous equations independently, keeping this point and making it simple. This is possible arbitrarily close, since forms vanishing there have arbitrary first derivatives in a local projective chart. The $n$ simple finite zeros persist. A further general perturbation would have at least $n+1$ simple projective zeros, contradicting Bézout.
+
+For sufficiency, let $b_j$ represent a homogeneous basis as on page 177. In scaled variables use
+$ P(z)+sum_j a_j(t)b_j(z), quad a_j (0)=0. $
+The map from the $n$ coefficients to the values at the labelled simple points has invertible derivative, the evaluation matrix. Apply its analytic inverse to the scaled heights. The resulting coefficients give an analytic potential after undoing the scaling precisely when
+$ nu(a_j)>=max(1,s(e_j-d)). $
+These are exactly the tests above. Indeed the evaluations of the basis elements of degrees at most $h$ span all evaluations through that degree by the reduction on page 176. At each stage the inverse uses their unique coordinates. After the indicated stages the entire basis is allowed. This proves the equivalence, necessity following from page 178.
+
+For fixed admissible leading data the higher height germs therefore have
+$ sum_j max(0,s(e_j-d)-1) $
+independent scalar constraints. This counts codimension in sufficiently long jets, since the coefficient inverse is an analytic change of coordinates at each order. Centering removes only a free additive parameter.
+
+#pagebreak()
+#tag[RECONSTRUCTION IN PRACTICE   /   187]
+= A degree-five example
+For a plane germ of degree five, $n=16$, $L=6$. Take $s=2$. The first height data are at order ten. There is exactly one constraint on the higher coefficients. At order eleven the residual values must be evaluations of a polynomial of degree at most five. There are fifteen independent evaluations by the Hilbert series. Equivalently the residuals must pair to zero with the vector of inverse Hessian determinants of the first polynomial. At order twelve there is no constraint.
+
+#band[The integral order needs the heights through order nineteen. Once the leading data are fixed, the stationary order describes all height changes preserving that integral order. The indices do not use any of these later coefficients.]
+
+For instance take a sum of two primitives of polynomials with simple real roots $0,1,4,9$, using weights one and two in the sum. Its sixteen critical points form a grid. Starting from just this scaled polynomial, changing a single height at order eleven is impossible, since every entry of the inverse Hessian vector is nonzero. A change at order nineteen is possible. At the corner $(0,0)$ the gradient of the Hessian determinant is nonzero, so the action must change by page 180. This is a distinction between the precision for existence, for the integral action and for the right class.
+
+== Reproduction
+#raw("foundation/ordinary_inverse.py") implements the frame, inertia calculation, interpolation constraints and reconstruction over rational coefficients. It takes the affine independence tests and the successful coefficients, with heights as polynomials in the splitting parameter. The returned module generators are used together with $t^(L s) O^n$. They do not require choosing how to continue the height series above the input precision.
+
+#raw("foundation/check_ordinary_inverse.py") exercises seven examples in two through four variables. A separate elimination tests membership in the original order one digit at a time. In six examples a change at the final order is detected on the whole set but on no proper subset. The three examples with a nonempty obstruction range reject an incompatible height jet. The planar rank calculations on page 182 are also checked symbolically. The general position and monodromy arguments for sharpness are written proofs.
