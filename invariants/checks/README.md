@@ -1,11 +1,11 @@
 # Verification record
 
-These runs used Lean 4.37.0 on Linux AArch64 with Mathlib v4.37.0 at commit `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. The Lake project was checked in an isolated build directory with the pinned manifest. Local copies of the pinned dependencies supplied the build. Downloaded toolchains and compiled dependencies are excluded.
+These runs used Lean 4.37.0 on Linux AArch64 with Mathlib v4.37.0 at commit `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. The Lake project was checked using the pinned manifest and exact revisions of the dependencies. The local build used source checkouts. The two kernel replays and Nanoda completed on 21 December 2026. Downloaded toolchains and compiled dependencies are excluded.
 
 | Record | What passed |
 | --- | --- |
-| [Project and kernel checks](lean.txt) | Lake built the project. All 377 selected declarations use only subsets of the permitted axioms. Both kernels replayed 295 project modules, including the library entry point. Nanoda checked 72,295 declarations including dependencies. |
-| [Standalone files](standalone.txt) | Each of 23 generated Lean files compiled separately with only Lean, Mathlib and Mathlib's dependencies on the import path. |
+| [Project and kernel checks](lean.txt) | Lake built the project. All 543 selected declarations use only subsets of the permitted axioms. Both kernels replayed 400 project modules, including the library entry point. Nanoda checked 75,696 declarations including dependencies. |
+| [Standalone files](standalone.txt) | Each of 32 generated Lean files compiled separately with only Lean, Mathlib and Mathlib's dependencies on the import path. |
 | [Core run](core.txt) | 21 commands covering the primary examples, decoders and proof inputs. |
 | [Standard run](standard.txt) | 51 commands using Python 3.11.18, SymPy 1.14.0 and NetworkX 3.6.1, without python-flint or Singular. |
 | [Extended command status](commands.txt) and [full calculations](examples.txt) | 53 commands with the larger instances, optional python-flint 0.9.0, and Singular 4.4.1. |

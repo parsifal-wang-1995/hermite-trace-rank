@@ -35,17 +35,17 @@ bash verify.sh --full
 
 [verify.sh](verify.sh) calls `leanchecker`, `leanchecker-paranoid` and `leanexport` with explicit module or declaration names. It streams the export to `nanoda_bin` using [nanoda.json](nanoda.json). The configuration rejects unlisted axioms. The checks used the binaries supplied with the pinned Linux release. The external step can require several gigabytes of memory. The large export and compiled dependencies are excluded from the repository.
 
-### Verification on 19 December 2026
+### Verification on 21 December 2026
 
 The expanded project was built on Linux AArch64 with Lean 4.37.0 (`8ace68f13a4e75a6379035dc8cb6366221ca8c1d`) and mathlib (`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`). The dependency modules were built from source.
 
 | Check | Result |
 | --- | --- |
-| Lake and `Check.lean` | All 377 selected declarations passed the axiom check |
-| Kernel replay | 295 project modules passed in each of `leanchecker` and `leanchecker-paranoid`, including the entry point |
-| Nanoda 0.4.31 | 72,295 declarations in the dependency closure of the selected results checked without error |
+| Lake and `Check.lean` | All 543 selected declarations passed the axiom check |
+| Kernel replay | 400 project modules passed in each of `leanchecker` and `leanchecker-paranoid`, including the entry point |
+| Nanoda from the pinned toolchain | 75,696 declarations in the dependency closure of the selected results checked without error |
 
-The separate `lean4lean` executable bundled for this platform rejected the format of the 4.37 object files. It is outside the verification procedure above. No result from that executable is claimed.
+This run used the two Lean kernel replay executables and Nanoda. No result from the separate `lean4lean` executable is claimed.
 
 ## Where to start with the new work
 

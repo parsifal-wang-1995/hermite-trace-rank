@@ -177,7 +177,7 @@ def verify_proof_index():
     thms = re.findall(
         r"^#print axioms (\S+)$", (HERE / "lean/Check.lean").read_text(), re.MULTILINE
     )
-    assert len(set(thms)) == len(thms) == 377
+    assert len(set(thms)) == len(thms) == 543
     assert f"Verified axiom lists for {len(thms)} declarations." in log
     for thm in thms:
         assert (
@@ -200,8 +200,9 @@ def verify_proof_index():
     for name, (_, declarations) in PACKAGES.items():
         code = collect(name)
         assert "import DegreeInvariants." not in code
-        for d in declarations:
-            assert f"'DegreeInvariants.{d}' " in standalone, (name, d)
+        section = standalone.split(f"== {name}.lean ==\n", 1)[1].split("\n== ", 1)[0]
+        reported = re.findall(r"^'DegreeInvariants\.([^']+)' ", section, re.MULTILINE)
+        assert reported == declarations, name
     for file, count in [("core", 21), ("standard", 51), ("commands", 53)]:
         record = (HERE / ("checks/" + file + ".txt")).read_text()
         assert record.count("PASS ") == count and f"Passed {count} of {count}" in record
@@ -444,6 +445,7 @@ def bundle(papers, groups, out):
         "lean/.gitignore",
         "checks/lean.txt",
         "checks/standalone.txt",
+        "checks/covariance-jets.txt",
         "hierarchy.pdf",
         "central-level.pdf",
         "repetition-bounds.pdf",
@@ -451,6 +453,10 @@ def bundle(papers, groups, out):
     ]:
         for path in HERE.glob(mask):
             project[path.relative_to(HERE).as_posix()] = path
+    current = {
+        rel: HERE.parent / rel
+        for rel in ("foundation/evaluation.pdf", "applications/statistics/indices.pdf")
+    }
     readme = """# Three-site recovery
 
 [Guide and central papers](Three-site-recovery.pdf) · [Proof map](lean/README.md) · [Kernel checks](checks/lean.txt) · [Standalone checks](checks/standalone.txt)
@@ -465,7 +471,7 @@ lake exe cache get
 bash verify.sh
 ```
 
-The external checker run is `bash verify.sh --full`. The 23 files in `standalone/` are alternative single-file presentations. With the project's dependencies installed, check one at a time. For example, from `lean/` run `lake env lean -DautoImplicit=false ../standalone/ThreeSiteHierarchy.lean`.
+The external checker run is `bash verify.sh --full`. The 32 files in `standalone/` are alternative single-file presentations. With the project's dependencies installed, check one at a time. For example, from `lean/` run `lake env lean -DautoImplicit=false ../standalone/ThreeSiteHierarchy.lean`.
 
 The proof map specifies the boundary of the formalization. The midpoint price formula and hierarchy follow from explicit tensor laws in Lean. Existence of the functional is an external input. The proof map lists the assumptions of the principal partition theorem, the geometric inputs and the applications with written proofs.
 """
@@ -475,6 +481,10 @@ The proof map specifies the boundary of the formalization. The midpoint price fo
         "three-site-lean",
         {
             **project,
+            **current,
+            "lean/README.md": (HERE / "lean/README.md").read_text().replace(
+                "../../foundation/", "../foundation/"
+            ).replace("../../applications/", "../applications/"),
             **generated,
             "README.md": readme,
             "Three-site-recovery.pdf": focused,
@@ -533,6 +543,7 @@ The proof map specifies the boundary of the formalization. The midpoint price fo
             "Three-site-recovery.pdf": focused,
             "Collected-studies.pdf": complete,
             **generated,
+            **current,
             **{
                 "invariants/" + key: path for key, path in {**project, **others}.items()
             },
