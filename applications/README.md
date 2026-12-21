@@ -49,7 +49,8 @@ The score equations supply a finite algebra. The first variation of its evaluati
 | [Uniform growth, pp. 126–139](statistics/indices.pdf#page=126) | One rational model with $O_k(M\log^k(2M))$ entries realizes all isolated germs of Milnor number at most $M$ in $k$ state variables and all their unfoldings. [Rational moment checks](../invariants/lab/cross_design.py). |
 | [Quintic jets, pp. 140–145](statistics/indices.pdf#page=140) | The monomial dimension is attained with positive rational baseline samples for every number of variables. [Exact rank tests and rational examples](../invariants/lab/quintic_design.py). |
 | [General symmetric models, pp. 146–154](statistics/indices.pdf#page=146) | A separate proof of polynomiality and a calculation of 5,289 at size six and dimension seventeen via the trace of the adjugate. [Two torus actions](../invariants/lab/adjugate_smoothing.py) and [binomial Pfaffians](../invariants/lab/kernel_polynomial.py). |
-| [Uniform realization through ten, pp. 155–163](statistics/indices.pdf#page=155) | Eleven rational rows suffice for all analytic unfoldings, including the complete $X_{10}$ and $J_{10}$ families. [Exact intervals and inverse](../invariants/lab/length_ten.py). |
+| [Reflection construction at ten, pp. 155–163](statistics/indices.pdf#page=155) | Eleven rational rows suffice for all analytic unfoldings, including the complete $X_{10}$ and $J_{10}$ families. [Exact intervals and inverse](../invariants/lab/length_ten.py). |
+| [Sharp minimum at ten, pp. 164–172](statistics/indices.pdf#page=164) | Ten rational rows suffice. The weighted cubic family needs centers off the reflection axis. [Validated arcs and sample reconstruction](../invariants/lab/weighted_cubic.py). |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 
@@ -70,18 +71,19 @@ The underlying statistical arguments form three parts of a single story.
 
 For each bound in the table one rational three-dimensional model realizes all real analytic germs in two variables with isolated complex critical point through that Milnor number, including analytic unfoldings. The center and the positive sample may vary. The equivalence preserves the base and allows a parameter function and an extra positive square.
 
-| Milnor bound | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Minimum number of entries | 4 | 4 | 5 | 5 | 6 | 6 | 7 | 8 | 9 |
+| Milnor bound | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Minimum number of entries | 4 | 4 | 5 | 5 | 6 | 6 | 7 | 8 | 9 | 10 |
 
-At ten the lower and upper bounds are 10 and 11. The new quartic family is the first to have a nonzero centered height class. The [canonical socle generator](../foundation/evaluation.pdf#page=94) gives a signed real coordinate for that class. For example, run `python3 -B invariants/lab/length_ten.py pn 3/7` for the original positive samples of a profile equivalent to $y^4-x^2 y^2+(3/7)x^5$.
+[At ten](statistics/indices.pdf#page=164) the count is sharp even with the profile scale held fixed. The new quartic family is the first to have a nonzero centered height class. The [canonical socle generator](../foundation/evaluation.pdf#page=94) gives a signed real coordinate for that class. For example, run `python3 -B invariants/lab/length_ten.py --ten pn 3/7` for the original positive samples of a profile equivalent to $y^4-x^2 y^2+(3/7)x^5$.
 
-The [ninth case](statistics/indices.pdf#page=96) covers the real modulus of every binary quartic with distinct complex projective roots. Run the following from the repository root to obtain the seven-entry and ten-entry models for the two signs of the D series, the recorded sample enclosures, and the center for $-(x^4-8x^2y^2+y^4)$.
+The [ninth case](statistics/indices.pdf#page=96) covers the real modulus of every binary quartic with distinct complex projective roots. Run the following from the repository root to obtain the seven-entry and ten-entry models for the two signs of the D series, the recorded sample enclosures, and the center for $-(x^4-8x^2y^2+y^4)$. The last command gives enclosures of the ten variances for $x^3-y^6$. It uses Python-FLINT from the root requirements.
 
 ```sh
 python3 -B invariants/lab/d_models.py 7 10
 python3 -B invariants/lab/exceptional_centers.py --samples
 python3 -B invariants/lab/quartic_family.py four -4
+python3 -B invariants/lab/weighted_cubic.py --target 1 0 0 -1
 ```
 
 ### Try the pencil inverse

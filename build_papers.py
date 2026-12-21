@@ -8,7 +8,7 @@ import pymupdf
 import typst
 
 ROOT = Path(__file__).resolve().parent
-PAPERS = {"foundation/evaluation": 98, "applications/statistics/indices": 163}
+PAPERS = {"foundation/evaluation": 98, "applications/statistics/indices": 172}
 GUIDES = {
     "foundation/evaluation": (2, 10, 18, 27, 30, 35, 40, 44, 54, 59, 63, 68, 73, 80, 84, 87, 94),
     "applications/statistics/indices": (2, 17, 28, 41, 47, 63, 90, 102, 110, 121, 126, 140, 146, 155),

@@ -156,10 +156,15 @@ def compare_ratio(numerator, positive, target):
 
 
 def enclose(f, interval):
+    # Use the same rational normalization for both polynomials. The raw
+    # denominator coefficients may exceed the fixed-point precision.
+    scale = max(map(abs, f.denom.to_dense()))
+
     def horner(poly):
         v = Box.bound(0)
         for c in poly.to_dense():
-            v = v*interval+Rational(c.numerator, c.denominator)
+            c = c/scale
+            v = v*interval+Rational(int(c.numerator), int(c.denominator))
         return v
     return horner(f.numer)/horner(f.denom)
 
@@ -203,8 +208,8 @@ def inverse(family, parameter, data, steps=120):
         else:
             left = middle
     assert not after(left) and after(right)
-    lo = Rational(left.numerator, left.denominator)
-    hi = Rational(right.numerator, right.denominator)
+    lo = Rational(int(left.numerator), int(left.denominator))
+    hi = Rational(int(right.numerator), int(right.denominator))
     interval = Box.bound(lo, hi)
     answer = []
     for j, ((x, y), w) in enumerate(zip([(i, 0) for i in AXIS]+list(PAIRS), weights)):

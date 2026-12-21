@@ -42,7 +42,7 @@ For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale 
  [#link(<sparse>)[126–139]], [Uniform realization in $k$ variables with $O_k (M log^k (2M))$ variances.],
  [#link(<quintic>)[140–145]], [Exact minimum for quintic jets in every dimension.],
  [#link(<adjugate>)[146–154]], [General symmetric models. Global degree by smoothing the trace of the adjugate and the disputed count at size six.],
- [#link(<ten>)[155–163]], [Eleven entries through Milnor number ten. Reading the central height class.])
+ [#link(<ten>)[155–172]], [The sharp size at ten and the first nonzero central height class.])
 
 The common input is the evaluation action in *Evaluation actions on finite fibers*. For the fixed pencil the last inverse recovers its full restriction table from real height gaps at the maximal real count, with a mean position in one parity.
 
@@ -1924,7 +1924,7 @@ The same model on page 96 has the following additional certified positive center
 
 Use the same equations as pages 86–88 and 94 with $n=9$. For $E_8$ fix the last free $eta$ to $2/25$ so the system remains square. The additional seven contractions in #text(font: "DejaVu Sans Mono", size: 9pt)[exceptional_centers.py] have derivative norm below $10^(-20)$ and displacement below $10^(-66)$ on boxes of radius $10^(-36)$. Sign and rank tests are again over the entire boxes. Rounded centers alone need not give exact degeneracies.
 
-The lower $A,D,E$ types are included by the deformations on page 95. Pages 96–100 give all nonsingular quartics. The sample lower bound applies in particular to $D_9$. This proves $N(9)=9$. #h(1fr) □
+The lower $A,D,E$ types are included by the deformations on page 95. Pages 96–100 give all nonsingular quartics. The sample lower bound applies in particular to $D_9$. This proves $N(9)=9$. Page 164 continues the sequence with $N(10)=10$. #h(1fr) □
 
 == Reconstructing an example
 Choose the chart and parameter on page 97. The command #raw("python3 -B invariants/lab/quartic_family.py four -4") selects the quartic $-(x^4-8 x^2 y^2+y^4)$. The program first verifies the path and then isolates the required center by rational bisection. At each comparison the sign is known before squaring. It prints the bracket and outward intervals for the nine center variances and the corresponding original sample entries.
@@ -2904,11 +2904,11 @@ Thus every correction on page 147 is polynomial of degree at most $s$, and the s
 = The first nonzero central height class <ten>
 There is a qualitative change after page 101. For every plane germ treated there, the value of the function minus its constant term is zero in the central critical algebra, by weighted homogeneity. At length ten the class can carry a nonzero real parameter. We now require its actual value. As in the uniform problem of page 90, we allow a parameter-dependent additive term and the scale square. We use the normalized objective on page 18 throughout, with its factor fixed.
 
-#band[*Uniform theorem at ten.* We have $10<=N(10)<=11$. In one rational model with eleven variances we can realize every real analytic plane germ of complex Milnor number at most ten, with arbitrary analytic unfoldings and positive data. Use rows $(1,a_i,b_i)$ with $(1000 a_i,1000 b_i)$ given by
+#band[*Uniform theorem at ten.* We have $N(10)=10$ by page 164. First, in one rational model with eleven variances we can realize every real analytic plane germ of complex Milnor number at most ten, with arbitrary analytic unfoldings and positive data. Use rows $(1,a_i,b_i)$ with $(1000 a_i,1000 b_i)$ given by
 $ (-892,0), (-42,0), (764,0), (-1000,plus.minus 965), $
 $ (-620,plus.minus 566), (469,plus.minus 784), (1000,plus.minus 1000). $]
 
-The lower bound uses $D_10$ on page 74. The upper bound will cover all three continuous families, including the following new pair at length ten.
+The proof with eleven entries uses only univariate sign tests and four isolated boxes. The last saving of one entry requires the additional argument on pages 164–170. Both constructions cover all three continuous families, including the following new pair at length ten.
 
 + *One double line in the quartic.* The normalized forms $c y^4+b x^2 y^2+d x^5$ have two independent signs $b,c$ and $d>0$. In the notation of [J] these are $X_10$. By pages~94–98 of the foundation, the class of the function on the canonical socle generator has coefficient $b/(4 (5/2)^5 d^4)$. Our model realizes the entire punctured real line, for either $c$.
 + *One triple line in the cubic.* The $J_10$ forms are ordinary binary cubics in $x,y^2$ with nonzero first coefficient and distinct complex roots. We cover all real types near one configuration, without a list of parameter intervals.
@@ -2987,7 +2987,7 @@ Consequently on each row the middle zero separates two arcs, each covering $0<d<
 == Verification and inversion
 The exact implementation is #raw("length_ten.py"). Use the determinant conventions on page 158. Solve in $QQ(u)$ and apply the endpoint and Descartes tests on page 99. For $B,C,D,V$ the reduced numerator degrees are $21,23,27,74$. In particular we check the absence of zeros of denominators and the signs of the velocity over the whole intervals.
 
-#band[Given the signs of $C$ and $B$, select the arc. Bisect there using $D^4 abs(C)^5-d^4 B^10$, testing the signs at the cuts first. For example #raw("python3 -B invariants/lab/length_ten.py pn 3/7") brackets a center and the eleven strictly positive original sample entries for $y^4-x^2 y^2+(3/7)x^5$.]
+#band[Given the signs of $C$ and $B$, select the arc. Bisect there using $D^4 abs(C)^5-d^4 B^10$, testing the signs at the cuts first. For example #raw("python3 -B invariants/lab/length_ten.py --eleven pn 3/7") brackets a center and the eleven strictly positive original sample entries for $y^4-x^2 y^2+(3/7)x^5$.]
 
 #pagebreak()
 #tag[160   /   RANK ALONG THE TWO ARCS]
@@ -3058,4 +3058,177 @@ Add the two homogeneous quadratic relations $Phi_x,Phi_z$ in $x,z$, from $y F_x$
 
 Use the equations of page 94 at length ten with eleven sample columns. In the pivot order in #raw("exceptional_centers.py") fix the fifth free signed coefficient to $1/50$ in the first two rows and zero in the others. The four boxes of page 88 have derivative bounds below $10^(-22)$ and displacement below $10^(-70)$. The signs for $A_10$ refer to the transverse square.
 
-For $E_8$ add a small nonzero $y^5$ term to $x^3+x y^4$ from page 162. Use the lower deformations on page 95 and the flow on page 21. This proves the uniform theorem of page 155. #h(1fr) □
+For $E_8$ add a small nonzero $y^5$ term to $x^3+x y^4$ from page 162. Use the lower deformations on page 95 and the flow on page 21. This completes the eleven-entry construction of page 155. #h(1fr) □
+
+#pagebreak()
+#tag[164   /   THE SHARP SIZE]
+= Ten entries are sufficient <sharp-ten>
+The reflection argument above has a useful feature. A single interval in a rational parameter already gives each sign and all magnitudes in the double-line problem. It has a cost as well. A symmetric $J_10$ requires four independent odd columns by page 163, while the symmetric $X_10$ construction needs seven even columns. These counts add to eleven.
+
+#band[*Sharp uniform theorem.* In the convention of pages 90 and 155, $N(10)=10$. Take the ten rows $(1,a_i,b_i)$ in the following order, given by $(1000a_i,1000b_i)$,
+$ (1000,0),(-1000,0),(13,plus.minus 410),(-936,plus.minus 1000), $
+$ (-289,0),(629,0),(-783,plus.minus 545). $
+Each pair puts the positive second coordinate first. The normalized objective has its scale fixed. This also proves the same minimum if an overall positive factor is permitted.]
+
+We use four singletons and three pairs. To get the fourth odd direction needed for the weighted cubic, we move the center away from the fixed axis and use data without a reflection constraint. The change of coordinates in the shape plane will be part of the proof of versality. The bound from below is still page 74.
+
+== Isolated cases in these rows
+#table(columns: (20%, 26%, 26%, 28%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Form], [$u$], [$v$], [Rank],
+ [$A_10^-$], [−0.23177663], [0.04086812], [10 univariate],
+ [$A_10^+$], [−0.47994274], [−0.21828050], [10 univariate],
+ [$D_10^-$], [−0.10713613], [−0.18224983], [45 to degree 8],
+ [$D_10^+$], [−0.41081013], [0.17309229], [45 to degree 8])
+
+The equations on page 94 are now square with no extra constraint. In #raw("exceptional_centers.py") use the four cases with #raw("-ten-") or #raw("-ten+"). The four interval contractions and ranks have the same bounds as on page 163. As before the displayed centers are rounded. The other simple cases follow by deformation once $J_10$ is available.
+
+#pagebreak()
+#tag[165   /   THE QUARTIC PATH AT TEN]
+= A third odd column suffices here
+Group the four singletons in order $-289,1000,-1000,629$, and the pairs in order $13,-783,-936$, using the scaled first coordinates. Repeat page 158 with uniform group masses $1/10$ and $2/10$. Set $A=0$. The formulas for $B,C,D,V$ are unchanged. For the three pairs form the second divided difference $P$ of $Z$ in $X$ as on page 98. Use $J=6C-B P$.
+
+#table(columns: (22%, 26%, 26%, 26%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Interval], [First zero], [Middle zero], [Last zero],
+ [$[-515,-414]$], [$C$, $(-515,-511)$], [$B$, $(-452,-449)$], [$D$, $(-416,-414)$],
+ [$[92,508]$], [$D$, $(92,95)$], [$B$, $(288,291)$], [$D$, $(505,508)$])
+
+Use units of $1/1000$. On both rows the determinant with last row $X^4$, the seven masses, the variances and $V$ are positive. The initial signs of $(B,C,D)$ are $(-,-,-)$ and $(+,-,+)$ respectively. On the first row $J>0$ and on the second $J<0$. The crossings are simple and exhaustive. The numerator degrees of $B,C,D,V,J$ are $20,22,27,73,16$. All these signs are verified as on page 99 by #raw("length_ten.py --ten").
+
+== Rank and range
+On each side of the middle crossing, up to the neighboring zero, the parameter $d$ of page 156 varies strictly between zero and infinity. These four arcs realize the four sign pairs. Page 160 gives the even rank. For the three odd classes use $1,X_i,3 X_i^2-B Z_i/(2C)$ by the calculation on page 100. The last row has second divided difference $J/(2C)$, so these classes are independent.
+
+At the middle crossings $C$ has opposite signs. Repeat the argument on page 161 with the same variation of $A,B$ and the three-column odd test, open near the two crossings. This gives the entire $X_9$ problem as well.
+
+#band[In particular each real $X_10$ and all of its unfoldings occur at the minimum size. The class on the canonical socle generator of the foundation can be prescribed as any nonzero real number.]
+
+#pagebreak()
+#tag[166   /   THE WEIGHTED EQUATIONS]
+= Breaking reflection in the cubic family
+Take center variances $D_i=1+a_i u+b_i v$, reciprocal variables $h_i$ satisfying $D_i h_i=1$, individual masses $w_i$ and a state slope $q$. Write $M$ for the average over ten rows and $W$ for summation against $w$. Choose $(r_i,s_i)=(a_i,b_i)$ or $(b_i,a_i)$ simultaneously. Subtract the uniform means from
+$ r_i h_i, quad (s_i+q r_i)h_i $
+to obtain $X_i,Y_i$ respectively. Use $M_(i j)=M(X^i Y^j)$ and similarly for $W$. As on page 18 the observed data are $10D_i w_i$. Work in shape coordinates $x,y$ with weights $2,1$.
+
+For $i+j>0$ put $G_(i j)=W_(i j)-M_(i j)/(i+j)$. Impose the twelve equations
+$ W_(0 0)=1, quad G_(i j)=0 quad (0<2i+j<6, (i,j) in L), $
+where $L$ consists of the positive-degree pairs through ordinary degree three of weight below six. There are eight such pairs. The last three equations are
+$ G_(1 3)=s t/8, quad G_(0 4)=s^2/8, quad G_(0 5)=s l/6, $
+where $s=M_(0 2), t=M_(1 1), l=M_(0 3)$. Together with the ten reciprocal equations there are twenty-two conditions in twenty-three variables.
+
+== The first free terms
+The equations say precisely that $S_w$ agrees with the product on page 18 below weight six. The coefficient with $i+j=e$ in $S_w$ is $(-1)^e binom(e,i) W_(i j)$. For the logarithm of the product use the same factor times $M_(i j)/e$. Exponentiating gives the three corrections above. At weight six the same subtraction gives
+$ a=-G_(3 0), quad b=6G_(2 2)-M_(2 0)s/4-t^2/2, $
+$ c=-5G_(1 4)+s M_(1 2)/2+t l/3, $
+$ d=G_(0 6)-s M_(0 4)/8-l^2/18-s^3/48. $
+These are the coefficients of $a x^3+b x^2 y^2+c x y^4+d y^6$. They are polynomial in the extended variables. Only the ten prescribed equations for $h_i$ use the center variances directly.
+
+#pagebreak()
+#tag[167   /   THE WEIGHTED CUBIC MODULUS]
+= A circle and one derivative
+For $a!=0$ put
+$ P=3a c-b^2, quad Q=27 a^2 d-9 a b c+2 b^3. $
+Translate $x$ by $-b y^2/(3a)$ and scale by the inverse real cube root of $a$. The new coefficients of $x^3,x y^4,y^6$ are $1,P/(3 abs(a)^(4/3)),Q/(27 a^2)$. Scaling $y$ leaves the pair $(P,Q)$ defined up to $(lambda^2 P,lambda^3 Q)$ for $lambda>0$ after absorbing the powers of $a$. Thus matching the ray of
+$ (2P sqrt(abs(P)), Q) $
+is sufficient for right equivalence. For $P=0$ only the sign of $Q$ is needed. Discard the zero vector and the discriminant directions $4P^3+Q^2=0$.
+
+#band[*Rank criterion.* Suppose a positive path on page 166 has invertible Jacobian in the twenty-two dependent variables, $a!=0$, and
+$ V=2P Q'-3 Q P' !=0. $
+At every simple cubic on the path, samples and the constant span the critical algebra.]
+
+Indeed the ten reciprocal equations eliminate $h_i$. Independence of the remaining equations means that the variations of the masses, center and slope supply every coefficient through weight five. Multiplication by the common unit in the logarithmic derivative gives an invertible change of these jets. The constant direction may be obtained by allowing changes of total mass. Center and slope variations, at fixed original data, are state variations modulo constants. Thus modulo the gradient the classes through weight five are supplied by samples.
+
+In weight six there are four monomials with three independent gradient relations, from $x Phi_x,y^2 Phi_x,y Phi_y$. These are the velocities of the weighted changes $x mapsto r x+t y^2$, $y mapsto s y$. Such a change multiplies $P,Q$ by $(r s)^4,(r s)^6$ respectively, so every one of these velocities has $V=0$. Differentiation along the given path therefore supplies the last class. The associated graded calculation of page 157 and the lifting argument on page 21 prove the criterion.
+
+#pagebreak()
+#tag[168   /   THREE ARCS]
+= How the paths cover the circle
+Use three coordinate charts. On U and T keep $(r_i,s_i)=(a_i,b_i)$ and on S interchange them. The remaining variables on page 166 are analytic functions of the free coordinate. The table records which part of the circle each path stays in, and the endpoint signs of $P$. All intervals in the second column are divided by $1000$.
+
+#table(columns: (11%, 32%, 34%, 23%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Arc], [Free coordinate], [Throughout], [Signs of $P$],
+ [U], [$u in [-795,-688]$], [$P>0$], [$+,+$],
+ [T], [$q in [-900,-580]$], [$P<0$ or $Q>0$], [$+,-$],
+ [S], [$q in [30,300]$], [$P<0$ or $Q<0$], [$-,+$])
+
+The following bounds hold with $R=Q/(2 abs(P)^(3/2))$ at the endpoints. The coordinate increases left to right, and $V>0$ throughout.
+#table(columns: (14%, 43%, 43%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Arc], [Left endpoint], [Right endpoint],
+ [U], [$R< -3/2$], [$R>4/5$],
+ [T], [$0<R<4/5$], [$R<0$],
+ [S], [$R>0$], [$-3/2<R<0$])
+
+For $P!=0$ the derivative of the polar angle on page 167 has the sign of $V$. At $P=0$ the curve crosses the vertical with $P'!=0$ and the same orientation. Hence T travels through the upward vertical and the negative horizontal. S travels through the negative horizontal and the downward vertical. Together with U the endpoint inequalities give the whole circle. Discriminant directions can be traversed in checking the inequalities. We only use the rank conclusion at simple cubics.
+
+== What is certified
+The script #raw("weighted_cubic.py") proves the sign bounds, positivity of all twenty center and sample entries, and nonsingularity of the indicated Jacobians. It starts from 39 decimal seeds in three groups, each with the ten masses, $u,v,q$. No accuracy of those guesses is assumed. The proof on the next two pages explains the finite checks for an entire continuous path.
+
+#pagebreak()
+#tag[169   /   UNIFORM INVERSE BOUNDS]
+= From polynomial data to analytic arcs
+Use the subdivision in #raw("KNOTS") in the verifier, with $19,10,18$ subintervals on U, T, S respectively. Map $[-4/5,4/5]$ affinely onto each subinterval with positive derivative and denote the new coordinate by $t$. On the full complex disk $abs(t)<=1$, write $F(t,z)$ for the twenty-two equations and $z$ for the dependent variables. Use the maximum norm and induced row-sum matrix norm.
+
+A formal Taylor calculation to order 32 gives a candidate polynomial $p(t)$ for $z$. The free coordinate stays exactly affine. Midpoints in its construction are unrestricted guesses for coefficients of $p$. For validation evaluate the *full* polynomials $F(t,p(t))$ and $J(t)=F_z(t,p(t))$. All the following estimates use real ball arithmetic [S] on coefficients. For complex disk bounds take sums of absolute coefficient bounds.
+
+#band[On each disk the residual norm is below $10^(-36)$. All candidate coordinates, including the free coordinate, have absolute value less than one except the reciprocal variables, bounded by six. On the real segment each candidate weight and reciprocal is above $10^(-9)$, using the constant coefficient minus the sum of absolute bounds of the others.]
+
+== Certifying a matrix inverse
+Construct an approximate inverse polynomial $C$ of degree six by formal inversion of the matrix series. Verify
+$ sum_(i=0)^6 norm(C_i)<5 dot 10^5, quad norm(I-J C)<1/2 $
+on the disk. For the second estimate sum coefficient norms through degree six. For each $C_i$ add its norm times the maximum row sum of absolute coefficient bounds of $J$ of degrees above $6-i$. This includes every remaining product. Thus $norm(J^(-1))<10^6$. The correctness of the formal inversion algorithm is unnecessary for this inequality.
+
+For each consecutive pair of segments the two predicted vectors at their common parameter differ by less than $10^(-27)$. This is tested before any conclusion about exact matching of solutions.
+
+[S] #link("https://python-flint.readthedocs.io/en/latest/arb_poly.html")[Python-FLINT 0.9.0], real ball polynomials, and #link("https://flintlib.org/doc/arb.html")[Arb arithmetic]. We use 214 bits. Truncated series occur only in prediction and derivative cross-checks.
+
+#pagebreak()
+#tag[170   /   THE ANALYTIC ERROR BUDGET]
+= Why the signs hold between the endpoints
+At fixed complex $t$ enlarge each candidate dependent coordinate by a disk of radius one. Then $abs(w_i)<2$, $abs(h_i)<7$, $abs(q)<2$, $abs(X_i)<=14$ and $abs(Y_i)<=42$. Each component of $F$ and each of $a,b,c,d$ is bounded by $10^13$ there. Indeed an unweighted moment of degree $j$ is bounded by $42^j$ and the weighted one by $20 dot 42^j$. The formulas on page 166 have degree at most six in these moment arguments when weighted by their ordinary monomial degrees.
+
+On the smaller ball of radius $10^(-26)$ about $p$, Cauchy estimates bound every second partial by $4 dot 10^13$. The Jacobian therefore has Lipschitz constant at most $10^17$ there, including the two sums over 22 indices. With $J$ fixed at $p$, the map
+$ z mapsto z-J^(-1) F(t,z) $
+has derivative norm below $10^(-3)$ and displacement at $p$ below $10^(-30)$. It has a unique fixed point in this ball, at distance below $2 dot 10^(-30)$ from $p$. Its Jacobian for the equations remains invertible. Iteration gives holomorphic dependence in the open disk and a real branch on the real segment. The gap bound on page 169 and uniqueness identify the branches at consecutive endpoints. The implicit function theorem matches their analytic germs there.
+
+== The derivative of the modulus
+For a coefficient on page 166, restrict to the complex line from the predictor to the exact solution and use the bound on the unit disk. The value error is less than $4 dot 10^(-17)$ by the geometric series. Cauchy in $t$ gives derivative error at most $2 dot 10^(-16)$ on $[-4/5,4/5]$.
+
+The verifier enlarges both predictions by $10^(-15)$, including derivatives, before testing $a!=0$, the sector on page 168 and $V>0$. It bisects to a total of 74 real intervals. This completes the rank and coverage proof at $J_10$. Together with pages 164–165 and the exhaustion on page 157 it proves the sharp uniform theorem. #h(1fr) □
+
+#pagebreak()
+#tag[171   /   INDEPENDENT SAMPLE CHECKS]
+= Reconstructing the likelihood
+The universal statement at ten is a computer-assisted theorem. Besides the continuous certificates, two inverse routines check individual examples against the original likelihood.
+
+== A double line in a quartic
+Use #raw("python3 -B invariants/lab/length_ten.py --ten pn 3/7"). The normalized target is $y^4-x^2 y^2+(3/7)x^5$. The center coordinate is approximately $-0.508566815848577$. The routine encloses it by rational bisection on page 165. Starting over with the ungrouped entries, it checks the Taylor coefficients and a full minor through degree five. The default run exercises all sign pairs at three rational parameters for each of the ten- and eleven-entry models.
+
+== A weighted cubic
+Use #raw("python3 -B invariants/lab/weighted_cubic.py --target 1 0 0 -1") for $x^3-y^6$. An approximate position on S is
+$ (u,v,q)=(0.08971795,0.04659447,0.06698183). $
+For a target with invariants $P_0,Q_0$, the direct solver uses the twelve low coefficients from the full Taylor expansion in the state variables. Append
+$ P^3 Q_0^2-Q^2 P_0^3=0 $
+if both target invariants are nonzero, checking their individual signs as well. If one vanishes, require the corresponding invariant to vanish and check the sign of the other. The thirteen unknowns are the ten weights and the three displayed coordinates. Recompute the root by a rational contraction in a box of radius $10^(-34)$ as on page 88. The degree-six quotient calculation then has joint rank 28, including the state derivatives. This checks both the profile and the unfolding property independently of the disk argument.
+
+#band[The solver uses a floating point angle only to propose a seed. Failure to enclose a very ill-conditioned target at the chosen precision would leave that individual inverse uncertified. The existence proof for all real parameters uses the bounds on pages 168–170.]
+
+Both procedures print enclosures of the center and observed diagonal entries. The realization then transfers the integral action and centered height mark of any given analytic unfolding by the chain rule, as on page 17.
+
+#pagebreak()
+#tag[172   /   A NECESSARY LIMIT]
+= Why fourth powers occur in the construction
+For any fixed three-dimensional diagonal model realizing all the fixed-scale $X_10$ forms, both signs of semidefinite quartics with one double line must admit a limit that is a fourth power or zero. The limiting sample can have zero entries. The center can be kept strictly positive. This explains the role of the two middle crossings on page 165.
+
+== Compactness of the centers
+Normalize each positive center vector $D$ by $sum D_i=1$, and normalize the sample weights to sum to one. At a zero Hessian the identities of page 64 give
+$ W(T)=M(T), quad W((T-M(T))^2)=M((T-M(T))^2)/2 $
+for every $T_i=l_i/D_i$ with $l$ in the linear model. Suppose a sequence tends to the boundary, and let $I$ be the nonempty proper set of zero limiting coordinates. Choose a fixed linear section of the projection of the model to its image on $I$. Lift $D|_I$ by this section to $l$. Then $l$ tends to zero, and $T$ tends to the indicator of $I$. After taking a subsequence of weights, the first identity gives $W(I)=M(I)$ at the limit. The two variances must agree for an indicator and the common variance is positive, contradicting the second identity.
+
+== The normalized fifth coefficient
+Take either common sign of $b,c$ on page 155 and let $d$ tend to infinity. Choose a common shape chart near a limiting center by subtracting uniform means as on page 166. Its coefficients through degree five are bounded. Rotate so that the repeated line is $y=0$. Then the quartic is
+$ y^2 (B x^2+L x y+A y^2), quad C=A-L^2/(4 B). $
+Completing the square preserves the restriction $D x^5$ of the fifth part to that line. As $B,C$ have the same sign, $abs(C)<=abs(A)$. The formula on page 156 forces $B$ to tend to zero, and $L^2<=4abs(A B)$ implies $L$ tends to zero too. The limiting quartic is of the required form.
+
+This is a necessary condition on the closure of the positive sample locus. It does not impose any choice of reflection symmetry or prescribe how the limiting quartic is unfolded.

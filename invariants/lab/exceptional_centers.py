@@ -59,6 +59,30 @@ SEEDS9 = {
 }
 
 
+
+SHAPE10 = [
+    (1000, 0), (-1000, 0), (13, 410), (13, -410), (-936, 1000), (-936, -1000),
+    (-289, 0), (629, 0), (-783, 545), (-783, -545),
+]
+SEEDS10 = {
+    "A10-ten-": (
+        "-0.23177662886730532", "0.040868117701906445", "-0.588717400167485", "0.5228095983783642",
+        "0.2891954925303781", "0.13624909320726575", "0.10797798082272982", "-0.013142829422347343",
+    ),
+    "A10-ten+": (
+        "-0.47994273888315064", "-0.2182805005014386", "-0.3163828193231386", "0.48303601822503306",
+        "0.4937900622255113", "0.08342028457263315", "0.03530621814812333", "0.00157877566464",
+    ),
+    "D10-ten-": (
+        "-0.10713612970992131", "-0.182249829662051", "-0.9023437882062062", "0.6476437419044451",
+        "0.19303608210910744", "0.2536475671757713", "0.0794504970332183",
+    ),
+    "D10-ten+": (
+        "-0.41081013069443245", "0.17309228869603835", "0.30503808474358657", "0.48390759831885966",
+        "0.40534096313030543", "0.05047985388734584", "0.0898323719044873",
+    ),
+}
+
 # The eleven-entry model has one redundant free weight. Fix it in the
 # equations below, keeping all eleven sample directions in the rank tests.
 SHAPE11 = [(-892, 0), (-42, 0), (-1000, 965), (-1000, -965), (1000, 1000), (1000, -1000), (764, 0), (-620, 566), (-620, -566), (469, 784), (469, -784)]
@@ -165,6 +189,8 @@ def round_to(z, digits):
 def rational_data(case):
     if case in START:
         return [(Q(a), Q(b)) for a, b in SIX], list(map(Q, START[case]))
+    if case in SEEDS10:
+        return [(Q(a, 1000), Q(b, 1000)) for a, b in SHAPE10], list(map(Q, SEEDS10[case]))
     if case in SEEDS11:
         return [(Q(a, 1000), Q(b, 1000)) for a, b in SHAPE11], list(map(Q, SEEDS11[case]))
     if case in SEEDS9:
@@ -462,7 +488,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not __debug__:
         raise SystemExit("Verification requires Python assertions.")
-    for case in args.cases or [*START, "E7-near", "E8-near", *SEEDS7, *SEEDS8, *SEEDS9, *SEEDS11]:
+    for case in args.cases or [*START, "E7-near", "E8-near", *SEEDS7, *SEEDS8, *SEEDS9, *SEEDS11, *SEEDS10]:
         model, initial = rational_data(case)
         point, norm, error = certificate(case, model, initial)
         print(case, "certified positive center, contraction and full unfolding rank",
