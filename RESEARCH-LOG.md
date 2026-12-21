@@ -150,3 +150,9 @@ Real gaps, with the mean position when the maximum is $r$, give a local inverse 
 ### Stationary values beyond first derivatives
 
 [Pages 87–93](foundation/evaluation.pdf#page=87) extend the stationary order comparison using the relative de Rham complex on successive thickenings. The height discriminant has a holomorphic residual factor after dividing out the indicated power of the position discriminant. A real signed sum restricts the order of that factor further than the complex interpolation argument alone. The [verifier](invariants/lab/jet_contacts.py) computes five extremal triples by rational linear algebra and checks all their derivatives. Sharpness is proved through jet order three. The general estimates continue to apply beyond it.
+
+### Uniform realization with almost linear growth
+
+[Pages 126–139](applications/statistics/indices.pdf#page=126) replace full Taylor matching by the quotient by $\mathfrak m J(f)^2$. Diagonal scaling brings its basis into one hyperbolic cross. The positive moment rule needs to control the Dirichlet mean of the actual empirical distribution of the nodes. A boundary estimate for the product arcsine law and different degrees for different terms of the random convex combination give $O_k(M\log^k(2M))$ entries in one rational model, including all unfoldings at the identity. The lower bound is $M$. Whether the logarithms can be removed remains open in this argument.
+
+The [exact program](invariants/lab/cross_design.py) verifies four rational cross designs in dimensions two through four. It also solves the projected matching equations for a rotated length-six critical point. The probabilistic existence proof supplies the asymptotic result independently of the examples.

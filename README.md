@@ -56,6 +56,14 @@ The [product theorem](applications/statistics/indices.pdf#page=102) shows that t
 
 ## How many variances are needed?
 
+For fixed $k$ shape variables and complex Milnor number at most $M$, one rational linear covariance model at the identity suffices with
+
+$$
+M\ \le\ \text{minimum number of entries}\ \le\ C_k M\log^k(2M).
+$$
+
+The [uniform size theorem](applications/statistics/indices.pdf#page=126) includes all analytic unfoldings, positive data and one extra positive scale square. It matches a quotient of linear length in place of all Taylor coefficients. The [positive moment rule](applications/statistics/indices.pdf#page=129) controls both the empirical law of the nodes and its Dirichlet mean. [Four exact examples](invariants/lab/cross_design.py) include a rotated $D_6$ calculation. The general constants and optimal logarithmic factors remain undetermined.
+
 For a [fixed rational model covering all two-variable germs up to a bound](applications/statistics/indices.pdf#page=90), the sharp initial counts including [the first continuous family](applications/statistics/indices.pdf#page=96) are
 
 | Complex Milnor number bound | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
@@ -141,6 +149,7 @@ python3 -B invariants/lab/newton_bifurcation.py
 python3 -B invariants/lab/fixed_pencil.py
 python3 -B invariants/lab/pencil_divisors.py --eliminate
 python3 -B invariants/lab/jet_contacts.py
+python3 -B invariants/lab/cross_design.py
 python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
 python3 -B invariants/lab/quartic_design.py

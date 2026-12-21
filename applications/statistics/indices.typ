@@ -38,7 +38,8 @@ For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale 
  [#link(<uniform>)[90–101]], [One model per Milnor bound through nine, including the quartic modulus.],
  [#link(<product>)[102–109]], [Unbounded ambiguity with identical heights and stationary scalar tables.],
  [#link(<fixed>)[110–120]], [Fixed pencils. Sharp real counts, a local height inverse and the information carried by nonreal points.],
- [#link(<bifurcations>)[121–125]], [Caustic, Maxwell and Stokes multiplicities in the fixed sample space.])
+ [#link(<bifurcations>)[121–125]], [Caustic, Maxwell and Stokes multiplicities in the fixed sample space.],
+ [#link(<sparse>)[126–139]], [Uniform realization in $k$ variables with $O_k (M log^k (2M))$ variances.])
 
 The common input is the evaluation action in *Evaluation actions on finite fibers*. For the fixed pencil the last inverse recovers its full restriction table from real height gaps at the maximal real count, with a mean position in one parity.
 
@@ -756,7 +757,7 @@ Let $N_k (d)$ be the smallest number of diagonal entries for the open jet proper
 
 #band[*Size theorem.* For every fixed $k>=1$ there is a constant $C_k$ independent of $d$ such that
 $ binom(k+d,d)<=N_k (d)<=C_k d^k quad (d>=1). $
-Consequently one can use $O_k ((M+1)^k)$ diagonal entries in the local realization theorem. The lower bound concerns control of all jets in the given coordinates. We do not assert a matching lower bound for realization up to analytic equivalence.]
+Consequently one can use $O_k ((M+1)^k)$ diagonal entries in the local realization theorem. The lower bound concerns control of all jets in the given coordinates. Pages 126–139 improve the bound for realization up to analytic equivalence.]
 
 For $k=1$ see page 27. Let $k>=2$. Denote uniform probability on the unit sphere $S^k subset RR^(k+1)$ by $sigma$, and projection onto the first $k$ coordinates by $p$. The proof needs equal weights on the sphere to fix the logarithmic moments and different, strictly positive weights on the same nodes to fit the reciprocal moments.
 
@@ -2342,3 +2343,250 @@ The first motion of the scaled state contributes nothing to the second term by s
 All pair differences and mixed relations have order $1+1/mu$. For pure relations the only increase is $1/mu$ on two antipodal pairs when $mu$ is even. This happens $binom(mu/2,2)$ times, since the corresponding second moments differ. The caustic order is $mu-1$ from the root differences. Taking the products of page 123 gives the displayed formulas on page 121. Since the pullbacks are reduced, these are the required multiplicities. #h(1fr) □
 
 Thus the loss of real critical points in a fixed pencil is compatible with equality of all four complex multiplicities. The restriction on real counts depends on the number of independently adjustable low jets.
+
+#pagebreak()
+#tag[126   /   UNIFORM SIZE IN HIGH DEGREE]
+= Almost linear growth in the Milnor bound <sparse>
+Controlling every Taylor coefficient of degree at most $M+1$ costs order $M^k$ diagonal entries in a model with $k$ shape variables. The unfolding question of page 17 allows a change of state coordinates. Its cost has a different growth rate.
+
+#band[*Uniform size theorem in fixed dimension.* For every fixed $k$ there is a constant $C_k$ such that the local realization theorem on page 17 holds with at most
+$ C_k M log^k (2M) $
+variances. One rational linear model works for all the germs at that bound. The center can always be the identity. The general lower bound is $M$ variances.]
+
+Here $log^k (2M)$ denotes the $k$-th power of the logarithm. The lower bound follows by requiring a versal unfolding of a single length-$M$ critical point. Modulo constants this requires $M-1$ parameters, whereas normalized data give at most $n-1$. Such a germ exists in each dimension by adjoining squares to a univariate power. Thus the growth exponent in $M$ is exactly one. This argument leaves open the logarithmic factors in general. Page 27 already gives a linear bound in one variable.
+
+== Two reductions
+First we replace the whole jet by a quotient of length linear in $M$. A diagonal change of variables degenerates this quotient to a monomial basis inside a single hyperbolic cross. The required sample must work before the particular ideal is known.
+
+Second we construct a positive moment rule on that cross. There are two different measures to control. The uniform law on the chosen nodes fixes the logarithmic part of the objective. Its Dirichlet mean law fixes the reciprocal moments needed of the sample weights. A cubature theorem for a prescribed measure alone would leave the second requirement unresolved.
+
+The proof uses independent random nodes to obtain existence, followed by rational perturbation. It does not specify optimal constants or a minimal model for each $M$. The exact small minima on pages 90–101 use different arguments.
+
+#pagebreak()
+#tag[127   /   A SMALLER QUOTIENT]
+= Which coefficients need to match?
+Let $f$ be the central real analytic potential after subtracting its constant, $J$ its gradient ideal, $frak(m)$ the maximal ideal in the local ring $R$, and $mu<=M$ the length of $R slash J$. Complex isolation gives the same length over the reals. Use
+$ I=frak(m) J^2, quad N=(k+1)M+binom(k+1,2). $
+
+#band[*Finite matching.* The quotient $R slash I$ has length at most $N$. Any analytic potential congruent to $f$ modulo $I$ has the same gradient ideal and is analytically right equivalent to $f$, preserving the center.]
+
+The length of $J slash J^2$ is at most $k mu$ by the generating list. The dimension of $J^2 slash frak(m)J^2$ is at most the number of pair products. This proves the length bound. For a difference $H in I$ we have
+$ H in frak(m)^2 J, quad nabla H in frak(m) J $
+by $J subset.eq frak(m)$ and the product rule. Thus $nabla H=B nabla f$ with $B(0)=0$. The invertibility and flow argument on page 20 applies directly.
+
+== A single list for all ideals
+Use the hyperbolic cross of nonnegative multi-indices
+$ cal(H)_N={alpha: product_(i=1)^k (1+alpha_i)<=N}. $
+It is closed under coordinatewise decrease. Every downward closed set of at most $N$ monomials is contained in it, by counting the divisors of each monomial. Its size is comparable to $N log^(k-1)(2N)$ for fixed $k$. Indeed for $k=1$ the size is $N$. For the upper bound sum over the first coordinate and apply induction with the harmonic sum. For the lower bound restrict that summation to $1+alpha_1<=sqrt(N)$.
+
+Our positive rule will use at most one further logarithmic factor above this dimension. Moment control on the entire cross is a sufficient condition. The lower bound on page 126 does not require that condition.
+
+#pagebreak()
+#tag[128   /   SCALING THE IDEAL]
+= One model before the germ is known
+Assume a rational node set $v_i$ has full evaluation rank on $cal(H)_N$ and a strictly positive baseline sample $w^0$ gives $S_(w^0)=B$ in all coefficients of this cross, in the notation of page 18. We show that it realizes the required germs.
+
+The ideal $I$ of page 127 contains $frak(m)^N$ by length. Compute in the quotient by that power. Give the variables positive integer weights $b_i$ separating the finitely many monomials, for instance successive powers of $N+1$. Row reduce $I$ with columns in increasing weight. The pivot monomials are closed under multiplication within the truncation, since multiplication preserves the ordering whenever the initial monomial survives. The remaining monomials $Lambda$ are downward closed and belong to $cal(H)_N$.
+
+#band[Apply the state substitution $x_i arrow.r epsilon^(b_i)x_i$ with small $epsilon>0$. After dividing each pivot row by its pivot power of $epsilon$, its tail tends to zero. The quotient projection onto $Lambda$ extends analytically to $epsilon=0$, where it just reads the coefficients in $Lambda$.]
+
+Write $f_epsilon,I_epsilon$ for the transformed objects. At the limit the projected equation
+$ S_w = B exp(f_epsilon) mod I_epsilon $
+holds at $w=w^0$ since $f_epsilon$ tends to zero. Its matrix in $w$ has full row rank by the assumed evaluation rank and the nonzero multinomial coefficients on page 18. Keep a nonsingular minor and solve for its columns for small $epsilon>0$. The resulting weights stay positive and the constant equation gives total mass one.
+
+The jet logarithm is valid in this finite local quotient. Page 127 applies since $I_epsilon=frak(m)J(f_epsilon)^2$. The sample derivatives and one span the same quotient, as multiplication by $1/S_w$ is invertible and the removed scaling direction gives one. In particular they span the critical quotient. Undo the state changes and apply the unfolding argument on page 21. This proves the realization once the assumed node set is supplied.
+
+#pagebreak()
+#tag[129   /   A POSITIVE RULE ON THE CROSS]
+= Two laws on the same nodes
+For a probability $P$ on the cube $[-1,1]^k$, write $D(P)$ for the law of
+$ Y=sum_(j>=1) W_j X_j, quad W_j=U_j product_(l<j)(1-U_l), $
+where the $U_j$ are independent uniform variables on $(0,1)$ and the $X_j$ are independent draws from $P$, independent of the weights. The recursion of page 41 gives the formal identity
+$ 𝔼 (1+Y dot x)^(-1)=exp(-𝔼 log(1+X_1 dot x)). $
+In particular for the empirical law $P_n$ of the nodes the right side is the actual $B$ of the model.
+
+#band[*Positive cross rule.* For $n$ at most $C_k N log^k (2N)$ there exist nodes such that every nonzero real polynomial $f$ supported on $cal(H)_N$ and nonnegative on the nodes satisfies
+$ integral f dif D(P_n)>0. $]
+
+This criterion excludes a vanishing polynomial on the nodes by also testing its negative. It implies by finite-dimensional separation that the moments of $D(P_n)$ are in the interior of the convex hull of the node evaluations in the affine space of constant moment one. Thus all weights can be strictly positive by page 20. The criterion and the transform identity give exactly the two hypotheses on page 128.
+
+== Proof plan
+Take $P$ to be product arcsine measure, the image of uniform measure on the $k$-torus by coordinatewise cosine. We shall find one empirical measure $P_n$ such that, writing $Q=D(P)$ and $Q_n=D(P_n)$,
++ nonnegativity on its nodes implies $integral f dif Q >= (1/2) integral abs(f) dif Q$ on the cross,
++ $abs(integral f dif (Q_n-Q)) <= (1/4) integral abs(f) dif Q$ on the same space.
+
+The second comparison is signed. In its proof we control the effect of each random weight $W_j$ on the active degrees of the polynomial. Constants in the estimates may depend on $k$.
+
+#pagebreak()
+#tag[130   /   WEIGHTED DENSITY]
+= The law at the edges of the cube
+Write $p(z)=1/(pi sqrt(1-z^2))$ for the arcsine density and $w(x)=min_i (1-x_i^2)$. For $tau>0$ put $Z=sum_j W_j^tau$. We need a comparison also under a change in the distribution of the weights.
+
+#band[*Density lemma.* For any fixed $A>=0$ the following inequalities hold for measures on the cube, with positive constants depending only on $k,tau,A$.
+$ c w dif P <= dif Q <= 𝔼 [exp(A Z) bold(1)_(Y in dif x)] <= C w dif P. $]
+
+For the lower bound let $delta=min_i (1-abs(x_i))$, comparable to $w(x)$. Condition on $1-U_1<=delta/4$ and on the remaining normalized sum. The inverse image of $x$ under the first affine step lies in the cube and its coordinate distances to the boundary are comparable with the original ones. Its conditional density is at least a fixed multiple of the product density. The event has probability $delta/4$.
+
+== Three elementary facts
+First $Z$ has every positive exponential moment. For $s>=1$ the triangle inequality in $L^s$ and the geometric sum of the norms of the residual masses to power $tau$ give
+$ norm(Z)_(L^s)<=1/(1-(1+tau s)^(-1/s))=O_tau(s/log(2+s)). $
+Expansion of the exponential proves the assertion.
+
+Second, the one-dimensional marginal of $Y$ is semicircle on $[-1,1]$. In the transform on page 129 the uniform angle gives the moments $binom(2j,j)/4^j$ in even degrees and zero in odd degrees. The exponential is $2/(1+sqrt(1-z^2))$ by logarithmic differentiation. This is the generating function of the moments of $2 sqrt(1-x^2)/pi$ by beta integration. In particular $1/(1-Y_1)$ belongs to $L^s$ for $s<3/2$.
+
+Third, conditional on all weights, the coordinates are independent with a common scalar density $g_W$. We quantify this statement next.
+
+#pagebreak()
+#tag[131   /   CONDITIONAL DENSITIES]
+= Keeping one coordinate for the boundary
+Write $alpha>=beta>=gamma$ for the three largest weights. The characteristic function of one arcsine variable at frequency $z$ is bounded by $C(1+abs(z))^(-1/2)$. In the angle integral for $abs(z)>1$, remove intervals of length $abs(z)^(-1/2)$ at the endpoints of $[0,pi]$ and integrate by parts on the rest. The reciprocal sine has total variation of order $abs(z)^(1/2)$ there.
+
+Keep the three factors at $alpha,beta,gamma$ and bound all other factors by one. Fourier inversion, splitting the integral at the three reciprocal weights, gives
+$ norm(g_W)_infinity <= C (1+log(beta/gamma))/sqrt(alpha beta). $
+If $1-abs(z)>=4(1-alpha)$, condition instead on everything except the largest term. The arcsine density on that term bounds $g_W(z)$ by $C p(z)$. Combining gives
+#band[$ g_W(z)/p(z) <= K(W)= C(1+sqrt((1-alpha)/(alpha beta))(1+log(beta/gamma))). $]
+
+Here $K(W)$ and $1/alpha$ have all finite moments. For an integer $l>=3$, except on a set of probability exponentially small in $l$, the first three weights exceed $exp(-l/4)$ and the remaining mass after the first $l$ terms is smaller than that threshold. Use the finite products of uniforms for the first assertion and Markov's inequality with mean $2^(-l)$ for the second. Thus $(1-alpha)/beta<=l+1$, $1/alpha<=l+2$ and $log(1/gamma)<=l/4$ on this event.
+
+Choose a coordinate nearest the boundary and reflect it to $z=1-delta$. By the conditional product law it suffices to show
+$ 𝔼 [exp(A Z) K(W)^(k-1) g_W(z)/p(z)] <= C delta. $
+On $alpha<delta$ this follows from the moment bounds, since $bold(1)_(alpha<delta)<=delta/alpha$. The next argument treats the remaining event without any logarithmic loss near a corner.
+
+#pagebreak()
+#tag[132   /   SIZE-BIASED SAMPLING]
+= A uniform bound under tilting
+Sample one weight with probability equal to its mass. Its size $u$ is uniform, and the remaining ranked weights divided by $1-u$ have the original ranked law independently of $u$.
+
+For completeness start with $n$ symmetric Dirichlet weights of parameter $1/n$ and sample successively in proportion to the remaining mass. At draw $j<n$ the chosen fraction of the remainder has beta parameters $1+1/n,1-j/n$, by multiplying the marginal density by the fraction and normalizing. The rescaled rest is independent by the Dirichlet density. For fixed $j$ these fractions tend jointly to independent uniforms. The expected remaining mass after $l$ draws is at most $2^(-l)$. Hence the ordered lists converge in law in $ell^1$, also after decreasing rearrangement. A fresh size-biased draw passes to the limit by using an independent uniform in the cumulative sums. This proves the assertion. See [L] for the classical framework.
+
+== The contribution of the largest term
+Use the sampled term only when it is the largest and $u>=delta$, dividing by $u$ to undo its selection probability. Denote the remaining normalized weights by $W'$, their first two ranked weights by $a,b$, and their scalar mean by $Y'$. Then $u>=(1-u)a$, so $1/u<=2/a$. Moreover $beta=(1-u)a$, $gamma=(1-u)b$. Thus the selection correction, $exp(A Z)$, $K(W)^(k-1)$ and one further factor $u^(-1/2)$ have product bounded by a function of $W'$ with all finite moments. Use page 131 and $Z<=1+Z'$.
+
+Put $D=1-Y'$. Conditional on the remaining mean, the density of $u X+(1-u)Y'$ at $1-delta$ divided by $p(1-delta)$ is at most
+$ C u^(-1/2) sqrt(delta/(delta-(1-u)D)) $
+when $(1-u)D<delta$, and zero otherwise. This follows from the arcsine density and $delta<=u$. After removing the bounded factors above, integration in $u$ gives at most $2 delta/D$ for the square root with its indicator. Hölder's inequality and the semicircle marginal on page 130 give the desired bound. #h(1fr) □
+
+#pagebreak()
+#tag[133   /   SAMPLING THE CROSS]
+= A kernel adapted to the boundary
+Pass to uniform angles with $x_i=cos theta_i$. A polynomial supported on $cal(H)_D$ has frequencies $v$ satisfying $product_i (1+abs(v_i))<=D$. Use normalized Haar measure. In the two sampling estimates below take either $b=1$ or $b(theta)=min_i sin^2 theta_i$, corresponding to $w$ on page 130.
+
+To reproduce univariate frequencies through $d>=1$ choose a real even smooth function $psi$ equal to one on $[-1,1]$ and zero outside $[-2,2]$. Use the kernel
+$ K_d (theta,eta)=(1-cos(4d eta)) sum_(l in ZZ) psi(l/d) exp(i l(theta-eta)). $
+The cosine shifts all tested frequencies outside the multiplier support. The sum is bounded by $C_M d (1+d abs(theta-eta))^(-M)$ for any integer $M$, using circular distance. Indeed apply $M$ finite differences to the coefficients, of total absolute sum $O_M(d^(1-M))$, and use the direct $O(d)$ bound near zero.
+
+Put $A_0=K_1$ and $A_j=K_(2^j)-K_(2^(j-1))$ for $j>=1$. In $k$ variables sum the products of the $A_(j_i)$ over $sum_i j_i<=L$, with $L=ceil(log_2(2^k D))$. Call the resulting kernel $K$. It reproduces the cross. For a given frequency differences beyond the first sufficient degree in each variable vanish, and the entire remaining box of indices fits in the sum.
+
+#band[For $b=1$ use $R=K$. For the other weight use the $k$ kernels
+$ R_i(theta,eta)= b(theta) K(theta,eta)/sin^2 eta_i. $
+They are trigonometric polynomials of coordinate degrees $O_k(D)$ in $eta$ by the factor $1-cos(4d eta_i)$. The relevant kernel $b(theta)K(theta,eta)/b(eta)$ agrees, for each $eta$ off the coordinate walls, with one of the $R_i$.]
+
+The vanishing factor was chosen in the integration variable. It permits division by the boundary weight without losing spatial localization.
+
+#pagebreak()
+#tag[134   /   THE SAMPLING ESTIMATE]
+= Uniform control of the empirical error
+For any of the kernels $R$ on page 133, set $B=D log^(k-1)(2D)$. Uniformly in $eta$,
+$ norm(R)_infinity<=C B, quad integral abs(R(theta,eta))^2 dif theta<=C B. $
+Indeed the summand indexed by $j$ is bounded by
+$ C product_i 2^(j_i) (1+2^(j_i) abs(theta_i-eta_i))^(-3). $
+For the quotient in coordinate $i$ use $b(theta)<=sin^2 theta_i$ and bound the cutoff by $C min(1,2^(2j_i) sin^2 eta_i)$. This loses at most two powers of localization. Summation gives the first bound. For the second, the integral of two such majorants is at most $C 2^(sum_i min(j_i,l_i))$. Group pairs by their coordinatewise minimum $v$. For that minimum there are at most $(1+L-abs(v))^(2k)$ choices, with $abs(v)=sum v_i$. Summing first by $abs(v)$ proves the claim.
+
+Let $P_n$ be the empirical measure of $n$ independent draws from $P$. Take the supremum of $abs((P_n-P)g)$ over $g=b f$ and $g=b abs(f)$ with $P(b abs(f))<=1$ on the cross. Denote it by $Delta_D(b)$.
+
+#band[$ 𝔼 Delta_D (b) <= C (sqrt(B log(2D)/n) + B log(2D)/n). $]
+
+*Proof.* Symmetrization and the contraction inequality for the absolute value reduce the expectation, up to a constant, to the signed average for $b f$. By reproduction it is bounded by a constant times
+$ 𝔼 max_R sup_eta abs(frac(1,n) sum_(j=1)^n epsilon_j R(theta_j,eta)), $
+with independent uniform signs $epsilon_j$. Indeed integrate against $b(eta) f(eta)$ and use its norm bound. In $eta$ a fixed net of polynomial size in $2D$ suffices up to a factor two. Each Fourier coefficient is bounded by the sup norm so even the direct sum of the derivative bounds gives such a net. The two estimates above and Bernstein's inequality for bounded independent summands give the displayed expectation by a union bound and tail integration. #h(1fr) □
+
+#pagebreak()
+#tag[135   /   SIMULTANEOUS SAMPLING]
+= One set of nodes for all smaller crosses
+For fixed small $epsilon>0$ we may take $n<=C_(k,epsilon) N log^k(2N)$ and achieve
+#band[$ Delta_N (w)<=epsilon, quad
+ Delta_D (1)<=epsilon (D/N)^(1/4) quad (1<=D<=N). $]
+
+Indeed use the previous expectation bound at $N$ and all smaller dyadic levels. Increasing the constant in the sample size makes the expectations at most any fixed multiple of $(D/N)^(1/2)$. Markov's inequality and a geometric sum give a positive probability for all the requirements. Adjust the constant for levels between powers of two by nesting.
+
+If $f$ is nonnegative on the nodes, $P_n (w f)=P_n (w abs(f))$. Hence $P(w f_-)<=epsilon P(w abs(f))$ where $f_-$ is the negative part. The two-sided comparison on page 130 gives $Q f>=(1/2) Q abs(f)$ for sufficiently small $epsilon$.
+
+== A useful crude sup norm
+For all $f$ in the cross,
+$ norm(f)_infinity <= C N^(2k+2) Q abs(f). $
+By the univariate Markov bound [B] in each coordinate, $abs(f)$ is at least half its maximum in a box of side comparable with $N^(-2)$ near a maximizer. Take a smaller box at distance at least $c N^(-2)$ from each boundary. The product arcsine density is bounded below and $w>=c N^(-2)$ there. Apply page 130.
+
+== Probability inputs in the estimate
+Symmetrization on page 134 follows by introducing an independent copy of the sample, using Jensen and randomly exchanging each pair. For the contraction step first remove the outer absolute value at cost two using symmetry and the zero function. Holding the other signs fixed, the contribution of one sign is the average of two suprema. Combine them as a supremum over two functions. The difference of their absolute values at the remaining point is bounded by the absolute value of their difference. Interchanging the functions realizes either sign in the latter supremum. Repeat over all coordinates.
+
+#pagebreak()
+#tag[136   /   A SMALL RANDOM COEFFICIENT]
+= How much degree survives a contraction?
+The set of nodes on page 135 samples one copy of the product arcsine law. To sample the mean law, we will change one atom of a random convex combination at a time. A uniform error bound at degree $N$ would charge the same cost to every atom. Smaller coefficients permit smaller crosses.
+
+#band[Let $0<u<=1$, $abs(a_i)<=1-u$ and $f$ be supported on $cal(H)_N$. For each fixed $B>0$ the function $x arrow.r f(a+u x)$ can be approximated within $N^(-B) norm(f)_infinity$ on the cube by a polynomial supported on $cal(H)_D$ with
+$ D<=min(N, C_(k,B)(N sqrt(u)+N^(1-1/k) log(2N))). $]
+
+*Proof.* Expand in products of Chebyshev polynomials on the same downward closed set. The coefficients are bounded by $2^k norm(f)_infinity$ by cosine orthogonality. In each nonconstant product choose a coordinate of largest degree $d$. On the strip $abs(Im theta)<=1$, $z=a_i+u cos theta$ is at distance at most $C u$ from the interval. Writing $z=(w+w^(-1))/2$ with $abs(w)>=1$ gives
+$ abs(w)+abs(w)^(-1)=abs(z-1)+abs(z+1)<=2+C u. $
+Thus $log abs(w)<=C sqrt(u)$ and $abs(T_d (z))<=exp(C d sqrt(u))$. Contour translation bounds the tail of its cosine expansion past $l$ by $C exp(C d sqrt(u)-l)$.
+
+Retain at most degree $min(d,ceil(C d sqrt(u)+C_(k,B) log(2N)))$ in this coordinate. Keep the other factors unchanged. Their absolute values are at most one on real inputs. There are at most $N^k$ products, so the stated uniform error follows with an appropriate constant. If the original product of shifted degrees was $H$, the chosen factor had $d+1>=H^(1/k)$. The new product is bounded by $C(H sqrt(u)+H^(1-1/k) log(2N))$ and also by $H$. This proves the claim. #h(1fr) □
+
+#pagebreak()
+#tag[137   /   CHANGING THE BASE LAW]
+= Replacing the random atoms
+We now compare $Q_n=D(P_n)$ with $Q=D(P)$. Fix $B>2k+5$ on page 136 and take $l=ceil(C_k log(2N))$ large enough as specified below. Condition on all weights. Replace the first $l$ draws one by one, leaving every other draw initially under $P$.
+
+At a replacement of weight $u=W_j$, hold the other draws fixed. The test is $g(x)=f(a+u x)$ with $abs(a_i)<=1-u$. Pages 135–136 give
+$ abs((P_n-P)g) <= eta_j P abs(g) + b, quad
+ P_n abs(g) <= (1+eta_j)P abs(g) + b, $
+where $b=3 N^(-B) norm(f)_infinity$ and
+$ eta_j = C epsilon (W_j^(1/8)+ N^(-1/(4k)) log^(1/4)(2N)). $
+Indeed use the approximating polynomial and the Lipschitz property of absolute value. Take $epsilon$ sufficiently small in these bounds. The errors are uniform in the remaining draws. For $Z=sum_j W_j^(1/8)$ we have
+$ R= product_(j<=l) (1+eta_j)<=exp(C' epsilon (1+Z)), $
+since $l N^(-1/(4k)) log^(1/4)(2N)$ stays bounded at fixed $k$.
+
+#band[Writing $A_0=𝔼 [abs(f(Y)) bar.v W]$ for the original conditional absolute mean, the change in the signed conditional mean after $l$ steps is bounded by
+$ (R-1) A_0 + l R b. $]
+In fact the current absolute mean is at most the initial mean plus the accumulated bound on changes. Induction using both inequalities above proves the claim.
+
+The expectation of the first term is at most $C'' epsilon Q abs(f)$ by the tilted estimate on page 130, since $R-1<=C epsilon exp(C(1+Z))$. The second is at most $C l N^(-B) norm(f)_infinity$ by the exponential moment bound. Only the change in the unused tail remains.
+
+#pagebreak()
+#tag[138   /   POSITIVITY AND RATIONALITY]
+= A single model for all the quotients
+Couple the remaining draws arbitrarily, keeping the weights fixed. The sup distance between the two convex combinations is at most twice the remaining mass. Its expectation is bounded by $2^(1-l)$. The coordinatewise Markov inequality bounds the extra change in the signed mean by
+$ 2 k N^2 2^(-l) norm(f)_infinity. $
+Choose the multiplier of $log(2N)$ in $l$ sufficiently large depending on $k$. By the crude sup bound on page 135, this and the accumulated additive error on page 137 sum to $o(1) Q abs(f)$ as $N$ increases. Choose $epsilon$ small enough for the other error. We obtain
+#band[$ abs((Q_n-Q) f)<=1/4 Q abs(f). $
+For a nonzero polynomial nonnegative on all sampled nodes this implies $Q_n f>=1/4 Q abs(f)>0$.]
+
+This proves the positive cross rule for large $N$. The remaining finite set of sizes can all use a design for a larger cross, with adjustment of the constant. The rule has full rank and strictly positive weights. The target moments of $Q_n$ depend continuously on the nodes by the identity on page 129. As on page 43, correct a small residual on one fixed column minor. This permits perturbation to rational points and then choice of rational positive baseline weights.
+
+Now apply pages 127–128 with $N=(k+1)M+binom(k+1,2)$. The nodes affinely span since the cross contains the linear monomials. The model is independent of the germ. The scaling argument and analytic flow realize every requested unfolding at the identity with positive samples. This proves the theorem on page 126. #h(1fr) □
+
+== Relation to known methods
+[L] J. Pitman and N. M. Tran, #link("https://arxiv.org/pdf/1210.7856#page=2")[*Size-biased permutation of a finite sequence with independent and identically distributed terms*], on the Poisson–Dirichlet and GEM laws.
+
+[M] V. Temlyakov, #link("https://arxiv.org/abs/2005.05967")[*Sampling discretization of integral norms of the hyperbolic cross polynomials*]. Pages 133–135 give the particular boundary-weighted estimate used here. The step from that estimate to the mean law of the empirical measure is on pages 136–138.
+
+#pagebreak()
+#tag[139   /   EXACT CROSS EXAMPLES]
+= Checking one finite design
+The following examples can be reproduced by #raw("invariants/lab/cross_design.py"). For dimension $k$ choose positive rational representatives $v_i$. Include all $2^k$ sign choices with equal weights within an orbit. The program generates the representatives from a radical inverse sequence in bases $2,3,5,7$ and rounds rationally to a grid of denominator 4096. These examples test feasibility. They are not optimized for size.
+
+#table(columns: (16%, 16%, 29%, 39%), stroke: none, inset: 5pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [$k$], [$N$], [Cross dimension], [Positive nodes],
+ [2], [18], [58], [288],
+ [2], [21], [70], [384],
+ [3], [18], [131], [1536],
+ [4], [15], [169], [8192])
+
+Use the matrix $V$ of even monomials of the cross on the representatives and the diagonal $D$ with entries $(1-max_j v_(i j)^2)^2$. Compute the target moment column $b$ by the Euler derivative of $log B$ on page 18. The solution $D V^("T") (V D V^("T"))^(-1) b$ gives positive total orbit weights in each row. Odd moments vanish by symmetry. The even block has full row rank. Each parity block, after removing its fixed coordinate factors, uses a subset of the even rows. Character separation on the signs proves full rank of the whole rule.
+
+== A scaled critical quotient
+For the second design take $f(X,Y)=X^5/5+X(X+Y)^2/2$. Its length is six. In coordinates $X,Z=X+Y$, the ideal on page 127 is generated by
+$ X^9, X^6 Z, X^3 Z^2, X^2 Z^3, X Z^4, Z^5. $
+Set $epsilon=2^(-24)$, $X=epsilon^2 x$ and $Y=epsilon y$. In coordinates $u=x$, $v=y+epsilon x$ the same monomial box of 21 standard terms applies. The node forms now have coefficients $(a-epsilon b,b)$ for original coefficients $(a,b)$. The program solves all 21 equations of page 128 over the rationals and checks every resulting weight. This includes terms affected by the change of coordinates, while the original model stays fixed.
