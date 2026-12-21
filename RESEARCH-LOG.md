@@ -232,3 +232,9 @@ The [$D_n$ inverse](applications/statistics/indices.pdf#page=192) uses the class
 One rational model of size $n\ge6$ realizes all the cells for one sign through the same positive sample and critical point. Explicit heights with algebraically independent leading coefficients give identical scalar tables on every labelled subset for the critical order and all stationary orders. The [positive triple test](applications/statistics/indices.pdf#page=199) finds the missing order. Its bit cost for the full inverse is optimal to leading order.
 
 The number of distinct labelled Morse lists over those observations grows as $(2\sqrt2)^n/\sqrt n$ up to the stated parity and sign factors. At six sheets of negative type there are 89 right classes, ten distinct index lists and three possible numbers of minima. The [program](invariants/lab/d_inverse.py) checks the list criterion against enumeration and verifies three solutions with outward rational intervals. It certifies the normal form parameters. Transfer to a fixed statistical sample uses the analytic argument on page 197.
+
+### From height germs to the full real inverse in the D series
+
+[Unequal rates](applications/statistics/indices.pdf#page=203) introduce a pole in the area formula. In the contact tree subtract two from the cluster denominator while both pole neighbors remain together. A cluster containing only one uses the ordinary denominator. The Jacobian of the gap map proves that the position denominators suffice. One square root completes the sheet cover. The potential can descend by another factor of two precisely under the stated symmetry and parity test.
+
+Two six-point words give identical projected colengths and different minimal covers. [Exact verification](invariants/lab/check_d_contacts.py) includes 28,296 cluster patterns and elimination for all projections in five examples, including the vertical pair over the pole.

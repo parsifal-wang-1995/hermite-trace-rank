@@ -32,7 +32,7 @@ TOPICS = {
         "pencil_inverse", "check_pencil_solver", "fixed_pencil",
         "pencil_divisors --eliminate",
     ),
-    "heights": ("four_heights", "check_four_heights", "matched_quartics", "d_inverse"),
+    "heights": ("four_heights", "check_four_heights", "matched_quartics", "d_inverse", "check_d_contacts"),
     "jets": (
         "covariance_jets", "optimal_jets", "quartic_design", "quintic_design",
         "sextic_design", "cross_design", "lower_sets",

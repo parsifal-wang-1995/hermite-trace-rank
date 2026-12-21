@@ -27,7 +27,7 @@ Four is sharp for the labelled indices with these marking conventions. Without a
 For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9. Both tests detect rectangles in a sign cube. For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch.
 
 == From the evaluation action to statistical questions
-#table(columns: (16%, 84%), stroke: none, inset: 2.8pt,
+#table(columns: (16%, 84%), stroke: none, inset: 2.55pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<readings>)[2–16]], [Recovering the real indices. A classical implementation uses projected colengths and the Hessian.],
  [#link(<realization>)[17–27]], [Realizing any analytic isolated germ within fixed bounds, with unfoldings and one positive scale square.],
@@ -45,7 +45,8 @@ For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale 
  [#link(<ten>)[155–172]], [The sharp size at ten and the first nonzero central height class.],
  [#link(<lower>)[173–183]], [One logarithm in every dimension and its necessity for independent sampling.],
  [#link(<sextic>)[184–191]], [The exact minimum for sextic jets in every dimension.],
- [#link(<dinverse>)[192–202]], [All real $D_n$ height inverses at one center. A sharp triple test.])
+ [#link(<dinverse>)[192–202]], [All real $D_n$ height inverses at one center. A sharp triple test.],
+ [#link(<darcs>)[203–210]], [Unequal rates. Contacts, descent and the opposite real side.])
 
 The common input is the evaluation action in *Evaluation actions on finite fibers*. For the fixed pencil the last inverse recovers its full restriction table from real height gaps at the maximal real count, with a mean position in one parity.
 
@@ -3698,7 +3699,7 @@ The central cubic forces leading terms $X mapsto a X$, $Y mapsto d Y$ in ordinar
 = Counting the admissible orders
 Fix distinct real $h_1<dots<h_n$ now in *height order*. Consider the height germs $t^(2n-2)h_j$. For every permutation passing the adjacent tests on page 193, solve the constant problem on page 194 and take
 $ t^(2n-2) F(x/t^2,y/t^(n-2)). $
-This is polynomial in $t$. Every real inverse with these simple real sheets arises this way up to right equivalence. Indeed the order on the real side is fixed for small $t>0$. The normal form must have $b!=0$ there since otherwise the two points over zero have equal value or are multiple. Reflect to make $b>0$. Scaling back and applying uniqueness on page 194 gives exactly the chosen coefficients. Page 195 separates the resulting classes even after ramification.
+This is polynomial in $t$. Every real inverse with these simple real sheets arises this way up to right equivalence. Indeed the order on the real side is fixed for small $t>0$. The normal form must have $b!=0$ there since otherwise the two points over zero have equal value or are multiple. Reflect to make $b>0$. Scaling back and applying uniqueness on page 194 gives exactly the chosen coefficients. Page 195 separates the resulting classes even after ramification. Page 203 allows unequal rates and repeated heights.
 
 #band[To count the classes for fixed $p$, start with the one-entry vector $(1)$. At each edge append the next height to the partial word. Count by its rank in that word. For an ascent use the sums of the old entries strictly before the new rank. For a descent use the sums at or after the new rank. Sum the final vector.]
 
@@ -3825,3 +3826,149 @@ Through $n=9$ the program enumerates 25,826 admissible orders for the two signs 
  [$n$],[5],[6],[7],[8],[9],[10],
  [$D_n^-$],[5],[10],[35],[64],[277],[466],
  [$D_n^+$],[5],[14],[35],[144],[277],[1306])
+
+#pagebreak()
+#part[XVI   /   The full real inverse along a disk][203   /   ARBITRARY HEIGHT GERMS]
+= The inverse with unequal rates <darcs>
+Keep $n>=5$, the sign convention on page 193 and a family with all $n$ critical points simple and real for small positive parameter. Prescribe their real analytic height germs with common central value, subtracted for convenience. The germs may agree permanently. Choose the heights in a proposed position order, together with $p$ and $q=n-p$ as before.
+
+#band[*Arc inverse.* The adjacent comparisons on page 193 are necessary and sufficient after finite ramification, with one permitted change. The two heights at positions $p,p+1$ may agree identically. In this case set $b=0$. Equalities between nonconsecutive heights are unrestricted.
+
+Each resulting word of height germs with its cut $p$ gives one real right class after common ramification. Identical copies of a height are interchangeable. Pages 204–210 determine the minimal covers, the other real side and every projected Smith list of the ordinary order.]
+
+Indeed with $b!=0$ the ordered inverse applies for each small positive parameter. The complex map on page 194 is finite. Its pullback over the given analytic arc gives convergent Puiseux series by curve parametrization, as do the roots of the gradient equations. Over the positive side the real solutions in the given cell are unique, so a single choice of series works there. The zero fiber calculation ensures convergence to the specified central parameters. Page 195 proves uniqueness up to the stated symmetry.
+
+== When the two points over zero are vertical
+For $b=0$ we have $n-2$ simple nonzero roots of $P'$ on the horizontal axis and
+$ (0,plus.minus sqrt(-P'(0))), quad P'(0)<0. $
+The two are saddles with equal height. For the remaining positions count $p-1$ negatives and $q-1$ positives. Mark zero between them. The map from $P$ to its values on the roots and at zero has invertible evaluation derivative. The ordered roots and $P(0)$ give connected parameters. A merger of adjacent positions, possibly including the mark, forces equal values, so properness follows as on page 194. The same covering argument gives the unique inverse, now for the strict comparisons after collapsing the repeated middle entry. There is no other tie permitted between consecutive positions, by strict monotonicity between simple critical points of $P$ and on the intervals abutting the regular mark.
+
+#pagebreak()
+#tag[204   /   THE POLE AND THE INTERVALS]
+= From position gaps to height gaps
+First assume $b!=0$. Work in the original valuation units $nu(t)=1$. Write $c_i=nu(u_(i+1)-u_i)$, $g_i=nu(h_(i+1)-h_i)$. For any gap $i$ and point $j$ put
+$ D_(i j)=min_(min(i,j)<=a<=max(i,j-1)) c_a, quad
+ m_i=min_(min(i,p)<=a<=max(i,p)) c_a. $
+Thus $D_(i j)$ is the order of the distance to a point in the middle third of gap $i$, and $m_i$ will be its order relative to zero.
+
+#band[*Contact formula with a pole.*
+$ g_i=c_i+sum_(j=1)^n D_(i j)-2m_i. $]
+
+Write $w_j=nu(u_j)$. Since $sum 1/u_j=0$, the two nearest magnitudes $-u_p$ and $u_(p+1)$ differ by at most a factor $n$. Thus $w_p=w_(p+1)=c_p$. For a point further out take the minimum of $c_p$ and the orders of the intervening gaps. This gives every $w_j$ and the interpretation of $m_i$, using sums of positive real distances.
+
+== Away from the pole
+Integrate $abs(H(X))/X^2$ over a gap on one side. Its middle third gives the asserted order by direct comparison to the product of distances. For an upper bound on the whole gap, if the endpoint magnitudes have the same order then the denominator stays comparable throughout. Each numerator distance is bounded by a constant times its middle-third value.
+
+Otherwise the inner endpoint is smaller in magnitude by a positive order. Both distances to the nearest pair then have order $m_i$ in the middle third. On the entire interval,
+$ abs((X-u_p)(X-u_(p+1)))/X^2 <= C_n, $
+since both nearest magnitudes are bounded by $n abs(X)$. This proves the required bound also in this case. In a narrow cluster containing only one of the nearest points its distance can have higher order than $m_i$. One must subtract $2m_i$, keeping the two actual numerator distances in the sum.
+
+#pagebreak()
+#tag[205   /   RECOVERING THE CONTACT TREE]
+= The gap across zero
+Write $d=u_(p+1)-u_p$. Across the pole we have
+$ h_p-h_(p+1)=P(u_p)-P(u_(p+1))+beta(1/u_(p+1)-1/u_p). $
+The first term is nonnegative by page 193. The last is comparable to $beta/d$. On the interval the coefficients of
+$ H(d Z)/beta=product_j (1-d Z/u_j) $
+are bounded since $d/abs(u_j)<=n+1$. The constant term is one and the linear coefficient zero, so $abs(P'(X))<=C_n beta/d^2$ there. This proves comparability of the whole gap to $beta/d$. Its order is $sum_j w_j-c_p$ as required.
+
+== Inverting the equation
+Start with all positions at contact depth zero. In a cluster of $k$ consecutive positions the rates on its remaining edges are measured relative to the previous split. Let $G$ be the least remaining height order there.
+
+#band[Increase the contact depth by
+$ frac(G,k+1-2 bold(1)_( "both pole neighbors in the cluster")). $
+Cut at precisely the edges realizing $G$. Subtract $G$ from all other height orders in this cluster and recurse on the children.]
+
+In fact raising all contacts by $a$ adds $(k+1)a$ to the local area formula, with subtraction $2a$ exactly while the two neighbors remain together. At the first cut the edges with least contact get exactly this contribution. An edge with higher contact gets strictly more, since its own term increases and each further subtraction is accompanied by the two neighbor terms. Contributions from outside each child are now fixed and disappear after subtraction. This proves the recursion including the split that separates the two neighbors.
+
+== Vertical case
+Collapse the two equal entries at the pole into the marked position zero, with its one height. Compute on this shorter list using $g_i=c_i+sum_(j " unmarked") D_(i j)$, by ordinary polynomial integration. In the recursion replace the denominator by one plus the number of unmarked positions in the cluster. Compute the orders of the nonzero coordinates by taking minimum contacts along the path to the mark.
+
+#pagebreak()
+#tag[206   /   A DETERMINANT FOR THE LIFT]
+= The derivative of the gap map
+Let $d_i=u_(i+1)-u_i$, $G_i=abs(h_(i+1)-h_i)$ and $V$ be the absolute Vandermonde product on the positions. First consider the open cell $b!=0$. The position gaps determine a unique translation putting the pole at zero by the strict increase used on page~143 of the foundation paper. The additive constant of $P$ has no effect.
+
+#band[The absolute determinant of the gap map is
+$ abs(det frac(partial G,partial d))=
+ frac(V^2,(n-2)! beta^2 sum_j u_j^(-2)). $]
+
+The map from ordered roots to all lower coefficients of $H$ has absolute Jacobian $V$ by the elementary symmetric functions. One can also see this by evaluating the variations at the roots. Input translation and gaps have unit Jacobian. Differentiating the linear coefficient in the translation direction gives $-H''(0)=beta sum_j u_j^(-2)$ on the zero level. Taking this constraint out leaves the division by that factor. Passing to the nonconstant lower coefficients of $P$ and to $beta$ further divides by $(n-2)!$. Restore the free constant. The evaluation determinant on page 194 is $V/beta$. Taking successive differences removes the constant with factor one.
+
+== Matching the valuation
+Put $lambda_(i j)=nu(u_i-u_j)$ for distinct positions. Then
+$ sum_i D_(i j)=sum_(i!=j) lambda_(i j), quad
+ sum_i m_i=sum_j w_j-c_p. $
+Indeed on either side of a given point, assign each gap to its farther endpoint. For the pole count the middle gap just once. Thus the order of the displayed determinant is exactly $sum_i (g_i-c_i)$.
+
+In the vertical case let $V_0$ include the marked zero and $V_1$ omit it. The corresponding absolute determinant is $V_0 V_1 slash (n-2)!$. The roots of $P'$ supply $V_1$ while evaluation includes the marked value. The position gaps give the nonzero roots with unit Jacobian. The order is again $sum_i (g_i-c_i)$ by summing only the unmarked distance terms. This identity will rule out any further denominator in the lift.
+
+#pagebreak()
+#tag[207   /   LEAST RAMIFICATION FOR THE SHEETS]
+= Why the gap orders suffice
+Let $L_x$ be the least common multiple of the denominators of the contacts $c_i$ from page 205, and put $t=s^(L_x)$. Write the position gaps as
+$ d_i=s^(L_x c_i) a_i. $
+Their Puiseux solutions on page 203 give finite positive leading coefficients for the $a_i$. We prove that the $a_i$ are analytic in $s$.
+
+== Translation at the pole
+In the vertical case the zero mark fixes translation. Otherwise set $u_p=-theta d_p$, $0<theta<1$. The equation $sum_j d_p/u_j=0$ extends analytically in $s,theta,a$ near the limiting solution. Each denominator factors by the known minimum power times a unit with fixed sign. The limiting $theta$ is interior by comparability of the two nearest distances. The derivative in $theta$ is $sum_j (d_p/u_j)^2$, positive also at the limit. Hence $theta$ is analytic.
+
+Now divide each signed height gap by $s^(L_x g_i)$, keeping its prescribed sign. These expressions are meromorphic with only possible poles along $s=0$, since the equations on page 193 use $beta$ and the positions. The orders on pages 204–205 hold for every fixed positive $a$ in a neighborhood. All negative Laurent coefficients therefore vanish identically. By page 206 the scaled gap map has nonsingular derivative in $a$ at the limit, because the powers cancel exactly in the determinant. Analytic inversion proves the claim. Recover $P(0)$ from any one height.
+
+#band[Put $eta=1/2 sum_j w_j$, summing over the nonzero positions. The least cover for all labelled sheets is
+$ L'=op("lcm")(L_x,"den"(eta)). $]
+
+Indeed $eta$ is the order of $b$ on the open cell and of $sqrt(-P'(0))$ on the vertical one. Extract the square root of the positive unit. The coordinates in $Y$ are now analytic too, as the points tend to zero. Conversely every position gap and this square root must be analytic for all the sheets to be analytic. In the open case $b=X Y$ on every sheet. Thus both denominators are necessary.
+
+#pagebreak()
+#tag[208   /   LEAST RAMIFICATION FOR THE POTENTIAL]
+= Descent can save a factor of two
+Work with $s=t^(1/L')$ and label positions on the positive side. In the vertical case use the shorter list with one marked zero. The following test uses the full height germs only through equalities among them.
+
+#band[The least potential cover is $L'$ unless $L'$ is even and all three conditions hold. In that event it is $L'/2$.
++ On the open cell $L' eta$ is even and the number of negatives stays $p$ under $s mapsto -s$. Test each position by multiplying its sign by $(-1)^(L' w_i)$. In the vertical case require the zero mark to stay in the same slot.
++ Sort after the substitution. For each pair reverse its order precisely when $L' lambda_(i j)$ is odd. In the vertical case include contacts with the mark.
++ The sorted word of height germs agrees entry by entry with the original word.]
+
+To justify the two possibilities, suppose a cover $t=v^L$ already gives analytic potential coefficients. This test applies to any analytic representative by page 195. Rotation about zero through $L$ turns in the original parameter permutes the real positions. Each position difference must still have real leading coefficient, so $2L c_i$ is integral for every $i$. On the open cell $L eta$ is integral by analyticity of $b$, and on the vertical cell $2L eta$ is integral by $-P'(0)$. Hence $L'$ divides $2L$. Analytic descent of coefficients is a divisibility condition on their Puiseux denominators, and all divide $L'$.
+
+For the half cover, $s mapsto -s$ must give the same parameters. This implies the stated tests since the heights are analytic in $t$. Conversely the sorted lists give identical $P,beta$ by the ordered inverse, including the version with a regular mark. On the open cell the parity test keeps the positive square root on the same branch. All potential coefficients are therefore even. In the vertical case the two sheets over zero are exchanged if $L' eta$ is odd.
+
+In particular distinct height germs preclude a saving. Any nontrivial permutation would identify two heights, and fixing all labels would contradict minimality of $L'$.
+
+#pagebreak()
+#tag[209   /   THE OPPOSITE SIDE AND ALL SUBSETS]
+= Two more outputs of the recursion
+On the negative side of the least potential cover the real points are precisely the fixed labels of the permutation on page 208 if descent occurred. Indeed replace $s$ by a positive imaginary number. Conjugation then acts by that permutation. Without descent the permutation is the identity. For the fixed positions multiply the signs of coordinates and differences by $(-1)^(L w_i)$ and $(-1)^(L lambda_(i j))$ respectively, where $L$ is the potential cover. The exponents here are integral. Treat a real vertical pair separately as two saddles.
+
+For any other real point count negative signs among $2u_i$ and $sigma(-1)^j$, where $j$ counts real positions to its right, omitting the vertical pair. The second sign is that of $H'(u_i)$ or, in the vertical case, $P''(u_i)$. Nonreal conjugate pairs in the derivative product contribute positive factors.
+
+== The scalar observations
+For a subset $S$ of labels set $V(S)=sum_(i<j in S) lambda_(i j)$ and $W(S)=sum_(i in S) w_i$ on nonzero positions. Use valuation in original units.
+
+#band[On the open cell
+$ delta(S)=V(S)+min(0,eta-W(S)). $
+On the vertical cell let $T$ be the nonvertical labels of $S$. For zero, one and two vertical labels respectively, the answers are
+$ V(T), quad V(T)+min(W(T),eta), quad V(T)+W(T)+eta. $]
+
+Use the evaluation basis $1,X,...,X^(n-2),Y$. Ordinary powers give a Vandermonde minor, and including $Y=b/X$ replaces its order by $V(S)+eta-W(S)$. Other choices cannot lower either order, by alternating polynomial division after clearing the denominators. For the whole set the reciprocal row is compulsory and gives the smaller order. With one vertical label use the ordinary Vandermonde including zero or expand in $Y$ on that label. With two, subtract the columns first.
+
+On the open cell the Hessian orders are $sum_(j!=i) lambda_(i j)-w_i$. On the vertical cell for axis points sum only over other axis points and add $w_i$. Both vertical orders are $2eta$. Thus ordinary and centered restrictions follow by minors and page 2.
+
+#pagebreak()
+#tag[210   /   A DESCENT EXAMPLE]
+= Same orders, different covers
+Take $n=6,p=1,sigma=-1$. In position order take the height germs
+$ t^5 (4,3,1,2,2-t^2,2). $
+Alternatively change just the last entry inside the parentheses to $2+t^2$. Both words satisfy page 193. The adjacent gap orders in each case are $5,5,5,7,7$.
+
+#band[The position gaps have orders $1,1,1,3/2,3/2$. All six positions have order one and $eta=3$. Both sheet covers are two. Only the first potential descends to the original parameter.]
+
+Indeed the first split subtracts five from the height orders and adds one to all position contacts. The last three form an ordinary cluster, giving another $2/4$ on its two edges. On the double cover the sign change reverses just this triple. Interchanging the fourth and sixth heights preserves the first word. It changes the second.
+
+The two ordinary tables agree, as do the Hessian orders. Yet on the other side of the first potential four points are real, with indices $1,1,2,1$ in surviving label order. The other two are conjugate. On the other side of the second potential's minimal cover all six points are real, with indices $1,1,0,1,0,1$. The latter comparison is on its own cover, where the original parameter stays positive.
+
+== Exact checks
+#raw("invariants/lab/d_contacts.py") accepts the gap orders in position order, the cut $p$ and optional equality labels for the heights. Use #raw("None") for a vertical tie across the cut. The returned data give both minimal covers, the opposite-side permutation and indices, the Hessian orders and every projected colength.
+
+The independent script #raw("check_d_contacts.py") checks the inverse and gap determinant valuation for 28,296 patterns, including the vertical case. It also constructs five arcs over rational function fields. It obtains the gaps from actual critical heights, the Hessian orders by differentiation and all projected colengths by elimination over the valued field. One of the vertical examples has an analytic potential and needs a double cover for just the two points over zero.
