@@ -1,11 +1,11 @@
-"""First separation and recovery of an exceptional configuration, pages 233-238.
+"""First separation and recovery of an exceptional configuration, pages 233-266.
 
 Labels are 0,...,n-1. height_depth(i,j) is the order of h_i-h_j, infinity
 for equality. delta(S) is the ordinary colength in the same integral units.
 coefficient(J,i,j) is the successful real coefficient with i first and j
 second on J union {i,j}. For exact rational inputs use fractions.Fraction
-or flint.fmpq. This routine recovers the observations needed by the proof,
-without solving the polynomial inverse for the potential.
+or flint.fmpq. The code includes the pair test, graph jets and linear interpolation
+in the range of page 248. Local analytic inversion is a written argument.
 """
 
 from itertools import combinations
@@ -19,7 +19,7 @@ WEIGHTS = {
 
 
 class Separation:
-    def __init__(self, n, height_depth, delta):
+    def __init__(self, n, height_depth, delta, *, full_check=False):
         D, self.weights = WEIGHTS[n]
         self.labels = tuple(range(n))
         self.delta = delta
@@ -28,16 +28,9 @@ class Separation:
             raise ValueError("Use integral valuation units after a common splitting extension.")
         self.scale = height_order // D
         y_weight = self.scale * self.weights[1]
-        parts = []
-        for i in self.labels:
-            for S in parts:
-                j = S[0]
-                if height_depth(i, j) > height_order and delta(frozenset((i, j))) > y_weight:
-                    S.append(i)
-                    break
-            else:
-                parts.append([i])
-        self.parts = tuple(tuple(S) for S in parts)
+        _, clusters = cluster_types(n, height_depth, delta)
+        self.parts = tuple(S for S, _ in clusters)
+        self.types = tuple(kind for _, kind in clusters)
         self.contacts = {}
         for S in self.parts:
             for i, j in combinations(S, 2):
@@ -49,8 +42,13 @@ class Separation:
                     self.contacts[ij] = h // 3
                 else:
                     self.contacts[ij] = delta(ij) - y_weight
-        self.defect = self.bound(self.labels) - delta(frozenset(self.labels))
-        if self.defect < 0:
+        # The redundant full colength check is optional. A small-subset
+        # oracle can stop at four labels, using the height/pair criterion.
+        self.curvilinear = all(kind.startswith("A") for kind in self.types)
+        self.defect = (
+            self.bound(self.labels) - delta(frozenset(self.labels)) if full_check else None
+        )
+        if full_check and (self.defect < 0 or (self.defect == 0) != self.curvilinear):
             raise ValueError("The data violate the colength bound.")
 
     def bound(self, S):
@@ -59,7 +57,7 @@ class Separation:
         )
 
     def nonzero(self, S):
-        if self.defect:
+        if not self.curvilinear:
             raise ValueError("A scaled cluster has corank two.")
         d = self.delta(frozenset(S)) - self.bound(S)
         if d < 0:
@@ -224,3 +222,63 @@ def interpolate(model, leading_heights, coefficient):
     if rank != d or any(M[i, i] != 1 for i in range(d)):
         raise ValueError("Inconsistent interpolation system.")
     return {v: M[i, d] for i, v in enumerate(basis)}
+
+
+def local_type(m, g, depth):
+    """Page 252. g is the first scaled height gap and l the least pair
+    colength after removing the weight of Y. Only local lengths 2-7 occur.
+    """
+    if not (2 <= m <= 7 and 0 < g < inf and depth > 0):
+        raise ValueError("Invalid cluster size, height gap or pair depth.")
+    if m == 2 or g == (m + 1) * depth:
+        return f"A{m}"
+    if (m == 4 and g <= 3 * depth) or (m >= 5 and g == (m - 1) * depth):
+        return f"D{m}"
+    if (m == 6 and g <= 4 * depth) or (m == 7 and 2 * g <= 9 * depth):
+        return f"E{m}"
+    raise ValueError("Inconsistent contact and height depths.")
+
+
+def cluster_types(n, height_depth, delta, previous_y_weight=0):
+    """Cluster labels and local types from height orders and pairs alone.
+
+    At a recursive step height_depth gives orders after removing the
+    common factor of the preceding step. delta always refers to original
+    pair projections. previous_y_weight is the preceding cumulative weight.
+    """
+    D, w = WEIGHTS[n]
+    r = min(height_depth(i, j) for i, j in combinations(range(n), 2))
+    if not (0 < r < inf and r % D == 0):
+        raise ValueError("Choose integral splitting units.")
+    a = previous_y_weight + r // D * w[1]
+    remaining = set(range(n))
+    result = []
+    while remaining:
+        i = min(remaining)
+        S = tuple(
+            sorted(
+                j
+                for j in remaining
+                if j == i or (height_depth(i, j) > r and delta(frozenset((i, j))) > a)
+            )
+        )
+        remaining.difference_update(S)
+        kind = "A1"
+        if len(S) > 1:
+            g = min(height_depth(i, j) for i, j in combinations(S, 2)) - r
+            depth = min(delta(frozenset((i, j))) for i, j in combinations(S, 2)) - a
+            kind = local_type(len(S), g, depth)
+        result.append((S, kind))
+    return a, tuple(result)
+
+
+def leading_y(i, j, q, a, b, delta, coefficient):
+    """Pair depth and leading Y difference divided by the exterior Y chord."""
+    pair = frozenset((i, j))
+    y_depth = delta(pair) - a
+    area_depth = delta(pair | {q}) - a - b
+    d = min(y_depth, area_depth)
+    if not 0 < d < inf or delta(frozenset((i, q))) != a or not 0 < a < b < 2 * a:
+        raise ValueError("Need an internal pair and a different exterior Y coordinate.")
+    y = coefficient(frozenset((i,)), q, j) if y_depth == d else 0
+    return d, y

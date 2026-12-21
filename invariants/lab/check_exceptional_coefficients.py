@@ -113,7 +113,14 @@ def data(n, points, h):
     def depth(i, j):
         return WEIGHTS[n][0] + valuation(h[i] - h[j])
 
-    model = Separation(n, depth, small.__getitem__)
+    model = Separation(n, depth, small.__getitem__, full_check=True)
+
+    def four(S):
+        assert len(S) <= 4
+        return table[S]
+
+    direct = Separation(n, depth, four)
+    assert direct.curvilinear == model.curvilinear and direct.parts == model.parts
     assert model.scale == 1
     return model, rows, bits
 
