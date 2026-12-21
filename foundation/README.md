@@ -53,6 +53,8 @@ The construction starts with [multiplication on the normalization](#1-why-an-act
 | [Principal ideals, pp. 124–127](evaluation.pdf#page=124) | The attainable centered marks at an unmarked complex order | A uniqueness test and a finite procedure for counting contact classes when there are finitely many. |
 | [Three full readings, pp. 128–133](evaluation.pdf#page=133) | The stationary order and the inverse image of a principal ideal with constants | The exact dimensions of right and contact ambiguity in the plane example, at one positive scale. |
 | [Reciprocal directions, pp. 134–144](evaluation.pdf#page=134) | Real critical points scaling with weights $2,n-2$ in the $D_n$ series | The Smith lists of every stationary order, the exceptional coefficient, and a sharp subset size for finding the pole. [Exact tests](check_reciprocal.py). |
+| [Signed comparison, pp. 145–151](evaluation.pdf#page=145) | The ordinary scalar table and a finite set of positive binary tests, for a real lattice of any rank | The signed valuation set and its minimal generators. [Decoder](signed_lattice.py) · [Independent tests](check_signed.py) |
+| [Support of a probe, pp. 152–155](evaluation.pdf#page=152) | All scalar tables after appending one row at a time with at most $k$ nonzero entries | Recovery for $k=n-1$. Below that, [continuous ambiguity](evaluation.pdf#page=155) even on all the stationary orders. [Checks](check_sparse_probes.py) |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 
@@ -209,3 +211,17 @@ $$
 $$
 
 One additional full reading on a [lattice of differences](evaluation.pdf#page=139) detects the exceptional coefficient. The first few such tests characterize reflection symmetry. For general directions the scalar tables only see the size of the labelled subset at every stationary order. The [integral action on triples](evaluation.pdf#page=143) already recovers the directions up to an affine transformation for $n\ge5$. Locating the pole requires larger subsets.
+
+## 11. From lattice entropy to signed tropicalization
+
+The [signed comparison](evaluation.pdf#page=145) works for any row lattice over $\mathbb R[[t]]$, of rank $r$ on $n$ labels. It uses the entropy differences in [Elmaazouz, Theorems 1.10 and 1.12](https://arxiv.org/pdf/2512.12127#page=4). Force an independent set of coordinates $J$ to zero. Outside its closure, the minimum order of coordinate $i$ is $m_i=\delta(J+i)-\delta(J)$. Keep the closure precisely when every pair outside it satisfies
+
+$$
+\delta(J+i+j)>\delta(J)+m_i+m_j.
+$$
+
+The normalized leading terms then form a single line. Relative to one reference coordinate, a positive feasibility test on each other coordinate determines its sign. Use the complement of each retained closure as one support, allowing a simultaneous sign reversal, nonnegative shifts and coordinatewise minima with consistent signs at ties. Every such generator is needed. The largest projection used by a test is at most $\min(n,r+1)$, and this is sharp in general.
+
+The [decoder](signed_lattice.py) takes a dictionary of colengths indexed by frozen label sets, using infinity for dependence, and a callback for the binary tests. It returns the minimal generators and answers signed membership queries. [Independent checks](check_signed.py) compare the output with direct real coefficient spaces on 2,099 price vectors.
+
+The [sparse row theorem](evaluation.pdf#page=152) asks what is lost even if the actual coefficients of every probe are available. In the monogenic family with distinct generic first directions, the data on every stationary order, one query at a time, recover exactly the original order modulo $t^k$ when $2\le k\le n-1$. A family of dimension $\binom{n-k}{2}$ can still agree when $k<n-1$.

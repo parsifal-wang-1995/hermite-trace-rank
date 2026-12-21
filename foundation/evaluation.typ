@@ -19,10 +19,10 @@ How much of a collision survives passage to a tensor? What does its scalar retai
 
 Consider a finite flat family over a discrete valuation ring with split, reduced generic fiber. Its integral functions act on its normalization. Each sheet supplies a one-dimensional eigenline, and multiplication preserves that line. Recording the input and output of this action at separate sites gives a canonical three-legged tensor up to integral changes of basis.
 
-#band[*The distinction.* The tensor determines the order up to relabelling. Its table of readings on labelled subsets at one interior placement determines precisely the colengths of the projected orders. These two answers differ already on three sheets. If we may append a specified row of function values, equality of one scalar before and after tests whether that function belongs to the order.]
+#band[*The distinction.* The tensor determines the order up to relabelling. The scalar table on labelled subsets at one interior placement determines the projected colengths. Over the real disk it gives exactly the unsigned valuation set. Positive tests recover its signed version. Appending an arbitrary row tests membership in the order itself.]
 
 == The route through the paper
-#table(columns: (13%, 29%, 58%), stroke: none, inset: 2.6pt,
+#table(columns: (13%, 29%, 58%), stroke: none, inset: 2.2pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2–9]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
  [#link(<scale>)[10–17]], [Scale variation], [Second variation and statistical examples.],
@@ -44,7 +44,8 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
  [#link(<realforms>)[99–109]], [Real right classes], [A sharp sign bound for the central germ.],
  [#link(<plane>)[110–123]], [Plane contact classes], [Recovery in general directions and an exceptional family.],
  [#link(<contact>)[124–133]], [Principal ideals], [Contact uniqueness and three full readings.],
- [#link(<reciprocal>)[134–144]], [Reciprocal directions], [All stationary orders of a weighted $D_n$ family.])
+ [#link(<reciprocal>)[134–144]], [Reciprocal directions], [All stationary orders of a weighted $D_n$ family.],
+ [#link(<signed>)[145–155]], [Signed tropicalization], [Minimal generators, binary tests and the sharp limit of sparse probes.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
@@ -172,7 +173,7 @@ $ G_j=max_(A subset.eq S, abs(A)=j) w(A) product_(i in S without A)d_i, quad
  F(S)=Z_s (S)^(1/a)=inf_p sum_(j=1)^m G_j/G_(j-1). $
 The common product of the $d_i$ cancels in the ratios. For the inverse, assume proper subset weights known. Write $U$ for the sum of the first $m-1$ terms and $B=G_(m-1)$. Then $0<B<=1$ and
 $ w(S)=sup_p B(F(S)-U). $
-Indeed the last term in the objective is $w(S)/B$. A trial within $epsilon$ of the infimum gives a lower bound missing at most $B epsilon$. This proves inversion by induction from the empty weight one. Finally the sum of the first $j$ Smith orders on $S$ is the minimum of $delta(A)$ over its $j$-subsets. Taking $j=m$ recovers the full colength. #h(1fr) □
+Indeed the last term in the objective is $w(S)/B$. A trial within $epsilon$ of the infimum gives a lower bound missing at most $B epsilon$. This proves inversion by induction from the empty weight one. Finally the sum of the first $j$ Smith orders on $S$ is the minimum of $delta(A)$ over its $j$-subsets. Taking $j=m$ recovers the full colength. Page 146 extends this to arbitrary ranks. #h(1fr) □
 
 == A single subset with variable scale
 The full rank assumption also gives a direct differential interpretation. Let $alpha_i$ be the Smith orders on $S$. Then
@@ -2692,3 +2693,201 @@ In the generic full list on page 134 only $e_1$ is one. In rank five $c_2=c_3=1$
 
 == Checks
 The script #raw("foundation/check_reciprocal.py") verifies 70 full Smith lists by direct jet interpolation in $QQ[X] slash (H)$, including exceptional coefficients and the two smaller ranks. It checks 6037 maximal minors on rational examples with $4<=n<=10$, through jet order three. The proof for all orders uses the Laurent equations and density. In particular algebraic independence of $v_1,...,v_(n-1)$ over $QQ$ suffices, since the minors use only rational coefficients after substituting $v_n=-sum_(i<n) v_i$.
+
+#pagebreak()
+#part[XIII   /   Signed tropicalization of a lattice][THE SIGNED COMPARISON   /   145]
+= What positive tests measure <signed>
+Return to the linear problem on page 2. Let $O=RR[[t]]$, let $v(t)=1$, and let $L subset.eq O^E$ be any row lattice, allowing rank deficiency. For each $x in L$ record the valuation and the sign of the leading coefficient at each coordinate. Record zero as $(infinity,0)$. Write $"sv"(L)$ for this set of signed valuation vectors and $"val"(L)$ for the result of forgetting the signs. We use actual integer orders, with the side $t>0$ understood.
+
+#band[*Signed comparison theorem.* At one fixed interior placement and positive scale the following data determine each other.
++ The scalar readings of every labelled restriction together with the finite family of binary positive tests on page 146.
++ The signed valuation set $"sv"(L)$.
+
+The scalar readings alone are equivalent to $"val"(L)$. The signed set has a unique minimal generating family up to signs for the operation on page 147. Its supports are already determined by the unsigned data.]
+
+For a split real order the scalar readings therefore have a tropical interpretation. The positive tests recover the missing orientations. Keeping even the actual leading coefficients can leave continuous parameters in the integral action, as shown on pages 152–155.
+
+== Context and conventions
+For the unsigned construction see Y. Elmaazouz, #link("https://arxiv.org/pdf/2512.12127#page=4")[*How to Tropicalize a non-Archimedean Lattice*], Theorems 1.10 and 1.12. We use his entropy differences and identify exactly which supports are indispensable. For the sign interpretation of initial spaces compare J. A. Olarte, F. Rincón and B. Smith, #link("https://arxiv.org/pdf/2612.01369#page=19")[*The Topology of Real Tropical Linear Spaces*], Theorem 3.14. Here we keep the lattice over the valuation ring. Passing to the fraction field span can erase all the information for a full lattice.
+
+The proofs below use the ordinary exchange of bases and linear algebra over the residue field. The tensor input is the equivalence of scalar readings with the entropy table and the strict membership test of page 8.
+
+#pagebreak()
+#tag[CONDITIONAL MINIMA   /   146]
+= The finite list of probes
+Use the least valuations $delta(S)$ of maximal minors on $S$, with $infinity$ for dependent columns. The argument of Theorem B still recovers this table. If a proper subset is dependent so is $S$. Otherwise $S$ has rank at least $abs(S)-1$, and the inverse on page 7 works unchanged, with zero last term in the dependent case. A zero singleton has reading zero. The forward formula is on page 6.
+
+For independent $J$ let $M_J$ consist of rows of $L$ vanishing on $J$. For $i$ outside $J$ put
+$ m_i (J)=delta(J i)-delta(J), $
+using juxtaposition for adjoining labels. This is the minimum order of coordinate $i$ in $M_J$, by projecting onto $J i$ and deleting the last coordinate. It is infinite exactly for a forced zero. Include $J$ itself among the forced zeros. Call the resulting set $F$ and put $D=E without F$. Thus $F$ is a flat of the column matroid. Only $F$ matters for $M_J$ and the minima. One can choose any basis $J$ of $F$.
+
+#band[*Selection rule.* Keep a flat with $D != emptyset$ exactly when for every distinct $i,j in D$,
+$ delta(J i j)>delta(J)+m_i (J)+m_j (J). $
+The rule is vacuous on a singleton complement.]
+
+Normalize the coordinates on $D$ by dividing by $t^(m_i (J))$. The reductions of $M_J$ give a real subspace with no zero coordinate functional. Its rank on a pair is one exactly under the displayed inequality. Indeed the normalized pair has determinant order equal to the difference of the two sides, allowing infinity. Thus the rule selects precisely the one-dimensional reductions.
+
+== One bit relative to a reference label
+Choose $i in D$. For each other $j in D$, on $J i j$ adjoin $t^(m_i+1)e_i$ and $t^(m_j+1)e_j$. This gives a full lattice. Ask whether for some real $z>0$ a further row
+$ t^(m_i)e_i+z t^(m_j)e_j $
+leaves its reading unchanged. By Theorem C the answer is yes exactly when the two coordinates have the same sign on the normalized line. This quantifier is a feasibility test as on page 28.
+
+#pagebreak()
+#tag[SIGNED GENERATORS   /   147]
+= The operations and the inverse
+For each selected flat choose $g_F in M_J$ attaining all finite minima. Such a row exists since the normalized line has no zero coordinate. Its signed valuation is determined up to simultaneous reversal by page 146. It has zero set $F$.
+
+We allow three operations on these vectors.
++ Reverse all finite signs at once.
++ Increase every finite valuation by the same nonnegative integer.
++ Take a coordinatewise minimum of finitely many such vectors, requiring agreement of all signs attaining the finite minimum at each coordinate. Use that common sign in the result. An empty minimum is the zero vector in signed notation.
+
+Each operation preserves realizability. For the last, add the corresponding rows. At a finite minimum the leading terms cannot cancel.
+
+#band[*Generation.* Every signed valuation in $L$ is such a minimum of at most $abs(E)$ shifted, possibly reversed generators. Conversely, every generating set with these operations must include each displayed vector up to reversal.]
+
+Here is the necessity. To produce the signed valuation of $g_F$, every term must vanish on $F$. A term attaining a finite minimum has shift zero, since that coordinate is already minimal under the zero constraints. Its normalized reduction is nonzero on the line of page 146. Hence it attains *all* minima and has the required signs up to reversal. The same argument applies without signs.
+
+== Recovering the observations
+The signed set itself gives the minima under every list of zero constraints. For each coordinate ordering of a subset, add these successive minima while imposing zero on all preceding labels. This recovers $delta$ by telescoping, stopping at infinity for dependence. Signs on the selected lines are read directly. This proves both inverse assertions of page 145 once generation is established. For the unsigned forward assertion one can forget signs in the generation proof. Conversely arbitrary unsigned minima are realizable since generic real multipliers avoid cancellation simultaneously in all coordinates.
+
+#pagebreak()
+#tag[INITIAL SPACES   /   148]
+= An entropy minimizer gives a basis
+Prescribe the exact zero set $Z$ of a row to be represented, and let $I$ be a column basis of $Z$. Then $Z$ is a flat. On $D=E without Z$ specify finite nonnegative integer orders $a_i$. Form the initial space
+$ W(a)= { (t^(-a_i) x_i mod t)_(i in D) : x in M_I, v(x_i)>=a_i " on " D }. $
+For $B subset.eq D$ minimize
+$ delta(I union B)-sum_(i in B) a_i, $
+and among minimizers maximize $abs(B)$. Such $I union B$ is independent since the empty choice has finite cost.
+
+#band[The resulting sets $B$ are exactly the coordinate bases of $W(a)$, meaning projection to $B$ is an isomorphism. For each $i in B$, the fundamental vector with coordinate $i$ equal to one and all other basis coordinates zero is supplied up to scaling by one selected generator.]
+
+Fix a maximizing minimizer and let $J=I union (B without {i})$. Comparing to deletion and exchange gives
+$ m_i (J)<=a_i, quad
+ m_j (J)-m_i (J)>=a_j-a_i quad (j in D without B). $
+Choose a maximal independent superset $K$ of $J$ keeping $m_i (K)=m_i (J)$. Coordinate minima can only increase. For every other coordinate outside the flat of $K$, the inequality on page 146 for its pair with $i$ is strict by maximality. Thus on the normalized reduction every such coordinate is proportional to $i$, and this flat is selected.
+
+Multiply its chosen row by $t^(a_i-m_i (J))$. It satisfies all the bounds and gives the desired nonzero coordinate at $i$, vanishing on the other basis coordinates even before reduction. These rows give surjectivity. To see injectivity, if all leading entries on $B$ vanish, subtract multiples of the rows by coefficients divisible by $t$ to make those entries exactly zero. At each outside $j$ the remaining coordinate then has order at least $m_j (I union B)>a_j$ by the maximal cardinality condition.
+
+#pagebreak()
+#tag[ORIENTATIONS   /   149]
+= Recovering every sign vector
+If the fundamental vector for $i$ has a nonzero entry at $j$ outside $B$, equality must hold in the exchange inequality on page 148. Thus every exchange leading to a new basis gives another minimizer of the same size. All coordinate bases are connected by exchanges, by successively replacing coordinates using a nonsingular minor. This proves the assertion about bases.
+
+For any vector in $W(a)$ with minimal nonempty support the subspace on that support is a line. Indeed two independent vectors there would allow cancellation of a coordinate. The coordinate functionals outside its support therefore have rank $dim W(a)-1$. Complete an independent set of those by a coordinate in the support. This makes the line fundamental for the resulting basis. Hence each such sign vector is available from a selected generator.
+
+#band[Every vector of a real subspace is a sum of minimal support vectors conforming to its signs, with no more summands than its support size.]
+
+For a nonzero vector $w$ choose a nonzero vector conforming to $w$ with smallest support. Here conforming means zero off the support and the same sign wherever nonzero. If a vector in the subspace had strictly smaller nonempty support contained in this chosen one, move along it in a direction that reaches a first vanishing coordinate. This gives a nonzero conforming vector of smaller support. Thus the chosen vector has minimal support without sign constraints. Subtract its largest nonnegative multiple preserving conformity of the remainder. The support drops. Iterate.
+
+Apply this to the reduction of an actual row with orders $a_i$ and zeros $Z$. Shift the generators as on page 148 and choose their overall signs. The minima agree in sign wherever they tie, and every required coordinate is attained. This proves generation and the signed comparison theorem. #h(1fr) □
+
+== Keeping the positive witness
+Allow both signs in the probe and record the unique successful signed coefficient. Then each selected line is known numerically. Pages 148–149 recover the full linear spaces $W(a)$ by using the same lifted basis rows. Conversely these spaces with arbitrary zero constraints contain the normalized lines on page 146. The sign version recovers exactly the covectors of all these real initial spaces, in oriented matroid terminology.
+
+#pagebreak()
+#tag[SIZE OF THE TESTS   /   150]
+= How many labels and how many lines?
+Let $r$ denote the column rank and $n=abs(E)$. Given the unsigned table, a probe on page 146 uses at most $min(n,r+1)$ labels. Indeed a proper flat has a basis of size at most $r-1$. The number of binary answers requested by that construction is $sum_F (abs(E without F)-1)$ over selected flats.
+
+#band[The label bound is sharp in general. For full lattices it is sharp even among orders with a common residue field when $n>=3$.]
+
+First let $1<=r<n$. Take a constant real matrix all of whose maximal minors are nonzero, for example a Vandermonde matrix on distinct positive nodes. Every projection to at most $r$ labels is full over $O$. On $r+1$ labels there is a unique relation on the constant rows, with every coefficient nonzero. Reversing one column changes the sign patterns since vanishing of all but two coordinates detects the relative sign of the relation coefficients. Every unsigned reading stays the same.
+
+For full rank choose a hyperplane $W$ of $RR^n$ with normal $rho$ of full support, $sum rho_i=0$, and use
+$ A=O bold(1)+t (O ⊗ W)+t^2 O^n. $
+This is an order under coordinate multiplication. Every proper projection consists of rows congruent to a constant modulo $t$. On the full set the Smith list is $0,1,...,1,2$. The coefficient space at order one is $W$. Its signs determine those of $rho$ up to reversal. One can change this sign pattern while keeping the sum condition, proving sharpness.
+
+== The number of generators
+At the opposite extreme, evaluate the powers of a single coordinate on the positions $t u_i$ with distinct constants $u_i$. Then $delta(S)=binom(abs(S),2)$, and the difference in the test on page 146 is one on every pair. All $2^n-1$ proper subsets are selected. Even the unsigned generation rule needs that many vectors. This statement concerns generation by nonnegative shifts and minima. It gives no lower bound on the size of a formula describing these vectors.
+
+#pagebreak()
+#tag[LOCAL SIGN TESTS   /   151]
+= Two useful forms of the positive test
+In full rank there is a shorter description of the bit on page 146. Put $S=J i j$, $d_i=delta(S)-delta(S without {i})$, and similarly for $j$. Suppose
+$ gamma=delta(S)-delta(J)-m_i (J)-m_j (J)>0. $
+The normalized pair in the proof on page 146 projects onto each copy of $O$ and has colength $gamma$. Hence it has the form
+$ {(u,v) : v equiv xi u mod t^gamma}, quad xi in O^times. $
+Indeed lift one in the first coordinate and use the supported second-coordinate kernel. Thus $d_i=m_i+gamma$ and $d_j=m_j+gamma$.
+
+#band[The row $t^(d_i-1)e_i+z t^(d_j-1)e_j$ belongs to $L_S$ for exactly one real number $z$, the residue of $xi$. In particular the same bit can be obtained without the two preliminary rows.]
+
+This also describes the conductor relation on a pair of labels when the entire projected order need not be Gorenstein. If $gamma=0$ the normalized pair is full and the earlier selection rule does not need this bit.
+
+== Leading differences at a common label
+Suppose now $L$ is an order containing constants on real sheets that meet at the center. Put $c_(i k)=delta({i,k})$. The functional
+$ ell_(i k)(f)=[t^(c_(i k))](f_i-f_k) $
+is nonzero and factors through the cotangent space of the special algebra, by the product rule. For a pair $i,j$ with common reference $k$ use page 146 with $J={k}$. Then $m_i=c_(i k)$ and $m_j=c_(j k)$. Indeed one subtracts $f_k$ from all three coordinates.
+
+The inequality of page 146 says exactly that $ell_(i k), ell_(j k)$ are proportional. In that case the bit compares their signs. Thus the table with positive tests records both parallelism and the relative orientation of leading differences. In coordinates these functionals are the first nonzero vectors of the differences of the two positions, evaluated by linear forms. Higher Taylor terms cannot affect them since the positions tend to zero.
+
+#pagebreak()
+#tag[SPARSE ROWS   /   152]
+= A stronger observation and its limit
+Suppose that for every projection we can append one specified integral row with at most $k$ nonzero coordinates. Read the entire scalar table after this addition. Allow every such row, with arbitrary power series entries. Different queries start again from the original lattice. At support two this includes all the signs in the comparison theorem.
+
+#band[*Sharp support bound.* On $n>=3$ labels, rows supported on at most $n-1$ entries determine any full order containing constants. For every $1<=k<=n-2$ there are distinct labelled critical orders indistinguishable by all these queries of size $k$, even on every stationary order $P_s$ separately.]
+
+The upper bound follows by subtracting the first entry times the unit row in any membership test. There is no assertion of finitely many queries for arbitrary power series.
+
+== What an oracle of support $k$ knows
+For disjoint $J,S$ put
+$ L_(J,S)={x_S:x in L, x_J=0}. $
+The exact observations for a full lattice amount to the colength table and all these projected contractions for $abs(S)<=k$. Indeed append the trial row on $J union S$, with zeros on $J$, and apply Theorem C. Conversely for a given trial row and any projection, membership of all its multiples by powers of $t$ gives the colength drop by page 8. Thus all augmented scalar readings follow by Theorem B.
+
+For $k=2$ this records complete conditional congruences like the one on page 151. Even knowing them to every available order can miss the effect of a simultaneous cancellation on three or more entries.
+
+== A family from critical points
+Let $x_i=t u_i (t)$ with the $u_i (0)$ distinct and real. Use the primitive of $product_i (x-x_i)$ as a potential. The local gradient quotient is precisely $O[x] slash product_i (x-x_i)$ and the ordinary order is $A=O[(x_i)_i]$. All sheets are real and simple off zero. Its stationary orders will provide the lower bound and a more precise description of what the queries recover.
+
+#pagebreak()
+#tag[INTERPOLATION FLAGS   /   153]
+= What a sparse observation sees on a flag
+Consider a basis matrix of a full lattice, with rows
+$ t^(d_j) V_j (t), quad 1<=j<=n, quad d_1<=dots<=d_n. $
+For each $j$ suppose the first $j$ rows of $V(0)$ have every maximal minor nonzero. Then $delta(S)=sum_(j<=abs(S)) d_j$.
+
+For $a=abs(J)$ and $b=abs(S)$ in the contraction of page 152, pivot on $J$ using the first $a$ rows. On the unscaled matrix subtract their combinations to clear $J$ from all lower rows. These are permissible operations on the scaled rows, since the exponents are nondecreasing. The next $b$ cleared rows, restricted to $S$ and multiplied by their original powers of $t$, form a basis of $L_(J,S)$. Indeed their unscaled square matrix is invertible by the minor on $J union S$. Later rows have no smaller exponent and are redundant.
+
+#band[Suppose $d_2,...,d_n$ are consecutive integers and the first basis row is the unit. For $k>=2$, keeping the unscaled matrix modulo $t^(k-1)$ fixes every query of support at most $k$.]
+
+When $a>=1$ the cleared unscaled rows agree modulo that power because the pivot uses a unit minor. The changes after scaling are divisible by $t^(d_(a+b))$ for $b<=k$, so the projected lattice is unchanged. For $a=0$ the first row is fixed and use the same estimate starting with row two. Empty projections require no test. For $k=1$ the single-coordinate contractions always depend just on the exponents.
+
+== The stationary basis
+Set $H(X)=product_i (X-u_i (t))$. For $P_s$ on page 152 take the unit and, for $1<=j<=n-1$, the rows
+$ t^(n s+j) (integral_0^(u_i (t)) X^(j-1) H(X)^s thin d X)_i. $
+The derivative of a qualifying primitive must be divisible by $product_i (x-x_i)^s$ by monic division, since it is so over the fraction field. Integrating the successive monomials times this product gives the stated rows, up to the irrelevant constant. The next page verifies that higher powers are unnecessary.
+
+#pagebreak()
+#tag[AN EXACT TRUNCATION   /   154]
+= The missing coefficients for one variable
+The unscaled matrix on page 153 is invertible at zero. Indeed a linear combination of the corresponding polynomials vanishing at every $u_i (0)$ has zeros of order at least $s+1$ there. Its degree is at most $n s+n-1$, forcing zero. Hence the displayed lattice contains $t^(n s+n-1) O^n$, covering the remaining integral terms.
+
+For each prefix there is at least one nonzero maximal minor. Permuting the distinct positions shows that each prescribed minor is nonzero generically. Work outside the countable union of the zero sets for all $s$ and all prefixes. This fixes the leading positions alone. One may normalize two of them to zero and one, since affine changes preserve all the prefix spaces by substitution in the integral.
+
+#band[*Exact result on these configurations.* For $2<=k<=n-1$ the total data of page 152, including all the stationary orders separately, are equivalent to the image of $A$ modulo $t^k O^n$.]
+
+Indeed equality of the data gives equality of the orders on every $k+1$ labels by the upper bound on page 152. Given another generator $y=(y_i)$, interpolate it on a fixed set of $k$ labels by an integral polynomial $Q$ in $x$ of degree less than $k$, using monic division. On each extra label the simultaneous integral interpolant differs by a multiple of the product of the $k$ linear factors, hence by zero modulo $t^k$ on evaluation. Thus $y in A+t^k O^n$ and the reverse inclusion holds in the same way.
+
+Conversely if the images agree, choose $Q$ with $y=Q(x) mod t^k$. The derivative $Q'(0)$ is a unit since every difference has order one. The inverse function theorem makes $Q(x)$ another generator of $A$. The stationary orders are intrinsic by page 41. After this change the unscaled rows on page 153 agree modulo $t^(k-1)$, which proves equality of the data. The generic prefix condition persists since the first directions have only undergone an affine change. #h(1fr) □
+
+== Four sheets
+For instance start with $x=t u$ on four labels and change it to $t u+t^2 u^3$, using coordinatewise powers. The two orders agree modulo $t^2$ but differ at the next level since $u^3$ is independent of $bold(1),u,u^2$. All two-entry queries agree. A row supported on three labels separates them. Take the new generator and subtract its first entry on all four coordinates. It belongs to the new order and fails the old membership test by Theorem C.
+
+#pagebreak()
+#tag[THE LOST PARAMETERS   /   155]
+= Continuous ambiguity at every lower support
+Use $2<=k<=n-2$ and fix generic leading positions $u_i$. For each $j=k,...,n-2$ take a complement $C_j$ to the span of $bold(1),u,...,u^j$ in $RR^n$. Use the generator
+$ x=t u+sum_(j=k)^(n-2)t^j v_j, quad v_j in C_j. $
+
+#band[All the observations of support $k$ agree on this family of dimension $binom(n-k,2)$. Distinct parameters give distinct labelled orders.]
+
+At the first differing coefficient, of degree $j$, the leading difference cannot lie in the order of either generator. Indeed the initial space at uniform order $j$ is the span of the powers through $j$ by the basis on page 153 with $s=0$. Membership would contradict the chosen complement. The dimension is $sum_(j=k)^(n-2)(n-j-1)$. For $k=1$ even the leading configuration can vary modulo affine equivalence, since all single-coordinate contractions are fixed by page 153. This completes the sharp support bound.
+
+== Why the truncation statement needs a hypothesis
+For $n>=4$ let $u$ have distinct entries, $W="span"(bold(1),u,...,u^(n-2))$ and $v=u^(n-1)$, with powers taken coordinatewise. Consider
+$ A_c=O bold(1)+O(t u+c t^2 v)+t^2 (O ⊗ W)+t^3 O^n. $
+These are orders since $u^2 in W$. They differ already modulo $t^3$. The full exponents are zero, one, $n-3$ copies of two and a three by the Vandermonde basis. Every proper projection is independent of $c$ since $W$ projects surjectively there. In the full lattice, a row with two specified zeros must have zero constant and linear terms. Membership then requires only its quadratic coefficient to be in $W$. Thus even support $n-2$ cannot generally recover the reduction modulo $t^3$.
+
+== Reproducibility
+#raw("foundation/signed_lattice.py") decodes signs from the table and the binary answers. #raw("check_signed.py") compares 2099 initial spaces with direct coefficient elimination. #raw("check_sparse_probes.py") checks 7224 projected contractions in ranks three through six at orders zero to two, and verifies the separate family $A_c$.

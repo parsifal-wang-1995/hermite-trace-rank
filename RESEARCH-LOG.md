@@ -238,3 +238,9 @@ The number of distinct labelled Morse lists over those observations grows as $(2
 [Unequal rates](applications/statistics/indices.pdf#page=203) introduce a pole in the area formula. In the contact tree subtract two from the cluster denominator while both pole neighbors remain together. A cluster containing only one uses the ordinary denominator. The Jacobian of the gap map proves that the position denominators suffice. One square root completes the sheet cover. The potential can descend by another factor of two precisely under the stated symmetry and parity test.
 
 Two six-point words give identical projected colengths and different minimal covers. [Exact verification](invariants/lab/check_d_contacts.py) includes 28,296 cluster patterns and elimination for all projections in five examples, including the vertical pair over the pole.
+
+### A signed comparison for any real row lattice
+
+The [comparison theorem](foundation/evaluation.pdf#page=145) identifies the ordinary scalar table with the unsigned lattice tropicalization. [Elmaazouz](https://arxiv.org/pdf/2512.12127#page=4) supplies the unsigned context. The additional binary probes determine the signed set. In the proof a maximum-cardinality entropy minimizer is a basis of an initial space. Minimal supports then give the orientation and the exact list of indispensable generators under minima with consistent signs. The [decoder](foundation/signed_lattice.py) uses no matrix entries.
+
+Knowing all coefficients of probes with small support still has a [sharp limit](foundation/evaluation.pdf#page=152). Even after allowing the separate stationary orders at every jet level, an observation with one extra row supported on at most $k$ labels can miss $\binom{n-k}{2}$ parameters of a univariate critical order. Direct reduction compares 7,224 projected contractions in the [test cases](foundation/check_sparse_probes.py).

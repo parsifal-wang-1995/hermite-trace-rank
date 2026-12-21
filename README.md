@@ -22,6 +22,9 @@ The external starting points are [Arithmetic tensor geometry](https://github.com
 | --- | --- | --- |
 | Integral evaluation action | The split order up to relabelling | [Construction and restriction](foundation/evaluation.pdf#page=2) |
 | Scalar readings on every labelled subset at one interior placement and scale | Exactly the projected colengths, equivalently the restricted Smith lists | [Comparison and its inverse](foundation/evaluation.pdf#page=7) |
+| Scalar table over the real disk | Exactly the unsigned coordinate valuations of all lattice rows, including zeros | [Tropicalization](foundation/evaluation.pdf#page=145) |
+| Add binary tests for a positive coefficient on selected restrictions | Exactly the signed valuations, with a unique minimal generating family up to signs | [Which tests are needed](foundation/evaluation.pdf#page=146) · [Decoder](foundation/signed_lattice.py) |
+| One additional row supported on at most $k$ entries per query | All projected contractions on $k$ entries. On general one-variable collisions this determines precisely the order modulo $t^k$ for $2\le k\le n-1$ | [Sharp support bound](foundation/evaluation.pdf#page=152) |
 | Append a specified row or stack two orders | Membership and a distance on labelled lattices | [Strictness](foundation/evaluation.pdf#page=8) · [Metric](foundation/evaluation.pdf#page=35) |
 | Scale variation and centering | The discriminant and an integral of the multibranch Hilbert function | [Critical curves](foundation/evaluation.pdf#page=18) |
 
