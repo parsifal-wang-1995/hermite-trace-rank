@@ -45,7 +45,7 @@ A system of equations has a finite set of solutions moving over a disk. When som
 #go("F",1,[*F   /   Evaluation actions on finite fibers*]) #h(1fr) #go("F",189,[Topic index]) \
 The integral action, the scalar comparison and reconstruction from small labelled subsets. Start at #F(2) for the definitions or #F(174) for the sharp inverse.
 
-#go("S",1,[*S   /   Critical points of linear covariance models*]) #h(1fr) #go("S",297,[Topic index]) \
+#go("S",1,[*S   /   Critical points of linear covariance models*]) #h(1fr) #go("S",323,[Topic index]) \
 A fixed statistical model can realize a bounded class of local problems. Start at #S(17) for the construction or #S(273) for the exact measurement cutoffs.
 
 #v(1fr)
@@ -124,7 +124,7 @@ The colengths detect affine bases. Ratios of leading simplex determinants recove
 #subsection[What changes in statistics?]
 An analytic change of states preserves the critical order. Adding a positive square preserves all Morse indices. These facts make the positive sample construction on #S(17) applicable to both the proofs and the counterexamples. Its size bound in fixed dimension is on #S(173).
 
-For arbitrary separation orders the simple types admit sharp cutoffs by real form (#S(273)). Four labels suffice for the indices. At $E_8$ reconstruction of the analytic right class can require five. At a plane quartic with distinct complex projective roots, four labels recover even the continuous modulus (#S(280)). The class uses full labelled height germs. The indices need only the initial differences, with exact ties marked.
+For arbitrary separation orders the simple types admit sharp cutoffs by real form (#S(273)). Four labels suffice for the indices. At $E_8$ reconstruction of the analytic right class can require five. At a plane quartic with distinct complex projective roots, four labels recover even the continuous modulus (#S(280)). The ternary cubic family needs five labels for both questions (#S(297)). See #S(318) for an example with two separation rates inside the first clusters. The class uses full labelled height germs. The indices need only the initial differences, with exact ties marked.
 
 #v(1fr)
 #text(size: 10.7pt)[For bifurcation multiplicities through the Milnor algebra go to #F(73). For the separate problem of counting all complex score solutions go to #S(146).]

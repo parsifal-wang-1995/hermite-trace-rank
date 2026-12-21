@@ -4,7 +4,7 @@
 
 ## 1. Real critical points and statistical models
 
-**[Critical points of linear covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ) · [Topic index](statistics/indices.pdf#page=297)
+**[Critical points of linear covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ) · [Topic index](statistics/indices.pdf#page=323)
 
 The score equations supply a finite algebra. The first variation of its evaluation action gives projected colengths. For a symmetric variance hyperplane collision these detect rectangles among sign directions. Folded Hamming distance then determines the inertia on each real side.
 
@@ -12,7 +12,7 @@ For a simple central singularity, the [table of sharp label cutoffs](statistics/
 
 ### Choose a question
 
-* For **real recovery**, start with the [variance hyperplane](statistics/indices.pdf#page=3), compare the [four-height inverse](statistics/indices.pdf#page=50), then compare ambiguity [in products](statistics/indices.pdf#page=102) and [at one fixed positive sample](statistics/indices.pdf#page=192). For arbitrary height germs see [signed recovery in the D series](statistics/indices.pdf#page=211), [numerical recovery in the exceptional types](statistics/indices.pdf#page=250) and [the quartic modulus](statistics/indices.pdf#page=280).
+* For **real recovery**, start with the [variance hyperplane](statistics/indices.pdf#page=3), compare the [four-height inverse](statistics/indices.pdf#page=50), then compare ambiguity [in products](statistics/indices.pdf#page=102) and [at one fixed positive sample](statistics/indices.pdf#page=192). For arbitrary height germs see [signed recovery in the D series](statistics/indices.pdf#page=211), [numerical recovery in the exceptional types](statistics/indices.pdf#page=250), [the quartic modulus](statistics/indices.pdf#page=280) and [the ternary cubic modulus](statistics/indices.pdf#page=297).
 * For **covariance pencils**, first decide what can vary. The [global inverse](statistics/indices.pdf#page=28) moves both slopes and masses. The [local inverse](statistics/indices.pdf#page=110) holds slopes fixed. The latter recovers the nonreal contacts at the maximal real count.
 * For **model construction**, start with [one model for a bounded family](statistics/indices.pdf#page=17). The [single-logarithm bound](statistics/indices.pdf#page=173) applies a weighted sampling theorem to the [gradient quotient](statistics/indices.pdf#page=127). The [sextic construction](statistics/indices.pdf#page=184) treats the stronger requirement of controlling all coefficients in fixed coordinates.
 * For **global enumeration**, the [adjugate calculation](statistics/indices.pdf#page=146) uses general symmetric matrices and a generic sample. Its local corrections only need two ranks at each matrix. The draft obtains **5,289** at size six and dimension seventeen. [Sturmfels, Timme and Zwiernik, Table 1](https://arxiv.org/pdf/1909.00566#page=9) report 5,341. The [Newton certificate](../invariants/score-certificate.pdf) proves the lower bound 5,289 independently. The equality and discrepancy remain research claims for review.
@@ -66,6 +66,8 @@ For a simple central singularity, the [table of sharp label cutoffs](statistics/
 | [Sharpness for all three types, pp. 267–272](statistics/indices.pdf#page=267) | The Morse indices require four labels, even with all integral triples, identical heights and arbitrary rational row probes on every stationary order. [Exact conjugate series](../invariants/lab/check_exceptional_triples.py) through order 47 at $E_6$. |
 | [The simple real inverse, pp. 273–279](statistics/indices.pdf#page=273) | Exact cutoffs for all real simple singularities and descent to the original parameter. The hidden-form obstruction in every $D_n$ rank from five onward survives a preassigned countable coefficient field. [Rational checks](../invariants/lab/check_simple.py). |
 | [The quartic inverse, pp. 280–296](statistics/indices.pdf#page=280) | A continuous modulus in two residual variables. Four labels are necessary and sufficient for the indices and right class throughout $X_9$. [Symbolic checks](../invariants/lab/check_quartic_inverse.py) cover the two-position charts, residual coefficients and lower example. |
+| [The ternary cubic inverse, pp. 297–317](statistics/indices.pdf#page=297) | At $P_8$ the exact cutoff is five for indices and analytic right equivalence, allowing arbitrary contact orders and a hidden real form. An exterior label gives measurements in the kernel plane at $D_4,D_5,E_6$. [Complementary tests](statistics/indices.pdf#page=315) recover the last Hessian sign. |
+| [A nested obstruction, pp. 318–322](statistics/indices.pdf#page=318) | Two arcs with identical height germs and integral orders on every four-set, with an $E_6$ and an $A_2$ cluster at first separation. All separate stationary scalar tables agree. [Exact lifting and tests](../invariants/lab/check_cubic_inverse.py) with optional CSV output. |
 
 The following small cases use the base parameter for valuations. The two middle columns refer to different measurements. The first uses the original order and the second lowers each column order by half its Hessian determinant order.
 

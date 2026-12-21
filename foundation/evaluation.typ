@@ -3534,4 +3534,4 @@ Begin with the integral action, then choose an observation. Direct determinant c
 
 #band[*Two ways to continue.* For the real inverse problem follow pages 30–53, then pages 145–151 and 174–188. For deformation invariants follow pages 18–26, then pages 54–93. The statistical examples are applications of these constructions.]
 
-The companion *Critical points of linear covariance models* starts with an explicit model. Its realization theorem transfers the local theory to positive samples. Its final parts allow arbitrarily many distinct separation orders in the simple and plane quartic families.
+The companion *Critical points of linear covariance models* starts with an explicit model. Its realization theorem transfers the local theory to positive samples. Its final parts allow arbitrarily many distinct separation orders in the simple, plane quartic and ternary cubic families.
