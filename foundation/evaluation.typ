@@ -22,7 +22,7 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
 #band[*The distinction.* The tensor determines the order up to relabelling. Its table of readings on labelled subsets at one interior placement determines precisely the colengths of the projected orders. These two answers differ already on three sheets. If we may append a specified row of function values, equality of one scalar before and after tests whether that function belongs to the order.]
 
 == The route through the paper
-#table(columns: (13%, 29%, 58%), stroke: none, inset: 3.0pt,
+#table(columns: (13%, 29%, 58%), stroke: none, inset: 2.6pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2–9]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
  [#link(<scale>)[10–17]], [Scale variation], [Second variation and statistical examples.],
@@ -43,7 +43,8 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
  [#link(<socle>)[94–98]], [The height class], [A real modulus in two infinite plane series.],
  [#link(<realforms>)[99–109]], [Real right classes], [A sharp sign bound for the central germ.],
  [#link(<plane>)[110–123]], [Plane contact classes], [Recovery in general directions and an exceptional family.],
- [#link(<contact>)[124–133]], [Principal ideals], [Contact uniqueness and three full readings.])
+ [#link(<contact>)[124–133]], [Principal ideals], [Contact uniqueness and three full readings.],
+ [#link(<reciprocal>)[134–144]], [Reciprocal directions], [All stationary orders of a weighted $D_n$ family.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
@@ -2476,3 +2477,218 @@ For the 49-sheet case with $h=[f]$,
  [1], [337], [336], [335],
  [2], [338], [336], [336])
 The program #raw("check_plane.py") checks the formulas through $m=8$ at both slopes, including an independent upper bound on the possible marks by direct jet reduction with $t$ of weight $n-1$. Agreement with the constructive lower bound gives the exact ranks.
+
+#pagebreak()
+#part[XII   /   Reciprocal directions and all stationary jets][RECIPROCAL DIRECTIONS   /   134]
+= A full Smith list in every jet order <reciprocal>
+Let $n=r+2>=4$. Take distinct nonzero real numbers $u_i$ satisfying $sum_i 1/u_i=0$, and set
+$ H(X)=product_i (1-X/u_i), quad H_0=1, quad H_1=0. $
+Subscripts on polynomials denote coefficients. Evaluate on the $n$ sheets
+$ (x_i,y_i)=(t^2 u_i,t^r/u_i). $
+Write $P_s$ for the order with all state derivatives of orders one through $s$ zero, as on page 41. In particular $P_0=A$ is the ordinary order.
+
+#band[*Stationary interpolation theorem.* Suppose $n>=6$. The ordinary Smith list consists of $0,2,4,...,2r$ and one extra $r$. For $s>=1$ put
+$ e_s=bold(1)_(((H^s)_(2s-1)=0)). $
+The Smith list of $P_s$ consists of one zero and $2r s$ added to each member of the multiset
+$ 4-2e_s, quad 6,8,...,2r, quad r, quad r+2. $
+Sort after adjoining both extra entries. In particular $e_1=1$.]
+
+The list is for the full order. Its truncations give all projected lists for general choices in the sense of page 144. The formula itself holds even for exceptional real configurations. Pages 140–142 treat the smaller ranks.
+
+== Why a critical algebra occurs
+Give $x,y,t$ weights $2,r,1$. Take $Q'(X)=(H(X)-1)/X^2$ and $Q(0)=0$. The weighted homogenization of
+$ F(X,Y)=X Y^2-2Y+Q(X) $
+has degree $2r+2$. Its critical points on the disk are precisely the displayed sheets. At $t=1$ use $X Y=1$ and then $H(X)=0$. At zero the critical algebra has equations $x y=y^2+H_n x^r=0$ and basis $1,x,...,x^r,y$. This is a finite flat complete intersection of rank $n$, by lifting the basis and using the distinct generic points. The central potential is of type $D_n$.
+
+#pagebreak()
+#tag[WEIGHTED INTERPOLATION   /   135]
+= From functions to a sequence of spaces
+At the fixed points $(u_i,1/u_i)$ let $W_s (d)$ be the space of value vectors of polynomials of weighted degree at most $d$ whose derivatives of orders one through $s$ vanish at every point. The weights are $2,r$.
+
+#band[For any set $S$ of labels, the number of Smith exponents at most $d$ on the projection of $P_s$ to $S$ equals
+$ dim "pr"_S W_s (d). $]
+
+Indeed a power series in $x,y,t$ has pieces $t^d L_d (x/t^2,y/t^r)$ for arbitrary polynomials $L_d$ of weighted degree at most $d$. Differentiating a fixed number of times in each state variable lowers each exponent by the same weight. Vanishing on all the sheets therefore imposes the derivative conditions separately at each $d$. Any finite sequence of qualifying polynomials can be used. Computing the image modulo $t^(d+1)$ and taking first differences proves the assertion.
+
+For $s=0$ the exponents of $X$ on restriction to $Y=1/X$ run consecutively from $-floor(d/r)$ to $floor(d/2)$. Consecutive Laurent powers have the usual Vandermonde ranks on any subset. This proves the ordinary formula in every rank, including truncation to subsets. In particular $delta(A)=n r$.
+
+== The derivative conditions in two coordinates
+Put $z=X Y-1$. On $X!=0$ substitute $Y=(1+z)/X$ to obtain a Laurent polynomial
+$ sum_(j>=0) q_j (X) z^j. $
+The coordinates $X,z$ are regular at every point in question. The complete conditions for membership in $W_s (d)$ on these coefficients are
+$ H^s ∣ X q'_0, quad
+ H^(s+1-j) ∣ q_j quad (1<=j<=s), $
+with divisibility in the Laurent ring. The values are $q_0 (u_i)$. Among the solutions their common kernel consists of $q_0$ divisible by $H^(s+1)$, since vanishing of the value adds one order at each point. We must still decide which coefficients can be obtained with the given weight bound.
+
+#pagebreak()
+#tag[THE LAURENT COEFFICIENTS   /   136]
+= Which coefficients are free?
+Write $L=floor(d/r)$, $U=floor(d/2)$. We use $s>=1$ and $2r s<=d<=2r(s+1)$. For $0<=j<=s$ set
+$ E_j=d-n j, quad U_j=floor(E_j/2), quad L_j=floor(E_j/r). $
+Here $E_j>=0$. When choosing $q_j$ after the preceding coefficients, its exponents lie in $[-L,U_j]$. Those in $[-L_j,U_j]$ are free.
+
+#band[For each fixed exponent $p$ of $X$, put $a=max(0,-p)$. The polynomial in $z$ at that exponent is $(1+z)^a$ times an arbitrary polynomial of degree at most
+$ floor((d-2p)/n)-a. $]
+
+In fact the monomials there are $X^(p+b)Y^b$ for $b>=a$ with $2p+n b<=d$. Their images give the consecutive powers of $1+z$. For every allowed $j$ in the displayed bound on the degree, the new coefficient at $z^j$ can be set freely. At larger $j$ it is forced by the earlier ones. For nonnegative $p$ beyond $U_j$ it vanishes. This proves the claim and gives an explicit rule for the forced coefficients. At a forced $j$, the coefficient of $z^j$ after dividing by $(1+z)^a$ must be zero. The equations are triangular with diagonal one, so the same calculation realizes every permissible initial segment by an actual polynomial.
+
+If $E_j>=2r(s-j+1)$, $j>=1$, the free interval has at least $n(s-j+1)$ consecutive exponents. These span the quotient by $H^(s-j+1)$ since $H(0)=1$. We can then satisfy that divisibility condition with no obstruction.
+
+== Integrating the derivative
+If the allowed range for $q_0$ is $[-a,U]$ then
+$ X q'_0=X^(-a) H^s V, quad
+ deg V<=a+U-n s, quad (H^s V)_a=0. $
+The coefficient condition removes the constant term of the derivative. Once imposed, the primitive has one free constant. Two consecutive coefficients of $H^s$ inside its degree range cannot both vanish. Otherwise a derivative has a multiple zero at zero. By Rolle's theorem each multiple zero of a derivative of a real-rooted polynomial is inherited from the polynomial, whereas $H(0)=1$.
+
+#pagebreak()
+#tag[THE FIRST POSSIBLE JUMP   /   137]
+= The low weights
+Assume $r>=4$. Write $d=2r s+h$, $0<=h<r$ and $b=floor(h/2)$. Here $L=2s$, $U=r s+b$. The whole range $[-L,U_1]$ has length less than $n s$. Thus $q_1$ divisible by $H^s$ must be zero. At $p=-2s$ the list on page 136 has only the power $(1+z)^(2s)$, so that coefficient of $q_0$ vanishes.
+
+Now use $a=2s-1$ in the derivative formula. The degree of $V$ is at most $b-1$. For $h=0,1$ only constants occur, also accounting for all lower weights. For $h>=2$ a zero $q_1$ can be realized throughout the shortened range since $L_1>=2s-1$. When $h>=4$, all $j>=2$ are free enough to enforce the divisibilities, because
+$ E_j-2r(s-j+1)=(j-2)r+h-2j>=0. $
+The coefficient condition on $V$ then has rank one by page 136.
+
+#band[For $h=2,3$ there is an extra dimension precisely when $(H^s)_(2s-1)=0$.]
+
+Necessity follows because $V$ is constant. For sufficiency only $j=2$ can remain to check, and then only if $s>=2$. After $q_1=0$, the first two possible coefficients of $q_2$ are at $-a,1-a$. Both are forced. At either exponent $p$ the allowed polynomial is $(1+z)^(-p)$ times a linear polynomial, so the forced coefficient is
+$ -binom(1-p,2) (q_0)_p. $
+At $1-a$ this is zero since $1-a!=0$ and $H_1=0$. At $-a$ call the coefficient $C$. We may take $q_2=C X^(-a) H^(s-1)$, with precisely these first two coefficients. The upper exponent is $U_2$ and every other needed coefficient is free. All $j>=3$ satisfy the displayed inequality.
+
+In this range evaluation on the directions is injective on the allowed $q_0$, since its exponent span is shorter than the degree of $H^(s+1)$.
+
+#pagebreak()
+#tag[THE LAST TWO RANGES   /   138]
+= Completing the Smith list
+For $r<=h<2r$ we have $L=2s+1$, $U=r s+b$ with $b=floor(h/2)$. All conditions from $q_2$ onward are solvable by page 137. First let $h=r$ or $r+1$. Then $U_1=r s-1$ and $L_1=2s-1$. Consequently $q_1$ has to be a scalar multiple of $X^(-L)H^s$.
+
+The two forced coefficients at $-L,1-L$ are $L(q_0)_(-L)$ and $(L-1)(q_0)_(1-L)$. The second must vanish since $H_1=0$. Equivalently $V_1=0$ in the formula on page 136 with $a=L$. The first coefficient simply sets the scalar. We have $deg V<=b+1$. The condition $(H^s V)_L=0$ remains independent after $V_1=0$, since $V_2,V_3$ test consecutive coefficients, with $b>=2$.
+
+For $r+2<=h<=2r$ even the first derivative condition in $z$ has enough free coefficients. At $h=2r$ the lower exponent changes again. The exponent span of $q_0$ reaches $n(s+1)$ for the first time, giving one dimension in the evaluation kernel. Thus $W_s$ is then the whole space.
+
+#band[Combining all the ranges gives
+$ dim W_s (2r s+h)=cases(
+1 & quad 0<=h<=1,
+1+e_s & quad 2<=h<=3,
+b & quad 4<=h<r,
+1+b & quad r<=h<=r+1,
+2+b & quad r+2<=h<=2r.
+) $]
+The jumps give the list on page 134. In particular the last jump always occurs at $2r(s+1)$. Summing the exponents and using the plane formula on page 88 gives a cohomological interpretation of the exception.
+$ delta(P_s)=2r s(n-1)+r(r+3)-2e_s, $
+$ ℓ H^1 (C_s)=(2s-1)r+2e_s. $
+All these conclusions use the initial real-root condition on $H$. The next page explains what the exceptional coefficient measures.
+
+#pagebreak()
+#tag[WHAT THE EXCEPTION MEASURES   /   139]
+= A reflection test from stationary orders
+Continue with $n>=6$. A coefficient condition in the coordinates of page 134 can be measured on the lattice itself. Choose one label $i$. Subtract that value from every other value in $P_s$ and delete label $i$. Denote the resulting lattice by $B_s$. Set
+$ L_s=t^(-2r s-2) B_s. $
+By page 138 this is integral. Its reduction has dimension $e_s$.
+
+#band[At one prescribed positive scale and interior placement, measure the full evaluation action of $L_s+t O^(n-1)$. A strict increase over the known reading of $t O^(n-1)$ detects $e_s=1$, by Theorem C.]
+
+This requires the indicated extra lattice. It also has a classical implementation by taking the rank modulo $t$. Knowing the full list of $P_s$ is sufficient as well.
+
+== Detecting a symmetry
+The directions are preserved by simultaneous negation of both coordinates exactly when $H$ is even. This is equivalent to
+$ e_s=1 quad "for" quad 1<=s<=floor((n+1)/2). $
+Indeed, if all lower odd coefficients of $H$ vanish, $(H^s)_(2s-1)=s H_(2s-1)$. Start with $H_1=0$ and proceed by induction. Conversely an even polynomial passes every test. For odd $n$ some test must fail.
+
+One isolated jump need not indicate a symmetry. Take
+$ H=1-5X^2+X^3/1000+4X^4+X^5/100-X^6/10000. $
+It has six distinct real roots by Sturm's test. Here $(H^2)_3!=0$ while $(H^3)_5=0$. The third jet order sees the exceptional coefficient and the second does not.
+
+For fixed $s>=2$ the exception is a proper condition. The polynomial $(H^s)_(2s-1)$ contains the term $s(s-1)H_2^(s-2)H_3$. The real polynomials in question contain open sets in the coefficient space with $H_0=1,H_1=0$, since simple real roots persist. Page 144 treats the simultaneous conditions and the ranks of projections.
+
+#pagebreak()
+#tag[FIVE DIRECTIONS   /   140]
+= An additional condition in rank five
+Let $n=5$, $r=3$, $s>=1$. Use the coordinates and polynomials of pages 134–136, and write $T=H^s$. Set
+$ c_2=bold(1)_(s=1 " or " (H_3=T_(2s-1)=0)), quad
+ c_3=2-"rank" mat(T_(2s+1),T_(2s-1);H_3,0). $
+
+#band[The full list has a zero and the four entries obtained by adding $6s$ to
+$ 2 quad (c_2 " times"), quad 3 quad (c_3-c_2 " times"), quad
+ 4 quad (2-c_3 " times"), quad 5,6. $]
+
+Write $d=6s+h$. At $h=0,1$ only constants occur, by the same low exponent argument as on page 137. At $h=4$ the argument of page 138 at $r+1$ gives dimension three. At $h=5,6$ it gives dimensions four and five. We check the two weights between these ranges.
+
+== The weight with $h=3$
+Put $a=2s+1$. As on page 138,
+$ X q'_0=X^(-a) T (V_0+V_2 X^2), quad q_1=a c X^(-a) T, $
+where $c=(q_0)_(-a)$ and $V_0=-a c$. The first row of the matrix is the integration condition. For $s=1$ it already imposes the second row. For $s>=2$ only $q_2$ can give a further obstruction, by the inequality on page 137.
+
+For this calculation use brackets $q[j]$ for the coefficient at $-a+j$. A possible $q_2$ must have the form $X^(-a) H^(s-1) R$ with $deg R<=2$. Its first four coefficients are forced by page 136. At these exponents the allowed polynomial in $z$ after removal of $(1+z)^(a-j)$ has degree at most one. Consequently for $M=a-j$ the forced coefficient is
+$ q_2 [j]=M q_1 [j]-binom(M+1,2) q_0 [j]. $
+We match the first three by choosing $R$. In particular $R_0=binom(a,2)c$, $R_1=0$. The fourth is tested on the next page.
+
+#pagebreak()
+#tag[FIVE DIRECTIONS   /   141]
+= The last forced coefficients
+For $h=3$, $s>=2$, the first two formulas on page 140 give
+$ q_0 [3]=a s H_3 c/(a-3), quad q_1 [3]=a s H_3 c. $
+At $j=3$ subtract the available coefficient $R_0(s-1)H_3$ from the forced coefficient. The difference is $-a s H_3 c/2$. Its vanishing gives the second row of the matrix. The remaining coefficients are free, and evaluation of $q_0$ is injective in this weight range. Thus the dimension is $1+c_3$.
+
+== The weight with $h=2$
+Now take $a=2s-1$ and index the brackets from $-a$ again. As on page 137 we need
+$ X q'_0=-a c X^(-a) T, quad q_1=0, quad c=(q_0)_(-a). $
+A nonconstant solution requires $T_a=0$. For $s>=2$ we must use
+$ q_2=B c X^(-a) H^(s-1), quad B=-binom(a+1,2). $
+For $s=1,2$ this finishes the check. In the second case $T_a=2H_3$.
+
+For $s>=3$ only $q_3$ remains to check, since $E_j>=6(s-j+1)$ for $j>=4$. It must have the form $X^(-a) H^(s-2) R$ with $deg R<=2$. Again its first four coefficients are forced. The allowed degree after removal of $(1+z)^(a-j)$ is at most two there. Since $q_1=0$, with $M=a-j$ the forced coefficient is
+$ q_3 [j]=M q_2 [j]+binom(M+2,3) q_0 [j]. $
+Match the first three coefficients. Then $R_0=C c$ where $C=-a(a+1)(a-1)/3$ and $R_1=0$. The fourth discrepancy divided formally by $c H_3$ is
+$ (a-3)B(s-1)+binom(a-1,3) frac(a s,a-3)-C(s-2)
+ =a s(s-1)/3. $
+Thus a nonconstant solution needs exactly $T_a=H_3=0$. This gives the dimension $1+c_2$ and proves the rank-five list. #h(1fr) □
+
+#pagebreak()
+#tag[FOUR DIRECTIONS   /   142]
+= When all higher orders coincide
+Let $n=4$. For clarity first use the disk parameter $w=t^2$. All exponents on this page are in $w$ units. The four points $(u_i,1/u_i)$ are scaled by $w$. They are a parallelogram exactly when $H_3=0$. Indeed an even polynomial pairs them by negation. Conversely any parallelogram on this hyperbola has center zero. Substitution of its two independent half-diagonals into $X Y=1$ forces the polar form of each with the center to vanish.
+
+#band[Outside the parallelogram case the first stationary order and every higher one are
+$ P_1=O bold(1)+w^3 O h+w^4 O^4, quad
+ P_s=O bold(1)+w^(2s+2) O^4 quad (s>=2), $
+where $h$ lists the four values of $F$ on page 134.]
+
+Write $A=F_X$, $B=F_Y$. The ideal of the points is $(A,B)$. For a stationary polynomial through order $s$, both derivatives belong to $(A,B)^s$ by comaximality at the four points. In degree at most $2s$ every element of that power is a homogeneous polynomial of degree $s$ in $A,B$. Indeed $1,X,Y,X^2$ are a free basis over $RR[A,B]$ compatible with degree. Reduce by $X Y$ and $Y^2+H_4 X^2$ at the top degree. The resulting spanning graded dimensions equal those of the polynomial ring by $(1+z)^2/(1-z^2)^2=1/(1-z)^2$.
+
+In degree at most $2s+1$ write the two derivatives as $U(A,B),V(A,B)$. Equality of mixed derivatives gives $U_B=V_A=0$, $U_A=V_B$, since the three Hessian entries $2H_4 X+H_3,2Y,2X$ are independent over $RR[A,B]$. Only at $s=1$ can a nonzero multiple of the gradient remain. The upper bound of page 43 gives all values at $2s+2$ since the Hessian orders are both one. This proves the formulas. The passage between parameters is legitimate since the extension given by $w=t^2$ is flat and the jet condition is a kernel of maps on the finite Taylor image.
+
+An affine change on the directions induces a linear change in the states and a translation by a multiple of $w$. Hence the formulas also apply after this change. In particular jets of order two and higher give the same labelled suborders for every nonparallelogram considered here.
+
+For a parallelogram use an affine change on the directions and page 88 with $p=q=2$. The Smith list is $0,2s+1,2s+1,2s+2$. For the original parameter $t$ double each exponent in both cases.
+
+#pagebreak()
+#tag[RECOVERING THE POLE   /   143]
+= How many labels locate the origin?
+Assume $n>=5$. Given the integral evaluation action with labels, recover its order by Theorem A with labels retained. The coefficients at $t^2$ of rows vanishing to order two form the span of $bold(1)$ and $u=(u_i)$. Thus the positions are determined up to an affine change. At $t^r$, put $p=floor(r/2)$. The corresponding coefficient space is
+$ "span"(bold(1),u,...,u^p,1/u). $
+
+#band[The labelled order on all subsets through size $p+3$ recovers the $u_i$ up to simultaneous multiplication by one nonzero number. Size $p+2$ does not in general suffice.]
+
+Indeed use all triples first to recover the affine chart. Fix two labels at zero and one. On each triple containing those labels the affine space of rows determines the third coordinate uniquely. In this chart let the recovered coordinates be $v_i$, with the missing pole at $c$. On any $p+3$ labels the layer at $r$ contains $1/(v-c)$. If $1/(v-b)$ is also there, clearing both denominators gives a polynomial of degree at most $p+2$ vanishing on the entire subset. It must vanish identically and the two poles coincide.
+
+For sharpness, fix any distinct real $v_i$. In each successive gap there is one $c$ with $sum_i 1/(v_i-c)=0$, by strict increase and the endpoint limits. Each choice gives $u=v-c$ as on page 134. Below weight $r$ the coefficient spaces are ordinary polynomial evaluations, which ignore the translation. At weight $r$ every projection through size $p+2$ is already full. The projected orders agree since each weighted piece lifts independently as on page 135.
+
+== Less information from a positive test
+On three labels $i,j,k$ the row $t^2(e_i+z e_j)$ belongs to the projected order for some $z>0$ exactly when $u_i,u_j$ are on the same side of $u_k$. The required number is $(u_j-u_k)/(u_i-u_k)$. Theorem C implements this test as on page 28. Thus the binary answers recover betweenness, hence the linear order up to reversal, without the magnitudes.
+
+#pagebreak()
+#tag[PROJECTED STATIONARY RANKS   /   144]
+= When only the subset size matters
+Keep the labels and $n$ fixed. Use coordinates $v_i=1/u_i$ on the hyperplane $sum v_i=0$, removing coincidences and zero coordinates. In each nonempty real open chart the following conclusion holds outside a countable union of proper algebraic subsets.
+
+#band[For every $s>=0$ and every subset $S$, the projected Smith list of $P_s$ is the prefix of length $abs(S)$ of the generic full list. At the midpoint placement and a fixed positive scale with $q=exp(-2 "scale")$, its squared reading for $a=abs(S)>0$ is
+$ a sum_(j=1)^a q^(alpha_j), $
+where $alpha_j$ are the successive full exponents.]
+
+*Proof.* For fixed $s,d$ project the space on page 135. Its rank is the rank of the matrix of all derivative rows together with the selected value rows, less the rank of the derivative rows. The entries are rational in the $v_i$. Each matrix has maximal rank on a nonempty Zariski open set. The hyperplane is irreducible and the set of positions is invariant under every permutation, so the generic projected dimension depends only on the subset size. A subspace of dimension $l$ has some independent projection to $l$ coordinates. Thus all projected dimensions are $min(l,a)$ simultaneously on the common open set. Apply page 135, take the countable intersection and use the symmetric formula on page 9. #h(1fr) □
+
+In the generic full list on page 134 only $e_1$ is one. In rank five $c_2=c_3=1$ at $s=1$, and both vanish thereafter, by the coefficient test on page 139. In rank four use the first case on page 142. The conclusion about all subsets requires genericity even when the full list can be written down without it.
+
+== Checks
+The script #raw("foundation/check_reciprocal.py") verifies 70 full Smith lists by direct jet interpolation in $QQ[X] slash (H)$, including exceptional coefficients and the two smaller ranks. It checks 6037 maximal minors on rational examples with $4<=n<=10$, through jet order three. The proof for all orders uses the Laurent equations and density. In particular algebraic independence of $v_1,...,v_(n-1)$ over $QQ$ suffices, since the minors use only rational coefficients after substituting $v_n=-sum_(i<n) v_i$.

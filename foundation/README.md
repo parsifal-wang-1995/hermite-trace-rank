@@ -52,6 +52,7 @@ The construction starts with [multiplication on the normalization](#1-why-an-act
 | [The slope test, pp. 119–123](evaluation.pdf#page=119) | The integral evaluation action along one gradient line in this family | The central contact class for general slopes, and an unbounded family with identical action at slope one. [Exact calculations](check_plane.py). |
 | [Principal ideals, pp. 124–127](evaluation.pdf#page=124) | The attainable centered marks at an unmarked complex order | A uniqueness test and a finite procedure for counting contact classes when there are finitely many. |
 | [Three full readings, pp. 128–133](evaluation.pdf#page=133) | The stationary order and the inverse image of a principal ideal with constants | The exact dimensions of right and contact ambiguity in the plane example, at one positive scale. |
+| [Reciprocal directions, pp. 134–144](evaluation.pdf#page=134) | Real critical points scaling with weights $2,n-2$ in the $D_n$ series | The Smith lists of every stationary order, the exceptional coefficient, and a sharp subset size for finding the pole. [Exact tests](check_reciprocal.py). |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 
@@ -200,3 +201,11 @@ The [trace implementation](../invariants/lab/four_readings.py) lifts multiplicat
 For jet order $m$ on a complete intersection, the [truncated de Rham complex](evaluation.pdf#page=87) computes the correction to $(2m+1)\delta(A)$ in the colength of $P_m$. In two state variables the correction is the length of the first cohomology. It is positive for a minimal two-variable presentation and $m\ge1$.
 
 For a particular stationary value vector, the [contact estimate](evaluation.pdf#page=90) bounds the remaining discriminant factor on every subset. A real triple has an extra restriction from adding the three signed differences. The [exact examples](../invariants/lab/jet_contacts.py) attain both the real and complex constants through order three. Optimality for larger orders is not established.
+
+The [reciprocal family](evaluation.pdf#page=134) has sheets $(t^2u_i,t^{n-2}/u_i)$ where $\sum_i1/u_i=0$. For $n\ge6$ write $H(X)=\prod_i(1-X/u_i)$ and $r=n-2$. In stationary order $s\ge1$ the correction to $(2s+1)\delta(A)$ is
+
+$$
+(2s-1)r+2\mathbf 1_{\{[X^{2s-1}]H^s=0\}}.
+$$
+
+One additional full reading on a [lattice of differences](evaluation.pdf#page=139) detects the exceptional coefficient. The first few such tests characterize reflection symmetry. For general directions the scalar tables only see the size of the labelled subset at every stationary order. The [integral action on triples](evaluation.pdf#page=143) already recovers the directions up to an affine transformation for $n\ge5$. Locating the pole requires larger subsets.

@@ -218,3 +218,9 @@ In the [plane family](foundation/evaluation.pdf#page=128), the full right and co
 The [open jet problem](applications/statistics/indices.pdf#page=184) now has the sharp answer $N_k(6)=\binom{k+6}{6}$ in every dimension. The proof uses classical moments and interpolation. The correction to the uniform baseline first needs triple supports in this degree. Exchange symmetry makes a nine-dimensional derivative singular. Independent variation of the axis moments allows a small perturbation preserving positivity and restoring that derivative.
 
 The [check](invariants/lab/sextic_design.py) verifies a uniform polynomial positivity certificate, cancellations and local determinants. It independently reconstructs the rational weights in dimensions two to six, including all 924 equations in the last example. The minimum refers to a full neighborhood of zero in prescribed jet coordinates. Realizing individual germs up to analytic equivalence is a different size question.
+
+### Stationary interpolation on a hyperbola
+
+The [full list](foundation/evaluation.pdf#page=134) is explicit for the weighted $D_n$ family on real directions $(u_i,1/u_i)$ satisfying $\sum_i1/u_i=0$. The Laurent substitution $z=XY-1$ turns the jet constraints into divisibility and a single coefficient condition in ranks at least six. Two small ranks have separate formulas. The [reflection test](foundation/evaluation.pdf#page=139) uses one additional full reading per order, or a classical rank modulo the parameter.
+
+The [independent check](foundation/check_reciprocal.py) gives 70 full lists and 6,037 maximal minors by direct differentiation. At general positions all projected lists depend only on the subset size, at every stationary order. The integral orders are different. [Three labels](foundation/evaluation.pdf#page=143) determine the affine configuration when $n\ge5$, while locating the pole requires exactly $\lfloor(n-2)/2\rfloor+3$.
