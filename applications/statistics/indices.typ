@@ -27,7 +27,7 @@ Four is sharp for the labelled indices with these marking conventions. Without a
 For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9. Both tests detect rectangles in a sign cube. For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch.
 
 == From the evaluation action to statistical questions
-#table(columns: (16%, 84%), stroke: none, inset: 2.95pt,
+#table(columns: (16%, 84%), stroke: none, inset: 2.6pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<readings>)[2–16]], [Recovering real indices by projected colengths and the Hessian.],
  [#link(<realization>)[17–27]], [Realization within fixed bounds, with unfoldings and a scale square.],
@@ -48,7 +48,8 @@ For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale 
  [#link(<dinverse>)[192–202]], [All real $D_n$ height inverses at one center. A sharp triple test.],
  [#link(<darcs>)[203–210]], [Unequal rates. Contacts, descent and the opposite real side.],
  [#link(<fourtest>)[211–218]], [A sharp fourth-label test for the full real inverse.],
- [#link(<einverse>)[219–229]], [The exceptional real inverses. Certified four-label comparisons.])
+ [#link(<einverse>)[219–229]], [The exceptional real inverses. Certified four-label comparisons.],
+ [#link(<esix>)[230–232]], [Four labels for arbitrary real height germs at $E_6$.])
 
 The common input is the evaluation action in *Evaluation actions on finite fibers*. For the fixed pencil the last inverse recovers its full restriction table from real height gaps at the maximal real count, with a mean position in one parity.
 
@@ -4141,7 +4142,7 @@ Require $abs(h_j (0)-H_j)<=epsilon$ for all labels, with $epsilon=2^(-14),2^(-19
 
 #band[In these boxes all classes occur without ramification. After the signed projections on triples are known, at most *one* additional four-label bit recovers the index list. For the complete right class the respective sharp costs are *one, one and two* bits.]
 
-In all three cases triples can leave the number of local minima ambiguous. We give exact examples and a decoder. The four-label assertion uses the displayed boxes. The first table and the conductor test on page 227 apply to arbitrary distinct height germs.
+In all three cases triples can leave the number of local minima ambiguous. We give exact examples and a decoder. For arbitrary distinct germs the first table and page 227 apply. At $E_6$ four labels always recover the indices by page 230.
 
 For $E_6^-$ replace the height list by its negative in reverse order, solve for $E_6^+$, then reverse the indices and replace $i$ by $2-i$. The function change is $F(X,Y) mapsto -F(-X,Y)$. Each central type and sign uses one sample fixed before varying the heights.
 
@@ -4346,3 +4347,75 @@ A monomial of weight $d$ contributes a row factor $t^d$, and each derivative col
 
 == Statistical realization
 Use the fixed centers and spanning tests on pages 82–88 and the analytic argument on page 197. One choice of sign and type uses a single central sample in a rational model of size $n$. Absolute heights use the common rescaling of the sample, equal to one at the center. In particular $C(t)$ can have any prescribed variation with the actual central value at zero. All index counts include the additional positive scale direction, which does not alter the indices.
+
+#pagebreak()
+#tag[230   /   ARBITRARY RATES IN RANK SIX]
+= Four labels always suffice at $E_6$ <esix>
+Assume a central $E_6^+$ point with six simple real sheets on the specified side of an analytic disk, split if necessary. Retain the order of their heights, breaking ties in any order. No size or separation hypothesis on the gaps is needed.
+
+#band[*Sharp recovery theorem.* The ordinary scalar table through size four and at most six positive binary tests on four labels recover all the labelled Morse indices. Even the entire signed projections through three labels need not determine the number of minima. The rule for $E_6^-$ is on page 219.]
+
+In fact the graph on page~158 of the foundation paper is *complete* at size four. Its edge test works over either the real or the complex disk. We prove this first, with the decoder on page 232. We use the ordinary order and the gradient equations. A general complete intersection with the same special algebra can fail the edge test.
+
+== Triple quotients
+In the coordinates of page 220 write
+$ A(Y)=a Y^2+b Y+c, quad P'(Y)=sigma Y^3+d Y+e $
+with $sigma=plus.minus 1$, all five parameters zero at the center. The special algebra is $R=k[X,Y] slash (X^2,Y^3)$ over the residue field $k$. A triple $T$ has a projected special algebra $R slash I_T$ of length three, as on page~159 of the foundation paper.
+
+If its embedding dimension is two, then $I_T$ is the square of the maximal ideal of $R$. Otherwise it is curvilinear, isomorphic to $k[z] slash (z^3)$. Since $X^2=0$, the image of $X$ is in the square of the maximal ideal, so $Y$ generates this quotient. Hence $1,Y,Y^2$ are an integral basis on that triple by reduction. In particular
+$ X=B_0+B_1Y+B_2Y^2, quad B_0,B_1 in t O, quad B_2 in O $
+there. The $Y$ positions are pairwise distinct on the generic fiber. Every slope of $X$ in $Y$ on the triple is in $t O$ and the second divided difference belongs to $O$.
+
+Thus $gamma_J=0$ for two labels $i,j$ and a disjoint pair $J$ requires at least one of $J i,J j$ to be curvilinear. Indeed the two kernels must differ by the special algebra test.
+
+== Why a gradient hypothesis matters
+Take $u_i=plus.minus 1,plus.minus 2,plus.minus 3$, $Y_i=t u_i$, $X_i=t^2 u_i^3$. The monomials $1,Y,Y^2,X,X Y,X Y^2$ are an integral basis. Indeed $Y^3=t X$ and $X^2=14t X Y-49t^2 Y^2+36t^4$ by the polynomial of the six nodes. The two relations give the same special algebra. By Vandermonde minors every projected list is a prefix of $0,1,2,2,3,4$. Thus $gamma_J=0$ for *every* two-element $J$ and outside pair.
+
+#pagebreak()
+#tag[231   /   A DIVIDED DIFFERENCE OBSTRUCTION]
+= Two triples with a common edge
+Write $s_(i j),r_(i j k),q_(i j k l)$ for divided differences of $X$ as a function of $Y$ of orders one, two and three. Only form them on distinct generic $Y$ positions.
+
+#band[If triples $123$ and $234$ are curvilinear then the remaining pair $14$ either has equal $Y$ positions or its slope $s_14$ has *strictly negative* valuation. In particular the pair lies in no curvilinear triple.]
+
+Suppose the $Y$ positions of 1 and 4 differ, so all four are distinct. Put $q=q_1234$. The critical equations are
+$ X^2+A(Y)=0, quad (2a Y+b)X+P'(Y)=0. $
+The first difference on 14 and the third difference on 1234 of the first equation yield
+$ (X_1+X_4)s_14= -a(Y_1+Y_4)-b, $
+$ (X_1+X_4)q+s_12 r_234+r_123 s_34=0. $
+Take the third difference of the second equation in both orders, starting at 1 and at 4. The product rule gives
+$ (2a Y_1+b)q+2a r_234=-sigma, $
+$ (2a Y_4+b)q+2a r_123=-sigma. $
+Average and eliminate using the two preceding formulas. This gives
+$ -sigma=a(r_123+r_234)+s_14 (s_12 r_234+r_123 s_34). $
+By page 230 both second differences are integral and $a,s_12,s_34$ vanish at zero. This proves the assertion. #h(1fr) □
+
+== Every pair has a complementary test
+Suppose a pair $i,j$ has no edge in the graph. For each of the six pairs $J$ on the remaining four vertices one has $gamma_J=0$, since the complementary difference is equal to it. Color $J$ by a choice of $i$ or $j$ making the corresponding triple curvilinear.
+
+At any vertex two of its three incident edges have the same color. Together with that color they give two curvilinear triples sharing two labels. The two other endpoints themselves form a colored edge. This contradicts the assertion just proved. Hence every pair is an edge, as claimed.
+
+#pagebreak()
+#tag[232   /   THREE PARITY COMPARISONS]
+= A decoder independent of the collision
+Label the sheets 1 through 6 by increasing height. To compare any two labels $i,j$, split the remaining four as two pairs $J,K$. Try the three partitions in any fixed order, stopping at the first with
+$ gamma_J=delta(J i j)+delta(J)-delta(J i)-delta(J j)>0. $
+This succeeds by page 231 and uses only the ordinary scalar table through four labels.
+
+For $T=J,K$ use the positive binary test on page 211 with $S=T i j$, and let $b_T=1$ for yes and $-1$ for no. The complementary identity on page~157 of the foundation paper gives the relative sign of the two Hessian determinants as $-b_J b_K$. Thus equal answers mean different parity of the two indices. A nonsingular square contributes a common sign which cancels.
+
+#band[Compare the pairs $12,34,35$ in that order. Record a one for different parity and a zero for the same parity. For $E_6^+$ use the following lookup.]
+#table(columns: (1fr,1fr,1fr,1fr), stroke:none, inset:5pt,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [Bits],[Indices],[Bits],[Indices],
+ [011],[000111],[101],[010011],
+ [010],[001011],[110],[010101],
+ [001],[001101],[111],[010112],
+ [000],[001112],[100],[Impossible])
+
+This is exactly the seven-word list on page 227, so the decoder also works for ties. Three comparisons of relative parity are optimal if these comparisons and height order are the only information. All seven words occur at any fixed distinct height germs after finite ramification. We claim no six-bit lower bound for the individual positive tests. The sharp *label* lower bound follows from pages 225 and 229.
+
+== More than the indices
+The signed projections through four labels recover the signed valuation set on all six by pages~158–159 of the foundation paper. For these conclusions it is enough to work with minors and signs in the classical critical algebra. The placed scalar interpretation supplies a measurement of each required colength and positive feasibility test. The assertion about the right class on page 219 still uses the specified boxes.
+
+#raw("invariants/lab/e6_orientation.py") implements this rule with arbitrary input labels. The chart calculation tests all 41 representatives. The independent #raw("check_e6_orientation.py") uses minors over the rational polynomial ring on 71 arcs, including 50 with ties. For both signs it compares the recovered indices to the Hessians. It also reconstructs the full signed generators from the smaller projections.

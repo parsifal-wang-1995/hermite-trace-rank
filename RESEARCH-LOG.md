@@ -258,3 +258,11 @@ The [real $D_n$ recovery theorem](applications/statistics/indices.pdf#page=211) 
 The [certificate](invariants/lab/exceptional_heights.py) verifies 4,865 boxes using Arb enclosures from numerical starting points. One additional four-label bit after sorting the triples recovers the index list in each box. For the class itself the worst cost in rank eight is two bits. The proof uses [complementary minors](foundation/evaluation.pdf#page=158). For algebraically independent leading heights the entire separate stationary scalar hierarchies can be kept equal, by the ordered cover calculation.
 
 Uniformity of the signed decoder over all exceptional height germs is a separate question. Relative determinant signs alone recover the six-point index list throughout the cone. The other two ranks can still have two and four possible lists under those signs.
+
+### Four labels at every real E6 collision with simple sheets
+
+For an order with invertible trace dual, [the scalar table through just over half the labels](foundation/evaluation.pdf#page=159) determines the full table. The cutoff is sharp. Equality of two ideals of the special algebra detects the positive conditional differences needed for complementary sign tests.
+
+At $E_6$ the [four-label graph](applications/statistics/indices.pdf#page=230) is complete. A divided difference identity for two gradient equations excludes the simultaneous curvilinear triple quotients that a missing edge would require. The argument works at arbitrary rates and allows coincident generic projections to one coordinate. Height order and three relative determinant signs therefore recover all labelled Morse indices even at height ties. Four labels are necessary in general. The claim about right classes still uses the leading height box.
+
+The [decoder](invariants/lab/e6_orientation.py) is checked on the 41 charts and separately on [71 exact families](invariants/lab/check_e6_orientation.py), including 50 with ties. On the latter, the [general algorithm](foundation/signed_lattice.py) also reproduces the full signed generators from four-label projections. The calculations use minors, with the scalar interpretation supplied by the comparison theorem.

@@ -18,6 +18,7 @@ from itertools import combinations
 from pathlib import Path
 
 from d_inverse import betweenness
+from e6_orientation import recover as e6_indices
 from flint import arb, arb_mat, ctx
 
 if not __debug__:
@@ -269,6 +270,16 @@ def check(cells):
     decoder = Decoder(cells)
     costs = [0, 0]
     for c in cells:
+        if n == 6:
+
+            def colength(S):
+                assert len(S) <= 4
+                return (0, 0, 3, 7, 13)[len(S)]
+
+            assert (
+                e6_indices(range(6), colength, lambda S, i, j, c=c: c.probe(sorted(S), i, j))
+                == c.morse
+            )
         for only in (False, True):
             calls = []
 

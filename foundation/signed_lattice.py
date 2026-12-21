@@ -8,7 +8,7 @@ computed from minors. No field coordinates are required by the decoder.
 """
 
 from dataclasses import dataclass
-from itertools import combinations
+from itertools import combinations, islice
 from math import inf
 
 
@@ -115,3 +115,86 @@ def rotation_obstruction(labels, delta, degree=2):
             if delta[J | {i, j}] + delta[J] > a + b and (a - b) % degree:
                 return J, i, j
     return None
+
+
+def complete_table(labels, delta):
+    """Complete colengths in a full order with invertible trace dual.
+
+    delta(S) need only accept frozensets of at most floor(n/2)+1 labels.
+    The returned mapping includes the empty set and all larger sets.
+    """
+    labels = tuple(labels)
+    n, E = len(labels), frozenset(labels)
+    if n < 3 or len(E) != n:
+        raise ValueError("Use at least three distinct labels.")
+    r = (n - 1) // 2
+    table = {S: delta(S) for S in subsets(labels) if len(S) <= n - r}
+    b = {S: table[E - S] - table[S] for S in table if len(S) == r}
+
+    def divide(x, y):
+        z, rem = divmod(x, y)
+        if rem:
+            raise ValueError("Inconsistent complementary colengths.")
+        return z
+
+    D = divide(n * sum(b.values()), (n - 2 * r) * len(b))
+    diff = {labels[0]: 0}
+    for i in labels[1:]:
+        T = frozenset(islice((j for j in labels[1:] if j != i), r - 1))
+        diff[i] = b[T | {labels[0]}] - b[T | {i}]
+    first = divide(2 * D - sum(diff.values()), n)
+    for S in subsets(labels):
+        answer = table[S] - D + sum(first + diff[i] for i in E - S)
+        if table.setdefault(E - S, answer) != answer:
+            raise ValueError("Inconsistent complementary colengths.")
+    return table
+
+
+def complementary_split(labels, delta, i, j, k):
+    """Find one edge witness from colengths through k. Return None for a nonedge."""
+    rest = tuple(a for a in labels if a != i and a != j)
+    for size in range(max(0, len(rest) + 2 - k), len(rest) // 2 + 1):
+        for part in combinations(rest, size):
+            J = frozenset(part)
+            if delta(J | {i, j}) + delta(J) > delta(J | {i}) + delta(J | {j}):
+                return J, frozenset(rest) - J
+    return None
+
+
+def signed_from_projections(labels, delta, positive, k=None):
+    """Recover the whole signed valuation set if the comparison graph is connected.
+
+    The probes positive(J,i,j) have the same interface as SignedLattice. They
+    involve J and the distinguished pair, at most k labels altogether.
+    """
+    labels = tuple(labels)
+    minimum = (len(labels) + 3) // 2
+    k = minimum if k is None else k
+    if k < minimum:
+        raise ValueError("Complementary projections require k >= ceil((n+2)/2).")
+    table = complete_table(labels, delta)
+    E = frozenset(labels)
+    relative = {labels[0]: 1}
+    queue = [labels[0]]
+    while queue:
+        i = queue.pop()
+        for j in labels:
+            if j in relative:
+                continue
+            edge = complementary_split(labels, table.__getitem__, i, j, k)
+            if edge is None:
+                continue
+            J, K = edge
+            ratio = -1 if positive(J, i, j) == positive(K, i, j) else 1
+            relative[j] = relative[i] * ratio
+            queue.append(j)
+    if len(relative) != len(labels):
+        raise ValueError("The comparison graph is disconnected.")
+
+    def extended(J, i, j):
+        if len(J) + 2 <= k:
+            return positive(J, i, j)
+        bit = positive(E - J - {i, j}, i, j)
+        return bit if relative[i] != relative[j] else not bit
+
+    return SignedLattice(labels, table, extended)

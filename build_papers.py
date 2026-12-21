@@ -8,10 +8,10 @@ import pymupdf
 import typst
 
 ROOT = Path(__file__).resolve().parent
-PAPERS = {"foundation/evaluation": 158, "applications/statistics/indices": 229}
+PAPERS = {"foundation/evaluation": 159, "applications/statistics/indices": 232}
 GUIDES = {
     "foundation/evaluation": (2, 10, 18, 27, 30, 35, 40, 44, 54, 59, 63, 68, 73, 80, 84, 87, 94, 99, 110, 124, 134, 145),
-    "applications/statistics/indices": (2, 17, 28, 41, 47, 63, 90, 102, 110, 121, 126, 140, 146, 155, 173, 184, 192, 203, 211, 219),
+    "applications/statistics/indices": (2, 17, 28, 41, 47, 63, 90, 102, 110, 121, 126, 140, 146, 155, 173, 184, 192, 203, 211, 219, 230),
 }
 PARTS = {
     "foundation/evaluation": (1, 2, 18, 30, 40, 54, 73, 87, 94, 99, 110, 124, 134, 145),

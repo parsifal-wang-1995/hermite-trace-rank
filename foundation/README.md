@@ -57,6 +57,7 @@ The construction starts with [multiplication on the normalization](#1-why-an-act
 | [Support of a probe, pp. 152–155](evaluation.pdf#page=152) | All scalar tables after appending one row at a time with at most $k$ nonzero entries | Recovery for $k=n-1$. Below that, [continuous ambiguity](evaluation.pdf#page=155) even on all the stationary orders. [Checks](check_sparse_probes.py) |
 | [Reversal, p. 156](evaluation.pdf#page=156) | Unsigned projected colengths | Whether any signed valuation projection changes under parameter reversal, and the smallest size of such a projection. |
 | [Complementary probes, pp. 157–158](evaluation.pdf#page=157) | Pair ratios on complementary projections | A congruence for the trace dual and a graph criterion reducing the number of labels. Used in [the exceptional inverse](../applications/statistics/indices.pdf#page=223). |
+| [Completing the table, p. 159](evaluation.pdf#page=159) | The scalar table through $\lfloor n/2\rfloor+1$ labels for an order with invertible trace dual | All colengths. The cutoff is sharp. [Decoder](signed_lattice.py) and [special algebra test at six points](../applications/statistics/indices.pdf#page=230). |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 

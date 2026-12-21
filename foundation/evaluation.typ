@@ -45,7 +45,7 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
  [#link(<plane>)[110–123]], [Plane contact classes], [Recovery in general directions and an exceptional family.],
  [#link(<contact>)[124–133]], [Principal ideals], [Contact uniqueness and three full readings.],
  [#link(<reciprocal>)[134–144]], [Reciprocal directions], [All stationary orders of a weighted $D_n$ family.],
- [#link(<signed>)[145–155]], [Signed tropicalization], [Minimal generators, binary tests and the sharp limit of sparse probes.])
+ [#link(<signed>)[145–159]], [Signed tropicalization], [Generators, sparse probes and duality on small projections.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
@@ -2949,3 +2949,29 @@ Suppose the hypotheses of page 153 hold with strictly increasing exponents. For 
 One can also see the complementary minor rule directly in a uniform flag of a self-dual order. Let $U_j$ be the real span of the first $j$ unscaled leading rows. The full conductors are all $c=d_n$, and the complement identity gives $d_i+d_(n+1-i)=c$. Pairing any of the first $j$ rows with any of the first $n-j$ gives total weight below $c$, using strict increase. The negative-order coefficient in the trace must vanish. Thus
 $ U_j^perp=op("diag")(L_i (0)) U_(n-j). $
 In this last argument it already suffices that the ordered leading rows are independent and the exponents strictly increasing with the stated symmetry. Uniformity of all the projected lists follows if the initial maximal minors through rank $floor(n/2)$ are nonzero. Indeed the complementary minors of a subspace and its orthogonal complement agree up to a common factor and the permutation signs. This cuts down the checks in the exceptional height inverse in the statistics chapter.
+
+#pagebreak()
+#tag[SMALL PROJECTIONS   /   159]
+= How much of the scalar table suffices?
+Keep the assumptions of page 157, with $n>=3$. Put $r=floor((n-1)/2)$ and $k=n-r$. Thus $k$ is just over half the number of labels. The arguments about colengths and ideals also hold over the complex disk.
+
+#band[The projected colengths through size $k$ determine *all* the projected colengths. In particular the graph on page 158 can be used without any initial scalar readings on larger sets.]
+
+Write $D=delta(E)$. For every $r$-set $T$ we know
+$ b_T=delta(E without T)-delta(T)=D-sum_(i in T)c_i. $
+The average of $b_T$ is $(1-2r/n)D$ since $sum c_i=2D$. This gives $D$. A single exchange in $T$ gives any desired difference $c_i-c_j$, so their sum determines all $c_i$. For each larger set now apply page 157 to its complement. For odd $n$, $k$ is one less than the graph bound for the signed problem.
+
+== Seeing the graph in the special algebra
+Write $R=A slash t A$, $I_T=ker(R arrow.r A_T slash t A_T)$. These are ideals of codimension $abs(T)$. The sequences of projections stay exact after reduction since the projected orders are free. In particular $M_T slash t M_T=I_T$.
+
+#band[For $i,j$ outside $J$, one has $gamma_J>0$ exactly when $I_(J i)=I_(J j)$.]
+
+Indeed the two leading coordinate maps on page 146 are nonzero linear forms on $I_J$. Their kernels are $I_(J i)$ and $I_(J j)$, respectively. For instance, a row in $M_J$ with $i$-coordinate divisible by $t^(m_i (J)+1)$ can be made zero there by subtracting an element of $t M_J$. Proportionality is exactly the asserted equality.
+
+Also $I_(E without T)$ is the annihilator of $I_T$. Their product vanishes by lifting to disjoint supports. The dimensions then suffice, since pairing by $lambda$ on products in $A$ reduces to a perfect pairing on $R$. The statistics chapter uses the equality test at six critical points.
+
+== Sharpness for orders with invertible dual
+On distinct constants $u_i$ take the rows $t^(d_j) u^(j-1)$, $1<=j<=n$. With $h=floor(n/2)$ use first the list $0,2,...,2,4$, then the list
+$ 0, quad 2 " repeated " h-1, quad (3 " if odd"), quad
+ 4 " repeated " h-1, quad 6. $
+Both give orders. In the second, products of two weight-two rows have degree at most $2h-2$, and those of weights two and three at most $2h-1$ when $n$ is odd. Both have dual $lambda A$ with $lambda_i=t^(-d_n) slash product_(j!=i)(u_i-u_j)$. Indeed products below total weight $d_n$ have degree at most $n-2$ by symmetry of the lists. Interpolation kills their weighted sum, and determinants give equality. The first $h$ entries agree, so Vandermonde minors give equal tables through $h$. The next entries differ.
