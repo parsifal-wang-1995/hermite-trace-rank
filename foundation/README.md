@@ -26,6 +26,10 @@
 | [R, pp. 46–48](evaluation.pdf#page=46) | Heights modulo the conductor of the differential kernel | Every labelled index at a single collision of rank at least five, sharp at rank four |
 | [S and U, pp. 49, 52–53](evaluation.pdf#page=52) | The determinant of the gradient test and the real crossings where indices change | The smallest linear quotient for real index recovery among generating marks |
 | [T, pp. 50–51](evaluation.pdf#page=50) | A product presentation and one adjacent comparison per factor | All indices, also for coupled potentials, and the optimal height precision |
+| [V, pp. 54–58](evaluation.pdf#page=54) | A generic gradient line and the full first variation | Caustic multiplicity and a sharp bound via the log canonical threshold |
+| [W, pp. 59–61](evaluation.pdf#page=59) | The full and pair readings on that same line | Maxwell multiplicity and its bounds at fixed caustic multiplicity |
+| [X, p. 62](evaluation.pdf#page=62) | Linear combinations of evaluation columns on a generic versal line | Multiplicities of generalized Stokes sets |
+| [Y, pp. 63–67](evaluation.pdf#page=63) | Two projections of the polar curve and a stationary contact bound | The sharp Maxwell minimum at fixed Milnor number, with equality cases |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 
@@ -136,3 +140,17 @@ The small-scale germ is even. The [block formula and its inverse](evaluation.pdf
 For a real singular curve with invertible trace dual, the top coefficient on each branch just before the conductor gives a supported row $f_i$. On two real branches ask whether some $z>0$ makes $f_i+z f_j$ belong to the order. By Theorem C this is equivalent to preserving one exact full action reading on appending that row. By the residue relation it is equivalent to the two corresponding coefficients having opposite signs.
 
 With $r\ge3$ real branches, $r-1$ binary answers are necessary and sufficient in the worst case to recover every relative sign. This is an enriched observation, with real feasibility as an explicit additional operation. It is not a claim that ordinary scalar data can resolve orientation. [Exact checks](../invariants/lab/oriented_probes.py) · [Rational preprocessing obstruction](../applications/statistics/indices.pdf#page=24).
+
+## 8. Multiplicities of bifurcation loci
+
+Take a generic direction $a$ and solve $\nabla f=t a$ for one isolated holomorphic critical germ of Milnor number $\mu$. Use base units after splitting and let $Z_s(S)$ be the ordinary reading on each subset. Set $D=-Z'_0(E)$, $c_{ij}=-Z'_0(\{i,j\})$. Then the two reduced loci in a versal deformation have multiplicities
+
+$$
+C(f)=2D,\qquad M(f)=\binom{\mu}{2}+\sum_{i<j}c_{ij}-3D.
+$$
+
+The [proof for the caustic](evaluation.pdf#page=54) uses a generic inverse branch and a bound on its Jacobian. It answers the inequality in [Vassiliev, p. 2](https://arxiv.org/pdf/1701.03909#page=2). The [Maxwell formula](evaluation.pdf#page=60) uses the classical multiplicities three and two of the critical-value discriminant. The additional step is to recover every pairwise height order from the critical positions.
+
+For $\mu>1$ the [minimum Maxwell multiplicity](evaluation.pdf#page=63) is $\binom{\mu-1}{2}$. It is attained exactly at corank one or at corank two with nonzero cubic after splitting. [Exact checks](../invariants/lab/bifurcation.py) compute the two discriminants and Hessian norm from elimination and verify a second calculation in a different parameter.
+
+For a general linear relation between heights the [contracted column formula](evaluation.pdf#page=62) uses the full versal line. This distinction matters when a perturbation by linear functions preserves extra cancellations.

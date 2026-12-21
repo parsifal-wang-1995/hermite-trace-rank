@@ -4,6 +4,18 @@
 
 A polynomial family gives a finite algebra near a generic sample. Which features of the family can we recover by measuring how its functions act on its solutions? Our starting point is the regular representation. Keeping the integral structure as solutions collide turns it into an evaluation tensor with a classical interpretation.
 
+## A geometric consequence
+
+For a complex analytic germ with an isolated critical point, let $\mu$ be its Milnor number. The [caustic](foundation/evaluation.pdf#page=54) records a degenerate critical point in a versal deformation. The [Maxwell set](foundation/evaluation.pdf#page=60) records two distinct Morse points of equal value. Their multiplicities can be measured on **one generic gradient line**. The full first variation gives the caustic multiplicity. Adding all pair first variations gives the Maxwell multiplicity.
+
+In $n$ variables the resulting bounds are
+
+$$
+C(f)\le n\mu(1-\mu^{-1/n}),\qquad M(f)\ge\binom{\mu-1}{2}.
+$$
+
+The first answers the inequality asked on [page 2 of Vassiliev’s paper](https://arxiv.org/pdf/1701.03909#page=2). The second is sharp for every $\mu$. [Pages 63–67](foundation/evaluation.pdf#page=63) characterize equality by comparing two projections of the same polar curve. [Exact eliminations](invariants/lab/bifurcation.py) test the formulas. The proofs also give classical computations using discriminants and colengths.
+
 ## What the tensor remembers
 
 **[The main paper](foundation/evaluation.pdf)** starts from the regular representation and asks how much survives two successive operations. Passing to an integral evaluation tensor preserves the split order up to isomorphism. Passing on to its scalar values retains exactly the projected colengths when every labelled restriction is available at one interior placement.
@@ -107,6 +119,7 @@ python3 -B invariants/lab/exceptional_models.py
 python3 -B invariants/lab/exceptional_centers.py
 python3 -B invariants/lab/quartic_family.py
 python3 -B invariants/lab/matched_quartics.py
+python3 -B invariants/lab/bifurcation.py
 python3 -B invariants/lab/oriented_probes.py
 python3 -B invariants/lab/optimal_jets.py
 python3 -B invariants/lab/quartic_design.py

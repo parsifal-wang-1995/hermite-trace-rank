@@ -22,26 +22,25 @@ Consider a finite flat family over a discrete valuation ring with split, reduced
 #band[*The distinction.* The tensor determines the order up to relabelling. Its table of readings on labelled subsets at one interior placement determines precisely the colengths of the projected orders. These two answers differ already on three sheets. If we may append a specified row of function values, equality of one scalar before and after tests whether that function belongs to the order.]
 
 == The route through the paper
-#table(columns: (12%, 30%, 58%), stroke: none, inset: 5pt,
+#table(columns: (13%, 29%, 58%), stroke: none, inset: 5pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
- [2–3], [The action], [Integral restriction between equally large actions is inclusion of orders up to permutation.],
- [4–9], [The functional], [The placement rules give a variational formula. Inversion, strictness and the first ambiguity follow.],
- [10–15], [Scale variation], [A finite optimization, its second variation, an analytic germ and a sharp separation threshold.],
- [16–17], [Applications], [The variance model, projection and repeated branches.],
- [18–23], [Critical curves], [The different, the discriminant and the Hilbert function. Residue flags and the centered germ.],
- [24–26], [Real critical loci], [An index bound, the scope of the comparison and classical sources.],
- [27–29], [Real orientation], [Positive probes recover sign data at a sharp binary cost.],
- [30–34], [Analytic equivalence], [One joint comparison on a curve resolves a family with given critical-value polynomial.],
- [35–39], [A distance on orders], [Submodularity, sharp comparison with Smith data and the first order of disagreement.],
- [40–43], [Admissible heights], [The relative differential kernel, interpolation by jets and exact conductor exponents.],
- [44–48], [Morse indices], [Which marks generate the gradient ideal, and the precision needed for integer indices.],
- [49–53], [Minimal data], [A real determinant test and one sign per factor for product orders.])
+ [#link(<action>)[2–9]], [Action and scalar], [Restriction, the placement rules, inversion and the first ambiguity.],
+ [#link(<scale>)[10–17]], [Scale variation], [A finite optimization, the second variation and a statistical application.],
+ [#link(<curves>)[18–26]], [Critical curves], [Discriminants, Hilbert functions and a bound for real critical points.],
+ [#link(<orientation>)[27–29]], [Real orientation], [Positive probes recover sign data at a sharp binary cost.],
+ [#link(<families>)[30–34]], [Analytic equivalence], [A joint comparison resolves a family with given critical-value polynomial.],
+ [#link(<metric>)[35–39]], [A distance on orders], [Submodularity and the first order of disagreement.],
+ [#link(<stationary>)[40–43]], [Stationary heights], [The relative differential kernel, interpolation by jets and conductor exponents.],
+ [#link(<inertia>)[44–53]], [Real Morse indices], [Generation of a gradient ideal, precision, minimal data and product orders.],
+ [#link(<caustic>)[54–58]], [Caustic], [A bound for the multiplicity in a versal deformation and its equality case.],
+ [#link(<maxwell>)[59–62]], [Maxwell and Stokes], [Heights on generic lines, pair readings and linear relations.],
+ [#link(<polar>)[63–67]], [The polar curve], [A sharp Maxwell minimum and a contact estimate on every subset.])
 
 The placed comparison assumes the local functional rules. The determinant formulas make sense independently over a discrete valuation ring.
 
 #pagebreak()
 #tag[CONSTRUCTION   /   02]
-= Why the same label appears twice
+= Why the same label appears twice <action>
 Let $O$ be a discrete valuation ring with fraction field $K$, uniformizer $t$ and $v(t)=1$. Let $A$ be a finite flat commutative unital $O$-algebra of rank $n>0$ with $A ⊗_O K ≃ K^E$, where $E$ has size $n$. The primitive factors label the geometric sheets. Each element of $A$ is integral over $O$ and each of its coordinates belongs to $O$. Flatness gives an injection. The integral closure is $B=O^E$, since its elements are integral over $O$ and it is integrally closed in $K^E$.
 
 For polynomial equations, choose the admissible locus and the finite flat model first. When a splitting extension is needed, take the base change of that model before normalizing. The object under study is the resulting order $A subset.eq B$. Normalizing first can change it.
@@ -196,7 +195,7 @@ At $a=1/2$, $exp(-2s)=1/2$, both original squared readings are $3(1+1/2+1/4)=21/
 
 #pagebreak()
 #tag[FINITE OPTIMIZATION   /   10]
-= An exact formula using permutations
+= An exact formula using permutations <scale>
 Let $L subset.eq O^E$ be a full lattice, $n=abs(E)$ and $q=exp(-s/a)$. For a permutation $pi$ define the vector $h^pi$ by giving label $i$ the increment $delta(S ∪ {i})-delta(S)$, where $S$ consists of its predecessors. Write $cal(H)$ for the finite set of these vectors. Every vector sums to $D=delta(E)$. For a probability law on $cal(H)$, write $𝔼$ for expectation and $h$ for the random vector.
 
 #band[*Lemma.* The exponential reading on the full set is
@@ -338,7 +337,7 @@ Repeating a column leaves its span unchanged. In the action each copy occupies a
 
 #pagebreak()
 #tag[CURVE SINGULARITIES   /   18]
-= First variation and the discriminant
+= First variation and the discriminant <curves>
 Let $A$ be the complete local ring of a reduced complex curve germ, finite flat of rank $N$ over $O=CC[[t]]$. Write its normalization as $B=⨁_i CC[[u_i]]$ with $t=u_i^(e_i)$ on branch $i$. There are $r$ branches and $sum_i e_i=N$. Set $Delta=dim_CC (B slash A)$ and let $mu_C$ denote the Milnor number of the curve germ.
 
 Split by $t=pi^L$ with every $e_i$ dividing $L$. Evaluate an $O$-basis of $A$ on the $N$ geometric sheets and take its span over $CC[[pi]]$. Keep $v(t)=1$, so orders may be fractional. Use $Z_s$ for this evaluation action. All discriminants on this page use the trace pairing over the original base.
@@ -520,7 +519,7 @@ The Lean source #raw("ActionRecovery.lean") treats the midpoint hierarchy under 
 
 #pagebreak()
 #tag[REAL ORIENTATION   /   27]
-= A sign relation at the conductor
+= A sign relation at the conductor <orientation>
 Theorem J gives a bound from unsigned orders. What additional observation recovers the missing signs? We work with a reduced real local curve with real residue field, finite over $RR[[t]]$, with invertible trace dual. Use the real normalization. Its factors are $RR[[u_i]]$ or $CC[[u_i]]$ as real algebras. On each real branch choose $t=alpha_i u_i^(e_i)$ with $alpha_i in {plus.minus 1}$. Such a coordinate is obtained by absorbing a positive unit. The choice fixes a positive half-branch. We assume the branch grouping and these coordinates are available. For the split case take $u_i=t$.
 
 Let $lambda$ generate the trace dual. Write $c_i$ for the conductor exponents on the original normalization. The argument of page 20, now with $J=1/lambda$, gives
@@ -570,7 +569,7 @@ The theorem is about binary queries, allowing complete unsigned information and 
 
 #pagebreak()
 #tag[MARKED ACTIONS   /   30]
-= Recovering an analytic family
+= Recovering an analytic family <families>
 Let $F(x,u)$ be real or complex analytic with an isolated complex critical point in the state variables at $u=0$, $x=0$. The parameters $u$ range in a smooth germ. Write $O$ for their analytic local ring, $S=O\{x\}$ for the ambient analytic ring and
 $ I_F=(nabla_x F), quad A_F=S slash I_F, quad n="rank"_O A_F. $
 This algebra is finite by analytic finiteness [10]. The state derivatives followed by the parameters form a system of parameters of a regular local ring. Hence the sequence is regular and $A_F$ is free over $O$ by flatness over the regular base. Assume the generic critical points are simple. Use the centered function and its critical values
@@ -665,7 +664,7 @@ The second summand is the colength of $O[h]$ after splitting. Across the full ba
 
 #pagebreak()
 #tag[COMPARING ROW MODULES   /   35]
-= A metric at every positive scale
+= A metric at every positive scale <metric>
 Fix $n=abs(E)$, an interior position $a$ and $s>0$. Allow any submodule $L subset.eq O^E$, even of smaller rank. The reading $Z_s (L)$ uses a generating matrix. Delete identically zero columns, since they make no contribution. For $q=exp(-s/a)$ define
 $ G(L)=sum_j q^(alpha_j (L)), quad
  d_f (L,M)=2f(L+M)-f(L)-f(M), $
@@ -760,7 +759,7 @@ The product uses the paired labels, and $(L+M) ⊗ R=L ⊗ R+M ⊗ R$ in the pro
 
 #pagebreak()
 #tag[ADMISSIBLE HEIGHTS   /   40]
-= Which functions can be critical values?
+= Which functions can be critical values? <stationary>
 Work over a real or complex analytic disk with local ring $O$. Let $S=O\{x_1,dots,x_k\}$ and let $A=S slash I$ be local, finite flat and generically simple, with $I=(G_1,dots,G_k)$ a complete intersection. Write $G$ as a column. A function $F$ is stationary on this scheme if each state derivative belongs to $I$. Generation of the entire ideal will be tested separately. Use relative differentials over $O$ throughout.
 
 #band[*Theorem O.* The classes of stationary functions form the intrinsic order
@@ -835,7 +834,7 @@ For $(-pi,0,pi)$ the middle order is four and the outer two are five, despite id
 
 #pagebreak()
 #tag[THE GRADIENT CONDITION   /   44]
-= An intrinsic test for a critical order
+= An intrinsic test for a critical order <inertia>
 Work over the original analytic disk, with parameter $t$ and residue field $K_0$. Use a minimal presentation on page 40, so $D_x G(0,0)=0$ and the number of variables $k$ is the special embedding dimension. One obtains it by solving out independent linear equations. Write $frak(m)$ for the ambient maximal ideal.
 
 Given $h in P$, take its stationary lift $F$. Write
@@ -1004,3 +1003,255 @@ In two real variables put $z=x+i y$ and take the real part of $z^3/3-t^2 z$. On 
 By page 50 the central gradient matrix in these coordinates is diagonal. Its entries are conjugate for real potentials and all such pairs occur by taking real parts of complex multiples of the displayed function. Thus the determinant is proportional to $a^2+b^2$ in two independent real coordinates on the mark space. There is no active factor. All generating marks give index one on both real sheets. The generation test still uses both coordinates.
 
 [14] Giambò, Piccione and Portaluri, #link("https://comptes-rendus.academie-sciences.fr/mathematique/articles/10.1016/j.crma.2004.01.004/")[*Computation of the Maslov index and the spectral flow via partial signatures*].
+
+#pagebreak()
+#tag[GENERIC DEFORMATIONS   /   54]
+= Multiplicity of the caustic <caustic>
+Let $f:(CC^n,0) arrow.r (CC,0)$ have an isolated critical point of Milnor number $mu$. The *caustic* of a versal deformation is the reduced locus of parameters with a degenerate critical point nearby. Let $C(f)$ be its multiplicity at the origin, zero for the empty germ. Vassiliev [15, p. 2] asks whether $C(f)<=n mu$ in general. The following argument gives an affirmative answer.
+
+Put $G=nabla f$, $I=(G_1,dots,G_n)$ and $c="lct"_0(I)$. On the inverse image of a generic line $G(x)=t a$ take the evaluation action of the original finite algebra, split with $v(t)=1$. Set $b_i=v(det D G(x_i))$ for its geometric sheets. With redundant quadratic variables retained we have
+
+#band[*Theorem V.* The caustic multiplicity and its bounds are
+$ C(f)=-2 Z'_0 = sum_i b_i <= mu(n-c)
+ <= n mu (1-mu^(-1/n)). $
+In fact $b_i<=n-c$ separately on each sheet. Equality of the two ends holds exactly when the first nonzero homogeneous part of $f$ has an isolated critical point.]
+
+Here $b_i$ is itself the loss in colength on deleting one label, by page 19. Thus the bounds concern measurements of the evaluation action. The proof of the bound on $b_i$ uses ordinary inverse branches. Even the assertion $C(f)<n mu$ requires no threshold estimate. The threshold gives a sharp improvement in terms of $n$ and $mu$ and specifies its equality cases.
+
+One may first split off nonsingular quadratic variables and use the residual dimension in the last bound. The Milnor number and the caustic are unchanged. The case of residual dimension zero has $mu=1$ and $C(f)=0$.
+
+== Sources and scope
+[15] V. A. Vassiliev, #link("https://arxiv.org/pdf/1701.03909#page=2")[*Multiplicities of bifurcation sets of Pham singularities*], question after (5). We address the stated inequality here. We make no assertion about priority or whether that question remained open.
+
+#pagebreak()
+#tag[REDUCED DISCRIMINANT   /   55]
+= Why a norm counts once
+Use a large polynomial unfolding
+$ F(x,a,b)=f(x)-a dot x - sum_j b_j phi_j (x), $
+including all nonlinear monomials through at least degree five and enough to span the central critical algebra together with linear functions and one. A free constant can be added. This is versal by the flow on page 33. In general we use right versality with constants included or supplied separately.
+
+All such versal families have the same reduced caustic multiplicity. Indeed take a basis of the central algebra as on page 33. The map to the corresponding unfolding has differential given, up to coordinates, by reduction of the parameter derivatives modulo $I$. This is onto for a versal family, by applying versality to the basis unfolding and differentiating. Thus the map is a submersion. The caustic pulls back and adding smooth parameters preserves multiplicity.
+
+#band[In the displayed unfolding a reduced local equation of the caustic, up to a unit, is the norm of the state Hessian determinant in the finite critical algebra.]
+
+*Proof.* The critical incidence is smooth since the equations solve for $a$. Its projection to the parameters is finite flat of degree $mu$ locally, by the parameter argument on page 30. The norm vanishes precisely over a degenerate point. On the incidence, quadratic perturbations give all symmetric Hessians and cubic perturbations give all third derivatives after lower jets are fixed. Generically on the determinant divisor there is exactly one null direction with nonzero third derivative along it. The exceptional conditions have codimension at least two in the incidence.
+
+Two distinct degenerate points also project to codimension at least two. At fixed distinct positions the two gradients and both Hessians can be specified independently. To prescribe jets of order two at one, multiply by the cube of an affine form zero at the other and invert this factor to order two at the first. Degree five suffices. The $2n+2$ conditions on the parameters have $2n$ free position coordinates. Finiteness of the projection preserves the dimension bound on taking closure.
+
+At the remaining general point eliminate the nonsingular variables. The last derivative has a double zero, and a linear perturbation varies its constant term transversely. Weierstrass preparation gives a quadratic with simple discriminant divisor. The product of its two root derivatives is minus that discriminant. All omitted factors are units. #h(1fr) □
+
+#pagebreak()
+#tag[LINEAR PERTURBATIONS   /   56]
+= Which slice computes the multiplicity?
+An arbitrary subfamily can overcount the caustic. We show that the special perturbations $f-t a dot x$ suffice for the multiplicity in the entire versal base.
+
+For general $a$ in a small ball write $X_i(t,a)$ for the $mu$ solutions of $G(x)=t a$. After a common substitution $t=u^L$ these are holomorphic in $(u,a)$ and zero at $u=0$. Indeed the first nonzero homogeneous term of the discriminant of $G$ is nonzero on a suitable ball. The punctured disk times this ball has cyclic fundamental group. After killing the finite permutation, bounded branches extend across zero. Shrink further so the leading coefficients under consideration do not vanish.
+
+Take a general line $(t a,t b)$ in the larger family of page 55. Its equations have the form
+$ G(x)=t(a+R_b (x)), quad R_b (0)=0. $
+On branch $i$ solve
+$ a_i=a+R_b (X_i (t,a_i)), quad Y_i=X_i (t,a_i). $
+The implicit derivative in $a_i$ of the equation with all terms on the left is the identity at $u=0$. Thus $a_i$ is holomorphic with initial value $a$. The resulting solutions are distinct. If two $Y_i$ agreed then their $a_i$ would coincide, contradicting simplicity over that direction.
+
+#band[The Hessian determinant on $Y_i$ has the same order as on $X_i$. The order of every pairwise difference of positions is also unchanged.]
+
+Indeed $D_a X_i=t(D G(X_i))^(-1)$ has entries vanishing at zero. Factoring $D G(Y_i)$ from $D G(Y_i)-t D R_b (Y_i)$ leaves a determinant with constant term one. Substitution of $a_i$ preserves the original leading term. For positions subtract $X_j(t,a_i)$ between $Y_i$ and $Y_j$. The term due to changing $a_i$ to $a_j$ has order strictly larger than $v(Y_i-Y_j)$, since $a_i-a_j$ has at least that order and $D_a X_j$ vanishes. Here vector order is the minimum of its coordinate orders.
+
+The norm on a general line therefore has order $sum_i b_i$. This proves the first equalities of V by pages 18 and 55. No assumption that the image of a branch divisor of $G$ occurs with multiplicity one is needed.
+
+#pagebreak()
+#tag[INVERSE BRANCHES   /   57]
+= Two bounds on each sheet
+These estimates work for every finite holomorphic map germ $G:(CC^n,0) arrow.r (CC^n,0)$. Let $r_i=v(X_i)>0$ in the notation of page 56. Differentiation with respect to the direction does not decrease the generic order, since the coefficients of the series vary holomorphically and the first nonzero term was chosen generically. Hence
+$ n-b_i=v(det D_a X_i)>=n r_i. $
+In particular $sum b_i<n mu$. This already proves the inequality asked in [15]. On a branch of ramification index $e$, every one of its $e$ sheets has $r_i>=1/e$. Thus each branch saves at least $n$ in this estimate.
+
+== The threshold bound
+Use the convention that $c$ is the supremum of $s$ for which $norm(G(x))^(-2s)$ is locally integrable in complex volume at zero. For $0<s<c$ change variables to $y=G(x)$ off the branch locus. The integrand in $y$ becomes
+$ norm(y)^(-2s) sum_(G(x)=y) abs(det D G(x))^(-2). $
+All summands are nonnegative. Integrate in a small open set of directions $y=t(1,z)$ where the leading coefficients of page 56 stay bounded away from zero and infinity after shrinking. A fixed angular sector of the punctured $t$-disk suffices to follow a single sheet. The complex volume factor is $abs(t)^(2(n-1))$ and $norm(y)$ is comparable with $abs(t)$ there.
+
+#band[The radial integral for sheet $i$ is comparable to
+$ integral_0^epsilon rho^(2(n-1)-2s-2b_i+1) dif rho. $
+Its finiteness forces $s+b_i<n$. Letting $s$ increase to $c$ gives $b_i<=n-c$.]
+
+This use of a generic sector gives an inequality only. More special directions can affect integrability. For example $G=(x^p,y^q)$ has $b_i=2-1/p-1/q$ on all sheets and $c=1/p+1/q$ by direct integration. The bound can therefore be sharp even with unequal exponents.
+
+#pagebreak()
+#tag[SHARP CONSTANT   /   58]
+= When the homogeneous bound is attained
+Keep the gradient ideal $I$. Let $e_j$ be the mixed multiplicity of $j$ copies of $I$ and $n-j$ copies of the maximal ideal. Then $e_0=1$, $e_1="ord"(I)$ and $e_n=mu$, the last equality because $I$ is a parameter ideal. Write $p=e_1$.
+
+By the threshold inequality of Demailly and Pham [16] in the ideal form of [17],
+$ c >= sum_(j=1)^n e_(j-1)/e_j >= n mu^(-1/n). $
+The second inequality is the arithmetic-geometric mean inequality. Thus the mixed multiplicities give an intermediate upper bound in V. The last bound also follows from [18].
+
+== Equality
+If $C(f)=n mu(1-mu^(-1/n))$, all the ratios are equal. In particular $mu=p^n$. The degree $p$ parts of the $G_i$ must have no common projective zero. Indeed, otherwise put such a direction on the first axis. Every monomial of $I^k$ has total degree at least $p k$ and degree at least $(p+1)k$ for weights $(1,2,dots,2)$. In addition to all monomials of degree below $p k$, these inequalities exclude a region containing a positive constant times $k^n$ monomials, near the first axis above $p k$. This contradicts the leading term $mu k^n/n!$ of the colength.
+
+Conversely suppose the initial gradient forms have no common projective zero. Put $t=u^p$ and $x=u z$. The limiting equations after division by $t$ are a finite homogeneous map over a generic value $a$, with $p^n$ simple solutions by Bézout. All lift, and all solutions have bounded $z$ by the uniform lower bound on the initial map on the unit sphere. Hence $mu=p^n$ and every Jacobian order is $n(p-1)/p$. This proves V. #h(1fr) □
+
+[16] J.-P. Demailly and P. H. Hiệp, #link("https://arxiv.org/pdf/1201.4086#page=2")[*A sharp lower bound for the log canonical threshold*], Theorem 1.5.
+
+[17] C. Bivià-Ausina, #link("https://arxiv.org/pdf/1502.05163#page=2")[*Log canonical threshold and diagonal ideals*], (3) and Remark 7.
+
+[18] T. de Fernex, L. Ein and M. Mustaţă, #link("https://arxiv.org/pdf/math/0205171")[*Multiplicities and log canonical threshold*], Theorems 1.2 and 1.4.
+
+#pagebreak()
+#tag[CRITICAL VALUES   /   59]
+= A derivative in a generic direction <maxwell>
+Return to a full versal deformation $F(x,u)$, taking $f(0)=0$ and including a constant parameter. Write $u=t a$ and choose a generic direction. Work over a small ball of directions with holomorphic labelled branches after a common power substitution, as on page 56. Let $p_i$ be the critical points and $h_i=F(p_i,t a)$ their values. The parameter derivatives evaluated there form a matrix
+$ V_(j i)=(partial_(u_j) F)(p_i,t a). $
+Its rows generate the entire evaluation order $A$ by versality, finiteness and Nakayama. For a fixed nonzero complex column $w$ put
+$ lambda(w)=min_j v((V w)_j). $
+This is the order of the ideal of contractions of the rows with $w$. Thus it is independent of generators. As a measurement it uses the single column $V w$ in the evaluation construction. Ordinary labelled restrictions only supply columns and submatrices selected from $V$.
+
+#band[*Generic height formula.* For any prescribed finite collection of nonzero constant weights and all their permutations, a general direction gives
+$ v(sum_i w_i h_i)=1+lambda(w). $]
+
+*Proof.* Set $H=sum_i w_i h_i$. Since every state gradient is zero, $D_a H=t (V w)^("T")$. The right side is nonzero by full column rank. Differentiating the holomorphic coefficients in the direction variables does not lower the generic order. Conversely
+$ sum_j a_j partial_(a_j) H=t partial_t H. $
+This follows on the punctured family by varying $t a$ radially. The first nonzero exponent of $H$ is positive, so the right side has the same order as $H$. The two bounds coincide. Finitely many generic requirements can be imposed together. #h(1fr) □
+
+For $w=e_i-e_j$ one gets $lambda(w)=v(p_i-p_j)=delta({i,j})$. The coordinates are among the available analytic functions and every analytic difference belongs to their difference ideal. This order is also unchanged in the passage to a linear perturbation on page 56. The formula for general $w$ uses the full versal directions. Special perturbations can leave a linear relation between distinct heights identically zero.
+
+#pagebreak()
+#tag[MAXWELL MULTIPLICITY   /   60]
+= Two loci from one evaluation action
+Let $M(f)$ be the multiplicity of the reduced closure of the locus of two distinct Morse points of equal value in the versal base. Write $D=delta(E)$ and $c_(i j)=delta({i,j})$ for the full and pair colengths over a generic line, in base units. One can use the gradient line of page 54.
+
+#band[*Theorem W.* With $N=binom(mu,2)$, the two multiplicities are
+$ C(f)=2D, quad M(f)=N+sum_(i<j)c_(i j)-3D. $
+In particular the full and pair first variations determine both. Moreover
+$ N-C(f)<=M(f)<=3/2(N-C(f)). $]
+
+*Proof.* The first formula is V. The discriminant of the monic polynomial of critical values is the product of all squared height differences. On the simple locus the heights are independent local coordinates after retaining unused smooth parameters, by the rank of $V$ on page 59. Hence a generic Maxwell point contributes order two. At a generic caustic point there is a single fold as on page 55. The two nearby critical values differ to order $3/2$ in a transverse parameter, by integrating the quadratic derivative times a unit between its two roots. Other values are generically distinct and different from the fold value. Indeed on the caustic the evaluations at the distinct points are independent even with the null derivative prescribed to be zero, by surjection onto the whole critical algebra.
+
+Thus the discriminant divisor is three times the caustic plus twice the Maxwell divisor, as in [15, p. 4]. Taking the multiplicity on a general line, page 59 gives $3C+2M=2N+2 sum c_(i j)$. This proves the formula.
+
+A generic linear state coordinate separates at the exact pair orders. Its powers give a Vandermonde determinant, so $D<=sum c_(i j)$. For the other bound, restrict the function to the segment between two critical points. Its first derivative vanishes at both ends and its third derivative has order at least $3c_(i j)$ in the segment parameterization. Taylor expansion gives $1+c_(i j)>=3c_(i j)$, hence $c_(i j)<=1/2$. Substitution gives both inequalities. #h(1fr) □
+
+#pagebreak()
+#tag[EXTREMES   /   61]
+= The two equality cases
+Assume $mu>1$ and first split off nonsingular quadratic variables. Write $k$ for the remaining dimension. Pair contacts are preserved under analytic state isomorphism and by adjoining the zero coordinates in a split presentation.
+
+#band[The lower bound of W is attained exactly at corank one. The upper bound is attained exactly when the residual cubic has an isolated critical point. The cases overlap at $mu=2$.]
+
+For the lower bound, equality says that the projected linear coordinate of page 60 generates the order, since the suborder has the same colength. This forces embedding dimension at most one on the special fiber, whose cotangent dimension is $k$. Conversely in one variable that coordinate generates the full order. In particular the lower endpoint at $mu$ is $(mu-1)(mu-2)/2$ for the univariate power.
+
+For the upper bound all contacts have to be $1/2$. Use the gradient inverse $G(x)=t a$ of page 56. The average of the positions is a holomorphic trace divided by $mu$, zero at the origin. Thus each sheet has position order at least $1/2$. In the variables $x=t^(1/2) z$ all positions stay bounded and specialize to solutions of
+$ Q(z)=a, $
+where $Q$ is the degree-two part of $G$. This holds over an open set of $a$, so $Q$ is dominant and its generic affine fiber is simple and finite. The specialized solutions are distinct because all contacts are exactly $1/2$. Bézout gives $mu<=2^k$. On the other hand $I$ is contained in the square of the maximal ideal, so its multiplicity is at least $2^k$ by comparing powers. The monomial argument on page 58 forces absence of common projective zeros. The converse follows from the same scaling with $p=2$.
+
+== Example
+For the sum of $k$ cubes, $mu=2^k$, $C=k 2^(k-1)$ and $M=3(N-C)/2$. At $k=2$ this gives $C=4$, $M=3$. A univariate germ of the same Milnor number has $C=3$, $M=3$. The two origins of the equal Maxwell count are visible in the full and pair readings.
+
+#pagebreak()
+#tag[GENERALIZED STOKES SETS   /   62]
+= A measurement for each linear relation
+Fix a nonzero vector $w in CC^mu$ of sum zero, considered up to scaling. Let $W$ be its orbit of distinct lines under permutations. Except for the pair-difference orbit, consider the closure of the locus on the Morse part of the versal base where
+$ sum_i w_i h_i=0 $
+for some ordering. Take the reduced structure. Examples include the mixed Stokes relation $2h_i=h_j+h_k$ and the pure Stokes relation $h_i+h_j=h_k+h_l$, on distinct indices.
+
+#band[*Theorem X.* The multiplicity of this locus is
+$ sum_([w] in W)(1+lambda(w)), $
+using the contracted evaluation columns of page 59 on one generic versal line. For the pair-difference orbit the sum counts $M+3 C/2$, as in W.]
+
+*Proof.* Form a polynomial in the ordered values by multiplying one linear form per line in $W$. Permutation acts on this product by a character. If a transposition changed its sign the product would vanish on that pair hyperplane, which would force a pair factor. Thus the polynomial is symmetric and gives a holomorphic function of the critical-value polynomial.
+
+There is no extra caustic component. At a generic fold the only forced linear relation is equality of the two coalescing values, by the independent evaluations on page 60. Off the caustic the map to ordered values is submersive. Each factor occurs simply there and distinct hyperplanes have intersection of codimension two. This proves that the symmetric product is a reduced equation of the specified closure. Take its order on the line using page 59. #h(1fr) □
+
+== What the tensor supplies
+For W ordinary colengths suffice, with no height labels or signs. For X one can ask for one additional column per relation by a specified linear combination before forming the one-sheet tensor. Its negative first variation is $lambda(w)$. Classically this is the valuation of the ideal of weighted row sums. In particular the answer uses cancellation of leading coefficients. A calculation using the orders of individual entries of $V$ alone would miss it.
+
+#pagebreak()
+#tag[SECTIONAL LOWER BOUND   /   63]
+= A lower bound using only the Milnor number <polar>
+The inequalities on page 60 still involve $C(f)$. There is a sharp minimum for $M(f)$ at fixed $mu$. Split off nonsingular quadratic variables and write $k$ for the residual dimension. Assume $mu>1$. For $k>=2$ let $d$ be the Milnor number of a generic hyperplane section of the residual germ. Put $d=1$ for $k=1$.
+
+#band[*Theorem Y.* For an arbitrary isolated holomorphic critical point,
+$ M(f)>=binom(mu-1,2). $
+Equality holds precisely for $k=1$ or for $k=2$ with nonzero residual cubic. In fact if $d>=3$ the right side can be increased by $d-1$.]
+
+The equality class includes all simple types and also germs with moduli. For $k>=2$ the derivatives of a generic section have order at least two, so $d>=2^(k-1)$ by comparison of powers of ideals. When $k=2$ the section is univariate and $d$ is the multiplicity of the residual function minus one. Thus the asserted equality class is exactly $d<=2$.
+
+== Change the parameter on the same curve
+Work in residual variables $z$. Choose a generic direction $a$ and put $x=a dot z$, completing this to coordinates $(x,y)$. The curve of page 56 is the polar curve
+$ B: quad f_y=0, quad t=f_x. $
+Here $B$ also denotes its local ring. Over $t$ it has degree $mu$. Over $x$ it has degree $d$. To check finiteness in the second direction, write $z_i(t,a)$ for the inverse sheets and $H_i=f(z_i)-t a dot z_i$. The proof of page 59 applies to single values and pair differences with *only* the linear parameters, since $D_a H_i=-t z_i^("T")$. Differentiating in $t$ gives $partial_t H_i=-x_i$. Consequently
+$ v_t(x_i)=v_t(z_i), quad v_t(x_i-x_j)=v_t(z_i-z_j). $
+In particular no branch lies over $x=0$. The degree over $x$ is the length cut out by $f_y(0,y)=0$, as claimed. Every position over $x$ has $v_x(y)>=1$ by the first equality.
+
+#pagebreak()
+#tag[THE POLAR CURVE   /   64]
+= Comparing the two plane projections
+Use $D_t$ and $D_x$ for full colengths of $B$ over the respective disks. All orders are in the indicated base units. In the plane $(x,t)$ let $R$ be the image of $CC\{x,t\}$ in $B$. By separation on page 63 this is a finite birational inclusion. Write $e=dim_CC (B slash R)$ and $mu_B$ for the Milnor number of the reduced curve. Page 18 gives
+$ mu_B=2D_t-mu+1=2D_x-d+1. $
+
+Over $t$ the order $R$ is generated by $x$, so its colength is $sum c_(i j)$ by page 63 and Vandermonde. Subtracting the proposed minimum from W gives
+$ M(f)-binom(mu-1,2)=e-mu_B. $
+
+Over $x$, let $g_i(x)=f(x,y_i(x))$ be the values on the $d$ polar sheets. They vanish at zero. Their derivatives are the $t_i$, since $f_y=0$. These are distinct as series by birationality of $R$. For $H_x=sum_(i<j)v_x(g_i-g_j)$, the colength of $R$ over this second disk is $H_x-binom(d,2)$. Indeed $R$ is now generated by $t$, and differentiating each difference lowers its order by one. Both colength comparisons add the same $e$ by flat splitting and normalization in base units. Hence
+#band[$ M(f)-binom(mu-1,2)=H_x-3D_x-binom(d-1,2). $]
+
+If $d=1$ this vanishes. At $d=2$ the residual section has one state variable $y$ with a cubic leading term. Its derivative is a unit times $(y-y_1)(y-y_2)$. Integration between the two roots gives $H_x=3v_x(y_1-y_2)=3D_x$, since the rescaled integral of $u(u-1)$ is nonzero.
+
+For $d>=3$, the contact estimate on pages 65–66 gives $H_x-3D_x>=binom(d,2)$ since all the positions have order at least one over $x$. The difference is then at least $d-1$. This proves Y subject to that estimate.
+
+#pagebreak()
+#tag[CONTACTS ON THREE SHEETS   /   65]
+= The cost of a third stationary point
+On a split analytic disk consider distinct positions $p_i$ through the origin and values $h_i$ of one analytic function stationary at them. Write $v$ in split units. On any subset $S$ let $D(S)$ be the colength of the values of *all* analytic functions. Put
+$ c_(i j)=v(p_i-p_j), quad E(S)=sum_(i<j, i,j in S)c_(i j)-D(S). $
+Choose a linear coordinate $z$ separating at the exact orders $c_(i j)$. Its powers show $E(S)>=0$. For a triple $T$, let $b$ be its minimum contact. Then
+
+#band[$ 0<=E(T)<=b, quad v(h_i-h_j)>=3c_(i j)+b-E(T) quad (i,j in T, i!=j). $]
+
+*Proof.* Interpolate the position vector on the three $z$-values by a quadratic. In the Newton basis $1,z-z_1,(z-z_1)(z-z_2)$ the first two coefficients are integral. Choose the third point so that $v(z_3-z_1)=b$. The last coefficient is a difference of integral first divided differences divided by $z_3-z_1$. Let $e<=b$ be its pole order, clipped at zero.
+
+The order on this triple has basis the same three rows with the last divided by $pi^e$, where $pi$ is the uniformizer. Indeed the new last row is supported on the third point and integral, so the span is closed under multiplication. It contains the coordinates, and conversely a coordinate attaining the pole supplies the new row if $e>0$. This proves $e=E(T)$.
+
+After translating $z$ by $z_1$ and writing $z-z_1=pi^b X$, the positions are on
+$ p=p_1+pi^b u X+pi^(2b-e) w Y, quad Y=X^2 $
+with integral vectors $u,w$. Substitute in the function to get $L(X,Y)$. The two partial derivatives restricted to the parabola vanish at the three $X$-values, hence are divisible by their monic cubic. Division of restricted series by a monic polynomial works by reduction to each finite precision. The remainder vanishes by interpolation over the fraction field. Modulo $pi^(4b-e)$, $L(X,X^2)$ has degree at most four and its only possible fourth-degree term comes from $Y^2$. Indeed $X^i Y^j$ costs at least $b i+(2b-e)j$. Now $L_Y (X,X^2)$ has degree at most two modulo that power, so it vanishes there, eliminating the fourth-degree term. The derivative of $L(X,X^2)$ likewise vanishes modulo the power since it now has degree at most two.
+
+Divide that derivative by the monic factors at $i$ and $j$. The quotient retains the same divisibility by monic division. Integration between the two arguments contributes at least $3(c_(i j)-b)$ more. This proves the claim. #h(1fr) □
+
+#pagebreak()
+#tag[CONTACT TREE   /   66]
+= A bound on every labelled subset
+Use the notation of page 65. For each pair let $r_(i j)$ be the largest minimum contact of a triple containing it, using only the given subset $S$. Set it to zero on a pair alone. Let $H(S)=sum_(i<j, i,j in S) v(h_i-h_j)$, allowing infinity.
+
+#band[*Contact estimate.* For every $S$,
+$ H(S)-3D(S)>=sum_(i<j, i,j in S) r_(i j). $
+All quantities on the right are determined by pair readings. The inequality holds in base units as well as split units.]
+
+*Proof.* Set $q_(i j)=v(h_i-h_j)-3c_(i j)>=0$ by the segment argument on page 60. We need $sum q_(i j)+3E(S)>=sum r_(i j)$. Order the labels. The increment of $D$ at label $i$ is the minimum order of an analytic function there vanishing at all earlier points, by projection and its supported kernel. A linear factor costs $c_(i j)$ to kill $j$. To kill $j,k$ together costs $c_(i j)+c_(i k)-E({i,j,k})$ by the same increment formula. Products add costs. Thus any disjoint pairing of earlier labels saves at least the sum of these triple terms.
+
+For $n=abs(S)>=3$ let $b$ be the smallest contact. Group labels by contact strictly greater than $b$, splitting groups of size two into singletons. Each pair across groups has $r_(i j)=b$. If some group has at least three labels, process such a group first and keep groups consecutive. Use optimal separators inside each group. For each new label with $l>=3$ preceding outsiders, pair the outsiders uniformly, leaving one unpaired if necessary. Each paired triple saves at least the average of $(b-q_(i j))_+$ on its two edges from $i$, by page 65. The expected saving is at least $floor(l/2)/l>=1/3$ times the sum of these deficits. Induction within the groups proves the result.
+
+If all groups are singletons use a random order and uniform pairings. There are $floor((n-1)^2/4)$ paired triples, uniformly distributed. Their mean saving is at least the mean deficit over edges. Since $3 floor((n-1)^2/4)>=binom(n,2)$ this suffices. The cases of at most two labels start the induction. This also completes Y. #h(1fr) □
+
+#pagebreak()
+#tag[POLAR EXAMPLES   /   67]
+= A plane family with two exponents
+Take $f=x^p/p+x y^m/m$ with $p>=3,m>=2$. Then $mu=p(m-1)+1$. Let $L=M(f)-binom(mu-1,2)$. The calculation gives
+
+#table(columns: (23%, 37%, 40%), stroke: none, inset: 6pt,
+ fill: (x,y) => if calc.even(y) {rgb("#eaf5f2")},
+ [Range], [$C(f)$], [$L$],
+ [$p<=m+1$], [$2(m-1)(p-1)$], [$(m-1) binom(p-2,2)$],
+ [$p>m+1$], [$2p m-3p-m+3$], [$(m-2)(p m-3p+4)/2$])
+
+In particular $m=2$ or $p=3$ gives equality in Y. For $m=3$ and $p>=4$ the increase is exactly two for every $p$. Thus the sectional improvement at $d=3$ persists for arbitrarily large $mu$.
+
+*Calculation.* Use the gradient line with direction $(a,b)$. Eliminate $x=b t/y^(m-1)$ to get
+$ y^mu - m a t y^((p-1)(m-1)) + m(b t)^(p-1)=0. $
+For $p<m+1$ the initial balance is between the first and last terms. The $mu$ leading $y$-coefficients are distinct, with orders $(p-1)/mu$ below the $x$-orders $m/mu$. Every Hessian determinant
+$ (p-1)(m-1)x^(p-1)y^(m-2)-y^(2m-2) $
+has order $(2m-2)(p-1)/mu$ since $x^(p-1)$ has leading term $-y^m/m$. The homogeneous case $p=m+1$ follows from page 58.
+
+For $p>m+1$ there are $m$ sheets of position order $1/m$ with distinct leading $y$ and determinant order $2-2/m$. The other $(p-1)(m-1)$ sheets have $x$-order $1/(p-1)$ and $y$-order $r=(p-2)/((p-1)(m-1))$. Their determinant order is $1+(m-2)r$. Each of the $p-1$ leading $x$-values gives $m-1$ different leading $y$-values. Within such a group contact is $r$ by the first gradient equation. All other pairs involving this second collection have contact $1/(p-1)$. Now use W.
+
+#text(size: 10pt)[The script #raw("invariants/lab/bifurcation.py") checks fifteen gradient lines by resultants and ten of the corresponding polar projections independently.]
