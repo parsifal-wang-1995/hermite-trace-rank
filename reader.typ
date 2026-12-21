@@ -42,7 +42,7 @@ A system of equations has a finite set of solutions moving over a disk. When som
   [#go("G",3,[*G3   /   Four critical points*]) \
   Compare two real cubics with the same critical values. A single sign detects a change in the number of minima.])
 #subsection[Two parts of the argument]
-#go("F",1,[*F   /   Evaluation actions on finite fibers*]) #h(1fr) #go("F",206,[Topic index]) \
+#go("F",1,[*F   /   Evaluation actions on finite fibers*]) #h(1fr) #go("F",223,[Topic index]) \
 The integral action, the scalar comparison and reconstruction from small labelled subsets. Start at #F(2) for the definitions or #F(174) for the sharp inverse.
 
 #go("S",1,[*S   /   Critical points of linear covariance models*]) #h(1fr) #go("S",329,[Topic index]) \
@@ -112,7 +112,7 @@ The tie in this example can be removed by varying four coefficients, as on #F(18
 = From an observation to a theorem
 
 #subsection[What is intrinsic to the family?]
-The order determines multiplication on the normalization. Integral equivalence of these actions recovers the order up to a permutation of the sheets (#F(2)–#F(3)). Over the real disk the scalar table is exactly the set of unsigned valuation vectors. Adding selected sign tests is equivalent to keeping signed valuation vectors (#F(145)–#F(151)). When individual sheets of one branch cannot be separated, repeated whole branches still recover the multibranch Hilbert function (#F(189)).
+The order determines multiplication on the normalization. Integral equivalence of these actions recovers the order up to a permutation of the sheets (#F(2)–#F(3)). Over the real disk the scalar table is exactly the set of unsigned valuation vectors. Adding selected sign tests is equivalent to keeping signed valuation vectors (#F(145)–#F(151)). When individual sheets of one branch cannot be separated, repeated whole branches still recover the multibranch Hilbert function (#F(189)). The optimal cost depends on the branch indices (#F(206)).
 
 For a critical scheme, take the kernel of the relative differential on the order (#F(40)). It describes the classes admitting a stationary lift. A determinant decides which lifts generate the given gradient ideal. With a generating height mark and quadratic data the individual Morse indices can be read from the order (#F(44)). The joint comparison on #F(30) addresses analytic equivalence.
 

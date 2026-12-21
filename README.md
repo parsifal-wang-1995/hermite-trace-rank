@@ -32,7 +32,7 @@ The [three-sheet example](foundation/evaluation.pdf#page=9) separates the first 
 
 **What does the tensor contribute?** With unrestricted labelled projections the scalar information is already classical. A difference appears when a measurement must preserve entire branches. Repeating a column preserves all nonzero Smith factors. Repeating its input and output at separate sites changes the action reading. In a [three-branch example](foundation/evaluation.pdf#page=205) even the Smith lists on every branch union agree, yet the Hilbert values at $(3,5,17)$ are 9 and 8.
 
-The [whole-branch theorem](foundation/evaluation.pdf#page=189) recovers the entire multibranch Hilbert function. For fixed labelled branch indices and a supplied normalization defect bound $D$, a bounded number of adaptive scalar readings suffices at one chosen discount, with $O(\log(D+2))$ bits per answer. With $r$ indices all at least two and one at least three, a list fixed before seeing any answers can require order $D^{r-1}$ readings. [Proof and computation guide](foundation/README.md#12-whole-branches).
+The [whole-branch theorem](foundation/evaluation.pdf#page=189) recovers the entire multibranch Hilbert function. For fixed labelled branch indices and a supplied normalization defect bound $D$, a bounded number of adaptive scalar readings suffices at one chosen discount, with $O(\log(D+2))$ bits per answer. The [classification for every index tuple](foundation/evaluation.pdf#page=206) gives the exact growth of the preselected list. For $(2,2,2)$ it is linear in $D$. For $(2,2,3)$ it is quadratic. [Proof and computation guide](foundation/README.md#12-whole-branches).
 
 ## The inverse from small projections
 

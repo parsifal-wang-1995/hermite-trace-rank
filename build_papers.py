@@ -8,17 +8,17 @@ import pymupdf
 import typst
 
 ROOT = Path(__file__).resolve().parent
-PAPERS = {"foundation/evaluation": 206, "applications/statistics/indices": 329}
+PAPERS = {"foundation/evaluation": 223, "applications/statistics/indices": 329}
 GUIDES = {
-    "foundation/evaluation": (2, 7, 145, 151, 30, 40, 73, 160, 174, 189, 206),
+    "foundation/evaluation": (2, 7, 145, 151, 30, 40, 73, 160, 174, 189, 223),
     "applications/statistics/indices": (2, 17, 323, 96, 173, 47, 102, 233, 273, 280, 297, 329),
 }
 INDEXES = {
-    "foundation/evaluation": (2, 10, 18, 27, 30, 35, 40, 44, 54, 59, 63, 68, 73, 80, 84, 87, 94, 99, 110, 124, 134, 145, 160, 174, 189),
+    "foundation/evaluation": (2, 10, 18, 27, 30, 35, 40, 44, 54, 59, 63, 68, 73, 80, 84, 87, 94, 99, 110, 124, 134, 145, 160, 174, 189, 206),
     "applications/statistics/indices": (2, 17, 28, 41, 47, 63, 90, 102, 110, 121, 126, 140, 146, 155, 173, 184, 192, 203, 211, 219, 230, 233, 250, 273, 280, 297, 323),
 }
 PARTS = {
-    "foundation/evaluation": (1, 2, 18, 30, 40, 54, 73, 87, 94, 99, 110, 124, 134, 145, 160, 174, 189, 206),
+    "foundation/evaluation": (1, 2, 18, 30, 40, 54, 73, 87, 94, 99, 110, 124, 134, 145, 160, 174, 189, 206, 223),
     "applications/statistics/indices": (1, 2, 17, 28, 41, 47, 63, 90, 102, 110, 126, 146, 155, 173, 184, 192, 203, 219, 233, 250, 273, 280, 297, 323, 329),
 }
 

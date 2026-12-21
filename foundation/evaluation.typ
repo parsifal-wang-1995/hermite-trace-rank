@@ -35,7 +35,7 @@ Take an analytic potential in $k>=2$ residual variables. Suppose its central lea
  [#link(<recognition>)[160]], [Recognize the gradient orders in a prescribed Smith family.],
  [#link(<ordinary>)[174]], [Reconstruct the marked action and prove the two sharp bounds.],
  [#link(<branches>)[189]], [Recover a curve filtration when only whole branches are accessible.],
- [#link(<routes>)[206]], [Index of all topics, including contact classes and jet orders.])
+ [#link(<routes>)[223]], [Index of all topics, including contact classes and jet orders.])
 
 The placement calculation assumes the local functional rules on pages 4–6. The corresponding determinant calculations work over the valuation ring directly.
 
@@ -3517,7 +3517,7 @@ Split over $pi^L=t$, where $L="lcm"_i e_i$. A query repeats every sheet of branc
 
 The classical computation is polynomial in $D+1$ for fixed indices. The constants need not be small. With a list chosen before any answers the query bound becomes $O_e ((D+1)^(r-1))$.]
 
-When every index is at least two and some index is at least three, this last bound is sharp. For $r>=3$ in that range the linear copy bound is sharp even adaptively. Both lower bounds allow varying discounts and omission of branches.
+When every index is at least two and some index is at least three, this last bound is sharp. For $r>=3$ in that range the linear copy bound is sharp even adaptively. Both lower bounds allow varying discounts and omission of branches. Page 206 gives the classification including small indices.
 
 The calculation develops the whole-branch problem on page 17. The earlier #link("../invariants/branch-filtrations.pdf")[branch filtration study] proved recoverability, and the #link("../invariants/repetition-bounds.pdf")[copy budget study] obtained a bounded adaptive query count for two branches. Here we treat arbitrary fixed branch data and finite precision.
 
@@ -3817,7 +3817,304 @@ $ (1,1), quad (u_1^3,u_2^2), quad (0,u_2^3), quad (u_1^4,0). $
 Rounding the answers to 32 fractional bits gives $H(3,4)=4$ before the exchange and three afterwards. The implementation rejects ambiguous replies among 1,077 candidate descriptions for these indices and defect bound. This experiment uses a particular discount. The general precision guarantee uses the existence argument and grid on pages 198–199.
 
 #pagebreak()
-#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   206]
+#part[XVII   /   The dependence on the branch indices][INDICES ONE AND TWO   /   206]
+= Optimal growth for every tuple <quotas>
+The number of branches in the bound on page 189 can overestimate the number of independent price choices. We now give the exact order of growth for every fixed index tuple. Keep the observation rule on page 189. For the sharp copy bounds allow omission of whole branches. All upper bounds on the number of queries alone also hold with strictly positive counts.
+
+Put $m=abs({i:e_i>=2})$ and
+$ p=max(0,m-1-bold(1)_("all indices equal two")). $
+The pair cases are $(a,b)$ and $(1,a,b)$ up to order, with $a,b>=2$. Use the first row below whenever $p=0$.
+
+#band[*Resource theorem.* The optimal number of adaptive answers is bounded. The optimal number on a preselected list is of order $D^p$. The optimal maximum number of copies of one sheet has the following orders.
+#table(columns:(40%,32%,28%),inset:4pt,stroke:none,
+ [Indices], [One discount], [Varying],
+ [$p=0$], [constant], [constant],
+ [Pair cases with $p>0$], [$D slash log D$], [constant],
+ [All other cases], [$D$], [$D$])
+
+These orders hold as $D$ grows with $e$ fixed. The trivial rank-one filtration needs no observations. Every lower bound allows exact answers, adaptive choice of the counts for the copy bounds, and omission of branches.]
+
+The preselected and adaptive query bounds can each be attained with the corresponding copy budgets. The single discount may depend on the supplied bound. The claims about lists and copies concern the least worst-case cost of recovery, with no restriction on classical computation.
+
+== Three branches
+For $(1,1,e)$ the cost stays bounded. With one index one and two larger indices a changing discount permits bounded counts. With all three indices at least two, even $(2,2,2)$ requires linearly many copies at some step. But $(2,2,2)$ needs just a linear list, whereas $(2,2,3)$ requires a quadratic list. The distinction comes from the first pivot and the last power available on a branch.
+
+#pagebreak()
+#tag[THE QUOTA TABLE   /   207]
+= Specifying a number of powers per branch
+Use $pi$ orders on the power columns of page 190. A quota $l$ specifies $0<=l_i<=e_i$ columns on each branch, of total size $k=sum_i l_i$. Let $d(l)$ be the least determinantal order among these choices. At log prices $w$ with $y_i=q^(-w_i)$ the sum of the first $k$ shifted Smith orders is
+$ D_k (w)=min_(sum_i j_i=k) (d(j)-j dot w). $
+Thus the table gives $H$ by page 190.
+
+#band[*Exposure.* Every quota realizes this minimum at some prices, allowing ties. At given prices the minimizing $k$-sets are the bases of an ordinary vector configuration. Each such basis can occur as the first $k$ pivots of a minimizing elimination.]
+
+Maximize $D_k (w)+l dot w$. This rational linear program with an auxiliary variable is bounded above by $d(l)$ and attains its maximum at rational prices in log units. At an optimum $l$ belongs to the convex hull of the minimizing quotas, by separation.
+
+At rational shifts use a common ramification. Take $k$ generic row combinations preserving the minimum minor order on each $k$-set. Finitely many leading cancellations can be avoided over the infinite residue field. Invert a minimizing square submatrix on the left. All entries are now integral by Cramer's rule. Reducing gives the asserted vector configuration. The same minimizing sets for real shifts can be obtained by rational shifts, since the defining comparisons are rational linear.
+
+== Reaching the integer quota
+Every union of branches has rank in this configuration at least its sum of quotas by the convex hull statement. Thus we can select an independent representative for each of $l_i$ slots assigned to branch $i$. Here is the elementary argument. For each subset of slots the union of its allowed columns has rank at least its cardinality. If equality holds for a proper nonempty subset, solve there first and pass to the quotient by its span. The conditions persist by applying the original condition to unions with that subset. Otherwise take any nonzero choice for one slot and pass to its quotient, using the strict inequalities. Induction proves exposure.
+
+#pagebreak()
+#tag[OBTAINING A QUOTA ENTRY   /   208]
+= A small error in price is harmless
+To finish page 207, at rational shifts a minimizing $k$-set has the first $k$ Smith orders of the whole matrix. Projection can only increase these entries, by counting generators modulo powers after a common shift. Their sum is the minimum, so equality holds throughout. In particular an initial least entry can be chosen inside the set. After pivoting, the remaining set again has minimum determinantal order for its size. Thus the set can be used first, beginning with any of its columns attaining the least entry. The pivot comparisons are rational linear in log prices, so this statement extends to real shifts as before.
+
+#band[An answer decoded on page 194 gives both the prices and the shifted Smith orders at the optimum. For each component $G$ take any $i in G$. Each power $X^h$ of $R_i$ gives one discounted shifted pivot $q^h y_i$, with its multiplicity.]
+
+Indeed the full list is the shifted list of a supporting permutation, which can be taken from greedy elimination. Combine and sort the lists. In particular the query gives the lower bound $D_k (w)+l dot w$ for every $d(l)$. If $w$ differs from an exposing price by less than $1 slash (3n)$ in every coordinate, up to a common translation, rounding that lower bound up gives $d(l)$. The error is at most $2k$ times the stated distance. Comparing products to powers of $q$ and squaring positive quantities avoids evaluating logarithms.
+
+== Rounding charges
+If counts increase coordinatewise, the minimizing prices increase weakly. Indeed page 192 implies submodularity of $M$ by integrating a single price increment at a time, first on generic segments and then by continuity. For two optima use their componentwise minimum at the smaller counts and maximum at the larger. Their combined reciprocal charge cannot increase by rearrangement, so uniqueness proves the claim.
+
+Consequently increasing the real counts by factors at most $1+epsilon$ increases prices by factors at most $sqrt(1+epsilon)$ by homogeneity. Take $K=64 n(P+2)$ in place of the earlier $K$ and still $1-2 slash K<=q<=1-1 slash K$. Count factors at most $1+1 slash (4n K)$ now suffice for the rounding argument.
+
+#pagebreak()
+#tag[PARTIAL QUOTAS   /   209]
+= Fixing the full and empty branches
+For a requested quota divide the branches into full, partial and empty, meaning $l_i=e_i$, $0<l_i<e_i$ and $l_i=0$, respectively. Force all powers of the full group first, then the partial group, then the empty group. This is possible by a factor greater than $q^(-P)$ between successive groups, since every pivot exponent before pricing lies in $[0,P]$.
+
+Under this separation the support function is a sum of functions in the three groups separately. Indeed the increment after earlier groups uses the determinantal order of the union with all their columns minus their fixed total order. Within the partial group we have the same problem for these contracted orders. One can realize them by picking the earlier columns first and clearing below their pivots. The quota to expose in the partial group gives the desired $d(l)$ after adding the order of the full columns.
+
+#band[With $v$ partial branches we need only $O_e ((D+1)^(max(0,v-1)))$ preselected queries for the whole pattern of full, partial and empty branches.]
+
+At any exposing prices within the partial group there is no adjacent gap greater than $P$ in the sorted log prices. Otherwise the higher branches would be exhausted before the lower ones contributed, contrary to partiality. Take the least log price to be zero. Thus the prices lie in $[1,q^(-n P)] subset [1,2]$.
+
+For that point let $c_i=y_i^2 b_i slash e_i$ with any supporting slope, as on page 191. The counts lie in $[1/2,4]$. Scale one designated count to $B_0=64 n K H_0$ and round all counts up in the prescribed classes. List just this first rounded count and all admissible possibilities up to $8B_0+H_0$ for each remaining partial branch. The rounding factor is at most $1+8H_0 slash B_0$. This meets page 208.
+
+Use fixed counts near $1024 B_0$ and $B_0 slash 1024$ for the full and empty groups. By $c_i<=y_i^2<=2 c_i$ at the optimum these give strict separation for the desired entries. With no partial branches use just these two fixed levels. There are boundedly many patterns. This proves the assertion.
+
+#pagebreak()
+#tag[ONLY DOUBLE BRANCHES   /   210]
+= Two counts can be made equal
+Suppose every index is two, $r>=2$. Page 209 gives the desired exponent $r-2$ except when every branch is partial. Then the quota is $l=(1,dots,1)$.
+
+#band[There are exposing prices for this quota and a supporting combination for which two of the unrounded counts coincide.]
+
+Start with exposing prices by page 207. If just one price is largest, decrease it to the second largest. The quota remains minimizing. Indeed some minimizing $r$-set there uses the changed branch, since its power-zero column can pivot first by the unit row. A cheaper set using that branch would already have been cheaper before the decrease, since it uses at least one power there.
+
+At the resulting maximum tie choose two top branches $i,j$ and any supporting slope. Order them so that $c_i<=c_j$ in $c_a=y_a^2 b_a/2$. Now increase just $y_i$ until a minimizing $r$-set first contains both columns there. Such a price exists by separation of the pivots, and the quota remains minimizing up to that point.
+
+== A supporting slope on the other side
+At the endpoint take a minimizing basis of quota $l$. By the vector configuration on page 207 we may exchange in the missing column of $i$ while keeping its other column. Indeed the two columns are independent in that configuration, so the expansion of the missing one has a nonzero entry outside $i$. We now have two columns at $i$ and at most one at $j$.
+
+Use this basis first in the elimination, pivoting the constant power of $i$ first. The largest discounted term comes from $i$. Its other term is at least the smaller of the two terms of $j$, since the latter is outside the first $r$. Thus $y_i b_i>=y_j b_j$ for this slope and $c_i>=c_j$. Between the endpoints the active slopes are constant on finitely many open segments, with both adjacent slopes active at every change. Allowing convex combinations at the changes gives equality somewhere by continuity, including if no increase was needed.
+
+Scale the equal counts to $B_0$ on page 209 and round them independently. List all choices of the pair but vary only the other $r-2$ coordinates. Page 208 recovers the entry. This proves the remaining preselected upper bound.
+
+#pagebreak()
+#tag[LOWER BOUNDS WITH SMALL INDICES   /   211]
+= A high branch with one marked power
+It remains to prove the lower bounds outside pages 201–204. We first treat two cases at once.
+
++ All indices are two and $r>=3$. Designate one branch as high. The other $b=r-1$ are called the lower branches.
++ There are at least two singleton branches and $m>=2$. Designate a singleton as high and take the $b=m$ nonsingletons as lower branches. Leave every other singleton unmarked.
+
+On a lower branch $i$ mark powers $e_i n_i,e_i n_i+1$. On the high branch mark just one power, at depth $n_*=3N$. Take exponent $2 n_*+1$ in the first case and $n_*$ in the second. On unmarked singletons use the same depth $3N$. The distinct lower depths lie in $[N,2N]$ with $n_1=N$. Use the construction on page 201 with a matrix of $b+1$ rows on $2b+1$ marked coefficients. Change just the independence of the $b+1$ first marks. Include the diagonal and all tails starting at $t^(n_i+1)$, with the specified depths also on the high and unmarked branches.
+
+#band[The normalization defects agree and are at most $n(3N+1)$. The Hilbert functions differ already at the precisions retaining just the first marks and the diagonal through degree $3N$ in $t$.]
+
+Indeed there is an unmarked power-zero column at depth $3N$, on the high branch itself in the first case. Retain its coefficients through that degree. As on page 201 it keeps the diagonal independent of the marked rows. Use the first marked exponent plus one as precision on every marked branch.
+
+== The possible change
+On a column set containing an unmarked zero column use the diagonal pivot there, eliminating its redundant tail as on page 202. Other unmarked powers are independent tails. If there is no such column, using the diagonal on a marked zero column deletes a first mark and removes the rank difference. The cheapest deletion is unique by the distinct marked depths. A set without any zero column cannot contain all first marks. Thus the only change requires all the first marks, no seconds and an unmarked zero column.
+
+#pagebreak()
+#tag[THE EFFECT OF THE HIGH BRANCH   /   212]
+= A missing price window
+Continue with $Q=q^L$, $U=1 slash Q$ and log prices in $t$ units as on page 201. At a distinguishing query the prices for the deficient matrix must again satisfy all comparisons between a first mark and a second on the changed set. Thus
+$ abs(w_i-w_1-(n_i-n_1))<1 quad (1<i<=b), $
+$ w_*-w_1>3N-N-1. $
+There is no upper comparison for the high branch because its second marked power is absent. This permits one fewer independent position for a narrow window.
+
+The highest price is on the high branch or on an unmarked singleton. Its zero column pivots first. Each lower power still has unpriced cost between $n_i$ and $n_i+2$ along such a pivot order. For an unmarked zero pivot this follows as on page 203. When the high zero itself is marked, subtracting it introduces only entries of order at least $3N$ on lower zero columns. The separate tail row on every lower power gives the same upper bound as before. Thus these estimates hold on the incident slopes and on their active combination.
+
+#band[At a distinguishing query
+$ abs(log_U (c_i slash c_1)-(n_i-n_1))<4 quad (1<i<=b), $
+and some count is at least $c_1 U^(4N-2) slash n$.]
+
+For the last claim sum $e_j c_j=y_j^2 b_j$ over the branches with highest price. Their combined slope includes the unit term, hence is at least one. Use $c_1<=y_1^2$ and the displayed high price inequality.
+
+== Two consequences
+Use distinct multiples of thirteen in the indicated range for $n_2,dots,n_b$. One preselected query distinguishes at most one pair, giving the lower bound of order $D^(b-1)$ by taking $N$ proportional to $D$. This is exactly the exponent on page 206 in both cases.
+
+For the copy lower bound instead use $n_2=N+8$. The first window gives $1<c_2 slash c_1<U^12$. The high count bound and the Bernoulli argument on page 204 give a linear lower bound, even when the discount can change between queries. Both conclusions include the case of three branches of index two.
+
+#pagebreak()
+#tag[ONE SINGLETON   /   213]
+= When the unit can change branches
+Let there be just one singleton, labelled zero, and $m>=2$ nonsingletons. Put first and second marks at $e_i n_i$ and $e_i n_i+1$ on the latter. Change just the rank of the first $m$ columns as on page 201, using $m$ rows. Use distinct depths $n_i$ with $n_m$ exceeding every other one by at least four, and give the singleton depth $n_m$. Keep the diagonal and the same tails. The singleton zero column preserves independence of the diagonal. Retaining it through $t^(n_m)$ and just the first marks on the other branches distinguishes the Hilbert functions.
+
+Again the only changed sets include the singleton, all first marks and no second marks. At distinguishing prices we have
+$ abs(w_i-w_1-(n_i-n_1))<1 quad (1<i<=m), quad w_0>w_m-1. $
+For the last inequality replace the singleton by the second mark at $m$. The diagonal now deletes the first mark there by page 202. The order for the independent matrix increases by just $1 slash e_m$. This unchanged set cannot tie the changed one at the relevant minimum.
+
+#band[For $1<i<m$ the first window on page 212 holds. For the largest depth there are two possible tests. Take $G={m}$ if $w_0>w_m$ and $G={0,m}$ otherwise. Put $a=sum_(i in G)e_i$ and $f_a (x)=log_U ((1+(a-1)U^(-x)) slash a)$. Then
+For $G={m}$ one has
+$ abs(log_U (c_m slash c_1)-(n_m-n_1))<4, $
+and for $G={0,m}$ one has
+$ abs(log_U ((c_0+e_m c_m) slash (a c_1))-(2n_m-n_1+f_a (n_m)))<6. $]
+
+Indeed the first pivot is the unit on zero or on $m$. After either choice all remaining powers on every branch $i$ have costs between $n_i$ and $n_i+2$, using $n_0=n_m$, by the same tail argument as on page 212. In the second case the group has one unit and $a-1$ such terms, and both prices are within a factor $U$ of $y_m$. Summing their charges gives the displayed bounds, also at a maximum tie.
+
+#pagebreak()
+#tag[THE LOWER CLASSIFICATION   /   214]
+= Counting the windows with one singleton
+Take $n_1=N$, choose distinct multiples of thirteen for the intermediate depths in $[N+1,2N-4]$ and for the largest in $[2N,3N]$. The same defect bound $n(3N+1)$ works. Now a query can distinguish at most two pairs by page 213. The intermediate depths are determined within windows of width eight. Each of the last two tests gives at most one largest depth since $2x+f_a (x)$ increases at rate at least one.
+
+Thus the list length is at least of order $D^(m-1)$. If $m>=3$ choose $n_2=N+8$ and $n_m=2N$ as in the copy argument on page 204. Then $1<c_2 slash c_1<U^12$ and some count is at least $c_1 U^(N-6)$ by either last test. This proves the linear copy lower bound.
+
+== A single discount in the pair cases
+Suppose $m=2$ and $p>0$ in a pair case on page 206. Use page 213 for one singleton or page 203 without it. Fix a large defect bound and choose the common discount. In the short example take depths $1,17$. The required ratio in at least one of the windows lies strictly between one and $U^40$. It is the ratio of two integers of size at most $n C$ where $C$ is the copy budget. Thus
+$ U^40>1+1 slash (n C). $
+For a second example at the same input bound take depths $1,2N$ with $N$ proportional to $D$. This forces $C>=U^(2N-7)$. Both pairs are needed even with adaptive counts, since the single discount is fixed before seeing any answers.
+
+#band[Together these inequalities give $C>=c_e D slash log D$ for large $D$. Indeed $log U$ is bounded below by a constant times $1 slash C$, so $C log C$ is at least of order $D$.]
+
+The remaining cases with $p=0$ have constant upper bounds already by pages 209–210, after a minor adjustment. With no varying count in those constructions use fixed, sufficiently separated integer levels and a discount sufficiently close to one. The precise argument follows on page 215.
+
+#pagebreak()
+#tag[CONSTANT LISTS   /   215]
+= The cases with exponent zero
+When at most one branch has index greater than one, each quota has at most one partial branch. The full group, partial branch and empty group need only strict price separation as on page 209. Select counts satisfying page 194 in three fixed levels, with a ratio greater than sixteen between successive levels. At $q$ close to one as on page 208 this guarantees price ratios greater than $q^(-P)$, by $c_i<=y_i^2<=2 c_i$. The ordered Smith costs therefore give every requested entry exactly. The counts need not grow.
+
+== Two indices equal to two
+For the tuple $(2,2)$ this recovers all entries except $d(1,1)$. Take the additional query $(1,1)$ in counts, without congruence requirements. By page 210 there are exposing prices for the missing quota at equal counts. Rescale those prices to give the required counts. This is the unique optimum.
+
+#band[Two different values of the missing entry with identical boundary data give different answers at these counts.]
+
+Indeed reducing the entry can only decrease the second partial sum of the ordered Smith costs, leaving every other partial sum fixed. Thus $M$ increases weakly. At the optimizer before the change the decrease in that partial sum is at least one by exposure. The increase in $M$ there is strict. Equality of the minima would force the new optimizer to be the old one, impossible.
+
+Only finitely many integer tables need be tried. If a trial is not realizable, use it only when it gives ordered Smith costs throughout, a Smith sum of the form on page 191, and a unique optimum at equal counts exposing the central entry. These tests are finite by the formulas on pages 191 and 207, or by real algebraic inequalities at a rational discount after writing the discounted minima as maxima of monomials.
+
+For a quantitative gap take $q$ as on page 208. On $[1,2]^2$ the old objective has a uniform positive lower bound on curvature from the charges, and both Smith sums are uniformly Lipschitz by page 191 for realizable tables. At the old optimum the increase is at least $q^P (1-q)^2$. Indeed the second discounted pivot $v$ increases to at least $v slash q$, the third was at most $v$ and their product is fixed. Within a small constant times $(1-q)^2$ of the old optimum at least half this gain persists. Farther away the old cost alone gains order $(1-q)^4$. Both optima lie in this box.
+
+#pagebreak()
+#tag[THE PAIR CASES   /   216]
+= Keeping a singleton at the top price
+For the pair cases with $p>0$ write $e_1,e_2$ for the two larger indices. If there is a singleton, first omit it to recover the quotas omitting it. For the quotas containing it we need to contract its power-zero column. This is accomplished whenever its price is maximal, by taking the unit pivot there and continuing with the other columns.
+
+On the two remaining branches consider the Smith sum after that pivot, or the ordinary sum when there is no singleton. Use $pi$ units and orient the branches so $y_1 slash y_2=q^(-w)$ with $w>0$. On each sector
+$ j<w<j+1, quad j=0,1,dots,P, $
+the sum has the form $a_1 y_1+a_2 y_2$ with the exponents of page 191. The same exponents work throughout a sector for every discount. The last sector gives the whole extreme ray beyond $P$. Interchange the two branches for negative $w$.
+
+#band[In the singleton experiment use $c_0=kappa c_1$ with $e_1<=kappa<=2e_1$. Define
+$ beta=cases(e_1 slash a_1 &"without a singleton", min(e_1 slash a_1,(e_1+kappa) slash (1+a_1)) &"with a singleton"). $
+The query is inside the sector, with the singleton maximal if present, whenever
+$ q R_j<c_1 slash c_2<R_j slash q, quad R_j=q^(-2j-1)e_2 slash (beta a_2). $]
+
+Indeed set $y_1^2=beta c_1$, $y_2^2=e_2 c_2 slash a_2$. These prices have the required ratio. Without a singleton the supporting equations hold. With it, if $beta=e_1 slash a_1$, then $y_0=sqrt(c_0)>=y_1$ works. In the remaining case set $y_0=y_1$. The next page proves that the unit contribution can be split as required.
+
+All count choices below satisfy the congruences on page 194 for the retained branches. Thus we can recognize a successful query from the prices. With a singleton the slopes are recovered by $a_1=b_0+b_1-1$, $a_2=b_2$, since no wall joins the second branch to a tied maximum in an open sector.
+
+#pagebreak()
+#tag[SHARING THE UNIT   /   217]
+= Why the two count bounds agree at a tie
+At $y_0=y_1>y_2$ and nonintegral $w$, the first pivot can be taken on branch zero. Its slope is then one, and the other slopes are $a_1,a_2$. Taking the first pivot instead on branch one gives slope at least one there, hence a slope at most $a_1$ on branch zero since the sum of these two slopes is fixed. The second branch slope has not changed.
+
+When the second expression for $beta$ on page 216 is smaller we have $a_1<=e_1 slash kappa<=1$. The required singleton slope is
+$ b_0=kappa (1+a_1) slash (e_1+kappa) in [a_1,1]. $
+Take a convex combination. The resulting $b_1=1+a_1-b_0$ supplies the other supporting equation.
+
+#band[*At a wall.* At any $w>0$, including integer $w$, the same construction works for every convex combination of incident slopes of the two-branch problem.]
+
+Indeed first take the preceding comparisons to the wall separately from the two sides. This supplies both allocations for each incident slope. Then mix the allocations with the given coefficients and distribute the resulting unit contribution as above.
+
+== Covering the range
+For fixed $q$ and $kappa$, the count ratios produced at $w$ are the interval of values
+$ q^(-2w) e_2 slash (beta a_2) $
+as the supporting slope varies. On moving to the right, $a_1$ increases weakly and $a_2$ decreases weakly by convexity in $y_1 slash y_2$. Hence $beta$ decreases weakly. These intervals increase strictly between different $w$ and have no gaps, including at slope changes. This proves the asserted coverage for positive $w$, above the first endpoint. For both designs
+$ 1<=beta<=3 e_1, quad q^P<= a_2 slash e_2<=1. $
+For the ordinary sum the upper bound follows from the unit pivot on branch one. For the contracted sum use the second expression in the minimum.
+
+The two-sided collection of sector formulas supplies every quota by page 207. At a successful query the individual exponents of each $a_i$ can be read at the chosen rational discount by page 195, even if a different discount is used in the next sector.
+
+#pagebreak()
+#tag[ONE DISCOUNT   /   218]
+= A linear list with fewer copies
+A pair calculation will be run in each orientation and, if a singleton occurs, both with it and with it omitted. Within a calculation keep $kappa$ constant. For this take admissible integers $h_0,h_1$ in the required proportion and multiply both by the same integer congruent to one modulo $H_0$. Such a starting pair exists since the congruence classes have fixed spacing. With no singleton take $c_1$ in its original class. Thus the admissible $c_1,c_2$ can each be rounded upward with gaps bounded in terms of $e$ alone.
+
+#band[Use a single rational $q$ with
+$ frac(log(P+2),16(P+1)) <= t_0=-log q <= frac(log(P+2),8(P+1)). $
+Then $1 slash (3 e_1)<= R_j <= (P+2)^(3/8)$ by page 217. A geometric grid over this range with log spacing at most $t_0 slash 4$ needs $O_e (P+1)$ entries.]
+
+For each grid value $v$ round $c_2$ upward from $B slash (t_0 v)$ and $c_1$ upward from $v c_2$. Here $B$ is a sufficiently large constant depending only on $e$. The second rounding changes the log ratio by at most $t_0 slash 4$ since $v c_2>=B slash t_0$. All counts are $O_e (1 slash t_0)$ because $(P+2)^(3/8)=O(1 slash t_0)$. This supplies a hit on page 216 for every sector, although the slopes were unknown when the list was made. The grid can equivalently be chosen by rational comparisons with fixed fractional powers of $q$.
+
+== Decoding
+Use a rational $q$ in the prescribed open interval for the exact alternative of page 200. The denominator can be an arbitrarily large prime and the difference between numerator and denominator a multiple of $H_0$, so the required choices are dense. For finitely many calculations impose all the denominator and congruence requirements on $q$ simultaneously.
+
+One can also use the separation grid on pages 198–199 inside this interval. The inverse interval length is still polynomial in $P+2$ and $q^P$ is bounded below by an inverse polynomial, which suffices in the determinant estimate. Thus the logarithmic precision bound is retained for a suitable single discount.
+
+#pagebreak()
+#tag[CHANGING THE DISCOUNT   /   219]
+= A linear list with bounded counts
+Now fix one admissible count tuple for each calculation so that $gamma=c_1 slash c_2>1$ and $kappa$ is as on page 216 when needed. Everything here is constant in the defect. For any proposed sector and its actual exponents write
+$ F(t)=log R_j (exp(-t)). $
+This function is continuous for $t>=0$. At zero its value is zero. As $t$ tends to infinity it tends to infinity since $F(t)>=(2j+1)t-log(3e_1)$. A crossing $F(t_*)=log gamma$ therefore exists.
+
+#band[A grid of $O_e (P+1)$ discounts suffices for all crossings. It is enough to use bounded spacing, sufficiently small in terms of $e$, in the reciprocal $1 slash t$.]
+
+Indeed $F(t)<=(3P+1)t$ by page 217. Consequently
+$ frac(log gamma,3P+1)<=t_*<=frac(log(3e_1 gamma),2j+1). $
+On $[t_* slash 2,2t_*]$ we claim a Lipschitz bound $C_e slash t_*$. The linear term has this bound. Each slope is a sum of $e_i$ exponentials with nonnegative exponents in the expression $exp(-h t)$. Its derivative is bounded in magnitude by $2e_i slash t_*$ since $x exp(-x)<=1$ for $x>=0$.
+
+At the crossing $a_2>=e_2 slash (3e_1 gamma)$. At twice the time it is at least the square of this lower bound divided by $e_2$, by Cauchy–Schwarz. Thus its logarithm satisfies the bound on the interval. In the ordinary problem $a_1>=1$. With the singleton the first expression for $beta$ is used only when $a_1>=e_1 slash kappa>=1/2$, and the other denominator is always at least one. This proves the claim for the logarithm of the minimum too.
+
+Hence every $abs(t-t_*)<c_e t_*^2$ gives $abs(F(t)-log gamma)<t$ for a small fixed $c_e>0$. This is exactly the hit condition of page 216. Use a sufficiently fine constant spacing in $1 slash t$, then perturb to the dense set of exact discounts on page 218. This use of varying discounts concerns exact observations.
+
+#pagebreak()
+#tag[ADAPTING THE SMALL BUDGETS   /   220]
+= Finding just the missing lines
+We finish the pair cases by achieving bounded adaptive query count at either copy budget. The lines are the distinct pairs of slope polynomials observed on open sectors. Their number is bounded by $n!$. The lines and their order are independent of discount, for the rational discounts of denominator greater than $n$, by the pivot comparisons and page 195. A boundary between lines has integral log price ratio $w$.
+
+== Learn the two extremes
+For a single discount use a count ratio greater than $q^(-2P-1) q^(-P)$, possible with $O_e (1 slash t_0)$ copies by page 218. The slope bounds on page 217 force $w>P$. For changing discounts take $q$ sufficiently close to one that $q^(-3P-1)<gamma$, with the same effect. Apply both orientations. With no changes the same line is returned twice. In all open extreme regions we know the exponent lists by the last paragraph of page 217.
+
+#band[For neighboring lines on the discovered list, compute their crossing at a reference discount of denominator greater than $n$. Orient the branches so that this crossing is at $w>=0$. Put $j=floor(w)$. Predict the right known line on sector $j$, and ask for a hit on this prediction using page 218 or 219.]
+
+If there is a missing line, the crossing lies strictly between the first wall leaving the left line and the last wall entering the right line. Indeed at the first wall the left line strictly exceeds the right, and the opposite holds at the last. Consequently sector $j$ is inside this gap, and the same wall positions apply at the chosen discount.
+
+On that sector the right line predicts count ratios no smaller than the actual ones, by the monotonicity on page 217. The chosen ratio thus forces an actual optimum with $w>j$, at or before the final wall, since at that wall the right line already gives a larger required ratio. This uses the coverage of the intervals on page 217, so it also forces the singleton to be maximal if present. An open answer gives a missing line. A wall answer gives a missing neighbor as explained on page 221.
+
+#pagebreak()
+#tag[WALL NEIGHBORS   /   221]
+= A bounded number of assignments
+Suppose the preceding query gives an integral ratio exponent $k>0$, with the singleton price maximal when it is included. Read the discounted pivots by page 208. With a singleton discard one term of value $y_0$. The unit can always be used first there. Divide the remaining list by $y_2$. This gives the powers of $q$ with exponents
+$ h_(1 j)-k quad "and" quad h_(2 j) $
+from either incident sector, without identifying their branches. Indeed the ordered Smith costs are continuous in the price shifts. Recover the integers by comparisons with powers of $q$.
+
+#band[Try all assignments of $e_1$ entries to the first branch and the rest to the second. Add $k$ back to the first entries. There are at most $binom(e_1+e_2,e_1)$ assignments. For the correct assignment for either neighbor the predicted hit on its sector recovers that line.]
+
+Discard impossible assignments, including negative or excessive exponents and a missing unit on the top branch in the ordinary problem. Use pages 218–219 on the remaining predictions for sectors $k-1$ and $k$. Keep an answer only if the observed price lies in the intended open sector with the singleton maximal when present. In that case the supporting combination always gives the true line, regardless of the prediction. An integer price on which no line changes is handled by this same rule.
+
+== Termination
+In a gap with a missing line the first query must either exhibit one or give a wall with at least one missing neighbor, by page 220. Answers outside the indicated range can simply be discarded. Thus if the test supplies no new line the original neighbors are consecutive. Repeating after each insertion takes a bounded number of tests since the number of possible lines is bounded in terms of $e$ alone.
+
+This completes the proof of page 206. The role of omission is explicit. With a single singleton in the pair calculation it lets us run the ordinary two-branch experiment and then the contracted one. All lower bounds allowed such omission. Pages 189–199 and 207–210 give the asserted query bounds with positive counts throughout. #h(1fr) □
+
+#pagebreak()
+#tag[CHECKING THE CLASSIFICATION   /   222]
+= Examples with the same list length
+The next three tuples all have $p=1$, so each needs a preselected list of linear size in the worst case. They have different copy requirements. The depth vectors and precision vectors are in the branch order displayed. In each pair change just the independence of the first marked columns.
+
+#table(columns:(25%,22%,29%,24%),stroke:none,inset:5pt,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [Indices],[Depths],[Precisions],[Two values],
+ [$(2,2,2)$],[$(1,4,12)$],[$(3,9,26)$],[16, 15],
+ [$(2,2,1,1)$],[$(1,4,12,12)$],[$(3,9,13,13)$],[16, 15],
+ [$(1,2,2)$],[$(9,2,9)$],[$(10,5,19)$],[12, 11])
+
+In the first example on page 211 use the third branch as high, marking the coefficient of $u_3^25$. In the second use the third branch again, marking the coefficient of $u_3^12$ and leaving the fourth branch unmarked. In the third use page 213 with the singleton listed first.
+
+#band[*What changes on adding a singleton?* With two double branches alone even a preselected list has bounded size. Adding one singleton makes the list linear but permits bounded repetitions with a varying discount. Adding a second singleton forces linear repetitions too. These are worst-case statements over all curves with the specified indices.]
+
+== Finite checks
+#raw("invariants/lab/check_branch_counts.py") uses the matrix of powers of consecutive positive integers as on page 205 and replaces the last first mark by the sum of the preceding first marks. It computes every power-column determinantal order and compares the changes to the marked-column test. Truncation of the generating rows gives the Hilbert values directly.
+
+The checks also expose every quota in each example by integer price differences, verify the two endpoint inequalities of page 210 at three discounts, and compare both allocations of the unit on page 217. Two more singleton examples use indices $(1,2,3)$ and $(1,3,3)$. The bounds for arbitrary inputs and the adaptive budget argument are written proofs.
+
+#pagebreak()
+#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   223]
 = Topics and dependencies <routes>
 Begin with the integral action, then choose an observation. Direct determinant calculations use no placement assumption. The first column links to the start of each topic.
 
@@ -3847,7 +4144,8 @@ Begin with the integral action, then choose an observation. Direct determinant c
  [#link(<signed>)[145–159]], [Signed tropicalization], [Generators, sparse probes and duality on small projections.],
  [#link(<recognition>)[160–173]], [Gradient orders], [One stationary reading and the signed inverse problem.],
  [#link(<ordinary>)[174–188]], [The marked inverse], [Affine configurations, height precision and sharpness.],
- [#link(<branches>)[189–205]], [Whole branches], [Adaptive queries, tie resolution and precision.])
+ [#link(<branches>)[189–205]], [Whole branches], [Adaptive queries, tie resolution and precision.],
+ [#link(<quotas>)[206–222]], [Counts and indices], [Optimal growth for every tuple of branch indices.])
 
 #band[*Two ways to continue.* For the real inverse problem follow pages 30–53, then pages 145–151 and 174–188. For deformation invariants follow pages 18–26, then pages 54–93. The statistical examples are applications of these constructions.]
 

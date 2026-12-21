@@ -1,6 +1,6 @@
 # Evaluation actions on finite fibers
 
-**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=206) · [Exact examples](check_orders.py)
+**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=223) · [Exact examples](check_orders.py)
 
 The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. For a first application follow the [numerical coefficient](evaluation.pdf#page=151) to the [marked reconstruction theorem](evaluation.pdf#page=174). With one common contact order, the sharp label cutoff is two more than the residual dimension. The [statistics chapter](../applications/statistics/indices.pdf#page=273) also treats unequal rates in the simple, plane quartic and [ternary cubic families](../applications/statistics/indices.pdf#page=297). Four other uses of the same action follow.
 
@@ -71,6 +71,7 @@ The summary below specializes the comparison to the midpoint. The paper gives th
 | [Whole branches, pp. 189–197](evaluation.pdf#page=189) | Integer repetitions and one fixed midpoint discount | A bounded adaptive query count for the entire multibranch Hilbert function at fixed indices. |
 | [Finite precision, pp. 198–200](evaluation.pdf#page=198) | A defect bound and the branch indices | Logarithmic precision by a sparse polynomial separation argument. A separate exact decoder starts from the scalar's minimal polynomial. |
 | [Lower bounds, pp. 201–205](evaluation.pdf#page=201) | Fixed indices at least two with some index at least three | Sharp preselected list length and, from three branches on, sharp copy growth. [Example](evaluation.pdf#page=205) and [direct checks](../invariants/lab/check_adaptive_filtration.py). |
+| [All index tuples, pp. 206–222](evaluation.pdf#page=206) | Branch indices, with omission allowed for the optimal copy bounds | The exact asymptotic orders of the optimal list and repetition costs. [Checks of the small-index cases](../invariants/lab/check_branch_counts.py). |
 
 The [plane cubic calculation](evaluation.pdf#page=188) completes the sharpness proof for two variables. It gives two local inverses of the same ordered heights. The full [ordinary inverse checks](check_ordinary_inverse.py) include the initial configurations and their rational coordinates.
 
@@ -253,8 +254,12 @@ In a split curve the labels above a single branch may have to be kept together. 
 | --- | --- |
 | Adaptive readings at a single chosen discount | $O_e(1)$ for the entire function |
 | Bits in the answers taken together | $O_e(\log(D+2))$, optimal in order for total rank at least two |
-| Copies of one sheet in any reading | $O_e(D+1)$, sharp for $r\ge3$ if every index is at least two and some index is at least three |
-| Readings selected in advance | $O_e((D+1)^{r-1})$, sharp if every index is at least two and some index is at least three |
+| Copies of one sheet in any reading | At most $O_e(D+1)$. See the [full table](evaluation.pdf#page=206) for the sharp rates with omission allowed. |
+| Readings selected in advance | $\Theta_e(D^p)$ with the exponent below, for total rank at least two |
+
+Let $m$ count the indices at least two. Then $p=\max(0,m-1)$ unless every index equals two. In the latter case $p=\max(0,m-2)$ by the [equal-count argument](evaluation.pdf#page=210). These list bounds hold even with all counts required positive.
+
+For the optimal copy bounds allow omission of whole branches. At $p=0$ the required number is bounded. At $p>0$ it grows linearly except for $(a,b)$ and $(1,a,b)$ with $a,b\ge2$, up to permutation. In those cases [one chosen discount](evaluation.pdf#page=218) requires order $D/\log D$, while [varying the discount](evaluation.pdf#page=219) permits bounded counts. The [examples](evaluation.pdf#page=222) distinguish list length from the copy requirement.
 
 The constants can be large and the general decoder has classical cost polynomial in the numerical bound for fixed indices. [Pages 193–195](evaluation.pdf#page=193) explain how a single answer encodes multiple groups at an optimizer tie. [Pages 196–197](evaluation.pdf#page=196) recover the full piecewise linear function. For two branches the [earlier analysis](../invariants/repetition-bounds.pdf#page=25) gives sharper copy counts, including the effects of varying the discount.
 
