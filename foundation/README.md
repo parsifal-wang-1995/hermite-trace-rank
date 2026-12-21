@@ -55,6 +55,7 @@ The construction starts with [multiplication on the normalization](#1-why-an-act
 | [Reciprocal directions, pp. 134–144](evaluation.pdf#page=134) | Real critical points scaling with weights $2,n-2$ in the $D_n$ series | The Smith lists of every stationary order, the exceptional coefficient, and a sharp subset size for finding the pole. [Exact tests](check_reciprocal.py). |
 | [Signed comparison, pp. 145–151](evaluation.pdf#page=145) | The ordinary scalar table and a finite set of positive binary tests, for a real lattice of any rank | The signed valuation set and its minimal generators. [Decoder](signed_lattice.py) · [Independent tests](check_signed.py) |
 | [Support of a probe, pp. 152–155](evaluation.pdf#page=152) | All scalar tables after appending one row at a time with at most $k$ nonzero entries | Recovery for $k=n-1$. Below that, [continuous ambiguity](evaluation.pdf#page=155) even on all the stationary orders. [Checks](check_sparse_probes.py) |
+| [Reversal, p. 156](evaluation.pdf#page=156) | Unsigned projected colengths | Whether any signed valuation projection changes under parameter reversal, and the smallest size of such a projection. |
 
 The summary below specializes the comparison to the midpoint. The paper gives the proof for every interior site with the function leg at the left endpoint.
 
@@ -225,3 +226,5 @@ The normalized leading terms then form a single line. Relative to one reference 
 The [decoder](signed_lattice.py) takes a dictionary of colengths indexed by frozen label sets, using infinity for dependence, and a callback for the binary tests. It returns the minimal generators and answers signed membership queries. [Independent checks](check_signed.py) compare the output with direct real coefficient spaces on 2,099 price vectors.
 
 The [sparse row theorem](evaluation.pdf#page=152) asks what is lost even if the actual coefficients of every probe are available. In the monogenic family with distinct generic first directions, the data on every stationary order, one query at a time, recover exactly the original order modulo $t^k$ when $2\le k\le n-1$. A family of dimension $\binom{n-k}{2}$ can still agree when $k<n-1$.
+
+The [rotation test](evaluation.pdf#page=156) compares the parity of two finite conditional orders on a dependent leading pair. This unsigned test can decide [equivalence of a real family to its reversal](../applications/statistics/indices.pdf#page=218) in the $D_n$ series with distinct even height germs. The proof uses the [four-label inverse](../applications/statistics/indices.pdf#page=211). Outside the hypotheses the same parity information need not decide equality of orders.

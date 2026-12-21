@@ -27,7 +27,7 @@ Four is sharp for the labelled indices with these marking conventions. Without a
 For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale on page 4 the squared readings are 10 and 9. Both tests detect rectangles in a sign cube. For even $p$ some directions give two ramified sheets. Their location identifies the symmetric branch.
 
 == From the evaluation action to statistical questions
-#table(columns: (16%, 84%), stroke: none, inset: 2.55pt,
+#table(columns: (16%, 84%), stroke: none, inset: 2.35pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<readings>)[2–16]], [Recovering the real indices. A classical implementation uses projected colengths and the Hessian.],
  [#link(<realization>)[17–27]], [Realizing any analytic isolated germ within fixed bounds, with unfoldings and one positive scale square.],
@@ -46,7 +46,8 @@ For odd $p$ the two colengths on four sheets are 3 and 4. At the midpoint scale 
  [#link(<lower>)[173–183]], [One logarithm in every dimension and its necessity for independent sampling.],
  [#link(<sextic>)[184–191]], [The exact minimum for sextic jets in every dimension.],
  [#link(<dinverse>)[192–202]], [All real $D_n$ height inverses at one center. A sharp triple test.],
- [#link(<darcs>)[203–210]], [Unequal rates. Contacts, descent and the opposite real side.])
+ [#link(<darcs>)[203–210]], [Unequal rates. Contacts, descent and the opposite real side.],
+ [#link(<fourtest>)[211–218]], [A sharp fourth-label test for the full real inverse.])
 
 The common input is the evaluation action in *Evaluation actions on finite fibers*. For the fixed pencil the last inverse recovers its full restriction table from real height gaps at the maximal real count, with a mean position in one parity.
 
@@ -3737,7 +3738,7 @@ Normalize $H$ by $beta$ and rescale $Y$ by $b$ to apply that statement. The actu
 
 All Hessian determinants have order $2(n-2)$, by the weights or by $2u_i f''(u_i)$ before scaling. Thus centering just subtracts $n-2$ from the ordinary exponents. Theorem B of the foundation paper gives agreement of all stated readings. This proves the fixed sample theorem. #h(1fr) □
 
-Only individual scalar tables have been kept. The integral actions in the common labelling are pairwise different by page 195 and Theorem L. A joint measurement as in Theorem M can distinguish them. The next page uses a single kind of additional real feasibility test.
+Only individual scalar tables have been kept. The integral actions in the common labelling are pairwise different by page 195 and Theorem L. A joint measurement as in Theorem M can distinguish them. The next page uses one additional real feasibility test on triples. Page 211 treats unequal rates.
 
 #pagebreak()
 #tag[199   /   THE MISSING REAL TEST]
@@ -3972,3 +3973,150 @@ The two ordinary tables agree, as do the Hessian orders. Yet on the other side o
 #raw("invariants/lab/d_contacts.py") accepts the gap orders in position order, the cut $p$ and optional equality labels for the heights. Use #raw("None") for a vertical tie across the cut. The returned data give both minimal covers, the opposite-side permutation and indices, the Hessian orders and every projected colength.
 
 The independent script #raw("check_d_contacts.py") checks the inverse and gap determinant valuation for 28,296 patterns, including the vertical case. It also constructs five arcs over rational function fields. It obtains the gaps from actual critical heights, the Hessian orders by differentiation and all projected colengths by elimination over the valued field. One of the vertical examples has an analytic potential and needs a double cover for just the two points over zero.
+
+#pagebreak()
+#tag[211   /   THE SHARP NUMBER OF LABELS]
+= A real inverse by signed tropicalization <fourtest>
+Give the labelled heights but hide the positions, the cut and all normal form coefficients in the real inverse of page 203. Work on a common splitting disk, without permuting the height labels. Use the signed valuation sets of the ordinary critical order on small subsets, in the sense of *Evaluation actions on finite fibers*, page~145.
+
+#band[*Recovery theorem for $n>=5$.* Signed valuations on at most four labels and the heights determine the labelled indices and the real right class. The two vertical labels can be interchanged. Given the central sign $sigma$, three labels suffice for even $n$. For odd $n$ at most *one further binary answer* on four labels is needed after the triple observations. Both cutoffs are sharp.]
+
+In fact the rank information used by the algorithm comes from the ordinary scalar table on pairs and triples. For two edges $i k,j k$ sharing $k$, test
+$ delta({i,j,k})>delta({i,k})+delta({j,k}). $
+By page~151 of the foundation paper this detects proportionality of their leading differences. Each edge has a nonzero leading difference vector in the plane. Orient it temporarily from $k$ to the other endpoint. When proportional we can tell by one positive test whether these two vectors point the same way.
+
+== The binary query
+On a set $S$ write $d_i=delta(S)-delta(S without {i})$. Order is now measured in integer units on the splitting disk with parameter $s$. Ask if for some real $z>0$
+$ s^(d_i-1)e_i+z s^(d_j-1)e_j $
+belongs to the projected ordinary order. This is an equality test at one fixed positive scale by Theorem C. On a triple with proportional leading differences a positive answer means the same direction. The fourth-label query on page 214 uses this same rule. Its exponents require the ordinary colength of the indicated four-set, obtainable from the scalar table or from the contact formulas for either candidate.
+
+The leading vectors can be studied in the normal form because state changes act on them by the same invertible derivative at the center. Elimination of the positive square gives the same order.
+
+#pagebreak()
+#tag[212   /   FINDING THE FIRST DIRECTION]
+= At most three exceptional edges
+Let $B$ collect the endpoints of the edges whose first-coordinate difference does *not* strictly dominate the second-coordinate difference in the normal form. Domination means strictly smaller order. We show how to find $B$ without the coordinates.
+
+First take $b!=0$. By $Y=b/X$ the difference of the two $Y$ coordinates has order
+$ lambda_(i j)+eta-w_i-w_j. $
+Thus an edge is exceptional precisely when $w_i+w_j>=eta$. The two largest $w$ are equal, at the two nearest points to zero, by page 204. Order the depths temporarily as
+$ D,D,C,w'_4,...,w'_n $
+with $C>=w'_4>=...>0$. Then $eta=D+T$ with $2T=C+sum_(j>=4) w'_j$. Since $n>=5$ we have $w'_4<T$.
+
+#band[If $D<T$ there are no exceptional edges. If $D>=T>C$ there is just the edge at the pole. If $C>=T$ there are all three edges of a consecutive triple containing the pole pair.]
+
+In the last case each of the three positions has strictly greater depth than any exterior position. For the vertical case the vertical edge itself is exceptional. An axis point produces two more exceptional edges exactly when its depth is at least $eta$, half the sum of all axis depths. There are at least three axis points, so at most one can qualify. The same conclusions on consecutiveness and strict depth separation hold.
+
+== A graph read from triples
+Use the edges of the complete graph as vertices of a second graph. Join two incident edges when the inequality on page 211 holds. All nonexceptional edges have horizontal leading vectors in the normal form. They come from a connected spanning graph since we deleted at most the edges on three vertices. Thus they belong to one connected component of the second graph. The other edges have nonzero vertical component, so cannot join it.
+
+This component is uniquely largest. The complement recovers $B$ as claimed. Keep one representative of $B$ if it is nonempty. On the retained labels all pairs are nonexceptional, so the triple tests on page 199 sort them up to reversal. This orders the exterior positions and locates $B$ as one block.
+
+#pagebreak()
+#tag[213   /   THE INNER POSITIONS]
+= Resolving the order inside the block
+When $B$ is empty, page 199 applies directly. When it has size two, these are the two nearest saddles. Place them in descending height order, allowing the vertical tie. The next exterior position on the left has greater height than both, and the next on the right has smaller height than both. At least one neighbor is present. This fixes the orientation.
+
+Now let $abs(B)=3$. In true position order the three heights decrease, with a possible tie only at the pole. There are two cases. Write $L$ for the extra position when it is left of the two saddles, $R$ when it is on their right.
+#table(columns: (1fr,1fr,1fr),inset:5pt,stroke:none,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [Position order inside $B$],[Index of the extra point],[Adjacent exterior heights],
+ [$L$, saddle, saddle],[2],[Below the whole block],
+ [saddle, saddle, $R$],[0],[Above the whole block])
+
+#band[Both exterior neighbors, when present, fall on the same side of the entire height interval of $B$. Thus the extra label and the cut *inside* the block can be found before choosing an exterior orientation.]
+
+Indeed the inner position gaps have strictly higher order than either adjacent exterior gap by page 212. In the contact recursion on page 205 the inner edges therefore split later than either adjacent edge. More explicitly the depth increments inside a child add positive multiples to the height orders, after the exterior edge's value is reached. Thus the inner height differences have higher order than the adjacent exterior ones. This applies with the zero mark too. The signs now follow from page 193, since just outside $B$ one moves down from a maximum or a right saddle in the first case, up from a minimum or a left saddle in the second.
+
+== When the central sign is known
+Reversing only the exterior order interchanges the numbers of exterior points on the two sides. The two possible counts of negatives differ in parity exactly when $n-3$ is odd. Thus for even $n$, $sigma=(-1)^q$ fixes the orientation without a fourth label. For odd $n$ we need to decide on which side a single exterior label lies.
+
+#pagebreak()
+#tag[214   /   THE LAST BINARY ANSWER]
+= Why one exterior label suffices
+Take $S$ consisting of $B$ and any exterior label $a$. Write $j$ for the extra label of page 213.
+
+#band[Apply the test of page 211 on $S$ to $a,j$. It succeeds exactly when $a$ lies on the same side as the extra point.]
+
+First let $b!=0$. Every triple in $S$ contains an exceptional pair, so the sum of its depths is strictly greater than $eta$. By page 209 the basis $1,X,Y,X^2$ attains the full colength on $S$. To interpolate the value vector supported at $i$ with value one, multiply by $X$ and interpolate at the four positions by a cubic. The coefficient of $X^2$ in the original basis is
+$ C_i=frac(u_i,product_(k in S without {i}) (u_i-u_k)). $
+The coefficients of $X$ and $1$ are $C_i$ times elementary symmetric polynomials of positive degree in the other three positions, up to signs. The coefficient of $Y$ is $C_i$ times their product divided by $b$, up to sign. Hence only $C_i$ has order $-d_i$ and all the others have strictly higher order. The test cancels a single leading coefficient. It succeeds exactly for opposite signs among $C_a,C_j$.
+
+In increasing order on $S$ the signs of the $C_i$ alternate except across the pole, where they agree. Thus $C_a,C_j$ have opposite signs on the same side and equal signs on opposite sides.
+
+== The vertical pair
+Use the same basis. Its quadratic part in $X$ interpolates at the two nonzero coordinates and zero, taking the average of the vertical values at zero. The coefficient of $Y$ uses their half-difference divided by the vertical magnitude. For each vertical label the quadratic coefficient has order $-w_a-w_j<-eta$, and for the other labels the $Y$ coefficient is zero. The other polynomial coefficients have strictly higher order by ordinary interpolation. The two vertical signs agree, and the quadratic coefficient signs alternate at the three distinct positions. This proves the same test.
+
+The orientation is now fixed. Pages 193 and 203 supply the labelled indices and the class. The number of binary queries remains $n log_2 n+O(n)$ given the scalar table. #h(1fr) □
+
+#pagebreak()
+#tag[215   /   THE TWO POSSIBLE ORDERS]
+= The residual ambiguity after triples
+Suppose $n$ is odd and $abs(B)=3$. Keep all ordinary and Hessian-centered scalar tables and every signed valuation projection of the ordinary order through size three. We show that the exterior reversal from page 213 is always possible in this observation model, after common ramification.
+
+#band[The only other candidate reverses the order of the whole list while preserving the internal order on $B$. It has the same central sign and it changes the index of every exterior label. For distinct height germs it gives a second real right class.]
+
+The adjacency conditions hold since the two exterior neighbors are both below all of $B$ or both above. All the other exterior comparisons reverse in just the required fashion. More explicitly, reading outwards from either end of $B$ starts with the same direction of comparison on both sides and then alternates. The parity test on page 213 is unchanged. Exterior labels move to the other side at the same distance in the list from the block. One side starts with an exterior saddle, the other with an extremum, so the indices change.
+
+== Contacts and signs
+Keep the labelled position contacts. They are still obtained by taking minima of consecutive contacts, since the three positions form a strictly closer cluster. Each distance from outside to any member of $B$ has the same order. The valuations of the adjacent height gaps under this reordering satisfy the same formula with the transported contacts. Indeed the exterior edges are simply read in reverse, and for the two edges meeting $B$ the internal differences have higher order. In the sum on page 204 each outside position has the same distance order to every inner edge. The same argument applies to the shorter list in the vertical case. Uniqueness of the recursion gives the claimed contacts, and page 209 gives the same scalar tables.
+
+On triples meeting $B$ in at most one point all first-coordinate comparisons reverse together. With two inner points only the two edges to the exterior can be parallel. Their relative signs are unchanged. Within $B$ all leading differences have nonzero vertical components. Their relative vertical signs are determined by the unchanged internal order and cut, using $Y=b/X$ or the two vertical signs. Parallelism itself is read by the scalar inequality. This covers all conditional bits on triples by pages~146 and 151 of the foundation paper. On pairs the unit row fixes the initial sign relation. For a tie at the pole the vertical labels can be matched by sign.
+
+#pagebreak()
+#tag[216   /   SHARPNESS ON ONE PATH]
+= Even heights can hide a change of side
+Here is sharpness even with the separate scalar tables of *all* stationary orders supplied. Let $N>=2$ be even, $n=N+3$ and $p=2$. Take the following $n$ distinct heights in position order.
+$ 3t^(3N), quad 2t^(3N), quad t^(3N), quad
+ -(N+j)t^(N+2), quad -j t^(N+2) quad (1<=j<=N/2). $
+Use the first three entries only once, followed by the displayed pairs in increasing $j$. All heights are even in $t$, and the comparisons on page 193 hold with $sigma=-1$.
+
+The first two gap orders are $3N$ and the others are $N+2$. The first contact depth is one, since the full denominator is $n-1=N+2$. The three inner points gain another $(3N-N-2)/2=N-1$ in depth. Thus their positions and mutual differences have order $N$. All other positions and remaining differences have order one. We have $eta=2N$. Both minimal covers are one.
+
+#band[On the two sides of a single analytic path, with labels identified by the even heights, the numbers of minima are $N/2$ and zero. This realizes both extreme counts for the sign. For $n>=7$ one rational model with $n$ entries realizes this very path through a fixed positive sample.]
+
+Indeed the exterior positions reverse across zero, moving to the left. The interior positions keep their order and signs. The new cut is $p'=N+2$. Use page 193 for the counts and page 197 for the analytic realization. At $n=5$ the same negative form and its deformations use six entries by page 63.
+
+== What is unchanged
+The substitution $t mapsto -t$ preserves orders of all labelled minors. It commutes with taking stationary derivatives in state variables, so all separate stationary scalar tables agree, without any genericity hypothesis. The same holds for centering by Hessian orders. In fact on at most three original labels even the integral evaluation orders agree exactly. The next page proves this stronger statement.
+
+#pagebreak()
+#tag[217   /   THE FIRST CHANGING RELATION]
+= What happens on four labels
+On page 216 call the three inner labels $B$. For a triple $S$ the projected orders, with labels matched by critical values, are as follows. Use $u$ for the leading coefficient vector of $X$ at order one, zero on $B$.
+#table(columns: (19%,56%,25%),inset:5pt,stroke:none,
+ fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [$abs(S ∩ B)$],[Projected order on three labels],[Colength],
+ [0 or 1],[$O bold(1)+t O u_S+t^2 O^S$],[3],
+ [2],[$O bold(1)+t O e_a+t^N O^S$, exterior label $a$],[$1+N$],
+ [3],[$O bold(1)+t^N O^S$],[$2N$])
+
+The coordinate differences put the order inside the given lattice. In the first row all $Y$ positions vanish to at least second order. In the second row both inner labels agree to order $N$. Page 209 computes the colengths in the table, proving equality. The only changing vector in these formulas is $u_S$, replaced by its negative. Thus no membership test inside any projected triple can distinguish the two sides.
+
+On $B union {a}$ the three inner deletion costs are $N+1$ and the exterior deletion cost is two. The relative sign in the conductor comparison therefore reverses. The binary answer on page 214 is necessary. The example on page 198 already forces three labels in even rank.
+
+== A seven-sheet example
+For $N=4$ the heights in position order for $t>0$ are
+$ t^6(3t^6,2t^6,t^6,-5,-1,-6,-2). $
+The numbers of minima, saddles and residual maxima are $(2,4,1)$ and $(0,4,3)$. The heights distinguish all seven sheets on either side. The ordinary order on all three inner labels is constant modulo $t^4$ and contains every multiple of $t^4$. The four-label comparison uses order four on the inner entry and order one on the exterior one.
+
+Thus the support size of an appended row and the number of labels retained in the projection play different roles. The final row has only two nonzero entries.
+
+#pagebreak()
+#tag[218   /   A TEST USING ONLY COLENGTHS]
+= Is the family equivalent to its reversal?
+Suppose a real analytic family in the setting of page 203 has distinct *even* labelled height germs. Use the original disk units. The sheets are analytic there because distinct analytic heights rule out any nontrivial permutation in the descent of an analytic potential. Equivalently each height singles out a unique sheet on the punctured disk.
+
+#band[For each $S$ of size at most four and $i,j in S$ distinct, test whether
+$ delta(S)+delta(S without {i,j})>delta(S without {i})+delta(S without {j}), $
+$ delta(S without {i}) equiv.not delta(S without {j}) mod 2. $
+The family is real right equivalent over the disk to its parameter reversal if and only if *no* pair passes both tests. If $n$ is even, checking through triples suffices.]
+
+If a pair passes, page~156 of the foundation paper detects a changed signed valuation set on that projection. Right equivalence would preserve the complete labelled order because the heights are unchanged and distinct. Conversely, if no pair passes, all required signed projections agree by the same reversal criterion. The recovery theorem on page 211 now gives the same normal form up to reflection. The height germs themselves agree, so the uniqueness proved on page 195 gives equivalence on the original disk. When the rank is even the sign is the same for the family and its reversal.
+
+Thus a question comparing two real problems can have a purely unsigned answer even when the individual labelled indices require additional real observations. On page 217 the first obstruction has size four.
+
+== Verification and scope
+The decoder #raw("invariants/lab/d_orientation.py") uses only comparisons of the heights, projected colengths and the indicated binary answers. It chooses the fourth-label test only in the three-point case and skips it for known sign in even rank. The script #raw("check_d_orientation.py") checks the inverse on 7884 contact patterns, including the vertical case, and checks the exterior reversal whenever the block has size three. On seven rational arcs it computes probe answers directly by elimination and augmentation of minors. It also checks the sharp examples through fifteen sheets.
+
+The binary observations are existence tests over positive real coefficients as on page~28 of the foundation paper. This cost counts answers, with no assumption that finite numerical sampling detects the successful coefficient.

@@ -2891,3 +2891,22 @@ These are orders since $u^2 in W$. They differ already modulo $t^3$. The full ex
 
 == Reproducibility
 #raw("foundation/signed_lattice.py") decodes signs from the table and the binary answers. #raw("check_signed.py") compares 2099 initial spaces with direct coefficient elimination. #raw("check_sparse_probes.py") checks 7224 projected contractions in ranks three through six at orders zero to two, and verifies the separate family $A_c$.
+
+#pagebreak()
+#tag[REVERSING THE DISK   /   156]
+= A sign change detected by unsigned data
+Let $L^-$ be obtained by $t mapsto -t$. Every scalar restriction reading is unchanged. On signed valuations the operation multiplies the sign of a finite coordinate of value $a$ by $(-1)^a$. The unsigned table can tell us whether this changes the signed *set*.
+
+#band[*Reversal test.* The signed sets differ exactly when some independent $J$ and two labels $i,j$ outside its closure satisfy
+$ delta(J i j)+delta(J)>delta(J i)+delta(J j), $
+$ delta(J i) equiv.not delta(J j) mod 2. $
+The least number of labels in a projection witnessing the difference is the minimum of $abs(J)+2$ over the successful tests.]
+
+Indeed on that pair the leading coefficient ratio on page 146 changes sign. Conversely, if the two sets differ on a projection, apply the signed comparison theorem to that projection. Some bit on a selected line must change. Its two finite orders have different parity. The colengths involved are precisely those of the original lattice on the named subsets. This proves both assertions.
+
+Equivalently every selected generator on the full set must have constant parity on its support for invariance. Each sign vector of a minimal generator must return to itself up to reversal, by uniqueness on page 147.
+
+== Other roots of unity
+For the initial *linear spaces* with zero constraints the same test works over $CC$ with congruence modulo $d$ for rotation by a primitive $d$th root of unity. A successful pair gives a changed line. If every test fails, the selected normalized lines agree. The lifted bases on page 148 recover the same initial spaces. The proof of that basis statement only uses linear algebra over the residue field.
+
+The criterion need not recognize equality of the full integral orders. In the four-point example on page 154 take $t u+t^2 u^3$ and its reversal. All conditional orders on each support are constant. Yet after negating the second generator to align the first directions, the quadratic coefficients differ by $2u^3$, outside the span of $bold(1),u,u^2$. In the statistics chapter a prescribed even height mark removes this ambiguity for the real $D_n$ inverse.

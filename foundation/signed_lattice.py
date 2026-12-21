@@ -93,3 +93,25 @@ class SignedLattice:
             if len({sign[i] * g.sign[i] for i in hit}) == 1:
                 need.difference_update(hit)
         return not need
+
+
+def rotation_obstruction(labels, delta, degree=2):
+    """A smallest projection on which rotation changes an initial space.
+
+    Return None for invariance under t -> zeta*t, zeta a primitive root
+    of the specified order. For degree two this also decides equality
+    of the two signed valuation sets. Only the entropy table is used.
+    """
+    if not isinstance(degree, int) or degree < 1:
+        raise ValueError("Use a positive integer degree.")
+    labels = tuple(labels)
+    for J in subsets(labels):
+        if delta[J] == inf:
+            continue
+        for i, j in combinations((i for i in labels if i not in J), 2):
+            a, b = delta[J | {i}], delta[J | {j}]
+            if a == inf or b == inf:
+                continue
+            if delta[J | {i, j}] + delta[J] > a + b and (a - b) % degree:
+                return J, i, j
+    return None

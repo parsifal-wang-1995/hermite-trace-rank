@@ -62,7 +62,7 @@ def integrate(roots, lead, vertical):
     return P, deriv2, (-H[0] if vertical else beta)
 
 
-def example(left, right, vertical=False):
+def example(left, right, vertical=False, *, matrices=False):
     """Supply the roots except the first positive point, or both vertical points."""
     if vertical:
         roots = left + right
@@ -104,6 +104,8 @@ def example(left, right, vertical=False):
     b = t ** order(beta)
     y = [(K(0) if vertical else b / v) if v else (-b if j == p - 1 else b) for j, v in enumerate(x)]
     mat = [[v**i if i else K(1) for v in x] for i in range(n - 1)] + [y]
+    if matrices:
+        return mat, h, p
     for labels, cost in data.table().items():
         if not labels:
             continue

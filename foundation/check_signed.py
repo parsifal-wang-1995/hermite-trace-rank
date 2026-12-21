@@ -12,7 +12,7 @@ from random import Random
 import sympy as sp
 from flint import fmpq_mat
 
-from signed_lattice import SignedLattice, subsets
+from signed_lattice import SignedLattice, indispensable, rotation_obstruction, subsets
 
 t = sp.symbols("t")
 
@@ -120,6 +120,25 @@ def test(A, limit):
     U = tuple(range(n))
     d = entropy(A)
     M = SignedLattice(U, d, lambda J, i, j: appended(A, J, i, j, d))
+    neg = A.subs(t, -t)
+    reversed_model = SignedLattice(U, d, lambda J, i, j: appended(neg, J, i, j, d))
+    witness = rotation_obstruction(U, d)
+    assert (witness is None) == (M.generators == reversed_model.generators)
+    if witness is not None:
+        J, i, j = witness
+        assert appended(A, J, i, j, d) != appended(neg, J, i, j, d)
+    for degree in range(2, 6):
+        # Compare the least possible size with direct flat tests on each projection.
+        first = rotation_obstruction(U, d, degree)
+        size = None
+        for S in subsets(U):
+            if any(
+                len({v % degree for v in g if v != inf}) > 1
+                for F, T, g in indispensable(sorted(S), d)
+            ):
+                size = len(S)
+                break
+        assert size == (None if first is None else len(first[0]) + 2)
     rows = coefficients(A, limit)
     count = 0
     for a in product(range(limit + 1), repeat=n):
