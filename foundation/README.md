@@ -1,6 +1,6 @@
 # Evaluation actions on finite fibers
 
-**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=323) · [Exact examples](check_orders.py)
+**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=335) · [Exact examples](check_orders.py)
 
 The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. The [comparison for blocks](#18-which-observations-distinguish-an-action-from-a-matrix) allows a separate valuation shift on each block of columns. It identifies the exact obstruction to obtaining the action reading by minimizing over block prices.
 
@@ -21,6 +21,7 @@ For a first application follow the [numerical coefficient](evaluation.pdf#page=1
 | [Trace degree, pp. 304–307](evaluation.pdf#page=304) | The inclusion of modules with invariant polynomial probes | The minimum degree is zero, two or three, depending on the partition. |
 | [One polynomial, pp. 308–314](evaluation.pdf#page=308) | Shifted Smith lists on blocks of one or two roots | The full contact tree up to within-block swaps. Four blocks per quota query are sufficient and sometimes necessary. |
 | [One flag, pp. 315–322](evaluation.pdf#page=315) | Leading coefficient spaces with the unit and a quadratic form in each block | The full contact tree for a polynomial order with at most three sheets per block. Sharp for this observation. |
+| [Equality, pp. 323–334](evaluation.pdf#page=323) | Compare coincidences within Cartesian powers | Matrix and action give the same full theory. The minimum arity can differ even on three roots. |
 | [C, p. 8](evaluation.pdf#page=8) | A full reading before and after a specified row is appended | Membership of that row in the evaluation lattice |
 | [D, p. 9](evaluation.pdf#page=9) | All subset readings including repeated sheets | These still miss affine moduli in a three-sheet family |
 | [E, pp. 10–13](evaluation.pdf#page=10) | A single full reading as the scale varies near zero | Colength at first order and a quadratic optimization over permutations at second order |
@@ -382,3 +383,13 @@ This sharpens the general trace comparison in the monogenic case. For several bl
 The lower bound at three uses a [simultaneous integral change preserving linear traces](evaluation.pdf#page=313). The [group of four](evaluation.pdf#page=320) can be hidden even from the block Hermite forms. Over all monogenic orders these degrees hold at every fixed discount and placement. The degrees also hold on local monogenic orders when all discounts must be covered. For the last row the attached local examples use discounts sufficiently close to one.
 
 The [rational decoder](flag_contacts.py) uses the block projectors and the input row spaces. Its [independent tests](check_flag_contacts.py) first reduce the actual polynomial evaluations and then hide the coordinates by rational orthogonal maps. The reference tree comes directly from root coefficients. The same checks verify the leading Gram determinants of the four-root obstruction.
+
+## 22. The diagonal on Cartesian powers
+
+When copies are compared, the permitted operation matters. With independent relabellings of each position, the [integral counterexamples](evaluation.pdf#page=306) survive matrix observations on every product. With simultaneous relabellings the observer can also ask if two positions refer to the same sheet. The permitted subsets are all unions of equality and block patterns.
+
+The [frame theorem](evaluation.pdf#page=324) identifies the complete information in this second model. For any full lattice, one fixed matrix scalar on every invariant subset of every power determines the entire labelled colength tables of every power, up to a common permutation. One fixed interior action scalar gives the same information. The proof uses a tuple of temporary labels. Lifting one coordinate supported on a particular frame costs a bounded number of orders independent of how many subsequent tests use it. The [finite bound](evaluation.pdf#page=326) is large.
+
+For sections $t^b x_i$ from a constant configuration, the [equivalent invariant](evaluation.pdf#page=327) is the ideal of all rational polynomial relations after affine normalization, up to relabelling. The [word construction](coincidence.py) uses only subsets of Cartesian powers. Over the rationals this recovers the actual affine class. On moving directions it recovers [truncated orders of polynomial values](evaluation.pdf#page=329). Purely transcendental parameters need not be distinguished.
+
+The [midpoint test](evaluation.pdf#page=330) returns to the first counterexample on [p. 9](evaluation.pdf#page=9). For the roots $(0,t,2t)$ and $(0,t,3t)$ the action needs three positions when repetitions of equality patterns are allowed. A matrix observer with arbitrary shifts on every pattern needs four. In the fourth power just one Smith order moves. The [checks](check_coincidence.py) compute every smaller pattern union, check the action formulas against every subset constraint, test the two colength formulas on arcs and verify polynomial relations by linear ranks.

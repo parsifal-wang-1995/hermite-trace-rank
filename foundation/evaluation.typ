@@ -21,13 +21,14 @@ $ C(A)=sum_(i in E) "ev"_i ⊗ e_i^* ⊗ e_i. $
 #band[*The dictionary.* The full action determines the order up to relabelling. At a fixed interior placement the scalar table of all restrictions is equivalent to the projected colengths. Over the real disk this is exactly the set of unsigned valuation vectors. Positive tests add the signs. Recording the successful coefficient itself can also recover ratios of leading determinants.]
 
 == What if labels come in blocks?
-Give a matrix observer all Smith lists after shifting each block of columns independently. Give an action observer repeated copies of whole blocks. The two descriptions are equivalent for symmetry orbits with suitable measurement parameters. For general partitions the action detects a failure of torus semistability in conditional flags. Three sheets suffice for a strict separation. Even the full inclusion with its Hermite form can miss a reading. The cubic trace recovers multiplication.
+Give a matrix observer all Smith lists after shifting each block of columns independently. Give an action observer repeated copies of whole blocks. The two descriptions agree for symmetry orbits at suitable parameters. Otherwise the action can detect failure of torus semistability. Comparing equality of sheets across all powers makes even one matrix scalar as informative as the action. For the midpoint in the three-sheet example the action needs three positions and the matrix four.
 
 #table(columns: (12%, 88%), stroke: none, inset: 3pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2]], [Construct the action and prove integral recovery.],
  [#link(<comparison>)[7]], [Invert the placed scalar by ordinary determinantal ideals.],
  [#link(<block-test>)[287]], [Test when shifted block Smith lists suffice and classify all partitions.],
+ [#link(<coincidence>)[323]], [Compare sheets across powers and recover all affine relations.],
  [#link(<trace-degree>)[304]], [Find the least trace degree, even with the full inclusion of modules.],
  [#link(<pairs-test>)[308]], [Recover the contact tree of roots from hidden pairs.],
  [#link(<flag-tree>)[315]], [Recover hidden triples from one flag with the Hermite form.],
@@ -44,7 +45,7 @@ Give a matrix observer all Smith lists after shifting each block of columns inde
  [#link(<ade-fiber>)[255]], [Compare all the inverse classes in a simple singularity.],
  [#link(<resolvents>)[271]], [Generate evaluation rows using symmetric matrix inverses.],
  [#link(<optimal-degree>)[278]], [Find the sharp degree after changing local coordinates.],
- [#link(<routes>)[323]], [Index of all topics, including contact classes and jet orders.])
+ [#link(<routes>)[335]], [Index of all topics, including contact classes and jet orders.])
 
 The placement calculation assumes the local functional rules on pages 4–6. The corresponding determinant calculations work over the valuation ring directly.
 
@@ -5907,7 +5908,238 @@ The order of limits matters. With fixed roots the limit as $q$ tends to one coun
 For arbitrary partitions of roots, hidden pairs allow recovery from shifted Smith lists. Hidden triples can require a quadratic trace, but their Hermite data still recover the whole contact tree from the single unshifted flag. At a hidden group of four, an orthogonal change can preserve even the integral inclusion while altering the tree and an action reading.
 
 #pagebreak()
-#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   323]
+#part[XXVI   /   Comparing sheets across Cartesian powers][THE DIAGONAL   /   323]
+= What if copies can recognize each other? <coincidence>
+In the preceding comparison the two observers could treat the same sheet differently. The matrix observer could shift an entire block, while the action retained a separate input and output on each sheet. We now give both observers the same elementary geometric operation on a product of fibers.
+
+Take any full lattice $L subset.eq O^E$. In its $k$th tensor power the new labels are words in $E^k$. Partition $E$ into blocks as on page 287 and let $G$ be the product of their permutation groups. Allow a subset $Omega subset.eq E^k$ precisely when it is invariant under the *same* permutation in $G$ on all positions.
+
+#band[In each position we know the block. We can also ask whether any two positions contain the same sheet. The allowed sets are exactly the unions of patterns of answers. No actual sheet name is supplied.]
+
+Indeed any two words with the same pattern are related by partial bijections inside the blocks. Complete those bijections to permutations. For an order, equality is the diagonal in the split generic fiber product. Projection to the chosen words always uses the original integral functions, as on page 2. The positions in the product are distinguished. We can use arbitrary Boolean combinations of the equalities.
+
+== Why this is a change of operations
+Without equality, one could require invariance under *independent* relabellings of the positions. Then the sets would be unions of products of whole blocks. Every integral equivalence within blocks as on page 304 respects those product subspaces in all powers. The separating pair on page 306 would still have identical matrix lists even with arbitrary shifts by block words, since the product basis changes are integral on each word of blocks. This also holds for the two polynomial orders on page 313.
+
+The result changes with the diagonal. Even when a matrix gives only one number on each permitted subset, all powers together recover the labelled information on every power up to a single relabelling. The same assertion holds for the action. We shall apply this to the affine parameter lost on page 9. Neither coefficient tests nor external rows are needed.
+
+#pagebreak()
+#tag[THE COMMON OBSERVATION MODEL   /   324]
+= One matrix scalar suffices <frame-test>
+Fix $s>0$ and $0<a<=1$. For $a<1$ use the action reading of page 4. For $a=1$ use the ordinary two-site scalar
+$ R(V)=sum_j exp(-s alpha_j) $
+of a matrix with Smith orders $alpha_j$. Denote either choice by $R$. Write $R_k(S)$ for its value on generators of the projection of $L^(⊗ k)$ to a nonempty subset $S$ of words. The corresponding colength is $delta_k(S)$.
+
+#band[*Reconstruction theorem with equality tests.* For a fixed choice of $a,s$, the numbers
+$ R_k(Omega) quad (k>=1, quad G Omega=Omega, quad Omega!=emptyset) $
+determine all the labelled tables $delta_k(S)$ up to a common permutation in $G$. Conversely those tables modulo a common permutation give the observations. In particular the matrix and the action have the same distinguishing power in this model.]
+
+The theorem holds for any specified subgroup $G$ of permutations if its entire family of invariant subsets is allowed. For the block groups, equality and block membership suffice. The proof uses arbitrarily many copies. Page 326 bounds how many copies can witness a difference at a specified depth with a conductor bound.
+
+== Reduction to a finite group orbit
+First keep all nonempty subsets of words through a fixed arity $d$. Once the vector of their readings is recovered up to $G$, Theorem B gives all their colengths with the same labelling. At $a=1$ use the same induction. On any subset the proper colengths give all Smith orders except the last by determinantal ideals. Subtract their contributions and take one logarithm. In the reverse direction the formulas of pages 6–7 apply directly.
+
+If two inputs agree at every finite arity up to some matching permutation, the sets of permissible matchings through arity $d$ are decreasing nonempty subsets of the finite group. Their intersection gives a single permutation working for all powers. It remains to recover each finite orbit. We will use only multiplicativity, additivity on disjoint sums, monotonicity under inclusion, and the value of a scalar power of $t$. These are common to both observers.
+
+#pagebreak()
+#tag[NO SHEET NAMES   /   325]
+= A frame of temporary labels
+Choose a tuple $u$ of $f$ labels with trivial stabilizer in $G$. For block permutations it suffices to list all but one label in each block. If $G$ is trivial, use the empty tuple. Fix any finite $G$-stable collection of word subsets $S$, possibly of different arities, and nonnegative integer weights $w_S$, not all zero. Write $R(S)$ for the corresponding labelled reading. Form the following invariant subset for a positive integer $k$.
+$ Omega_k=limits(union.big)_(sigma in G) {sigma u} times product_S (sigma S)^(k w_S). $
+Here the powers are Cartesian and $sigma$ acts on every letter. Distinct permutations give disjoint parts. The tuple $u$ sets the convention in which the subsets are written. The union removes the need to supply that convention to an observer.
+
+#band[Take $t^C O^E subset.eq L$ and let $R(Omega_k)$ be the single permitted reading. Then
+$ e^(-s f C) sum_sigma product_S R(sigma S)^(k w_S)
+<= R(Omega_k) <= sum_sigma product_S R(sigma S)^(k w_S). $]
+
+Indeed after projecting to one frame, the functions on its positions contribute only integral scalars. The image lies in the direct sum of the products of the projected lattices on the remaining positions. Conversely $t^(f C)$ times every coordinate vector supported on an individual frame is available by the conductor bound. This gives $t^(f C)$ times the direct sum inside the image. The common scalar is paid once, independently of $k$. Apply the four properties on page 324.
+
+== Inverting the bound
+Take the logarithm and divide by $k$. The limit is
+$ max_(sigma in G) sum_S w_S log R(sigma S). $
+These are the support values of the convex hull of the orbit of the log vector. Homogeneity and continuity give nonnegative real directions. Adding a common constant to any direction reduces to this case since the sum of the coordinates is known from the all-ones direction and is constant on the orbit.
+
+Every orbit point is exposed by its own vector since all have equal Euclidean norm. Thus the vertices give exactly the orbit, including the case of a single point. This completes the proof of page 324. #h(1fr) □
+
+#pagebreak()
+#tag[FINITE DETECTION   /   326]
+= How many positions can witness a difference?
+Here is one explicit, large bound. Suppose $n=abs(E)$, $t^C O^E$ is contained in both input lattices, and no permutation matches the labelled colengths through arity $d$. Put
+$ N=n^d, quad q=exp(-s slash a), quad
+ epsilon=frac(a(1-q)q^(d C),N^(1 slash a)), quad
+ B=1+log N+s d C. $
+For each permutation choose a disagreement on a smallest subset at some arity at most $d$. Include its translates. This gives a stable collection of size $m<=abs(G)^2$.
+
+#band[One invariant subset as on page 325 with at most
+$ f+d m ceil(T B) quad "positions, where" quad
+ T=frac(2(m B+s f C+log abs(G)+1),epsilon^2), $
+gives a difference at least one between the two log readings.]
+
+To see the separation in one coordinate, on the chosen subset the two lists have equal proper colengths. Thus their first Smith orders agree and the last orders differ by at least one, each at most $d C$. At $a=1$ the mass difference is at least $(1-q)q^(d C)$. At $a<1$ apply page 7. If $B_0$ is the common denominator $G_(m'-1)$ of the last term for a subset of size $m'$, it is at most $q$ raised to the common sum of the first $m'-1$ orders. The last terms therefore differ in a fixed direction by at least the same amount for every trial. Take infima. Since $R^(1 slash a)<=N^(1 slash a)$ the log readings differ by at least $epsilon$.
+
+Add $s d C$ to the log coordinates of both vectors on the stable collection. All entries now lie in $[0,B]$ by the conductor bound. Take a longer vector $x$ and write $y$ for the other, using Euclidean length. For every translate $y'$,
+$ x dot (x-y')=(norm(x)^2-norm(y')^2+norm(x-y')^2) slash 2>=epsilon^2 slash 2. $
+Use integer weights $floor(T x_i)$. The support gap is at least $T epsilon^2 slash 2-m B$, even after removing the common translation. The estimate of page 325 with $k=1$ loses at most $s f C+log abs(G)$. This proves the bound. It is an existence result for a distinguishing experiment. An exhaustive procedure may use all subsets up to this arity.
+
+#pagebreak()
+#tag[AN ARITHMETIC INVARIANT   /   327]
+= All polynomial relations of a configuration <cone-id>
+Consider a finite configuration $X=(x_i)_(i in E)$ of distinct points over a field $k$ of characteristic zero. Use its affine span of dimension $d>=1$. Fix $b>=1$ and let $A_X$ be the evaluations of polynomials over $k[[t]]$ at the sections $t^b x_i$. Choose an ordered affine basis from the points and send it to $0,e_1,dots,e_d$. Write $Z_X$ for the remaining normalized coordinates. A rational polynomial relation means $P(Z_X)=0$ with coefficients in $QQ$.
+
+#band[*Configuration theorem.* For fixed blocks, the equality tests of page 324 on all Cartesian powers determine exactly the ideal of rational polynomial relations of $Z_X$, up to a common block permutation. This holds for either scalar at every fixed allowed placement and scale.
+
+For rational points the answer is precisely the affine configuration up to relabelling. For algebraic points over $CC$ it is the configuration up to affine equivalence, relabelling and *simultaneous* algebraic conjugation.]
+
+To compare configurations use corresponding affine bases. The dimension, affine independence of every candidate basis and the scale $b$ are available once the labelled tables have been recovered by page 324. Indeed a pair has colength $b$. On any subset, the number of Smith orders at most $b$ is the rank of affine evaluations there.
+
+== From relations to the entire measurement family
+On a power the evaluations are those of the Cartesian configuration with each position scaled by $t^b$. As on page 13 the number of Smith orders at most $b j$ on any subset equals the rank of polynomial evaluations of degree at most $j$ there. For each coefficient of $t$ we may choose the polynomial coefficients independently subject to the degree bound from the scale. This also proves that all Smith orders are multiples of $b$.
+
+The ranks are determined by which rational polynomial minors vanish in the normalized coordinates. A common affine change gives an integral substitution on the scaled positions, including the translated constant multiplied by $t^b$. Hence the asserted relation data determine all readings. The converse uses only *affine* ranks on large powers. It will allow the polynomial to be chosen after the family has been specified.
+
+#pagebreak()
+#tag[ENCODING EQUATIONS BY WORDS   /   328]
+= One affine dependency tests a polynomial
+Label the affine basis $0,1,dots,d$. A list of $m$ words can be specified by its columns, which are maps $f$ from the $m$ positions to the sheet labels. A dependency among these points in a Cartesian power is a vector $lambda$ with
+$ sum_i lambda_i=0, quad sum_i lambda_i x_(f(i))=0 quad "for each column " f. $
+In every column below assign all unused positions to the origin labelled zero.
+
+== A linear system using just the available points
+Represent each scalar unknown $u$ by two positions. In one new column send these two positions to label one. This forces opposite weights there. Write $u$ for the weight at the first position, so the second has weight $-u$. The sum constraint is now automatic.
+
++ To impose $u+v=w$, send the positive positions of $u,v$ and the negative position of $w$ to label one. Reverse signs for subtraction. Equalities allow additional copies if an input occurs twice.
++ For multiplication by a coordinate of a nonbasis point $x_i$, send the positive position of $u$ to label $i$ and the negative positions of $d$ fresh variables $w_j$ to the basis labels $j$. This imposes $w_j=(x_i)_j u$ simultaneously. Keep the desired output.
++ To impose zero, send just the positive position of that variable to label one.
+
+#band[Clear denominators of $P$ and start with a free scalar $v$. Form the monomials times $v$ by the second operation. Add and subtract with integer multiplicities and impose zero on the result. Every variable is forced by $v$. Thus the dependency space has dimension one if $P(Z_X)=0$, zero otherwise.]
+
+Only selections of words were made. The integer coefficients are implemented by extra positions and columns. If some words coincide the rank on the set of distinct words is the same as on the list, and we subtract this rank from the original $m$. This proves the converse on page 327. Equality of relation ideals on algebraic tuples identifies the fields they generate with the indicated matching of generators, giving simultaneous conjugation.
+
+For background on encoding arithmetic by incidence see #link("https://arxiv.org/abs/2012.07361")[Kühne, Pendavingh and Yashfe]. Here the ambient configuration is fixed. All points in every test are words formed from its own labels.
+
+#pagebreak()
+#tag[FINITE AND INFINITE PRECISION   /   329]
+= What is visible for moving directions?
+Take now $x_i=x_i(t)$ over $O=k[[t]]$ with distinct reductions, and a chosen affine basis independent on reduction. Normalize over $O$ and keep the scale $t^b$. This time let the target be the order of $P(Z_X(t))$ truncated at $b$.
+
+#band[Use the same list of $m$ words on page 328. Let $H$ be the length of the image of their evaluation lattice modulo $t^(2b)$. Then
+$ min(b,v(P(Z_X(t))))=(m+1)b-H. $]
+
+Indeed the constant coefficients below $b$ contribute $b$. The other $b$ levels are the image of affine evaluations over $R=O slash (t^b)$, since every nonlinear term vanishes to order at least $2b$. The length missing from $m b$ is the length of the dependency module over $R$ by Smith reduction. The image length is unchanged by removing repetitions but we keep the original list size $m$ for the deficiency. Every auxiliary variable on page 328 is still determined by the free variable. Its allowed values form the annihilator in $R$ of the polynomial value. This has the claimed length. The number $H$ follows from the projected Smith orders. Thus after the common labelling of page 324 there is no need to specify coefficient probes.
+
+== A limitation already on constant directions
+On $0,1,c$ any transcendental $c$ has the same rational relation ideal. In particular there are uncountably many affinely distinct real configurations indistinguishable by the entire collection. For rational $c$ by contrast every different affine class can be separated at some finite arity. A single fixed bound on arity cannot work for all the rational classes. At bounded arity only finitely many ranks of the indicated evaluation matrices occur, hence there are only finitely many outcomes for the whole bounded experiment at fixed $b$.
+
+More precisely, through arity $k$ every entry in the tests of ranks is polynomial in $c$ with integer coefficients. There are only finitely many relevant minors and only finitely many exceptional parameters at which a generically nonzero minor can vanish. Thus even the labelled rank tables through this arity take their generic values away from a finite set.
+
+== The first example revisited
+The midpoint property of the example on page 9 is invariant under all permutations of the three labels. The next calculation separates it by a single equality pattern union on four positions. This avoids the large frame construction in that case.
+
+#pagebreak()
+#tag[THE MIDPOINT REVISITED   /   330]
+= Three positions versus four
+Consider the two real orders on $0,t,2t$ and $0,t,3t$ with all labels in one block. On each Cartesian power group words by their equality pattern. Allow the matrix observer all shifted Smith lists on these blocks. Allow the action observer any union of the blocks, with any positive number of copies per retained block as on page 287.
+
+#band[*Sharp arity for this pair.* The least arity distinguishing the two orders is three for the action and four for the matrix. The action experiment works at every fixed interior placement and scale. It uses no root names, external rows or numerical coefficient tests.]
+
+The bound counts positions in the Cartesian product. It does not count repetitions of a word. With all powers available, even the matrix scalar without shifts suffices by page 324. At arity one the orders in this example agreed on *all* labelled scalar readings.
+
+== The three-position experiment
+Keep the three constant words $D$ and the six words $P$ having all letters distinct. Let $q=exp(-s slash a)$. Give each word of $P$ the same integer number $N>=q^(-2)$ of copies and each word of $D$ one copy. Put
+$ m=(1+2q+2q^2+q^3) slash 6, quad B=6 N^(1-a) m^a. $
+In order of increasing third root the answers are
+$ Z_2 &=B+2 ((q+q^2) slash 2)^a + (q^2)^a, \
+ Z_3 &=B+3 ((q+2q^2) slash 3)^a. $
+Strict concavity gives $Z_2<Z_3$. For example at $a=q=1 slash 2$ we can take $N=4$. The two observers have access to the very same equality patterns.
+
+== What is being detected?
+Center the three unscaled roots by subtracting their mean. On the six permutations their coordinate sum vanishes. On a constant word it is three times the corresponding centered root. Exactly in the midpoint case this linear function misses one constant word. The conditional flag on the three constant words measures how evenly this mode can be shared. The next page gives the complete optimization.
+
+#pagebreak()
+#tag[THE EXACT THREE-POSITION FORMULA   /   331]
+= A single missing coefficient changes the answer
+Write $X,Y,U$ for the three coordinates. Use the centered roots of $f(U)=U^3+p U+r$ with pairwise distinct real constants. Thus $p!=0$. The affine change at scale $t$ preserves the order. On $P$ the equations are
+$ X+Y+U=0, quad g(Y,U)=Y^2+Y U+U^2+p=0, quad f(U)=0. $
+The standard powers $Y^i U^j$ for $i<2,j<3$ are a basis by the two choices for $Y$ over each $U$. The displayed equations reduce without raising degree. Hence the Smith list on $P$ is $0,1,1,2,2,3$.
+
+After $P$ has been taken, the linear evaluations left on $D$ form the line of the centered root vector by the first equation. In degree two all three values are available. Indeed $3U$, $3U^2$ and $g(U,U)=3U^2+p$ occur by evaluations of the equations and their multiples. The line has support two or three according as there is or is not a midpoint.
+
+== Maximizing over permutations
+For these constant configurations the slopes on page 10 are precisely $q^(h_i)$ with $h_i$ the first separating degree along a permutation. The total slope is fixed and any linear objective with positive weights is maximized by visiting the labels in decreasing weight. Indeed this greedily maximizes each separate degree rank, whose increments enter with weights $(1-q)q^j$ by page 13.
+
+Visit $P$ first. On $D$ give the first degree to a uniformly chosen member of the support of the line. The rest receive degree two. Average also over the permutations of the three word positions. They fix $D$ and equalize all entries on $P$ at $m$. This gives the following attainable coordinates on $D$ in the convex hull of page 10.
+$ ((q+q^2) slash 2,(q+q^2) slash 2,q^2)
+ quad "or" quad
+ (q+2q^2) slash 3 dot bold(1). $
+
+#band[The gradient divided by $a$ on $P$ is $(N slash m)^(1-a)$. On $D$ it is at most $q^(-2(1-a))$, so $P$ can indeed go first. In the midpoint case the zero of the line can go next. It still receives degree two and leaves the first degree to the same support.]
+
+Thus the displayed vectors maximize the objective on page 295 with the given counts. Substitution proves both formulas.
+
+#pagebreak()
+#tag[THE MATRIX LOWER BOUND   /   332]
+= Every shift through arity three
+For a configuration $t X$, including any Cartesian power, let $r_j(S)$ be the rank of degree at most $j$ on the unscaled subset. For any integer precision $v_i$ constant on equality patterns, the length in the coordinate quotients is
+$ H(v)=sum_(j>=0) r_j({i:v_i>j}). $
+Indeed each coefficient of $t$ is free within its own degree space. Thus agreement of all ordinary Smith lists on unions of patterns implies agreement under all pattern shifts by page 291. This implication uses the constant directions.
+
+#band[On the configurations of page 330 all these ranks agree through arity three. Here are the cumulative ranks at arity three. Stop at saturation.]
+#table(columns:(24%,26%,50%),stroke:none,inset:3pt,fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [$(d,m,p)$],[Number of words],[Ranks from degree zero],
+ [$(0,0,1),(0,1,0)$],[6],[1, 3, 5, 6],
+ [$(0,1,1),(0,2,0)$],[12],[1, 4, 8, 11, 12],
+ [$(0,2,1)$],[18],[1, 4, 9, 14, 17, 18],
+ [$(0,3,0)$],[18],[1, 4, 10, 16, 18],
+ [$(0,3,1)$],[24],[1, 4, 10, 17, 22, 24],
+ [$(1,0,0)$],[3],[1, 2, 3],
+ [$(1,0,1)$],[9],[1, 4, 8, 9],
+ [$(1,1,0)$],[9],[1, 3, 6, 8, 9],
+ [$(1,1,1),(1,2,0)$],[15],[1, 4, 9, 13, 15],
+ [$(1,2,1),(1,3,0)$],[21],[1, 4, 10, 16, 20, 21],
+ [$(1,3,1)$],[27],[1, 4, 10, 17, 23, 26, 27])
+
+Here $d,p$ indicate the constant and all-distinct words, and $m$ counts the included patterns having exactly two distinct letters. Position permutations act transitively on those choices. For the finite calculation list $u in {0,1,c}^3$ in each union, $c=2,3$. Use columns indexed by $alpha in {0,1,2}^3$ of total degree at most $j$ and take the integer matrix rank of $u^alpha$. Higher powers reduce by the cubic. The check on page 334 includes every union, also for arities one and two.
+
+== The action through pairs
+At arity two the diagonal is a triple. The six other points lie on the smooth conic $g=0$ of page 331. No three are collinear. Quadratics separate any five by products of two lines and the sixth requires degree three. Thus projected degree ranks on each block depend only on size. The conditional spaces needed for simultaneous repetition are treated on page 334.
+
+#pagebreak()
+#tag[THE FOUR-POSITION TEST   /   333]
+= A polynomial behind the rank change
+Allow three directions over $O=k[[t]]$ with distinct reductions in characteristic zero. Center them and write $f(U)=U^3+p U+r$ for their monic cubic. Use sections at scale $t^b$, $b>=1$. Denote its unit discriminant by $Delta$. On four positions $X,Y,U,V$ retain precisely the following words.
++ For $U!=V$ require $X=Y$.
++ For $U=V$ require that $X,Y,U$ are all equal or all different.
+
+#band[The resulting 27 words have colength
+$ 68 b+min(b,v(p r)). $
+For the two triples on page 330 the numbers are 69 and 68. The ordinary matrix scalar distinguishes them for every positive scale.]
+
+*Proof.* Use unscaled variables with cost $b$ per degree. Whenever we first project to one part of the words, use a basis there with monic degree-preserving reduction. Lift its evaluations to the full set. The unscaled lifts split the ambient module, since their projected determinant is a unit. From each remaining row of degree $j$ we may subtract these basis rows with the original factor $t^(b j)$, since they have degree at most $j$. Thus the remaining weighted rows are evaluations of the vanishing ideal on the first part, filtered by degree. This separates their Smith lists.
+
+On the 18 words $X=Y$, $U!=V$, use the equations $X-Y,f(X),f(U),g(U,V)$ of page 331. Eliminate $Y$ and reduce in $V,X,U$. Standard monomials have degrees counted by $(1+z+z^2)^2(1+z)$, with evaluation determinant a unit by the distinct reductions. On the remaining nine words the only generators needed from this ideal are
+$ D=X-Y, quad F=3U^2+p=f'(U) $
+in degrees one and two, since $V=U$. Monic division above gives the corresponding degree bounds on their multipliers.
+
+Next project to the three equal words. The lifts $F,U F,U^2 F$ give degrees two, three and four since $F$ is a unit on the roots. It remains to evaluate on the six permutations. Up through degree three the multiples of $F$ that vanish on the equal words are spanned by $F(X-U),F(Y-U)$ in degree three. The other generator $D$ vanishes on the equal words already.
+
+#pagebreak()
+#tag[THE LAST PIVOT   /   334]
+= When an incidence moves one Smith order
+On the permutations use $U,D$ with $X+Y=-U$, $D^2=-3U^2-4p$ and $f(U)=0$. The six monomials $U^i D^j$, $i<3,j<2$ are an integral basis by the distinct reductions. Multiplication by $D$ is invertible here. Thus the multiples of $D$ alone have degrees $1,2,2,3,3,4$.
+
+The additional terms of page 333 reduce to $F D$ and $F U$. The first is already available. For the other divide by $D$. Since $F^2 D^2=Delta$ on the permutations,
+$ frac(F U,D)=frac(D U F^3,Delta), quad
+ U F^3 equiv 27 p r U^2+(27 r^2-8 p^3)U-9p^2 r mod f. $
+Hence the coefficient of the missing basis term $D U^2$ is $27 p r slash Delta$. The last order becomes $3 b+min(b,v(p r))$. Higher rows cannot change it. Adding the three lists proves page 333. Only one Smith order changes between the two triples. #h(1fr) □
+
+== Completion of the action lower bound
+At arity two, forcing the diagonal to vanish leaves on the conic just $Y-U$ times polynomials of one lower degree. Indeed subtract the value at $Y=U$, which is divisible by $f(U)$. Conversely forcing the conic to vanish leaves on the diagonal just $f'(U)$ times forms of two lower degrees by monic division by $g,f(U)$. The two multipliers are units on their target sets. Thus the conditional ranks depend only on subset size in each block, as on page 332. For constant directions the flag of page 288 at level $j$ is obtained by requiring precisely the blocks with positive offset to vanish in degree $j$, since different coefficient levels are independent. Consequently every rank test passes by averaging bases, and page 287 proves equality of the action answers through pairs. This completes page 330.
+
+== A separate test for the quadratic coefficient
+The nine words on page 330 alone have colength $14 b+min(b,v(p))$. First take the permutations. On equal words the remaining generators are $3 U$ and $3 U^2+p$. Through degree two these give $U,U^2,p$. Degree three adds $U^3=-p U-r$, and either $p$ or $r$ is a unit. This proves the formula. The checks in #raw("check_coincidence.py") compare both colengths with direct truncated evaluations in characteristic 37 and compute all 35 smaller nonempty pattern unions over $QQ$.
+
+#pagebreak()
+#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   335]
 = Topics and dependencies <routes>
 Begin with the integral action, then choose an observation. Direct determinant calculations use no placement assumption. The first column links to the start of each topic.
 
@@ -5948,8 +6180,9 @@ Begin with the integral action, then choose an observation. Direct determinant c
  [#link(<block-test>)[287–303]], [Block observations], [Conditional flags, exact inverse and sharp separations.],
  [#link(<trace-degree>)[304–307]], [Trace degree], [Unit, trace, Hermite form and multiplication.],
  [#link(<pairs-test>)[308–314]], [One polynomial], [Pair orientations and a four-root obstruction.],
- [#link(<flag-tree>)[315–322]], [Hidden triples], [Orthogonal recovery of contacts and its first failure.])
+ [#link(<flag-tree>)[315–322]], [Hidden triples], [Orthogonal recovery of contacts and its first failure.],
+ [#link(<coincidence>)[323–334]], [Coincidences], [Diagonal, common frame and a sharp arity gap.])
 
-#band[*The main comparison.* Read pages 2–10, then pages 287–294. For the degree threshold and one polynomial see pages 304–322.]
+#band[*The main comparison.* Read pages 2–10, then pages 287–294. For the trace degree see page 304. The comparison across powers starts on page 323.]
 
 The companion *Critical points of linear covariance models* transfers the local theory to positive samples. Its inverses use the small projections studied on pages 145–151 and 174–188.

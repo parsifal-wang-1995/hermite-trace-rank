@@ -52,7 +52,7 @@ When solutions of polynomial equations collide, which functions on the separate 
 #v(1fr)
 #line(length:100%,stroke:rule)
 #text(size:11pt)[
-  #go("F",1,[*F   /   Evaluation actions on finite fibers*]) #h(1fr) #go("F",323,[Foundation index]) \
+  #go("F",1,[*F   /   Evaluation actions on finite fibers*]) #h(1fr) #go("F",335,[Foundation index]) \
   #go("S",1,[*S   /   Critical points of linear covariance models*]) #h(1fr) #go("S",374,[Statistics index])
 ]
 
@@ -80,7 +80,7 @@ Indeed the two-column differences are nonzero multiples of $t$ and the determina
 
 Appending this row leaves the reading unchanged precisely when the row already belongs to the lattice, by #F(8). Asking only whether a positive $z$ works gives the same answer for both orders. Retaining the numerical coefficient recovers the position in the affine frame $0,1$. The general two-entry test appears on #F(151).
 
-*What has been lost?* A colength counts how many independent conditions a row must satisfy. To learn the coefficients in those conditions one must compare the lattice with an external row. The next example shows why even a single sign can matter.
+*What has been lost?* A colength counts how many independent conditions a row must satisfy. A new operation can recover more. Compare equality of labels in different positions of a Cartesian power. Even without an external row, three positions suffice for the action with repeated equality patterns, while a matrix needs four (#F(330)). Across all powers both methods recover exactly the rational polynomial relations of the normalized configuration (#F(327)).
 
 #v(1fr)
 #text(size: 10.7pt)[The placement formula uses the local collinear rules on #F(4)–#F(6). All the calculations above can also be performed directly by minors and row reduction.]
@@ -278,4 +278,4 @@ Use the rational pencil of #S(366) at $epsilon (u,v)$ with $epsilon=2^(-20)$. Wr
 Indeed $H slash D="Tr"(W M^(-1))$. Taking the logarithm of the identity gives nine times the desired profile since the target squares to zero in the quotient. The row margins certify positive definiteness. This verifies existence for both signs. Minimality for this individual germ remains a separate question.
 
 #v(1fr)
-#text(size:10.7pt)[Run #raw("python3 -B invariants/lab/plane_sample.py --json samples.json") from the repository root for the matrices. For further results select the #go("F",323,[foundation index]) or the #go("S",374,[statistics index]). The two manuscripts are research drafts with written proofs and selected computational checks.]
+#text(size:10.7pt)[Run #raw("python3 -B invariants/lab/plane_sample.py --json samples.json") from the repository root for the matrices. For further results select the #go("F",335,[foundation index]) or the #go("S",374,[statistics index]). The two manuscripts are research drafts with written proofs and selected computational checks.]

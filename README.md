@@ -41,6 +41,12 @@ Suppose the labels can be accessed only in blocks. A matrix observer may shift e
 
 [Proof from first principles](foundation/evaluation.pdf#page=287) · [Conditional distributions and the inverse](foundation/evaluation.pdf#page=296) · [Exact certificates](foundation/block_actions.py)
 
+## What changes if we can compare copies?
+
+On a Cartesian power, allow the question “Do these two positions contain the same sheet?” without supplying its name. Then a [single matrix scalar at fixed scale](foundation/evaluation.pdf#page=324) and a single interior action scalar give exactly the same information when all powers are available. For constant configurations the common invariant is the [ideal of rational polynomial relations](foundation/evaluation.pdf#page=327) after affine normalization. In particular it identifies rational configurations up to affine change and relabelling.
+
+The number of positions can differ. Return to $(0,t,2t)$ and $(0,t,3t)$. With repetitions of whole equality patterns, the action distinguishes them at [three positions](foundation/evaluation.pdf#page=330). Even with independent valuation shifts on every pattern the matrix needs [four positions](foundation/evaluation.pdf#page=333).
+
 ## From the action to a statistical model
 
 1. **Recover a configuration.** For a leading form of degree $d\ge 3$ smooth in projective space in $k\ge2$ residual variables, suppose all critical points are real and simple on one side with a common pair contact. With the marked heights, scalar and numerical tests on [at most $k+2$ labels](foundation/evaluation.pdf#page=174) suffice and the cutoff is sharp. Include the ranks of the split squares for Morse indices. With unequal rates see [simple types](applications/statistics/indices.pdf#page=273), [plane quartics](applications/statistics/indices.pdf#page=280) and [ternary cubics](applications/statistics/indices.pdf#page=297).
