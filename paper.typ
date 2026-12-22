@@ -1381,9 +1381,34 @@ For Gorenstein $B$ write $B^♯=u B$ in split coordinates. A minimizing shift is
 
 For the second formula assume $sigma>0$. In particular $mu>0$. Write $M=n^N$ and $L=sqrt(N log N)$. Fix a minimizing lattice $P=P(x)$, with ordered Smith list $a$. Its dual $P^∨$ uses the opposite shifts on $B^♯$. On powers these shifts cancel in the product of the two vanishing submodules, since the shifts are opposite on every coordinate. Thus their use leaves $I_S J_R$ unchanged over the extension.
 
+== A diagonal tensor with prescribed flags
+
+We prove a sufficient condition for the local test. It will give both the estimate needed for #result("9.6") and a formula for the largest value of a diagonal tensor after arbitrary basis changes at small scale.
+
+On each of $k>=3$ copies of the argument space of
+$ (x_1,dots,x_k) mapsto sum_(a=1)^n product_i x_(i a) $
+take a decreasing probability list $p_i$ and a flag as in Section 4. Write $cal(I)_(i h)$ for the index sets of nonzero Plücker coordinates at step $h$. Define a polytope in the probability simplex by the weighted Minkowski sum
+$ cal(B)_i=sum_h Delta p_(i h) conv{bold(1)_S:S in cal(I)_(i h)}. $
+
+#lemma("9.7", [A common distribution])[
+If $q in inter.big_i cal(B)_i$ and $sum_i p_(i n)>=2 max_a q_a$, then the diagonal form passes the test of #result("4.3").
+]
+#proof[
+Choose flag-adapted bases with columns $X_i$ and assign costs $u_(i j)$ to their vectors. Normalize so every support entry has nonnegative total cost and the minimum is zero. Let $l_(i a)$ be the least cost of a column of $X_i$ nonzero in row $a$. Over a Gauss field scale each column by order $u_(i j)$ and each row by order $-l_(i a)$. The resulting matrix $A_i$ is integral with a unit in each row. Put
+$ c_i=v(det A_i)=sum_j u_(i j)-sum_a l_(i a), quad z_a=sum_i l_(i a). $
+
+The diagonal of orders $z_a$ composed with the $A_i$ is integral by the support hypothesis. Keep any two arguments $i,j$ and contract all others against generic integral vectors. The resulting integral matrix is $A_i^"T" D A_j$ with $D$ diagonal of orders $z_a$, since the other rows have unit entries. We may use independent variables of order zero. Applying the two inverses and Cauchy–Binet to the prefix comprising the negative orders yields
+$ U=sum_a (-z_a)_+ <= c_i+c_j. $
+Indeed every minor of $A_i^(-1)$ has order at least $-c_i$ by complementary minors.
+
+For $S in cal(I)_(i h)$ a permutation term of the corresponding minor gives $sum_(j<=h) u_(i j)>=sum_(a in S) l_(i a)$. At $h=n$ the excess is $c_i$. Therefore
+$ sum_i p_i dot u_i >= q dot z+sum_i p_(i n)c_i. $
+Put $Q=max_a q_a$. Each $p_(i n)<=Q$, so choose $0<=b_i<=p_(i n)$ of sum $2 Q$. The vector $b\/Q$ is a convex combination of indicators of pairs, since all vertices of the unit cube section of sum two are integral. Thus $sum_i b_i c_i>=Q U$, proving the claim.
+]
+
 For a lattice $Q$ write $V_b (Q)$ for the reduction of $(z^(-b) Q) inter O^M$, in the relevant coordinate space. Its dimension counts Smith orders at most $b$. Imposing vanishing on $s$ coordinates before reduction costs at most $s$ dimensions by saturation of the kernel. Coordinatewise products of two such reduced spaces at level $b$ lie in the space at level $2b$ for the product lattice.
 
-#lemma("9.7", [Products of filtered spaces])[
+#lemma("9.8", [Products of filtered spaces])[
 Fix $0<epsilon<1$ and put $b=-(1-epsilon)sigma L$. In each of
 $ V_b (P^(⊗ N)), quad V_b ((P^∨)^(⊗ N)) $
 take an arbitrary subspace of codimension $O(M L\/N)$. The coordinatewise products span a space of dimension $M-o(M)$.
@@ -1393,18 +1418,9 @@ take an arbitrary subspace of codimension $O(M L\/N)$. The coordinatewise produc
 $ sum_j g_j max_(S in cal(I)_j) z(S)>=a_n sum_i z_i, quad z(S)=sum_(i in S)z_i. $ <balance-flag>
 Indeed the index sets attaining the prefix order of size $j$ at $x$ are exactly $cal(I)_j$, by the rank-one leading exterior matrix at that gap. Varying $x$ along $z$ of sum zero differentiates that prefix from the right to $-max_S z(S)$. Apply this to half the squared norm and sum by parts, using minimality. Translation gives the general assertion since $sum_j j g_j=n a_n$. It also holds for the dual lattice with its own ordered weights, since dualizing negates and reverses the Smith list and reverses coordinate shifts.
 
-Consider the form on three residue spaces
-$ (x,y,z) mapsto sum_i x_i y_i z_i. $
-Use the flag of $P$ on the first argument and the flag of $P^∨$ on the second, with ordered weights $a'_j=-a_(n+1-j)$. For all sufficiently small $lambda>0$ we claim that the test of #result("4.3") holds with marginals
+Use the flags for $P$ and $P^∨$ on the first two arguments of the diagonal trilinear form. Write $a'_j=-a_(n+1-j)$ for the ordered dual weights. For sufficiently small $lambda>0$ set
 $ p_j=(1-lambda a_j)\/n, quad p'_j=(1-lambda a'_j)\/n, quad p''_j=1\/n. $
-
-Choose bases $X,Y,Z$ of the three argument spaces adapted to the flags. Give their columns costs $u,v,w$, normalized so every support triple has nonnegative total cost and the minimum is zero. Write $l_i=min_(X_(i j)!=0) u_j$. Then
-$ sum_j u_j>=sum_i l_i>=-sum_j (v_j+w_j). $
-The first inequality uses a nonzero permutation term of $det X$. For the second use a generic combination $x$ of the columns of $X$ with coefficients of orders $u_j$, passing to a Gauss field. The matrix $Y^"T" "diag"(x) Z$ with rows and columns scaled by orders $v,w$ is integral by the support condition. Its determinant has order $sum_i l_i+sum_j (v_j+w_j)$.
-
-This proves the support inequality for uniform marginals. In case of equality, $sum u_j=sum l_i$. In every prefix of size $j$ with $g_j>0$, a permutation term of the corresponding minor gives
-$ sum_(h<=j) u_h>=max_(S in cal(I)_j) l(S). $
-By summation by parts and #link(<balance-flag>)[the shift inequality], $sum_j a_j u_j<=0$. The same proof on the second leg gives $sum_j a'_j v_j<=0$. Thus every supporting inequality tight at the uniform tuple remains valid under the proposed perturbation. There are finitely many support patterns and each marginal polytope has a finite inequality description. This proves the claim with one positive range of $lambda$.
+The uniform distribution belongs to the three polytopes of #result("9.7"). On the first leg its supporting inequality is precisely the #link(<balance-flag>)[shift inequality] multiplied by $lambda\/n$ and augmented by $p_n sum_i z_i$. The dual argument is the same and the third polytope is a singleton. The sum of the three smallest probabilities is at least $2\/n$ for $lambda(a_n-a_1)<=1$, so the test holds.
 
 *Powers.* Use #result("5.1") with
 $ lambda=frac(1-epsilon\/2,sigma) sqrt(log N\/N). $
@@ -1427,9 +1443,47 @@ Indeed it is at most the sum of the largest $c$ original Smith orders, by a unit
 
 At level $A L$ for a large fixed constant $A$, the two full filtered spaces have codimension $O(M\/N^2)$ by the exponential bound. Impose the two vanishing conditions. Their products have dimension at least $c-O(M\/N^2)$. In fact two spaces of dimensions $p,q$ in $M$ coordinates have product dimension at least $p+q-M$ by the generic vector argument of #result("9.5"). Thus all but $O(M\/N^2)$ Smith orders of $Y$ on $C$ are at most $2 A L$. Every order is at most $N h$, since the primal lattice contains all coordinate vectors times a scalar of that order and the dual contains the coordinate vectors.
 
-Comparing to the lower estimate forces $M-c=O(M L\/N)$, since $mu>0$. Now apply #result("9.7") at its stated level. At least $M-o(M)$ Smith orders of $Y$ are at most $-2(1-epsilon)sigma L$. Of the remaining $o(M)$ orders, use $2 A L$ as a bound for all but $O(M\/N^2)$ and $N h$ for the exceptions. Adding the determinant estimate for the projection gives
+Comparing to the lower estimate forces $M-c=O(M L\/N)$, since $mu>0$. Now apply #result("9.8") at its stated level. At least $M-o(M)$ Smith orders of $Y$ are at most $-2(1-epsilon)sigma L$. Of the remaining $o(M)$ orders, use $2 A L$ as a bound for all but $O(M\/N^2)$ and $N h$ for the exceptions. Adding the determinant estimate for the projection gives
 $ b(B_N)\/M<=N mu-2(1-epsilon)sigma L+o(L). $
 Let $epsilon$ decrease to zero.
+]
+
+== When the label at the junction is free
+
+On a star with $k>=3$ leaves and positive lengths $w_i$ take a tensor
+$ T=sum_(a=1)^n limits(⨂)_i G_i e_a $
+with $G_i$ nonsingular, allowing valued extension. For a vector $y$ let $G_i (y)$ scale column $a$ by order $-y_a$. We compare $T$ with the tensor $T^+$ obtained by inserting one extra copy of the summand label $a$ at the center.
+
+#theorem("9.9", [A formula near zero scale])[
+For all sufficiently small $s>0$,
+$ Pi_(w,s)(T)=Pi_(w,s)(T^+)=min_(sum_i y_i=0) sum_i L_(w_i,s)(G_i (y_i)). $ <tap-formula>
+The second equality holds at every scale. At a given scale, choose a minimizer and use the Gibbs probabilities $p_i$ of the shifted matrices. A sufficient condition for the first equality is
+$ sum_i p_(i n)>=2 max_a q_a $
+for some common $q$ in the polytopes of #result("9.7"), using as index sets at step $h$ the $h$-column sets attaining the least minor order at that size.
+]
+#proof[
+Use the shifted matrices as the edge pairings, with the shared label tensor at the center. Choose scalars with product one on each label. This realizes either tensor with the stated cost. For the tapped tensor equality follows from #result("6.4") by convex duality, as we detail below.
+
+Common shifts within the individual lists change their costs by constants that cancel. After imposing zero mean on each list the objective is coercive by the largest entry bound on each matrix. Each cost is convex by #result("6.4") and its matrix duality formula. At a minimizer the directional derivative in directions $z_i$ is
+$ s sum_i max_(q_i in cal(B)_i) q_i dot z_i. $
+Indeed each prefix derivative is minus the largest $z_i (S)$ over its minimizing column sets, and the cost derivative in the individual Smith orders is $-s p_i$. Nonnegativity for $sum_i z_i=0$ implies that the product of the polytopes meets the diagonal, by separation. Any common $q$ makes each $y_i$ minimize the corresponding $L_(w_i,s)(G_i (y_i))-s q dot y_i$. This proves the second equality by #result("6.4").
+
+Write $G_i (y_i)=U_i D_i V_i$ in Smith form with integral invertible outer factors. Absorbing $V_i$ at the center pulls each step of the dual flag back to the span of its first rows in the label space. Its nonzero Plücker coordinates at each jump are precisely the minimizing column sets, by Cauchy–Binet. Thus #result("9.7") gives the central test under the stated condition. Each leaf has full residue rank, so #result("4.3") gives equality for $T$.
+
+To see that the condition holds near zero, subtract from the cost
+$ sum_i (w_i log n-s v(det G_i)\/n). $
+The difference is $sum_i w_i sum_j (1\/n) log(1\/(n p_(i j)))$ by the Gibbs formula and cancellation of the shifts. At zero shifts it is $O(s^2)$. Each summand indexed by $i$ is nonnegative and vanishes only at uniform probability. Thus at the minimum every $p_i$ tends to uniform, and so does every common $q$, since its entries lie between the extreme entries of each $p_i$. Use $k>=3$.
+]
+
+In particular the entire germ of the largest value for regular multiplication in #result("D") is determined by the labelled projected colengths of evaluation. Indeed the two input matrices are transposed evaluations. For the output, complementary minors give the order on column set $S$ as the colength on its complement minus the total colength.
+
+#cor("9.10", [The one-third shift])[
+Suppose $B$ in #result("9.5") is Gorenstein and $B^♯=u B$. In split coordinates let $gamma_j$ be the Smith orders of evaluation with coordinate $a$ shifted by adding $v(u_a)\/3$. Then, for every $s>0$ with $3s(gamma_n-gamma_1)<=log(3\/2)$,
+$ lim_(N arrow.r infinity) C_s (B_N)^(1\/N)=sum_j exp(-3s gamma_j). $
+Thus the rate on any interval immediately to the right of zero determines this list.
+]
+#proof[
+Pair the output by $tr_(A\/K)(u x y)$, a perfect integral pairing. The resulting tensor is symmetric, so the infimum of #result("6.9") is at equal lengths $1\/3$ by convexity. Distribute each $u_a$ equally among the three evaluation columns after extension. The convex minimum in #result("9.9") then has a zero-shift minimizer by permutation symmetry. The ratio of largest to smallest probability is $exp(3s(gamma_n-gamma_1))$. Thus three times the smallest is at least twice the largest, which bounds $2 max_a q_a$ from above. This gives the formula. The exponential sum determines the multiset by linear independence.
 ]
 
 = Comparison with the plane <plane>
@@ -1928,7 +1982,7 @@ Over $RR[[z]]$ compare the roots
 $ (0,z^2,z,z+z^4) quad "and" quad (0,z^2,z^2+z^3,z). $
 Both have minimum colengths $0,1,4,10$ in sizes one through four, hence Smith list $0,1,3,6$. Yet their centered lists in #result("9.6") are respectively
 $ (-3,-1,1,3) quad "and" quad (-3,-1\/2,1\/2,3). $
-Indeed take half the sum of contacts at each root as its shift, by the trace dual of a monogenic order. By Vandermonde, a centered prefix of size $j$ equals minus half the largest sum of contacts across a cut separating $j$ roots from the others. Thus $sigma^2$ is $5$ and $37\/8$ respectively. Even the second terms in the maximum Tor lengths differ.
+Indeed take half the sum of contacts at each root as its shift, by the trace dual of a monogenic order. By Vandermonde, a centered prefix of size $j$ equals minus half the largest sum of contacts across a cut separating $j$ roots from the others. Thus $sigma^2$ is $5$ and $37\/8$ respectively. Even the second terms in the maximum Tor lengths differ. For regular multiplication the lists $3 gamma$ in #result("9.10") are $(-6,-1,5,12)$ and $(-6,0,4,12)$. Thus for $0<s<=log(3\/2)\/18$ the first exponential rate exceeds the second by $(exp(s)-1)(1-exp(-5s))$.
 
 For a comparison at a specified finite scale put the parameter at zero, the module sites at one and two, and $s=log 2$ in #result("9.3").
 
