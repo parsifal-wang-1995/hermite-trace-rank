@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 93 pages](paper.pdf)  ·  [**Application notes** · 29 pages](notes.pdf)
+[**Paper** · 98 pages](paper.pdf)  ·  [**Application notes** · 29 pages](notes.pdf)
 
 What can the multiplication tensor of a finite algebra tell us about the solutions of its defining equations? We start from the [local rules of arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238). Moving an index changes the cost of sharing a summand label. On a metric tree, we give three equivalent descriptions of the **largest local value**.
 
@@ -45,6 +45,8 @@ $$
 By [Theorem 2.7](paper.pdf#page=8) every local functional over an algebraically closed field defines a continuous plurisubharmonic metric on projective tensor space. [Theorem H](paper.pdf#page=85) identifies the limiting relative spectrum of two tree metrics with a weighted sum of cut entropies of one Haar-random complex tensor. Its mean gives the Monge–Ampère energy.
 
 [Theorem I](paper.pdf#page=90) identifies the support of the Monge–Ampère measure with the set of feasible joint marginal spectra. Given candidate spectra, form one tensor using Gauss variables. Its tree value is zero exactly for feasible data. Otherwise its negative is the least weighted relative entropy to feasibility. This test works in every residue characteristic.
+
+For a prescribed tensor [Theorem 14.1](paper.pdf#page=93) and [Corollary 14.3](paper.pdf#page=96) recover the moment polytope of its orbit closure over the trivially valued complex field. With a valuation they recover a convex function of the spectra. For a nonsingular matrix this function gives back the entire Smith list.
 
 **Uniqueness.** [Theorem 6.6](paper.pdf#page=30) characterizes all tree functionals by their restrictions to the leaves. In equal characteristic [Theorem 6.12](paper.pdf#page=38) reduces uniqueness on any fixed tree to uniqueness over the residue field with trivial valuation. Its proof uses [Theorem 2.6](paper.pdf#page=7) on specialization at a differentiable Gauss value. [Theorem 6.11](paper.pdf#page=36) reduces uniqueness on stars with trivial valuation, including contractions, to an identity between slice rank growth and asymptotic subrank with an auxiliary tensor. The general identity remains open here. [Corollary 13.2](paper.pdf#page=91) gives an energy test for equality in each format.
 

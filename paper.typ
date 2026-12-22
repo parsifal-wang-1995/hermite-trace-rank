@@ -98,7 +98,7 @@ The linear term is forced on the tree. In the plane #result("10.2") gives full v
   [#result("F")], [Planar reconstruction and the angular discriminant formula.],
   [#result("G")], [A height inequality at all places of a number field.],
   [#result("H")], [Relative spectrum, energy and an equality criterion (#result("13.2")).],
-  [#result("I")], [Joint marginal spectra, relative entropy and Monge–Ampère measure.])
+  [#result("I")], [Marginal spectra, Monge–Ampère measure and local costs (#result("14.1")).])
 
 #pagebreak(weak: true)
 == The mixed derivative
@@ -120,7 +120,7 @@ For three collinear sites with trivial valuation the normalized exponential of t
 
 The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey("DM2") and are related to lattice optimization for the Dieudonné determinant #citekey("HI"). The trace discriminant and semisimplification are classical. For the tropical entropy polynomial of #citekey("EM1") and #citekey("EM2"), #result("9.4") gives an exact comparison with tensor measurements over all scales.
 
-Sections 2–6 prove the tree formula. Scalar extension preserves measurements (#result("2.4")). The largest extension from an algebraically closed field is given by a Fubini–Study limit (#result("2.7")). Specialization at differentiable Gauss values (#result("2.6")) reduces tree rigidity in equal characteristic to the residue field (#result("6.12")). Sections 7–9 treat finite algebras, 10–11 the plane, 12 heights and 13 the energy of the metrics.
+Sections 2–6 prove the tree formula. Scalar extension preserves measurements (#result("2.4")). The largest extension from an algebraically closed field is given by a Fubini–Study limit (#result("2.7")). Specialization at differentiable Gauss values (#result("2.6")) reduces tree rigidity in equal characteristic to the residue field (#result("6.12")). Sections 7–9 treat finite algebras, 10–11 the plane, 12 heights and 13–14 the two inverse problems for spectra (#result("I")) and invariant costs (#result("14.3")).
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -2621,6 +2621,114 @@ $ frac(1,3) sum_(i,j in bb(F)_3) e_i ⊗ e_j ⊗ e_(i+j) ⊗ e_(i+2j). $
 Any two labels determine both summation indices, so every two-against-two flattening is a permutation matrix divided by three. Each one-site marginal is uniform as well. Thus all the entropies attain $log a_e$ simultaneously. A neighborhood of positive Haar measure exceeds the strict upper bound, excluding the proposed limit.
 ]
 
+= Prescribed vertex tensors <prescribed>
+
+In #result("I") every vertex entry was a Gauss variable. We now keep the tensors at the vertices fixed, allowing any valuations on their entries. The quantities that replace the marginal constraints are convex functions attached to the individual tensors.
+
+== The local invariant polynomials
+
+At one vertex write $A!=0$ for its tensor in $H ⊗ limits(⨂)_i V_i$. The group $product_i GL(V_i)$ acts only on the incidence spaces $V_i$. As in #result("3.1") use this representation together with one copy of $(⋀^h V_i)^*$ for every $i$ and $1<=h<=dim V_i$. For each incidence use a matrix $G_i$ of independent variables. On the exterior summands take the wedges $L_(i h)$ of the first $h$ rows of $G_i$.
+
+Take the finite integral invariant list of #result("3.1"). For an invariant $P$ of degree $d>0$ on the tensor and degrees $m_(i h)$ on the exterior summands use
+$ q^P_(i j)=frac(1,d) sum_(h>=j) m_(i h), quad c^P=frac(nu(P(A,L)),d). $
+The order is the least coefficient order in the $G_i$. Scalar matrices give $sum_h h m_(i h)=d$, so each list is a decreasing probability vector. Omit infinite costs. Define $c_A (q)$ as the least average cost of mixtures with average tuple $q$, with value $+infinity$ outside the convex hull. This function is convex and lower semicontinuous. Its domain contains the tuple concentrated on the first letter of each leg, by contraction with the first rows and selection of a nonzero physical coordinate.
+
+In fact for every multihomogeneous invariant $P$ of positive degree over $ZZ$ we have $c_A (q^P)<=c^P$, whether listed or not. To see this, write $Delta q_(i h)=q_(i h)-q_(i,h+1)$, with a terminal zero. By linear programming duality
+$ c_A (q)=sup_(b, u) (b+sum_(i,h) Delta q_(i h) u_(i h)), $
+subject to $b+sum_(i,h) Delta q^P_(i h) u_(i h)<=c^P$ on the finite list. By #result("3.1") these constraints allow simultaneous translation of $A,L$ to entry orders at least $b,u$ up to arbitrary precision, working over the Gauss field with further valued extension. Evaluation there proves the assertion and independence from the list.
+
+For example, take the two active spaces of a square matrix family $X(Q)$ in Section 8, leaving the parameter passive. At the uniform lists of size $n$ only the determinant wedges contribute. Thus
+$ c_(X(Q))("unif","unif")=sup_(B,C) (nu(B X(Q) C)-frac(v(det B)+v(det C),n))=kappa_X (Q). $
+Indeed the last wedges initially have order zero and transform by inverse determinant. Move a common scalar into $B$ to make the entry order zero and use #result("8.1").
+
+== Joining the local functions
+
+Use the incidence sizes $N_e$ of #result("3.2"). At each vertex $x$ prescribe a nonzero $A_x$. Apply independent matrices $G_(x e)$ of Gauss variables of order zero on every incidence. Contract using diagonal pairings of independent variables with finite increasing orders $alpha_(e j)$. Write $Y(alpha)$ for the resulting tensor. It is nonzero since an arbitrary coordinate of each vertex can be selected in the polynomial before evaluation.
+
+#theorem("14.1", [Prescribed vertices])[
+For $w_e,s>0$ the largest value is
+$ Pi_(w,s)(Y(alpha))=max_q (sum_e w_e H(q_e)-s sum_e q_e dot alpha_e -s sum_x c_(A_x)(q_(partial x))). $
+Here $q_e$ is the *same* decreasing probability list at both ends of $e$, and $q_(partial x)$ collects the lists at $x$. The maximizing tuple is unique and is the tuple of #result("3.3").
+]
+
+The independence condition matters. With $D="diag"(1,t)$, $v(t)=1$, generic changes in $D G_1 G_2 D$ give Smith orders $0,2$. But for
+$ G_1=mat(1,1;0,1), quad G_2=mat(1,0;-1,1) $
+the orders are $1,1$, even though each leading principal minor of both matrices is a unit.
+
+== Orders of the Schur projections
+
+For the moment $K$ has characteristic zero. Over $V=K^r$ write $R_lambda$ for the slot-permutation isotypic projector of shape $lambda$ in degree $N$, as in #result("13.1"). Use the rational matrix in word bases.
+
+#lemma("14.2", [Coefficient orders])[
+At one vertex, for partitions $lambda_i$ of $N$ of the permitted heights and $q_i=lambda_i\/N$,
+$ nu((limits(⨂)_i R_(lambda_i)) A^(⊗ N))>=N c_A (q)-O(log(N+1)). $
+The implicit constant may depend on the format and the valuation. The estimate includes positive residue characteristic.
+]
+#proof[
+*Unitary averages.* We use Schur–Weyl duality #citekey("Kos"). In fixed dimension $r$ every Haar average over $U(r)$ of a monomial of total degree $O(N)$ in entries and their conjugates is rational of order at least $-O(log(N+1))$. To verify this, integrate columns from last to first. Given the preceding columns the current one $z$ is uniform on the unit sphere in their orthogonal complement of dimension $l$. Its projector $P$ is the identity minus the sum of the preceding column projectors. For multi-indices of equal size $m$ the conditional moment is
+$ bb(E) (z^a overline(z)^b)=frac(a! b!,l(l+1) dots (l+m-1)) sum_M frac(P^M,M!). $
+Here $M$ has row and column sums $a,b$, factorials are products over entries, and $P^M$ denotes the entry monomial. Unequal sizes give zero. Indeed a standard complex Gaussian on the complement gives the numerator sum by expanding the generating function $exp(x^"T" P y)$. Its squared radius has gamma law of shape $l$, giving the denominator.
+
+The factors $b!\/M!$ are integral. The remaining denominators divide a product of factorial ratios $binom(l+m-1,m) m!\/a!$. At any fixed prime their orders are $O_r (log(N+1))$ by the factorial digit formula. Substituting the entries of $P$ introduces no denominators and does not increase total degree. After $r$ steps this proves the assertion.
+
+Write $U_N=U^(⊗ N)$, let $W_lambda$ project onto words of counts $lambda$, and denote the unitary irreducible character and dimension by $chi_lambda,d_lambda$. Then
+$ R_lambda &=d_lambda integral overline(chi_lambda (U)) U_N dif U \
+ &=d_lambda integral U_N^* W_lambda R_lambda U_N dif U. $
+The first identity is character orthogonality. In the second, weight $lambda$ has multiplicity one in the unitary representation of that highest weight. The average on that factor is therefore the identity divided by $d_lambda$. The character is a Schur polynomial in the eigenvalues and hence an integral polynomial in matrix entries. The first identity bounds the denominators of the entries of $R_lambda$ as above.
+
+*Prefix determinants.* Each row of $W_lambda R_lambda$ is a combination of standard polytabloids. Indeed the projector is symmetric, preserves word counts and has just one Specht copy of that shape on those counts. In the standard polytabloid basis the same order bound holds for the coefficients by the unit triangular minor of Section 12.
+
+Use the second integral identity on all active legs. Before integration a tuple of such polytabloids on the transformed tensor power gives a product of prefix determinants in the slots, with physical coordinates selected. The resulting polynomial is an integral invariant evaluated at the generic row wedges. Indeed replace each prefix determinant of height $h$ by evaluation of the corresponding exterior covector on the indicated slots. Its shape is $q$, so the least coefficient order is at least $N c_A (q)$. Multiplying by the matrices $U_N^*$ and integrating loses only $O(log(N+1))$ by the preceding estimates. These identities are used as rational coefficient identities before substitution in $K$. This proves the bound.
+]
+
+== Matching the two bounds
+
+#proof(of: [#result("14.1")])[
+*Lower bound in characteristic zero.* Use rational mixtures of the local generators with matching averaged lists $q_e$ across each edge. Such mixtures are dense in the feasible set since the matching equations are rational. At each vertex multiply the corresponding invariant polynomials to common tensor degree $N$, using multiplicities $N theta_P\/d_P$ for local mixture weights $theta_P$ and degrees $d_P$. Take arbitrarily large common multiples to make these integers. The exterior degrees on both sides of an edge are then $N Delta q_(e h)$.
+
+Polarize in the exterior arguments separately. The denominators divide multinomial coefficients, since a monomial is replaced by the average over distinct assignments to the slots. The number of coordinates in each argument is fixed, so this loses only $O(log(N+1))$ in order. Pair the matching slots across each edge by inserting copies of the independent exterior pairing of #result("3.2"). The result is invariant under all incidence groups. After exterior substitution it is a polynomial in the contracted array alone by the argument of #result("3.2").
+
+In its evaluation at $Y(alpha)$ the coefficient of the edge monomial with counts $N q$ is the product of the local evaluations at the generic row wedges. Indeed each prefix sum is as large as possible. Thus every exterior pairing of height $h$ must use the first $h$ letters. Polarization on equal arguments recovers the original product. By the Gauss rule the order of the evaluation is at most
+$ N (sum_e q_e dot alpha_e +sum_x sum_P theta_(x P) c^(x P)), $
+where the second sum uses the local costs. In a minimizing representation with edge orders $beta_e$, pad with zero directions. The same evaluation has order at least
+$ N sum_e q_e dot beta_e-O(log(N+1)) $
+by integrality of the vertices and the order bounds on the minors. The nonzero evaluation excludes any required missing minor. Divide by $N$, pass to the limit and apply the Gibbs inequality to the lists $beta_e$. This gives the lower bound.
+
+*Upper bound in characteristic zero.* Consider a polynomial $f_i$ of #result("3.3") of degree $d_i$ which is nonzero at $Y(alpha)$. Take its $l$th power with $N=l d_i$. Polarize in the tensor entries to get a symmetric covector, again with at most logarithmic loss. Decompose against the joint projections of #result("13.1"). Every contributing tuple $lambda$ has normalized lists $q_e=lambda_e\/N$ dominated by $p_e^i$. In fact its coefficient in the network substitution is nonzero by the commutant argument there, and all counts in the power satisfy that dominance by the exterior degrees.
+
+On the power of the contracted tensor, the joint projection inserts $R_(lambda_e)$ at each end of every edge. To see this first use a permutation of the copies on each child subtree. Move simultaneous permutations of physical legs through the identical vertex copies, leaving the prescribed permutations on the edges as in Section 12. Equivalently, apply the subtree operators from the root outwards and move each across its child component. By linearity this inserts one projector per edge. Each can be inserted twice, since it is a symmetric idempotent intertwining the pairing powers.
+
+The incidence changes commute with these projections and are integral. Apply #result("14.2") to each vertex. On a pairing only words of counts dominated by $lambda_e$ can occur, so their orders are at least $N q_e dot alpha_e$. Thus for at least one contributing tuple
+$ frac(v(f_i (Y(alpha))),d_i)>= sum_x c_(A_x)(q_(partial x))+sum_e q_e dot alpha_e-O(log(N+1)\/N). $
+Pass to a convergent subsequence of tuples and use lower semicontinuity. This gives one tuple per surviving $f_i$. Mix them using an optimum in #result("3.3"). Convexity bounds the resulting costs by their averages. The old average probability lists dominate the new ones, so the entropy sum can only increase. This proves the upper bound, and equality forces identical average lists by strict Schur concavity.
+
+*Positive characteristic.* Both formulas depend on just the orders of finitely many integer polynomials in the vertex entries. Indeed #result("3.3") and the local invariant lists require only finitely many Gauss coefficient orders. The optimization on either side is over a fixed compact polytope of mixture weights, possibly with matching constraints. As finite orders converge and missing orders tend to infinity, the optimal values and unique probability tuples converge. Test the surviving mixtures for one direction. For the other take limits of optimizers, whose weights on missing coordinates must tend to zero and whose costs there are eventually nonnegative.
+
+We detail the approximation of these orders by characteristic-zero orders. Extend the given field in characteristic $p$ so that it has an element of order one. Lift to a field of characteristic zero with a valuation whose residue field contains the given field. For example extend the $p$-adic valuation by independent Gauss variables of order zero for a transcendence basis and pass to an algebraic closure. Extend the given valuation to that residue field. Compose the valuations, testing the residue order on units of the first ring. Lift all entries and the element of order one, denoting the latter lift by $t$. The prescribed order comparisons to rational multiples of $v(t)$ hold for the composite valuation, with a zero polynomial value downstairs satisfying every finite lower bound. Also $v(p)>M v(t)>0$ for all positive integers $M$.
+
+Each finite set of these comparisons is realized in an algebraic closure of $QQ_p$ by quantifier elimination #citekey("Mar") for algebraically closed valued fields of mixed characteristic $(0,p)$. Normalize by $v(t)=1$, and add independent Gauss variables for the fixed edge orders. This gives the required approximation with real valuations, concluding the proof.
+]
+
+== An inverse for a single tensor
+
+Take a nonzero $A in H ⊗ limits(⨂)_i V_i$. On a star put $A$ at its center, with $H$ passive, and use identities at the leaves. For decreasing probability lists $p_i$ use the edge moduli of #result("I"), and independent generic basis changes as in #result("14.1"). Call the result $Y_A (p;s)$. The leaf transformations may be omitted since they are integral isomorphisms.
+
+#cor("14.3", [Recovery of the local cost])[
+For any positive arm lengths,
+$ -Pi_(w,s)(Y_A (p;s)) &= min_q (sum_i w_i D(q_i||p_i)+s c_A (q)), \
+ c_A (p)&= lim_(s arrow.r 0^+) frac(-Pi_(w,s)(Y_A (p;s)),s). $
+Over the trivially valued complex field, $c_A$ vanishes on the moment polytope of the orbit closure and is infinite elsewhere. Thus these measurements recover precisely that polytope in this case.
+]
+#proof[
+The cost of an identity leaf is zero on the whole ordered simplex. Pair its minors with the corresponding exterior covectors to get the uniform distribution on each prefix at cost zero. These distributions span the ordered simplex and integrality prevents negative costs. This gives the first formula by #result("14.1"). Zero entries follow by a limit as in #result("I"), using compactness on the right and the Gauss formula on the left. There is always a finite trial at the tuple concentrated on first letters. The second identity follows by lower semicontinuity and compactness, since the relative entropy sum vanishes only at $p$. At finite cost use $q=p$ for the upper bound.
+
+For clarity the complex moment polytope consists of the ordered one-leg spectra on the active legs of unit tensors in the cone over the projective orbit closure under $product_i GL(V_i)$. By the highest weight criterion #citekey("BFG"), its rational points are the normalized highest weights of homogeneous polynomial tests nonzero on that orbit. Evaluating an invariant on the standard row wedges gives such a test, using the lower triangular convention. Nonzero generic evaluation means precisely that the test is nonzero somewhere on the orbit. Conversely the prefix determinant spanning formula in #citekey("BFG") supplies a nonzero product of prefix determinants with physical slots selected. Replacing each determinant by the pairing with the corresponding exterior covector gives an integral invariant of the required shape. Thus the cost domain is the moment polytope by closedness and rationality, and every surviving order is zero.
+]
+
+For instance, take a nonsingular matrix $A$ with Smith orders $beta_j$ and arms of lengths $a,b$. With positive lists $p,r$, the two-leg rule gives
+$ Pi_(w,s)(Y_A ((p,r);s))=(a+b) log sum_j p_j^(a\/(a+b)) r_j^(b\/(a+b)) exp(-s beta_j\/(a+b)). $
+Indeed the three ordered lists of Smith orders add entrywise. Cauchy–Binet gives the prefix bounds, attained by the generic changes since they can be specialized to match Smith bases. The same formula holds with zeros by continuity. Thus $c_A (p,r)$ is infinite unless $p=r$, by strictness in Hölder's inequality. On the diagonal it equals $sum_j p_j beta_j$. The domain remembers the equality of the two spectra and the values on it determine every Smith order, by taking uniform lists on successive prefixes.
+
 #heading(numbering: none)[References]
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
 #set text(size: 10.1pt)
@@ -2631,6 +2739,7 @@ Any two labels determine both summation indices, so every two-against-two flatte
 #bib("Ba")[S. Barez. _Tensor semistability and asymptotic slice rank over arbitrary fields._ #link("https://hexagonmath.org/pdf/2612.01299v1")[Hexagon 2612.01299v1], Theorems A and B.]
 #bib("BC")[J.-B. Bost and H. Chen. _Concerning the semistability of tensor products in Arakelov geometry._ #arxiv("1203.0216"), Proposition 4.2.]
 #bib("BE")[S. Boucksom and D. Eriksson. _Spaces of norms, determinant of cohomology and Fekete points in non-Archimedean geometry._ #arxiv("1805.01016"), Definitions 5.2, 7.2 and 9.6, Theorem A.]
+#bib("BFG")[P. Bürgisser, C. Franks, A. Garg, R. Oliveira, M. Walter and A. Wigderson. _Efficient algorithms for tensor scaling, quantum marginals and moment polytopes._ #arxiv("1804.04739"), Theorem 2.4 and Proposition 2.9.]
 #bib("BGM")[S. Boucksom, W. Gubler and F. Martin. _Differentiability of relative volumes over an arbitrary non-Archimedean field._ #arxiv("2004.03847"), Theorem A.]
 #bib("Ch")[G. Chenevier. _The $p$-adic analytic space of pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings._ #arxiv("0809.0415"), Theorem 2.12.]
 #bib("Code")[OpenAI. _Arithmetic tensor geometry._ Preprint, 11 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7056")[The Gaussian cut formula, Appendix A].]
@@ -2648,6 +2757,7 @@ Any two labels determine both summation indices, so every two-against-two flatte
 #bib("Hir")[H. Hirai. _Convex analysis on Hadamard spaces and scaling problems._ #arxiv("2203.03193").]
 #bib("HI")[H. Hirai and M. Ikeda. _A cost-scaling algorithm for computing the degree of determinants._ #arxiv("2008.11388"), Section 4.]
 #bib("IQS")[G. Ivanyos, Y. Qiao and K. V. Subrahmanyam. _Constructive noncommutative rank computation is in deterministic polynomial time._ #arxiv("1512.03531"), Section 1.]
+#bib("Kos")[G. Köstenberger. _Weingarten calculus._ #arxiv("2101.00921"), Theorem 26 and Section 3.]
 #bib("KW")[M. Keyl and R. F. Werner. _Estimating the spectrum of a density operator._ #arxiv("quant-ph/0102027").]
 #bib("LM")[J. M. Landsberg and M. Michałek. _A $2 n^2-log(n)-1$ lower bound for the border rank of matrix multiplication._ #arxiv("1608.07486").]
 #bib("Mar")[D. Marker. #link("https://homepages.math.uic.edu/~marker/valued_fields.pdf#page=40")[_Model Theory of Valued Fields._] University of Illinois at Chicago, 2018, Theorem 4.4 and Corollary 4.11.]
