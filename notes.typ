@@ -34,29 +34,30 @@
   labeltext[#number #h(6pt) / #h(6pt) #area]
 }
 #let targets = (
-  "Theorem G": 57,
-  "Theorem F": 41,
-  "Corollary 10.4": 44,
-  "Theorem B": 27,
-  "Theorem E": 36,
+  "Theorem G": 61,
+  "Theorem F": 44,
+  "Corollary 10.4": 47,
+  "Theorem B": 30,
+  "Theorem E": 39,
   "Lemma 2.2": 4,
   "Lemma 2.3": 4,
   "Proposition 3.3": 9,
   "Proposition 4.3": 12,
-  "Corollary 11.6": 53,
-  "Theorem 11.9": 56,
-  "Theorem 11.7": 54,
-  "Theorem 11.1": 45,
-  "Theorem 10.2": 38,
+  "Corollary 11.6": 57,
+  "Theorem 11.9": 60,
+  "Theorem 11.7": 58,
+  "Theorem 11.1": 49,
+  "Theorem 10.2": 42,
   "Theorem 6.3": 19,
   "Corollary 3.4": 10,
   "Theorem 6.5": 23,
+  "Theorem 6.9": 28,
   "Theorem 6.4": 21,
-  "Theorem 8.3": 31,
-  "Proposition 8.4": 32,
-  "Proposition 9.1": 33,
-  "Proposition 9.4": 37,
-  "Proposition 9.3": 35,
+  "Theorem 8.3": 34,
+  "Proposition 8.4": 36,
+  "Proposition 9.1": 37,
+  "Proposition 9.4": 41,
+  "Proposition 9.3": 38,
 )
 #show regex("(Theorem [A-G]|(Theorem|Corollary|Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
   link(paper + "#page=" + str(targets.at(it.text)), it)
@@ -325,6 +326,9 @@ For the assertion about every functional, write $H_i$ for the three marginal ent
 
 == Which information is lost?
 Thus for arbitrary contacts the large-scale value depends only on $q$ and the three lengths. For common contact the graph up to this constant value is strictly decreasing in $s h$, since the derivative in $r$ is $d$ minus the sum of the means. One observation below the transition determines $h$. On the normalization in the plane a single observation at a noncollinear triangle always determines $h$ by Theorem 11.1.
+
+For equal arms $w_i=1\/3$ this is also the rate in Theorem 6.9 with $xi_i=1$ and no shifts. Indeed the top coefficient pairing makes the tensor symmetric in all three legs. The value is convex in the lengths by Proposition 3.3, so averaging their permutations minimizes it.
+
 ]
 
 #pagebreak()

@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* On a metric tree the largest local functional of arithmetic tensor geometry minimizes a sum of matrix costs over lattices. The whole space of functionals is determined by one rank bound on the leaves. All functionals agree on paths and on a shared label observed along separate branches. At a leaf an additional slice tests membership in the integral span. Inverting the motion of an input identifies a mixed derivative with the valuation of a matrix semi-invariant. For algebra representations it recovers the semisimplification. Labelled evaluations recover the tropical entropy polynomial. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant, while evaluation on the normalization admits angular reconstruction formulas under specified contact hypotheses. Over number fields we bound the sum of local losses by an archimedean height with a correction from the entropies of the tree cuts.
+  *Abstract.* On a metric tree the largest local functional of arithmetic tensor geometry minimizes a sum of matrix costs over lattices. We recover these minima from asymptotic partition ranks with matrix costs on the tree cuts and prove the converse. One rank bound on the leaves characterizes all local functionals. All functionals agree on paths and on a shared label observed along separate branches. At a leaf an additional slice tests membership in the integral span. Inverting the motion of an input identifies a mixed derivative with the valuation of a matrix semi-invariant. For algebra representations it recovers the semisimplification. Labelled evaluations recover the tropical entropy polynomial. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant, while evaluation on the normalization admits angular reconstruction formulas under specified contact hypotheses. Over number fields we bound the sum of local losses by an archimedean height with a correction from the entropies of the tree cuts.
 ]
 
 = Introduction <intro>
@@ -90,7 +90,7 @@ The linear term is forced on the tree. In the plane #result("10.2") gives full v
 
 #table(columns: (20%, 80%), stroke: (x: none, y: 0.45pt + rgb("#cdd9d9")),
   inset: (x: 4pt, y: 4pt), align: (left, left),
-  [#result("A")], [The tree formula, path rigidity and the leaf criterion (#result("6.6")).],
+  [#result("A")], [Tree formula, leaf criterion (#result("6.6")) and partition rank (#result("6.9")).],
   [#result("B")], [An inverse for the operation of moving one input.],
   [#result("C")], [The mixed derivative and a determinant with matrix variables.],
   [#result("D")], [The discriminant as the first loss on a tripod.],
@@ -164,7 +164,7 @@ $ Pi_s (T)=min sum_e L_(w_e,s)(D_e), $ <tree-formula>
 over integral minimal representations after valued extension. It is invariant under any valued extension. In a fixed minimal representation the optimizing incidence lattices are unique up to rescalings whose orders sum to zero at each vertex. On a line every local functional is equal to $Pi_s$.
 ]
 
-Here and below a tree with no edge uses the one-site rule. Maximality compares with functionals over the original field, without any assumption about their behavior under extension. We prove the formula in Sections 3–6. Its proof supplies two other descriptions, one by polynomial valuations and entropy and one by decompositions over the original field.
+Here and below a tree with no edge uses the one-site rule. Maximality compares with functionals over the original field, without any assumption about their behavior under extension. We prove the formula in Sections 3–6. Its polynomial description is #result("3.3"). The equivalent decomposition problem in #result("6.9") uses matrices over the original field, one for each tree cut.
 
 == Two matrix facts
 
@@ -498,24 +498,28 @@ using ordinary sums of nonzero tensors over the original field.
 #prop("6.1", [Rank formula])[
 For $T!=0$,
 $ F(T)=lim_(N arrow.r infinity) frac(W,N) log Z(T^(⊠ N)). $
-In particular $F$ is largest among local functionals. Even if one restricts the available sites to the given list, omitting the junctions, it is largest under the additional bound $f<=B$.
+More precisely, $T^(⊠ N)$ is an ordinary sum of polynomially many $Y$ over the original field with $B(Y)<=N F(T)+O(1)$. The bounds can be taken uniform for bounded total tree length at fixed scale, field and format. In particular $F$ is largest among local functionals. Even if one restricts the available sites to the given list, omitting the junctions, it is largest under the additional bound $f<=B$.
 ]
 #proof[
 By #result("3.3"), $F<=B$. The entropy on each edge is at most the log rank, and the order of an integral polynomial divided by its degree is at least the minimum entry order. The product rule and subadditivity under ordinary addition give every functional satisfying $f<=B$ the upper bound $W log Z(T^(⊠ N))\/N$.
 
 When all vertices are available the bound $B$ is automatic. Remove a scalar of order $nu(Y)$. Root the tree and intersect each image of the flattening on the child side with its coordinate lattice. This is a direct summand by Smith reduction. Each parent image lies in the tensor product of the local physical space with the child images, by partial contraction. Use bases of their intersections and integral left inverses to write the parent basis vectors in integral coordinates. At the root do this with the scaled tensor itself. The resulting representation uses identity wires of sizes $n_e$ and integral maps at the vertices.
 
-For the reverse bound on the limit fix $epsilon>0$. Take $K_0$ to be the completion in the nontrivially valued case, and $K((z))$ with $v(z)=1$ in the trivial case. There is a representation over a finite extension $L$ of $K_0$ of cost at most $F(T)+epsilon$ with integral vertex arrays and diagonal pairings. Indeed the algebraic closure of $K_0$ has dense value group. Round the real thresholds of #result("3.2") down by arbitrarily little. The proof of #result("3.1") uses only the resulting rescalings and a small positive valuation in the integer weight test, so density suffices for approximation. Divide out any small negative vertex contents onto incident edges, compress and use #result("2.2"). Lowering every trial order by a common small error absorbs all prefix errors. Only finitely many algebraic entries have been used.
+*Approximating the optimum.* For nontrivial valuation let $K_0$ be the completion. For trivial valuation use $K_0=K((z))$ with $v(z)=1\/N$. Put $P=K_0$, except for nontrivial discrete valuation on $K$, when we adjoin an $N$th root of a uniformizer to obtain $P$. We can approximate any order from below within $O(1\/N)$ in $P$.
 
-Raise this representation to the $N$th power. At each edge group words by their letter counts. On such a class of size $M_e$ the pairing is a scalar times an identity. For a tuple of classes let $d$ be the product of these scalars. Then $abs(v(d))=O(N)$ and
-$ sum_e w_e log M_e-s v(d)<=N(F(T)+epsilon) $
-by retaining one term in each expanded exponential sum. There are polynomially many tuples.
+Round down the individual orders in an optimum by this amount and use the resulting prefix thresholds in #result("3.2"). Its polynomial inequalities persist. Thus a minimal representation over a valued extension of $P$ meets the thresholds. It has cost at most $F(T)+O(1\/N)$ by #result("2.2"). All the feasibility conditions are polynomial equations and valuation comparisons with parameters in $P$. They hold in an algebraic closure of $P$ by quantifier elimination as in #result("2.4").
 
-Choose a $K_0$-basis of $L$ containing one. Coordinates of $x in L$ have order at least $v(x)-C$ for a fixed $C$ by finite-dimensional norm equivalence. Indeed a new basis vector has positive distance from the span of preceding ones by completeness and induction. Project onto the coefficient of one, which fixes $T^(⊠ N)$. Expanding each vertex tensor in that basis gives a bounded number of terms per tuple, with the same edge sizes, vertex orders at least $-C$ and scalar order at least $v(d)-C'$.
+In fixed format the solution can be taken over an extension of $P$ of bounded degree. Otherwise take a sequence with required degrees tending to infinity. In a nonprincipal ultraproduct of the algebraic closures the system is soluble. By the same quantifier elimination it is soluble in the relative algebraic closure of the ultraproduct of the ground fields there. Each coordinate therefore satisfies a monic equation of fixed degree over that ultraproduct. Transfer these finitely many equations together with feasibility back to the sequence, contradicting the required degrees. Both ultraproduct fields in the quantifier elimination step have nontrivial valuation.
 
-For nontrivial valuation approximate each scalar and vertex entry by elements of $K$ respecting these bounds. For fixed $N$ the remaining error tensor costs arbitrarily little in $Z$ because its format is fixed. For trivial valuation take the constant coefficient in $z$. In each term there are polynomially many tuples of exponents of the scalar and vertex arrays adding to zero, since their negative parts are $O(N+1)$. A contributing term has $v(d)<=O(1)$ by the lower bounds. Thus in either case the resulting contractions over $K$ have ranks at most $M_e$ and
-$ W log Z(T^(⊠ N))<=N(F(T)+epsilon)+O(log(N+1)). $
-Let $N$ tend to infinity and then $epsilon$ to zero.
+*Expansion.* Thus the representation uses a field $L$ of degree $O(N)$ over $K_0$. Diagonalize and take the $N$th power. At each edge group words by letter counts. On a class of size $M_e$ the pairing is a scalar times an identity. For each tuple of classes let $d$ be the product of these scalars. Retaining its term in the expanded exponential sums gives
+$ sum_e w_e log M_e-s v(d)<=N F(T)+O(1). $
+There are polynomially many tuples.
+
+Choose an integral $K_0$-basis of $L$ containing one such that the coordinates of every $x$ have orders at least $v(x)-C$ for a uniform $C$. Here integral means each basis element has nonnegative order. To see uniformity, start at one. At step $j$ choose a representative of a new nonzero coset modulo the preceding span within $2^(-j)$ of the supremal order. The span is closed by completeness and induction. Rescale by ground scalars to put the order between zero and a fixed positive bound $b$, using a positive ground order at most $b$. Removing the last component of any vector then decreases its order by at most $2^(-j)$, by the choice of representative. This gives $C=b+1$ by back substitution.
+
+Expand each grouped vertex array in this basis and project to the coefficient of one, fixing $T^(⊠ N)$. There are polynomially many resulting terms since the tree is fixed. Each has the same edge sizes, vertex orders at least $-C$ and scalar order at least $v(d)-C$, by integrality of the products of basis elements.
+
+In the nontrivial case approximate the scalars and vertices by elements of $K$ respecting these bounds. For fixed $N$ one error tensor of arbitrarily high order suffices. In the trivial case take the constant coefficient in $z$. Here $F(T)$ is bounded by the rank estimate, so $v(d)$ is bounded below by $-O(N)$ and all negative powers have magnitude $O(N^2)$. Only polynomially many tuples can contribute, and a contribution requires $v(d)<=O(1)$. In both cases this gives the promised rank bounds over $K$. Summing proves the limit.
 ]
 
 In particular over $CC$ at trivial valuation $exp(F\/W)$ is the upper quantum functional of the weighted tree cuts by #citekey("VZ"), Theorem 1.9. Any pairwise non-crossing family of cuts can be used. Orient the far sides away from one fixed party. They are nested or disjoint. Adjoin the full set as root, attach each far side to its smallest strict superset and place each party at the smallest set containing it. Parties never separated may be grouped. The decomposition bound above uses only ordinary sums and therefore applies also to separate-party spectral points under the rank bound.
@@ -804,6 +808,85 @@ By #result("6.7") it suffices to compare the largest value on $D' overline(U)$ w
 
 Apply #result("6.6") for the equivalence. In characteristic zero restrict any example to the finitely generated field of its entries. Embed it in $CC$ and extend the functional again. Both values are preserved.
 ]
+
+== Partition rank along tree cuts
+
+We now give a decomposition problem over the original field equivalent to the family of lattice minima. Keep the tree fixed and vary its positive lengths $w_e$. Write $Pi_(w,s)$ for #result("A") and $M_e (Y)$ for the matrix obtained by flattening $Y$ across edge $e$. Assume there are $m>=1$ edges.
+
+For $xi_e>0$ and real shifts $a_e$ define
+$ C_(s,xi)(T;a)=inf_(T=sum_e Y_e) sum_e exp(a_e) (sum_j exp(-s xi_e alpha_j (M_e (Y_e))))^(1\/xi_e). $ <decomposition>
+A zero summand costs zero. Each summand is charged on just one cut. With trivial valuation, $xi_e=1$ and $a_e=0$ the minimum is partition rank restricted to these cuts. Indeed a matrix of rank $r$ splits into $r$ terms of rank one across its cut. A star with just the leaves occupied gives ordinary slice rank. Any noncrossing family of bipartitions can be treated by the tree construction following #result("6.1").
+
+#theorem("6.9", [Partition rank and the tree functional])[
+Let $T!=0$. Over every valued field the following limit exists and is invariant under valued scalar extension.
+$ P_(s,xi)(T;a)&=lim_(N arrow.r infinity) frac(1,N) log C_(s,xi)(T^(⊠ N);N a) \
+ &=inf_(w>0, w dot xi=1) (Pi_(w,s)(T)+sum_e w_e xi_e a_e). $
+Conversely, at every such $w$,
+$ Pi_(w,s)(T)=max_a (P_(s,xi)(T;a)-sum_e w_e xi_e a_e). $
+The logarithm of the cost at power $N$ is between $N P-O(sqrt(N))$ and $N P+O(log(N+1))$, uniformly in the shifts at fixed field, format, tree, $s$ and $xi$.
+]
+
+For trivial valuation and singleton cuts this recovers the weighted slice rank formula of #citekey("Ba"), Theorem B. For the earlier relation between quantum functionals and partition rank see #link("https://arxiv.org/abs/2604.18283")[Botero, Christandl, Fraser, Leigh and Nieuwboer]. For general tree cuts the lower estimate must deal with subspaces of entire groups of indices. We prove an inequality for a single decomposition, including an error tensor of prescribed order.
+
+#lemma("6.10", [A bound for one decomposition])[
+Use a minimizing representation in Smith coordinates with edge orders $alpha_(e j)$ and probabilities $p_(e j)$ from #result("3.3"). Suppose
+$ T=E+sum_e Y_e, quad n_e (Y_e)=r_e, quad nu(E)>sum_e b_e $
+for real thresholds $b_e$. Then
+$ 1<=sum_e (sum_(j<=r_e) p_(e j)+sum_(alpha_(e j)>b_e) p_(e j)), $
+extending each probability list by zeros.
+]
+#proof[
+Work after extension, with scalars of all required orders. At each incidence use the dual flag $F_h$ of Section 4. For a residue subspace $U$ of dual vectors define
+$ m(U)=sum_h Delta p_h dim(U inter F_h). $
+For a subspace $B$ of primal vectors put
+$ m^*(B)=1-m(B^perp)=sum_h Delta p_h dim("pr"_h B), $
+where $"pr"_h$ retains the first $h$ coordinates. Only positive gaps occur in the sums.
+
+*At a vertex.* Root the tree. Suppose the incoming dual vectors on the child edges range in residue spaces $U_i$. Contract the reduced vertex tensor with these vectors and arbitrary physical covectors. Let $B$ be the span in the outgoing incidence space. Then
+$ 1-m^*(B)<=sum_i (1-m(U_i)). $
+Indeed choose dual bases adapted to the prescribed flags and also to the $U_i$ and the outgoing annihilator $B^perp$. Use the support distribution in #result("4.3"). Its probability of an index in each indicated subspace is its mass $m$. No support entry can use all the $U_i$ and $B^perp$ together. Apply the union bound. At the root a sum of incoming deficits less than one guarantees a nonzero contraction.
+
+*Imposing the cut conditions.* For each edge $e$ choose $r_e$ physical vectors on the child side spanning the corresponding column space of $M_e (Y_e)$, with that side taken as rows. We construct integral covectors on the physical spaces of each descendant subtree. Require them to annihilate these vectors on its outgoing cut and to preserve the conditions already imposed below. Tensoring with further covectors and taking sums preserves the earlier annihilations, since a zero partial contraction remains zero.
+
+Track the outputs of these covectors on the network after division by a scalar of order $sum_f b_f$ over the edges already traversed. Retain a finite list of integral normalized outputs lifting a basis of their residue span. Initially there are no incoming conditions. At a vertex use products of the retained child lists and a physical dual basis. Their normalized outputs are integral with residue span $B$ as above. Impose the $r_e$ new equations on the coefficients of their linear combinations. The integral kernel is a direct summand of codimension at most $r_e$ by Smith reduction. Hence its outgoing image $Lambda$ has reduction $B' subset.eq B$ of codimension at most $r_e$. Since each prefix dimension drops by at most $min(h,r_e)$,
+$ m^*(B')>=m^*(B)-sum_(j<=r_e)p_j. $
+
+*Across the pairing.* Suppress the edge subscript. Use the integral part of $z^(-b) D Lambda$, with $D$ the Smith diagonal. Let $U$ be its reduction in the parent dual space. We claim
+$ m(U)>=m^*(B')-sum_(alpha_j>b) p_j. $
+For a flag step $h$ with $alpha_h<=b$ choose lifts in $Lambda$ with independent first $h$ coordinates on reduction spanning $"pr"_h B'$. In a combination of their scaled images with minimum coefficient order $u$, the minimum order in the first $h$ entries is at most $u+alpha_h-b$. Every later entry has strictly larger order since $p_h>p_(h+1)$ gives a strict Smith gap, unless $h$ is last. Thus every integral vector in their field span uses integral coefficients and reduces into $F_h$. The integral part of that span reduces with its full dimension by Smith reduction. Consequently $dim(U inter F_h)>=dim "pr"_h B'$.
+
+If $l$ orders are at most $b$, the possible shortfall at any later prefix is at most $h-l$, using the inequality at $l$ when $l>0$. Sum against $Delta p_h$ to prove the claim. Choose finitely many realizing covectors lifting a basis of $U$. This completes the recursive step, including the additional division of order $b$.
+
+If the asserted sum were less than one, the root would give an integral physical covector with contraction of order exactly $sum_e b_e$. It kills every $Y_e$ and has contraction with $E$ of strictly larger order. This contradiction proves the lemma.
+]
+
+#proof(of: [#result("6.9")])[
+*Upper estimate.* Fix $w>0$ with $w dot xi=1$. Take the polynomially many terms $Y$ from #result("6.1") for the power $N$. For each choose a cut minimizing
+$ N a_e+xi_e^(-1) log n_e (Y)-s nu(Y). $
+By averaging with weights $w_e xi_e$, the minimum is at most
+$ N (Pi_(w,s)(T)+sum_e w_e xi_e a_e)+O(1). $
+This bounds the log cost of that term. Group all terms assigned to one cut using subadditivity of $exp(L_(1,s xi_e))$ before raising to $1\/xi_e$. This and summation over cuts add only $O(log(N+1))$ to the log cost. The constants are uniform since $sum_e w_e<=1\/min_e xi_e$. Take the infimum.
+
+*Lower estimate.* Write $h_e=H(p_e)$ and $c=sum_e p_e dot alpha_e$, so $Pi_(w,s)=sum_e w_e h_e-s c$. In the power the same minimizing representation tensored $N$ times has product probabilities by #result("A") and #result("3.3"). The information $-log p_(e j)$ of a random letter of law $p_e$ has variance at most $n_e (T)$ since $x log^2 x<=1$ on $(0,1]$. Hence in $N$ copies all but $1\/(8m)$ of its mass has information within
+$ u=sqrt(8m N max_e n_e (T)) $
+of $N h_e$, by Chebyshev's inequality. By the Gibbs formula, taking
+$ s b_e=N s p_e dot alpha_e+w_e u $
+makes the second mass in #result("6.10") at most $1\/(8m)$. The first mass is at most
+$ 1\/(8m)+r_e exp(-N h_e+u). $
+
+In any decomposition at power $N$, retain on each cut only the Smith terms with orders at most $sum_e b_e$. The rest form an error satisfying the lemma. Thus on some cut the retained rank is at least $exp(N h_e-u)\/(2m)$. Just this summand gives a lower bound on log cost of
+$ N (min_e (a_e+h_e\/xi_e)-s c)-frac(2u+log(2m),min_e xi_e). $
+
+*Choosing the lengths.* Minimize the expression in the proposed infimum subject to $w_e xi_e>=delta>0$, for small $delta$. By #result("3.3") its derivatives in coordinates $w_e xi_e$ are $a_e+h_e\/xi_e$, by uniqueness of the maximizing tuple. Every coordinate above $delta$ has minimum derivative by moving mass to any other coordinate. Thus the weighted mean of these derivatives differs from their minimum by $O(delta)$ for fixed $a$. Send $delta$ to zero in the lower bound. The remaining error is independent of $a$.
+
+For the inverse, take $a_e=-h_e\/xi_e$ at the requested lengths. The maximizing tuple in #result("3.3") gives a supporting affine function showing that these lengths minimize the shifted expression. The opposite bound holds for every shift by definition.
+]
+
+There is also a direct entropy formula,
+$ P_(s,xi)(T;a)=max_((p,c) in cal(P)_T) ( min_e (a_e+H(p_e)\/xi_e)-s c ). $
+Indeed every tuple gives a lower bound on the infimum in #result("6.9") by #result("3.3"). The last minimization argument above gives the reverse inequality. If all cut ranks exceed one the inverse even works without shifts. For prescribed positive $w$ the maximum of $P_(s,xi)(T;0)$ over $xi>0$ with $w dot xi=1$ equals $Pi_(w,s)(T)$. Use $xi_e=h_e\/(w dot h)$ for the maximizing tuple of #result("3.3"), whose $h_e$ are then all positive.
+
+For example, under trivial valuation suppose the optimizer has uniform marginals. Even at one copy #result("6.10") with zero error gives $sum_e r_e\/n_e (T)>=1$ for any cut decomposition. Hence partition rank for these cuts is exactly the least flattening rank. This applies to products of shared labels, since their values are the sum of the log ranks times their respective lengths, attaining the full entropy bound.
 
 = Moving one input along an edge <inverse>
 
@@ -1825,7 +1908,7 @@ Root at the junction and undo the split matrices of #result("D") at infinity. Th
 #bib("ALP")[J. Alman, B. Li and K. Pratt. _The edge of the asymptotic spectrum of tensors._ #arxiv("2604.01386"), Theorems 1.5 and 1.6.]
 #bib("Ami")[O. Amini. _Logarithmic tree factorials._ #arxiv("1611.02142"), Section 1.]
 #bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ Preprint, 14 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L1208")[Local functionals and comparison, Sections A1–A4]. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[Angular additivity, Section D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[Mellin inversion, Section F6].]
-#bib("Ba")[S. Barez. _Tensor semistability and asymptotic slice rank over arbitrary fields._ #link("https://hexagonmath.org/pdf/2612.01299v1")[Hexagon 2612.01299v1], Sections 2–3.]
+#bib("Ba")[S. Barez. _Tensor semistability and asymptotic slice rank over arbitrary fields._ #link("https://hexagonmath.org/pdf/2612.01299v1")[Hexagon 2612.01299v1], Theorems A and B.]
 #bib("BC")[J.-B. Bost and H. Chen. _Concerning the semistability of tensor products in Arakelov geometry._ #arxiv("1203.0216"), Proposition 4.2.]
 #bib("Ch")[G. Chenevier. _The $p$-adic analytic space of pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings._ #arxiv("0809.0415"), Theorem 2.12.]
 #bib("Code")[OpenAI. _Arithmetic tensor geometry._ Preprint, 11 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7056")[The Gaussian cut formula, Appendix A].]
