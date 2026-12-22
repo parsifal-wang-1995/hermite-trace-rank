@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 100 pages](paper.pdf)  ·  [**Application notes** · 29 pages](notes.pdf)
+[**Paper** · 102 pages](paper.pdf)  ·  [**Application notes** · 29 pages](notes.pdf)
 
 For a matrix the orders of the minors determine its Smith orders. How much of nonlinear algebra can we recover by extending this measurement to tensors?
 
@@ -34,7 +34,7 @@ Take $X(X-2)=0$ over the integers localized at $2$, with $v(2)=1$. Put the three
 * **Representations.** Move an input as the valuation scale shrinks. [Theorem C](paper.pdf#page=42) identifies the derivative with a transform of a determinant with matrix variables. Varying the input lattice determines the semisimplification.
 * **Labelled points.** [Theorem E](paper.pdf#page=49) and [Proposition 9.4](paper.pdf#page=50) identify the table of subset readings at one placement and scale with projected minor orders, the tropical entropy polynomial and the set of valuation vectors. [Theorem 6.5](paper.pdf#page=30) tests lattice membership with [one extra slice](notes.pdf#page=22).
 * **Tensor powers of orders.** [Theorem 9.6](paper.pdf#page=54) relates the first two terms of a maximum of Tor lengths for Gorenstein orders to the discriminant and distance to diagonal lattices. [Theorem 9.11](paper.pdf#page=58) distinguishes the two convergence rates.
-* **Marginal spectra.** [Theorem I](paper.pdf#page=92) identifies the support of the Monge–Ampère measure with the feasible joint spectra of a complex pure state. A Gauss evaluation gives the minimum weighted relative entropy to feasibility in every residue characteristic. For a prescribed tensor, [Corollary 14.3](paper.pdf#page=98) recovers the moment polytope of the orbit closure over trivially valued $\mathbb C$.
+* **Marginal spectra.** [Theorem I](paper.pdf#page=92) identifies the support of the Monge–Ampère measure with the feasible joint spectra of a complex pure state. A Gauss evaluation gives the minimum weighted relative entropy to feasibility in every residue characteristic. Over trivially valued $\mathbb C$, [Corollary 14.3](paper.pdf#page=98) recovers the moment polytope of an orbit closure. [Theorem 14.4](paper.pdf#page=99) identifies the distribution of spectra on it. In [Corollary 14.5](paper.pdf#page=101) the same polytope gives different normalized energies, $1/3$ and $127/360$.
 
 ## What they miss
 

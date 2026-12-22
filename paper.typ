@@ -53,8 +53,8 @@
 #let proof(body, of: none) = [
   #emph[Proof#if of != none [ of #of].] #body#h(1fr)#box[$square.stroked$]]
 #let citekey(k) = ref-to("ref-" + k, [\[#k\]])
-#let bib(k, text) = block(above: 4.4pt, below: 4.4pt, breakable: false)[
-  #metadata(k)#label("ref-" + k)#grid(columns: (49pt,1fr), [#strong[\[#k\]]], text)]
+#let bib(k, text) = block(above: 3pt, below: 3pt, breakable: false)[
+  #metadata(k)#label("ref-" + k)#grid(columns: (37pt,1fr), [#strong[\[#k\]]], text)]
 #let GL = math.op("GL")
 #let SL = math.op("SL")
 #let Mat = math.op("Mat")
@@ -132,7 +132,7 @@ Make a tensor $Xi(p)$ by contracting independent Gauss variables of absolute val
 $ -Pi_(w,s)(Xi(p))=min_(q in Sigma) sum_e w_e D(q_e||p_e). $
 The optimizer is read off from the minimizing edge lattices. Moreover, for the metric of #result("3.5"), the support of its Monge–Ampère measure is a copy of $Sigma$. The probability law on that copy is obtained from a Haar-random complex unit tensor. The comparison holds over every complete nonarchimedean field.
 
-#result("14.1") allows prescribed vertex tensors. On a star, varying the probabilities recovers a convex function on the spectra. In the trivially valued complex case its domain is the moment polytope of the central tensor's orbit closure (#result("14.3")). For a matrix its finite values determine the Smith orders.
+#result("14.1") allows prescribed vertex tensors. On a star, varying the probabilities recovers a convex function on the spectra. It determines the Smith orders for matrices and the moment polytope over trivially valued $CC$ (#result("14.3")). The restricted metric on the orbit closure also recovers the distribution of spectra (#result("14.4")).
 
 == Relation to previous work
 We use the local rules in #citekey("ATG"). Our width agrees with those rules on a line and on each fixed planar triple. A general metric tree is a separate geometry. For the action of an order on its two generic points, #result("6.3") distinguishes these geometries by the large-scale decay of one tensor. Our adelic comparison concerns the largest functional on the tree.
@@ -2789,10 +2789,69 @@ For instance, take a nonsingular matrix $A$ with Smith orders $beta_j$ and arms 
 $ Pi_(w,s)(Y_A ((p,r);s))=(a+b) log sum_j p_j^(a\/(a+b)) r_j^(b\/(a+b)) exp(-s beta_j\/(a+b)). $
 Indeed the three ordered lists of Smith orders add entrywise. Cauchy–Binet gives the prefix bounds, attained by the generic changes since they can be specialized to match Smith bases. The same formula holds with zeros by continuity. Thus $c_A (p,r)$ is infinite unless $p=r$, by strictness in Hölder's inequality. On the diagonal it equals $sum_j p_j beta_j$. The domain remembers the equality of the two spectra and the values on it determine every Smith order, by taking uniform lists on successive prefixes.
 
+== Restriction to a projective variety
+
+Work over $CC$ with the trivial valuation. At each vertex choose a nonzero irreducible closed cone $X_x$ in its tensor space, stable under all incidence groups. Keep the sizes of #result("3.2"). Let $Y$ be the projective closure of the nonzero contractions of these cones, using identity pairings. On a star rooted at its center we can take a single orbit closure at the center and unrestricted matrices at the leaves. Then $Y$ is that projective orbit closure, including any passive index.
+
+Use two measures on $Y$. On the complex points take normalized Fubini–Study volume on the smooth locus. On the nonarchimedean analytification take the Monge–Ampère measure of the restricted metric, divided by $deg Y$. Let $eta_Y (p)$ be the point of #result("I") formed using independent generic points of the cones, their joint function field trivially valued, and the same independent diagonal variables. The leading entry bound in Section 13 still holds since the incidence changes can select nonzero coordinates. Write $Xi_Y (p)$ for its affine representative.
+
+#theorem("14.4", [Marginal law on a variety])[
+Let $Z$ represent a Fubini–Study random point of $Y$ by a unit vector. Its joint cut spectra have support
+$ Sigma_Y={q:q_(partial x) in Delta (X_x) " for every "x}, $
+where $Delta$ is the moment polytope for the active incidence groups. With positive lengths,
+$ -Pi_(w,s)(Xi_Y (p))=min_(q in Sigma_Y) sum_e w_e D(q_e||p_e). $
+The normalized Monge–Ampère measure is the law of $eta_Y (Lambda(Z))$. The map $eta_Y$ is a homeomorphism from $Sigma_Y$ onto the support. The relative spectrum in #result("H") on $Y$ uses this same $Z$ in place of the Haar vector.
+]
+
+#proof[
+*The restricted section norms.* The incidence groups may be replaced by all endomorphisms by density. For any vertex $x$ of a contracted tensor, apply arbitrary maps from the physical space of each complementary branch to the corresponding incidence space. The resulting tensor belongs to $X_x$. This closed condition persists on the affine cone of $Y$ and over extensions. In a minimal representation the branch maps out of the incidences have full column rank, so their left inverses recover the vertex, padded with zeros, in $X_x$. Thus the #link(<section-norm>)[section norm formula] holds on $Y$ with the coefficients restricted to $product_x X_x$. Their absolute values are one for nonzero restrictions and zero otherwise. For the upper bound a vanishing coefficient stays zero and an integral evaluation has absolute value at most one. Generic vertices give the reverse bound. In all sufficiently large degrees the restrictions of forms give all sections by Serre vanishing.
+
+*Dimensions in each degree.* For a cone $X_x$ let $m_x (bold(lambda)_(partial x))$ be the multiplicity of the indicated tuple of Schur modules in the span of the $N$th powers of its elements. In the span $S_N (Y)$ of the powers from $Y$, the joint component of #result("13.1") has dimension
+$ d_(bold(lambda))=product_x m_x (bold(lambda)_(partial x)). $ <network-multiplicity>
+
+Indeed the vertex span is invariant under the incidence groups. In Schur–Weyl coordinates its multiplicity space lies in
+$ (H_x^(⊗ N) ⊗ limits(⨂)_(e in partial x) [lambda_e])^(frak(S)_N), $
+where brackets denote the Specht module. The global span is the contraction of the tensor product of the vertex spans. Identity pairings match equal shapes and contract their Schur factors by perfect duality, leaving contraction of these multiplicity spaces along the Specht factors. Take real orthogonal models for the latter. Each resulting vector belongs to the stated joint component since the subtree map across each cut intertwines the slot permutations.
+
+For fixed shapes this last contraction is injective. In the inner product of two outputs, sum first over the physical slots at a leaf. The resulting operator on its Specht factor commutes with permutations, hence is scalar, with trace the inner product of the two leaf vectors. Remove that leaf and repeat. Thus inner products of pure inputs are multiplied by $product_e (dim [lambda_e])^(-1)$, giving the #link(<network-multiplicity>)[dimension formula].
+
+*Limit law.* Put $r=dim Y$, $D_N=dim S_N (Y) ∼ (deg Y) N^r\/r!$, and write $mu$ for the complex probability on $Y$. We claim that the mean projector onto $Z^(⊗ N)$ differs from $I_(S_N (Y))\/D_N$ by a quantity tending to zero in trace norm. First integrate only over a compact subset $K$ of the smooth locus, obtaining $A_N$. For unit representatives $z$ of points of $K$,
+$ integral_Y abs(⟨ z,y ⟩)^(2N) dif mu(y) ∼ frac(r!, (deg Y) N^r) $
+uniformly. In affine coordinates at $z$, write $Y$ locally as a graph over its orthonormal tangent coordinates $u$. The integrand is $(1+norm(u)^2+O(norm(u)^4))^(-N)$ and the volume density at zero is $r!\/((deg Y) pi^r)$ by the projective degree formula #citekey("BL"). Rescale by $sqrt(N)$ and integrate the limiting Gaussian. Compactness gives uniform graph bounds and exponential decay off these neighborhoods.
+
+Thus $D_N "tr"(A_N^2)<=mu(K)+o(1)$ by integrating the squared overlaps. Cauchy–Schwarz bounds the squared trace norm of $A_N-I\/D_N$ by $1-mu(K)+o(1)$. The omitted part has trace norm $1-mu(K)$. Exhaustion proves the claim. The Schur–Weyl concentration in #result("13.1") now gives
+$ sum_(bold(lambda)) frac(d_(bold(lambda)),D_N) delta_(bold(lambda)\/N) arrow.r "law"(Lambda(Z)). $
+
+Each occurring tuple lies after normalization in $Sigma_Y$ by #citekey("BFG"), Theorem 2.4, applied at every vertex. Conversely each rational point of that polytope occurs in some degree by the same criterion and the #link(<network-multiplicity>)[product formula]. Take a common multiple of the local degrees, raising the polynomial tests to powers. Every further multiple still works. Its probability there is at least $1\/D_N$, so the exponential concentration excludes points outside the compact image of the spectra on $Y$. That image is the support by density of the smooth locus. Rational density proves the equality.
+
+*The metrics.* At the generic vertices the cost functions of #result("14.1") are zero on the local moment polytopes and infinite elsewhere. The proof of #result("14.3") applies since a test survives precisely when nonzero somewhere on the cone, and generic incidence changes preserve genericity. This proves the relative entropy formula and identifies its optimizer with the tuple of #result("3.3"), including at zero entries by continuity. On $Sigma_Y$ the optimizer recovers the input, proving injectivity.
+
+Finally in the joint decomposition a component contributes only counts dominated by its shapes, and always contributes its own shapes for a nonzero dual vector. For the latter property vary the incidence changes on both sides of each diagonal pairing. The coefficient at the shape inserts the word projection of #result("13.1"), whose two-sided span contains the shape projection. Thus vanishing of this coefficient annihilates the component. Consequently for every symmetric concave $g$ the coefficient norm $B_(g,N)$ in a dual joint basis has diagonal entries $exp(-N g(bold(lambda)\/N))$ with multiplicities $d_(bold(lambda))$. The limit law proves the relative spectrum assertion. The #link(<coefficient-derivative>)[coefficient variation] and the two-sided volume comparison of #result("I") apply verbatim with these probabilities and $eta_Y$. In the derivative formula #citekey("BGM") the normalization $1\/(N D_N)$ divides the measure by $deg Y$, as required.
+]
+
+#cor("14.5", [Identical Gauss values and different energies])[
+Take two active spaces $CC^2$ and a passive space $CC^4$ with orthonormal basis $h_(i j)$, $i,j=1,2$. Consider the projective orbit closures of
+$ A=sum_(i,j) h_(i j) ⊗ e_i ⊗ e_j, quad B=sum_i h_(i i) ⊗ e_i ⊗ e_i $
+under the two active groups. All scalar values in #result("14.3") agree. Yet the energies of the two restricted metrics relative to $phi_0$, multiplied by $s\/((w_1+w_2) deg Y)$, are $1\/3$ and $127\/360$, respectively.
+]
+#proof[
+For $A$ the cone consists of products of two matrices of size two after grouping each active index with its matching passive index. For $B$ it consists of two independent slices of rank at most one, the other slices zero. In both cases all pairs of spectra occur. For $A$ take diagonal matrices. For $B$ use equal slice norms and vary independently the overlaps between the two left factors and between the two right factors. This proves agreement by #result("14.3").
+
+By #result("14.4") and #citekey("BE") it suffices to compute the mean entropy on either leg. For $A$ the Segre embedding gives product Fubini–Study probability since its form is the sum of the two pullbacks. Use the two-by-two mean in #result("H").
+
+For $B$ use the #link(<network-multiplicity>)[joint dimensions]. In degree $N$ split off degree $l$ on the first slice. Since the slices are independent rank-one cones, the span on each active leg is
+$ "Sym"^l CC^2 ⊗ "Sym"^(N-l) CC^2. $
+The two legs give a tensor product. The block therefore has dimension $(l+1)^2 (N-l+1)^2$. On either leg the two-row shapes $(N-k,k)$ for $0<=k<=min(l,N-l)$ occur once each, with dimension $N-2k+1$, by the Clebsch–Gordan rule. Indeed multiplying the two sums of monomials in the diagonal characters gives precisely this decomposition.
+
+Taking Riemann sums, $t=l\/N$ has limiting density $30 t^2 (1-t)^2$. Given $t$, the two smaller eigenvalues have independent limiting densities $(1-2x)\/(t(1-t))$ on $0<=x<=min(t,1-t)$. In particular the determinants $x(1-x)$ are positively correlated since their common conditional mean $t(1-t)\/2$ varies. Either smaller eigenvalue has density
+$ (1-2x) integral_x^(1-x) 30 t(1-t) dif t=frac(5,2)(3(1-2x)^2-(1-2x)^4). $
+Integrate the binary entropy against this density. By symmetry integrate $-x log x$ against the same polynomial from zero to one, giving $127\/360$.
+]
+
 #heading(numbering: none)[References]
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
-#set text(size: 10.1pt)
-#set par(justify: false, leading: 0.51em)
+#set text(size: 9.7pt)
+#set par(justify: false, leading: 0.44em)
 #bib("ALP")[J. Alman, B. Li and K. Pratt. _The edge of the asymptotic spectrum of tensors._ #arxiv("2604.01386"), Theorems 1.5 and 1.6.]
 #bib("Ami")[O. Amini. _Logarithmic tree factorials._ #arxiv("1611.02142"), Section 1.]
 #bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ Preprint, 14 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L1208")[Local functionals and comparison, Sections A1–A4]. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[Angular additivity, Section D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[Mellin inversion, Section F6].]
@@ -2801,6 +2860,7 @@ Indeed the three ordered lists of Smith orders add entrywise. Cauchy–Binet giv
 #bib("BE")[S. Boucksom and D. Eriksson. _Spaces of norms, determinant of cohomology and Fekete points in non-Archimedean geometry._ #arxiv("1805.01016"), Definitions 5.2, 7.2 and 9.6, Theorem A.]
 #bib("BFG")[P. Bürgisser, C. Franks, A. Garg, R. Oliveira, M. Walter and A. Wigderson. _Efficient algorithms for tensor scaling, quantum marginals and moment polytopes._ #arxiv("1804.04739"), Theorem 2.4 and Proposition 2.9.]
 #bib("BGM")[S. Boucksom, W. Gubler and F. Martin. _Differentiability of relative volumes over an arbitrary non-Archimedean field._ #arxiv("2004.03847"), Theorem A.]
+#bib("BL")[P. Breiding and A. Lerario. #link("https://pbrdng.github.io/rag.pdf#page=95")[_Random algebraic geometry._] Theorem 5.18.]
 #bib("Ch")[G. Chenevier. _The $p$-adic analytic space of pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings._ #arxiv("0809.0415"), Theorem 2.12.]
 #bib("Code")[OpenAI. _Arithmetic tensor geometry._ Preprint, 11 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7056")[The Gaussian cut formula, Appendix A].]
 #bib("Cro")[J. C. Álvarez Paiva and E. Fernandes. #link("https://ftp.gwdg.de/pub/misc/EMIS/journals/ERA-AMS/1998-01-013/1998-01-013.html")[_Crofton formulas in projective Finsler spaces._] Electronic Research Announcements of the AMS *4* (1998), 91–100.]
