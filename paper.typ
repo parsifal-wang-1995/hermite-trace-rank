@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For representations of a fixed algebra the resulting measurements determine exactly the semisimplification. For a commutative order acting on itself, three positive arms detect the discriminant even though the line value is constant in the valuation scale. On labelled generic points the derivatives are equivalent to the colengths of projected orders.
+  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For representations of a fixed algebra the resulting measurements determine exactly the semisimplification. For a commutative order acting on itself, three positive arms detect the discriminant even though the line value is constant in the valuation scale. The labelled derivatives recover projected colengths. At large scale the rate of decay for an integral action measures the distance to a segment, distinguishing a triangle from its matching tripod.
 ]
 
 = Introduction <intro>
@@ -84,7 +84,7 @@ Give the two module sites distance $w=a+c$, with $a,c>0$. Let the algebra input 
 $ Pi_(a,0,c;s)(T)=w log n, $
 whereas for fixed $b>0$ and étale generic fiber,
 $ Pi_(a,b,c;s)(T)=(w+b) log n-frac(s,2n) v(disc B)+O(s^2) quad (s arrow.r 0^+). $
-The linear term is forced by the local rules, even if one chooses a different functional on the tree. A lower bound for integral restrictions of a diagonal tensor gives one inequality. The three matrices in the split multiplication give the other.
+The linear term is forced by the local rules, even if one chooses a different functional on the tree. The bounds come from integral restrictions of a diagonal tensor and the three matrices of split multiplication.
 
 == Main results <roadmap>
 
@@ -110,7 +110,7 @@ Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders
 For a general square linear family a determinant with matrix variables takes the place of the characters. The inverse in #result("B") shows that all measurements at *one* ratio $t$, with the input lattice allowed to vary, are equivalent to the normalized valuation of that determinant on lattices. For representations of a fixed associative algebra this identifies the semisimplification (#result("8.2")). For arbitrary linear families an enlargement of the parameter space gives a criterion for left-right orbit closure intersection up to a unit scalar (#result("8.3")).
 
 == Relation to previous work
-We use the local rules in #citekey("ATG"). Our width agrees with those rules on a line and on each fixed planar triple. A general metric tree is a separate geometry. The exterior tensors in #result("6.3") rule out a simultaneous plane extension of the tripod values. No comparison across places of a number field is asserted.
+We use the local rules in #citekey("ATG"). Our width agrees with those rules on a line and on each fixed planar triple. A general metric tree is a separate geometry. For the action of an order on its two generic points, #result("6.3") distinguishes these geometries by the large-scale decay of one tensor. No comparison across places of a number field is asserted.
 
 For three collinear sites with trivial valuation the normalized exponential of the value is an edge case of Strassen's upper support functional. Alman, Li and Pratt prove the corresponding extraction and rigidity results #citekey("ALP"). For complex tensors the quantum functionals of #citekey("CVZ") agree with the support functionals for singleton weights #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for non-crossing cuts with the upper quantum functional #citekey("VZ"). The tree formula specializes to their characterization. Using exterior interpolation #citekey("EG"), #result("6.2") gives a quantitative reconstruction from Koszul flattenings. The proof of the product rule extends a determinant and permutation argument of Barez #citekey("Ba") to prescribed flags. We give a proof of the coefficient step in positive characteristic.
 
@@ -118,7 +118,7 @@ The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey
 
 
 == Organization
-The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 prove the sum and product rules. Section 6 proves maximality over the original field and reconstructs values along a segment from its endpoints. The remaining sections apply this result to a variable input lattice, then to a family of matrices and finally to orders in finite algebras.
+The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 prove the sum and product rules. Section 6 proves maximality, reconstruction along a segment and the decay formula. The remaining sections apply this result to a variable input lattice, then to a family of matrices and finally to orders in finite algebras.
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -504,26 +504,63 @@ If $e$ vanishes identically we are done. Otherwise let $E=max e$. Since $e$ vani
 The values at the two extreme sites alone are forced by Smith reduction. For any other site use #result("6.2") to eliminate one grouped interior leg. All tensors in the lower approximations have fewer sites. Induction determines the value. In particular for three sites $f(cal(K)_(m,k)(T))=L_(D,s)(cal(K)_(m,k)(T))$, so the computation involves only Smith orders of explicit matrices.
 ]
 
-== A tensor distinguishing a planar triangle from its tripod
+== Distance from an integral action
 
-Equality of all subset widths on a triple does not identify the two geometries. For ordinary spectral points this distinction is reflected in the format capacities of Zhou #citekey("Zho"), Theorem 3.24 and the equilateral example following it. Here an explicit sequence of exterior tensors works over any of the valued fields considered in this paper.
+Let $A,B,C$ lie in a metric tree or in the plane. In the plane impose #result("2.1") with half the perimeter of the convex hull as width, counting a segment twice. Write
+$ D=d(A,C)>0, quad delta="dist"(B,[A,C])>0, quad W=W({A,B,C}). $
+The distinction between $delta$ and $W-D$ will matter.
 
-#cor("6.3", [Distance to a segment])[
-Let $A,B,C$ be a noncollinear planar triple. For odd $N=2k+1>=3$ take the tensor
-$ Z_N=sum_(i=1)^N e_i ⊗ (D_i\: Λ^(k+1) K^N arrow.r Λ^k K^N), $
-with $e_i$ at $B$ and the input and output at $A,C$. Put $D=abs(A-C)$, $d_k=binom(N,k)$ and $b=(abs(A-B)+abs(B-C)-D)\/2$. For any local functional $f$ on the plane with the prescribed half-perimeter widths,
-$ lim_(N arrow.r infinity, N " odd") frac(f(Z_N)-D log d_k,log N)="dist"(B,[A,C])>b. $
-On the tripod with the same leaf distances every local functional has $f(Z_N)<=D log d_k+b log N$. Thus no functional on that tree agrees on all three-site tensors with a simultaneous plane functional.
+Take an integral linear family $X:O^r arrow.r Mat_n (O)$ whose image contains the identity $I$. Write $T$ for its tensor with module input at $A$, parameter at $B$ and module output at $C$, using the same module basis. Define
+$ h=min_(u in O^r) nu(X(u)-X(u)_(1 1) I). $
+Thus $h$ is the largest order up to which every operator is scalar. This condition is invariant under integral changes of module basis.
+
+#theorem("6.3", [Decay and distance])[
+For any choice of local functionals $f_s$ on the ambient space let
+$ G_s=f_s (T)-D log n. $
+For a scalar family $G_s=0$. Otherwise $G_s>0$ and
+$ lim_(s arrow.r infinity) frac(-log G_s,s)=frac(h,delta). $
+When $h=0$ the gaps have a uniform positive lower bound.
 ]
 #proof[
-Parametrize $[A,C]$ by $P_x$ at distance $x$ from $A$. Write $d(x)=abs(B-P_x)$ and $x_0$ for its unique minimizer. We may arrange $x_0<D$. Indeed the exterior pairing in top degree identifies the two endpoint spaces as duals up to signed permutations. Swapping them transposes the form up to sign, by applying $D_i$ to the zero product of two degree-$(k+1)$ elements.
+Choose a basis of parameters giving $I$ and matrices with vanishing first diagonal entry, by splitting off the functional $u mapsto X(u)_(1 1)$. The scalar case follows. Otherwise write the remaining operators as $z^h M_j$ with $M_j$ integral. Use a wire of dimension $n$ along $[A,C]$. At a nearest point to $B$ apply the operators $I,M_j$ after transmitting the parameter from $B$ by a diagonal matrix of orders $0,h,dots,h$. Restricting to $I$ gives the other bound. Hence
+$ 0<=G_s<=delta log(1+(r-1)exp(-s h\/delta)). $ <gap-upper>
 
-Apply the proof of #result("6.2") with $m=1$ to a wire of size $N$ between $B$ and $P_x$. Then $h(x)=d(x)log N$, $cal(K)_(1,k)=Z_N$, $d_(k+1)=d_k$ and $r_k=0$. Denote the normalized quotient in the corollary by $G_N$. The wire construction gives $G_N<=d(x_0)$ and $U_+ (0)\/log N<=G_N$.
+Some $M=M_j$ has nonscalar reduction. After an integral change of module basis $M_(b a)$ is a unit for some $b!=a$. Indeed a matrix over the residue field preserving every line is scalar, as seen on basis vectors and their pairwise sums.
 
-For fixed $x>x_0$ the bound on $U_-$ with $z=x_0$ gives $U_- (x)<=d(x_0) log N$ since $r_(k-1)>0$. The two-term estimate forces $U_+ (x)\/log N arrow.r d(x)$. Interpolating $U_+$ between zero and $y>x$ therefore yields
-$ liminf_N G_N>=d(x)-x frac(d(y)-d(x),y-x). $
-Let $x,y$ approach $x_0$ from above. Either $x_0=0$ or $d'(x_0)=0$, giving the required lower bound. The strict triangle inequality gives $abs(A-B)+abs(B-C)<D+2d(x_0)$, also when the nearest point is an endpoint. On the tree use identity wires from the junction of dimensions $d_k,N,d_k$ and the integral exterior array at the junction.
+For $N>=2$ put $M^([i])=I^(⊗(i-1)) ⊗ M ⊗ I^(⊗(N-i))$ and consider
+$ Z_N=sum_(i=1)^N e_i ⊗ M^([i]), quad
+ g_N=f_s (Z_N)-D N log n, $
+with $e_i$ at $B$. Keep just the words in the parameter of $T^(⊠ N)$ using $z^h M$ once and $I$ elsewhere. This gives
+$ N G_s >= g_N - s h. $ <one-letter>
+We prove $g_N\/log N arrow.r delta$ uniformly in $s$ and the functional. The upper bound $delta$ follows by supplying a wire of size $N$ from $B$ to the nearest point and applying $M^([i])$ there.
+
+*Tree.* Supply an extra wire of size $N$ between $A,C$. Conditional on its label $j$, keep the input words whose $j$th letter is $a$ and the output words whose $j$th letter is $b$. Only $i=j$ survives. Clearing the unit gives a shared label of size $N$ on all three sites times a wire of size $n^(N-1)$ between $A,C$. Consequently
+$ g_N >= (W-D)log N-D log n. $
+On the tree $W-D=delta$.
+
+*Plane.* Parametrize $[A,C]$ by $P_x$ at distance $x$ from $A$, put $d(x)=d(B,P_x)$ and let $x_0$ minimize $d$. We can assume $x_0<D$ by exchanging the ends and transposing $M$ if necessary. Put $R=E_(a b)$ and define $R^([j])$ as for $M^([i])$. Consider two tensors, with the new index $j$ at $P_x$, of coefficients
+$ Y_+ (x)_(i j)=M^([i]) R^([j]), quad Y_- (x)_(i j)=R^([j]) M^([i]). $
+Write $U_±(x)=f_s (Y_±(x))-D N log n$. They are finite and convex by #result("6.2"). As in the proof there, applying the two operators in order along the wire gives
+$ U_+ (x)<=d(y)log N quad (y>=x), quad
+ U_- (x)<=d(z)log N quad (z<=x). $
+Indeed apply $M^([i])$ at $P_y$ or $P_z$ using the label supplied from $B$. Also $U_+ (0)<=g_N$ by precomposition at $A$.
+
+Write $C_0=W log(2n^2)$. We claim
+$ d(x)log N<=max(U_+ (x),U_- (x))+C_0. $ <commutator>
+Subtract the two tensors. Different slots commute, leaving only $i=j$ and the commutator $M R-R M$ in that slot. Its $a a$ entry is a unit. To retain only diagonal entries, project the input and output words to the same fixed sum of letters modulo $n$, then sum over the $n$ residues. Only one letter can change, so the remaining words agree at both ends.
+
+A new index recording the common word may be inserted at $P_x$ at zero cost. In fact placing the copy anywhere along this segment gives a convex value with equal endpoint values, and discarding the copy gives the reverse bound #citekey("ATG"). Use the word and $j$ there to retain just the words with letter $a$ in slot $j$, divide by the unit and discard the copy. Cyclically permute the alphabet at both ends in $n$ ways and sum. The result is the wire of size $n^N$ times the wire of size $N$ between $B$ and $P_x$. The subtraction and the two sums cost at most $C_0$ in all, since inserting $P_x$ leaves the width unchanged. This proves the claim in every characteristic.
+
+For $x_0<x<y<=D$, taking $z=x_0$ gives $U_- (x)<=delta log N$. Thus $U_+ (x)>=d(x)log N-C_0$ for all sufficiently large $N$. Convexity between zero and $y$ gives
+$ liminf_(N arrow.r infinity) g_N\/log N >= d(x)-x frac(d(y)-d(x),y-x). $
+Send $y$ and then $x$ down to $x_0$. Either $x_0=0$ or $d'(x_0)=0$, proving the uniform limit.
+
+Finally fix $0<eta<delta$. There is $N_0$ independent of $s,f_s$ such that $g_N>=eta log N$ for $N>=N_0$. Taking $N=ceil(N_0 exp((s h+1)\/eta))$ in the one-letter bound gives $G_s>=1\/N$. Together with the upper bound and $eta arrow.r delta$ this proves the theorem.
 ]
+
+For a noncollinear planar triple the strict triangle inequality gives
+$ b=frac(d(A,B)+d(B,C)-D,2)<delta. $
+The tripod with the same pairwise distances has distance $b$ from its middle leaf to the segment. The tensors $Z_N$ thus separate the two geometries at every fixed scale, even for trivial valuation. Compare the format capacities in #citekey("Zho"), Theorem 3.24. For a nontrivial valuation one fixed tensor suffices at large scale. Take the order of pairs congruent modulo $z^h$, $h>0$, acting on $O^2$ by coordinate multiplication. Its basis acts by $I,z^h E_(2 2)$. The two decay rates are $h\/b$ on the tree and $h\/delta$ in the plane.
 
 = Moving one input along an edge <inverse>
 

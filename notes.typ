@@ -34,18 +34,18 @@
   labeltext[#number #h(6pt) / #h(6pt) #area]
 }
 #let targets = (
-  "Theorem B": 17,
-  "Theorem E": 24,
+  "Theorem B": 18,
+  "Theorem E": 25,
   "Lemma 2.2": 4,
   "Lemma 2.3": 4,
   "Proposition 3.3": 7,
   "Proposition 4.3": 9,
-  "Corollary 6.3": 16,
-  "Proposition 8.3": 21,
-  "Proposition 9.1": 22,
-  "Proposition 9.3": 23,
+  "Theorem 6.3": 16,
+  "Proposition 8.3": 22,
+  "Proposition 9.1": 23,
+  "Proposition 9.3": 24,
 )
-#show regex("(Theorem [A-E]|(Corollary|Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
+#show regex("(Theorem [A-E]|(Theorem|Corollary|Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
   link(paper + "#page=" + str(targets.at(it.text)), it)
 }
 #let nav(dest) = context {
@@ -211,6 +211,9 @@ Set $b=s t$ and subtract $w log 2$ before dividing by $s$. The limiting answer f
 $ R(t)=t log(1+exp(-h\/t)), quad h=-t log(exp(R(t)\/t)-1). $
 A single positive ratio determines the contact order. This is the simplest case of Theorem E.
 ]
+
+== Can the tripod be drawn as a triangle?
+Put the normalized action on an equilateral triangle of side one. Let $G_s$ be its log value less $log 2$. Theorem 6.3 gives $-log(G_s)\/s arrow.r 2 h\/sqrt(3)$ for any simultaneous plane functional. On the matching tripod the limit is $2 h$. The two observations measure the same contact order divided by different distances to the opposite segment.
 
 #pagebreak()
 #labeltext[I   /   A COMPLETE CALCULATION]
@@ -622,4 +625,4 @@ For example, with separated equations $G_i (x_i)=product_j (x_i-r_(i j))$ having
 For actions of one given algebra the mixed derivative on all parameter lattices recovers the semisimplification. For a general matrix family it measures the normalized determinant valuation. The transpose example of Proposition 8.3 explains why arbitrary changes after adjoining a matrix space supply stronger data. The three questions of changing a basis, varying an integral lattice and enlarging the parameter space are distinct.
 
 == Questions left open
-Does every local functional on a branched tree coincide with the largest one? Which finite collections of lattice tests separate prescribed classes of orders? Can one give effective small degree bounds for the uniform polynomial list in Proposition 3.3? For a single triangle the tripod realizes all subset widths. Corollary 6.3 gives explicit exterior tensors separating it from any simultaneous plane functional.
+Does every local functional on a branched tree coincide with the largest one? Which finite collections of lattice tests separate prescribed classes of orders? Can one give effective small degree bounds for the uniform polynomial list in Proposition 3.3? Theorem 6.3 distinguishes a planar triangle from its matching tripod at large scale. Does the discriminant formula for regular multiplication extend to a noncollinear planar triple at small scale?
