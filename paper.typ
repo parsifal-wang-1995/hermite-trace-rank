@@ -76,32 +76,38 @@
 
 = Introduction <intro>
 
-Let $B$ be a commutative order of rank $n$ over a discrete valuation ring. One can study a finite system of polynomial equations through the multiplication map of its coordinate algebra. Two closely related tensors arise when the generic points are distinct and split. Multiplication acts on $B$ itself, and it also acts on the normalization, where each point contributes a separate character. What operation on the first tensor gives the information in the second?
+For a matrix over a valued field, the orders of its minors determine its Smith orders $alpha_j$. The quantity $sum_j exp(-s alpha_j)$ records all of them as the scale $s>0$ varies. At trivial valuation it is the rank. Which extension of this calculation to tensors is consistent with contraction, tensor products and direct sums?
 
-In arithmetic tensor geometry the positions of the indices determine the cost of a shared summand label. The cost for two sites is their distance, and for three sites in the plane it is half the perimeter, in units of the logarithm of the number of labels #citekey("ATG"). A tripod realizes all subset widths of any planar triple.
+In arithmetic tensor geometry the indices occupy sites. The cost of a shared summand label depends on the sites where it is read #citekey("ATG"). Place the indices on a metric tree. Each edge $e$ gives a cut and hence a matrix $M_e (T)$ by grouping indices on its two sides. A label of size $r$ costs the length of the subtree spanning its sites times $log r$.
+
+== Main theorem <roadmap>
+
+Fix a complete nonarchimedean field with $abs(a)=exp(-v(a))$. Take $T!=0$ and give its spanning tree positive lengths $w_e$ of sum one. Suppress degree-two vertices with no physical leg. Write
+$ R_e (Y)=sum_j exp(-s alpha_j (M_e (Y))), quad
+  norm(P)_e=sup_(Y!=0) frac(abs(P(Y)),R_e (Y)^(N\/s)) $
+for a homogeneous polynomial $P$ of degree $N$, allowing valued extensions in the supremum. In a power we use the grouped legs.
+
+The pointwise largest local log value $Pi$ of #result("A") has three equivalent formulas,
+$ Pi(T)&=min sum_e w_e log sum_j exp(-s alpha_j (D_e)\/w_e) \
+ &=sup_(N>=1,P!=0) frac(s,N) log frac(abs(P(T)), product_e norm(P)_e^(w_e)) \
+ &=max_a (lim_(N arrow.r infinity) frac(1,N) log inf_(T^(⊠ N)=sum_e Y_e) sum_e exp(N a_e) R_e (Y_e) - w dot a). $ <central-formulas>
+
+The minimum uses integral vertex tensors contracted through edge matrices $D_e$, defined in Section 2. Its optimizing lattices are canonical up to rescaling. The polynomial formula is maximal plurisubharmonic interpolation of the matrix metrics (#result("3.5")). It respects tensor products in all formats exactly for noncrossing cuts (#result("3.6")). In the last formula $a$ ranges over real charges on the cuts. Each summand is measured on just one cut. #result("6.9") proves the limit and recovers the growth rates from the minima in turn.
+
+With one cut all three lines give $log R_e (T)$. To use an arbitrary total length $W$, divide both the lengths and scale by $W$ and multiply the result by $W$.
+
+#pagebreak(weak: true)
+== Two actions of a finite algebra
+
+Let $B$ be a commutative order of rank $n$ over a discrete valuation ring. One can study a finite system of polynomial equations through the multiplication map of its coordinate algebra. Two closely related tensors arise when the generic points are distinct and split. Multiplication acts on $B$ itself, and it also acts on the normalization, where each point contributes a separate character. What operation on the first tensor gives the information in the second?
 
 Give the two module sites distance $w=a+c$, with $a,c>0$. Let the algebra input initially act at the point between them at distances $a,c$. Move this input a distance $b$ along a third arm. Write $Pi_(a,b,c;s)$ for the largest tree value at valuation scale $s>0$. For $T:B times B arrow.r B$ we prove
 $ Pi_(a,0,c;s)(T)=w log n, $
 whereas for fixed $b>0$ and étale generic fiber,
 $ Pi_(a,b,c;s)(T)=(w+b) log n-frac(s,2n) v(disc B)+O(s^2) quad (s arrow.r 0^+). $
-The linear term is forced on the tree. In the plane #result("10.2") gives full value for every monogenic order with étale generic fiber. For evaluation on the separate points, #result("F") and #result("11.1") apply under two different hypotheses. Multiply the tripod coefficient by $1-beta\/pi$, where $beta$ is the angle at the parameter.
+On a tree #result("D") forces the linear term for every local functional. For monogenic orders with étale generic fiber #result("10.2") gives zero loss in the plane. For evaluation on the normalization, under the hypotheses of #result("F") or #result("11.1"), the planar coefficient is the tripod coefficient times $1-beta\/pi$, where $beta$ is the angle at the parameter.
 
-== Main results <roadmap>
-
-#table(columns: (20%, 80%), stroke: (x: none, y: 0.45pt + rgb("#cdd9d9")),
-  inset: (x: 4pt, y: 4pt), align: (left, left),
-  [#result("A")], [Tree formula, geodesics (#result("3.5")) and partition rank (#result("6.9")).],
-  [#result("B")], [An inverse for the operation of moving one input.],
-  [#result("C")], [The mixed derivative and a determinant with matrix variables.],
-  [#result("D")], [The discriminant and ideal products (#result("9.5"), #result("9.6")).],
-  [#result("E")], [Character measurements, projected minors and tropical entropy.],
-  [#result("F")], [Planar reconstruction and the angular discriminant formula.],
-  [#result("G")], [A height inequality at all places of a number field.],
-  [#result("H")], [Relative spectrum, energy and an equality criterion (#result("13.2")).],
-  [#result("I")], [Marginal spectra, Monge–Ampère measure and local costs (#result("14.1")).])
-
-#pagebreak(weak: true)
-== The mixed derivative
+== What moving an index recovers
 A different answer emerges if the new arm shrinks with the valuation scale. For a representation $X$ of a unital algebra on an $n$-dimensional space, let $P$ be a full lattice in the algebra, viewed as a space of parameters. Our central measurement is
 $ R_X (P;t)=lim_(s arrow.r 0^+)
  frac(Pi_(a,s t,c;s)(X(P))-w log n,s), quad t>0. $ <derivative>
@@ -111,16 +117,40 @@ For a commutative action let $chi_i$ be the distinct characters over a splitting
 $ R_X (P;t)= min_y ( t log sum_j exp(-frac(alpha_j (Gamma,D(y)),t))-sum_i mu_i y_i ). $
 Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders. For commuting operators #result("6.4") and #result("E") force this derivative even without assuming maximality on the tree. The derivative depends on the multiplicities and the character lattice. The original action at finite scale can detect a failure of integral splitting. A marked extra slice recovers membership in the character lattice by #result("6.5").
 
-For a general square linear family a determinant with matrix variables takes the place of the characters. The inverse in #result("B") shows that all measurements at *one* ratio $t$, with the input lattice allowed to vary, are equivalent to the normalized valuation of that determinant on lattices. For algebra representations this identifies the semisimplification (#result("8.2")). At one placement and scale varying both lattices reduces the conjugacy test to individual matrices (#result("8.3")). For arbitrary linear families an enlargement of the parameter space gives a criterion for left-right orbit closure intersection up to a unit scalar (#result("8.4")).
+For a general square linear family #result("C") replaces the characters by a determinant with matrix variables. By #result("B") the measurements at *one* ratio $t$, with varying input lattice, are equivalent to the normalized valuation of that determinant on lattices. For representations this identifies the semisimplification (#result("8.2")). Varying both lattices at one placement and scale reduces the conjugacy test to individual matrices (#result("8.3")).
+
+== Real critical points
+
+The labelled readings in #result("E") determine projected minor orders. They need not determine signs. The application notes give two paths of positive data with identical values for both actions on every labelled subset in the plane. Their absolute alternating Morse counts are two and zero.
+
+#pagebreak(weak: true)
+== From matrices to marginal spectra
+
+On each edge prescribe a list $p_e$ of candidate squared singular values. Can these occur simultaneously for the cut matrices of a single complex unit tensor? Write $Sigma$ for the feasible tuples, with each list sorted in decreasing order.
+
+Make a tensor $Xi(p)$ by contracting independent Gauss variables of absolute value one at the vertices. On the edges use diagonal variables of absolute values $p_(e j)^(w_e\/s)$, with zero for a missing letter. Section 13 specifies the edge dimensions. With $D$ denoting relative entropy, #result("I") gives
+$ -Pi_(w,s)(Xi(p))=min_(q in Sigma) sum_e w_e D(q_e||p_e). $
+The optimizer is read off from the minimizing edge lattices. Moreover, for the metric of #result("3.5"), the support of its Monge–Ampère measure is a copy of $Sigma$. The probability law on that copy is obtained from a Haar-random complex unit tensor. The comparison holds over every complete nonarchimedean field.
+
+#result("14.1") allows prescribed vertex tensors. On a star, varying the probabilities recovers a convex function on the spectra. In the trivially valued complex case its domain is the moment polytope of the central tensor's orbit closure (#result("14.3")). For a matrix its finite values determine the Smith orders.
 
 == Relation to previous work
 We use the local rules in #citekey("ATG"). Our width agrees with those rules on a line and on each fixed planar triple. A general metric tree is a separate geometry. For the action of an order on its two generic points, #result("6.3") distinguishes these geometries by the large-scale decay of one tensor. Our adelic comparison concerns the largest functional on the tree.
 
-For three collinear sites with trivial valuation the normalized exponential of the value is an edge case of Strassen's upper support functional. Alman, Li and Pratt prove the corresponding extraction and rigidity results #citekey("ALP"). For complex tensors the quantum functionals of #citekey("CVZ") agree with the support functionals for singleton weights #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for non-crossing cuts with the upper quantum functional #citekey("VZ"). The tree formula specializes to their characterization. Using exterior interpolation #citekey("EG"), #result("6.2") gives a quantitative reconstruction from Koszul flattenings. The proof of the product rule extends a determinant and permutation argument of Barez #citekey("Ba") to prescribed flags. We give a proof of the coefficient step in positive characteristic.
+For three collinear sites with trivial valuation the normalized exponential of the value is an edge case of Strassen's upper support functional. Alman, Li and Pratt prove the corresponding extraction and rigidity results #citekey("ALP"). For complex tensors the quantum functionals of #citekey("CVZ") agree with the support functionals for singleton weights #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for noncrossing cuts with the upper quantum functional #citekey("VZ"). The tree formula specializes to their characterization. Using exterior interpolation #citekey("EG"), #result("6.2") gives a quantitative reconstruction from Koszul flattenings. The proof of the product rule extends a determinant and permutation argument of Barez #citekey("Ba") to prescribed flags. We give a proof of the coefficient step in positive characteristic.
 
 The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey("DM2") and are related to lattice optimization for the Dieudonné determinant #citekey("HI"). The trace discriminant and semisimplification are classical. For the tropical entropy polynomial of #citekey("EM1") and #citekey("EM2"), #result("9.4") gives an exact comparison with tensor measurements over all scales.
 
-Sections 2–6 prove the tree formula. Scalar extension preserves measurements (#result("2.4")). The largest extension from an algebraically closed field is given by a Fubini–Study limit (#result("2.7")). Specialization at differentiable Gauss values (#result("2.6")) reduces tree rigidity in equal characteristic to the residue field (#result("6.12")). Sections 7–9 treat finite algebras, 10–11 the plane, 12 heights and 13–14 the two inverse problems for spectra (#result("I")) and invariant costs (#result("14.3")).
+The descriptions of marginal spectra by highest weights and of the average entropy of a subsystem are classical #citekey("CVZ") #citekey("BFG") #citekey("Page") #citekey("Sen"). The comparison here identifies their role in the measure and energy of a nonarchimedean metric. We use the theory of plurisubharmonic metrics and relative volumes of #citekey("BE"), #citekey("BGM") and #citekey("Reb").
+
+== Proof guide
+
+#table(columns: (23%, 77%), stroke: (x: none, y: 0.45pt + rgb("#cdd9d9")),
+  inset: (x: 4pt, y: 4pt), align: (left, left),
+  [Sections 2–6], [#result("A"), polynomials (#result("3.3")) and rigidity (#result("6.12")).],
+  [Sections 7–9], [#result("B") through #result("E"), ideal products (#result("9.6")).],
+  [Sections 10–12], [Plane values (#result("F")) and heights (#result("G")).],
+  [Sections 13–14], [#result("H"), #result("I") and prescribed tensors (#result("14.1")).])
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
