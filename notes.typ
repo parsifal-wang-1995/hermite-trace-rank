@@ -34,25 +34,27 @@
   labeltext[#number #h(6pt) / #h(6pt) #area]
 }
 #let targets = (
-  "Theorem F": 35,
-  "Corollary 10.4": 38,
-  "Theorem B": 20,
-  "Theorem E": 29,
+  "Theorem F": 37,
+  "Corollary 10.4": 40,
+  "Theorem B": 22,
+  "Theorem E": 31,
   "Lemma 2.2": 4,
   "Lemma 2.3": 4,
   "Proposition 3.3": 7,
   "Proposition 4.3": 9,
-  "Corollary 11.6": 48,
-  "Theorem 11.7": 48,
-  "Theorem 11.1": 39,
-  "Theorem 10.2": 32,
-  "Theorem 6.3": 16,
+  "Corollary 11.6": 50,
+  "Theorem 11.7": 51,
+  "Theorem 11.1": 41,
+  "Theorem 10.2": 35,
+  "Theorem 6.3": 17,
+  "Corollary 3.4": 7,
+  "Theorem 6.5": 21,
   "Theorem 6.4": 18,
-  "Theorem 8.3": 24,
-  "Proposition 8.4": 25,
-  "Proposition 9.1": 26,
-  "Proposition 9.4": 30,
-  "Proposition 9.3": 28,
+  "Theorem 8.3": 26,
+  "Proposition 8.4": 28,
+  "Proposition 9.1": 28,
+  "Proposition 9.4": 33,
+  "Proposition 9.3": 30,
 )
 #show regex("(Theorem [A-F]|(Theorem|Corollary|Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
   link(paper + "#page=" + str(targets.at(it.text)), it)
@@ -548,6 +550,11 @@ is perfect on the order. Its signature is constant through the collision. A real
 
 For an unramified real section the change of parity of $idx(x)$ is the order of its Hessian determinant modulo two. The deletion formula in Part IV supplies that order. Absolute signs still require orientation information.
 
+== A family of rows recovers the signs
+Split a local collision over $CC[[z]]$ on one real side, with $z>0$. Write $J_i=j_i z^(h_i)+dots$. Append the row $r_i=a_i z^(h_i-1)$ to evaluation at the first site of the line in Part II. By Theorem 6.5 the value is unchanged exactly when $r in A$. By trace duality this means $sum_i r_i f_i\/J_i$ is integral for every $f in A$. All $f_i$ have the same constant term and the unit is available. Thus the test is
+$ sum_i a_i\/j_i=0. $
+Testing all $a$ recovers the reciprocal leading coefficients up to scale. Given the real sheet labels, their signs give $abs(M(-1))$. This uses the whole family of marked rows.
+
 #pagebreak()
 #labeltext[V   /   SIGNATURE AND HEIGHT]
 = What the centered lattice controls
@@ -660,15 +667,74 @@ In the first family these coefficients are affine evaluations on the four vector
 == Why all planar evaluations agree
 Both orders contain $tau^2 O^4$ by the Smith list. Use $x=sigma_1\/M$, $y=sigma_2\/M$ for the symmetric collision and the two bit coordinates for the folds. Matching the constant and linear terms gives the order $O[tau x,tau y]$, since quadratics complete interpolation. No three points in either picture are collinear. By Corollary 11.6 both full normalized values are twice the same two-point value. The proper projected orders coincide, and centering shifts all sheets equally.
 
-Proposition 9.4 also gives identical sets of valuation vectors of integral functions. No permutation and common rescaling match the two relations, so the integral actions are inequivalent by Part II.
+Even the sets of valuation vectors agree by Proposition 9.4. Append $tau(1,1,0,0)$ with the first two labels adjacent in the square. By Theorem 6.5 only the square value stays fixed. The other order grows to $O bold(1)+tau O^4$, changing the squared line reading on page 18 from nine to ten.
 
 == How the signs enter
 Write the Hessian determinants as $J_i=j_i tau^2+O(tau^3)$. Subtract the common constant term from any evaluation vector. By the trace duality of Part IV its trace after division by $J$ has no coefficient of $tau^(-1)$. The vector $(1\/j_i)_i$ is therefore the relation just calculated, up to a common factor. The imbalance of its signs gives the absolute alternating count.
 
-The symmetric family realizes equality in the bound of Part V. The product family has the same two centered zero orders and a strict inequality. All counts here refer to the local stationary points.
+Both have two centered zero orders. Only the symmetric family attains the bound of Part V.
 
 == Statistical context
 For likelihood equations of linear covariance models see #link("https://arxiv.org/abs/1909.00566")[Sturmfels, Timme and Zwiernik]. For reciprocal maximum likelihood degree in diagonal models see #link("https://arxiv.org/abs/2011.14182")[Eur, Fife, Samper and Seynnaeve]. The local quantity studied here records real indices across a specified collision.
+
+#pagebreak()
+#labeltext[VI   /   A FIXED THREE-DIMENSIONAL MODEL]
+= Two intervals in one covariance model <six>
+
+Can we separate the two index counts by choosing extra rows in advance? The following model shows the obstruction even when a later test can depend on all earlier answers. We use six diagonal variances and three linear coordinates $r,r x,r y$. Write
+$ a&=(-2,-1,0,1,1,1), quad b=(0,0,0,0,1,-1), \
+ Y_i&=r(1+a_i x+b_i y). $
+The collision is at the identity. Take a shape parameter $0<abs(t)<1\/2$ and an arc parameter $tau$. The diagonal sample entries are $6 w_i$, where
+#panel[
+$ w&=(1\/18,1\/6,1\/2,1\/9,1\/12,1\/12) \
+ &+t\/108 (-1,3,-3,1,0,0) \
+ &+tau\/12 (0,0,0,-2,1,1) \
+ &+frac(t(1+t)tau,24)(0,1,-2,1,0,0). $
+]
+They are positive for $abs(tau)<1\/10$. The weights sum to one and their means of $a,b$ vanish.
+
+== Profiling over the scale
+Put $l_i=a_i x+b_i y$ and $S=sum_i w_i\/(1+l_i)$. The normalized negative log likelihood is $log r+S\/r+sum_i log(1+l_i)\/6$. Its scale minimum is at $r=S$, adding a positive Hessian direction. Up to a constant the remaining function has expansion
+$ log S+frac(1,6)sum_i log(1+l_i)
+ =-frac(1,6) (frac(t x^3,3)+x y^2-tau (frac(t(1+t)x^2,2)+y^2))+O_4, $
+where $O_4$ starts in total degree four in $x,y,tau$. To verify, sum $(w_i-1\/12)l_i^2+(1\/18-w_i)l_i^3$ through degree three. The linear terms vanish.
+
+== The four sheets
+Put $(x,y)=tau(X,Y)$, divide the two derivatives by $-tau^2\/6$ and set $tau=0$. The equations are
+$ t X(X-1-t)+Y^2=0, quad 2Y(X-1)=0. $
+Their solutions in label order are
+$ (0,0), quad (1+t,0), quad (1,t), quad (1,-t). $
+The Jacobian determinants computed on the next page are nonzero, so all four lift to simple analytic sheets. The initial quadrics of the central gradient, $t x^2+y^2$ and $2 x y$, have no common projective zero. They form a regular sequence, so the central length is four. Indeed cancellations of lowest terms in a combination come from the single Koszul relation and can be removed successively. The relative gradient algebra is finite and flat over $RR[[tau]]$, since the parameter is regular in this complete intersection. The four lifts exhaust the germ.
+
+#pagebreak()
+#labeltext[VI   /   A LIMIT OF SCALAR MEASUREMENTS]
+= Which experiments can see the signs? <queries>
+
+At the four solutions the Jacobian determinants of the two displayed equations are
+$ 2t(1+t), quad 2t^2 (1+t), quad -4t^2, quad -4t^2. $
+The profile Hessian determinants start with these numbers times $tau^2\/36$. The signs hold on both sides of $tau=0$.
+#align(center)[
+  #table(columns:3,align:center,inset:(x:13pt,y:5pt),stroke:none,
+    fill:(x,y)=>if calc.even(y) {mist},
+    [*Parameter*],[*Hessian determinant signs*],[$M(-1)$],
+    [$-1\/2<t<0$],[$(-,+,-,-)$],[$-2$],
+    [$0<t<1\/2$],[$(+,+,-,-)$],[$0$])
+]
+
+All triples of directions are affinely independent. The evaluations of $1,x,y,x^2$ have determinant with leading coefficient $-2t^2 (1+t)$ at order four. These functions give a basis, since modulo $tau$ the two leading quadrics leave precisely these four standard vectors in the associated graded algebra. In particular the Smith list is $0,1,1,2$ and the order contains $tau^2 O^4$. The order is thus specified by equal constants and one relation on the four linear coefficients, with normal vector
+$ (2t,2,-1-t,-1-t). $
+At the center over $CC$, the squares of $x plus.minus y\/sqrt(t)$ vanish and the two generators are independent. The argument on page 20 now applies. For each action separately, regular or normalized, the readings on every subset are constant across this family at all planar placements and scales.
+
+== Keeping the entire family of tests
+Append the evaluation row $tau(1,c,0,0)$ at a leaf. Theorem 6.5 gives unchanged value exactly for $c=-t$. Its equality set as $c$ varies determines $t$. For the two specified inputs $t=plus.minus 1\/3$ the single choice $c=1\/3$ suffices.
+
+#panel[
+Given only answers from the largest tree functional, even countably many row tests cannot determine the alternating count for every admissible real $t$. This includes adaptive choices based solely on previous answers.
+]
+
+Indeed Corollary 3.4 applies to every tensor expression over $RR(t)((tau))$, with arbitrary positive lengths and scales. The weights and the model are rational in $t$. All sheet coefficients are rational in $t$ as well, since at each step implicit lifting solves a linear system with the displayed nonzero determinant. Thus outside a countable exceptional set the entire sequence of answers is constant. Both parameter intervals still contain admissible points. One can even supply the unmodified planar readings above for free.
+
+This claim concerns access through the stated scalar tests. The entries of the actual sample or a signed Hessian measurement provide additional data.
 
 #pagebreak()
 #labeltext[VI   /   FROM A GERM TO A MODEL]

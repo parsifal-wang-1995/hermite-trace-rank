@@ -21,7 +21,7 @@
     #align(center, counter(page).display())
   ])
 #set text(font: "Libertinus Serif", size: 11.1pt, fill: ink, lang: "en", hyphenate: true)
-#set par(leading: 0.606em, spacing: 0.94em, justify: true)
+#set par(leading: 0.602em, spacing: 0.92em, justify: true)
 #set heading(numbering: "1.1", supplement: [Section])
 #show heading.where(level: 1): it => block(above: 15pt, below: 8pt, sticky: true)[
   #set text(size: 16pt, fill: accent)
@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We construct the largest local functional of arithmetic tensor geometry on a metric tree over a real-valued nonarchimedean field. It minimizes a sum of matrix costs over lattices. All local functionals agree on paths and on a shared label observed along separate branches. Moving an input admits a left inverse, which identifies a mixed derivative with the valuation of a matrix semi-invariant. For algebra representations this recovers the semisimplification. Varying both lattices at one placement and scale tests integral conjugacy. Labelled evaluations recover a tropical entropy polynomial and, over local fields, a joint valuation law. On a tripod regular multiplication detects the discriminant. In the plane its value is constant for monogenic orders with étale generic fiber. For evaluation on the normalization we give angular reconstruction formulas and recover uniformly branching contact trees from one triangle.
+  *Abstract.* We construct the largest local functional of arithmetic tensor geometry on a metric tree over a real-valued nonarchimedean field. It minimizes a sum of matrix costs over lattices. All local functionals agree on paths and on a shared label observed along separate branches. At a leaf, adjoining a slice tests membership in the integral span of the original slices. Moving an input admits a left inverse, which identifies a mixed derivative with the valuation of a matrix semi-invariant. For algebra representations this recovers the semisimplification. Varying both lattices at one placement and scale tests integral conjugacy. Labelled evaluations recover a tropical entropy polynomial and, over local fields, a joint valuation law. On a tripod regular multiplication detects the discriminant. In the plane its value is constant for monogenic orders with étale generic fiber. For evaluation on the normalization we give angular reconstruction formulas and recover uniformly branching contact trees from one triangle.
 ]
 
 = Introduction <intro>
@@ -106,7 +106,7 @@ Here the same module lattice is used at the two ends. The limit is independent o
 
 For a commutative action let $chi_i$ be the distinct characters over a splitting extension and $mu_i$ their relative multiplicities. Write $Gamma$ for the image of $P$ under the joint character map. The formula is
 $ R_X (P;t)= min_y ( t log sum_j exp(-frac(alpha_j (Gamma,D(y)),t))-sum_i mu_i y_i ). $
-Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders. For commuting operators #result("6.4") and #result("E") force this derivative even without assuming maximality on the tree. The derivative depends on the multiplicities and the character lattice. The original action at finite scale can detect the failure of an integral splitting.
+Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders. For commuting operators #result("6.4") and #result("E") force this derivative even without assuming maximality on the tree. The derivative depends on the multiplicities and the character lattice. The original action at finite scale can detect a failure of integral splitting. A marked extra slice recovers membership in the character lattice by #result("6.5").
 
 For a general square linear family a determinant with matrix variables takes the place of the characters. The inverse in #result("B") shows that all measurements at *one* ratio $t$, with the input lattice allowed to vary, are equivalent to the normalized valuation of that determinant on lattices. For algebra representations this identifies the semisimplification (#result("8.2")). At one placement and scale varying both lattices reduces the conjugacy test to individual matrices (#result("8.3")). For arbitrary linear families an enlargement of the parameter space gives a criterion for left-right orbit closure intersection up to a unit scalar (#result("8.4")).
 
@@ -260,6 +260,13 @@ For real trial lists $d_e$ of lengths $n_e$ impose $sum_e p_e^l dot d_e<=c_l$ fo
 The Gibbs variational inequality gives the displayed entropy expression as a lower bound. At a maximizer every active probability is positive, since mixing in a missing coordinate gains entropy of order $-epsilon log epsilon$ against linear losses. Strict concavity in the probability tuple and $s>0$ give uniqueness. If the maximum is $M$, differentiate towards each generator to obtain
 $ -sum_e w_e sum_j p^l_(e j) log p_(e j)-s c_l <= M. $
 Consequently $d_(e j)=-(w_e\/s)log p_(e j)+k_e$ is feasible whenever $sum_e k_e=-M\/s$. Its total cost is $M$, proving attainment and equality. Equality in the Gibbs inequalities gives the last assertion. The formula uses only the valuations of fixed integer polynomials, so it is unchanged by extension.
+]
+
+#cor("3.4", [Specialization on a real parameter line])[
+Consider a deterministic experiment whose only observations are largest tree values over $RR((z))$ with $v(z)=1$. At each step specify a tree and a tensor with entries in $RR(u)((z))$ to be specialized at an unknown real $u$ in an open set. The choice may depend on previous answers. Even a countable sequence of such observations has a common transcript outside a countable exceptional set. Each observation may return the entire function of the positive edge lengths and scale.
+]
+#proof[
+For a fixed query exclude the poles of the countably many rational coefficients. In the finite list of #result("3.3") exclude also the zeros of the leading coefficient of each nonzero invariant series. Then all orders are constant, including infinite ones. Zero tensors are detected by the entries, which also handle single sites. Continue on the resulting common branch of answers and take the countable union of the exceptional sets.
 ]
 
 = Canonical lattices and the local optimality test <optimum>
@@ -606,6 +613,64 @@ Thus $g_j<=C_j$, with equality in the interior by a supporting hyperplane. Such 
 ]
 
 An observation inside the hull can instead use a free copy of the label by #result("6.2"), since copying at an existing site is free and discarding is allowed. With the label available each column is equivalent by integral maps to an entry of minimum order. Its contribution inside the maximum is $-s sum_i p_i nu(u_i)$.
+
+== Adding one slice
+
+A change of the coordinates offered at one site gives another inverse. Root the tree at $x$, and assume it has an edge. For nonzero $T$ write $T[Y]$ for its enlargement by one coordinate at $x$ with slice $Y$ on the other sites. Only the format at $x$ grows.
+
+Orient the edges away from $x$. Let $V_e$ be the image of the flattening of $T$ on the far side of $e$ and $V_e^0$ its intersection with the coordinate lattice. For an edge $e$ ending at $y$ let $f$ range over the edges issuing from $y$. Partial contraction gives
+$ V_e subset.eq H_y ⊗ limits(⨂)_f V_f. $
+Introduce lattices $P_e$ in $V_e$ and put
+$ Q_e (P)=H_y (O) ⊗ limits(⨂)_f P_f, quad Q_x (P)=limits(⨂)_(e " from " x) P_e. $
+The second notation omits the physical leg at $x$. A rooted version of #result("A") is
+$ Pi_s (T)=min_(T in H_x (O) ⊗ Q_x (P)) sum_e L_(w_e,s)(P_e arrow.r Q_e (P)), $ <rooted>
+using the inclusion of vector spaces written in lattice bases. As usual allow valued extension. Indeed each inclusion factors through an integral map by Smith reduction, giving a representation, and the root coordinates are integral. Conversely take $P_e$ spanned by the columns from the far component including its pairing. In child bases its inclusion is the pairing followed by an integral map, so the cost cannot increase. For an upper bound one can also use larger branch spaces with the required inclusions, by compression.
+
+Choose a minimizing family $P^*$ over an extension with all real values. The Smith factorization above can use a square pairing of the branch rank followed by an integral embedding. It recovers $P_e^*$ as the span of the corresponding branch columns. Hence $Q_x (P^*)$ is canonical by #result("4.1"), since the root rescalings cancel.
+
+For $rho>=0$ define lattices in the *full* far spaces recursively by
+$ P_e (rho)=V_e^0+z^(rho w_e) Q_e (P(rho)), quad
+ D(rho)=Q_x (P(rho)). $
+They have a common integral basis with exponents $rho l_i$, $l_i>=0$. Indeed at $y$ combine the bases of the children. Before adding $w_e$ the zero-length block contains $V_e^0$ as a direct summand by Smith reduction. Split it off and add $w_e$ to the lengths on the entire complement. At the root simply add the lengths. Thus each $l_i$ is the length of a connected subtree containing the root. Write $Y_i$ for the coordinates of $Y$ in this basis.
+
+#theorem("6.5", [One additional slice])[
+For the largest functional the value of $T[Y]$ equals that of $T$ exactly when $Y in Q_x (P^*)$. At a leaf this is precisely the integral span of the original slices, also over the original field.
+
+For $Delta_s (t)=Pi_s (T[z^t Y])-Pi_s (T)$ put
+$ r(t)=min_(l_i>0) frac(t+v(Y_i),l_i), $
+with empty minimum infinite. For fixed $s$ as $t arrow.r infinity$,
+$ Delta_s (t) asymp exp(-s r(t)). $ <slice-rate>
+Here the comparison uses positive constant factors and an infinite exponent means eventual equality of the two values. If $T$ is integral and all cut ranks survive reduction, the same comparison holds with $t=0$ as $s arrow.r infinity$ whenever $nu(Y)>0$.
+]
+#proof[
+*Restriction.* In a rooted optimizer for the enlarged tensor intersect each branch lattice with the corresponding $V_e$. This gives a feasible family for $T$. Indeed the intersections are direct summands, so the root and all child products intersect the old product spaces in precisely the products of the intersections. The smaller inclusion matrices are obtained by integral restrictions. If any rank drops the cost strictly decreases on that edge by #result("2.2"). Thus equality requires unchanged branch spaces and an optimizer for $T$. The root condition on the new slice is then exactly the asserted membership, which also suffices. At a leaf the span assertion in #result("4.1") gives the stated lattice and Smith reduction descends membership.
+
+*Normalization.* We prove both comparisons at once. In the fixed-scale case remove a common scalar so that $nu(T)=0$, changing $r(t)$ by at most a constant for fixed $Y$ with a positive length present. In either regime the tensors are primitive for sufficiently large parameter. Their values are between zero and a fixed $B$ by #result("6.1").
+
+Rescale a minimizing family from the leaves upwards to give every inclusion least order zero. Allow a scalar of order $a$ outside the root, so the value is now the sum of the new edge costs less $s a$. Indeed a rescaling at an internal edge cancels between adjacent costs and at the root is compensated by the scalar. The normalized branch lattices are integral in the ambient coordinates, and $-B\/s<=a<=0$ by the nonnegative edge costs and primitivity.
+
+For $T$ the normalized $P_e$ satisfy, with fixed $C$ in either regime,
+$ z^(C\/s) V_e^0 subset.eq P_e subset.eq V_e^0. $
+In fact the columns of the cut flattening belong to $z^a P_e$. Their largest finite Smith order is fixed in the first regime and zero in the second, proving the inclusions.
+
+*Upper bound.* Enlarge these normalized lattices recursively to
+$ J_e=P_e+z^(u w_e) Q_e (J), quad u>=0. $
+The increase of total cost is $O(exp(-s u))$. Indeed the old columns first map to the enlarged target by an integral inclusion. Appending a scalar identity of order $u w_e$ then caps all Smith orders, including infinite ones, at $u w_e$. This adds at most the target dimension times $exp(-s u)$ to the exponential sum, while the original sum is at least one.
+
+Write $m$ for the number of edges and $w_*$ for the least length. Expanding the recursion gives
+$ Q_x (J) supset.eq z^(m C\/s) D(u), $
+since each term uses at most $m$ old lattices. Take $u=r(t)-m C\/(s w_*)$. For sufficiently large parameter this is nonnegative. The zero-length coefficients of $z^t Y$ have orders at least $m C\/s$ then, and every positive length is at least $w_*$. Thus the new slice belongs to $Q_x (J)$, also after dividing by the root scalar. If $r(t)$ is infinite take $u$ arbitrarily large. This proves the upper bound.
+
+*Lower bound.* Let $J$ now be a normalized optimizer for the enlarged tensor and put $delta=Delta_s (t)>0$. Compare to its intersections as at the start of the proof, keeping the root scalar. On each edge project the inclusion modulo $V_e$ in a basis of $Q_e (J)$ splitting that subspace. Write $beta$ for the minimum order on the remaining rows. If $A$ is the smaller inclusion on that edge, the new exponential sum is at least
+$ exp(L_(w_e,s)(A)\/w_e)+exp(-s beta\/w_e). $
+Indeed every minimizing minor of $A$ can be retained or bordered by an entry of order $beta$ on the remaining rows, which vanish on the old columns. Apply #result("2.2") to the list with $beta$ adjoined. The old sum is at most the old rank by integrality. As the cost increase on each edge is at most $delta$, we get
+$ beta >= w_e u, quad u=frac(log(1\/delta)-C',s) $
+for a fixed $C'$. We may assume $u>=0$ by the upper bound.
+
+Hence $J_e subset.eq V_e^0+ z^(u w_e) Q_e (J)$, by separating the integral coordinates lying in $V_e$. Recursion puts $z^t Y$ in $z^a D(u)$. Thus $r(t)>=u-B\/(s w_*)$, proving the other bound. If $r(t)$ is finite the new slice lies outside the old root product space, so the gap is indeed positive.
+]
+
+For fixed $s$ the limit of $-log Delta_s (t)\/(s t)$ is the reciprocal of the largest positive length present in $Y$, or infinity if there is none. For example take an identity wire with a trivial leg at $x$. On its segment $Q_x (P^*)$ consists of all integral matrices by the identity representation. Off the segment it consists of the integral scalar matrices by the leaf assertion. Every nonscalar addition then has largest length equal to the distance to the segment, as in #result("6.3").
 
 = Moving one input along an edge <inverse>
 
@@ -1435,10 +1500,10 @@ These changes are nonnegative, so this is the ordered Smith list. In its success
 
 == Arbitrary contacts
 
-Write $D_s$ for the loss on the normalization, $d=v(disc B)\/2$ and $c=(pi-beta)\/pi$.
+For a noncollinear triangle write $D_s$ for the loss on the normalization, $d=v(disc B)\/2$ and $c=(pi-beta)\/pi$.
 
 #prop("11.8", [Bounds for the first loss])[
-For any split monogenic order and any noncollinear triangle,
+For every split monogenic order,
 $ c d\/n <=liminf_(s arrow.r 0^+) D_s\/s <=limsup_(s arrow.r 0^+) D_s\/s <=d\/n. $
 ]
 #proof[
@@ -1452,22 +1517,22 @@ Proceed by induction on $n$, starting with a singleton. Different residue classe
 
 If all roots agree on reduction, let $h$ be the smallest contact. Write them as $a+t xi_i$ with $v(t)=h$. For the roots $t^j xi_i$ denote the loss by $D_s (j)$. Then
 $ D_s (1)>=(1-1\/N)D_s (0)+D_s (N)\/N quad (N>=1). $
-In powers group the parameter indices by total degree. Each class has log value affine in $j$. The maximum differs from the full log value by at most $W$ times the logarithm of the number of classes, linear in the power. Divide by the power and take limits.
+In the $m$th power group by total parameter degree. Each class value is affine in $j$, and the maximum differs from the full value by $O(log(m+1))$. Divide by $m$ and take limits.
 
-The comparison gives $liminf D_s (N)\/s >= c N h(n-1)\/2$. At $j=0$ the roots split into smaller residue classes, and the new colength is $d-binom(n,2) h$ by Vandermonde. Use induction and send $N$ to infinity.
+Now $liminf D_s (N)\/s >= c N h(n-1)\/2$. At $j=0$ use induction on the residue classes with total colength $d-binom(n,2) h$ by Vandermonde. Send $N$ to infinity.
 ]
 
 == A Smith list that admits two different readings
 
 Over $RR[[z]]$ compare the roots
 $ (0,z^2,z,z+z^4) quad "and" quad (0,z^2,z^2+z^3,z). $
-Both have minimum colengths $0,1,4,10$ in sizes one through four, hence Smith list $0,1,3,6$. Put the parameter at zero, the module sites at one and two, and $s=log 2$ in #result("9.3"). The exponentials are $2940\/448$ and at most $2929\/448$, respectively.
+Both have minimum colengths $0,1,4,10$ in sizes one through four, hence Smith list $0,1,3,6$. Put the parameter at zero, the module sites at one and two, and $s=log 2$ in #result("9.3").
 
-For the first configuration the minimizing prefixes in the minor formula take one member of each pair first, then complete the pair of contact two. Either pair may start. For any such ordering $sigma$ the first matrix cost at shifts $y$ is bounded below by its value at zero plus
+Take one root of each pair in either order, then complete the pair of contact two. Each prefix minimizes colength. For either ordering $sigma$ the first cost is at least its unshifted value plus
 $ s sum_j p_j y_(sigma(j)), quad p=(64,32,8,1)\/105. $
-Indeed the ordered prefix sums after shifting are bounded above by the sums on these prefixes. Apply #result("2.2") and the tangent inequality for the log sum. Start with the pair of contact two with probability $25\/64$, and choose uniformly inside each pair. The averaged weights are $1\/4$ on every label. The second term has opposite tangent by Jensen, proving optimality at zero. Exponentiating gives $4(105\/64)$.
+Indeed these prefixes bound the shifted Smith sums above. Apply #result("2.2") and the tangent inequality. Start with the pair of contact two with probability $25\/64$, choosing uniformly inside each pair. The averaged weights are $1\/4$ per label. Jensen for the second cost cancels this tangent. Thus zero is optimal and the exponential is $4(105\/64)=2940\/448$.
 
-In the second configuration put $exp(-s y_i)=8\/7$ on the isolated root $z$ and one elsewhere. All minimizing prefixes from size two on include this root. The shift has magnitude less than one, so none of these minima changes its label set. The trial gives $(73+32 dot 7\/8)(3+8\/7)\/64=2929\/448$. The strict separation persists if the parameter is moved perpendicularly by $1\/1024$ into the plane. Indeed the two log values change by at most $2 log(4)\/1024$ in total, less than $log(2940\/2929)$.
+In the second set take $exp(-s y_i)=8\/7$ on the isolated root $z$, one elsewhere. This shift of magnitude below one affects precisely the prefix minima of size at least two, all involving $z$. The trial gives $(73+32 dot 7\/8)(3+8\/7)\/64=2929\/448$. Moving the parameter perpendicularly by $1\/1024$ preserves separation since the combined log change is at most $2 log(4)\/1024<log(2940\/2929)$.
 
 #pagebreak(weak: true)
 #heading(numbering: none)[References]
