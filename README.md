@@ -83,6 +83,6 @@ The [reader builder](build_reader.py) writes the guide and a single volume at `i
 
 For a shorter run choose a [check group](verify_papers.py), for example `python3 -B verify_papers.py marks`. To export the rational samples run `python3 -B invariants/lab/plane_sample.py --json samples.json`.
 
-These are research drafts with written proofs and computational checks. The [Lean proof map](invariants/lean/README.md) identifies selected formal results. No claim of priority is made.
+These are research drafts with written proofs and computational checks. The [formal proof of the weighted Hall tensor product theorem](foundation/lean/README.md) is checked separately from the [older Lean results](invariants/lean/README.md). No claim of priority is made.
 
 [Guide source](reader.typ) · [Foundation source](foundation/evaluation.typ) · [Statistics source](applications/statistics/indices.typ) · [Research log](RESEARCH-LOG.md) · [Technical archive](invariants/RESEARCH.md) · [Background](BACKGROUND.md) · [Proof audit](invariants/AUDIT.md)

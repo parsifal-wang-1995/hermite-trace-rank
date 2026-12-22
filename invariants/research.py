@@ -132,6 +132,7 @@ def verify_sources(papers):
         "../applications/README.md",
         "../RESEARCH-LOG.md",
         "../BACKGROUND.md",
+        "../foundation/lean/README.md",
         "README.md",
         "RESEARCH.md",
         "AUDIT.md",
@@ -571,6 +572,8 @@ The proof map specifies the boundary of the formalization. The midpoint price fo
     sources = {}
     for mask in (
         "foundation/*.py", "foundation/*.typ", "foundation/README.md",
+        "foundation/lean/*.lean", "foundation/lean/ATG/*.lean",
+        "foundation/lean/verify.sh", "foundation/lean/README.md",
         "applications/statistics/*.typ", "applications/README.md",
         "paper-requirements.txt", "build_papers.py", "verify_papers.py",
         "reader.typ", "build_reader.py",
