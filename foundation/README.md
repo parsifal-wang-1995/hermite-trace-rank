@@ -1,6 +1,6 @@
 # Evaluation actions on finite fibers
 
-**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=271) · [Exact examples](check_orders.py)
+**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=278) · [Exact examples](check_orders.py)
 
 The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. For a first application follow the [numerical coefficient](evaluation.pdf#page=151) to the [marked reconstruction theorem](evaluation.pdf#page=174). With one common contact order, the sharp label cutoff is two more than the residual dimension. The [statistics chapter](../applications/statistics/indices.pdf#page=273) also treats unequal rates in the simple, plane quartic and [ternary cubic families](../applications/statistics/indices.pdf#page=297). Four other uses of the same action follow.
 
@@ -80,6 +80,7 @@ The summary below specializes the comparison to the midpoint. The paper gives th
 | [All simple types, pp. 255–262](evaluation.pdf#page=255) | Complex type and distinct height germs | A finite free inverse order, the discriminant exponent and a conservation law for deletion costs at every label. |
 | [The dual, pp. 263–264](evaluation.pdf#page=263) | The ordinary inverse action and its own deletion costs | A sharp positive first variation after centering from rank four on. The inverse at complete collision is Gorenstein only for $A_2,A_3$. |
 | [Arithmetic and real choices, pp. 265–270](evaluation.pdf#page=265) | Rational normalized height choices and a fixed number field for common rows | A dense set where all separate stationary scalar tables agree on every inverse class. The trace signature counts the real choices. |
+| [Symmetric matrix inverses, pp. 271–277](evaluation.pdf#page=271) | The entries of the inverse of one fixed symmetric pencil | Rows for finite algebras after scaling their generators. Paths in a tree give a rank certificate modulo five. Diagonal differences in one orthogonal basis suffice on each small lower set. |
 
 The [plane cubic calculation](evaluation.pdf#page=188) completes the sharpness proof for two variables. It gives two local inverses of the same ordered heights. The full [ordinary inverse checks](check_ordinary_inverse.py) include the initial configurations and their rational coordinates.
 
@@ -317,3 +318,9 @@ python3 -B foundation/check_simple_inverse.py
 ```
 
 The [checks](check_simple_inverse.py) test ranks, symmetry of the character tables and the count of dual generators through rank fifteen, including the exceptional types. They also use the two independent low-rank presentations for $A_3,D_4$.
+
+## 16. Generating the rows from a symmetric pencil
+
+For a matrix $K(x)=(I+\sum_i x_i A_i)^{-1}$ the coefficients of $\operatorname{Tr}(W K(x))$ can be prescribed on a lower set exactly when the corresponding coefficient matrices are independent. The [plane criterion](evaluation.pdf#page=272) tests this by cyclicity in every complex direction. More generally [one rational construction](evaluation.pdf#page=273) encodes products by the shortest paths in a tree. Its size is of order $d^{k/2}$ for all jets through degree $d$ in fixed dimension $k\ge 2$ and of order $N$ for the entire hyperbolic cross of product bound $N$.
+
+This is a way to generate the evaluation rows. For any given local algebra of length at most $N$ scale its generators so that a basis of monomials can be detected by the independent coefficients. After this change the entries of $K$ span the algebra. The same rows generate on a finite flat deformation by Nakayama. The [statistical application](../applications/statistics/indices.pdf#page=358) adds a positive definite sample giving a prescribed determinant normalization. It also gives the exact minimum $d+1$ for two-variable open jet control. The [tree generator](../invariants/lab/tree_jets.py) and [finite checks](../invariants/lab/check_symmetric_jets.py) implement both coefficient and positivity calculations.

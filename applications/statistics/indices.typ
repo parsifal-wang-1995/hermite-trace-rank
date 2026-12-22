@@ -22,9 +22,9 @@ The input from *Evaluation actions on finite fibers* is the action of integral f
 #band[*A sharp cutoff.* Suppose all nearby critical points are real and simple on a chosen side. Give their labelled height germs and the ranks of the split quadratic part. For any central $A,D,E$ singularity of Milnor number at least two the scalar and numerical tests through four labels determine all Morse indices. Four also suffice for the analytic right class except at $E_8$, where five are necessary and sufficient. At $X_9$ four suffice for both. In three variables at $P_8$ the exact cutoff is five for each problem. The central moduli may be hidden.]
 
 == Why these questions occur in statistics
-For fixed residual dimension and a bound on the Milnor number a single rational diagonal covariance model realizes all these local problems with strictly positive samples. The extra scale variable contributes a positive square. This transfers both the recovery theorems and their obstructions to statistical models.
+In fixed dimension one rational diagonal covariance model realizes all these germs up to a given Milnor number, with one extra positive square. For general symmetric covariances the matrix size can be linear in that bound, even with positive diagonal samples. Both the recovery theorems and the obstructions apply to statistical models.
 
-#table(columns: (12%, 88%), stroke: none, inset: 4.6pt,
+#table(columns: (12%, 88%), stroke: none, inset: 3.7pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<readings>)[2]], [Compute a measurement and solve a symmetric variance example.],
  [#link(<realization>)[17]], [Build one covariance model before choosing the germ.],
@@ -40,7 +40,8 @@ For fixed residual dimension and a bound on the Milnor number a single rational 
  [#link(<odd-cubic>)[329]], [Use only two sign tests for the odd cubic inverse.],
  [#link(<given-form>)[344]], [Distinguish the three real flexes using the central form.],
  [#link(<binary-search>)[352]], [Count every test in the exceptional height boxes.],
- [#link(<routes>)[357]], [Index of all topics and the symmetric recovery theorem.])
+ [#link(<matrix-models>)[357]], [Use symmetric covariance matrices in optimal order of growth.],
+ [#link(<routes>)[368]], [Index of all topics and the symmetric recovery theorem.])
 
 The likelihood convention throughout is minimization of the negative log likelihood. The assertions about germs and Morse indices are local.
 
@@ -3245,7 +3246,7 @@ $ S_w=B quad "in the coefficients of " Lambda. $
 There are only finitely many such sets. One arbitrarily small rational perturbation preserves all the separate strict feasibility conditions, by correction on a minor in each system. Given the germ, apply page 128 with the weights chosen for its particular $Lambda$. The analytic quotient projection and the flow proof are unchanged.
 
 == The sampling question
-It suffices to prove the positive rule on page 129 separately for every such $Lambda$, simultaneously on the same nodes. We prove this for independent samples from product arcsine measure with probability tending to one. We also show that these independent random nodes need order $N log N$ even for the one-variable moment problem. This last statement does not give a logarithmic lower bound for deterministic models.
+It suffices to prove the positive rule on page 129 separately for every such $Lambda$, simultaneously on the same nodes. We prove this for independent samples from product arcsine measure with probability tending to one. For symmetric models with diagonal samples, page 358 gives linear growth. We also show that these independent random nodes need order $N log N$ even for the one-variable moment problem. This last statement does not give a logarithmic lower bound for deterministic models.
 
 [T] Dai, Prymak, Shadrin, Temlyakov and Tikhonov, #link("https://arxiv.org/pdf/2208.02113#page=18")[*On the cardinality of lower sets and universal discretization*], §5, treats simultaneous sampling of the $L^2$ norm. Our argument concerns weighted $L^1$ errors and a target measure depending on the nodes themselves.
 
@@ -6603,7 +6604,203 @@ The costs are for the analytic class, with the central real form as specified. R
 Even if separate stationary scalar tables with common number field rows are free, the same worst-case lower bounds hold within these boxes. Choose rational normalized heights as on page~267 of the foundation. The transitivity there gives identical separate data simultaneously on every candidate. The sign patterns remain the certified ones. This rational choice is an existence argument, independent of the specific center used for numerical verification.
 
 #pagebreak()
-#part[Guide   /   Topics and the variance example][357   /   TOPIC INDEX]
+#part[XXVII   /   Positive samples on symmetric matrices][357   /   A FOUR BY FOUR MODEL]
+= The effect of allowing noncommuting directions <matrix-models>
+For open cubic jet control in two variables a diagonal covariance model needs ten variances and attains that bound by page 22. Now take the three-dimensional space of symmetric matrices spanned by $I,A,B$ with
+$ A=mat(0,0,1,0;0,0,0,1;1,0,2,0;0,1,0,-2), quad B=mat(0,0,0,-1;0,0,1,0;0,1,0,2;-1,0,2,0). $
+Use covariances $r(I+x A+y B)$ near the identity. The matrices $A,B$ do not commute. Give the sample as $4W$, with $W$ symmetric positive definite and of trace one. Page 360 derives the resulting profiled objective
+$ log "Tr"(W(I+x A+y B)^(-1))+1 slash 4 log det(I+x A+y B) $
+up to a constant and a positive factor.
+
+#band[At $W_0="diag"(7,7,1,1) slash 16$ the profile vanishes through degree three. All sufficiently small cubic jets without constant term occur by varying $W$.]
+
+Indeed write $t=x^2+y^2$. The determinant is $1-6t+t^2$. The trace of the inverse against $W_0$ begins $1+3t slash 2$ with no cubic term. The linear map from the ten entries of a symmetric $W$ to the ten coefficients of the trace through degree three has determinant of absolute value $2^24$ by the first four powers of $-x A-y B$. The constant fixes the trace. The truncated logarithm is invertible, proving the claim.
+
+== A singularity at a diagonal sample
+Even the diagonal change $W=W_0+epsilon "diag"(-1,1,0,0) slash 4$ produces the cubic jet $epsilon (x^3-3x y^2)$. It stays positive for $abs(epsilon)<7 slash 4$. For nonzero $epsilon$ the cubic has three distinct real projective roots, so this gives a real $D_4$ germ. Full jet control uses all symmetric variations.
+
+The question is whether such simultaneous rank and positivity at the dimension bound can persist for arbitrarily high degrees. The next theorem gives an affirmative answer for two shape variables.
+
+#pagebreak()
+#tag[358   /   GROWTH AND EXACT SIZE]
+= A linear bound with diagonal samples
+Allow a rational linear space of real symmetric covariances. It has dimension $k+1$ and contains the identity. We measure size by the order $n$ of the matrices. The directions of this space need not commute. The sample can still be required to be diagonal in fixed coordinates.
+
+#band[*Linear realization theorem.* With diagonal positive samples, the conclusion on page 17 holds in this larger model class with $n<=C_k M$. The necessary lower bound is $M$. All germs use the identity center. There is a common choice of $O_k (M)$ sample entries to vary, including the one used for normalization.]
+
+There is a second result for exact jet control. Here use all symmetric positive definite samples. Require an open neighborhood of the zero jet through degree $d>=1$ in the specified shape coordinates, dropping the constant.
+
+#band[*Optimal symmetric jet sizes.* The minimum matrix order is exactly $d+1$ in one or two shape variables. For every fixed $k>=3$ it is of order $d^(k slash 2)$. In all cases the model and a positive sample giving the zero jet can be rational.]
+
+These are different resource counts. With diagonal samples there are $n-1$ independent normalized entries. With general samples there are $binom(n+1,2)-1$. For the linear realization theorem we charge only the former. The fixed diagonal *covariance* spaces of page 173 obey the stronger commutativity constraint. The logarithmic gap in their bounds is left open here.
+
+== Proof
+The starting point is the symmetric inverse on pages~271–277 of the foundation. A tree of matrix blocks supplies independent coefficient functionals and an orthogonal basis makes selected diagonal measurements sufficient. To turn this into a statistical realization we must solve an additional positive moment problem for the determinant of the same matrices. We do this on pages 359–361. For the exact planar minimum we will replace the tree by a path or cycle with a reflection symmetry.
+
+#pagebreak()
+#tag[359   /   A POSITIVE MOMENT RULE]
+= A one-variable calculation with unequal powers
+Choose $r>=1$ positive numbers $p_i$ with $p=sum_i p_i<1$. Find nodes $0<a_1<dots<a_r=1$, positive weights $w_i$ and a weight $w_0$ at zero. All weights sum to one. Require
+$ w_0+sum_(i=1)^r w_i slash (1-a_i t)
+ =product_(i=1)^r (1-a_i t)^(-p_i) mod t^(h+1). $
+
+#band[There is a unique solution with $w_0=0$ and $h=2r-2$. There is also a unique solution with $w_0>0$ and $h=2r-1$. In each case the moment equations have invertible differential in the free nodes and weights.]
+
+Put the left side over the product denominator. For $w_0=0$ its numerator has factors $1-b_j t$ with $a_j<b_j<a_(j+1)$. For $w_0>0$ there is one additional node $0<b_0<a_1$. This is the interlacing and partial fraction argument of page 28, now including a zero slope when required. The change between the free weights and interlacing nodes is an analytic isomorphism locally.
+
+In the logarithm the coefficients through $h$ vanish precisely when the power sums of orders one through $h$ vanish on the following ordered nodes with residues. Give $a_i$ residue $1-p_i$ and each $b_j$ residue $-1$. Include the left endpoint zero with residue $p-1$ when $w_0=0$ and $p$ otherwise. The total is zero. Every proper prefix has nonzero sum, alternating in sign. There are $h+2$ nodes with endpoints fixed at zero and one.
+
+For either starting sign the argument on pages 30–31 applies. In detail the normalized residues proportional to the inverse node derivatives have the specified prefix signs by divided differences. The map to this convex region is proper by the first-cluster argument. The Jacobian of the moments in the interior nodes is a Vandermonde times nonzero row and column factors. Thus the map is a diffeomorphism. The case $h=0$ is immediate. This proves the rule including the differential assertion.
+
+#pagebreak()
+#tag[360   /   A COMMON POSITIVE SAMPLE]
+= The determinant of the same pencil
+For $L=sum_j x_j A_j$ use covariances $r(I+L)$ and sample $n W$ with $W$ positive definite of trace one. After profiling the scale as on page 18 the relevant function is
+$ F_W=log(S_W slash B), quad
+ S_W="Tr"(W(I+L)^(-1)), quad B=det(I+L)^(-1 slash n). $
+In any finite local quotient, matching a target $f$ is again the linear problem $S_W=B exp(f)$. Independence of the coefficient matrices on a lower set gives an open neighborhood of zero in those coefficients of the profile, once we have $S_(W_0)=B$ at a positive sample. This uses the triangular jet logarithm, exactly as on page 18.
+
+#band[For either tree of page~275 of the foundation, let $d$ be the largest degree required. One can choose rational nonzero edge strengths and a positive rational sample scalar on each vertex block such that $S_(W_0)=B$ through *all* degrees at most $d$.]
+
+Write $v$ for the number of vertices, $q=2^k$ for the block size, $t=sum_j x_j^2$. By page~273 of the foundation the determinant is the $q$th power of the scalar tree determinant with edge strengths multiplied by $sqrt(t)$. In particular $B$ uses exponent $-1 slash v$ there. A vertex block of total sample mass $m_i$ contributes $m_i$ times the corresponding scalar diagonal inverse. These are series in $t$, by the absence of odd closed walks.
+
+Put $h=floor(d slash 2)$. First keep only $h$ disjoint edges on the path of length $d$ for a pure power. At least one vertex is left isolated. Give edge $i$ strength $sqrt(a_i)$. The determinant uses $1-a_i t$ and each of its endpoints supplies $1 slash (1-a_i t)$. All isolated vertices supply one. Use page 359 with $r=h$, $p_i=1 slash v$ and positive zero mass. Divide each mass equally within its group. For $h=0$ use any positive masses.
+
+The first $h+1$ rows in these grouped masses are an invertible Vandermonde. Thus small nonzero changes of the edges can be absorbed by the masses through order $h$. They remain positive and are rational for rational strengths. This proves the claim.
+
+#pagebreak()
+#tag[361   /   THE LOCAL MODEL]
+= Linear size for a Milnor bound
+For the jet assertion of page 358 with general samples, the coefficient rank on page~271 of the foundation and the positive rule on page 360 give the required upper bounds. The rank condition is necessary. An open set after the jet logarithm and multiplication by $B$ requires the full coefficient rank of the linear map in $W$. Thus the dimension and single-coordinate lower bounds there apply as well. Page 27 treats one variable. The sharper plane construction begins on page 362.
+
+For the Milnor assertion take $N=(k+1)M+binom(k+1,2)$ and use the cross through product $N$, with $d=N-1$. The one-variable case already follows from page 27. In higher dimension use the following modification with $h=floor(d slash 2)$.
+
+#band[Append a path of $2h$ new vertices to the common root. At the initial step of page 360 pair the new vertices consecutively. All original vertices are then isolated. In the positive solution after perturbation keep the masses of the original vertices equal.]
+
+This is the same Vandermonde system. The original principal block of $W_0$ is scalar, so any orthogonal change within that block preserves the diagonal sample. In the inverse the coefficient matrices compressed to this block are still independent on the cross by the shortest paths on page~273 of the foundation. This block has size at least $N$. By page~276 there one rational orthogonal choice makes the first $N-1$ diagonal differences relative to the last coordinate of the block span the nonconstant coefficients on every lower set of size at most $N$. Conjugate the model once by that choice.
+
+Now vary only these diagonal sample entries and the compensating entry. For $I=frak(m) J^2$ on page 127 use the projection and scaling on page 128. At scale zero the right side of $S_W=B exp(f_epsilon)$ is attained by $W_0$. The matrix of the stated variations has full rank on the nonconstant rows. This persists at small positive scale and produces a positive solution. The same variations with the constant span the gradient quotient there. Undoing the scaling and applying pages 20–21 proves the analytic result.
+
+The size is still $O_k (N)$. A length-$M$ critical point needs $M-1$ independent variations modulo constants as on page 126. This proves the linear growth claim.
+
+#pagebreak()
+#tag[362   /   EXACT SIZE IN TWO VARIABLES]
+= Paths for even sizes and cycles for odd sizes
+Set $n=d+1$, $h=floor((n-1) slash 2)$. Use vertices $0,dots,n-1$. For even $n$ join consecutive vertices in a path. For odd $n$ add the last edge from $n-1$ to zero to make a cycle. On the oriented edge from $j$ to its successor put
+$ c_j (x+"i" y), quad "i"^2=-1, $
+and on the reverse edge put $c_j (x-"i" y)$. All $c_j$ will be positive real strengths. All other entries of the linear pencil $L$ are zero. Require equal strengths on edges exchanged by reflection, using
+$ j mapsto n-1-j quad "on a path", quad j mapsto -j mod n quad "on a cycle". $
+
+#band[This Hermitian pencil is real symmetric on a fixed orthonormal basis. For a reflection-invariant diagonal $W$ its trace profile of page 360 is a function of $t=x^2+y^2$ through degree $n-1$. Only $h$ nonconstant equations have to be solved to give the zero jet.]
+
+Indeed the reflection followed by conjugation is an antilinear involution commuting with the pencil for real inputs. Use a real orthonormal basis of its fixed space. For each reflected pair take the normalized sum and the imaginary unit times the normalized difference. Retain a fixed vertex unchanged. These vectors also form a complex orthonormal basis. The matrix of the pencil is now real and symmetric and $W$ remains diagonal.
+
+Any closed walk of length below $n$ has equally many forward and backward steps. This follows on the cycle because a nonzero winding takes at least $n$ steps. Thus the diagonal of every power below $n$ depends only on $t$. Expand the inverse as a geometric series and the logarithm of the determinant by traces of powers. This proves the assertion. In particular the strengths and masses enter the first $h$ equations analytically, even when some strengths are zero.
+
+To control general jets, all real symmetric variations are used in this fixed basis. Their rank will follow from the two-variable criterion on page~272 of the foundation.
+
+#pagebreak()
+#tag[363   /   RANK FOR EVERY COMPLEX DIRECTION]
+= Testing the spectrum at just one real point
+On the path with all strengths nonzero, $L(x,y)$ is cyclic at every nonzero complex pair. At least one of $x+"i"y,x-"i"y$ is nonzero and a recurrence started at a suitable end shows that an eigenvector is determined by its first entry there.
+
+#band[On the odd cycle with nonzero strengths, cyclicity in all nonzero complex directions is equivalent to simple spectrum of the real symmetric weighted adjacency matrix $L(1,0)$.]
+
+Necessity follows from diagonalizability. Suppose first one of $x+"i"y,x-"i"y$ vanishes. The remaining matrix is a one-way cyclic shift with nonzero weights. The successive powers applied to a coordinate vector already span the whole space.
+
+Otherwise take $r^2=x^2+y^2$ and put $u=(x+"i" y) slash r$. Divide the pencil by $r$. An eigenvector $v$ satisfies
+$ c_j u v_(j+1)+c_(j-1) u^(-1) v_(j-1)=lambda v_j $
+with cyclic subscripts. On the infinite periodically extended chain set $w_j=u^j v_j$. The equation becomes
+$ c_j w_(j+1)+c_(j-1) w_(j-1)=lambda w_j, quad w_(j+n)=u^n w_j. $
+
+The transfer over one period on consecutive pairs of values has determinant one. Each step has determinant $c_(j-1) slash c_j$, and these telescope. Two independent eigenvectors would force the transfer matrix to be $u^n I$, hence $u^n=plus.minus 1$. For sign plus this would give a multiple eigenvalue at $L(1,0)$. For sign minus replace $w_j$ by $(-1)^j w_j$. Since $n$ is odd this gives a periodic solution at $-lambda$, again impossible for two independent solutions. This proves the criterion.
+
+In particular checking one ordinary rational characteristic polynomial is enough to certify the full jet rank for an odd cycle. The restriction to complex pencil directions in the proof is important. Testing just real directions for an arbitrary pencil would miss possible rank failure at a nonreal point.
+
+#pagebreak()
+#tag[364   /   THE DISCONNECTED LIMIT]
+= Starting with disjoint pairs of vertices
+First set some strengths to zero. For even $n$ keep the middle edge as one pair. When the graph is a cycle, keep the edge opposite vertex zero as one pair. In every case give this distinguished edge strength one. The remainder is constructed symmetrically. Use $m$ as in the table, with $n>=2$.
+
+#table(columns:(17%,18%,30%,15%,20%),stroke:none,inset:4pt,
+ fill:(x,y)=>if calc.even(y){rgb("#eaf5f6")},
+ [Size],[Pairs on each side],[Other vertices],[$r$],[$h$],
+ [$4m$],[$m-1$],[Two isolated],[$m$],[$2m-1$],
+ [$4m+2$],[$m$],[None],[$m+1$],[$2m$],
+ [$4m+3$],[$m$],[Zero isolated],[$m+1$],[$2m+1$],
+ [$4m+1$],[$m-1$],[Path on three],[$m+1$],[$2m$])
+
+Use consecutive disjoint pairs on each side. In the first row leave the two vertices next to the distinguished pair isolated. In the third row the isolated vertex is the fixed vertex zero. In the last row keep also the two edges from zero to its neighbors, with equal strengths. This is the three-vertex path. All remaining edges have strength zero for now.
+
+== The radial nodes
+For a pair of strength $c$ the two eigenvalues at $(1,0)$ are $plus.minus c$ and both diagonal inverse entries are $1 slash (1-c^2 t)$. Assign the same strength to reflected pairs. The three-vertex path with strengths $c$ has eigenvalues $0,plus.minus sqrt(2)c$. Its center gives $1 slash (1-2 c^2 t)$ and each end gives the average of this term and one.
+
+#band[Let $a_i$ denote the $r$ distinct positive squared eigenvalues, ordered increasingly. The distinguished one is $a_r=1$. A reflected pair of components has exponent $p_i=2 slash n$ in the inverse determinant of page 360. For the distinguished component and the three-vertex path it is $1 slash n$.]
+
+Each $p_i$ counts positive eigenvalues with that square, divided by $n$. Their sum is at most one half. The mass at each node can be divided equally among equivalent vertices on the pairs. The allocation at the three-vertex path requires one more step.
+
+#pagebreak()
+#tag[365   /   RESTORING THE EDGES]
+= Positivity and simple spectrum together
+Apply page 359 to the exponents of page 364. In the first and third rows use $w_0>0$ on the isolated vertices. In the second row use $w_0=0$. In the last row also start with $w_0=0$. Assign the first node to the three-vertex path and initially put its entire mass at the center. The table gives exactly the number $h$ of radial equations in every case.
+
+#band[The strengths set to zero may be restored by sufficiently small positive perturbations. The radial moments can still be matched with strictly positive masses at all vertices.]
+
+The independent variables at the limit are the free positive squared eigenvalues and free grouped masses of page 359. They have invertible differential in the first $h$ equations. Thus one can adjust them analytically as all the missing strengths vary, preserving reflection. In the last row give each end of the three-vertex path a small mass $eta>0$, keeping its total mass fixed in this operation. The central mass is then $w_1-2eta$ before correction. This too is a small perturbation, so the same argument restores the equations with all masses positive. This proves the claim even when only the mass perturbation has been made.
+
+== Choosing the order of perturbations
+On a path there is no further condition. On the odd cycle temporarily keep zero the two bonds separating the component containing vertex zero from the rest. First turn on every other missing strength, equal on reflected edges. The rest is now an even path with nonzero strengths. It has simple spectrum by the recurrence and no zero eigenvalue by the determinant at zero. The component at zero is either a single vertex or a three-vertex path. Its spectrum is simple and disjoint from the other component by the original distinct node choices and continuity. Now turn on the last two bonds small enough to preserve simple spectrum.
+
+Apply page 363 and the basis criterion on page~272 of the foundation. We have full coefficient rank and a positive sample at the desired size. Both hold on an open set of real symmetric shape pairs by solving the square moment system in the sample. Choose a nearby rational pair. The solution is rational since the truncated determinant power is rational. This completes the exact plane assertion on page 358.
+
+#pagebreak()
+#tag[366   /   SMALL INTEGER STRENGTHS]
+= Reproducing models at the dimension bound
+List the independent strengths in edge order starting at vertex zero. In a cycle multiply the first entry of the list by $1 slash sqrt(2)$ to obtain the actual strength on that edge and its reflection. This removes the square root when passing to the fixed basis on page 362.
+
+#table(columns:(14%,42%,44%),stroke:none,inset:4pt,
+ fill:(x,y)=>if calc.even(y){rgb("#eaf5f6")},
+ [Size],[Input list],[Lower bound on each diagonal of $W$],
+ [2],[1],[$1 slash 3$],
+ [3],[1, 2],[$1 slash 11$],
+ [4],[1, 2],[$1 slash 17$],
+ [5],[2, 1, 4],[$1 slash 30$],
+ [6],[1, 1, 2],[$1 slash 37$],
+ [7],[3, 2, 1, 5],[$1 slash 300$],
+ [8],[1, 5, 2, 8],[$1 slash 80$],
+ [9],[8, 4, 1, 5, 10],[$1 slash 100$])
+
+All listed lower bounds are strict. Write $A=L(1,0)$ in the fixed basis. For the coefficients $b_j$ of $B$ as a series in $t$ through order $h$ use
+$ b_0=1, quad 2j n b_j=sum_(i=1)^j "Tr"(A^(2i)) b_(j-i). $
+This follows by the trace logarithm. Solve $"Tr"(W A^(2j))=b_j$ for $0<=j<=h$ with equal entries in each reflected two-dimensional block. Simple spectrum at the odd sizes and positivity follow by the rational calculations in `symmetric_jets.py`. The size four model gives page 357.
+
+#band[For a prescribed polynomial $P$ of degree below $n$ with zero constant term the routine `fit` solves $S_W=B exp(lambda P)$ through degree $n-1$. Halve $lambda$ from one until the exact symmetric sample is positive definite. The open neighborhood proof ensures termination.]
+
+For larger sizes the code proposes strengths numerically and checks each returned model over the rationals. The finite search in that implementation does not give a uniform precision guarantee. The proof for every size is the perturbation argument on page 365.
+
+#pagebreak()
+#tag[367   /   A FIXED CHOICE OF DIAGONAL ENTRIES]
+= Checking the compression on finite examples
+The diagonal theorem of page 361 can be checked without forming a generic orthogonal matrix symbolically. Within the original vertices it suffices to mix only their distinguished coordinates. Indeed the independence proof on page~274 of the foundation uses just this principal block. It still has size at least $N$.
+
+The file `tree_jets.py` constructs both families of trees. Its positive sample is certified by a scalar calculation. In the scalar tree put $a_e$ for the strength of edge $e$ and $t$ for the sum of squares of the states. On the component at vertex $v$ after deleting its edge to $u$, write $G_(v,u)$ for the diagonal inverse at $v$. By Schur complementation it is
+$ G_(v,u)=(1-t sum_(w tilde.op v,w!=u) a_(v w)^2 G_(w,v))^(-1). $
+Leaves start at one. Two passes give all such series and hence the full diagonal entries by omitting no neighbor. Their average gives the normalized trace needed for the determinant recurrence of page 366. Solve the grouped weight equations on page 360 by rational arithmetic.
+
+#band[For the following cases `diagonal_samples.py` gives one rational orthogonal basis per row. In each case the same $N$ diagonal entries suffice for every lower set of size $N$.]
+#table(columns:(17%,18%,25%,40%),stroke:none,inset:4pt,
+ fill:(x,y)=>if calc.even(y){rgb("#eaf5f6")},
+ [Variables],[$N$],[Matrix size],[Lower sets checked],
+ [2],[13],[208],[101],
+ [3],[10],[560],[500],
+ [4],[7],[656],[307])
+
+Use a product of Householder reflections on the indicated block. For its first $N$ resulting columns evaluate the quadratic forms of the matrix coefficients of the actual inverse. Difference the first $N-1$ values against the last. The script checks that every required square determinant is nonzero by reduction modulo $1000000007$. It enumerates lower sets by adding one monomial at a time when every predecessor is present.
+
+These examples check the simultaneous choice and positivity. Their constants are not optimized. The asymptotic order uses the count on page~275 of the foundation and the parameter lower bound on page 361.
+
+#pagebreak()
+#part[Guide   /   Topics and the variance example][368   /   TOPIC INDEX]
 = Topics and the variance example <routes>
 #table(columns: (16%, 84%), stroke: none, inset: 1.75pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
@@ -6636,7 +6833,8 @@ Even if separate stationary scalar tables with common number field rows are free
  [#link(<cubic-model>)[323–328]], [Eight variances for the entire real ternary cubic family.],
  [#link(<odd-cubic>)[329–343]], [The odd cubic inverse from two binary tests.],
  [#link(<given-form>)[344–351]], [When the central form selects the real flex.],
- [#link(<binary-search>)[352–356]], [Optimal adaptive tests for the exceptional real inverse.])
+ [#link(<binary-search>)[352–356]], [Optimal adaptive tests for the exceptional real inverse.],
+ [#link(<matrix-models>)[357–367]], [General symmetric covariances, optimal jets and linear growth.])
 
 When real critical points meet, how much of their Morse theory can we read from the lattice of functions on the solutions? We study a variance hyperplane with $p$ equal sample entries on one side and $q$ on the other. The sample sum on the second side crosses a critical value. We ask for the indices of the individual solutions, with their labels retained but their coordinates hidden.
 

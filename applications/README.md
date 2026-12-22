@@ -4,7 +4,7 @@
 
 ## 1. Real critical points and statistical models
 
-**[Critical points of linear covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ) · [Topic index](statistics/indices.pdf#page=357)
+**[Critical points of linear covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ) · [Topic index](statistics/indices.pdf#page=368)
 
 The score equations supply a finite algebra. The first variation of its evaluation action gives projected colengths. For a symmetric variance hyperplane collision these detect rectangles among sign directions. Folded Hamming distance then determines the inertia on each real side.
 
@@ -74,6 +74,24 @@ For a simple central singularity, the [table of sharp label cutoffs](statistics/
 | [A given central form, pp. 344–348](statistics/indices.pdf#page=344) | A signed Hessian invariant orders the three real flexes. It selects the class when all normalized magnitudes stay nonzero and at least two have different limits. A fixed central cubic can still require one five-label bit. |
 | [Heights and bits, pp. 349–351](statistics/indices.pdf#page=349) | Prepare the two tests without any preliminary scalar readings. The [decision procedure](../invariants/lab/odd_cubic.py) allows a list of candidate names restricted by prior knowledge. |
 | [Optimal decision trees, pp. 352–356](statistics/indices.pdf#page=352) | On the certified height boxes count all positive two-entry comparisons, including triples. The [search](../invariants/lab/exceptional_search.py) attains the minimum worst depth and mean depth simultaneously. |
+| [General symmetric models, pp. 357–361](statistics/indices.pdf#page=357) | Matrix size linear in the Milnor bound with positive diagonal samples. For all degree-$d$ jets and general positive definite samples the optimal growth is $d^{k/2}$ in fixed dimension $k\ge2$. |
+| [The plane minimum, pp. 362–367](statistics/indices.pdf#page=362) | Matrix size exactly $d+1$ for general symmetric samples. A path at even sizes and a cycle at odd sizes give rank and positivity simultaneously. [Exact checks](../invariants/lab/check_symmetric_jets.py). |
+
+### General symmetric covariance models
+
+The entries of the sample and the entries of the covariance matrix play different roles. For the [linear bound in the Milnor number](statistics/indices.pdf#page=361), the covariance space has a rational basis of generally noncommuting matrices. The sample stays diagonal with a fixed choice of variable entries. The earlier diagonal covariance bound on [page 173](statistics/indices.pdf#page=173) still has a logarithmic factor. In the [full jet problem](statistics/indices.pdf#page=358) all symmetric sample variations are allowed.
+
+```sh
+python3 -B invariants/lab/symmetric_jets.py 3 --json Four-by-four.json
+python3 -B invariants/lab/tree_jets.py 3 6 --json Three-variable-jets.json
+python3 -B invariants/lab/diagonal_samples.py 3 10 --json Ten-diagonal-samples.json
+```
+
+The [plane solver](../invariants/lab/symmetric_jets.py) writes the two rational matrices $A,B$ and the diagonal of the normalized sample $W$. Use covariances $r(I+xA+yB)$ and data $nW$. The function `fit` takes a rational polynomial and returns a positive factor and the actual symmetric sample for that scaled jet. It solves a square system and tests positive definiteness by leading principal minors. For larger sizes numerical proposals undergo exact rational verification. A failed finite search would not refute the existence proof.
+
+The [tree file](../invariants/lab/tree_jets.py) records the edge to each vertex after the root as its parent, zero-based state label and side. Strengths multiply the blocks on [page 274 of the foundation](../foundation/evaluation.pdf#page=274) after division by 25. A vertex mass is shared equally among its block coordinates in $W$. With the [extra arm](../invariants/lab/diagonal_samples.py) the exported reflection vectors act in list order on the distinguished coordinates of the original blocks. If $Q$ is their composite, use $Q^T A_i Q$ and vary the listed zero-based diagonal entries, preserving their sum. The certificate uses all lower sets of the indicated cardinality.
+
+### Replaying the inverse problems
 
 For the odd inverse the input to `plan` is the list of four ordered nonnegative magnitudes. For example, run the following from the repository root.
 

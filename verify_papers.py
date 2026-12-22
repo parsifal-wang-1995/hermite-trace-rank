@@ -45,7 +45,7 @@ TOPICS = {
     ),
     "jets": (
         "covariance_jets", "optimal_jets", "quartic_design", "quintic_design",
-        "sextic_design", "cross_design", "lower_sets",
+        "sextic_design", "cross_design", "lower_sets", "check_symmetric_jets",
     ),
     "sizes": (
         "minimal_models", "quartic_obstruction", "small_universal", "d_models",

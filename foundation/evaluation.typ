@@ -38,7 +38,8 @@ Take an analytic potential in $k>=2$ residual variables. Suppose its central lea
  [#link(<radial>)[233]], [Reduce a homogeneous perturbation to a projective fiber.],
  [#link(<inverse-ring>)[243]], [Recover the nine marked solutions of a cubic inverse problem.],
  [#link(<ade-fiber>)[255]], [Compare all the inverse classes in a simple singularity.],
- [#link(<routes>)[271]], [Index of all topics, including contact classes and jet orders.])
+ [#link(<resolvents>)[271]], [Generate evaluation rows using symmetric matrix inverses.],
+ [#link(<routes>)[278]], [Index of all topics, including contact classes and jet orders.])
 
 The placement calculation assumes the local functional rules on pages 4–6. The corresponding determinant calculations work over the valuation ring directly.
 
@@ -4965,7 +4966,119 @@ Thus even in the cases admitting a short numerical description by rank and discr
 For the real search among the exceptional answers the chambers and the integral conditions matter. Page~352 of the statistics chapter counts each individual sign test in that search on certified sets of heights.
 
 #pagebreak()
-#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   271]
+#part[XXI   /   Symmetric matrix inverses as evaluation rows][GENERATING THE ACTION   /   271]
+= One source of rows for many finite algebras <resolvents>
+Let $x=(x_1,dots,x_k)$ and take a symmetric linear pencil $L=sum_i x_i A_i$ of size $n$. Put
+$ K(x)=(I+L)^(-1), quad K_alpha=[x^alpha]K(x). $
+Consider the linear functions of a symmetric sample matrix $W$ given by the coefficients of $"Tr"(W K(x))$. On a lower set $Lambda$ of monomials these can be independently prescribed precisely when the $K_alpha$ indexed by $Lambda$ are independent. We include the constant coefficient $I$. Work over the reals and use rational pencils.
+
+#band[*Generation theorem.* For all monomials through degree $d>=1$ the smallest possible size has order $d^(k slash 2)$ for fixed $k>=2$. It is exactly $d+1$ for $k=1,2$. For the hyperbolic cross
+$ cal(H)_N={alpha: product_i(1+alpha_i)<=N} $
+the smallest size has order $N$ for every fixed $k$, $N>=2$.]
+
+Indeed the dimension of the symmetric matrices gives $binom(n+1,2)>=abs(Lambda)$. The powers in a single coordinate through degree $h$ require $n>=h+1$ by Cayley–Hamilton. Distinct diagonal entries suffice in one variable. Page 272 treats two variables. For higher dimensions pages 273–275 give explicit pencils. Page 276 also allows restriction to a fixed collection of diagonal variations on each small lower set.
+
+== Connection to the integral action
+On a local finite algebra of length at most $N$, after a suitable dilation of the generators the entries of this one inverse span the algebra. On a finite flat family they give generating rows for the action on page 2. Page 277 explains the passage to nonmonomial relations. In the statistics chapter we impose a further constraint. The same matrices must allow a positive definite sample producing specified logarithmic coefficients. Pages~358–361 show this with the same growth rates, and the exact plane size is preserved as well.
+
+#pagebreak()
+#tag[THE PLANE CRITERION   /   272]
+= Full rank at exactly the dimension bound
+For two real symmetric $n$ by $n$ matrices write $M=x A+y B$. Call a complex matrix cyclic if its minimal polynomial has degree $n$, equivalently if all its eigenspaces have dimension one. Suppose $n>=2$.
+
+#band[*Criterion.* The coefficients of $(I+M)^(-1)$ through degree $n-1$ form a basis of all symmetric matrices if and only if $x A+y B$ is cyclic for every nonzero complex pair $(x,y)$.]
+
+Multiplication by the determinant with constant term one is invertible on these jets. Equivalently, the entries on and above the diagonal of $"adj"(z I+M)$ form a basis of the ternary forms of degree $n-1$, by homogenization. If the corank reaches two at a projective point then all these forms vanish there, which excludes a basis.
+
+Conversely let a symmetric $W$ annihilate every coefficient by trace. At any nonzero complex pair it annihilates $I,M,dots,M^(n-1)$. Therefore
+$ W=U M-M U $
+for a unique skew-symmetric $U$. Indeed this map on skew matrices is injective. Every matrix commuting with a cyclic matrix is a polynomial in it, by testing on a cyclic vector. All these polynomials are symmetric. The image of the commutator consists of symmetric matrices and is orthogonal to the $n$ independent powers by cyclicity of trace, so dimensions prove the assertion.
+
+The entries of $U$ are regular in the punctured plane by solving on invertible minors. They are homogeneous of degree minus one, hence zero. Explicitly the restrictions at $(1,t)$ and $(t,1)$ are polynomials and the change of chart would require one to be $t^(-1)$ times the other at $1 slash t$. This proves the criterion. For existence take $A$ diagonal with distinct entries and $B$ tridiagonal with nonzero entries just above and below the diagonal. For $y!=0$ an eigenvector is determined by its first coordinate.
+
+The adjugate criterion is also a consequence of the classical symmetric submaximal minor resolution of Józefiak, stated for instance by #link("https://arxiv.org/pdf/2211.07020#page=6")[Deng and Kretschmer, Theorem 8]. The commutator proof uses just two pencil variables.
+
+#pagebreak()
+#tag[PATHS IN A TREE   /   273]
+= Encoding a product by an entry of the inverse
+A word in $1,dots,k$ represents a monomial by multiplication of its letters. Use two rooted trees of words. The vertices are the desired words and all their prefixes. An edge carries the letter appended to its parent. Identify the two roots and mark the sides $+$ and $-$. Assume that each desired monomial can be written as the product of one word from each side. The empty word is permitted.
+
+Give each vertex a block of $q=2^k$ coordinates with a distinguished first coordinate. For an edge of side $sigma$ and letter $i$ put a linear block $a_e B_(sigma,i) (x)$ from parent row to child column, and its transpose in the reverse position. Use any nonzero rational $a_e$. All other blocks vanish. We specify $B$ on page 274. It satisfies
+$ B_(sigma,i)^("T") B_(sigma,i)=(sum_j x_j^2)I. $
+
+#band[For each desired monomial of degree $h>=1$ take the entry between the two first coordinates of its word vertices. Its series starts in degree at least $h$. For each degree the first homogeneous terms of these entries are independent on the desired monomials of that degree.]
+
+Indeed terms in $K$ are signed sums over walks. The distance between the vertices is $h$ and the shortest walk is unique. Its block is the product along the path with transposes for the reversed edges. Divide off $(-1)^h$ and all edge scalars. The block identities on page 274 prove the assertion. The chosen entries are distinct even up to symmetry since the endpoints recover the product. A diagonal entry gives the constant. Ordering by degree gives an invertible triangular array of square blocks. Thus the coefficient matrices are independent as claimed on page 271.
+
+== A simultaneous simplification for fixed states
+For each real $x!=0$ change orthonormal bases separately at the vertices starting at the root. Since every $B$ is $norm(x)$ times an orthogonal matrix, one can make every edge block $a_e norm(x) I$. Each new vertex has just one parent, so there is no compatibility condition. In particular the determinant and each diagonal block of the inverse reduce to scalar calculations on the tree. This will be used to obtain a positive sample.
+
+#pagebreak()
+#tag[EXPLICIT RATIONAL BLOCKS   /   274]
+= A rank certificate modulo five
+On the exterior algebra of a real space of dimension $k-1$, take the standard orthonormal monomial basis and write $e$ for its unit. Use $Gamma_1=I$ and, for $2<=j<=k$, exterior multiplication by the $(j-1)$st vector minus contraction by that vector as $Gamma_j$. These are signed permutation matrices. The latter matrices are skew-symmetric, square to $-I$ and anticommute in distinct indices by the exterior algebra relations. Hence
+$ U=sum_j x_j Gamma_j, quad U^("T") U=norm(x)^2 I, quad e^("T") Gamma_i^("T") U e=x_i. $
+
+Double this space. On the plane of the two copies of $e$ let $D_sigma$ be
+$ mat(3,-4sigma;4sigma,3), quad sigma=plus.minus 1, $
+and on its orthogonal complement use $5I$. The first copy of $e$ is the distinguished coordinate. Set
+$ 25 B_(sigma,i)=D_sigma "diag"(Gamma_i^("T") U,Gamma_i^("T") U)D_sigma. $
+Since $D_sigma^("T")D_sigma=25 I$ this has the required norm property after division by 25.
+
+#band[Modulo five, $25 B_(sigma,i)$ reduces to $x_i P_sigma$ where $P_sigma$ is supported on the distinguished plane, is idempotent, and satisfies $P_+^("T")=P_-$ and $(P_-)_(11)=3$.]
+
+Indeed the two by two block of $D_sigma$ has determinant zero and trace one in the residue field. Use the last identity of the first display on its two copies. In a path from the plus side to the minus side all factors after transposition have the same projector $P_-$. Thus after the scalar divisions of page 273 and multiplication by $25^h$, the first entry of the shortest walk reduces to three times exactly the desired monomial. The coefficient matrix at degree $h$ reduces to three times the identity. This proves the independence over the rationals.
+
+No generic choices of the blocks or cancellation estimates for longer walks are needed. The proof applies to any pair of word trees, including ones enlarged by new branches while the indicated paths remain shortest.
+
+#pagebreak()
+#tag[COUNTING THE VERTICES   /   275]
+= A degree bound and a product bound
+For $k=2r$ take nondecreasing words on the first $r$ and the last $r$ letters separately, each of length at most $d$. All prefixes are included and each list has $binom(d+r,r)$ vertices. For $k=2r+1>=3$ use the same groups with the last letter reserved. Put $l=1+floor(sqrt(d))$ and split the exponent of that last letter as $a l+b$ with $0<=b<l$.
+
+Start the first word with $a l$ copies of the reserved letter and the second with $b$. On the first side the initial chain uses at most $d+1$ vertices, with a tree of at most $binom(d+r,r)$ vertices attached at each multiple of $l$. On the second side at most $l$ such trees suffice. This gives $O_k (d^(k slash 2))$ vertices for all degree-$d$ jets.
+
+#band[For the hyperbolic cross, split each exponent by taking its binary digits in even places on one side and odd places on the other. On each side write the letters in increasing order. Including all prefixes costs only $O_k (N)$ vertices.]
+
+Indeed each of the two sets of allowable exponents $E$ contains $O(sqrt(X))$ elements up to $X>=1$, by counting the available digit positions. Thus $sum_(a in E) 1 slash (1+a)$ converges by dyadic grouping. A nonempty prefix ending in letter $i$ has completed exponents $a_1,dots,a_(i-1)$ in $E$. The number of possible positive lengths of its last run is at most $N slash product_(j<i) (1+a_j)$. Sum over the preceding letters using the convergent series and then over $i$. This proves page 271.
+
+== Earlier determinantal constructions
+#link("https://arxiv.org/pdf/1607.04873#page=12")[Boralevi, van Doornmalen, Draisma, Hochstenbach and Plestenjak, Theorem 1.3] obtain the degree growth rate for uniform determinantal representations. Their proof splits variables and also uses the even and odd digit sets, crediting the latter construction to Blokhuis. Here the coefficients are read from the inverse of a *fixed symmetric* pencil, and the product bound uses the prefix count above.
+
+#pagebreak()
+#tag[DIAGONAL VARIATIONS   /   276]
+= One orthogonal basis for many measurements
+Let $V$ be a real linear space of symmetric $m$ by $m$ matrices containing $I$, of dimension $r<=m$. For an orthonormal basis $v_i$ consider the diagonal differences
+$ H mapsto v_i^("T") H v_i-v_m^("T")H v_m, quad i=1,dots,r-1. $
+
+#band[For a general orthogonal basis these differences are independent on $V$ modulo $I$. A single rational orthogonal matrix works for any finite list of such spaces, with their respective dimensions.]
+
+Subtract traces to obtain a space $T$ of traceless matrices of dimension $r-1$. We first show that all the diagonal entries in a suitable basis separate $T$. The zero space is immediate. Otherwise choose a unit vector $v$ on which evaluation is nonzero as a functional on $T$, and such that compression to $v^perp$ is injective on $T$.
+
+To justify the second requirement, a nonzero traceless form vanishing on $v^perp$ must be a product of two perpendicular real linear forms. Indeed one factor is the linear equation of that hyperplane, and their inner product determines the trace. Thus such a form has rank two with simple nonzero eigenvalues of opposite signs. The possible unit vectors $v$ are the normalized sums and differences of the two unit eigenvectors, with both signs allowed. They vary smoothly in local eigenvector charts. On the unit sphere in $T$ these images have dimension at most $r-2<m-1$, hence exclude no open region of the state sphere. This proves the choice.
+
+The kernel of evaluation at $v$ compresses injectively to a traceless space of dimension $r-2$ on $v^perp$. Complete the basis by induction. All differences relative to one fixed coordinate now separate $T$, since the trace is zero. Permuting the remaining coordinates makes the first $r-1$ independent.
+
+Change one column sign if necessary to give determinant one. The rank condition is open dense by analyticity on the connected special orthogonal group, so finitely many such conditions hold together. Rational rotations are dense by the Cayley parametrization near the identity and products. This proves the assertion including rationality.
+
+#pagebreak()
+#tag[FROM COEFFICIENTS TO ROWS   /   277]
+= Generating a local algebra without its equations
+Let $A_0$ be a local real algebra of length at most $N$ with residue field $RR$ and chosen generators in its maximal ideal, denoted by $x_i$. Write the algebra as a quotient by $I$. Use a pencil of page 271 giving independence on the cross. Alternatively require only independence on each lower set of size at most $N$.
+
+#band[After a suitable positive diagonal scaling of the state coordinates the entries of $K$ generate $A_0$ as a vector space. In a finite flat family with this special fiber the same entries on the lifted coordinates generate the evaluation rows over the base.]
+
+Indeed all monomials of degree $N$ vanish in $A_0$. In this truncation choose positive integer weights $b_i$ distinguishing all monomials. Order the columns of $I$ by increasing weight. The leading monomials are closed under multiplication within the truncation. The nonpivots thus form a lower set $Lambda$ of size at most $N$, contained in the cross by counting divisors.
+
+Replace $x_i$ in the relations by $epsilon^(b_i)x_i$. Divide each reduced row by the power of its pivot. The projection modulo these rows onto $Lambda$ extends analytically to $epsilon=0$, where it reads just the indicated coefficients. Thus for small positive $epsilon$ the entries of the inverse still span on the quotient by the scaled relations. Undoing the change uses the generators $epsilon^(-b_i)x_i$ in $A_0$. In the family the matrix remains invertible by reduction, and the claim follows by Nakayama.
+
+== A restricted choice of rows
+The same argument uses only the constant and the diagonal differences of page 276 if the coefficient matrices on each required lower set stay independent in a common principal block of size at least $N$. Apply that page simultaneously and use the first $N-1$ diagonal differences. The block of original vertices in the tree construction qualifies even after adjoining extra vertices as in page 274. It contains at least $N$ scalar coordinates by the path for a pure power of degree $N-1$.
+
+By page 2 these row generators give the original integral action with possible redundant inputs. The scaling need only be chosen after the particular quotient is known. The pencil and displayed measurements can be fixed before that choice.
+
+#pagebreak()
+#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   278]
 = Topics and dependencies <routes>
 Begin with the integral action, then choose an observation. Direct determinant calculations use no placement assumption. The first column links to the start of each topic.
 
@@ -4999,7 +5112,8 @@ Begin with the integral action, then choose an observation. Direct determinant c
  [#link(<quotas>)[206–232]], [Counts and indices], [Optimal costs with optional or compulsory branches.],
  [#link(<radial>)[233–242]], [Polar fibers], [Scaling, cyclic covers, orbit readings and signs.],
  [#link(<inverse-ring>)[243–254]], [The inverse algebra], [Rigidity, the nine flexes, multiplicities and the trace.],
- [#link(<ade-fiber>)[255–270]], [Simple types], [The inverse order, conductors, socles and real classes.])
+ [#link(<ade-fiber>)[255–270]], [Simple types], [The inverse order, conductors, socles and real classes.],
+ [#link(<resolvents>)[271–277]], [Resolvents], [Plane pencils, trees, compression and finite quotients.])
 
 #band[*Two ways to continue.* For the real inverse problem follow pages 30–53, then pages 145–151 and 174–188. For deformation invariants follow pages 18–26, then pages 54–93. The statistical examples are applications of these constructions.]
 
