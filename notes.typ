@@ -34,20 +34,20 @@
   labeltext[#number #h(6pt) / #h(6pt) #area]
 }
 #let targets = (
-  "Theorem G": 63,
-  "Theorem F": 47,
-  "Corollary 10.4": 50,
+  "Theorem G": 66,
+  "Theorem F": 49,
+  "Corollary 10.4": 53,
   "Theorem B": 33,
   "Theorem E": 42,
   "Lemma 2.2": 4,
   "Lemma 2.3": 4,
   "Proposition 3.3": 9,
   "Proposition 4.3": 12,
-  "Corollary 11.6": 59,
-  "Theorem 11.9": 62,
-  "Theorem 11.7": 60,
-  "Theorem 11.1": 51,
-  "Theorem 10.2": 44,
+  "Corollary 11.6": 62,
+  "Theorem 11.9": 65,
+  "Theorem 11.7": 63,
+  "Theorem 11.1": 54,
+  "Theorem 10.2": 47,
   "Theorem 6.3": 19,
   "Corollary 3.4": 10,
   "Theorem 6.5": 23,
@@ -55,6 +55,7 @@
   "Theorem 6.4": 21,
   "Theorem 8.3": 37,
   "Proposition 8.4": 38,
+  "Theorem 9.5": 44,
   "Proposition 9.1": 39,
   "Proposition 9.4": 43,
   "Proposition 9.3": 41,
@@ -444,6 +445,13 @@ If $C$ is a proper overorder satisfying the condition, equality is impossible. A
 
 == Full split normalization
 In a split algebra let $C=O^n$. Choose one $x in I$ attaining the least order on every coordinate by finite avoidance. Then $C I=x C$ and $x B subset.eq I$, which proves the determinant condition. Thus normalization strictly decreases every reading when it enlarges $B$. This conclusion concerns both module legs. It can fail for an intermediate order.
+
+== A loss visible on the tensor square
+Let $B=O[X]\/(X(X-z^h))$ with $h>0$ over a complete discrete valuation ring. The single-copy cost in Theorem 9.5 is $C_s (B)=2$. In $B ⊗ B$ write $x,y$ for the two generators. The points $(0,0)$ and $(0,z^h)$ have vanishing ideals
+$ I=(x,y), quad J=(x,y-z^h), quad I inter J=(x), quad I J=(z^h x,x y). $
+The quotient $(I inter J)\/(I J)$ has length $h$. Projecting the two inputs as in Theorem 9.5 gives
+$ C_s (B ⊗ B)<=3+exp(-s h)<4. $
+The normalized first loss tends to $h\/2$ under powers. This agrees with the tripod on page 2.
 
 #pagebreak()
 #labeltext[III   /   A REVERSAL]

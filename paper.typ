@@ -93,7 +93,7 @@ The linear term is forced on the tree. In the plane #result("10.2") gives full v
   [#result("A")], [Tree formula, leaf criterion (#result("6.6")) and partition rank (#result("6.9")).],
   [#result("B")], [An inverse for the operation of moving one input.],
   [#result("C")], [The mixed derivative and a determinant with matrix variables.],
-  [#result("D")], [The discriminant as the first loss on a tripod.],
+  [#result("D")], [Discriminants on tripods and from products of ideals (#result("9.5")).],
   [#result("E")], [Character measurements, projected minors and tropical entropy.],
   [#result("F")], [Planar reconstruction and the angular discriminant formula.],
   [#result("G")], [A height inequality at all places of a number field.])
@@ -1287,6 +1287,76 @@ On $m$ independent columns, Jensen and the trial $y=0$ give
 $ Z_U (S;b,w,s)&=(w+b)log m-s d_U (S)\/m+O(s^2), \
  R_S^U (t)&=t log m-d_U (S)\/m+O(1\/t) $
 at zero and infinity respectively. If the other rank is smaller, its matrix contribution at zero shifts is bounded above using that smaller rank, making both suprema infinite. Otherwise these limits give the reverse bounds.
+]
+
+== The discriminant from products of ideals
+
+Assume $O$ is a complete discrete valuation ring with uniformizer of order one. Let $B$ be a commutative order of rank $n>=2$ with étale generic algebra $A$. Put $d=v(disc B)\/2$, and let $B^♯={u in A: tr_(A\/K)(u B) subset.eq O}$ be the trace dual. Use a finite Galois splitting field with geometric points $E$. For sets $S subset.eq E$ invariant under the Galois group define
+$ I_S={x in B:x|_S=0}, quad J_S={u in B^♯:u|_S=0}. $
+Both are saturated submodules. Products denote spans of products. For disjoint invariant $S,R$ the following quotient has finite length since both lattices have the same support after splitting. Define
+$ b(B)=max_(S inter R=emptyset) ell_O (J_(S union R)\/(I_S J_R)). $
+For Gorenstein $B$ the trace dual is a free $B$-module of rank one since $B$ is semilocal. This property persists under tensor powers by trace duality. Cancelling a generator identifies this quotient with
+$ (I_S inter I_R)\/(I_S I_R) ≅ "Tor"_1^B (B\/I_S,B\/I_R). $
+The isomorphism follows by tensoring the inclusion $I_S arrow.r B$ with $B\/I_R$ and taking the kernel.
+
+Let $C_s (B)$ be the cost of #result("6.9") on regular multiplication for the three singleton cuts, $xi_i=1$ and zero shifts. Write $B_N=B^(⊗ N)$ over $O$. The two limits below refer to tensor powers and valuation scale.
+
+#theorem("9.5", [Products, slice decompositions and the discriminant])[
+The following first loss exists and satisfies
+$ delta(B)=lim_(s arrow.r 0^+) frac(log n-log C_s (B),s), quad
+ 0<=b(B)\/n<=delta(B)<=d\/n. $
+Moreover
+$ lim_(N arrow.r infinity) frac(b(B_N),N n^N)=lim_(N arrow.r infinity) frac(delta(B_N),N)=d\/n, $
+with errors $O(sqrt(log(N+1)\/N))$. In fact there is a joint limit, with arbitrary relative speeds,
+$ lim_(N arrow.r infinity, s arrow.r 0^+) frac(N log n-log C_s (B_N),N s)=d\/n. $
+
+If the generic algebra splits over $K$ and $B$ is local, $delta(B)=0$ exactly when the special fiber is monogenic. In that case $C_s (B)=n$ for every $s>0$.
+]
+#proof[
+*An upper bound on the loss.* For a decomposition $T=sum_(i=1)^3 Y_i$ of multiplication, denote the Smith orders of $Y_i$ flattened at leg $i$ by $alpha_(i j)$, padded to length $n$ by infinities. In the three corresponding integral bases each entry of $T$ has order at least the minimum of its three indicated orders. Let $beta$ be the combined increasing list. It has at least $n$ finite entries since the generic tensor splits into a diagonal of slice rank $n$. Indeed after splitting, if the diagonal vanishes on the product of subspaces $W_i$ of codimensions $r_i$, a generic vector of $W_1$ has at least $n-r_1$ nonzero coordinates since its support contains all nonzero coordinate restrictions. Its coordinatewise product with $W_2$ lies in $W_3^perp$, so $sum r_i>=n$. Extend to an infinite field if necessary.
+
+Put $l=beta_n$ and divide each coordinate $j$ on leg $i$, allowing valued extension, by a scalar of order
+$ u_(i j)=l\/3-(l-alpha_(i j))_+. $
+The result is integral since the sum of the three shifts is at most the minimum of the three orders. In the diagonal representation of #result("D") the total determinant order is now $d-sum_(i,j) u_(i j)$. It must be nonnegative by #result("9.2") and the upper bound $W log n$ for this integral tensor on a tripod. Hence
+$ sum_(j<=n) beta_j=sum_(i,j)u_(i j)<=d, quad C_s (B)>=n exp(-s d\/n). $
+Here we used the arithmetic–geometric mean. One flattening gives $C_s (B)<=n$.
+
+*The first derivative.* We may restrict to integral decompositions. In the Smith bases above assign each entry of $T$ to one leg attaining the minimum. The row on that leg has order at least $max(0,alpha_(i j))$. The matrix sum bound gives cost no larger than before.
+
+Let $h$ be the largest Smith order of the evaluation matrix of $B$ in split coordinates, keeping the original normalization. Their sum is $d$ by #result("D"). Inverting the three matrices of #result("D") loses at most $2h$ in entry order. Thus $beta_n<=2h$. Otherwise keep the $n-1$ cheapest terms in the Smith decompositions and apply those inverses. The result agrees with the diagonal on reduction. The annihilators of the retained slice directions reduce, after saturation, with unchanged dimensions, contradicting the diagonal argument.
+
+In particular the first $n$ orders in integral decompositions take only finitely many lists. Keep the lists for which $beta_(n+1)$ can be arbitrarily large, including infinity. For each retained list the infimum of cost with that list equals the sum of its first $n$ exponential terms. For each discarded list $n+1$ terms have bounded orders and their sum exceeds $n$ for all sufficiently small $s$. Consequently near zero $C_s (B)$ is the minimum of finitely many analytic functions with common value $n$ at zero. This proves existence of $delta(B)$.
+
+*Producing a loss from a quotient.* Regard the tensor as $(x,u,y) mapsto tr_(A\/K)(x u y)$ on $B,B^♯,B$. Choose integral projections of the first two inputs onto $I_S,J_R$. Expand by first using the complementary projection on the first leg, then on the second with the first already projected, and finally both indicated projections. The first two terms have slice costs at most $abs(S)$ and $abs(R)$, respectively. The last, measured on the third leg, has matrix image $I_S J_R subset B^♯$ with saturation $J_(S union R)$. Its rank is $n-abs(S)-abs(R)$ and its Smith orders sum to the quotient length. This proves $delta(B)>=b(B)\/n$.
+
+*Tensor powers.* Extend to the valuation ring of the splitting field. The vanishing submodules commute with this extension by saturation and descent of the coordinate subspaces. Lengths are computed by determinant differences with the extended valuation, since elementary divisors extend. Write $M=n^N$ and $mu=d\/n$. The full trace dual in split coordinates has determinant order $-M N mu$ by the tensor product rule and is contained in $z^(-N h) O^M$ over the extended ring.
+
+Suppose first that the points are split over the base field. Permute the labels so the evaluation lattice has basis matrix $L "diag"(z^(alpha_j))$ with $L$ integral lower unitriangular and $alpha_j$ increasing. Eliminate at a least-order entry using column operations to clear its row and continue on the remaining square. The trace dual has the inverse transpose basis. In a power of $r$ copies order the words by the sum $a$ of their $r$ orders, breaking ties lexicographically. The first basis remains lower triangular and the second upper triangular.
+
+Use $S={a<r mu-u}$ and $R={a>r mu+u}$ with
+$ u=h sqrt(r log(2N)\/2). $
+Vanishing on $S$ forces the coefficients of the first columns of the primal basis to vanish, so every coordinate has order at least $r mu-u$. In the dual, vanishing on $R$ gives the lower bound $-r mu-u$. The excluded fraction $abs(S union R)\/n^r$ is at most $1\/N$ by Hoeffding's inequality applied to uniform letters of orders in $[0,h]$. This is immediate when $h=0$. In the split case take $r=N$.
+
+In general take a prefix of length $l=O(log(N+1))$ and put $r=N-l$ for large $N$. Use the splitting field generated by the coordinates, so the action of its group $G$ on the letters is faithful. The fraction of prefixes with nontrivial stabilizer is at most $abs(G)(1-1\/n)^l<=1\/N$ for suitable $l$, by the union bound. Put all words with those prefixes in $S$. On each free orbit choose one prefix and use the preceding two sets on its suffixes. Transport them by the group. This is unambiguous, and the action preserves the valuation by completeness. With a fixed prefix, evaluation on the prefix factors introduces no loss on the primal side and at most $l h$ on the dual side. Hence on every remaining label the product $I_S J_R$ has order at least $-2u-l h$.
+
+In either case, with $l=0$ in the split case, at most $2M\/N$ labels are excluded. The determinant order of $J_(S union R)$ in the remaining coordinates is at most $-M N mu+2 M h$. Indeed subtract the determinant order of projection onto the excluded coordinates, bounded below by $-N h$ times their number. We obtain
+$ b(B_N)\/M >= N mu-2 u-l h-2 h. $
+This gives both individual limits since $v(disc B_N)\/2=M N mu$.
+
+*Joint limit.* Repeat the construction with $log(2N)+s N h$ in place of $log(2N)$, including in the prefix estimate. Thus $l=O(log(2N)+s N h)<N$ for large $N$ and small $s$, and $b=abs(S union R)<=2 M exp(-s N h)\/N$. Set $F=2u+l h$. Write $a_j$ for the ordered Smith list of $B_N$, consisting of sums of $N$ original orders. The inclusion from $O^M$ into the full trace dual has this same list by inverse transpose.
+
+On the remaining coordinates the inclusion from $O^(M-b)$ into $J_(S union R)$ has orders at least $a_j$ term by term. It is a restriction of that full inclusion followed by integral projection to a saturated summand. Recall that integral matrix factors can only increase each Smith order, by the characterization of order $j$ as the largest minimum entry order after subtraction of a matrix of rank less than $j$. This characterization follows in diagonal coordinates by restricting the kernel of the subtracted matrix to the first $j$ columns.
+
+Allowing a valued extension to realize $F$, the product lies in $z^(-F)O^(M-b)$. Hence its inclusion into $J_(S union R)$ has orders at least $a_j-F$. Thus with $Z=sum_j exp(-s a_j)$ the same projected decomposition gives
+$ C_s (B_N) &<= b+exp(s F) sum_(j<=M-b) exp(-s a_j) \
+ &<= exp(s F)(Z+b(1-exp(-s N h)))<=exp(s F) Z(1+2s h). $
+Use $Z>=M exp(-s N h)$ for the last step. Now $F\/N arrow.r 0$, and $Z$ is the $N$th power of the original exponential sum, so $log(Z\/M)\/(N s) arrow.r -mu$. The determinant bound proves the joint limit. By #result("6.9") taking powers first computes the infimum of the tree values over tripods of total length one.
+
+*One local collision.* Suppose the points are split and the special fiber is local with maximal ideal $frak(m)$. For two distinct singleton sets, $I_S,I_R$ both reduce to $frak(m)$. Thus
+$ dim_k ((I_(S union R)\/(I_S I_R)) ⊗ k) = dim_k (frak(m)\/frak(m)^2)-1. $
+Indeed the saturated intersection reduces with dimension $n-2$ and the product maps onto $frak(m)^2$. Projecting both inputs onto these ideals as above, measuring the last term at the output, shows that a positive right side gives positive loss.
+
+Otherwise the special fiber is $k[X]\/X^n$ by Nakayama's lemma, since its residue field is $k$. Its slice rank is $n$. In the diagonal argument above replace the generic vector by a polynomial of order at most $r_1$ in the first subspace, whose multiplication has rank at least $n-r_1$. This proves the same dimension bound. In an integral decomposition the zero Smith orders alone cover the reduction, proving $C_s (B)>=n$.
 ]
 
 = Comparison with the plane <plane>
