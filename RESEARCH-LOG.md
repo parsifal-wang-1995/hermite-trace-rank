@@ -408,3 +408,9 @@ The [moment theorem](foundation/evaluation.pdf#page=336) gives the exact informa
 ### A classical alternative using the trace dual
 
 The [bounded-letter comparison](foundation/evaluation.pdf#page=346) is unchanged in its qualitative conclusion by taking arbitrary linear combinations of evaluations using the letters at hand. Adding the trace dual changes the result. The two-letter calculation recovers all hidden sizes. The [canonical refinement](foundation/evaluation.pdf#page=351) makes the distinction between a true price obstruction and a convenient extra split explicit. A separate construction with projector diagonals gives an exact scalar simulation using linear equations and the trace dual. The [critical-level example](foundation/evaluation.pdf#page=350) keeps the geometric comparison on one whole marked level.
+
+## 22 December 2026 · Existence and uniqueness at three sites
+
+[The three-site theorem](foundation/evaluation.pdf#page=356) answers a question previously left as a hypothesis. On any three fixed collinear sites the functional exists and the rules force its value for every tensor. A minimization over endpoint bases and potentials agrees with two asymptotic matrix problems. [The weighted Hall argument](foundation/evaluation.pdf#page=362) is valid in arbitrary characteristic. [The power bounds](foundation/evaluation.pdf#page=365) lose at most the log of four times the number of pairs of endpoint types. They include dense value groups via leading coefficients along a sequence.
+
+[The lattice formulation](foundation/evaluation.pdf#page=369) is unchanged by valued scalar extension. The disjoint middle labels of a split evaluation action then reduce it to the earlier minor formula by determinant expansion and row elimination. This proof is internal to three sites. It does not settle simultaneous extension to the plane or an adelic comparison.

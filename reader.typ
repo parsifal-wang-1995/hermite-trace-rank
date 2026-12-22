@@ -52,7 +52,7 @@ When solutions of polynomial equations collide, which functions on the separate 
 #v(1fr)
 #line(length:100%,stroke:rule)
 #text(size:11pt)[
-  #go("F",1,[*F   /   Evaluation actions on finite fibers*]) #h(1fr) #go("F",356,[Foundation index]) \
+  #go("F",1,[*F   /   Evaluation actions on finite fibers*]) #h(1fr) #go("F",372,[Foundation index]) \
   #go("S",1,[*S   /   Critical points of linear covariance models*]) #h(1fr) #go("S",374,[Statistics index])
 ]
 
@@ -83,7 +83,7 @@ Appending this row leaves the reading unchanged precisely when the row already b
 *What has been lost?* A colength counts how many independent conditions a row must satisfy. A new operation can recover more. Compare equality of labels in different positions of a Cartesian power. Even without an external row, three positions suffice for the action with repeated equality patterns, while a matrix needs four (#F(330)). Across all powers both methods recover exactly the rational polynomial relations of the normalized configuration (#F(327)). There is no uniform bound on the number of matrix positions needed to reproduce one action reading (#F(335)). For the same examples a trace dual restores a two-position calculation (#F(348)).
 
 #v(1fr)
-#text(size: 10.7pt)[The placement formula uses the local collinear rules on #F(4)–#F(6). All the calculations above can also be performed directly by minors and row reduction.]
+#text(size: 10.7pt)[The three-site theorem on #F(356) proves existence and uniqueness. The reduction to ordinary minors on #F(370) gives another proof of the evaluation formula on #F(6).]
 
 #pagebreak()
 #small[THE REAL OBSTRUCTION    /    03]
@@ -122,7 +122,7 @@ The tie in this example can be removed by varying four coefficients, as on #F(18
 Call the subalgebra $A subset.eq O^E$ the order. Even if the three tensor factors can change bases independently, the full action determines the order up to relabelling (#F(3)). Over the fraction field, the first leg gives the space of diagonal matrices. Its rank-one lines single out the sheets. Integral restriction can scale these lines, but the constant function one in the target forces the multipliers to be units of the source order.
 
 #subsection[The scalar table is classical data]
-Put the three factors at $0,a,1$ with $0<a<1$. At scale $s>0$ let $Z_s(S)$ be the exponential of the log functional on a labelled subset $S$. Assume the local collinear rules of arithmetic tensor geometry (#F(4)). Log values add on products and equal $-s v(c)$ on scalars $c$. Integral restrictions cannot increase them. For direct sums at all sites of width $w>0$ the exponentials of log values divided by $w$ add. The reduction by tensor powers on #F(5)–#F(6) gives a formula in valuations of minors.
+Put the three factors at $0,a,1$ with $0<a<1$. At scale $s>0$ let $Z_s(S)$ be the exponential of the log functional on a labelled subset $S$. The local rules determine a unique value (#F(356)). Log values add on products and equal $-s v(c)$ on scalars $c$. Integral restrictions cannot increase them. For direct sums at all sites of width $w>0$ the exponentials of log values divided by $w$ add. The equivalent optimization over two lattices reduces to one Smith calculation with column prices for the evaluation action (#F(369)–#F(370)).
 
 #note[At any one such placement and scale, the readings on all subsets through size $r$ are equivalent to the corresponding projected colengths $delta(S)$ (#F(7)). If we vary the scale, even a single subset gives
 $ delta(S)=lim_(s arrow.r 0^+) frac(abs(S)-Z_s(S),s). $]
@@ -278,4 +278,4 @@ Use the rational pencil of #S(366) at $epsilon (u,v)$ with $epsilon=2^(-20)$. Wr
 Indeed $H slash D="Tr"(W M^(-1))$. Taking the logarithm of the identity gives nine times the desired profile since the target squares to zero in the quotient. The row margins certify positive definiteness. This verifies existence for both signs. Minimality for this individual germ remains a separate question.
 
 #v(1fr)
-#text(size:10.7pt)[Run #raw("python3 -B invariants/lab/plane_sample.py --json samples.json") from the repository root for the matrices. For further results select the #go("F",356,[foundation index]) or the #go("S",374,[statistics index]). The two manuscripts are research drafts with written proofs and selected computational checks.]
+#text(size:10.7pt)[Run #raw("python3 -B invariants/lab/plane_sample.py --json samples.json") from the repository root for the matrices. For further results select the #go("F",372,[foundation index]) or the #go("S",374,[statistics index]). The two manuscripts are research drafts with written proofs and selected computational checks.]

@@ -15,7 +15,7 @@
 #let tag(body) = text(size: 10pt, weight: "bold", fill: warm, body)
 #tag[FOUNDATIONS   /   01]
 = Evaluation actions on finite fibers <contents>
-Which parts of a collision can be recovered from measurements on small labelled subsets? Begin with a finite flat family over a discrete valuation ring $O$ whose generic fiber splits into distinct points $E$. Integral functions form an order $A subset.eq O^E$. Let them act by multiplication on the normalization, keeping input and output separate. In the sheet basis this gives the tensor
+What does arithmetic tensor geometry measure on a finite family of solutions? At three fixed collinear sites there is a unique functional. It minimizes the cost of enclosing the middle slices in a product of two lattices. For a split order $A subset.eq O^E$ over a discrete valuation ring, take multiplication on the normalization
 $ C(A)=sum_(i in E) "ev"_i ⊗ e_i^* ⊗ e_i. $
 
 #band[*The dictionary.* The full action determines the order up to relabelling. At a fixed interior placement the scalar table of all restrictions is equivalent to the projected colengths. Over the real disk this is exactly the set of unsigned valuation vectors. Positive tests add the signs. Recording the successful coefficient itself can also recover ratios of leading determinants.]
@@ -23,8 +23,10 @@ $ C(A)=sum_(i in E) "ev"_i ⊗ e_i^* ⊗ e_i. $
 == Where is the difference?
 Allow a separate valuation shift of each block of columns in a matrix, or repeat whole blocks in an action. Symmetry can make the two experiments equivalent. The exact rank test is a torus semistability condition. If both observers may compare equality of labels across all powers, one fixed scalar of either kind determines the same information. Yet *one action reading can require arbitrarily high matrix powers*, even at conductor exponent two. Adding the trace dual changes the comparison.
 
-#table(columns: (12%, 88%), stroke: none, inset: 4.5pt,
+#table(columns: (12%, 88%), stroke: none, inset: 3.2pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
+ [#link(<three-sites>)[356]], [Prove existence and uniqueness for three sites for real nonarchimedean valuations.],
+ [#link(<one-factor>)[369]], [Derive the lattice formula and specialize it to evaluation.],
  [#link(<action>)[2]], [Construct the action and prove integral recovery.],
  [#link(<comparison>)[7]], [Invert the placed scalar by ordinary determinantal ideals.],
  [#link(<block-test>)[287]], [Test when shifted block Smith lists suffice and classify all partitions.],
@@ -41,9 +43,9 @@ Allow a separate valuation shift of each block of columns in a matrix, or repeat
  [#link(<branches>)[189]], [Recover a curve filtration when only whole branches are accessible.],
  [#link(<inverse-ring>)[243]], [Recover the nine marked solutions of a cubic inverse problem.],
  [#link(<optimal-degree>)[278]], [Find the sharp degree after changing local coordinates.],
- [#link(<routes>)[356]], [Index of all topics, including contact classes and jet orders.])
+ [#link(<routes>)[372]], [Index of all topics, including contact classes and jet orders.])
 
-The placement calculation assumes the local functional rules on pages 4–6. The determinant calculations are classical. Read the first two entries and the three starting on pages 287, 323 and 335 for the central comparison.
+The general proof begins on page 356. For the direct calculation with evaluations alone, read pages 2–10. The block and power comparisons start on pages 287 and 323.
 
 #pagebreak()
 #set heading(offset: 1)
@@ -102,7 +104,7 @@ A restriction deleting sheets need not be an inclusion in the same ambient algeb
 #pagebreak()
 #tag[LOCAL RULES   /   04]
 = From the action to a number
-Place the three factors at $0,a,1$ on a line, $0<a<1$. Fix $s>0$. Assume a logarithmic functional $Pi$ for the valuation $s v$ with the following rules from [1].
+Place the three factors at $0,a,1$ on a line, $0<a<1$. Fix $s>0$. Use the logarithmic functional $Pi$ with the three rules of [1] at valuation $s v$. Pages 356–368 prove existence and uniqueness on these sites.
 
 + Products add values and $Pi(c)=-s v(c)$ for scalars.
 + Integral restrictions cannot increase the value.
@@ -6534,12 +6536,301 @@ Suppose that each coefficient of degree $j$ can be chosen independently from a s
 The substitution option by itself does not weaken the lower bound on page 346. In its proof only the degrees of the generating rows change. It is the availability of the complementary rows that distinguishes the simulation.
 
 #pagebreak()
-#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   356]
+#part[XXIX   /   The functional on three collinear sites][LOCAL EXISTENCE AND UNIQUENESS   /   356]
+= Why three sites have one value <three-sites>
+Start with an arbitrary field $K$ with a real additive nonarchimedean valuation $v$, possibly trivial. Use $v(0)=+infinity$ and put $O={x:v(x)>=0}$. Fix $0<a<1$, $b=1-a$ and a scale $s>0$. Keep exactly the sites $0,a,1$, allowing legs of dimension one at unused sites. Tensor products group all legs at each site. Direct sums use any nonempty subset of sites containing the occupied ones, with a separate summand index at every chosen site.
+
+#band[*Three-site theorem.* The three rules on page 4 determine exactly one functional on this system. For every tensor its value is an infimum over two integral changes of basis and real potentials on their coordinates. The infimum is attained for discrete or trivial $v$.]
+
+Write the middle slices of a nonzero tensor $T$ as $m times n$ matrices $T_j$. First remove zero directions at the two endpoints as on page 357. For $U in "GL"_m (O)$ and $V in "GL"_n (O)$ let
+$ c_(i h) = min_j v((U T_j V^"T")_(i h)). $
+A feasible pair $d in RR^m$, $e in RR^n$ satisfies $d_i+e_h<=c_(i h)$. Then
+#band[$ Pi(T)=inf_(U,V,d,e) Phi(d,e), quad
+Phi(d,e)=a log sum_i exp(-s d_i/a) + b log sum_h exp(-s e_h/b). $]
+Set $Pi(0)=-infinity$. The middle leg enters only through the $O$-module spanned by its slices.
+
+At fixed bases one can equivalently maximize $a H(p)+b H(q)-s 𝔼 c$ over joint laws on the finite entries of $c$ with marginals $p,q$ (page 359). With the trivial valuation this specializes to the log upper support functional with weights $(a,0,b)$.
+
+== What the assertion covers
+For a segment of length $w>0$ use the relative position, replace $s$ by $s/w$ and multiply the answer by $w$. Thus every functional on a larger system with the stated laws must agree on each such triple. The theorem makes no assertion about simultaneous extension to the plane.
+
+The proof sandwiches a tensor between two operations on ordinary matrices. After taking powers the two bounds coincide. A weighted subspace inequality on leading coefficients supplies the lower bound. It also gives a way of verifying a proposed answer without taking powers.
+
+#pagebreak()
+#tag[TWO MATRIX BOUNDS   /   357]
+= What the rules already force
+For a matrix $P$ over $K$ let $alpha_i(P)$ be its increasing finite Smith valuations. Valuation rings suffice. Pivot at a least valuation, clear that row and column by integral operations and repeat. The sum of the first $r$ orders is the least valuation of an $r$-minor by Cauchy–Binet, with missing orders $+infinity$. In particular integral multipliers cannot decrease any of these sums.
+
+Apply the row operations of Smith reduction to the flattening with the first endpoint as row index. Delete the zero rows. Do the same for the other endpoint. These operations are integral restrictions in both directions and leave both endpoint flattenings of full row rank. We call this the reduced format. The two bounds below also work before this reduction.
+
+A matrix between sites at distance $w>0$ has forced value
+$ L_w (P)=w log sum_i exp(-s alpha_i(P)/w). $
+Indeed it is integrally equivalent to the disjoint sum of its nonzero diagonal entries. Define
+#band[$ D(T)=sup_(u,v',X) ( L_1 (sum_j T_j ⊗ X_j)-a log u-b log v'). $]
+Use positive integers $u,v'$ and arbitrary $u times v'$ integral matrices $X_j$. Attach identity wires of sizes $u,v'$ on the successive intervals. At the middle contract the three indices against the array $X$. The rules force $D(T)<=Pi(T)$.
+
+== A cover by two successive matrices
+Allow finite representations $T_j=sum_l P_l S_(l j) Q_l^"T"$ for all $j$, where $P_l,Q_l$ are matrices over $K$ and each $S_(l j)$ is integral of compatible size. Put
+#band[$ cal(C)(T)=inf log sum_l exp(L_a(P_l)+L_b(Q_l)). $]
+For each summand the middle map on the product of the two matrices uses precisely the coefficients $S_(l j)$. Fold the disjoint blocks at all three sites by integral maps. Thus $Pi(T)<=cal(C)(T)$. These bounds make sense without any existence assumption. For $T!=0$ a single nonzero slice gives a finite lower trial, and factoring out a scalar of least valuation gives a finite cover.
+
+#pagebreak()
+#tag[THE UNCONDITIONAL INEQUALITY   /   358]
+= A comparison without any functional
+Suppose $P,S,Q$ are compatible matrices with $S$ integral. Write $rho,eta,gamma$ for the respective Smith lists of $P,Q,P S Q^"T"$, filled out by infinities. Cauchy–Binet gives
+$ sum_(i<=r) gamma_i >= sum_(i<=r) (rho_i+eta_i). $
+For real $z$, maximize $r z$ minus a partial sum, allowing $r=0$. This gives
+$ sum_i (z-gamma_i)_+ <= sum_i (z-rho_i-eta_i)_+. $
+Integrate against $s^2 exp(-s z) dif z$ on the line. Hölder with exponents $1/a,1/b$ now gives
+$ exp L_1(P S Q^"T") &<= sum_i exp(-s rho_i-s eta_i) \
+&<= exp(L_a(P)+L_b(Q)). $
+The same partial sum argument shows $L_w$ is monotone under integral restriction, using $s/w$. The exponential of $L_1$ is subadditive on ordinary matrix sums by folding a block diagonal.
+
+Apply this inequality to each term in a cover after a contraction as on page 357. The outside factors are $P_l ⊗ I_u$ and $Q_l ⊗ I_(v')$, and the inner matrix $sum_j S_(l j) ⊗ X_j$ is integral. Repeating the Smith lists adds precisely $a log u+b log v'$ to the bound. Summing and taking the two extrema proves
+#band[$ D(T)<=cal(C)(T). $]
+
+== Products and restrictions
+Both bounds are monotone under integral restrictions. For $D$ pull a middle map back to $X$ and apply endpoint maps to the contracted matrix. For $cal(C)$ absorb all three maps into the displayed factors. Tensoring trials and using additivity of matrix log values on products gives
+$ D(T ⊗ T')>=D(T)+D(T'), quad cal(C)(T ⊗ T')<=cal(C)(T)+cal(C)(T'). $
+The regularized lower and upper bounds therefore exist by the superadditive and subadditive limit lemmas. They bound every possible log value. We will prove that they coincide with the expression on page 356.
+
+#pagebreak()
+#tag[ENDPOINT POTENTIALS   /   359]
+= The upper bound and its entropy dual
+Write $F(T)$ for the infimum on page 356. Fix a trial $U,V,d,e$ there and work in these bases. In $T^(⊗ k)$ split the words at each endpoint into types by their multiplicity vectors. There are at most $(k+1)^(m+n)$ pairs of types. On a pair $I,J$ let $D_I,E_J$ be the respective sums of potentials along a word. All entries have valuation at least $D_I+E_J$.
+
+Factor a nonzero entry of least valuation out of this rectangle. The remaining integral array is covered by two identity matrices, padded back into the full format. Put the scalar on one matrix. The log cost is at most
+$ a log abs(I)+b log abs(J)-s(D_I+E_J)<=k Phi(d,e). $
+Indeed $abs(I)exp(-s D_I/a)$ is a contribution to the $k$th power of the first sum in $Phi$, and likewise for $J$. Sum over the rectangles and undo the bases integrally. This proves
+#band[$ cal(C)(T^(⊗ k))<=k F(T)+(m+n)log(k+1). $]
+
+== What is optimized at fixed bases?
+Every endpoint coordinate occurs. Fix the gauge $min d=0$ by opposite translations. A bound above on $Phi$ bounds $min e$ below. Since every coordinate meets some finite $c_(i h)$, all entries of $d,e$ are bounded above too. A minimum exists. Put
+$ p_i = exp(-s d_i/a) slash sum_l exp(-s d_l/a), quad
+q_h=exp(-s e_h/b) slash sum_l exp(-s e_l/b). $
+At the minimum these are the marginals of a joint law supported on the tight pairs $d_i+e_h=c_(i h)$. Indeed $(p,q)$ belongs to the cone generated by the constraint normals of the tight pairs. Otherwise separation gives a direction nonpositive against those normals and positive against $(p,q)$, decreasing the objective whose gradient is $-s(p,q)$. The coefficients sum to one by the first marginal.
+
+For any law $w$ on the finite pairs, with marginals $p',q'$, the Gibbs inequality bounds $a H(p')+b H(q')-s sum w_(i h)c_(i h)$ above by $Phi(d,e)$. The tight law attains this bound. The support of each pair can be lifted to a middle index of minimum valuation.
+
+#pagebreak()
+#tag[THE INITIAL ARRAY   /   360]
+= Which subspaces can carry the mass?
+Work first with a discrete valuation, or the trivial valuation. There is an optimum even when the integral bases vary. In the reduced format, for every $U,V$ each row contains some entry in some slice of valuation at most the largest finite Smith order of the first flattening. Indeed an integral primitive row stays primitive in Smith coordinates, and the right basis operation preserves the minimum valuation of its image. The column bound follows from the other flattening.
+
+Thus the compact bounds of page 359 are uniform. In a bounded sublevel one may replace all sufficiently large costs by infinity. The remaining entries take only finitely many values. Pass to constant truncated costs and convergent potentials in a minimizing sequence. Any bases from this subsequence realize its limiting optimum.
+
+== The weighted Hall condition
+For a feasible trial form the initial array $A_j$ over the residue field $kappa$. Keep only entries of $U T_j V^"T"$ of valuation exactly $d_i+e_h$. Divide each by the corresponding integer power of a uniformizer and take its residue. For the trivial valuation use the entries themselves on the tight pairs. Regard $A_j$ as a bilinear form and put $cal(M)="span"_(kappa){ A_j^"T" }$. For a subspace $S$ of the first coordinate space let $cal(M) S$ be the span of all images.
+
+For weights $p$, write $p_-(S)$ and $p_+(S)$ for the smallest and largest sums of weights of coordinate functionals restricting to a basis of $S^*$. Greedy elimination in increasing or decreasing weight order realizes the two extremes. Indeed independent greedy selections span each prefix, hence optimize the counts there. Complementary minors, or elimination, give $q_+(Y)+q_-(Y^perp)=1$ for probability weights $q$.
+
+#band[*Criterion.* With $p,q$ from page 359, require
+$ p_-(S)<=q_+(cal(M) S) quad "for every subspace" S. $
+Equivalently $p_-(S)+q_-(R)<=1$ whenever all $A_j$ vanish on $S times R$.]
+
+The equivalence uses $R subset.eq (cal(M) S)^perp$ and monotonicity of the minimum under inclusion. An independent coordinate basis of a larger space restricts to a spanning family on the smaller one. The maximum is monotone as well by extension of independent sets.
+
+#pagebreak()
+#tag[OPTIMALITY   /   361]
+= Why a missing rectangle lowers the cost
+Let $Gamma=v(K^times)$. Group the row coordinates by $d_i$ modulo $Gamma$ and the columns by $-e_h$ modulo $Gamma$, including empty partners. The initial arrays are block diagonal for this pairing. Fix a row subspace $S$ in a single block and a column subspace $R$ in the matching block, with all forms zero on $S times R$. Enlarge $R$ by all columns outside this block.
+
+Choose a reduced echelon basis of $S$ by pivoting in order of decreasing $d_i$, hence increasing $p_i$. Put the basis vectors at their pivot indices $I$ and leave all nonpivot coordinate vectors in place. Do the same on the column side with decreasing $e_h$ and pivots $J$, including the extra columns. Thus $p(I)=p_-(S)$ and $q(J)$ is the minimum weight of the enlarged space.
+
+== Lifting the two operations
+Each row operation mixes a source $i'$ into $i$ with $d_(i')<=d_i$ in the same class. Lift its coefficient to $O$ and multiply by the power of the uniformizer of valuation $d_i-d_(i')$. At trivial valuation all such differences are zero. The resulting matrix is integral with unit determinant up to sign, as is the analogous column operation. Every term reaching $(i,h)$ has valuation at least $d_i+e_h$, and division at equality implements precisely the residue operations.
+
+There is now strict slack everywhere on $I times J$. Increase $d$ on $I$ by $epsilon>0$ and decrease $e$ off $J$ by $epsilon$. No other rectangle needs slack. For small $epsilon$ feasibility persists, and the derivative at zero is
+$ -s p(I)+s(1-q(J)). $
+At a global optimum it is nonnegative. Taking $R$ to annihilate the image within the matching block gives $p_-(S)<=q_+(cal(M) S)$.
+
+== Combining the blocks
+Order the classes alike on both sides. For a general $S$, let $S_i$ be its projection to block $i$ after imposing zero in all earlier blocks. These dimensions sum to $dim S$. Coordinate bases on the $S_i$ concatenate to one on $S$ by triangularity. The corresponding image projections contain $cal(M) S_i$, since the slices respect the blocks. Consequently $p_-(S)<=sum_i p_-(S_i)<=sum_i q_+(cal(M) S_i)<=q_+(cal(M) S)$. This proves necessity.
+
+#pagebreak()
+#tag[TENSOR PRODUCTS   /   362]
+= A weighted Hall inequality under products
+Suppose matrix spaces $cal(M),cal(N)$ satisfy page 360 for probability weights $(p,q)$ and $(r,t)$ respectively. Then the span of their tensor products satisfies it for $(p ⊗ r,q ⊗ t)$.
+
+*Proof.* View a subspace $S$ of the product input as a space of arrays. Put $Y=(I ⊗ cal(N))S$ and $Z=(cal(M) ⊗ I)Y$, taking spans. Order the first input coordinates by increasing $p_i$ and the second output coordinates by decreasing $t_j$. Write $S_i,Y_i$ for successive row projections after imposing zero in earlier rows, and $Y^j,Z^j$ for the analogous column projections. As in the block argument,
+$ cal(N) S_i subset.eq Y_i, quad cal(M) Y^j subset.eq Z^j. $
+We claim
+#band[$ (p ⊗ r)_-(S) &<= sum_i p_i r_-(S_i) <= sum_i p_i t_+(Y_i) \
+ &<= sum_j t_j p_-(Y^j) <= sum_j t_j q_+(Z^j) \
+ &<= (q ⊗ t)_+(Z). $]
+The outer steps concatenate coordinate bases. The second and fourth steps apply the two hypotheses. All that remains is the middle interchange on $Y$.
+
+== Two orders on the same coordinates
+Select independent coordinate functionals on $Y$ greedily, first in row order with columns breaking ties. Once earlier rows have been processed, testing independence in row $i$ is precisely testing the coordinate restrictions on $Y_i$. Thus the selected weight, using $p_i t_j$ on coordinate $(i,j)$, is $sum_i p_i t_+(Y_i)$. Taking columns first gives $sum_j t_j p_-(Y^j)$.
+
+Sort the first list into the second by adjacent swaps of inverted pairs. In such a pair $(i,j),(i',j')$ the first row precedes the second and the second column precedes the first. Hence $p_i<=p_(i')$ and $t_j<=t_(j')$. The weight moves up or stays fixed. Indeed the span after processing both positions is unchanged, and a different choice is possible only when both classes modulo the previous span are nonzero and proportional. Then the newly earlier coordinate is selected. This proves the interchange and the assertion. #h(1fr) □
+
+#pagebreak()
+#tag[SELECTING A RECTANGLE   /   363]
+= A finite bound for each power
+Assume a feasible trial has the weighted Hall property. Take $k$ copies of its initial array. The input and output weights are the product probabilities by page 362. On a type $I$ every input word has the same individual probability $P_I$, and on a type $J$ each output word has probability $Q_J$. Let $B$ be the number of pairs of types. Write $cal(M)_(I J)$ for the powered space, restricted to input $I$ and projected onto output $J$.
+
+#band[*Lemma.* Some pair satisfies for every subspace $S$ of its input
+$ P_I ("codim" S) + Q_J dim(cal(M)_(I J) S)>=1/B. $]
+
+*Proof.* Otherwise choose a violating $S_(I J)$ for every pair. For each $I$ intersect these spaces over $J$ and take the direct sum over $I$. Its minimum input weight is at least $1-sum_(I,J) P_I "codim" S_(I J)$ by the codimension bound on intersections. Its image has maximum output weight at most $sum_(I,J) Q_J dim(cal(M)_(I J) S_(I J))$, by summing the dimensions of the containing spaces on each output type. The two bounds contradict the weighted Hall inequality. #h(1fr) □
+
+== Converting the two weights to dimensions
+For this pair put $P=P_I,Q=Q_J$ and $cal(L)=cal(M)_(I J)$. Choose positive integers $u,v'$ with $u/P$ and $v'/Q$ within a factor of two, for example by rounding large common multiples upward. Put $c=min(u/P,v'/Q)$. Take the tensor product of $cal(L)$ with all linear maps from dimension $u$ to dimension $v'$.
+
+For any subspace $W$ of the enlarged input, let $S$ be the span of its input components along the auxiliary basis. Then $W subset.eq S ⊗ kappa^u$, while its image span is exactly $(cal(L) S) ⊗ kappa^(v')$ by the auxiliary matrix units. Hence
+$ "codim" W + dim "image"(W) >= u "codim" S + v' dim(cal(L) S)>=c/B. $
+Thus attaching two wires converts an inequality about probabilities to an ordinary inequality about dimensions.
+
+#pagebreak()
+#tag[ORDINARY RANK   /   364]
+= From dimensions to an actual contraction
+For the enlarged matrix space of page 363 take an element $M$ of maximum rank $R$. Over an infinite field, or one larger than the two dimensions, every element $N$ sends $ker M$ into $im M$. Indeed, reduce $M$ to an identity block and zeros. Each minor of order $R+1$ of $M+x N$ vanishes identically, by degree. The minor extending the identity block by one row and column has linear coefficient the corresponding entry of the complementary block of $N$. This proves the assertion, including the immediate full rank cases.
+
+Apply the dimension bound to $ker M$. We obtain $2R>=c/B$.
+
+== Finite fields
+Over a finite field extend to a finite field of degree $l$ large enough for this argument. The minimum of $"codim" W+dim "image"(W)$ cannot decrease. Indeed the objective on subspaces is submodular, since image spans commute with sums and the image of an intersection lies in the intersection of the images. Minimizers are closed under sums. The largest minimizer over the extension is unique and therefore fixed by Frobenius. Its reduced echelon basis has entries in the ground field by uniqueness. This subspace and the dimension of its image descend.
+
+Expand the coefficients of $M$ over the extension in the regular representation. Over the ground field the new matrix has rank $l R$ and lies in $cal(L)$ tensored with all maps from dimension $l u$ to $l v'$. The factor $l$ cancels in the log cost, because $a+b=1$. For a large enough ground field use $l=1$.
+
+== The price of choosing just one pair
+We have obtained a middle contraction of the powered initial array on the selected types, with the two indicated auxiliary dimensions. Its log rank after paying for the wires is at least
+#band[$ log(l R)-a log(l u)-b log(l v') >= -a log P - b log Q - log(4 B). $]
+Indeed $u<=2 c P$ and $v'<=2 c Q$. The same estimate holds for rectangular slices, over every field and without any assumption on characteristic.
+
+#pagebreak()
+#tag[LIFTING THE CONTRACTION   /   365]
+= Why the valuation cost cancels
+Return to the original tensor in the chosen bases. On the types $I,J$ from page 363 each entry of its $k$th power has valuation at least $D_I+E_J$ in the notation of page 359. An entry of the powered initial array is nonzero there, so the sum lies in the value group. Divide by the corresponding uniformizer power, or by one for the trivial valuation. The reduction is exactly the powered initial array on these types. Indeed every entry before contraction is a product and equality requires tightness in each position.
+
+Lift the auxiliary matrices of page 364 entrywise to $O$, transposing them for the convention of page 357. Contract with them and keep the same type pair. After division, the matrix is integral with a unit minor of size $l R$. At least $l R$ Smith orders of the restricted contraction therefore equal $D_I+E_J$ before division. Endpoint projection cannot increase its matrix log value. Consequently
+$ D(T^(⊗ k))>= -a log P_I-b log Q_J-s(D_I+E_J)-log(4 B). $
+The product probabilities of page 359 give the identity
+$ -a log P_I-b log Q_J = k Phi(d,e)+s(D_I+E_J). $
+Thus every trial satisfying the weighted Hall condition is optimal by page 359 and $D<=cal(C)$, on letting $k$ tend to infinity. Conversely every optimum satisfies that condition by page 361.
+
+#band[*Quantitative comparison.* Put $B_k=binom(k+m-1,m-1)binom(k+n-1,n-1)$. For every $k>=1$,
+$ k F(T)-log(4 B_k) &<= D(T^(⊗ k)) <= cal(C)(T^(⊗ k)) \
+ &<= k F(T)+log B_k . $]
+The last inequality keeps the exact number of pairs in the type argument. Thus two operations on ordinary matrices determine the same log value per copy, with error at most $log(4 B_k)/k$.
+
+This proves the comparison in the discrete and trivial cases. The remaining issue for a dense value group is that the optimum may have been approached in many different bases. The next two pages need only one limit of leading coefficients and do not require compactness of the valuation ring.
+
+#pagebreak()
+#tag[DENSE VALUE GROUPS   /   366]
+= Leading coefficients along a sequence
+A nonzero subgroup of $RR$ is discrete or dense. In the dense case use the uniform bounds of page 360 to take minimizing bases $U_r,V_r$ and feasible potentials converging to $d,e$. Thus $Phi(d,e)=F(T)$, without asserting that the limiting potentials are feasible in a single basis. Choose diagonal $X_r,Y_r$ with nonzero entries of valuations tending coordinatewise to $d,e$. Form
+$ Z_(r j)=X_r^(-1) U_r T_j V_r^"T" Y_r^(-1). $
+Each entry has nonnegative lower limiting valuation.
+
+== A field for the limiting calculation
+By countable diagonal extraction suppose the valuations of every integer polynomial in these entries converge in $[0,+infinity]$ in the limit, allowing slightly negative terms along the sequence. Polynomials with strictly positive limit form a prime ideal by the valuation rules. Take the fraction field $L$ of the quotient. Denote the images of the entries by $A_j$.
+
+A rational expression over the integers with nonzero denominator in $L$ can be evaluated for all large $r$. Its valuation tends to zero for nonzero image and to a strictly positive limit, possibly infinite, for zero image. We can represent an identically zero coefficient by the zero sequence. This applies to every finite list of calculations over $L$ by clearing denominators.
+
+== A useful bound for a single factorization
+If $T_j=P S_j Q^"T"$ with $P,Q$ invertible and $S_j$ integral, then $F(T)<=L_a(P)+L_b(Q)$. Reduce the outer matrices by Smith operations, absorbing inner integral changes into $S_j$. The two lists of diagonal valuations are feasible in the resulting endpoint bases.
+
+#band[If a sequence of such factorizations has inner entries of nonnegative lower limiting valuation, the same upper bound holds with the lower limit of the costs. Multiply the inner matrices by a common scalar of valuation tending to zero to make them integral, and cancel this scalar on one outer factor.]
+In the last assertion one can use the largest shortfall among the finitely many entries, or zero if there is none. This is itself a value in the group.
+
+#pagebreak()
+#tag[DENSE VALUE GROUPS   /   367]
+= Perturbation and lifting at the limit
+The array $A_j$ on page 366 satisfies the weighted Hall condition over $L$ for the limiting Gibbs weights. To see this, take an annihilating pair of subspaces. Use the echelon operations of page 361, now for all rows and columns together. Lift their matrices to $G_r,H_r$ by rational expressions, preserving zeros. Their determinants have limiting valuation zero. In $G_r Z_(r j) H_r^"T"$ all lower limiting valuations are nonnegative and those on the pivot rectangle are strictly positive.
+
+Let $Delta,Theta$ be the shifts of page 361, positive $epsilon$ on pivot rows and negative $epsilon$ off pivot columns respectively, with zeros elsewhere. For small fixed $epsilon>0$ take diagonal $D_r,E_r$ with valuations tending to the shifts. Divide the transformed array on the two sides by these diagonals. The inner entries still have nonnegative lower limiting valuations. The first outer factor for $T$ is
+$ U_r^(-1) X_r G_r^(-1) D_r
+ =U_r^(-1) (X_r G_r^(-1) X_r^(-1)) X_r D_r . $
+The parenthesized matrix and its inverse have entries of nonnegative lower limiting valuation. Indeed the echelon operations and their inverses mix only from lower or equal $d$ to higher $d$, and their coefficients have nonnegative lower limiting valuations. Hence the Smith valuations converge to the sorted list $d+Delta$ by Cauchy–Binet in both directions. The other list tends to sorted $e+Theta$. Page 366 gives $F(T)<=Phi(d+Delta,e+Theta)$. Differentiating as on page 361 proves the claim.
+
+== Lift after fixing the power
+Apply pages 362–364 over $L$ for fixed $k$. Lift the resulting auxiliary matrices to sequences, making them integral by a common scalar of valuation tending to zero. The selected minor of the contracted normalized arrays has valuation tending to zero, and every entry has nonnegative lower limiting valuation. Thus the first $l R$ Smith orders tend to zero by the minor formula.
+
+Within each selected type the product of the corresponding diagonal entries of $X_r$ or $Y_r$ is constant across words. Undoing normalization adds a valuation tending to $D_I+E_J$. Since $D(T^(⊗ k))$ bounds every lifted trial, taking the limit in $r$ proves the same lower bound as on page 365. This proves the quantitative comparison for every real valuation.
+
+#pagebreak()
+#tag[THE THREE RULES   /   368]
+= Existence as well as uniqueness
+By pages 357–367 the common limit of $D(T^(⊗ k))/k$ and $cal(C)(T^(⊗ k))/k$ is $F(T)$. This forces uniqueness. It also gives monotonicity under integral restrictions, and the two product inequalities on page 358 in the limit give exact additivity. We check all direct sums to prove existence.
+
+== Matrices and unused sites
+On a matrix at $0,1$ the lower bound takes the matrix itself. In Smith coordinates choose $d_i=a alpha_i,e_i=b alpha_i$ for the upper bound. Both give $L_1$. On a matrix at $0,a$ the upper trial is $d_i=alpha_i,e_1=0$, giving $L_a$. For the lower bound take powers of the Smith diagonal. Keep one type $I$ of its labels, with total order $D_I$. Attach a wire of size $abs(I)$ at $a,1$ and contract at $a$ by matching the labels. This produces a matrix at $0,1$ with $abs(I)$ orders $D_I$. Thus
+$ k F(T)>=a log abs(I)-s D_I. $
+Choose the largest term $abs(I) exp(-s D_I/a)$ in the expansion of the $k$th power of the Smith sum. Only polynomially many types occur. This proves equality. Reflection handles $a,1$. A single leg has the value of an entry of least valuation by integral equivalence. These formulas give the rules for scalars and for every subset of one or two sites.
+
+== All three sites
+The common diagonal on $l$ labels has value $log l$, by contracting the middle with ones and using zero potentials for the upper bound. For $T ⊕ T'$ discard any zero summand by integral equivalence. In the $k$th power, project onto all words using the first tensor exactly $j$ times. After separate permutations within each block this is the product of a common diagonal of size $binom(k,j)$ and the corresponding powers. Hence
+$ k F(T ⊕ T')>= log binom(k,j)+j F(T)+(k-j)F(T'). $
+Maximize, losing at most $log(k+1)$ against the log of the sum of the exponentials. For the reverse inequality translate each summand’s trial potentials oppositely until both exponential sums in $Phi$ equal $exp Phi$. Concatenate the bases and potentials. Off the diagonal blocks there are only zeros. Taking infima gives equality with $log(exp F(T)+exp F(T'))$. Induction completes the proof. #h(1fr) □
+
+#pagebreak()
+#tag[THE INTRINSIC OPTIMIZATION   /   369]
+= One factorization after scalar extension <one-factor>
+Let $K'$ be any valued field extension preserving $v$ on $K$. Every contraction and cover over $K$ remains a valid one over $K'$, with the same Smith valuations. Thus the lower bound can only increase and the upper bound can only decrease. Apply this observation to all powers and use page 365.
+
+#band[*Base change.* The three-site value is unchanged by every such extension. If the new value group is dense, then
+$ Pi(T)=inf_(P,Q) (L_a(P)+L_b(Q)), $
+where $P,Q$ are invertible over $K'$ in the reduced format and $P^(-1) T_j Q^(-"T")$ is integral for every $j$.]
+
+*Proof.* A single factorization gives an upper bound by page 366. Conversely approximate any feasible potentials from below by elements of the dense group. Use diagonal elements of these valuations after applying the endpoint bases. Undo the bases on the outside. The resulting single factorization has cost arbitrarily close to the trial value. #h(1fr) □
+
+One may always work over a field with value group $RR$. Take the fraction field of the group algebra with formal monomials $z^r$ for real $r$, giving a nonzero finite sum $sum c_r z^r$ valuation $min_r (v(c_r)+r)$. The least exponent among the minimizing terms adds under products, which proves multiplicativity. In the discrete and trivial cases a minimizing trial over the original field therefore gives a single exact factorization after extension.
+
+== What depends on the middle site?
+Let $cal(L)$ be the integral span of the slices. The constraint above is exactly
+$ cal(L) subset.eq P "Mat"_(m times n)(O') Q^"T". $
+Thus the problem is to enclose one matrix module in the tensor product of two lattices with minimum total log cost. Even when the slices are linearly dependent, replacing the middle by any integral generating list leaves the constraint unchanged.
+
+This statement concerns the tensor obtained by extending its coefficients. Replacing either lattice in a multiplication map by a new normalization is a different operation and requires a separate comparison.
+
+#pagebreak()
+#tag[RETURN TO EVALUATION   /   370]
+= Why ordinary minors appear
+Suppose $T=C(V)$ as on page 2. Write $v_h$ for column $h$ of $V$, using nonzero columns, and let $f_h$ be the coordinate vectors of the last leg. The slices are exactly $v_h f_h^"T"$. Delete redundant rows by integral reduction as before.
+
+#band[*Elimination of the last basis.* For every left basis $U$ it suffices to use the coordinate basis on the right. For prescribed last potentials $e$, the optimized first cost is the matrix value $M(V;s e)$ on page 6.]
+
+*Proof.* For any integral invertible last operation $W$, some permutation $pi$ has every $W_(pi(h),h)$ a unit, by the determinant. Every feasible trial therefore satisfies
+$ d_i+e_(pi(h))<= v((U V)_(i h)). $
+It remains feasible in the original last basis after permuting the potentials, with unchanged costs. The separate middle labels are essential here.
+
+Give the entries of column $h$ their adjusted valuations $v(x)-e_h$. Apply the same adjustment to minors by subtracting the sum of their column potentials. The least adjusted minor orders at each size are invariant under integral invertible row operations by Cauchy–Binet. They are at least the corresponding partial sums of sorted $d$ by expansion.
+
+At each step choose a least adjusted entry in the remaining rectangle. Use integral row operations to clear its column below it and continue on the remaining rows and columns. This is possible because the adjustment is constant down each column. The successive adjusted pivot orders increase weakly and are feasible row potentials, since the earlier columns vanish below their pivots. Each prefix gives a triangular minor, so the bounds by partial sums are attained simultaneously. These pivot orders are the differences on page 6 divided by $s$. Page 358 shows that their exponential sum is minimal. #h(1fr) □
+
+Use the gauge in which $sum_h exp(-s e_h/b)=1$ and put $p_h=exp(-s e_h/b)$. The general theorem now reads
+$ Pi(C(V))=inf_(p>0, sum p_h=1) M(V;-b log p). $
+This is the formula of page 6. The evaluation action turns the two lattice choices into column prices and a single Smith reduction. For full rank the triangular inverse on page 7 then recovers every projected colength. This derivation uses neither transitivity nor a prior choice of a functional on any larger set of points.
+
+#pagebreak()
+#tag[MATRIX SPACES   /   371]
+= An example with only singular slices
+Use the trivial valuation, $m=n=3$ and $a=b=1/2$. Consider two three-dimensional spaces of matrices. Their full row and column spans both have dimension three. The largest ordinary matrix rank in either space is two.
+
+#table(columns: (60%,40%), stroke: none, inset: 6pt,
+  fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [*Middle slice space*], [*Exponential value*],
+ [Alternating $3 times 3$ matrices], [$3$],
+ [Span of $E_(12),E_(21),E_(13)+E_(31)$], [$2 sqrt(2)$])
+
+For alternating matrices, the image span of any nonzero vector is its annihilating hyperplane. Two independent vectors give distinct hyperplanes, together spanning the target. Thus the weighted Hall test with uniform probabilities holds and zero potentials are optimal. This also works in characteristic two, with alternating meaning zero quadratic form.
+
+In the second space the input plane spanned by the last two coordinates goes into the first output line under the transposed slices. Thus every matrix is singular. Uniform probabilities fail the test. Set $d=e=(-c,c,c)$ with $c=log(2)/(4s)$. All supported pairs are tight and $p=q=(1/2,1/4,1/4)$. A nonzero subspace of that plane has input weight at most $1/2$ and its image has weight $1/2$. A line off the plane has image dimension at least two. A plane off it has full image, since it also contains a nonzero vector in the first plane. This verifies the test. Substitution gives the second value.
+
+== Relation to existing theory
+Under the trivial valuation page 359 gives Strassen’s upper support functional after exponentiation. For complex tensors see Sakabe, Doğan and Walter, #link("https://arxiv.org/abs/2601.21553v2")[*Strassen’s support functionals coincide with the quantum functionals*]. The independent-pair inequalities on page 360 are the specified-marginal inequalities in #link("https://arxiv.org/pdf/1801.01412#page=7")[Franks, Definition 11] over $CC$, up to dual conventions. Indeed in decreasing order of $p$,
+$ p_-(S)=sum_i (p_i-p_(i+1)) dim(S ∩ F_i), $
+where $F_i$ is the first $i$ coordinates and $p_(m+1)=0$. This follows by greedy elimination from the other end. For the uniform dimension obstruction see #link("https://www.mat.univie.ac.at/~slc/s/s52reut.pdf#page=4")[Fortin and Reutenauer]. Pages 356–369 give a direct proof with valuation costs and arbitrary residue characteristic.
+
+#pagebreak()
+#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   372]
 = Topics and dependencies <routes>
-Begin with the integral action, then choose an observation. Direct determinant calculations use no placement assumption. The first column links to the start of each topic.
+Begin with the three-site theorem and the evaluation formula in the last two entries.
 
 #set text(size:10.9pt)
-#table(columns: (13%, 29%, 58%), stroke: none, inset: 1.7pt,
+#table(columns: (13%, 29%, 58%), stroke: none, inset: 1.5pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2–9]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
  [#link(<scale>)[10–17]], [Scale variation], [Second variation and statistical examples.],
@@ -6579,7 +6870,9 @@ Begin with the integral action, then choose an observation. Direct determinant c
  [#link(<coincidence>)[323–334]], [Coincidences], [Diagonal, common frame and a sharp arity gap.],
  [#link(<arity-gap>)[335–345]], [Number of copies], [Moment theorem and unbounded arity separation.],
  [#link(<local-linear>)[346–350]], [Linear combinations], [Distinct sheets, trace duality and a tied critical value.],
- [#link(<stable-refinement>)[351–355]], [Refinement], [Coarsest pricing partition and an anonymous simulation.])
+ [#link(<stable-refinement>)[351–355]], [Refinement], [Coarsest pricing partition and an anonymous simulation.],
+ [#link(<three-sites>)[356–368]], [Three sites], [Uniqueness, tensor products and the weighted Hall test.],
+ [#link(<one-factor>)[369–371]], [Factorization], [Base change, evaluation and operator scaling.])
 
 #band[*The main comparison.* Read pages 2–10, then pages 287–294. For the trace degree see page 304. For powers read pages 323–326, then pages 335–345. For the trace dual see pages 348–355.]
 

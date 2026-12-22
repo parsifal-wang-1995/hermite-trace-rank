@@ -1,6 +1,14 @@
 # Evaluation actions on finite fibers
 
-**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=356) · [Exact examples](check_orders.py)
+**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=372) · [Exact examples](check_orders.py)
+
+**Start with the [three-site theorem](evaluation.pdf#page=356).** Put the legs of an arbitrary tensor $T$ at $0,a,1$ with $0<a<1$ and write $b=1-a$. Over any field with a real nonarchimedean valuation $v$, the local ATG rules determine exactly one log value at scale $s>0$. In the endpoint bases $U,V$ varying over integral invertible matrices, choose real potentials with $d_i+e_h\le v((U T_j V^{\mathsf T})_{ih})$ for every middle slice $T_j$. The value is
+
+$$
+\Pi(T)=\inf_{U,V,d,e}\left(a\log\sum_i\exp(-s d_i/a)+b\log\sum_h\exp(-s e_h/b)\right).
+$$
+
+[Two ordinary matrix optimizations](evaluation.pdf#page=357) sandwich this value on every power with [explicit logarithmic loss](evaluation.pdf#page=365). The proof uses a [weighted Hall condition](evaluation.pdf#page=360) and its [tensor product property](evaluation.pdf#page=362). For discrete and trivial valuations the condition on the initial array is necessary and sufficient for a feasible trial to minimize the expression. The [dense case](evaluation.pdf#page=366) uses leading coefficients along a sequence. [Scalar extension](evaluation.pdf#page=369) leaves the value unchanged, so one can equivalently optimize over two lattices after making all real valuations available.
 
 The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. The [comparison for blocks](#18-which-observations-distinguish-an-action-from-a-matrix) allows a separate valuation shift on each block of columns. It identifies the exact obstruction to obtaining the action reading by minimizing over block prices.
 
@@ -15,6 +23,8 @@ For a first application follow the [numerical coefficient](evaluation.pdf#page=1
 
 | Result | What is observed | What it determines |
 | --- | --- | --- |
+| [Three sites, pp. 356–368](evaluation.pdf#page=356) | All tensors on the given three sites | Existence and uniqueness from the local rules with error bounds for each power |
+| [Factorization, pp. 369–371](evaluation.pdf#page=369) | The integral module of middle slices | One factorization after base change and the reduction to minors for evaluation |
 | [A, p. 3](evaluation.pdf#page=3) | Integral restriction between equal-rank actions | Inclusion of split orders up to a permutation |
 | [B, p. 7](evaluation.pdf#page=7) | Scalar readings on every labelled subset through a size cutoff | The projected colengths and Smith lists through that cutoff |
 | [Blocks, pp. 287–302](evaluation.pdf#page=287) | All shifted block Smith lists compared with repeated actions | A [rank criterion](evaluation.pdf#page=288), [inverse at one placement](evaluation.pdf#page=297) and [classification of sufficient partitions](evaluation.pdf#page=299) |
@@ -139,7 +149,7 @@ G_j=\max_{A\subseteq S,\ |A|=j}w(A)\prod_{i\in S\setminus A} b_i.
 \qquad Z(S)^2=\inf_b\sum_{j=1}^m G_j/G_{j-1}.
 $$
 
-The second identity is the substantive placement step. Its proof groups tensor powers by multiplicities, applies the transitive action estimate on each group, and optimizes the column weights. See [the transitive estimate, pp. 4–6](../invariants/three-sites.pdf#page=4) and [the reduction, pp. 3–5](../invariants/hierarchy.pdf#page=3).
+The second identity is the specialization of the [lattice optimization](evaluation.pdf#page=370). A second proof uses the rules directly. It groups tensor powers by multiplicities, applies the transitive action estimate on each group, and optimizes the column weights. See [the transitive estimate, pp. 4–6](../invariants/three-sites.pdf#page=4) and [the reduction, pp. 3–5](../invariants/hierarchy.pdf#page=3).
 
 **Inverse.** Suppose all proper subset weights are known. Write $U$ for the first $m-1$ terms and $D=G_{m-1}$. The last term is $w(S)/D$. Hence
 
