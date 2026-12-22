@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We identify the largest local value in arithmetic tensor geometry on a tree with a lattice minimum, geodesic interpolation of matrix metrics and a dual formula in terms of partition rank. Interpolation respects tensor products precisely for noncrossing cuts. Over a nontrivially valued field, ideal products in split orders determine every local functional. Joint marginal spectra of a Haar-random complex tensor give the Monge–Ampère measure. A Gauss evaluation tests their feasibility in every residue characteristic. Labelled evaluation on one split order can miss an unbounded gap in regular multiplication values. We prove that evaluation on tensor powers recovers the largest value and exhibit a discriminant visible on a tripod but invisible in the plane.
+  *Abstract.* We identify the largest local value in arithmetic tensor geometry on a tree with a lattice minimum, geodesic interpolation of matrix metrics and a dual formula in terms of partition rank. Interpolation respects tensor products precisely for noncrossing cuts. Over a nontrivially valued field, ideal products in split orders determine every local functional. Joint marginal spectra of a Haar-random complex tensor give the Monge–Ampère measure. A Gauss evaluation tests their feasibility in every residue characteristic. Labelled evaluation on one split order can miss an unbounded gap in regular multiplication values. One finite tensor power suffices to recover the largest regular value. We also exhibit a discriminant visible on a tripod but invisible in the plane.
 ]
 
 = Introduction <intro>
@@ -101,7 +101,7 @@ With one cut all three lines give $log R_e (T)$. To use an arbitrary total lengt
 
 A split order $B$ of rank $n$ is a full lattice of functions on $n$ points, closed under multiplication and containing the unit. Over a nontrivially valued field #result("6.15") recovers every tripod value from actions $B times I arrow.r I$ on ideals. To test equality with the largest functional, regular multiplication on $B$ itself suffices. Allow the rank and order to vary.
 
-The normalization evaluates functions separately at each point. Two orders can agree on all labelled subsets and still have arbitrarily different regular multiplication log values (#result("9.13")). Taking the same data on *tensor powers* restores the largest regular value at every scale. Over $QQ_p$ it restores the entire labelled order (#result("9.14")).
+The normalization evaluates functions separately at each point. Two orders can agree on all labelled subsets and still have arbitrarily different regular multiplication log values (#result("9.13")). For fixed rank, the labelled data on *one finite tensor power* recover the largest tripod value at every scale. Over $QQ_p$ all powers recover the entire labelled order (#result("9.14")).
 
 Now take a commutative order over a discrete valuation ring. Give the two module sites distance $w=a+c$, with $a,c>0$. Let the algebra input initially act at the point between them at distances $a,c$. Move this input a distance $b$ along a third arm. Write $Pi_(a,b,c;s)$ for the largest tree value at valuation scale $s>0$. For $T:B times B arrow.r B$ we prove
 $ Pi_(a,0,c;s)(T)=w log n, $
@@ -1948,7 +1948,7 @@ By #result("9.4") the valuation vector sets also agree. For each fixed pair the 
 
 == What the tensor powers restore
 
-Let $B subset O^E$ be a split order over any valued field of Section 2. Fix the labels in $E$. Write $M$ for its evaluation matrix, with rows indexed by $E$ and columns by a lattice basis, and $g=M^(-1)$. For $r>=1$ let $B_r=B^(⊗ r)$ and $d_r (S)$ be the least order of a maximal minor of the rows $S subset.eq E^r$ of $M^(⊗ r)$. Use order zero on the empty set.
+Let $B subset O^E$ be a split order over any valued field of Section 2. Fix the $n$ labels in $E$. Write $M$ for its evaluation matrix, with rows indexed by $E$ and columns by a lattice basis, and $g=M^(-1)$. For $r>=1$ let $B_r=B^(⊗ r)$ and $d_r (S)$ be the least order of a maximal minor of the rows $S subset.eq E^r$ of $M^(⊗ r)$. Use order zero on the empty set.
 
 #theorem("9.14", [Recovery from the powers])[
 The following three sets of data determine one another.
@@ -1958,14 +1958,14 @@ The following three sets of data determine one another.
 
 Two orders in $O^E$ have identical data exactly when two isometric embeddings of $K$ into a common valued field make their extended labelled orders coincide. The embeddings may differ on $K$.
 
-Thus evaluation on all powers at one fixed tripod and scale determines the largest regular multiplication values at *all* placements on trees and all scales. For a discrete valuation, finitely many powers suffice for each fixed tensor and tree, simultaneously in the lengths and scale. Over $QQ_p$ the tables determine the labelled lattice $B$ itself.
+Thus evaluation on all powers at one fixed tripod and scale determines the largest regular multiplication values at *all* placements on trees and all scales. For fixed rank and tree shape a *single finite power table* suffices for regular multiplication, uniformly in the field, order, lengths and scale. Over $QQ_p$ the tables determine the labelled lattice $B$ itself.
 ]
 
 Here the evaluation tables refer to subsets on the normalization as in #result("E"). By that theorem and #result("9.4") the first data can equally be given by the valuation vector sets of all powers. The theorem uses only the original order and its powers. In particular it does not require adjoining a prescribed vector as in #result("6.5").
 
-*Increasing a contact.* For any full lattice $L$ of functions on a finite set write $d_L (P)$ for its projected determinant order on $P$ and $d(L)$ for the order on the entire set. If all pairs of labels in $E$ have projected order zero then $B=O^E$. Indeed for any label one can separate it from each other label by a function taking values one and zero on that pair, then multiply these functions. Otherwise some pair has positive order $b$, and the projection on this pair is
+*Increasing a contact.* For any full lattice $L$ of functions on a finite set write $d_L (P)$ for its projected determinant order on $P$ and $d(L)$ for the order on the entire set. If all pairs of labels in $E$ have projected order zero then $B=O^E$. Indeed for any label one can separate it from each other label by a function taking values one and zero on that pair, then multiply these functions. Otherwise let $b>0$ be the largest pair order. The projection on a maximizing pair is
 $ D_1=O(1,1)+O(0,z), quad v(z)=b. $
-This follows by subtracting constants. Write $D_a$ for the analogous lattice with $z^a$, $a>=1$ integral.
+This follows by subtracting constants. Write $D_a$ for the analogous lattice with $z^a$, $a>=1$ integral. We have $z^(n-1) O^E subset.eq B$. For each $i$, multiply $n-1$ functions taking value $z$ at $i$ and zero at one of the other labels in turn. The pair projections supply these functions.
 
 We can read the tables of $B_r$ tensored with arbitrary copies of $D_1$ by restricting labels in the extra factors to the chosen pair. In fact we can use arbitrary $D_a$ in their place. For a subset $S$ of the labels of $L ⊗ D_a$, let $P$ denote the labels where the zero bit is selected. Pull $S$ back to $S'$ by sending a bit string of length $a$ to one exactly when all its bits are one. Then
 $ d_(L ⊗ D_1^(⊗ a))(S') = d_(L ⊗ D_a)(S)+(2^a-2)d_L (P)+a(2^(a-1)-1)b abs(P). $ <increase-contact>
@@ -1973,19 +1973,27 @@ Indeed at the bit string indexed by $U subset.eq [a]$ the values have the form
 $ sum_(J subset.eq U) z^(abs(J)) X_J, quad X_J in L " independently". $
 At each label in $P$ we observe all proper subsets. By inclusion and exclusion we obtain the individual terms for proper $J$. Replace the empty term by the sum of those terms. This also amounts to replacing $X_emptyset$ on the source by itself plus a combination of the other variables, preserving independence. The new sum and the value on the all-one string give the $D_a$ part. The nonempty proper terms on $P$ contribute the two remaining summands. This proves the #link(<increase-contact>)[identity], which can be applied successively.
 
-*Testing membership.* Put $L=B_r$ and $N=abs(E)^r$. For an integer vector $y$ on these labels, read in $K$, and an integer $c>=0$, we claim that the tables give
-$ d(L+z^c "diag"(y)L). $ <membership-cost>
-Start with a variable $Y$. Introduce variables $Z_1,dots,Z_l$ in order, with each equation setting $Z_j$ plus a sum of distinct earlier variables equal to zero. Arrange that for every $i$ some variable $V_i$ among these and $Y$ represents $y_i Y$. This is possible by negation, copying by two negations, and addition. An empty sum gives zero.
+*Testing sums of lattices.* Put $L=B_r$, $N=n^r$, $a=r(n-1)$. For any finite list of integer vectors $y_1,dots,y_j$ on these $N$ labels, read in $K$, we can recover
+$ d(L+sum_(u=1)^j "diag"(y_u)L). $ <membership-cost>
+Start with variables $Y_1,dots,Y_j$. Introduce $Z_1,dots,Z_l$ in order, with each equation setting $Z_v$ plus a sum of distinct earlier variables equal to zero. Arrange that for each label $i$ a sum of distinct variables represents $sum_u y_(u i)Y_u$. This is possible by negation, copying by two negations and addition.
 
-Take one more variable $X$ and choose $a>=1$ with $a b>=d(L)$. Tensor $L$ with $D_a$ for $X$ and with $D_(a+c)$ for each of the other $l+1$ variables. At every label $i$ select the zero string, the indicator strings of the variables on the left of each equation, and the string selecting $X,V_i$. The strings are distinct since each equation introduces a variable and only the last string uses $X$.
+Take one more variable $X$. Tensor $L$ with $D_a$ for each of the $1+j+l$ variables. At every label $i$ select the zero string, the indicator strings of the variables on the left of each equation, and the string selecting $X$ and the sum for $i$. The strings are distinct since each equation introduces a variable and only the last string uses $X$.
 
-Subtract the zero-string values. Divide each equation row by $z^(a+c)$ and the final row by $z^a$. In the subset expansion, identify each singleton variable with its vector in $L$. The degree-one terms give the $l$ left sides on independent vectors in $L$, followed at label $i$ by $X_i+z^c (V_i)_i$. The equation values range independently over $L^l$. Eliminating them by triangular integral operations on the source and target gives the image
-$ L^l ⊕ (L+z^c "diag"(y)L). $
-This contains $z^a O^(N(l+1))$ by the adjugate formula. The higher terms land in that sublattice since the equation rows omit $X$. All their source variables are independent of the degree-one variables, so the image is unchanged. Restoring the constant and the row divisions, the selected determinant order is
-$ (l+1)d(L)+N b (l(a+c)+a) + d(L+z^c "diag"(y)L). $
-This proves the #link(<membership-cost>)[claim].
+Subtract the zero-string values and divide the other rows by $z^a$. In the subset expansion the singleton variables are independent vectors in $L$. The linear terms give the $l$ equation values followed by $X$ plus the selected sums. Eliminate the equation values by triangular integral operations on the source and target. The linear image becomes
+$ L^l ⊕ (L+sum_u "diag"(y_u)L). $
+This contains $z^a O^(N(l+1))$ by the choice of $a$. The higher terms land in this sublattice and have independent source variables, so the image is unchanged. The observed determinant order is therefore the #link(<membership-cost>)[desired number] plus $(l+1)(d(L)+a b N)$, restoring the constant and the row divisions.
 
-The last term equals $d(L)$ exactly when $z^c y in L$, since $L$ is an order containing the unit. Thus we can test $c b+h_r (y)>=0$. For a nonzero prime-field vector first clear denominators and remove any common prime factors of positive order so that $y$ is integral with a unit entry. Then $-r d(B)<=h_r (y)<=0$ by the adjugate formula and integrality of $M$. Applying the test to $y^(⊗ j)$ replaces $h_r (y)$ by $j h_r (y)$. The thresholds $-c b\/j$ recover the number. For an integer-normalized discrete valuation we can simply take $j=b$ and finitely many $c$. Over $QQ_p$ membership of rational vectors determines the lattice by density.
+*Recovering an entry order with finitely many tests.* For nonzero $y$ over the prime field, clear denominators and remove the common divisor to assume it comes from a primitive integer vector. Thus $nu(y)=0$. In a common Smith basis for $L$ and
+$ L'=L+"diag"(y)L $
+let $alpha_1<=dots<=alpha_N<=0$ be the exponents for $L'$ relative to $L$. Then $alpha_1=h_r (y)$. Indeed $h_r (y)<=0$ by integrality of $M$, and a scalar multiple of $L'$ by an integral scalar is contained in $L$ exactly when the same multiple of $y$ belongs to $L$, since $L$ is a unital order.
+
+For $1<=j<=N$ sum the $j$ lattices obtained by replacing just one factor in $L^(⊗ j)$ by $L'$. The #link(<membership-cost>)[preceding construction] gives the determinant order of the sum by using the $j$ vectors $y_(i_1),dots,y_(i_j)$ on tuples $(i_1,dots,i_j)$. Relative to $L^(⊗ j)$ the exponent at a basis word is the minimum of the corresponding $j$ exponents. Thus the order of the sum less $d(L^(⊗ j))$ is
+$ e_j=sum_(i=1)^N ((N-i+1)^j-(N-i)^j) alpha_i. $
+Write $binom(x,N)=sum_(j=1)^N c_j x^j$. Since this polynomial vanishes at $0,dots,N-1$ and takes value one at $N$, we obtain the exact formula $h_r (y)=sum_(j=1)^N c_j e_j$.
+
+If the integer coordinates use at most $b_0$ binary digits in absolute value, with $b_0>=1$, at most $3b_0-1$ variables per $Y_u$, including itself, suffice. Start with both signs. To double, make a copy by negating the negative, add the two positive copies with negative sign and negate once more. Select the required signed powers of two in the final row. By the #link(<increase-contact>)[contact formula] we need at most
+$ r N (n+(n-1)(3b_0-1)N) $ <power-count>
+copies of $B$, using $r j$ for the main lattice and $r j(n-1)$ for each binary factor. Any shorter power table is obtained by fixing the extra labels, since evaluation at each label maps $B$ onto $O$. Over $QQ_p$ even $h_1$ on rational vectors determines the lattice by density.
 
 *The reverse direction.* For $A=M^(⊗ r)$ complementary minors give
 $ d_r (S)=v(det A)+nu(limits(⋀)_(i in E^r without S) A^(-1) e_i). $
@@ -1997,11 +2005,15 @@ Write the array to be measured as $X=(limits(⨂)_i R_i (g))X_0$ with the indica
 $ P((limits(⨂)_i A_i)X)=P((limits(⨂)_i A_i R_i (g))X_0), $ <regular-polynomial>
 since at order-zero Gauss variables each $A_i$ is integral invertible. This is substitution in a fixed prime-field polynomial. On the space $V$ of linear polynomials the substitution acts by the direct sum of copies of $R_i (g)$, one per row. On degree $d$ it acts by the corresponding symmetric power.
 
-In characteristic zero take the $j$th power of the polynomial and polarize in degree $D=j d$. This equivariant map into the tensor power replaces a coefficient indexed by counts $alpha$ by the coefficient divided by $binom(D,alpha)$ on each word of those counts. The resulting entry order is known. It differs from $j$ times the desired order by at most $O(log(D+1))$, since the multinomial valuations vanish or are bounded by the number of base-$p$ carries times $v(p)$ in a fixed number of variables. Divide by $j$ and pass to the limit. In the discrete case an error strictly below one unit after division suffices by rounding up. A zero polynomial is detected directly.
+*Integral polarization.* Here is one way to recover the coefficient order in every characteristic. For a finite free space $V$ of dimension $m$ consider the natural map from $"Sym"^D V$ into $V^(⊗ D)$ obtained by summing over the permutations of $D$ slots and dividing over $ZZ$ by
+$ c_D=gcd_(abs(alpha)=D) product_i alpha_i!, $
+where $alpha$ runs over $m$ nonnegative counts of sum $D$. On a monomial of counts $alpha$ each word of these counts has coefficient $(product_i alpha_i!)\/c_D$, an integer. Thus the divided map is defined and equivariant integrally by polynomial identity, including when the original sum would vanish in the field.
 
-In characteristic $p>0$ take a power $Q$ of $p$ greater than $d$. Write $b_0=dim V$ and $D=b_0 (Q-1)$. Truncate the symmetric algebra by the $Q$th powers of the coordinate variables. This is invariant by Frobenius. The top degree $D$ transforms by $det^(Q-1)$, as seen on diagonals, permutations and shears. Multiplication pairs degrees $d$ and $D-d$ perfectly by complementary monomials. Since degree $d$ is unchanged, pulling back this pairing from degree $D-d$ to its tensor presentation gives an equivariant injection
-$ "Sym"^d V arrow.r (V^*)^(⊗(D-d)) ⊗ (⋀^(b_0) V)^(⊗(Q-1)). $
-It has a linear left inverse over the prime field, so it preserves entry orders. The mixed tensor calculation therefore gives the #link(<regular-polynomial>)[required coefficient order] also in this case. The finite list in #result("3.3") is independent of lengths and scale.
+For $D>=d$ multiply a degree-$d$ form by the product of $D-d$ arbitrary vectors before applying this map. This gives an equivariant map
+$ "Sym"^d V arrow.r V^(⊗ D) ⊗ (V^*)^(⊗(D-d)). $
+It preserves minimum entry orders for the following choices. Take $D=d$ in residue characteristic zero or greater than $d$. For residue characteristic $p<=d$ take the first power $Q$ of $p$ greater than $d$ and put $D=m(Q-1)$. The list with all counts $Q-1$ minimizes the $p$-adic order of the factorial product. Indeed for each $p^a<=Q$ this list maximizes the sum of remainders and so minimizes the sum of integer quotients. For higher powers all its quotients are zero. Apply the factorial valuation formula. The divided coefficient on this list is therefore a unit. For each monomial of degree $d$ choose complementary counts to reach this list. Evaluating on the corresponding extra basis vectors, any output word with all counts $Q-1$ reads exactly that coefficient times the unit. This proves the assertion.
+
+Apply the mixed tensor calculation to this map for the #link(<regular-polynomial>)[polynomial above]. For a fixed integer input array, fixed format and fixed tree shape we need only a bounded tensor power table, independent of the valued field. Indeed #result("3.3") uses a finite integral list independent of lengths and scale. Each degree adds just finitely many polarization choices, all integral. The #link(<power-count>)[bound] applies to the resulting fixed integer arrays after dividing out common factors, with zero reductions handled separately.
 
 *A common field.* For a matrix $Z$ of independent Gauss variables of order zero, the same polynomial argument with one copy of $g$ gives the values $v(P(Z g))$ of all prime-field polynomials. For an inhomogeneous polynomial take the minimum over its homogeneous parts. Thus the data determine the valuation of the rational function field generated over the prime field by the entries of $Z g$. They are algebraically independent since $g$ is invertible.
 
