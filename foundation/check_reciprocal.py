@@ -1,4 +1,4 @@
-"""Direct stationary interpolation for the reciprocal directions in Part XXX.
+"""Direct stationary interpolation for the reciprocal directions in Part XXXI.
 
 The rank check works in Q[X]/H, including nonsplit examples. A second
 calculation at rational directions checks every maximal minor of each

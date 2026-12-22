@@ -23,7 +23,7 @@ What do the local rules of arithmetic tensor geometry force? On a line there is 
 $ Pi(A times B arrow.r C)=min_(J:B J subset.eq J) (L_a (A,J)+L_(1-a) (J,C)). $
 The interval costs use the relative Smith orders. Allow real lattice shifts. With the same lattice at both ends, the value detects stability and measures two distances to the stable locus.]
 
-Move the middle site onto a third arm. The first loss at small scale now detects the discriminant of a generically étale order acting on itself. Shrinking this arm together with the scale leads directly to the evaluation action and the projected colengths of the order.
+Move the middle site onto a third arm. The first loss at small scale now detects the discriminant of a generically étale order acting on itself. Shrinking this arm together with the scale leads directly to the evaluation action and the projected colengths of the order. More generally the dependence on a variable input lattice identifies classical invariants of matrix families.
 
 == Reading the argument
 #table(columns:(14%,86%),stroke:none,inset:3.3pt,
@@ -41,10 +41,11 @@ Move the middle site onto a third arm. The first loss at small scale now detects
  [#link(<pencil>)[93]], [See the missing quadratic invariant and a sharp degree obstruction.],
  [#link(<tree-theorem>)[97]], [The largest tree value and a discriminant on a tripod.],
  [#link(<characters>)[121]], [From the original action to characters and projected colengths.],
- [#link(<action>)[132]], [Evaluation actions and the inverse from projections.],
- [#link(<routes>)[486]], [A two-page index to the theory and applications.])
+ [#link(<edge-inverse>)[132]], [Invert a change of site and recover classical matrix invariants.],
+ [#link(<action>)[145]], [Evaluation actions and the inverse from projections.],
+ [#link(<routes>)[499]], [A two-page index to the theory and applications.])
 
-#text(size:10.8pt)[For the central argument read through *The action and its characters*. The subsequent chapters develop the consequences for finite fibers. The companion paper treats real critical points of likelihoods.]
+#text(size:10.8pt)[For the central argument read through *Moving a leg and recovering invariants*. The subsequent chapters develop the consequences for finite fibers. The companion paper treats real critical points of likelihoods.]
 #pagebreak()
 #set heading(offset: 1)
 // A nonbreaking space keeps references to the companion outside this rule.
@@ -96,6 +97,8 @@ The solution is unique up to scaling the two lattices at each interior site by a
 Every trial constructs the tensor from matrices by integral maps. The converse is harder. Attach auxiliary matrices, contract the interior sites, and subtract their costs. Over tensor powers this recovers the minimum per copy with a logarithmic loss before division. The proof is on pages 22–40. The uniqueness of the minimizing lattices is a separate convexity argument on pages 46–51.
 
 For multiplication by a unital order the family of maps includes the identity and is closed under products after taking its integral span. The two lattices at this site must agree. This is the ideal theorem on page 56.
+
+The full dependence on an input lattice survives moving its site along a new edge. The inverse on page 132 makes this precise and identifies a determinant on page 138.
 
 #pagebreak()
 #tag[RELATION TO EXISTING WORK   /   04]
@@ -387,9 +390,9 @@ This statement concerns the tensor obtained by extending its coefficients. Repla
 #pagebreak()
 #tag[RETURN TO EVALUATION   /   20]
 = Why ordinary minors appear
-Suppose $T=C(V)$ as on page 132. Write $v_h$ for column $h$ of $V$, using nonzero columns, and let $f_h$ be the coordinate vectors of the last leg. The slices are exactly $v_h f_h^"T"$. Delete redundant rows by integral reduction as before.
+Suppose $T=C(V)$ as on page 145. Write $v_h$ for column $h$ of $V$, using nonzero columns, and let $f_h$ be the coordinate vectors of the last leg. The slices are exactly $v_h f_h^"T"$. Delete redundant rows by integral reduction as before.
 
-#band[*Elimination of the last basis.* For every left basis $U$ it suffices to use the coordinate basis on the right. For prescribed last potentials $e$, the optimized first cost is the matrix value $M(V;s e)$ on page 136.]
+#band[*Elimination of the last basis.* For every left basis $U$ it suffices to use the coordinate basis on the right. For prescribed last potentials $e$, the optimized first cost is the matrix value $M(V;s e)$ on page 149.]
 
 *Proof.* For any integral invertible last operation $W$, some permutation $pi$ has every $W_(pi(h),h)$ a unit, by the determinant. Every feasible trial therefore satisfies
 $ d_i+e_(pi(h))<= v((U V)_(i h)). $
@@ -397,11 +400,11 @@ It remains feasible in the original last basis after permuting the potentials, w
 
 Give the entries of column $h$ their adjusted valuations $v(x)-e_h$. Apply the same adjustment to minors by subtracting the sum of their column potentials. The least adjusted minor orders at each size are invariant under integral invertible row operations by Cauchy–Binet. They are at least the corresponding partial sums of sorted $d$ by expansion.
 
-At each step choose a least adjusted entry in the remaining rectangle. Use integral row operations to clear its column below it and continue on the remaining rows and columns. This is possible because the adjustment is constant down each column. The successive adjusted pivot orders increase weakly and are feasible row potentials, since the earlier columns vanish below their pivots. Each prefix gives a triangular minor, so the bounds by partial sums are attained simultaneously. These pivot orders are the differences on page 136 divided by $s$. Page 8 shows that their exponential sum is minimal. #h(1fr) □
+At each step choose a least adjusted entry in the remaining rectangle. Use integral row operations to clear its column below it and continue on the remaining rows and columns. This is possible because the adjustment is constant down each column. The successive adjusted pivot orders increase weakly and are feasible row potentials, since the earlier columns vanish below their pivots. Each prefix gives a triangular minor, so the bounds by partial sums are attained simultaneously. These pivot orders are the differences on page 149 divided by $s$. Page 8 shows that their exponential sum is minimal. #h(1fr) □
 
 Use the gauge in which $sum_h exp(-s e_h/b)=1$ and put $p_h=exp(-s e_h/b)$. The general theorem now reads
 $ Pi(C(V))=inf_(p>0, sum p_h=1) M(V;-b log p). $
-This is the formula of page 136. The evaluation action turns the two lattice choices into column prices and a single Smith reduction. For full rank the triangular inverse on page 137 then recovers every projected colength. This derivation uses neither transitivity nor a prior choice of a functional on any larger set of points.
+This is the formula of page 149. The evaluation action turns the two lattice choices into column prices and a single Smith reduction. For full rank the triangular inverse on page 150 then recovers every projected colength. This derivation uses neither transitivity nor a prior choice of a functional on any larger set of points.
 
 #pagebreak()
 #tag[MATRIX SPACES   /   21]
@@ -1085,7 +1088,7 @@ Write $A$ with diagonal orders $alpha_i$ in a basis of $C$. For each multiplicat
 $ v(M_(i j))>= (1-a)(alpha_i-alpha_j). $
 They cut out an interval of placements, possibly empty, independently of scale. The test uses the action and the relative position of the two lattices. Their separate abstract isomorphism types cannot supply the matrix entries.
 
-For a split order, the full reading with an action therefore strictly exceeds the ordinary matrix reading across the same distance whenever the order is proper. This is a statement about one pair of measurements. It is compatible with the equivalence between the two *tables* on all labelled projections proved on page 137.
+For a split order, the full reading with an action therefore strictly exceeds the ordinary matrix reading across the same distance whenever the order is proper. This is a statement about one pair of measurements. It is compatible with the equivalence between the two *tables* on all labelled projections proved on page 150.
 
 #pagebreak()
 #tag[SEVERAL ORDERS   /   59]
@@ -1261,7 +1264,7 @@ $ sum_i r_i = integral_0^1 d_B (I_u) dif u, quad
 
 The first assertion is integration of $ceil(r_i-u)$. For the second take the columns $f_i c_j$ in a basis $c_j$ of $C$, giving each column the additional order $r_i$. This is a generating matrix of $H$. Replacing each additional order by $ceil(r_i-u)$ gives generators of $C I_u$.
 
-Choose a least adjusted entry as pivot, clear its column by integral row operations over $O$ and continue on the remaining rectangle. The column shift cancels down that column. Clearing the pivot row over $R$ has no effect on the remaining rectangle. All residual entries before their column shifts are still in the original field. Their adjusted valuations $v(x)+r_i$ become exactly $ceil(v(x)+r_i-u)$ under rounding. Each pivot therefore remains a least entry, allowing ties, and the same row operations work throughout. The rounded Smith list is $ceil(h_j-u)$, proving the formula. This is the weighted pivot argument of page 161 for arbitrary real input shifts.
+Choose a least adjusted entry as pivot, clear its column by integral row operations over $O$ and continue on the remaining rectangle. The column shift cancels down that column. Clearing the pivot row over $R$ has no effect on the remaining rectangle. All residual entries before their column shifts are still in the original field. Their adjusted valuations $v(x)+r_i$ become exactly $ceil(v(x)+r_i-u)$ under rounding. Each pivot therefore remains a least entry, allowing ties, and the same row operations work throughout. The rounded Smith list is $ceil(h_j-u)$, proving the formula. This is the weighted pivot argument of page 174 for arbitrary real input shifts.
 
 == All thresholds at once
 For real $y$ replace $J$ by $J+z^y B_R$, with $v(z^y)=y$. Then $H$ is replaced by $H+z^y C_R$ because $B C=C$. The respective Smith orders become $min(r_i,y)$ and $min(h_j,y)$. The new lattice is still stable and diagonal in the same basis, so both rounding identities apply at every threshold.
@@ -1340,7 +1343,7 @@ $ L_1 (A,B)<=P_B (A)<= L_a (A,B)+b log n. $
 The two exponentials have value $n$ and derivative $-d_B (A)$ at zero. Apply this in both models and use additivity of determinant orders. #h(1fr) □
 
 == At full splitting
-If the new field splits the generic algebra, $C$ is the product ring on the sheets. The trace discriminant of $C$ is a unit, so the determinant change is half the valuation of the discriminant of $N$. For the complex curve of page 148 this is $(n-r)/2$, with $r$ branches. The action before splitting has first loss $Delta$ and the one on the normalized sheet model has first loss $Delta+(n-r)/2$.
+If the new field splits the generic algebra, $C$ is the product ring on the sheets. The trace discriminant of $C$ is a unit, so the determinant change is half the valuation of the discriminant of $N$. For the complex curve of page 161 this is $(n-r)/2$, with $r$ branches. The action before splitting has first loss $Delta$ and the one on the normalized sheet model has first loss $Delta+(n-r)/2$.
 
 The values are nonincreasing in any tower of such extensions with normalization at each stage. A step is strict precisely when the extended normalization of the preceding stage ceases to be normal.
 
@@ -1445,7 +1448,7 @@ Let $alpha$ be the relative orders in the first cost of the branch formula. Writ
 
 #band[*Counting formula.*
 $ abs({i: alpha_i>=x})=n-H(ell(x))+H(ell(x)-e). $]
-Thus the entire original action value is a function of $H$ and the branch degrees. In the complex case the split action with common branch observations also factors through $H$, as on pages 161–162.
+Thus the entire original action value is a function of $H$ and the branch degrees. In the complex case the split action with common branch observations also factors through $H$, as on pages 174–175.
 
 *Proof.* The input vectors of order at least $x$ in $J(w)$ must have their $(g,j)$ coefficients divisible by $t^(ceil(x+w_(g j)))$. For each branch the required exponents are nonincreasing and differ by at most one. Such a pattern is exactly the condition of belonging to $u_g^(ell_g (x)) N_g$, since the last forbidden degree in class $j$ is $j+e_g (ceil(x+w_(g j))-1)$. Denote the resulting submodule of $A$ by $A_x$.
 
@@ -1456,7 +1459,7 @@ Finally $A/(A_x+t A)$ has length $H(ell(x))-H(ell(x)-e)$, since multiplication b
 #pagebreak()
 #tag[WHICH SHIFTS SURVIVE SPLITTING?   /   78]
 = The centered point of each price region
-For a complex curve $N_g=CC[[u_g]]$ with $t=u_g^(e_g)$ compare page 76 to the fully split calculation. The latter has one price $y_g$ per branch by the symmetry of the geometric sheets. The Fourier change in each branch on page 161 is integral invertible. Consequently the two formulas use the same first cost if we take
+For a complex curve $N_g=CC[[u_g]]$ with $t=u_g^(e_g)$ compare page 76 to the fully split calculation. The latter has one price $y_g$ per branch by the symmetry of the geometric sheets. The Fourier change in each branch on page 174 is integral invertible. Consequently the two formulas use the same first cost if we take
 $ w_(g j)=y_g-j/e_g . $
 These are the prices where the $e_g$ successive differences, including the last difference to $w_(g 0)-1$, are all $1/e_g$. The second costs are different. In the split formula that cost is
 $ b log sum_g e_g exp(-s y_g/b). $
@@ -1465,7 +1468,7 @@ This identifies explicitly where normalization changes the arithmetic optimizati
 == A sharp check with one smooth branch
 For $A=N=CC[[u]]$ with $t=u^e$ the original value is $log e$ by the unit. After splitting, in units of the original valuation, the exponential value becomes
 #band[$ Z_"split"=e^b (sum_(j=0)^(e-1) exp(-s j/(e a)))^a . $]
-Here $e$ denotes the branch degree. This follows by the symmetric formula on page 134 or the single price above. For $e>1$ the loss is strictly positive at every scale and has linear coefficient $(e-1)/2$ in the exponential reading. The generic algebra and the chosen functions have only undergone scalar extension. The changed lattice is on the other two legs.
+Here $e$ denotes the branch degree. This follows by the symmetric formula on page 147 or the single price above. For $e>1$ the loss is strictly positive at every scale and has linear coefficient $(e-1)/2$ in the exponential reading. The generic algebra and the chosen functions have only undergone scalar extension. The changed lattice is on the other two legs.
 
 == A consequence for the source of the invariant
 In the real or complex split setting, the original column prices arise from the idempotents. In the unsplit normalization the allowed shifts instead form the ordered region of page 76. The same multibranch filtration supplies the Smith orders by page 77. Thus splitting is a geometric choice of integral model with a measurable effect. The loss at an arbitrary finite extension is governed to first order by the normalization index on page 71, even in residue characteristics where the Fourier calculation is unavailable.
@@ -1487,7 +1490,7 @@ As all orders are at least $-D$, the total excess is less than $1/(3m)$.
 
 The integer part of $M$ has base $m$ digits giving the multiplicities of $beta_i<=0$, since each multiplicity is at most $n$. Its fractional part is at most $n/m$. Thus $floor(Z)=floor(M)$. Even with absolute error below $1/(6m)$, adding $1/(6m)$ to the approximate answer before taking the floor gives that same integer. Finally $H(ell)=sum_i max(0,-beta_i)$ by the image length of the shifted input modulo $N$. This proves recovery. #h(1fr) □
 
-This uses branch shifts of the input. The smaller query counts for the complex split model on page 160 concern a different operation, repetition of all the sheets of a branch.
+This uses branch shifts of the input. The smaller query counts for the complex split model on page 173 concern a different operation, repetition of all the sheets of a branch.
 
 #pagebreak()
 #tag[EXACT OPTIMIZATION   /   80]
@@ -1497,12 +1500,12 @@ Here is a finite way to find the canonical prices in the complex setting of page
 + Before splitting put $y_(g j)=exp(2s w_(g j))$. Require these variables to decrease weakly along the branch, with the last at least $q^l$ times the first.
 + After splitting add $l j/e_g$ in splitting units to the order of column $(g,j)$. Use equal $y$ within each branch, given by the common sheet price.
 
-In either case let $M(y)$ be the sum of the discounted Smith terms after pricing these columns. Homogeneity frees the common scale as on page 162, giving the value
+In either case let $M(y)$ be the sum of the discounted Smith terms after pricing these columns. Homogeneity frees the common scale as on page 175, giving the value
 $ Z=1/2 min_y ( M(y)+sum_i 1/y_i ). $
 Here $i$ ranges over the power coordinates. The minimum is attained with the two terms equal.
 
 == Finite algorithm
-For each pivot order impose the inequalities saying that the next pivot has greatest adjusted discounted term among the remaining columns. For a prefix $S$ this compares $q^(h_j) y_j$ with $h_j=l(delta(S union {j})-delta(S))$ plus any splitting shift. The calculation on page 163 proves these inequalities suffice. On this closed region $M(y)$ is linear, using the actual increments in the chosen order. All bounds have form $y_i>=q^d y_j$.
+For each pivot order impose the inequalities saying that the next pivot has greatest adjusted discounted term among the remaining columns. For a prefix $S$ this compares $q^(h_j) y_j$ with $h_j=l(delta(S union {j})-delta(S))$ plus any splitting shift. The calculation on page 176 proves these inequalities suffice. On this closed region $M(y)$ is linear, using the actual increments in the chosen order. All bounds have form $y_i>=q^d y_j$.
 
 On the affine span of any face, equalities group variables in fixed ratios $y_i=q^(k_i) x$ with integer offsets. Each component contributes $(A x+B/x)/2$ with positive rational $A,B$, so its optimum has $x^2=B/A$. The relative interior of the minimizing face must be stationary along it. It suffices to visit feasible candidates of this form.
 
@@ -2289,7 +2292,7 @@ $ exp(-d(S)/t)=max_y G_(m-1)(y)
 Every trial bounds the right side by the left, with equality at a minimizer, which exists by page 124. This proves the induction, including a singleton. #h(1fr) □
 
 == The observation being compared
-The result uses separate labelled representations. It makes no assertion that one unlabelled regular action value determines all its projections. Pages 127–128 give a second way to read the colengths by varying multiplicities while retaining every character. Together with the evaluation action in the next chapter this gives two distinct placements with the same classical information.
+The result uses separate labelled representations. It makes no assertion that one unlabelled regular action value determines all its projections. Pages 127–128 give a second way to read the colengths by varying multiplicities while retaining every character. Together with the evaluation action in the chapter starting on page 145 this gives two distinct placements with the same classical information.
 
 #pagebreak()
 #tag[THE TWO ENDS OF THE RATIO   /   127]
@@ -2361,7 +2364,7 @@ For each fixed $p$ the infimum of the sum in $y$ is precisely the expression on 
 
 There is equality at some $p$. Take a minimizing $y$ on page 122 and let $p$ be the Gibbs vector of the second term there. Its gradient in $y$ is $-s p$. The first term is convex, so $s p$ is a subgradient of it at that point. This means the same $y$ minimizes the sum when $p$ is fixed. #h(1fr) □
 
-For the regular action after generic splitting with distinct points, every $m_i=1$. Page 126 recovers the inputs to this maximum from the original actions on labelled subsets at one ratio. Conversely the next chapter recovers the same projected colengths from one fixed line placement on the subsets. Thus the mixed limit and the line value are related by an explicit optimization in both the forward and inverse problems.
+For the regular action after generic splitting with distinct points, every $m_i=1$. Page 126 recovers the inputs to this maximum from the original actions on labelled subsets at one ratio. Conversely page 150 recovers the same projected colengths from one fixed line placement on the subsets. Thus the mixed limit and the line value are related by an explicit optimization in both the forward and inverse problems.
 
 #pagebreak()
 #tag[ONE EQUATION REVISITED   /   131]
@@ -2381,10 +2384,241 @@ Its quotient by $t$ tends to zero at the small end. Its deficit from $t log 2$ t
 == Act on the normalization
 The same symmetry on page 122 gives the value
 $ w log 2 + b log(1+exp(-s h/b)) $
-for the action on $O^2$. It is strictly below the regular action at positive lengths and scale by page 121. Both actions nevertheless have exactly the same mixed derivative. The next chapter starts with this change of module for arbitrary split fibers and asks what is retained when only the line readings are available.
+for the action on $O^2$. It is strictly below the regular action at positive lengths and scale by page 121. Both actions nevertheless have exactly the same mixed derivative. Page 145 returns to this change of module for arbitrary split fibers. First we ask how much can be recovered from an entire family of input lattices, even in the absence of an algebra.
 
 #pagebreak()
-#part[VIII   /   From integral orders to scalar readings][CONSTRUCTION   /   132]
+#part[VIII   /   Moving a leg and recovering invariants][THE INVERSE FOR ONE EDGE   /   132]
+= The effect of adding a branch <edge-inverse>
+Use an algebraically closed valued field with value group $RR$. Any given ground field can first be extended as on page 84. The following measurements allow variations of *one input lattice* over this field. Fix a nonzero tensor with the distinguished leg in $V^*$, where $dim V=r$. Write $T(Q)$ for its array in a lattice basis of $Q subset V$ on that input. All other bases stay fixed.
+
+Start with this leg at an existing site. Put $f(Q)=Pi_s (T(Q))/s$ for the largest tree value there. Now move just the distinguished leg to the end of a new edge of length $s t$, $t>0$. Write $f_t (P)$ for the new value divided by $s$ with lattice $P$ on that input. Set
+$ K_t (P,Q)=t log sum_(j=1)^r exp(-alpha_j (P,Q)/t). $
+
+#band[*Inversion theorem.* At any one fixed $t>0$,
+$ f_t (P)&=inf_Q (K_t (P,Q)+f(Q)), \
+ f(Q)&=sup_P (f_t (P)-K_t (P,Q)). $
+Both optimizations range over full lattices. In particular for any two such families with the same space of inputs,
+$ sup_P (f_t (P)-g_t (P))=sup_Q (f(Q)-g(Q)). $]
+
+The second formula keeps the entire input dependence available even after moving the site. A single number at the new site need not give the value at the old one. The comparison of suprema follows by monotonicity and commutation with addition of constants in both formulas, also for an infinite supremum.
+
+== Two uses
+For a commutative action the extra edge gives the three-lattice optimization on page 116. In the mixed limit its matrix cost remains, while the other costs contribute only determinant orders. Pages 138–144 extend that calculation to arbitrary square matrix families. They identify precisely which determinant data the derivatives determine and when they recover an invariant-theoretic quotient.
+
+#pagebreak()
+#tag[THE FORWARD FORMULA   /   133]
+= Separating the last matrix
+The map $P arrow.r Q$ across the new edge supplies the distinguished input to $T(Q)$ by integral contraction at the old vertex. Its cost divided by $s$ is $K_t (P,Q)$. This gives one inequality in the first formula on page 132.
+
+For the reverse, take tree representations approaching the new minimum over the chosen field. This is possible by the approximation in the proof on page 87, dividing negative vertex contents onto neighboring edges as on page 113. Use minimal dimensions. The new leaf and pairing give a surjective map $C:V arrow.r K^k$, where $k$ is the flattening rank of the distinguished leg and $K$ denotes the field. In the basis of $P$ its cost is at most the edge cost by integrality at the leaf.
+
+Split $P$ into its kernel part and a complement mapping isomorphically to $C(P)$ by Smith reduction. In the vector space of this complement take the inverse image of the coordinate lattice. Add the kernel part of $P$ enlarged by order $-M$ to form $Q$. Then $K_t (P,Q)$ tends to the normalized cost of $C$ as $M$ tends to infinity. On $Q$ the map $C$ is integral, so the rest of the representation produces $T(Q)$ at a cost bounded by the remaining terms. This also works when the original tree is just a single site. The forward identity follows. #h(1fr) □
+
+== A class of functions on lattices
+For the inverse we use only three properties of $f$.
++ $f(P)<=f(Q)$ if $P subset.eq Q$.
++ $f(z^u Q)=f(Q)-u$ for a scalar $z^u$ of order $u$.
++ $f$ is convex on every interpolation segment of page 48.
+
+The first two are the local rules. For convexity fix the abstract tensor and use the incidence lattice formulation on page 99. Allow the distinguished physical lattice to vary in the dual of the input lattice. Interpolate it and all internal lattices simultaneously. Feasibility follows entrywise and the costs are convex. Taking near minimizers at both ends proves the result. At a single site use the maximum of negative entry orders directly.
+
+#pagebreak()
+#tag[THE LOCAL GEOMETRY   /   134]
+= Directions are residue flags <edge-directions>
+We prove the inverse formula for *every* real function $f$ with the three properties on page 133. This is a statement about lattices. For a broader setting of convex functions and slopes see #link("https://arxiv.org/abs/2203.03193")[Hirai, *Convex analysis on Hadamard spaces and scaling problems*]. We give a direct argument tailored to the matrix cost.
+
+Fix $Q$ and write $bar(Q)$ for its reduction. Choose an integral basis $b_j$ of $Q$ and numbers $x_j$. Consider the path $Q_x (u)$ with basis $z^(u x_j)b_j$ for $u>=0$. Use the descending filtration on $bar(Q)^*$ with level $l$ spanned by $bar(b)_j^*$ for $x_j>=l$.
+
+#band[The germ of the path depends only on this weighted filtration. Define
+$ h(x)=-frac(d,d u)|_(u=0^+) f(Q_x (u)). $
+It exists for every direction. In any common splitting basis the function $h$ is concave, positively homogeneous and superadditive.]
+
+Indeed two choices for the same filtration have the same weights after reordering. For a basis change with row $i$, column $j$, the entry reduces to zero when $x_i>x_j$, since the low weight primal subspaces are preserved. On the path its order changes by $u(x_j-x_i)$. All entries remain integral for sufficiently small $u$, in both directions of the change. Thus the lattices agree there.
+
+In a fixed basis the first two properties on page 133 imply that changes in the exponents change $f$ by at most their maximum absolute change. This gives existence and finiteness of the derivative by convexity, and the same Lipschitz estimate for $h$. Concavity and homogeneity follow by taking the negative directional derivative of a convex function. In particular
+$ min_j x_j<=h(x)<=max_j x_j, quad h(x+c bold(1))=h(x)+c. $
+
+Any two filtrations have a common splitting basis by page 102. Lift the dual primal basis to $Q$. When numerical vectors are used together below, a common splitting for those two directions is understood. No common coordinates for three arbitrary flags are needed.
+
+#pagebreak()
+#tag[THE SUPPORTING DIRECTION   /   135]
+= A canonical probability flag <supporting-direction>
+Use $norm(x)^2=sum_j x_j^2$, counting multiplicities. On the space of weighted filtrations consider
+$ D(x)=h(x)-norm(x)^2/2. $
+
+#band[There is a unique maximizer $p$. In any common splitting with $x$ it satisfies
+$ h(x)<=p dot x, quad p_j>=0, quad sum_j p_j=1. $]
+
+*Proof of existence.* The bound on $h$ makes maximizing sequences bounded. In a common splitting of two terms $x,y$, the midpoint satisfies
+$ D((x+y)/2)>=(D(x)+D(y))/2+norm(x-y)^2/8. $
+It follows that for all sufficiently late pairs the two weight lists in any common splitting are uniformly close. In particular their sorted lists are close, so the sorted lists converge.
+
+To retain the subspaces as well, choose one threshold in each strict gap of the limiting list. At every such threshold the late filtrations have exactly the same subspace. In a common splitting of any sufficiently late pair the coordinates above the threshold must coincide since their weights are close and stay away from the threshold. These finitely many eventual subspaces together with the limiting list define a filtration. All sufficiently late terms refine its flag. Split each together with this limit. The weights converge uniformly in these bases, so the Lipschitz bound on page 134 gives convergence of $D$ to its value on the limiting filtration. This proves attainment, even over an infinite residue field. The midpoint inequality gives uniqueness.
+
+*Proof of the inequalities.* In a common splitting with an arbitrary $x$ use the competitor $p+epsilon x$. Superadditivity and maximality imply
+$ epsilon h(x)<=epsilon p dot x + epsilon^2 norm(x)^2/2. $
+Divide by $epsilon>0$ and take the limit. Using the constant directions of both signs gives sum one, and using the coordinate directions gives nonnegativity. #h(1fr) □
+
+This probability flag belongs to the residue of the fixed lattice. It is independent of the length $t$ at which the inverse will be taken. We now turn it into a test by ordinary matrices.
+
+#pagebreak()
+#tag[SUPPORT BY A MATRIX   /   136]
+= From a dual flag to a source lattice
+Use a basis of $Q$ whose reduced dual splits the maximizing flag, in decreasing order of $p$. For now take only the first $k$ basis directions where $p_j>0$. Let $P_*$ have basis vectors $z^(-t log p_j)b_j$ on those directions. For this possibly lower rank source use the cost on the $k$ finite orders of its inclusion into the ambient space in target lattice coordinates. Then $K_t (P_*,Q)=0$.
+
+#band[*Supporting inequality.* For every full target lattice $J$,
+$ K_t (P_*,J)+f(J)>=f(Q). $]
+
+*Proof.* Follow the interpolation from $Q$ to $J$ with initial direction $x$. We show that the right derivative of the matrix cost is at least $p dot x$ in a common splitting of the two dual flags. This suffices by pages 134–135 and convexity. Convexity with a rectangular source follows by the identical proof with minor minima on page 48, through the source rank.
+
+Set $p_(k+1)=0$. At a positive gap $p_i-p_(i+1)$ let $E_i$ be the high weight subspace of the dual flag of $p$, and let $G_i$ be the span of the corresponding first $i$ reduced primal basis vectors. The pairing between them is perfect. Choose a basis for the segment to $J$. At this gap the first $i$ source columns give the unique minimizing column set of the $i$-minors at $Q$. Row sets of minimum valuation are precisely the independent coordinate projections of $G_i$. On the segment row orders shift by $-u x_j$.
+
+As on page 103 the derivative is therefore the sum over gaps of $p_i-p_(i+1)$ times the maximum total $x$-weight of such a row set. For every level $l$ of the test filtration $X$ on $bar(Q)^*$ the rank of restriction of $X_l$ to $G_i$ is at least $dim(E_i ∩ X_l)$ by perfect pairing. Greedy selection reaches that rank or more at every level. Thus the selected weight sum is at least the sum of the $x$-weights in $E_i$ in a common splitting, also for signed weights since both lists have size $i$. Summing proves the claim. #h(1fr) □
+
+#pagebreak()
+#tag[INVERSION AND COMPOSITION   /   137]
+= What one length determines
+Define $f_t$ by the infimum on page 132 for an arbitrary function satisfying page 133. It is finite. Indeed with $m$ the least relative order of $(P,J)$, the inclusion $P subset.eq z^m J$ gives $f(P)<=f(J)-m$, and $K_t (P,J)>=-m$. Taking $J=P$ for the other bound gives
+$ f(P)<=f_t (P)<=f(P)+t log r. $
+
+Complete the source $P_*$ of page 136 to a full lattice $P_M$ by including the unused basis directions at order $M$. Dropping these extra columns is an integral restriction. Thus for every $J$,
+$ K_t (P_M,J)+f(J)>=K_t (P_*,J)+f(J)>=f(Q). $
+The matrix cost at $Q$ is $t log(1+(r-k)exp(-M/t))$, tending to zero. Consequently $f_t (P_M)-K_t (P_M,Q)$ approaches $f(Q)$, since the infimum definition gives the opposite bound at every $P$. This proves inversion. If all probabilities are positive the supremum is attained by $P_*$. #h(1fr) □
+
+== Several successive moves
+The transformed function has the same three properties. For convexity use joint convexity of the matrix cost with near minimizers at both endpoints. Inclusion and homogeneity follow directly. For positive $u,t$ page 8 gives one direction of
+#band[$ K_(u+t)(P,Q)=min_J (K_u (P,J)+K_t (J,Q)), quad (f_t)_u=f_(u+t). $]
+In common Smith bases divide each relative order between the two edges in the proportion $u:t$. The two exponential sums then agree and give the reverse bound. The second identity follows by taking infima.
+
+In particular moving the input lattice through an edge preserves all comparisons that quantify over that lattice, with exactly the same uniform additive error. The class of allowed tests is essential. For example restricting the test to one unshifted lattice discards the choices used in the proof on page 136. The assertion also explicitly uses all real orders, even when the initial coordinates were over a discrete valuation ring.
+
+#pagebreak()
+#tag[ARBITRARY MATRIX FAMILIES   /   138]
+= A determinant controls the mixed limit <matrix-tangent>
+Fix a linear map $X:V arrow.r "Mat"_n(K)$ with $r=dim V>0$. It represents a three-site tensor by $(x,u) mapsto X(u)x$. The two $n$-dimensional sites have fixed standard lattices and the parameter site uses a variable lattice $P$ in $V$. No algebra structure is required.
+
+Use $g=max(1,n-1)$. In a basis $u_1,dots,u_r$ of $Q$ and for independent $d times d$ matrix variables $Z_j$ let
+$ D_d (X;Z)=det(sum_j X(u_j) ⊗ Z_j), quad
+ kappa_X (Q)=frac(nu(D_g (X;Z)),n g). $
+Here $nu$ is the minimum coefficient valuation. It is unchanged by integral invertible substitutions, so the second expression depends only on $Q$. Assume full noncommutative rank, meaning that a matrix substitution makes some such determinant nonzero. The size $g$ suffices by page 139.
+
+#band[*Determinant theorem.* Use the largest tree value on a tripod with lengths $a,s t,c$ in input, parameter, output order, with $a,c,t>0$. Then
+$ R_X (P;t)&:=lim_(s arrow.r 0^+) frac(Pi_(a,s t,c;s)(X(P))-(a+c)log n,s) \
+ &=inf_Q (K_t (P,Q)-kappa_X (Q)), \
+ kappa_X (Q)&=inf_P (K_t (P,Q)-R_X (P;t)). $
+Thus one fixed ratio, varying the input lattice of the parameter, gives exactly the normalized determinant valuation as a function on lattices.]
+
+For commuting operators in page 121, the determinant in every size factors into ordinary determinants on the character blocks. In particular here $kappa_X (Q)=sum_i mu_i y_i$ with the coordinate orders on page 122. The character formula on page 124 is its direct specialization. We next prove the determinant identity needed for the general case.
+
+#pagebreak()
+#tag[DETERMINANTS AND LATTICES   /   139]
+= A variational form for the coefficient order <lattice-determinant>
+For lattices $I,L$ in the source and target of the matrices write $d(I),d(L)$ for basis determinant orders in the fixed coordinates.
+
+#band[For every $d>=g$,
+$ frac(nu(D_d (X;Z)),n d)
+ = sup_(X(Q) I subset.eq L) frac(d(L)-d(I),n) =kappa_X (Q). $]
+
+A feasible pair makes the matrices integral from $I$ to $L$. The determinant of size $n d$ changes order by $d(d(I)-d(L))$, giving the upper bound on the supremum. It is finite by full noncommutative rank, initially using any size with nonzero determinant. For the reverse take pairs approaching the supremum. Pass to residues of the normalized matrices in the sequence field of page 28.
+
+If some residue subspace of dimension $j$ maps into one of dimension $i<j$, choose bases adapted to the pair as on page 32. All entries from the first subspace to the complement of the second have strictly positive limiting order. Enlarge the source lattice in those $j$ directions by a small fixed order and the target in the $i$ directions by the same order. On a set in the ultrafilter the inclusions remain valid, improving the numerator by that order times $j-i$. This is impossible.
+
+By the noncommutative rank criterion on page 32 and #link("https://arxiv.org/pdf/1512.03393#page=3")[Derksen and Makam, Theorem 1.8], the determinant of the normalized residue matrices is a nonzero polynomial at every size $d>=n-1$ for $n>=2$. The residue field is algebraically closed as on page 84. Size one suffices when $n=1$. Thus at each indicated size the least coefficient order of the normalized matrices tends to zero along the ultrafilter. Undoing the determinant change proves equality. #h(1fr) □
+
+For related lattice formulas for the degree of a Dieudonné determinant see #link("https://arxiv.org/abs/1805.11245")[Hirai] and #link("https://arxiv.org/pdf/2008.11388#page=14")[Hirai and Ikeda, §4]. The argument here uses minimum valuation, has the corresponding sign, and allows a real value group.
+
+#pagebreak()
+#tag[PROOF OF THE DETERMINANT THEOREM   /   140]
+= Only volumes survive to first order
+Put $A=C=O^n$, in the respective source and target spaces. Full noncommutative rank implies full endpoint ranks. A missing source direction or a proper image space would make every enlarged determinant zero. By page 3 the line value with the parameter in the middle, divided by $s$, is
+$ f_s (Q)=inf_(X(Q) I subset.eq L)
+ frac(L_a (A,I)+L_c (L,C),s). $
+This formula requires no injectivity on the middle leg. Moving that leg along the new edge costs $K_t (P,Q)$ in these units by page 132.
+
+For any fixed feasible pair Jensen and the expansion on page 60 give
+$ f_"pair" - frac((a+c)log n,s)
+ >= -frac(d(L)-d(I),n), $
+with a discrepancy tending to zero as $s$ decreases to zero. Here $f_"pair"$ is the displayed objective before taking the infimum. Consequently the lower bound on the mixed derivative follows from page 139. Conversely hold $Q,I,L$ fixed, take the upper limit using this trial and then take the infimum over all trials. This proves existence of the limit and the first identity on page 138.
+
+#band[The function $-kappa_X$ has the three properties on page 133. The inverse formula on page 132 therefore gives the second identity on page 138.]
+
+Indeed enlarging $Q$ tightens the constraints. Multiplication by a scalar of order $u$ permits the target lattice to be shifted by $u$, increasing $kappa_X$ by $u$. For concavity of $kappa_X$, interpolate $Q,I,L$ simultaneously in their own common bases. The condition $X(Q) I subset.eq L$ persists by entrywise inequalities, and both determinant orders are affine. Take near maximizers at the endpoints. This completes the proof. #h(1fr) □
+
+In particular, for two families of the same format and any $t>0$,
+$ sup_P (R_X (P;t)-R_Y (P;t))=sup_Q (kappa_Y (Q)-kappa_X (Q)). $
+This identity includes infinite suprema. A comparison of derivatives made at one positive ratio works at every ratio with the same optimal additive error.
+
+#pagebreak()
+#tag[REPRESENTATIONS   /   141]
+= The semisimplification is exactly visible <semisimplification>
+Suppose now that $V$ is a fixed finite-dimensional unital associative algebra, possibly noncommutative, and $X,Y$ are unital representations of dimension $n$. They have full noncommutative rank by the identity. A semisimplification is the direct sum of the simple factors in a composition series.
+
+#band[*Representation theorem.* For any one $t>0$, the two functions $P mapsto R_X (P;t),R_Y (P;t)$ on all full parameter lattices are equal exactly when the semisimplifications are isomorphic. Otherwise their difference is unbounded in both directions.]
+
+*Proof.* In a basis adapted to a composition series every matrix is block triangular with the simple representations on the diagonal. Every determinant on page 138 therefore depends only on the semisimplification. This proves one direction.
+
+To prove the converse let $u in V$ be nonzero. Keep $u$ as a first lattice generator and put all the other basis vectors at order $M$. As $M$ tends to infinity the normalized determinant order tends to $v(det X(u))/n$, including the infinite case. Indeed setting all but the first matrix variable to zero gives $(det X(u))^g det(Z_1)^n$, and every discarded monomial acquires order tending to infinity.
+
+The action of $V$ on one representative of each distinct simple factor of both modules surjects onto the product of their matrix algebras. For an elementary proof take a basis of each representative and apply all $u$ simultaneously to the list of vectors. If the image were a proper submodule of the direct sum of the corresponding copies, some simple quotient would kill it. By Schur's lemma this would give a nontrivial scalar relation among the basis vectors of one representative by evaluating at one.
+
+Thus for any simple type we may prescribe the scalar $z^l$ there and one elsewhere. The valuation of the determinant is $l$ times its dimension times its multiplicity. Distinct multiplicities give arbitrarily large differences of both signs by varying $l$. Apply page 140. #h(1fr) □
+
+The classical identification of a determinant with a semisimple representation over an algebraically closed field is treated more generally by #link("https://arxiv.org/pdf/0809.0415#page=28")[Chenevier, Theorem 2.12]. The new observation required here is how to read the determinant orders from the variation of one site.
+
+#pagebreak()
+#tag[WITHOUT AN ALGEBRA STRUCTURE   /   142]
+= Which quotient for a general pencil? <pencil-quotient>
+Now $V$ is a labelled parameter space with no multiplication. Allow matrix coefficients of one fixed size $d$. The new linear family on $V ⊗ "Mat"_d(K)$ is
+$ X^([d])(sum_j u_j ⊗ Z_j)=sum_j X(u_j) ⊗ Z_j. $
+Here $u_j$ are fixed coordinates of $V$. A change of basis of the enlarged parameter space can mix all $r d^2$ directions. These are additional measurements. Merely multiplying a value by the cost of fixed wires would not supply this freedom.
+
+For the left-right action $(P,Q)X=P X Q^(-1)$ of $"SL"_n times "SL"_n$ write $X ∼ Y$ when their Zariski orbit closures intersect. The parameters remain labelled. Put $g=max(1,n-1)$ as before. Take
+$ d>=max(r n^3,3 g)+g. $
+
+#band[*Quotient theorem.* Let $X,Y$ have full noncommutative rank. Fix $t>0$. The difference
+$ R_(Y^([d]))(P;t)-R_(X^([d]))(P;t) $
+on all enlarged parameter lattices has precisely two possibilities.
++ If $Y ∼ a X$ for some $a in K^times$, the difference is constantly $-v(a)$.
++ Otherwise it is unbounded above and below.
+
+In particular equality is equivalent to intersection after a scalar of valuation zero.]
+
+The size is a sufficient bound. The statement concerns the affine invariant-theoretic quotient with the indicated unit ambiguity. It does not distinguish nonclosed orbits with the same closed orbit in their closures. No efficiency claim is made about querying all lattices. The point is that one matrix size and one positive ratio suffice.
+
+The algebra case on page 141 needs no enlargement. On page 144 we give a pair of labelled linear families for which the distinction is essential.
+
+#pagebreak()
+#tag[SEPARATING INVARIANTS   /   143]
+= From bounded error to proportionality
+We use #link("https://arxiv.org/pdf/1801.02043#page=8")[Derksen and Makam, Theorems 2.5–2.7]. For the left-right action the invariants are spanned degree by degree by the specialized determinants $D_j$, of degree $n j$ in the original matrices. Generators of degree at most $r n^4$ suffice, and for non-null tuples every size $j>=g$ gives a nonzero determinant polynomial. The case $n=1$ is immediate. Equality on all invariants is equivalent to intersection of the two orbit closures. Disjoint closed invariant sets are separated by lifting a power of their zero-one function as on page 82, using reductivity of the special linear groups.
+
+Suppose, for example, that $R_(Y^([d]))-R_(X^([d]))$ is bounded above. By page 140 and the one-vector limit on page 141 we have
+$ v(D_d (Y;Z))>=v(D_d (X;Z))-C $
+with fixed $C$ at every point where both polynomials are nonzero. These polynomials have the same degree, so they are proportional. Indeed at a smooth point of an irreducible factor of the second avoiding all other distinct factors of both polynomials, approach along a transverse line with parameter valuation tending to infinity. The inequality forces multiplicity in the first at least that in the second. Such points exist over the algebraically closed field. The argument with the families exchanged works for a lower bound.
+
+== One size recovers the smaller ones
+Restrict the matrix variables to block diagonal form of sizes $j,d-j$ for $1<=j<=d-g$. The determinant becomes the product in independent variables. Since the second size survives, the size-$j$ polynomials vanish together or satisfy $D_j (Y)=c_j D_j (X)$ for a nonzero scalar $c_j$. Similarly $c_(i+j)=c_i c_j$ when all indices are in this range and both smaller polynomials survive.
+
+Let $lambda=c_(g+1)/c_g$. Comparing $c_(j+1)c_g$ with $c_j c_(g+1)$ for $g<=j<2 g$ gives $c_(2g)=lambda^g c_g=c_g^2$. Thus $c_g=lambda^g$ and $c_j=lambda^j$ through $2g$ from $g$. Adding $g$ proves this also for every other surviving index in range, downwards for smaller indices and upwards by induction for larger ones.
+
+#pagebreak()
+#tag[THE LIMIT OF SCALAR COEFFICIENTS   /   144]
+= Transposition and a matrix test
+Choose $a$ with $a^n=lambda$. Then $Y$ and $a X$ agree on the determinants through size $r n^3$, hence on the invariant ring. This gives $Y ∼ a X$. Conversely if $Y ∼ a X$, the determinants agree after that scaling at every size. The determinants used on the enlarged family are substitutions in these same polynomials. Indeed a further matrix coefficient of size $l$ on $V ⊗ "Mat"_d$ gives, after regrouping coordinates, matrix coefficients of size $d l$ on $V$. This remains true for any basis chosen for the enlarged parameters.
+
+Thus the normalized determinant orders of the enlarged families differ by $v(a)$ for every lattice, giving the claimed constant difference by page 138. Either one-sided bound sufficed to reach this conclusion, proving the dichotomy on page 142. #h(1fr) □
+
+== An obstruction before enlargement
+For any linear family its pointwise transpose has the same $kappa$ at every lattice. In any basis transposing the entire determinant matrix transposes each auxiliary variable, which just permutes its entries. Thus all the derivatives at the original size agree.
+
+Take the parameter space $"Mat"_2(K)$ and maps $X(u)=u$, $Y(u)=u^"T"$. At size two set
+$ Z=sum_(i,j=1)^2 E_(i j) ⊗ E_(j i). $
+For $X$ this gives the invertible permutation interchanging two tensor factors. For $Y$ it gives $sum_(i,j) E_(j i) ⊗ E_(j i)$, of rank one over every field. Hence the two tuples cannot be equivalent even up to a scalar. Already at size two the one-vector limit and the same argument for the transposed parameter show unbounded differences of both signs.
+
+#band[The input specification determines the classical comparison. For actions of the same algebra the derivative as a function of the lattice gives the semisimplification. For general linear families it gives the lattice valuation of a determinant with matrix variables. Allowing all lattices after a fixed enlargement gives the left-right invariant quotient up to a unit scalar.]
+
+#pagebreak()
+#part[IX   /   From integral orders to scalar readings][CONSTRUCTION   /   145]
 = Why the same label appears twice <action>
 Let $O$ be a discrete valuation ring with fraction field $K$, uniformizer $t$ and $v(t)=1$. Let $A$ be a finite flat commutative unital $O$-algebra of rank $n>0$ with $A ⊗_O K ≃ K^E$, where $E$ has size $n$. The primitive factors label the geometric sheets. Each element of $A$ is integral over $O$ and each of its coordinates belongs to $O$. Flatness gives an injection. The integral closure is $B=O^E$, since its elements are integral over $O$ and it is integrally closed in $K^E$.
 
@@ -2403,7 +2637,7 @@ Disjoint union gives the direct sum of actions. The fiber product of two such fa
 *Example.* For $A=O[x]/(x(x-t^m))$, $m>=1$, evaluation gives the pairs congruent modulo $t^m$. Both abstract fibers stay fixed as $m$ varies. The extension of functions across the collision changes.
 
 #pagebreak()
-#tag[INTEGRAL RESTRICTION   /   133]
+#tag[INTEGRAL RESTRICTION   /   146]
 = An exact test for inclusion
 An integral restriction applies one $O$-linear map to each of the three factors. The factors are kept distinct and in this order. We allow singular maps.
 
@@ -2423,7 +2657,7 @@ Restrictions in both directions give inclusions with equal finite colengths, hen
 A restriction deleting sheets need not be an inclusion in the same ambient algebra. It gives the image order on those sheets. The theorem addresses maps between equally large actions, without a claim that all maps of unequal sizes come from deleting sheets.
 
 #pagebreak()
-#tag[LOCAL RULES   /   134]
+#tag[LOCAL RULES   /   147]
 = From the action to a number
 Place the three factors at $0,a,1$ on a line, $0<a<1$. Fix $s>0$. Use the functional $Pi$ of page 2 for valuation $s v$. Pages 6–18 prove existence and uniqueness here. Page 22 treats the whole line.
 
@@ -2446,7 +2680,7 @@ The product of the diagonal matrix at $0,a$ with an identity wire of size $n$ at
 Take $k$ copies. There are $N=n^k$ columns and row exponents $H$ given by sums of the $h_i$. For any integer $b>=0$ keep the rows with $H<=b$. After dividing each by its own power of $t$, their reductions span a space of dimension $r_b$, the number kept. This space is invariant under the transitive product group. Indeed it is the reduction of $t^(-b)(L ∩ t^b O^N)$ for the row module $L$ of the power, since the unscaled rows extend to an integral basis.
 
 #pagebreak()
-#tag[SYMMETRY AND POWERS   /   135]
+#tag[SYMMETRY AND POWERS   /   148]
 = Recovering a common label
 For a threshold with $r_b>0$, choose $r_b$ columns independent in the reduced matrix. All their translates under the product group $G$ remain independent. With multiplicities, each column occurs in $m=abs(G)r_b/N$ translates by transitivity. Number its occurrences separately from $1$ to $m$.
 
@@ -2456,7 +2690,7 @@ The output is $t^b$ times the common diagonal on $N$ labels and a wire of size $
 $ k Pi(C(V)) + a log abs(G) >= log N + a log m - s b. $
 Writing $m_b$ for the number of rows of exponent exactly $b$, we have $r_b>=m_b$ and
 $ (sum_i exp(-s h_i/a))^k = sum_b m_b exp(-s b/a). $
-Take a largest summand. There are at most $1+k max_i h_i$ summands. Substitute $m$ above, divide by $k$ and pass to the limit. The loss tends to zero and proves the lower bound on page 134.
+Take a largest summand. There are at most $1+k max_i h_i$ summands. Substitute $m$ above, divide by $k$ and pass to the limit. The loss tends to zero and proves the lower bound on page 147.
 
 == Removing the symmetry hypothesis
 For an arbitrary $V$, partition the columns of its $k$th power by the multiplicities $beta$ of the letters in a word. Each type matrix $V_beta$ admits a transitive action by position permutations, realized also on its rows. Set $b_beta=M(V_beta)$ and $N_beta=k! / product_i beta_i!$. Projection onto one type and subadditivity on recombination give
@@ -2464,16 +2698,16 @@ For an arbitrary $V$, partition the columns of its $k$th power by the multiplici
 There are at most $(k+1)^n$ types. The maximum and sum therefore have the same limiting logarithm per copy. This reduction only needs the three local rules. We next express the limit using ordinary minors.
 
 #pagebreak()
-#tag[VARIATIONAL FORMULA   /   136]
+#tag[VARIATIONAL FORMULA   /   149]
 = The calculation by minors
 For $A subset.eq E$ write $delta(A)$ for the least valuation of a minor on exactly those columns, with $delta(emptyset)=0$ and $+infinity$ for dependence. In this section $A$ denotes a subset. For real column prices $u_i$, define $M(V;u)$ by replacing the scaled orders $s alpha_j$ in the matrix formula by consecutive differences of
 $ D_j (u)=min_(abs(A)=j) (s delta(A)-sum_(i in A) u_i), quad D_0=0 $
 up to the rank. At rational multiples of $s$ this amounts to scaling columns over a ramified extension, by the determinantal ideal formula. All finite differences used here are continuous in the prices.
 
-Let $P$ be the closed convex hull of all $(beta/k,b_beta/k)$ from page 135. Heights are bounded above by $M(V)$ and below using a nonzero entry per column. Use the entropy $H(p)=-sum_i p_i log p_i$ with $0 log 0=0$. Then
+Let $P$ be the closed convex hull of all $(beta/k,b_beta/k)$ from page 148. Heights are bounded above by $M(V)$ and below using a nonzero entry per column. Use the entropy $H(p)=-sum_i p_i log p_i$ with $0 log 0=0$. Then
 $ log Z(V) &= max_((p,b) in P) (b+(1-a) H(p)), \
   M(V;u) &= max_((p,b) in P) (b+p · u). $
-For the first equality apply $log N_beta=k H(beta/k)+O_n (log(k+1))$ to page 135. Concatenating words embeds the tensor product of two type matrices as a column restriction of the combined type. Thus convex combinations can be approximated in frequency with at least the proposed height, repeating each type proportionally to its weight divided by its length. This justifies the convex hull and the limiting maximum.
+For the first equality apply $log N_beta=k H(beta/k)+O_n (log(k+1))$ to page 148. Concatenating words embeds the tensor product of two type matrices as a column restriction of the combined type. Thus convex combinations can be approximated in frequency with at least the proposed height, repeating each type proportionally to its weight divided by its length. This justifies the convex hull and the limiting maximum.
 
 For the second equality a priced type gains $beta · u$. Recombining the matrices costs at most $a n log(k+1)$ in log value over the largest type. Indeed, for column concatenation the numbers of Smith orders below each threshold are subadditive. After common integral scaling these are minimal generator counts for images modulo powers of the uniformizer, and the images add. Summing the threshold bounds with positive geometric weights proves the estimate. Smith orders add under tensor products. This proves the assertion at rational prices in units of $s$ and then by continuity.
 
@@ -2481,18 +2715,18 @@ For the second equality a priced type gains $beta · u$. Recombining the matrice
 At a maximizer of the first display involving $P$, all frequencies are positive. Mixing in a missing pure letter gains entropy of order $-epsilon log epsilon$ at linear cost. The directional derivative then gives the supporting price $u_i=-(1-a)log p_i$. Conversely $H(x)<=-sum_i x_i log p_i$ gives the bound for every trial.
 
 #pagebreak()
-#tag[COMPARISON   /   137]
+#tag[COMPARISON   /   150]
 = What the scalar table remembers <comparison>
 Return to a full lattice $L subset.eq O^E$ with generating matrix $V$. Write $L_S$ for its projection. Then $delta(S)="length"_O (O^S slash L_S)$ by Smith reduction. Write $Z_s (S)$ for the reading on $S$.
 
 #band[*Theorem B.* At any fixed $a,s$ in the stated ranges and any cutoff $k$, three labelled tables on $abs(S)<=k$ determine each other. They are the readings $Z_s (S)$, the colengths $delta(S)$ and the Smith lists on the projected lattices.]
 
-*Proof.* Let $m=abs(S)>0$, $w(A)=exp(-s delta(A)/a)$ and $d_i=p_i^((1-a)/a)$ for positive probabilities on $S$. Exponentiating the differences on page 136 gives
+*Proof.* Let $m=abs(S)>0$, $w(A)=exp(-s delta(A)/a)$ and $d_i=p_i^((1-a)/a)$ for positive probabilities on $S$. Exponentiating the differences on page 149 gives
 $ G_j=max_(A subset.eq S, abs(A)=j) w(A) product_(i in S without A)d_i, quad
  F(S)=Z_s (S)^(1/a)=inf_p sum_(j=1)^m G_j/G_(j-1). $
 The common product of the $d_i$ cancels in the ratios. For the inverse, assume proper subset weights known. Write $U$ for the sum of the first $m-1$ terms and $B=G_(m-1)$. Then $0<B<=1$ and
 $ w(S)=sup_p B(F(S)-U). $
-Indeed the last term in the objective is $w(S)/B$. A trial within $epsilon$ of the infimum gives a lower bound missing at most $B epsilon$. This proves inversion by induction from the empty weight one. Finally the sum of the first $j$ Smith orders on $S$ is the minimum of $delta(A)$ over its $j$-subsets. Taking $j=m$ recovers the full colength. Page 274 extends this to arbitrary ranks. #h(1fr) □
+Indeed the last term in the objective is $w(S)/B$. A trial within $epsilon$ of the infimum gives a lower bound missing at most $B epsilon$. This proves inversion by induction from the empty weight one. Finally the sum of the first $j$ Smith orders on $S$ is the minimum of $delta(A)$ over its $j$-subsets. Taking $j=m$ recovers the full colength. Page 287 extends this to arbitrary ranks. #h(1fr) □
 
 == A single subset with variable scale
 The full rank assumption also gives a direct differential interpretation. Let $alpha_i$ be the Smith orders on $S$. Then
@@ -2502,7 +2736,7 @@ For the upper bound use uniform probabilities. For the lower bound apply the ari
 The limit uses the numerical formula across scales. It requires no common choice of optimizers.
 
 #pagebreak()
-#tag[MONOTONICITY   /   138]
+#tag[MONOTONICITY   /   151]
 = When equality forces membership
 The comparison theorem uses many restrictions to invert a scalar table. For two comparable lattices, one scalar gives a strict test.
 
@@ -2514,7 +2748,7 @@ Here $Z_s (L)$ denotes the full reading of any generating matrix. The lattices n
 $ y_j <= x_j <= s c, quad sum_j (x_j-y_j) = s ℓ. $
 For rational prices in units of $s$, extend the ring and apply the same diagonal column scaling to both lattices. The inclusions persist and the smaller priced lattice still contains $t^c O^E$ over the extended ring because each price is nonnegative. Inclusion decreases every ordered Smith exponent. Indeed, after common integral scaling the image of the smaller lattice modulo any uniformizer power is a submodule of the larger image. Over a discrete valuation ring such a submodule needs at most as many generators, by lifting to a free presentation. The resulting threshold inequalities give the coordinatewise bounds. The sum follows by the top determinant, since the price corrections cancel. Continuity gives the real case.
 
-Now $exp(-y_j/a)-exp(-x_j/a) >= exp(-s c/a)(x_j-y_j)/a$ by the mean value theorem. Sum and take infima on the common probability simplex of page 136. The bound is independent of the probabilities. #h(1fr) □
+Now $exp(-y_j/a)-exp(-x_j/a) >= exp(-s c/a)(x_j-y_j)/a$ by the mean value theorem. Sum and take infima on the common probability simplex of page 149. The bound is independent of the probabilities. #h(1fr) □
 
 == Appending a function
 For specified values $f in O^E$ append one row $f$ to a generating matrix of $L$. The new row span is $L+O f$. The full reading stays equal exactly when $f in L$. The length gained is the least $h>=0$ with $t^h f in L$, by the annihilator of the class of $f$.
@@ -2522,14 +2756,14 @@ For specified values $f in O^E$ append one row $f$ to a generating matrix of $L$
 Thus the set of rows that leave the reading unchanged is precisely the lattice. This test requires the ability to supply an external row with identified coordinates. A classical Smith computation also performs it. The next example shows why ordinary subset data cannot replace that input.
 
 #pagebreak()
-#tag[SEPARATION   /   139]
+#tag[SEPARATION   /   152]
 = Three sheets already hide a parameter
 Take $O=QQ[[t]]$, a list $x$ of $n$ distinct rational numbers and the subalgebra $A_x=O[t x]$ of $O^n$. Equivalently this is the coordinate ring of $product_i (X-t x_i)=0$ over $O$. A basis has rows $t^j x^j$ for $0<=j<n$, with powers coordinatewise. For any $m$ columns the first $m$ rows give a Vandermonde unit times $t^(m(m-1)/2)$. Other row choices contribute at least this order. Therefore
 $ delta(S)=binom(abs(S),2), quad (alpha_j)=(0,1,dots,m-1). $
 
 #band[*Theorem D.* All these orders of the same rank have identical readings on labelled subsets with function leg at zero for every positive scale and every interior site, even with repeated sheet labels. Two of the orders have equivalent integral action tensors exactly when their point sets are affinely equivalent over $QQ$.]
 
-*Proof.* For ordinary subsets apply Theorem B. On repeating columns every minor that uses a duplicate vanishes, while the other minima are unchanged. Page 136 applies up to the rank and gives identical readings.
+*Proof.* For ordinary subsets apply Theorem B. On repeating columns every minor that uses a duplicate vanishes, while the other minima are unchanged. Page 149 applies up to the rank and gives identical readings.
 
 By Theorem A the orders must agree after relabelling for integral equivalence. Modulo $t^2$ every element of $A_x$ has form $c bold(1)+t(d bold(1)+b x)$ with $c,d,b in QQ$. Thus $t y in A_x$ forces $y=d bold(1)+b x$, with $b != 0$ for $n>=2$. Conversely this relation makes the two generators expressible in terms of one another. Rank one is immediate. #h(1fr) □
 
@@ -2539,7 +2773,7 @@ Take $x=(0,1,2)$ and $y=(0,1,3)$. Only the first set contains the midpoint of th
 At $a=1/2$, $exp(-2s)=1/2$, both original squared readings are $3(1+1/2+1/4)=21/4$. Appending $t x$ preserves the first. In the second the rows $bold(1),t y,t x$ span $O bold(1)+t O^3$, giving $3(1+1/2+1/2)=6$. For either computation the subset weights depend only on size. Sorting probabilities increasingly gives the objective $sum_j exp(-2s alpha_j)/p_j$, minimized at uniform probabilities by rearrangement and $sum 1/p_j>=n^2$.
 
 #pagebreak()
-#tag[FINITE OPTIMIZATION   /   140]
+#tag[FINITE OPTIMIZATION   /   153]
 = An exact formula using permutations <scale>
 Let $L subset.eq O^E$ be a full lattice, $n=abs(E)$ and $q=exp(-s/a)$. For a permutation $pi$ define the vector $h^pi$ by giving label $i$ the increment $delta(S ∪ {i})-delta(S)$, where $S$ consists of its predecessors. Write $cal(H)$ for the finite set of these vectors. Every vector sums to $D=delta(E)$. For a probability law on $cal(H)$, write $𝔼$ for expectation and $h$ for the random vector.
 
@@ -2551,12 +2785,12 @@ The same law must be used on all coordinates. This formula involves no limiting 
 $ sum_(j=1)^n P_j/P_(j-1) = max_(h in cal(H)) sum_i y_i q^(h_i). $
 To see this, first take $y_i=q^(r_i)$ for rational $r_i$ and scale columns over an extension. In any prescribed order, triangularize by integral row operations using a least-valuation pivot in each residual column. The pivot valuations are $h_i+r_i$ because the prefix minor of the pivot rows gives the determinant ideal for that prefix. Any subset of diagonal entries gives a triangular minor. Thus the sum of the smallest $j$ pivot valuations is at least the sum of the first $j$ Smith orders, with equality for $j=n$. Convexity of the exponential under majorization gives the upper bound. Choosing a least-valuation entry of the whole residual rectangle at every step gives Smith pivots and equality. Continuity removes rationality.
 
-Take $y_i=p_i^(-(1-a)/a)$ for a positive probability vector $p$. Page 137 expresses $Z_s^(1/a)$ as the infimum of the displayed maximum. For any fixed attainable $x_i=𝔼 q^(h_i)$ the minimum of $x · y$ is $(sum_i x_i^a)^(1/a)$ at $p_i=x_i^a/sum_j x_j^a$, by differentiation and convexity.
+Take $y_i=p_i^(-(1-a)/a)$ for a positive probability vector $p$. Page 150 expresses $Z_s^(1/a)$ as the infimum of the displayed maximum. For any fixed attainable $x_i=𝔼 q^(h_i)$ the minimum of $x · y$ is $(sum_i x_i^a)^(1/a)$ at $p_i=x_i^a/sum_j x_j^a$, by differentiation and convexity.
 
 Now choose $x$ maximizing $sum_i x_i^a$ on the convex hull. Its gradient supports that hull, and the associated $y$ is proportional to the gradient. Thus this same $x$ maximizes the linear objective at its minimizing $p$. This proves the lemma. #h(1fr) □
 
 #pagebreak()
-#tag[SCALE VARIATION   /   141]
+#tag[SCALE VARIATION   /   154]
 = Beyond the interpolation colength
 Keep $a$ fixed. For a law in the lemma let $mu=𝔼 h$, $v_i=𝔼 h_i^2$ and $w_i=𝔼 h_i^3$. We use right-hand variations at zero. Write $norm(·)^2$ for the Euclidean squared norm.
 
@@ -2578,11 +2812,11 @@ $ R=sum_i (w_i -3(1-a) mu_i v_i +(1-a)(2-a) mu_i^3). $
 The coefficient of $s^3$ is $-min R/(6a^2)$, with remainder $o(s^3)$. Indeed the Taylor expansion for each law has this cubic term and uniform fourth-order error. Any limit point of optimizing laws as $s$ decreases to zero maximizes the quadratic term. Its quadratic deficit is nonnegative, giving the cubic upper bound. A fixed minimizing law among the quadratic maximizers gives the reverse bound.
 
 #pagebreak()
-#tag[REGULARITY   /   142]
+#tag[REGULARITY   /   155]
 = Why the expansion is analytic
 The variational formula is a maximum, so differentiating an arbitrarily selected optimizing law could miss changes of optimizer. In fact $Z_s$ admits a real analytic extension across zero from the right. This does not imply analyticity at every positive scale.
 
-*Proof.* The feasible polytope on page 140 is the convex hull of finitely many analytic vectors $c_h (s)=(exp(-s h_i/a))_i$. Its unique maximizing vector for $F(x)=sum_i x_i^a$ tends to $bold(1)$ as $s$ tends to zero. At each positive $s$ write the optimizer as a strictly positive convex combination of affinely independent vertices. One can remove affine dependencies by changing the coefficients until at least one becomes zero. The gradient of $F$ annihilates the span of their differences, since sufficiently small perturbations in this span preserve feasibility.
+*Proof.* The feasible polytope on page 153 is the convex hull of finitely many analytic vectors $c_h (s)=(exp(-s h_i/a))_i$. Its unique maximizing vector for $F(x)=sum_i x_i^a$ tends to $bold(1)$ as $s$ tends to zero. At each positive $s$ write the optimizer as a strictly positive convex combination of affinely independent vertices. One can remove affine dependencies by changing the coefficients until at least one becomes zero. The gradient of $F$ annihilates the span of their differences, since sufficiently small perturbations in this span preserve feasibility.
 
 == Keeping the tangent spaces at zero
 Fix a subset of vertices that occurs along a sequence tending to zero. Choose one as $c_0 (s)$ and form the matrix $B(s)$ of differences from it. For nontrivial subsets the matrix has full column rank for all sufficiently small positive $s$, since a nonzero analytic minor cannot have accumulating zeros at zero. The orthogonal projection
@@ -2596,7 +2830,7 @@ At $(s,z)=(0,0)$ this holds by the chosen sequence and stationarity. The derivat
 There are finitely many subsets. Discard those absent near zero. Any two candidate values either coincide as germs or are strictly ordered on a sufficiently small positive interval. The optimum is continuous by compactness of the fixed probability simplex. It must follow a single analytic germ on this interval. #h(1fr) □
 
 #pagebreak()
-#tag[GEOMETRIC INTERPRETATION   /   143]
+#tag[GEOMETRIC INTERPRETATION   /   156]
 = The minimum norm behind variation
 Fix distinct points $p_i$ in an affine space over a field $k$. Evaluate polynomials over $k[[t]]$ on the sections $t p_i$. The resulting order is local since the sections have the same center and the row module contains a power of $t$ times the normalization by interpolation. More explicitly, elements with nonzero common residue are units by the characteristic polynomial of multiplication. All other elements lie in the kernel of reduction to that residue.
 
@@ -2613,7 +2847,7 @@ $ (1-a)/a norm(mu_* - D/n bold(1))^2. $]
 This follows from Theorem E and the common coordinate sum. The convex hull is the base polytope for the supermodular colength with constraints $x(S)>=delta(S)$ and $x(E)=D$. Indeed $delta$ is supermodular by the rank formula, so each prefix vector satisfies these inequalities. For any linear objective, putting the largest coefficients first attains its minimum by summation by parts. This proves the reverse inclusion by separation. After sign reversal the minimum-norm problem is classical principal partition theory [4].
 
 #pagebreak()
-#tag[SEPARATION AT SMALL SCALE   /   144]
+#tag[SEPARATION AT SMALL SCALE   /   157]
 = Identical small restrictions
 For integers $k>=3$ and $1<=b<=k-1$, put $m=k+b$ and $n=m+1$. Over the rationals use two configurations in dimension $k$.
 
@@ -2630,10 +2864,10 @@ Every $k$ points are affinely independent by Vandermonde interpolation and the i
 == Second variation
 For $U$ the mean of a uniform random permutation is constant by rank symmetry. For $V$ the last coordinate is separated by degree one, so $h_o<=1$. Every mean has coordinate sum $D=k+2b$ and $D/n>=1$. The minimum-norm mean therefore has $mu_o=1$, with all other entries equal to $(D-1)/m$. It is attained by uniformly ordering $F$ before $o$, since all ranks on $F$ depend only on size. The difference between these squared norms is
 $ 1+(D-1)^2/m - D^2/n = (b-1)^2/(m n). $
-Page 143 gives the claimed gap.
+Page 156 gives the claimed gap.
 
 #pagebreak()
-#tag[THE EXACT THRESHOLD   /   145]
+#tag[THE EXACT THRESHOLD   /   158]
 = When the two readings coincide
 Set $q=exp(-s/a)$ and define
 $ u=(1+k q+b q^2)/n, quad f=(1+(k-1)q+b q^2)/m. $
@@ -2648,14 +2882,14 @@ For $k>=3$, $k+3$ is the smallest size allowing a difference in full readings am
 Indeed, for $n<=k+2$ quadratics interpolate. For any target, split the others into two groups of at most $k-1$ points. For each group an affine linear form can vanish on it and be one on the target. Multiply the forms. The common Smith list now fixes the affine rank $r$. If $n<=k$, or if $r$ equals either $n$ or $k$, all affine ranks depend only on size. The remaining case is $n=k+2$, $r=k+1$. There is just one independent affine relation. Its support has size $k+2$ or $k+1$. In the first case ranks depend only on size. In the second, the support is a circuit and the excluded point is independent of its span. This gives precisely the rank pattern of $V$ for $b=1$. Both have the same full reading as the uniform pattern by the formula above.
 
 #pagebreak()
-#tag[STATISTICAL EXAMPLE   /   146]
+#tag[STATISTICAL EXAMPLE   /   159]
 = The full symmetric collision
 The statistics chapter treats a variance hyperplane with two groups of sizes $p$ and $r$. The sample is one on the first group and $T/r$ on the second. At $T_0=2p+p^2/r$, for odd $p>=3$, the completed local score algebra is the ring of the lines through the sign vectors in $p$ coordinates, taken up to reversal. Put $d=p-1$ and $n=2^d$. Each line is unramified over the parameter $T-T_0$.
 
 == The parameter need not be the same on every line
 On each component its line coordinate and $T-T_0$ differ by a unit factor. Truncation in the product of the normalization rings is therefore identical for the two choices of coordinate, at every precision and on every subset. This is the only comparison required for the colengths. Homogeneous degree $j$ on the directions becomes degree at most $j$ on the affine cube by setting the last sign to one.
 
-The squarefree sign characters form a basis over the reals by orthogonality. Those indexed by sets of size at most $j$ span the degree-$j$ space. The Smith order $j$ thus has multiplicity $binom(d,j)$. Independent sign flips act transitively on the labels and preserve every restricted rank. Averaging over permutations in the lemma on page 140 therefore attains the constant vector. The binomial theorem gives
+The squarefree sign characters form a basis over the reals by orthogonality. Those indexed by sets of size at most $j$ span the degree-$j$ space. The Smith order $j$ thus has multiplicity $binom(d,j)$. Independent sign flips act transitively on the labels and preserve every restricted rank. Averaging over permutations in the lemma on page 153 therefore attains the constant vector. The binomial theorem gives
 #band[$ Z_s = n ((1+exp(-s/a))/2)^(a d), $
 $ D=n d/2, quad K_a=n/4 (d^2 + d/a). $]
 
@@ -2665,12 +2899,12 @@ For $p=5$ the sixteen local sheets give $D=32$ and $K_(1/2)=96$. This is the who
 A marked branch changes the statistical problem. As proved in *Critical points of linear covariance models*, the four-point colengths through the mark distinguish rectangles. They give folded Hamming distances and hence labelled indices once the real side is chosen. In contrast, the full reading here is forced by the Smith list because the sign directions are transitive. Theorem F shows why the same simplification cannot be expected from a general collision.
 
 #pagebreak()
-#tag[APPLICATIONS   /   147]
+#tag[APPLICATIONS   /   160]
 = Three ways to use the comparison
 == Projecting an algebraic curve
 Let $A=O[z] subset.eq B$ be two free orders of the same rank in a generically separable algebra, for example the projected and normalized orders of a curve over a sample line. In this paragraph the letter $B$ refers to the larger order before splitting. For a basis inclusion $P$, their trace matrices satisfy $T_A=P T_B P^("T")$. Therefore
 $ v("disc" A)=v("disc" B)+2 "length"_O (B slash A). $
-After a common splitting extension the trace matrix is the evaluation matrix times its transpose. With valuation normalized on the original base, each order contributes twice its full colength to its discriminant valuation. Page 137 then expresses the excess discriminant as twice the difference of the infinitesimal losses.
+After a common splitting extension the trace matrix is the evaluation matrix times its transpose. With valuation normalized on the original base, each order contributes twice its full colength to its discriminant valuation. Page 150 then expresses the excess discriminant as twice the difference of the infinitesimal losses.
 
 For a simple fold $u^2=t$, the two roots differ by order $1/2$ in residue characteristic zero. At a transverse coincidence of projected values of two unramified branches the projected pair instead has order one, while the normalized pair has order zero. This accounts for a square factor in a projected discriminant. The classical basis calculation is independent of placement.
 
@@ -2680,10 +2914,10 @@ On a variance hyperplane the symmetric collision for an odd group size has a loc
 On four lines the colength is three or four. The second case detects a rectangle. The statistics chapter uses only four-sets containing the marked symmetric sheet to infer the distances in a folded cube. The Hessian then gives the two Morse indices on each sheet. For odd group size the valuations supply neither the mark nor the real side. For even group size ramification identifies the mark, as shown in the statistics chapter.
 
 == Repeating entire branches
-Repeating a column leaves its span unchanged. In the action each copy occupies a new coordinate in both sheet legs. Even one primitive column repeated $m$ times has reading $m^(1-a)$ by the identity wire rule. Thus the choice of allowed measurements matters. The theorem on page 160 uses repeated observations with the same multiplicity on all sheets of one branch to recover a multibranch Hilbert function. It needs the grouping and the branch indices as additional inputs.
+Repeating a column leaves its span unchanged. In the action each copy occupies a new coordinate in both sheet legs. Even one primitive column repeated $m$ times has reading $m^(1-a)$ by the identity wire rule. Thus the choice of allowed measurements matters. The theorem on page 173 uses repeated observations with the same multiplicity on all sheets of one branch to recover a multibranch Hilbert function. It needs the grouping and the branch indices as additional inputs.
 
 #pagebreak()
-#part[IX   /   Critical curves and real orientation][CURVE SINGULARITIES   /   148]
+#part[X   /   Critical curves and real orientation][CURVE SINGULARITIES   /   161]
 = First variation and the discriminant <curves>
 Let $A$ be the complete local ring of a reduced complex curve germ, finite flat of rank $N$ over $O=CC[[t]]$. Write its normalization as $B=⨁_i CC[[u_i]]$ with $t=u_i^(e_i)$ on branch $i$. There are $r$ branches and $sum_i e_i=N$. Set $Delta=dim_CC (B slash A)$ and let $mu_C$ denote the Milnor number of the curve germ.
 
@@ -2693,7 +2927,7 @@ Split by $t=pi^L$ with every $e_i$ dividing $L$. Evaluate an $O$-basis of $A$ on
 $ -2 Z'_0 = v("disc" A) = 2 Delta + N-r = mu_C + N-1. $
 If $A$ is the relative complete intersection of a critical locus, the same integer is the sum of the orders of the Hessian determinants on its generic sheets, under the hypotheses below.]
 
-*Proof.* The split trace matrix is $V V^("T")$. Page 137 identifies $-Z'_0$ with $v(det V)$. A basis inclusion into $B$ has determinant of order $Delta$. The normalized branch $u_i^(e_i)=t$ contributes $e_i-1$ to the discriminant by differentiating the defining polynomial. Now apply $mu_C=2 Delta-r+1$ [5]. #h(1fr) □
+*Proof.* The split trace matrix is $V V^("T")$. Page 150 identifies $-Z'_0$ with $v(det V)$. A basis inclusion into $B$ has determinant of order $Delta$. The normalized branch $u_i^(e_i)=t$ contributes $e_i-1$ to the discriminant by differentiating the defining polynomial. Now apply $mu_C=2 Delta-r+1$ [5]. #h(1fr) □
 
 == Critical loci and relative duality
 Suppose the family is cut out in smooth relative coordinates by as many equations as variables, a finite flat local complete intersection with generically simple solutions. Write $J$ for its relative Jacobian determinant. We use the classical different identity [6]
@@ -2703,7 +2937,7 @@ in the generic algebra. One may work with a finite algebraic presentation and co
 The trace dual has determinant order opposite to that of $A$ after splitting. Taking determinants proves the last assertion. Here $mu_C$ belongs to the total curve. The length $N$ of the special critical algebra is a different invariant.
 
 #pagebreak()
-#tag[DUALITY   /   149]
+#tag[DUALITY   /   162]
 = A normalization forced by the different
 Let $b_j=v(J_j)$ on sheet $j$, and $w_j=b_j/2$. In the split order the conductor on sheet $j$ has exponent $b_j$ in base units. Indeed $A^∨=J^(-1)A$ still holds after flat base change. Projection of the dual to $j$ is the dual of the lattice supported at $j$ in the order, by extension of a basis of this saturated submodule. The projected dual is $J_j^(-1) O'$ where $O'=CC[[pi]]$. Equivalently, deleting the sheet gives an exact sequence with kernel the quotient by the supported lattice, so
 $ b_j=delta(E)-delta(E without {j})=-Z'_0 (E)+ Z'_0 (E without {j}). $
@@ -2712,16 +2946,16 @@ Increase $L$ if necessary. Lower the order of column $j$ by $w_j$, using the sca
 
 #band[*Theorem H.* Let $beta_1<=dots<=beta_N$ be the Smith orders of $W$. Then $beta_j=-beta_(N+1-j)$ and
 $ Y_0=N, quad Y'_0=0, quad Y''_0 = 1/a sum_j beta_j^2 . $
-The centered reading has an even analytic germ at zero. Pages 151–152 give the stronger formula that proves evenness.]
+The centered reading has an even analytic germ at zero. Pages 164–165 give the stronger formula that proves evenness.]
 
 *Proof of the derivative formulas.* The row lattice of $W$ is its trace dual up to coordinate units by the choice of the half shift. Its dual matrix is $W^(-"T")$, proving symmetry. Complementary minors of the inverse give $delta_W (S)=delta_W (E without S)$ since $v(det W)=0$. Reversing a permutation therefore negates its vector of increments.
 
-Page 140 shows that the sorted increments are majorized by the Smith list, with equality attained by Smith pivoting. Thus their squared norm is at most $sum_j beta_j^2$. A maximizing vector and its negative, each with probability one half, have mean zero and attain the upper bound in Theorem E. #h(1fr) □
+Page 153 shows that the sorted increments are majorized by the Smith list, with equality attained by Smith pivoting. Thus their squared norm is at most $sum_j beta_j^2$. A maximizing vector and its negative, each with probability one half, have mean zero and attain the upper bound in Theorem E. #h(1fr) □
 
 This is a second measurement with prescribed column weights. Unweighted readings on the full set alone have not been assumed to supply the individual weights. The labelled hierarchy supplies them by deletion.
 
 #pagebreak()
-#tag[THE HILBERT FUNCTION   /   150]
+#tag[THE HILBERT FUNCTION   /   163]
 = A formula in branch coordinates
 On the original normalization let $c_i$ be the conductor exponent on branch $i$ in units of $u_i$. Since $A:B=J B^∨$ and $B_i^∨=u_i^(1-e_i) B_i$, the common weight on this branch is
 $ w_i=(c_i+e_i-1)/(2e_i). $
@@ -2743,7 +2977,7 @@ As a module over the original base, a function after splitting has a unique expr
 Finally symmetry gives $sum_j beta_j^2=4 integral_0^infinity x(H_x-H_(x+1)) thin d x$. Translating the second integral proves the stated formula. Only finitely many steps contribute.
 
 #pagebreak()
-#tag[RESIDUE FLAGS   /   151]
+#tag[RESIDUE FLAGS   /   164]
 = Which permutations remain active?
 Let $cal(H)_*$ be the set of centered increment vectors with maximum squared norm. By strict convexity under majorization these are precisely the attainable permutations of $beta$. We need the way they assign orders to labels.
 
@@ -2756,20 +2990,20 @@ For any ordering of labels, in each $D_b$ greedily select the first independent 
 
 *Proof.* List the selected labels by increasing assigned level. At each prefix ending within a level, the columns selected at earlier levels give an invertible reduced minor on the earlier rows. Extend by enough rows of the current level to obtain a unit minor in $U$, using independence on those rows together with the earlier ones. Its valuation in $W$ is the sum of the corresponding smallest Smith orders. This proves that the assignment occurs.
 
-Conversely, for any maximizing increment vector, take the set of labels assigned orders at most $b$. The triangular minors on page 140 give an upper bound for its minor order by the sum of those increments. This is also the Smith lower bound. At this rank every minimal minor of the displayed row presentation must use exactly the rows through level $b$. Hence the labels form a basis in $D_b$. Scanning by increasing increment recovers all these bases. Finally an adjacent swap changes no other selection decisions since each later span is unchanged. The list of levels is fixed. #h(1fr) □
+Conversely, for any maximizing increment vector, take the set of labels assigned orders at most $b$. The triangular minors on page 153 give an upper bound for its minor order by the sum of those increments. This is also the Smith lower bound. At this rank every minimal minor of the displayed row presentation must use exactly the rows through level $b$. Hence the labels form a basis in $D_b$. Scanning by increasing increment recovers all these bases. Finally an adjacent swap changes no other selection decisions since each later span is unchanged. The list of levels is fixed. #h(1fr) □
 
 Join two labels if some adjacent swap exchanges unequal levels on them. Call the connected components $B$. Each vector in $cal(H)_*$ assigns the same multiset $beta_B$ to $B$, because adjacent swaps connect all orders. Differences of the vectors span precisely the subspace with sum zero on each component, by the edge differences.
 
 #pagebreak()
-#tag[AN EVEN GERM   /   152]
+#tag[AN EVEN GERM   /   165]
 = The exact small-scale formula
-Every multiset $beta_B$ from page 151 is symmetric by reversal. The following expression uses only these multisets. The range of validity may depend on the lattice and on $a$.
+Every multiset $beta_B$ from page 164 is symmetric by reversal. The following expression uses only these multisets. The range of validity may depend on the lattice and on $a$.
 
 #band[*Theorem I.* For all sufficiently small $s>0$,
 $ Y_s = sum_B abs(B) (1/abs(B) sum_(b in beta_B) exp(-s b/a))^a . $
 Multiplicities are included. In particular every odd derivative vanishes at zero. If the graph is connected, the germ is determined by the centered Smith list alone.]
 
-*Proof.* In the formula on page 140 an optimal mean of the increments tends to zero as $s$ tends to zero. Indeed any subsequential limiting law maximizes Theorem E, and the mean there is uniquely zero by Theorem H. Thus the optimizing vector $x=𝔼 exp(-s h/a)$ is $bold(1)+o(s)$ coordinatewise.
+*Proof.* In the formula on page 153 an optimal mean of the increments tends to zero as $s$ tends to zero. Indeed any subsequential limiting law maximizes Theorem E, and the mean there is uniquely zero by Theorem H. Thus the optimizing vector $x=𝔼 exp(-s h/a)$ is $bold(1)+o(s)$ coordinatewise.
 
 Every vertex used with positive weight maximizes the linear functional with coefficients $x_i^(a-1)$, by the supporting gradient. Compare a vertex indexed by $h$ with one indexed by $g in cal(H)_*$. The difference of the linear scores in favor of $g$ is
 $ s^2/(2a^2) (norm(g)^2-norm(h)^2)+o(s^2), $
@@ -2777,12 +3011,12 @@ since both increments sum to zero, the coordinate differences are $O(s)$ and the
 
 All their exponential vectors have the same sum on each block. Concavity bounds the optimum by the displayed formula. To attain it we show that the vector of block averages is feasible. Subtract these averages from each exponential vector and divide by $s$. The resulting vectors belong to the blockwise zero-sum subspace. Their limits are $-h/a$, since the block means of the increments vanish.
 
-These limits span that subspace by page 151 and are closed under negation. Their convex hull contains a relative ball around zero. This persists for small perturbations inside the subspace, by taking the positive minimum of the support function over its unit sphere. The zero-dimensional case is immediate. Hence a convex combination gives the block averages exactly. Symmetry of each block proves evenness. #h(1fr) □
+These limits span that subspace by page 164 and are closed under negation. Their convex hull contains a relative ball around zero. This persists for small perturbations inside the subspace, by taking the positive minimum of the support function over its unit sphere. The zero-dimensional case is immediate. Hence a convex combination gives the block averages exactly. Symmetry of each block proves evenness. #h(1fr) □
 
 A lower squared norm excludes a vector near zero. The argument gives no uniform exclusion at larger scales.
 
 #pagebreak()
-#tag[WHAT THE GERM DETERMINES   /   153]
+#tag[WHAT THE GERM DETERMINES   /   166]
 = Beyond the centered Smith list
 At an irrational interior site, the germ determines the block profiles up to merging identical normalized lists. More precisely, attach to each block the probability measure placing weight $1/abs(B)$ at each entry of $beta_B$, with repetitions. Retain the total number of sheets for every distinct measure.
 
@@ -2798,19 +3032,19 @@ $ 3 ((1+2c)/3)^a, quad 1+2 c^a. $
 Strict concavity separates them for $s>0$ in the common range. Their difference starts at $4(1-a)s^4/(3a^3)$. The uncentered first derivatives already differ here. This example isolates the role of the block partition after centering.
 
 #pagebreak()
-#tag[REAL CRITICAL LOCI   /   154]
+#tag[REAL CRITICAL LOCI   /   167]
 = What survives over the reals?
-Take real analytic critical equations on a smooth relative chart, completed and complexified as on page 148. Assume isolated simple generic critical points. On a sufficiently small real side of the parameter count only points in this germ. Write $M(u)=sum_x u^("ind"(x))$ over its real points, where the index counts negative Hessian eigenvalues. Put $m_0=abs({j: beta_j=0})$.
+Take real analytic critical equations on a smooth relative chart, completed and complexified as on page 161. Assume isolated simple generic critical points. On a sufficiently small real side of the parameter count only points in this germ. Write $M(u)=sum_x u^("ind"(x))$ over its real points, where the index counts negative Hessian eigenvalues. Put $m_0=abs({j: beta_j=0})$.
 
 #band[*Theorem J.* The alternating sum $M(-1)$ is the same on both sides, and
 $ abs(M(-1))<=m_0, quad M(-1) ≡ m_0 quad ("mod" 2) . $
-The full centered germ at an irrational site supplies this bound. On a real unramified branch through the collision the change in index modulo two equals the order of its Hessian determinant, obtained by deletion on page 149.]
+The full centered germ at an irrational site supplies this bound. On a real unramified branch through the collision the change in index modulo two equals the order of its Hessian determinant, obtained by deletion on page 162.]
 
 *Proof.* Relative duality gives a nonsingular trace form $"Tr"(f g/J)$ on the order. Its determinant is a unit, so the signature is constant across zero. A simple real sheet contributes the sign of its Hessian determinant, and a conjugate pair contributes a real plane of signature zero. This proves the assertion about the alternating sum. Equivalently it is the local degree of the gradient by conservation of degree.
 
 Fix one side and split with a positive real parameter, allowing conjugate sheets. In sheet coordinates the form is diagonal with coefficients $1/J_j$. After scaling evaluation by the half orders, its coefficients are units. The resulting matrix of units on the ambient space has a nondegenerate residue form over the reals, with conjugation interchanging each complex pair. Its signature is $M(-1)$ by the same sign calculation.
 
-In this residue space take the leading coefficients at order $-1/L$ of vectors in the centered lattice of order at least $-1/L$. Their complex dimension is the number of negative Smith orders by page 151. The space is conjugation stable, hence has a real form of that dimension. It is totally isotropic for the residue pairing since pairings of lattice vectors are integral. Thus each inertia count is at least $(N-m_0)/2$. This proves the bound and parity. On an unramified real section the determinant changes sign exactly for odd vanishing order, proving the last assertion. #h(1fr) □
+In this residue space take the leading coefficients at order $-1/L$ of vectors in the centered lattice of order at least $-1/L$. Their complex dimension is the number of negative Smith orders by page 164. The space is conjugation stable, hence has a real form of that dimension. It is totally isotropic for the residue pairing since pairings of lattice vectors are integral. Thus each inertia count is at least $(N-m_0)/2$. This proves the bound and parity. On an unramified real section the determinant changes sign exactly for odd vanishing order, proving the last assertion. #h(1fr) □
 
 *Limit.* The objectives $x^3/3-t^2 x plus.minus (y^3/3-t^2 y)$ have the same four labelled critical sections and the same Jacobian orders. On $(t,t)$ the first index goes from two to zero, while the second stays one. Even the entire valuation table misses these signs.
 
@@ -2818,12 +3052,12 @@ In this residue space take the leading coefficients at order $-1/L$ of vectors i
 If the real order is local with real residue field and split over $RR((t))$, Theorem A recovers it up to permutation. Choose any generator of its trace dual in the generic algebra. It differs from $1/J$ by a unit of the order. All coordinates of that unit have the same nonzero residue, so its sign is common near zero. The generator therefore determines the index parities up to simultaneous reversal, and the absolute alternating count exactly. Pages~14–15 of the statistics chapter exhibit two paths in one covariance model where scalar readings lose even that absolute count.
 
 #pagebreak()
-#tag[DEPENDENCIES   /   155]
+#tag[DEPENDENCIES   /   168]
 = Scope and sources
 #band[*What is intrinsic?* The integral tensor class determines the split order. A scalar hierarchy determines projected colengths. Testing external rows recovers membership relative to fixed coordinates. Each assertion specifies the data supplied to the observer.]
 
 == Dependence on arithmetic tensor geometry
-Theorem A is linear algebra over a discrete valuation ring. The passage on pages 134–136 from the placed tensor to a variational formula uses the local rules of [1]. Once that formula is obtained, the inverse, strict inequality and examples are statements about lattices and optimization. Existence of functionals for arbitrary fields is not assumed. One may always use the numerical expression on page 136 as a definition.
+Theorem A is linear algebra over a discrete valuation ring. The passage on pages 147–149 from the placed tensor to a variational formula uses the local rules of [1]. Once that formula is obtained, the inverse, strict inequality and examples are statements about lattices and optimization. Existence of functionals for arbitrary fields is not assumed. One may always use the numerical expression on page 149 as a definition.
 
 The three-sheet example concerns passive observations with the function leg at the left endpoint and the two sheet legs at the remaining sites. It makes no assertion about arbitrary preprocessing of the factors or arbitrary placements in the plane. A general nonlinear model can require additional choices of parameter, integral model, labels, and real chamber.
 
@@ -2832,21 +3066,21 @@ The three-sheet example concerns passive observations with the function leg at t
 
 [2] Y. El Maazouz, #link("https://arxiv.org/abs/2101.00767")[*The Gaussian entropy map in valued fields*], equation (5). After transposition the colengths here are the lattice entropy coordinates. Compare the module perspective in A. Fink and L. Moci, #link("https://arxiv.org/abs/1209.6571")[*Matroids over a ring*].
 
-[3] Earlier drafts in this repository, *Evaluation tensors at three sites*, pp. 3–6, and *The information in three sites*, pp. 2–6. Pages 134–137 consolidate their transitive estimate and restriction comparison in the full lattice setting. The earlier papers contain additional results on contact orders and computation.
+[3] Earlier drafts in this repository, *Evaluation tensors at three sites*, pp. 3–6, and *The information in three sites*, pp. 2–6. Pages 147–150 consolidate their transitive estimate and restriction comparison in the full lattice setting. The earlier papers contain additional results on contact orders and computation.
 
-[4] S. Fujishige, #link("https://www.kurims.kyoto-u.ac.jp/~fujishig/Preprint010208.pdf#page=15")[*Theory of principal partitions revisited*], on minimum norm bases. Page 140 uses the weighted elimination argument of *Three sites from one principal partition*, Lemma 1, in this repository.
+[4] S. Fujishige, #link("https://www.kurims.kyoto-u.ac.jp/~fujishig/Preprint010208.pdf#page=15")[*Theory of principal partitions revisited*], on minimum norm bases. Page 153 uses the weighted elimination argument of *Three sites from one principal partition*, Lemma 1, in this repository.
 
 [5] G.-M. Greuel, #link("https://arxiv.org/pdf/1903.03661#page=52")[*Deformation and smoothing of singularities*], p. 52, for the Buchweitz–Greuel formula on reduced complex curves. We use the Milnor number of the total curve germ.
 
 #pagebreak()
-#tag[READING GUIDE   /   156]
+#tag[READING GUIDE   /   169]
 = From the different to real indices
 
 [6] The Stacks Project, #link("https://stacks.math.columbia.edu/tag/0BWB")[*A formula for the different*], especially Lemmas 49.12.3–4, and #link("https://stacks.math.columbia.edu/tag/0BW0")[*The Dedekind different*]. For a relative complete intersection, the determinant of the relative Jacobian corresponds to the trace under duality. This is the algebraic input to the Hessian normalization.
 
 [7] The present archive, *How many sheets must be observed?*, pp. 3–5, for conductor exponents and complementary minors, and *Branch filtrations from three sites*, pp. 4–7, for Fourier coordinates and the shifted Smith count. For the multibranch filtration see A. Némethi, #link("https://arxiv.org/abs/2306.13889")[*Filtered lattice homology of curve singularities*].
 
-[8] For context on signatures and variations see L. Giraldo, X. Gómez-Mont and P. Mardešić, #link("https://arxiv.org/abs/math/0612275")[*Flags in zero dimensional complete intersections and indices of real vector fields*], and R. Giambò, P. Piccione and A. Portaluri, #link("https://doi.org/10.1016/j.crma.2004.01.004")[*Computation of the Maslov index and the spectral flow via partial signatures*]. The sign argument on page 154 uses only the trace form and a totally isotropic subspace.
+[8] For context on signatures and variations see L. Giraldo, X. Gómez-Mont and P. Mardešić, #link("https://arxiv.org/abs/math/0612275")[*Flags in zero dimensional complete intersections and indices of real vector fields*], and R. Giambò, P. Piccione and A. Portaluri, #link("https://doi.org/10.1016/j.crma.2004.01.004")[*Computation of the Maslov index and the spectral flow via partial signatures*]. The sign argument on page 167 uses only the trace form and a totally isotropic subspace.
 
 == One critical equation
 For $f=x^(m+1)/(m+1)-t^d x$, $m>=2$, $d>=1$, the critical curve is $x^m=t^d$. Its branch count is $gcd(m,d)$ and the Hessian order on every sheet is $d(m-1)/m$. Evaluation of the power basis on the roots is a diagonal times a Fourier matrix, so
@@ -2854,7 +3088,7 @@ $ -2 Z'_0=d(m-1), quad beta_j=d/m (j-(m-1)/2) quad (0<=j<m). $
 This gives $mu_C=(m-1)(d-1)$ and $a Y''_0=d^2 (m^2-1)/(12m)$. The centered zero multiplicity is one for odd $m$ and zero for even $m$. The alternating count attains the bound. A single real point has positive Hessian for odd $m$. For even $m$ there are either no real points or two with opposite signs.
 
 == How to read the last results
-The unweighted first variation gives the discriminant valuation. The half orders of the relative Jacobian determine a self-dual lattice up to units. This turns the optimization on page 141 into the sum of squares on page 149 and then the integral on page 150.
+The unweighted first variation gives the discriminant valuation. The half orders of the relative Jacobian determine a self-dual lattice up to units. This turns the optimization on page 154 into the sum of squares on page 162 and then the integral on page 163.
 
 The germ in Theorem I concerns values near zero. The inverse uses exact analytic continuation of a finite expression. No assertion about stable recovery from floating point measurements is intended. The distributions recovered in the inverse carry multiplicities but no sheet labels.
 
@@ -2864,13 +3098,13 @@ The Lean source #raw("ActionRecovery.lean") treats the midpoint hierarchy under 
 ]
 
 #pagebreak()
-#tag[REAL ORIENTATION   /   157]
+#tag[REAL ORIENTATION   /   170]
 = A sign relation at the conductor <orientation>
 Theorem J gives a bound from unsigned orders. What additional observation recovers the missing signs? We work with a reduced real local curve with real residue field, finite over $RR[[t]]$, with invertible trace dual. Use the real normalization. Its factors are $RR[[u_i]]$ or $CC[[u_i]]$ as real algebras. On each real branch choose $t=alpha_i u_i^(e_i)$ with $alpha_i in {plus.minus 1}$. Such a coordinate is obtained by absorbing a positive unit. The choice fixes a positive half-branch. We assume the branch grouping and these coordinates are available. For the split case take $u_i=t$.
 
-Let $lambda$ generate the trace dual. Write $c_i$ for the conductor exponents on the original normalization. The argument of page 150, now with $J=1/lambda$, gives
+Let $lambda$ generate the trace dual. Write $c_i$ for the conductor exponents on the original normalization. The argument of page 163, now with $J=1/lambda$, gives
 $ lambda_i=L_i u_i^(-d_i)+dots, quad d_i=c_i+e_i-1, quad L_i != 0. $
-On a real branch set $rho_i=alpha_i e_i L_i$. The same definition on a complex factor uses $alpha_i=1$ after a coordinate choice. The exponents $c_i$ can be obtained by deletion as on page 149 with the base valuation. For a singular local ring every $c_i>=1$. Otherwise a full factor belongs to the ring, forcing a single normal branch. We discuss the smooth case separately.
+On a real branch set $rho_i=alpha_i e_i L_i$. The same definition on a complex factor uses $alpha_i=1$ after a coordinate choice. The exponents $c_i$ can be obtained by deletion as on page 162 with the base valuation. For a singular local ring every $c_i>=1$. Otherwise a full factor belongs to the ring, forcing a single normal branch. We discuss the smooth case separately.
 
 #band[*The conductor relation.* Form a vector on the normalization supported on real branches with component $a_i u_i^(c_i-1)$. Then
 $ f in A quad ⇔ quad sum_(i " real") rho_i a_i=0. $
@@ -2881,9 +3115,9 @@ A different dual generator rescales all coefficients by the same nonzero real sc
 This is the leading residue relation for $lambda d t$. The Gorenstein generator and its orientation on the real half-branches have a classical interpretation in Montaldi and van Straten [9].
 
 #pagebreak()
-#tag[POSITIVE TESTS   /   158]
+#tag[POSITIVE TESTS   /   171]
 = One extra binary observation
-Fix one interior placement and one positive scale. Let $f_i$ denote the single supported vector on page 157 with coefficient one. Evaluate these vectors on the split sheets, keeping all conjugates. For two real branches $i,j$, append the row $f_i+z f_j$ to the evaluation matrix and ask
+Fix one interior placement and one positive scale. Let $f_i$ denote the single supported vector on page 170 with coefficient one. Evaluate these vectors on the split sheets, keeping all conjugates. For two real branches $i,j$, append the row $f_i+z f_j$ to the evaluation matrix and ask
 #band[$ "Does some real " z>0 " leave the full reading unchanged?" $]
 The extension of the coefficient ring to split the sheets is faithfully flat, so membership of this row descends to the original order. Theorem C applies over the extension, with valuation measured in base units. The answer is yes precisely for opposite signs of $rho_i,rho_j$. In that case the unique successful value is $-rho_i/rho_j$. All failing choices generate the same larger lattice: the span of the supported rows modulo the order is one dimensional over the real residue field and killed by $t$.
 
@@ -2898,9 +3132,9 @@ Indeed the sign of the reciprocal determinant is the sign of the determinant. Pa
 The alternating count with a calibrated generator is the same on both sides. Averaging the two expressions gives $sum_(i " real", d_i " even") "sign"(L_i)$. Their difference gives $sum_(i " real", c_i " odd") "sign"(rho_i)=0$, the balance of inbound and outbound half-branches in [9].
 
 #pagebreak()
-#tag[INFORMATION COST   /   159]
+#tag[INFORMATION COST   /   172]
 = An exact cost for recovering the signs
-#band[*Theorem K.* On singular real local Gorenstein orders with $r>=3$ real branches, the minimum worst-case number of binary tests on page 158 for the entire relation sign pattern up to common reversal is $r-1$. This holds even if the ordinary and centered scalar hierarchies are supplied at every scale.]
+#band[*Theorem K.* On singular real local Gorenstein orders with $r>=3$ real branches, the minimum worst-case number of binary tests on page 171 for the entire relation sign pattern up to common reversal is $r-1$. This holds even if the ordinary and centered scalar hierarchies are supplied at every scale.]
 
 The upper bound is the reference-branch construction. For the lower bound take $O=RR[[t]]$ and a real vector $rho$ with no zero components and $sum_i rho_i=0$. Put $H=rho^⊥$ in $RR^r$. Inside $O^r$ set
 $ A=RR bold(1)+t H+t^2 O^r. $
@@ -2914,7 +3148,7 @@ The theorem is about binary queries, allowing complete unsigned information and 
 [9] J. Montaldi and D. van Straten, #link("https://download.uni-mainz.de/mathematik/Algebraische%20Geometrie/DvS-Publikationen/One-forms%20on%20singular%20curves%20and%20the%20topology%20of%20real%20curve%20singularities%20-%201990.pdf#page=9")[*One-forms on singular curves and the topology of real curve singularities*], especially §1 and Corollary 2.8. The binary comparison with evaluation measurements uses the earlier membership theorem. The real orientation is additional structure on the normalization.
 
 #pagebreak()
-#part[X   /   Recovering a branch filtration][WHOLE BRANCHES   /   160]
+#part[XI   /   Recovering a branch filtration][WHOLE BRANCHES   /   173]
 = A bounded number of readings <branches>
 What can the action recover when we cannot select individual sheets? Let $A$ be a complete reduced complex curve ring with labelled branches. Its normalization is $B=limits(⊕)_i CC[[u_i]]$. Fix a parameter $t=u_i^(e_i)$ on branch $i$ after absorbing units. The indices $e=(e_1,dots,e_r)$ and an upper bound $D$ for $Delta=dim_CC (B slash A)$ are supplied. The target is the entire multibranch Hilbert function
 $ H(ell)=dim_CC "im"(A arrow.r limits(⊕)_i CC[[u_i]] slash (u_i^(ell_i))). $
@@ -2929,12 +3163,12 @@ Split over $pi^L=t$, where $L="lcm"_i e_i$. A query repeats every sheet of branc
 
 The classical computation is polynomial in $D+1$ for fixed indices. The constants need not be small. With a list chosen before any answers the query bound becomes $O_e ((D+1)^(r-1))$.]
 
-When every index is at least two and some index is at least three, this last bound is sharp. For $r>=3$ in that range the linear copy bound is sharp even adaptively. Both lower bounds allow varying discounts and omission of branches. Page 177 gives the classification including small indices.
+When every index is at least two and some index is at least three, this last bound is sharp. For $r>=3$ in that range the linear copy bound is sharp even adaptively. Both lower bounds allow varying discounts and omission of branches. Page 190 gives the classification including small indices.
 
-The calculation develops the whole-branch problem on page 147. The earlier #link("../invariants/branch-filtrations.pdf")[branch filtration study] proved recoverability, and the #link("../invariants/repetition-bounds.pdf")[copy budget study] obtained a bounded adaptive query count for two branches. Here we treat arbitrary fixed branch data and finite precision.
+The calculation develops the whole-branch problem on page 160. The earlier #link("../invariants/branch-filtrations.pdf")[branch filtration study] proved recoverability, and the #link("../invariants/repetition-bounds.pdf")[copy budget study] obtained a bounded adaptive query count for two branches. Here we treat arbitrary fixed branch data and finite precision.
 
 #pagebreak()
-#tag[THE CLASSICAL QUANTITY   /   161]
+#tag[THE CLASSICAL QUANTITY   /   174]
 = Power columns and a Hilbert function
 Put $O=CC[[t]]$, $n=sum_i e_i$, $P=L(D+1)$. Use the basis of $B$ consisting of $u_i^j$ supported on branch $i$, for $0<=j<e_i$. Let $W$ express an $O$-basis of $A$ in this basis. After splitting the evaluation matrix is
 $ W "diag"(pi^(L j slash e_i))  (limits(⊕)_i (zeta_i^(j k))_(j,k)), $
@@ -2950,16 +3184,16 @@ To see this, take a least entry as pivot at each step. Row clearing uses integra
 The quotient $B slash A$ is killed by $t^D$. Thus we need only $0<=ell_i<=e_i D$ and can add the excess on each coordinate separately. The proof applies to any full $O$-lattice in $B$ of the indicated defect.
 
 #pagebreak()
-#tag[FROM TENSOR TO SUPPORT FUNCTION   /   162]
+#tag[FROM TENSOR TO SUPPORT FUNCTION   /   175]
 = How counts enter a price calculation
-Write $y_i=q^(-w_i)>0$. Let $M(y)$ be the sum of $q^beta$ over the Smith orders of the power matrix with branch shifts $-w_i$ in $pi$ units. Use rational shifts and then continuity. By page 140
+Write $y_i=q^(-w_i)>0$. Let $M(y)$ be the sum of $q^beta$ over the Smith orders of the power matrix with branch shifts $-w_i$ in $pi$ units. Use rational shifts and then continuity. By page 153
 $ M(y)=max_a a dot y, quad a_i=sum_(j=0)^(e_i-1) q^(h_(i j)), $
 where a common permutation of the power columns gives the increments $h_(i j)$. There are at most $n!$ forms and $q^P e_i<=a_i<=e_i$.
 
-#band[Write $Z(c)$ for the observation on page 160. Then
+#band[Write $Z(c)$ for the observation on page 173. Then
 $ 2 Z(c)=min_(y>0) (M(y)+sum_i e_i c_i slash y_i). $]
 
-Indeed at the midpoint page 136 minimizes the Smith sum with individual prices $1/p_j$ and $sum p_j=1$, giving $Z^2$. Freeing the common scale gives the displayed minimum, initially with individual prices. The Smith sum is convex in these prices. For duplicates one uses the maximum price of the copies before applying page 140, since column subtraction deletes every copy of a column except one with the largest price. The positive slopes in the original matrix and the reciprocal charges give existence and uniqueness.
+Indeed at the midpoint page 149 minimizes the Smith sum with individual prices $1/p_j$ and $sum p_j=1$, giving $Z^2$. Freeing the common scale gives the displayed minimum, initially with individual prices. The Smith sum is convex in these prices. For duplicates one uses the maximum price of the copies before applying page 153, since column subtraction deletes every copy of a column except one with the largest price. The positive slopes in the original matrix and the reciprocal charges give existence and uniqueness.
 
 Cyclic inertia preserves all minor orders and acts transitively on the sheets of each branch. Permutations preserve the copies of each sheet. Hence the unique optimum is constant on each branch, justifying both the power calculation and the factor $e_i c_i$. This is where repetition changes the answer even though it preserves every nonzero Smith factor of the unpriced matrix.
 
@@ -2969,7 +3203,7 @@ $ b_i y_i^2=e_i c_i. $
 This suffices by convexity. For necessity, if the vector on the right after division by the squares were outside the convex hull, strict separation would give a direction decreasing every active cost. In particular $Z(c)=M(y)$ there. The entries of $b$ are vertex slopes only when no mixing is required. We will read them even in the presence of ties.
 
 #pagebreak()
-#tag[THE PRICE REGIONS   /   163]
+#tag[THE PRICE REGIONS   /   176]
 = The comparisons that can change a slope
 For a prefix of columns $S$ chosen by minimum-entry elimination, the least order available on a remaining column is the increment for adjoining it to $S$, minus its own branch shift. Indeed the projected calculation on $S$ and that column can use the same pivots first. Subtract the two determinantal orders.
 
@@ -2985,9 +3219,9 @@ On increasing a single coordinate other than $j$, cross one wall at a time. A ch
 Fix a regular price $lambda$ with slope $a^*$. For any price $y$ compare with $lambda$ multiplied by the largest ratio $y_i slash lambda_i$. At an index $j$ attaining this ratio, $b_j>=a_j^*$. At an index attaining the smallest ratio one gets $b_j<=a_j^*$ by comparing with the smaller multiple. The conclusion controls every active slope, which will permit a finite jump even if the observed combination $b$ varies continuously.
 
 #pagebreak()
-#tag[READING A TIE   /   164]
+#tag[READING A TIE   /   177]
 = Blocks with a common price scale
-At the minimizing prices on page 162 join branches when one of the wall equalities on page 163 holds. Within each connected component $G$ write
+At the minimizing prices on page 175 join branches when one of the wall equalities on page 176 holds. Within each connected component $G$ write
 $ y_i=rho_G q^(-m_i), quad min_(i in G) m_i=0. $
 Each displacement $m_i-m_j$ in a component is an integer sum of at most $r-1$ differences of elements of $T$. In particular $0<=m_i<= (r-1)P$. Even as the counts vary, for this one matrix the number of possible displacements is bounded in terms of $n$ alone.
 
@@ -3001,13 +3235,13 @@ $ Z(c)=sum_G sqrt(S_G (q)), quad
  y_i=frac(sqrt(S_G (q)),R_i (q)), quad
  b_i=frac(e_i c_i R_i (q)^2,S_G (q)). $]
 
-All active forms give the same contribution on each component at this point. Indeed two incident regions can be joined locally by crossing one wall at a time. At each crossing the slope change involves only the two branches on that wall, and its product with the original price vector sums to zero on their component. The same holds for convex combinations. Thus the contribution is $rho_G A_G (q)$. By the supporting equation on page 162 it is also $C_G (q) slash rho_G$. Equating proves the formulas.
+All active forms give the same contribution on each component at this point. Indeed two incident regions can be joined locally by crossing one wall at a time. At each crossing the slope change involves only the two branches on that wall, and its product with the original price vector sums to zero on their component. The same holds for convex combinations. Thus the contribution is $rho_G A_G (q)$. By the supporting equation on page 175 it is also $C_G (q) slash rho_G$. Equating proves the formulas.
 
 == What is determined by the blocks?
 Each $S_G$ has positive integer coefficients on exponents between $-r P$ and $r P$. Its number of distinct terms is at most $n r$. Each $R_i$ has at most $n$ terms counted with multiplicity. We show how to recover the component labels and the polynomials $R_i$ from the single scalar. It will suffice to list a bounded set of possible vertex coefficients for each branch, without identifying all the permutations on a wall.
 
 #pagebreak()
-#tag[THE INTEGER COUNTS   /   165]
+#tag[THE INTEGER COUNTS   /   178]
 = Separating branches in a single answer
 We specify one congruence class of counts per branch, modulo a common number $H_0$ depending only on $e$. Take a prime $p_0>n$. For each nonempty subset $G$ of branches take a distinct further prime $p_G>n^2+2n$. Require
 $ e_i c_i equiv p_0^(i-1) mod p_0^r. $
@@ -3019,26 +3253,26 @@ For $G$ choose one distinguished member. Modulo $p_G^2$ prescribe $e_i c_i$ as f
 
 All multipliers $e_i$ are units in these congruences. Use the product modulus $H_0$ and the Chinese remainder theorem.
 
-#band[Two different collections of pairs $(G,S_G)$ on page 164 give different sums of radicals as analytic functions of $X$ near one, even allowing independent sign choices on all terms.]
+#band[Two different collections of pairs $(G,S_G)$ on page 177 give different sums of radicals as analytic functions of $X$ near one, even allowing independent sign choices on all terms.]
 
 Indeed $S_G (1)=(sum_(i in G) e_i)(sum_(i in G)e_i c_i)$ has $p_G$ order one. Every other subset gives order zero, since its prescribed sum is nonzero modulo $p_G$. Thus the positive square roots for distinct subsets are linearly independent over the rationals. For example expand in the multiquadratic basis of products of distinct prime roots. The prime square classes are independent by unique factorization. Evaluation at one forces the same groups and signs on both sides. Each Taylor coefficient of an individual radical is its value at one times a rational number. The same independence at every degree proves equality of all the polynomials.
 
 == Recovering each shifted list
 Once $S_G$ is known, use
 $ S_G=sum_(i in G) e_i c_i R_i. $
-Reduce each coefficient modulo $p_0^r$. Its base-$p_0$ digits are exactly the corresponding coefficients of $R_i$, since each is at most $n$. Thus both $y$ and $b$ are recovered. For a numerical choice of $q$ separating all answers at once see pages 169–170. We next explain why boundedly many such answers suffice.
+Reduce each coefficient modulo $p_0^r$. Its base-$p_0$ digits are exactly the corresponding coefficients of $R_i$, since each is at most $n$. Thus both $y$ and $b$ are recovered. For a numerical choice of $q$ separating all answers at once see pages 182–183. We next explain why boundedly many such answers suffice.
 
 #pagebreak()
-#tag[FINITE CANDIDATES   /   166]
+#tag[FINITE CANDIDATES   /   179]
 = Choosing a jump on a price wall
 Use $K=16(P+2)$ and a rational discount
 $ 1-2 slash K<=q<=1-1 slash K. $
 In particular $q^P>1/2$. We may and do take the denominator in lowest terms greater than $n$. If a Laurent polynomial with nonnegative integer coefficients summing to at most $n$ is known by its value at $q$, it is unique among these polynomials by the rational root theorem after clearing negative powers.
 
-#band[At one query, for each $i$, take all sublists of $e_i$ terms of $R_i$ counting repetitions. Among the sums of those powers of $q$ no larger than $b_i$ let $v_i$ be the largest. At any index $j$ of largest ratio to a regular target as on page 163 we have
+#band[At one query, for each $i$, take all sublists of $e_i$ terms of $R_i$ counting repetitions. Among the sums of those powers of $q$ no larger than $b_i$ let $v_i$ be the largest. At any index $j$ of largest ratio to a regular target as on page 176 we have
 $ a_j^*<= v_j<=b_j. $]
 
-In fact the terms of the vertex coefficient on branch $i$ are present in $R_i$ for every active permutation. This follows from page 164 and uniqueness at $q$ applied to the shifted list. At least one such vertex coefficient is at most the average $b_i$. At a largest ratio every such coefficient is at least the target coefficient. This proves the assertion even if the maximizing sublist is spurious.
+In fact the terms of the vertex coefficient on branch $i$ are present in $R_i$ for every active permutation. This follows from page 177 and uniqueness at $q$ applied to the shifted list. At least one such vertex coefficient is at most the average $b_i$. At a largest ratio every such coefficient is at least the target coefficient. This proves the assertion even if the maximizing sublist is spurious.
 
 == Why the available jumps are finite
 Every exponent that can occur in any $R_i$ for this matrix belongs to
@@ -3048,7 +3282,7 @@ with $r-1$ difference summands. Here addition is Minkowski addition, and zero is
 The actual $b_i$ on a tie need not belong to a fixed finite list of vertex coefficients. Stepping directly to the observed average would lose this argument. The sublist operation makes the bound independent of the defect.
 
 #pagebreak()
-#tag[LOCAL RECOVERY   /   167]
+#tag[LOCAL RECOVERY   /   180]
 = Steering the prices to a specified point
 We want a slope supporting $M$ at any specified rational price $z$ in the box $[1,q^(-P)]^r$. Write $z_i=q^(-w_i)$. Keep the integer parts of $w_i$ and replace their fractional parts in increasing order by $j slash (r+1)$ for $j=1,dots,r$, resolving ties by branch index. Write $lambda$ for the resulting prices. Only comparisons with rational powers of $q$ are needed to form the ranks.
 
@@ -3056,55 +3290,55 @@ The original point is in the closure of this regular region. We have $1<=lambda_
 $ eta=1 slash (2K(r+1)), quad m=64 H_0 K(r+1). $
 Every price with relative factors in $[1,1+eta]$ compared to $lambda$ has the same slope $a^*$. Indeed all wall ratios have integral exponents and $q^(-1 slash (r+1))>=1+2eta$.
 
-#band[Round upward throughout in the prescribed congruence class on page 165, writing $ceil(x)_i$ for this operation. Start at $c_i=ceil(m lambda_i^2)_i$. Read the scalar and recover $y,b$. Put
+#band[Round upward throughout in the prescribed congruence class on page 178, writing $ceil(x)_i$ for this operation. Start at $c_i=ceil(m lambda_i^2)_i$. Read the scalar and recover $y,b$. Put
 $ x_i=y_i slash (sqrt(m)lambda_i). $
 If $max_i x_i<=1+eta$ return $b$. Otherwise choose a maximizing $j$ and replace just
 $ c_j quad "by" quad ceil(m lambda_j^2 v_j slash e_j)_j. $
 Repeat with the new counts.]
 
-Always $c_i>=m lambda_i^2 a_i^* slash e_i>=m/2$, first by page 162 and then by page 166. At a smallest ratio $b_i<=a_i^*$ by page 163. Hence $min_i x_i>=1$. This proves the stopping rule.
+Always $c_i>=m lambda_i^2 a_i^* slash e_i>=m/2$, first by page 175 and then by page 179. At a smallest ratio $b_i<=a_i^*$ by page 176. Hence $min_i x_i>=1$. This proves the stopping rule.
 
-In a step the new count is at most $c_j slash x_j^2+H_0$, strictly less than $c_j$ since $1-1 slash (1+eta)^2>=eta/2$ and $m eta/4>H_0$. Every new count is drawn from the fixed finite list on page 166 after scaling by the fixed target and rounding. Thus there are boundedly many steps. All counts are at most $4m+H_0$. Powers of degree $2(r+1)$ suffice for exact comparisons of these positive quantities.
+In a step the new count is at most $c_j slash x_j^2+H_0$, strictly less than $c_j$ since $1-1 slash (1+eta)^2>=eta/2$ and $m eta/4>H_0$. Every new count is drawn from the fixed finite list on page 179 after scaling by the fixed target and rounding. Thus there are boundedly many steps. All counts are at most $4m+H_0$. Powers of degree $2(r+1)$ suffice for exact comparisons of these positive quantities.
 
 #pagebreak()
-#tag[GLOBAL RECOVERY   /   168]
+#tag[GLOBAL RECOVERY   /   181]
 = From local answers to the entire function
-Start with one slope returned at the price vector of ones. Maintain a list of returned slopes and write $M_0$ for their maximum as linear forms. They are actual forms from page 162, so $M_0<=M$.
+Start with one slope returned at the price vector of ones. Maintain a list of returned slopes and write $M_0$ for their maximum as linear forms. They are actual forms from page 175, so $M_0<=M$.
 
-#band[For each listed $a$ take the polytope in the price box where $a dot z=M_0 (z)$. At each of its vertices use page 167 to obtain a supporting slope of $M$. If this gives a strict increase at a vertex, add the slope and restart. If no increase occurs, stop.]
+#band[For each listed $a$ take the polytope in the price box where $a dot z=M_0 (z)$. At each of its vertices use page 180 to obtain a supporting slope of $M$. If this gives a strict increase at a vertex, add the slope and restart. If no increase occurs, stop.]
 
-Indeed each polytope is cut out by at most $2r+n!$ linear inequalities. It has boundedly many vertices at fixed $e$, also if it has lower dimension. Equality at its vertices implies equality everywhere on it by convexity of $M$ and linearity of $M_0$ there. Each restart adds a new slope and there are at most $n!$. This proves the adaptive query count on page 160.
+Indeed each polytope is cut out by at most $2r+n!$ linear inequalities. It has boundedly many vertices at fixed $e$, also if it has lower dimension. Equality at its vertices implies equality everywhere on it by convexity of $M$ and linearity of $M_0$ there. Each restart adds a new slope and there are at most $n!$. This proves the adaptive query count on page 173.
 
 == Decoding the filtration
-At $z_i=q^(-L ell_i slash e_i)$ for clipped precisions, compute $M_0 (z)$. Its Laurent list of powers of $q$, with repetitions, is unique by page 166. This list gives the shifted Smith orders. Apply page 161, including at prices on several walls. A list need only be read from one returned maximizing form.
+At $z_i=q^(-L ell_i slash e_i)$ for clipped precisions, compute $M_0 (z)$. Its Laurent list of powers of $q$, with repetitions, is unique by page 179. This list gives the shifted Smith orders. Apply page 174, including at prices on several walls. A list need only be read from one returned maximizing form.
 
 == A preselected list
-Fix $c_1$ to be the first admissible integer above $4m$. Take all admissible remaining counts from one through $64m+H_0$. To see coverage, for any $lambda$ on page 167 put
+Fix $c_1$ to be the first admissible integer above $4m$. Take all admissible remaining counts from one through $64m+H_0$. To see coverage, for any $lambda$ on page 180 put
 $ d_i=lambda_i^2 a_i^* slash e_i, quad l=c_1 slash d_1. $
 Then $1/2<=d_i<=4$ and $m<=l<=10m$. The list includes $c_i=ceil(l d_i)_i$. For this query use the same smallest and largest ratio comparisons with $l$ in place of $m$. The relative factors lie between one and $sqrt(1+2H_0 slash m)<1+eta$. Thus some returned combination is exactly $a^*$.
 
 Any other returned $b$ is a convex combination of actual slopes, so taking the maximum over the list recovers $M$ on the box. This proves the claimed list length without adaptive choices.
 
 #pagebreak()
-#tag[CHOOSING THE DISCOUNT   /   169]
+#tag[CHOOSING THE DISCOUNT   /   182]
 = Logarithmic precision for a scalar answer
-The congruences on page 165 distinguish formal sums of radicals. We need a single rational $q$ at which bounded precision separates every possible pair of answers at the same counts. All constants in the next two pages may depend on $e$. Use the count limit $64m+H_0$ of page 168.
+The congruences on page 178 distinguish formal sums of radicals. We need a single rational $q$ at which bounded precision separates every possible pair of answers at the same counts. All constants in the next two pages may depend on $e$. Use the count limit $64m+H_0$ of page 181.
 
-Enumerate admissible count vectors, partitions and all possible polynomials of page 164. For each block it suffices to try $n$ or fewer exponents for $A_G$, with repetitions, the specified total multiplicity $sum_(i in G)e_i$, and integer offsets $m_i$ as bounded there. Every exponent to be tried is in $[-r P,r P]$. The number of possibilities is polynomial in $D+1$. Group identical collections of $(G,S_G)$ before comparing them.
+Enumerate admissible count vectors, partitions and all possible polynomials of page 177. For each block it suffices to try $n$ or fewer exponents for $A_G$, with repetitions, the specified total multiplicity $sum_(i in G)e_i$, and integer offsets $m_i$ as bounded there. Every exponent to be tried is in $[-r P,r P]$. The number of possibilities is polynomial in $D+1$. Group identical collections of $(G,S_G)$ before comparing them.
 
 #band[For two different collections at the same counts take the product of all signed sums of their combined radical terms, using both signs independently on each term. This is a nonzero Laurent polynomial with integer coefficients.]
 
-Indeed treat the radicals as formal variables first. Changing any sign permutes the factors, so the product uses only even powers. No factor vanishes identically by page 165. After substitution and clearing negative powers by a monomial we have a nonzero polynomial $F$ with
+Indeed treat the radicals as formal variables first. Changing any sign permutes the factors, so the product uses only even powers. No factor vanishes identically by page 178. After substitution and clearing negative powers by a monomial we have a nonzero polynomial $F$ with
 $ deg F <= B_e P, quad "number of terms"<=s_e $
 for some constants. The number of signs and the number of terms used in building a factor are bounded independently of the defect. This sparsity is important.
 
 == A common grid
-Let $N$ be the number of comparisons. Use more than $s_e N$ equally spaced rational points in the interval on page 166, with spacing at least the reciprocal of a polynomial in $D+2$. Each reduced denominator is greater than $n$ since $q<1$ and $1-q<=2 slash K$.
+Let $N$ be the number of comparisons. Use more than $s_e N$ equally spaced rational points in the interval on page 179, with spacing at least the reciprocal of a polynomial in $D+2$. Each reduced denominator is greater than $n$ since $q<1$ and $1-q<=2 slash K$.
 
-By page 170, at all but fewer than $s_e$ grid points any one $F$ has magnitude at least the reciprocal of a fixed polynomial in $D+2$. Thus one grid point works for all the comparisons. It can be found using just integer and rational arithmetic before the unknown ring is observed.
+By page 183, at all but fewer than $s_e$ grid points any one $F$ has magnitude at least the reciprocal of a fixed polynomial in $D+2$. Thus one grid point works for all the comparisons. It can be found using just integer and rational arithmetic before the unknown ring is observed.
 
 #pagebreak()
-#tag[SEPARATION ON THE GRID   /   170]
+#tag[SEPARATION ON THE GRID   /   183]
 = A sparse polynomial cannot be small often
 Let one comparison have $b<=s_e$ distinct powers $0<=h_1<dots<h_b<=B_e P$. Let $x_1<dots<x_b$ be grid points of spacing at least $d$. We use
 $ det(x_i^(h_j)) >= d^(binom(b,2)) x_1^(sum_j h_j-binom(b,2)). $
@@ -3115,32 +3349,32 @@ For a proof, in decreasing column order subtract $x_1^(h_j-h_(j-1))$ times the p
 $ max_i abs(F(x_i))>=d^(binom(b,2)) 2^(-b B_e) slash b!. $
 Indeed one integer coefficient has absolute value at least one, and $x_1^P>1/2$.]
 
-This proves the grid claim. At the chosen $q$ the monomial clearing the negative powers has value at most one. Each signed factor in the product on page 169 has size at most $C_e sqrt(D+1)$ by the count and exponent bounds. There are boundedly many factors. Hence the difference between the two proposed answers is at least the reciprocal of a polynomial in $D+2$.
+This proves the grid claim. At the chosen $q$ the monomial clearing the negative powers has value at most one. Each signed factor in the product on page 182 has size at most $C_e sqrt(D+1)$ by the count and exponent bounds. There are boundedly many factors. Hence the difference between the two proposed answers is at least the reciprocal of a polynomial in $D+2$.
 
 == Precision and computation
-Use absolute error below one quarter of this separation, approximating every listed candidate to the same accuracy. The closest candidate is the right one. The magnitudes too are polynomially bounded. Thus $O_e (log(D+2))$ bits suffice in total per answer. All exact polynomial evaluations on the grid, rational price comparisons after taking powers, and vertex computations use polynomial bit length in $D+1$. Radicals can be approximated by bisection. This proves the precision and classical cost assertions on page 160.
+Use absolute error below one quarter of this separation, approximating every listed candidate to the same accuracy. The closest candidate is the right one. The magnitudes too are polynomially bounded. Thus $O_e (log(D+2))$ bits suffice in total per answer. All exact polynomial evaluations on the grid, rational price comparisons after taking powers, and vertex computations use polynomial bit length in $D+1$. Radicals can be approximated by bisection. This proves the precision and classical cost assertions on page 173.
 
 This is polynomial in the numerical defect bound. It need not be polynomial in its bit length, or uniform in the branch indices.
 
 #pagebreak()
-#tag[AN EXACT ALTERNATIVE   /   171]
+#tag[AN EXACT ALTERNATIVE   /   184]
 = Recovering the blocks from a minimal polynomial
 For exact observations there is a direct decoding method avoiding the list of possible answers. Choose a rational discount in the same interval with denominator larger than $n^2 (64m+H_0)$ and congruent to one modulo every $p_G^2$, with denominator prime to these primes. For instance take $q=1-a slash (K a-1)$ for a sufficiently large multiple $a$ of $H_0$. This fraction is reduced.
 
-#band[For this choice the positive scalar $Z$ alone, represented by its minimal polynomial and real root, recovers the partition and the Laurent polynomials on page 164.]
+#band[For this choice the positive scalar $Z$ alone, represented by its minimal polynomial and real root, recovers the partition and the Laurent polynomials on page 177.]
 
-In fact $S_G (q)$ has odd $p_G$ order and zero order at the other subset primes by page 165. Thus the square classes of the summands' radicands are independent. With $b_0$ actual blocks the conjugates of $Z$ are all $2^(b_0)$ signed sums. Their number gives $b_0$. Average the formal series $exp(z X)$ over conjugates $z$. Taking its logarithm gives
+In fact $S_G (q)$ has odd $p_G$ order and zero order at the other subset primes by page 178. Thus the square classes of the summands' radicands are independent. With $b_0$ actual blocks the conjugates of $Z$ are all $2^(b_0)$ signed sums. Their number gives $b_0$. Average the formal series $exp(z X)$ over conjugates $z$. Taking its logarithm gives
 $ sum_G log cosh(sqrt(S_G (q)) X). $
 The coefficient in degree $2j$ is a nonzero rational multiple of $sum_G S_G (q)^j$. Nonvanishing follows since the derivative of $log cosh$ is $tanh$, whose odd coefficients alternate strictly by the equation $y'=1-y^2$, $y(0)=0$.
 
-Read the first $b_0$ such sums by Newton identities and recover the rational roots $S_G (q)$ by the same identities. Their prime orders name the blocks. To recover a Laurent polynomial multiply by $q^(r P)$ to clear negative powers. For a polynomial $F$ of degree at most $h$ at $q=u slash v$, the integer $v^h F(q)$ modulo $v$ gives its top coefficient times $u^h$. That coefficient lies between zero and $v-1$ by the count bound. Subtract it and repeat. The digit rule on page 165 finishes.
+Read the first $b_0$ such sums by Newton identities and recover the rational roots $S_G (q)$ by the same identities. Their prime orders name the blocks. To recover a Laurent polynomial multiply by $q^(r P)$ to clear negative powers. For a polynomial $F$ of degree at most $h$ at $q=u slash v$, the integer $v^h F(q)$ modulo $v$ gives its top coefficient times $u^h$. That coefficient lies between zero and $v-1$ by the count bound. Subtract it and repeat. The digit rule on page 178 finishes.
 
-This alternative uses exact input. The much smaller precision on page 170 uses a different choice of discount.
+This alternative uses exact input. The much smaller precision on page 183 uses a different choice of discount.
 
 #pagebreak()
-#tag[LOWER BOUNDS   /   172]
+#tag[LOWER BOUNDS   /   185]
 = A change visible only on the whole curve
-Assume $r>=2$, every $e_i>=2$ and $e_r>=3$ after reordering. We construct pairs of curve rings to test the resources on page 160. In the lower-bound argument measure orders in $t$ units, so the discount is $Q=q^L$ and $U=1 slash Q>1$.
+Assume $r>=2$, every $e_i>=2$ and $e_r>=3$ after reordering. We construct pairs of curve rings to test the resources on page 173. In the lower-bound argument measure orders in $t$ units, so the discount is $Q=q^L$ and $U=1 slash Q>1$.
 
 Choose pairwise distinct positive integers $n_i$ with $n_r>=3+max_(i<r) n_i$. On each branch mark two coefficients of consecutive powers of $u_i$. The first has exponent $p_i$ and order $a_i=p_i slash e_i$ given by
 $ p_i=e_i n_i quad (i<r), quad p_r=e_r n_r+1. $
@@ -3159,12 +3393,12 @@ At the vector of precisions $ell_i=p_i+1$ their Hilbert values are $n_r+1+r$ and
 Indeed the row products and the rows multiplied by $t$ are in the tail. The rings are finite over $O$, complete and reduced, with common constant residue and the indicated normalization by the conductor inclusion. Modulo the tail the diagonal contributes $n_r+1$ dimensions independently of the rows, by its power-zero column on branch $r$. The same holds at the stated precisions, where only the first marked coefficients survive. This proves the assertions.
 
 #pagebreak()
-#tag[THE CHANGED MINORS   /   173]
+#tag[THE CHANGED MINORS   /   186]
 = A special role for the last branch
 The power-zero column of branch $r$ is unmarked. Its tail generator is redundant, by using $t^(n_r+1) bold(1)$ and the other tails. Remove it. First omit the diagonal row as well. On a column set $F$ avoiding this zero column, let $J$ be the marked part. The order of the least minor is
 $ sum_(a in J) h_a + abs(J)-"rank" C_J
  + sum_((i,j) in F without J) (n_i+1+j slash e_i), $
-where $h_a$ is the marked order on page 172. Indeed the marked columns after factoring are the matrix $C$ stacked over $t I$. The other columns have only their tails.
+where $h_a$ is the marked order on page 185. Indeed the marked columns after factoring are the matrix $C$ stacked over $t I$. The other columns have only their tails.
 
 #band[Restore the diagonal row. The only changed column sets contain the power-zero column of branch $r$, all first marked columns and no second marked columns. On these sets the order for $C_-$ exceeds the other by one.]
 
@@ -3176,13 +3410,13 @@ $ a_i-w_i < a_j+1 slash e_j-w_j quad "for all" i,j. $
 In particular all unpriced Smith lists on whole branch unions coincide, since these inequalities fail there.
 
 #pagebreak()
-#tag[ONE READING   /   174]
+#tag[ONE READING   /   187]
 = Where can the two answers differ?
-To distinguish the pair on page 172 one must retain every branch. At the minimizing prices for $C_-$ the Smith sums must differ, by testing those prices on $C_+$. The inequalities on page 173 therefore imply
+To distinguish the pair on page 185 one must retain every branch. At the minimizing prices for $C_-$ the Smith sums must differ, by testing those prices on $C_+$. The inequalities on page 186 therefore imply
 $ abs(w_i-w_1-(n_i-n_1))<2, quad y_r>max_(i<r)y_i. $
-The power-zero column on branch $r$ pivots first. After using that unit the other power columns have exactly the form at the top of page 173.
+The power-zero column on branch $r$ pivots first. After using that unit the other power columns have exactly the form at the top of page 186.
 
-For $i<r$ every power on branch $i$ then costs between $n_i$ and $n_i+2$ before pricing. This follows also for each prefix from the rank formula. On branch $r$ the same holds for the nonconstant powers, with the constant power contributing one to the slope. These bounds hold for all incident slopes and their supporting combination $b$ on page 162. Put
+For $i<r$ every power on branch $i$ then costs between $n_i$ and $n_i+2$ before pricing. This follows also for each prefix from the rank formula. On branch $r$ the same holds for the nonconstant powers, with the constant power contributing one to the slope. These bounds hold for all incident slopes and their supporting combination $b$ on page 175. Put
 $ f(z)=log_U ((1+(e_r-1)U^(-z)) slash e_r). $
 Then $-1<=f'(z)<=0$, $f(0)=0$, and
 $ -n_i-2<=log_U (b_i slash e_i)<=-n_i quad (i<r), $
@@ -3195,43 +3429,43 @@ $ abs(log_U (c_r slash c_1)-(2 n_r-n_1+f(n_r)))<6. $]
 These inequalities are uniform in the discount. The last center is increasing in $n_r$ with derivative at least one. In particular, when $n_r-n_1>=6$ the unrepeated reading cannot tell the curves apart, even as a function of the discount. Every positive repetition also preserves the two-site Smith list. On the action, the counts enter the reciprocal charges, allowing the observer to change the optimal prices and recover the missing Hilbert value.
 
 #pagebreak()
-#tag[SHARPNESS   /   175]
+#tag[SHARPNESS   /   188]
 = Copies, adaptivity and bits
 Use a large integer $N$ proportional to $D$ with $n(3N+1)<=D$. Take $n_1=N$ throughout. In the list construction choose different multiples of thirteen for $n_2,dots,n_(r-1)$ in $[N+1,2N-4]$ and another multiple of thirteen for $n_r$ in $[2N,3N]$. There are at least a fixed positive constant times $N^(r-1)$ such choices.
 
-#band[One preselected query distinguishes at most one of these pairs. Therefore the minimum list length is of order $D^(r-1)$ for the branch indices on page 172.]
+#band[One preselected query distinguishes at most one of these pairs. Therefore the minimum list length is of order $D^(r-1)$ for the branch indices on page 185.]
 
-Indeed the discount in that query fixes $U$. Each window on page 174 then allows at most one of the chosen multiples. This applies independently to each query even for different discounts, unlimited repetitions and exact answers. The two rings in a pair have the same defect. Across pairs the common input is the upper bound $D$.
+Indeed the discount in that query fixes $U$. Each window on page 187 then allows at most one of the chosen multiples. This applies independently to each query even for different discounts, unlimited repetitions and exact answers. The two rings in a pair have the same defect. Across pairs the common input is the upper bound $D$.
 
 == A linear copy requirement
 For $r>=3$ instead put $n_2=N+8$, $n_r=2N$ and use any remaining distinct intermediate integers with the required gaps. A distinguishing query satisfies
 $ 1<c_2 slash c_1<U^14, quad c_r slash c_1>U^(N-6). $
-Thus $U^14>1+1 slash c_1$ by integrality. Raise this inequality to $floor((N-6) slash 14)$ and use Bernoulli's inequality. We get $c_r>floor((N-6) slash 14)$, independent of the discount. Any successful adaptive procedure must eventually ask a question distinguishing these two inputs. Together with page 167 this proves the sharp copy bound. #h(1fr) □
+Thus $U^14>1+1 slash c_1$ by integrality. Raise this inequality to $floor((N-6) slash 14)$ and use Bernoulli's inequality. We get $c_r>floor((N-6) slash 14)$, independent of the discount. Any successful adaptive procedure must eventually ask a question distinguishing these two inputs. Together with page 180 this proves the sharp copy bound. #h(1fr) □
 
 == A bound for finite transcripts
-Whenever $n>=2$, the rings $O bold(1)+t^j B$ for $1<=j<=floor(D slash (n-1))$ have different Hilbert functions since their defects are $(n-1)j$. A deterministic procedure using binary replies therefore needs at least the base-two logarithm of this number of bits in the worst case. In particular the total number of answer bits on pages 160–170 is optimal in order for fixed indices. This counts bits communicated by the scalar oracle, independently of the classical cost of the decoder.
+Whenever $n>=2$, the rings $O bold(1)+t^j B$ for $1<=j<=floor(D slash (n-1))$ have different Hilbert functions since their defects are $(n-1)j$. A deterministic procedure using binary replies therefore needs at least the base-two logarithm of this number of bits in the worst case. In particular the total number of answer bits on pages 173–183 is optimal in order for fixed indices. This counts bits communicated by the scalar oracle, independently of the classical cost of the decoder.
 
 #pagebreak()
-#tag[A COMPUTED EXAMPLE   /   176]
+#tag[A COMPUTED EXAMPLE   /   189]
 = Identical Smith lists on every union
-Use indices $(2,2,3)$ and $(n_1,n_2,n_3)=(1,2,5)$ on page 172. The first marked powers are $2,4,16$ in their respective branch variables. Use the six columns $(1,j,j^2)^T$ for $1<=j<=6$ in $C_+$. Replace the third by the sum of the first two for $C_-$. This makes just the first triple dependent. Indeed no secant through two of the last three points passes through the midpoint of the first two, by substituting their coordinates.
+Use indices $(2,2,3)$ and $(n_1,n_2,n_3)=(1,2,5)$ on page 185. The first marked powers are $2,4,16$ in their respective branch variables. Use the six columns $(1,j,j^2)^T$ for $1<=j<=6$ in $C_+$. Replace the third by the sum of the first two for $C_-$. This makes just the first triple dependent. Indeed no secant through two of the last three points passes through the midpoint of the first two, by substituting their coordinates.
 
 #band[Both rings have defect nineteen. Every union of branches has the same unpriced Smith list in the two examples. But
 $ H_+ (3,5,17)=9, quad H_- (3,5,17)=8. $]
 
-The two-site data stay equal even after arbitrary positive repetitions. In the three-site experiment we used only positive counts. The reconstruction on page 168 found fifteen active forms in each case. The tests checked the recovered function directly by truncating the generating rows at the displayed vector and at 288 other vectors per ring.
+The two-site data stay equal even after arbitrary positive repetitions. In the three-site experiment we used only positive counts. The reconstruction on page 181 found fifteen active forms in each case. The tests checked the recovered function directly by truncating the generating rows at the displayed vector and at 288 other vectors per ring.
 
 == What is passed to the decoder
-The implementation #raw("invariants/lab/adaptive_filtration.py") uses the exact alternative on page 171. The input for each answer is the minimal polynomial of the scalar. The positive scalar is its largest real root. Neither the decomposition into radicals nor the minimizing prices are supplied. The verifier #raw("check_adaptive_filtration.py") constructs the polynomials by solving the forward problem independently. It checks the active forms and the supporting combination by exact rational arithmetic and signs of sums of at most three square roots. In four branches it also checks a family with just one maximum term beyond a linear form.
+The implementation #raw("invariants/lab/adaptive_filtration.py") uses the exact alternative on page 184. The input for each answer is the minimal polynomial of the scalar. The positive scalar is its largest real root. Neither the decomposition into radicals nor the minimizing prices are supplied. The verifier #raw("check_adaptive_filtration.py") constructs the polynomials by solving the forward problem independently. It checks the active forms and the supporting combination by exact rational arithmetic and signs of sums of at most three square roots. In four branches it also checks a family with just one maximum term beyond a linear form.
 
 For a separate two-branch test take the two indices equal to two. Interchange the branches in the lattice with rows
 $ (1,1), quad (u_1^3,u_2^2), quad (0,u_2^3), quad (u_1^4,0). $
-Rounding the answers to 32 fractional bits gives $H(3,4)=4$ before the exchange and three afterwards. The implementation rejects ambiguous replies among 1,077 candidate descriptions for these indices and defect bound. This experiment uses a particular discount. The general precision guarantee uses the existence argument and grid on pages 169–170.
+Rounding the answers to 32 fractional bits gives $H(3,4)=4$ before the exchange and three afterwards. The implementation rejects ambiguous replies among 1,077 candidate descriptions for these indices and defect bound. This experiment uses a particular discount. The general precision guarantee uses the existence argument and grid on pages 182–183.
 
 #pagebreak()
-#part[XI   /   The dependence on the branch indices][INDICES ONE AND TWO   /   177]
+#part[XII   /   The dependence on the branch indices][INDICES ONE AND TWO   /   190]
 = Optimal growth for every tuple <quotas>
-The number of branches in the bound on page 160 can overestimate the number of independent price choices. We now give the exact order of growth for every fixed index tuple. Keep the observation rule on page 160. For the sharp copy bounds allow omission of whole branches. All upper bounds on the number of queries alone also hold with strictly positive counts.
+The number of branches in the bound on page 173 can overestimate the number of independent price choices. We now give the exact order of growth for every fixed index tuple. Keep the observation rule on page 173. For the sharp copy bounds allow omission of whole branches. All upper bounds on the number of queries alone also hold with strictly positive counts.
 
 Put $m=abs({i:e_i>=2})$ and
 $ p=max(0,m-1-bold(1)_("all indices equal two")). $
@@ -3249,14 +3483,14 @@ These orders hold as $D$ grows with $e$ fixed. The trivial rank-one filtration n
 The preselected and adaptive query bounds can each be attained with the corresponding copy budgets. The single discount may depend on the supplied bound. The claims about lists and copies concern the least worst-case cost of recovery, with no restriction on classical computation.
 
 == Three branches
-For $(1,1,e)$ the cost stays bounded. With one index one and two larger indices a changing discount permits bounded counts. With all three indices at least two, even $(2,2,2)$ requires linearly many copies at some step. But $(2,2,2)$ needs just a linear list, whereas $(2,2,3)$ requires a quadratic list. The distinction comes from the first pivot and the last power available on a branch. For the effect of compulsory branches on copy budgets see page 194.
+For $(1,1,e)$ the cost stays bounded. With one index one and two larger indices a changing discount permits bounded counts. With all three indices at least two, even $(2,2,2)$ requires linearly many copies at some step. But $(2,2,2)$ needs just a linear list, whereas $(2,2,3)$ requires a quadratic list. The distinction comes from the first pivot and the last power available on a branch. For the effect of compulsory branches on copy budgets see page 207.
 
 #pagebreak()
-#tag[THE QUOTA TABLE   /   178]
+#tag[THE QUOTA TABLE   /   191]
 = Specifying a number of powers per branch
-Use $pi$ orders on the power columns of page 161. A quota $l$ specifies $0<=l_i<=e_i$ columns on each branch, of total size $k=sum_i l_i$. Let $d(l)$ be the least determinantal order among these choices. At log prices $w$ with $y_i=q^(-w_i)$ the sum of the first $k$ shifted Smith orders is
+Use $pi$ orders on the power columns of page 174. A quota $l$ specifies $0<=l_i<=e_i$ columns on each branch, of total size $k=sum_i l_i$. Let $d(l)$ be the least determinantal order among these choices. At log prices $w$ with $y_i=q^(-w_i)$ the sum of the first $k$ shifted Smith orders is
 $ D_k (w)=min_(sum_i j_i=k) (d(j)-j dot w). $
-Thus the table gives $H$ by page 161.
+Thus the table gives $H$ by page 174.
 
 #band[*Exposure.* Every quota realizes this minimum at some prices, allowing ties. At given prices the minimizing $k$-sets are the bases of an ordinary vector configuration. Each such basis can occur as the first $k$ pivots of a minimizing elimination.]
 
@@ -3268,21 +3502,21 @@ At rational shifts use a common ramification. Take $k$ generic row combinations 
 Every union of branches has rank in this configuration at least its sum of quotas by the convex hull statement. Thus we can select an independent representative for each of $l_i$ slots assigned to branch $i$. Here is the elementary argument. For each subset of slots the union of its allowed columns has rank at least its cardinality. If equality holds for a proper nonempty subset, solve there first and pass to the quotient by its span. The conditions persist by applying the original condition to unions with that subset. Otherwise take any nonzero choice for one slot and pass to its quotient, using the strict inequalities. Induction proves exposure.
 
 #pagebreak()
-#tag[OBTAINING A QUOTA ENTRY   /   179]
+#tag[OBTAINING A QUOTA ENTRY   /   192]
 = A small error in price is harmless
-To finish page 178, at rational shifts a minimizing $k$-set has the first $k$ Smith orders of the whole matrix. Projection can only increase these entries, by counting generators modulo powers after a common shift. Their sum is the minimum, so equality holds throughout. In particular an initial least entry can be chosen inside the set. After pivoting, the remaining set again has minimum determinantal order for its size. Thus the set can be used first, beginning with any of its columns attaining the least entry. The pivot comparisons are rational linear in log prices, so this statement extends to real shifts as before.
+To finish page 191, at rational shifts a minimizing $k$-set has the first $k$ Smith orders of the whole matrix. Projection can only increase these entries, by counting generators modulo powers after a common shift. Their sum is the minimum, so equality holds throughout. In particular an initial least entry can be chosen inside the set. After pivoting, the remaining set again has minimum determinantal order for its size. Thus the set can be used first, beginning with any of its columns attaining the least entry. The pivot comparisons are rational linear in log prices, so this statement extends to real shifts as before.
 
-#band[An answer decoded on page 165 gives both the prices and the shifted Smith orders at the optimum. For each component $G$ take any $i in G$. Each power $X^h$ of $R_i$ gives one discounted shifted pivot $q^h y_i$, with its multiplicity.]
+#band[An answer decoded on page 178 gives both the prices and the shifted Smith orders at the optimum. For each component $G$ take any $i in G$. Each power $X^h$ of $R_i$ gives one discounted shifted pivot $q^h y_i$, with its multiplicity.]
 
 Indeed the full list is the shifted list of a supporting permutation, which can be taken from greedy elimination. Combine and sort the lists. In particular the query gives the lower bound $D_k (w)+l dot w$ for every $d(l)$. If $w$ differs from an exposing price by less than $1 slash (3n)$ in every coordinate, up to a common translation, rounding that lower bound up gives $d(l)$. The error is at most $2k$ times the stated distance. Comparing products to powers of $q$ and squaring positive quantities avoids evaluating logarithms.
 
 == Rounding charges
-If counts increase coordinatewise, the minimizing prices increase weakly. Indeed page 163 implies submodularity of $M$ by integrating a single price increment at a time, first on generic segments and then by continuity. For two optima use their componentwise minimum at the smaller counts and maximum at the larger. Their combined reciprocal charge cannot increase by rearrangement, so uniqueness proves the claim.
+If counts increase coordinatewise, the minimizing prices increase weakly. Indeed page 176 implies submodularity of $M$ by integrating a single price increment at a time, first on generic segments and then by continuity. For two optima use their componentwise minimum at the smaller counts and maximum at the larger. Their combined reciprocal charge cannot increase by rearrangement, so uniqueness proves the claim.
 
 Consequently increasing the real counts by factors at most $1+epsilon$ increases prices by factors at most $sqrt(1+epsilon)$ by homogeneity. Take $K=64 n(P+2)$ in place of the earlier $K$ and still $1-2 slash K<=q<=1-1 slash K$. Count factors at most $1+1 slash (4n K)$ now suffice for the rounding argument.
 
 #pagebreak()
-#tag[PARTIAL QUOTAS   /   180]
+#tag[PARTIAL QUOTAS   /   193]
 = Fixing the full and empty branches
 For a requested quota divide the branches into full, partial and empty, meaning $l_i=e_i$, $0<l_i<e_i$ and $l_i=0$, respectively. Force all powers of the full group first, then the partial group, then the empty group. This is possible by a factor greater than $q^(-P)$ between successive groups, since every pivot exponent before pricing lies in $[0,P]$.
 
@@ -3292,54 +3526,54 @@ Under this separation the support function is a sum of functions in the three gr
 
 At any exposing prices within the partial group there is no adjacent gap greater than $P$ in the sorted log prices. Otherwise the higher branches would be exhausted before the lower ones contributed, contrary to partiality. Take the least log price to be zero. Thus the prices lie in $[1,q^(-n P)] subset [1,2]$.
 
-For that point let $c_i=y_i^2 b_i slash e_i$ with any supporting slope, as on page 162. The counts lie in $[1/2,4]$. Scale one designated count to $B_0=64 n K H_0$ and round all counts up in the prescribed classes. List just this first rounded count and all admissible possibilities up to $8B_0+H_0$ for each remaining partial branch. The rounding factor is at most $1+8H_0 slash B_0$. This meets page 179.
+For that point let $c_i=y_i^2 b_i slash e_i$ with any supporting slope, as on page 175. The counts lie in $[1/2,4]$. Scale one designated count to $B_0=64 n K H_0$ and round all counts up in the prescribed classes. List just this first rounded count and all admissible possibilities up to $8B_0+H_0$ for each remaining partial branch. The rounding factor is at most $1+8H_0 slash B_0$. This meets page 192.
 
 Use fixed counts near $1024 B_0$ and $B_0 slash 1024$ for the full and empty groups. By $c_i<=y_i^2<=2 c_i$ at the optimum these give strict separation for the desired entries. With no partial branches use just these two fixed levels. There are boundedly many patterns. This proves the assertion.
 
 #pagebreak()
-#tag[ONLY DOUBLE BRANCHES   /   181]
+#tag[ONLY DOUBLE BRANCHES   /   194]
 = Two counts can be made equal
-Suppose every index is two, $r>=2$. Page 180 gives the desired exponent $r-2$ except when every branch is partial. Then the quota is $l=(1,dots,1)$.
+Suppose every index is two, $r>=2$. Page 193 gives the desired exponent $r-2$ except when every branch is partial. Then the quota is $l=(1,dots,1)$.
 
 #band[There are exposing prices for this quota and a supporting combination for which two of the unrounded counts coincide.]
 
-Start with exposing prices by page 178. If just one price is largest, decrease it to the second largest. The quota remains minimizing. Indeed some minimizing $r$-set there uses the changed branch, since its power-zero column can pivot first by the unit row. A cheaper set using that branch would already have been cheaper before the decrease, since it uses at least one power there.
+Start with exposing prices by page 191. If just one price is largest, decrease it to the second largest. The quota remains minimizing. Indeed some minimizing $r$-set there uses the changed branch, since its power-zero column can pivot first by the unit row. A cheaper set using that branch would already have been cheaper before the decrease, since it uses at least one power there.
 
 At the resulting maximum tie choose two top branches $i,j$ and any supporting slope. Order them so that $c_i<=c_j$ in $c_a=y_a^2 b_a/2$. Now increase just $y_i$ until a minimizing $r$-set first contains both columns there. Such a price exists by separation of the pivots, and the quota remains minimizing up to that point.
 
 == A supporting slope on the other side
-At the endpoint take a minimizing basis of quota $l$. By the vector configuration on page 178 we may exchange in the missing column of $i$ while keeping its other column. Indeed the two columns are independent in that configuration, so the expansion of the missing one has a nonzero entry outside $i$. We now have two columns at $i$ and at most one at $j$.
+At the endpoint take a minimizing basis of quota $l$. By the vector configuration on page 191 we may exchange in the missing column of $i$ while keeping its other column. Indeed the two columns are independent in that configuration, so the expansion of the missing one has a nonzero entry outside $i$. We now have two columns at $i$ and at most one at $j$.
 
 Use this basis first in the elimination, pivoting the constant power of $i$ first. The largest discounted term comes from $i$. Its other term is at least the smaller of the two terms of $j$, since the latter is outside the first $r$. Thus $y_i b_i>=y_j b_j$ for this slope and $c_i>=c_j$. Between the endpoints the active slopes are constant on finitely many open segments, with both adjacent slopes active at every change. Allowing convex combinations at the changes gives equality somewhere by continuity, including if no increase was needed.
 
-Scale the equal counts to $B_0$ on page 180 and round them independently. List all choices of the pair but vary only the other $r-2$ coordinates. Page 179 recovers the entry. This proves the remaining preselected upper bound.
+Scale the equal counts to $B_0$ on page 193 and round them independently. List all choices of the pair but vary only the other $r-2$ coordinates. Page 192 recovers the entry. This proves the remaining preselected upper bound.
 
 #pagebreak()
-#tag[LOWER BOUNDS WITH SMALL INDICES   /   182]
+#tag[LOWER BOUNDS WITH SMALL INDICES   /   195]
 = A high branch with one marked power
-It remains to prove the lower bounds outside pages 172–175. We first treat two cases at once.
+It remains to prove the lower bounds outside pages 185–188. We first treat two cases at once.
 
 + All indices are two and $r>=3$. Designate one branch as high. The other $b=r-1$ are called the lower branches.
 + There are at least two singleton branches and $m>=2$. Designate a singleton as high and take the $b=m$ nonsingletons as lower branches. Leave every other singleton unmarked.
 
-On a lower branch $i$ mark powers $e_i n_i,e_i n_i+1$. On the high branch mark just one power, at depth $n_*=3N$. Take exponent $2 n_*+1$ in the first case and $n_*$ in the second. On unmarked singletons use the same depth $3N$. The distinct lower depths lie in $[N,2N]$ with $n_1=N$. Use the construction on page 172 with a matrix of $b+1$ rows on $2b+1$ marked coefficients. Change just the independence of the $b+1$ first marks. Include the diagonal and all tails starting at $t^(n_i+1)$, with the specified depths also on the high and unmarked branches.
+On a lower branch $i$ mark powers $e_i n_i,e_i n_i+1$. On the high branch mark just one power, at depth $n_*=3N$. Take exponent $2 n_*+1$ in the first case and $n_*$ in the second. On unmarked singletons use the same depth $3N$. The distinct lower depths lie in $[N,2N]$ with $n_1=N$. Use the construction on page 185 with a matrix of $b+1$ rows on $2b+1$ marked coefficients. Change just the independence of the $b+1$ first marks. Include the diagonal and all tails starting at $t^(n_i+1)$, with the specified depths also on the high and unmarked branches.
 
 #band[The normalization defects agree and are at most $n(3N+1)$. The Hilbert functions differ already at the precisions retaining just the first marks and the diagonal through degree $3N$ in $t$.]
 
-Indeed there is an unmarked power-zero column at depth $3N$, on the high branch itself in the first case. Retain its coefficients through that degree. As on page 172 it keeps the diagonal independent of the marked rows. Use the first marked exponent plus one as precision on every marked branch.
+Indeed there is an unmarked power-zero column at depth $3N$, on the high branch itself in the first case. Retain its coefficients through that degree. As on page 185 it keeps the diagonal independent of the marked rows. Use the first marked exponent plus one as precision on every marked branch.
 
 == The possible change
-On a column set containing an unmarked zero column use the diagonal pivot there, eliminating its redundant tail as on page 173. Other unmarked powers are independent tails. If there is no such column, using the diagonal on a marked zero column deletes a first mark and removes the rank difference. The cheapest deletion is unique by the distinct marked depths. A set without any zero column cannot contain all first marks. Thus the only change requires all the first marks, no seconds and an unmarked zero column.
+On a column set containing an unmarked zero column use the diagonal pivot there, eliminating its redundant tail as on page 186. Other unmarked powers are independent tails. If there is no such column, using the diagonal on a marked zero column deletes a first mark and removes the rank difference. The cheapest deletion is unique by the distinct marked depths. A set without any zero column cannot contain all first marks. Thus the only change requires all the first marks, no seconds and an unmarked zero column.
 
 #pagebreak()
-#tag[THE EFFECT OF THE HIGH BRANCH   /   183]
+#tag[THE EFFECT OF THE HIGH BRANCH   /   196]
 = A missing price window
-Continue with $Q=q^L$, $U=1 slash Q$ and log prices in $t$ units as on page 172. At a distinguishing query the prices for the deficient matrix must again satisfy all comparisons between a first mark and a second on the changed set. Thus
+Continue with $Q=q^L$, $U=1 slash Q$ and log prices in $t$ units as on page 185. At a distinguishing query the prices for the deficient matrix must again satisfy all comparisons between a first mark and a second on the changed set. Thus
 $ abs(w_i-w_1-(n_i-n_1))<1 quad (1<i<=b), $
 $ w_*-w_1>3N-N-1. $
 There is no upper comparison for the high branch because its second marked power is absent. This permits one fewer independent position for a narrow window.
 
-The highest price is on the high branch or on an unmarked singleton. Its zero column pivots first. Each lower power still has unpriced cost between $n_i$ and $n_i+2$ along such a pivot order. For an unmarked zero pivot this follows as on page 174. When the high zero itself is marked, subtracting it introduces only entries of order at least $3N$ on lower zero columns. The separate tail row on every lower power gives the same upper bound as before. Thus these estimates hold on the incident slopes and on their active combination.
+The highest price is on the high branch or on an unmarked singleton. Its zero column pivots first. Each lower power still has unpriced cost between $n_i$ and $n_i+2$ along such a pivot order. For an unmarked zero pivot this follows as on page 187. When the high zero itself is marked, subtracting it introduces only entries of order at least $3N$ on lower zero columns. The separate tail row on every lower power gives the same upper bound as before. Thus these estimates hold on the incident slopes and on their active combination.
 
 #band[At a distinguishing query
 $ abs(log_U (c_i slash c_1)-(n_i-n_1))<4 quad (1<i<=b), $
@@ -3348,67 +3582,67 @@ and some count is at least $c_1 U^(4N-2) slash n$.]
 For the last claim sum $e_j c_j=y_j^2 b_j$ over the branches with highest price. Their combined slope includes the unit term, hence is at least one. Use $c_1<=y_1^2$ and the displayed high price inequality.
 
 == Two consequences
-Use distinct multiples of thirteen in the indicated range for $n_2,dots,n_b$. One preselected query distinguishes at most one pair, giving the lower bound of order $D^(b-1)$ by taking $N$ proportional to $D$. This is exactly the exponent on page 177 in both cases.
+Use distinct multiples of thirteen in the indicated range for $n_2,dots,n_b$. One preselected query distinguishes at most one pair, giving the lower bound of order $D^(b-1)$ by taking $N$ proportional to $D$. This is exactly the exponent on page 190 in both cases.
 
-For the copy lower bound instead use $n_2=N+8$. The first window gives $1<c_2 slash c_1<U^12$. The high count bound and the Bernoulli argument on page 175 give a linear lower bound, even when the discount can change between queries. Both conclusions include the case of three branches of index two.
+For the copy lower bound instead use $n_2=N+8$. The first window gives $1<c_2 slash c_1<U^12$. The high count bound and the Bernoulli argument on page 188 give a linear lower bound, even when the discount can change between queries. Both conclusions include the case of three branches of index two.
 
 #pagebreak()
-#tag[ONE SINGLETON   /   184]
+#tag[ONE SINGLETON   /   197]
 = When the unit can change branches
-Let there be just one singleton, labelled zero, and $m>=2$ nonsingletons. Put first and second marks at $e_i n_i$ and $e_i n_i+1$ on the latter. Change just the rank of the first $m$ columns as on page 172, using $m$ rows. Use distinct depths $n_i$ with $n_m$ exceeding every other one by at least four, and give the singleton depth $n_m$. Keep the diagonal and the same tails. The singleton zero column preserves independence of the diagonal. Retaining it through $t^(n_m)$ and just the first marks on the other branches distinguishes the Hilbert functions.
+Let there be just one singleton, labelled zero, and $m>=2$ nonsingletons. Put first and second marks at $e_i n_i$ and $e_i n_i+1$ on the latter. Change just the rank of the first $m$ columns as on page 185, using $m$ rows. Use distinct depths $n_i$ with $n_m$ exceeding every other one by at least four, and give the singleton depth $n_m$. Keep the diagonal and the same tails. The singleton zero column preserves independence of the diagonal. Retaining it through $t^(n_m)$ and just the first marks on the other branches distinguishes the Hilbert functions.
 
 Again the only changed sets include the singleton, all first marks and no second marks. At distinguishing prices we have
 $ abs(w_i-w_1-(n_i-n_1))<1 quad (1<i<=m), quad w_0>w_m-1. $
-For the last inequality replace the singleton by the second mark at $m$. The diagonal now deletes the first mark there by page 173. The order for the independent matrix increases by just $1 slash e_m$. This unchanged set cannot tie the changed one at the relevant minimum.
+For the last inequality replace the singleton by the second mark at $m$. The diagonal now deletes the first mark there by page 186. The order for the independent matrix increases by just $1 slash e_m$. This unchanged set cannot tie the changed one at the relevant minimum.
 
-#band[For $1<i<m$ the first window on page 183 holds. For the largest depth there are two possible tests. Take $G={m}$ if $w_0>w_m$ and $G={0,m}$ otherwise. Put $a=sum_(i in G)e_i$ and $f_a (x)=log_U ((1+(a-1)U^(-x)) slash a)$. Then
+#band[For $1<i<m$ the first window on page 196 holds. For the largest depth there are two possible tests. Take $G={m}$ if $w_0>w_m$ and $G={0,m}$ otherwise. Put $a=sum_(i in G)e_i$ and $f_a (x)=log_U ((1+(a-1)U^(-x)) slash a)$. Then
 For $G={m}$ one has
 $ abs(log_U (c_m slash c_1)-(n_m-n_1))<4, $
 and for $G={0,m}$ one has
 $ abs(log_U ((c_0+e_m c_m) slash (a c_1))-(2n_m-n_1+f_a (n_m)))<6. $]
 
-Indeed the first pivot is the unit on zero or on $m$. After either choice all remaining powers on every branch $i$ have costs between $n_i$ and $n_i+2$, using $n_0=n_m$, by the same tail argument as on page 183. In the second case the group has one unit and $a-1$ such terms, and both prices are within a factor $U$ of $y_m$. Summing their charges gives the displayed bounds, also at a maximum tie.
+Indeed the first pivot is the unit on zero or on $m$. After either choice all remaining powers on every branch $i$ have costs between $n_i$ and $n_i+2$, using $n_0=n_m$, by the same tail argument as on page 196. In the second case the group has one unit and $a-1$ such terms, and both prices are within a factor $U$ of $y_m$. Summing their charges gives the displayed bounds, also at a maximum tie.
 
 #pagebreak()
-#tag[THE LOWER CLASSIFICATION   /   185]
+#tag[THE LOWER CLASSIFICATION   /   198]
 = Counting the windows with one singleton
-Take $n_1=N$, choose distinct multiples of thirteen for the intermediate depths in $[N+1,2N-4]$ and for the largest in $[2N,3N]$. The same defect bound $n(3N+1)$ works. Now a query can distinguish at most two pairs by page 184. The intermediate depths are determined within windows of width eight. Each of the last two tests gives at most one largest depth since $2x+f_a (x)$ increases at rate at least one.
+Take $n_1=N$, choose distinct multiples of thirteen for the intermediate depths in $[N+1,2N-4]$ and for the largest in $[2N,3N]$. The same defect bound $n(3N+1)$ works. Now a query can distinguish at most two pairs by page 197. The intermediate depths are determined within windows of width eight. Each of the last two tests gives at most one largest depth since $2x+f_a (x)$ increases at rate at least one.
 
-Thus the list length is at least of order $D^(m-1)$. If $m>=3$ choose $n_2=N+8$ and $n_m=2N$ as in the copy argument on page 175. Then $1<c_2 slash c_1<U^12$ and some count is at least $c_1 U^(N-6)$ by either last test. This proves the linear copy lower bound.
+Thus the list length is at least of order $D^(m-1)$. If $m>=3$ choose $n_2=N+8$ and $n_m=2N$ as in the copy argument on page 188. Then $1<c_2 slash c_1<U^12$ and some count is at least $c_1 U^(N-6)$ by either last test. This proves the linear copy lower bound.
 
 == A single discount in the pair cases
-Suppose $m=2$ and $p>0$ in a pair case on page 177. Use page 184 for one singleton or page 174 without it. Fix a large defect bound and choose the common discount. In the short example take depths $1,17$. The required ratio in at least one of the windows lies strictly between one and $U^40$. It is the ratio of two integers of size at most $n C$ where $C$ is the copy budget. Thus
+Suppose $m=2$ and $p>0$ in a pair case on page 190. Use page 197 for one singleton or page 187 without it. Fix a large defect bound and choose the common discount. In the short example take depths $1,17$. The required ratio in at least one of the windows lies strictly between one and $U^40$. It is the ratio of two integers of size at most $n C$ where $C$ is the copy budget. Thus
 $ U^40>1+1 slash (n C). $
 For a second example at the same input bound take depths $1,2N$ with $N$ proportional to $D$. This forces $C>=U^(2N-7)$. Both pairs are needed even with adaptive counts, since the single discount is fixed before seeing any answers.
 
 #band[Together these inequalities give $C>=c_e D slash log D$ for large $D$. Indeed $log U$ is bounded below by a constant times $1 slash C$, so $C log C$ is at least of order $D$.]
 
-The remaining cases with $p=0$ have constant upper bounds already by pages 180–181, after a minor adjustment. With no varying count in those constructions use fixed, sufficiently separated integer levels and a discount sufficiently close to one. The precise argument follows on page 186.
+The remaining cases with $p=0$ have constant upper bounds already by pages 193–194, after a minor adjustment. With no varying count in those constructions use fixed, sufficiently separated integer levels and a discount sufficiently close to one. The precise argument follows on page 199.
 
 #pagebreak()
-#tag[CONSTANT LISTS   /   186]
+#tag[CONSTANT LISTS   /   199]
 = The cases with exponent zero
-When at most one branch has index greater than one, each quota has at most one partial branch. The full group, partial branch and empty group need only strict price separation as on page 180. Select counts satisfying page 165 in three fixed levels, with a ratio greater than sixteen between successive levels. At $q$ close to one as on page 179 this guarantees price ratios greater than $q^(-P)$, by $c_i<=y_i^2<=2 c_i$. The ordered Smith costs therefore give every requested entry exactly. The counts need not grow.
+When at most one branch has index greater than one, each quota has at most one partial branch. The full group, partial branch and empty group need only strict price separation as on page 193. Select counts satisfying page 178 in three fixed levels, with a ratio greater than sixteen between successive levels. At $q$ close to one as on page 192 this guarantees price ratios greater than $q^(-P)$, by $c_i<=y_i^2<=2 c_i$. The ordered Smith costs therefore give every requested entry exactly. The counts need not grow.
 
 == Two indices equal to two
-For the tuple $(2,2)$ this recovers all entries except $d(1,1)$. Take the additional query $(1,1)$ in counts, without congruence requirements. By page 181 there are exposing prices for the missing quota at equal counts. Rescale those prices to give the required counts. This is the unique optimum.
+For the tuple $(2,2)$ this recovers all entries except $d(1,1)$. Take the additional query $(1,1)$ in counts, without congruence requirements. By page 194 there are exposing prices for the missing quota at equal counts. Rescale those prices to give the required counts. This is the unique optimum.
 
 #band[Two different values of the missing entry with identical boundary data give different answers at these counts.]
 
 Indeed reducing the entry can only decrease the second partial sum of the ordered Smith costs, leaving every other partial sum fixed. Thus $M$ increases weakly. At the optimizer before the change the decrease in that partial sum is at least one by exposure. The increase in $M$ there is strict. Equality of the minima would force the new optimizer to be the old one, impossible.
 
-Only finitely many integer tables need be tried. If a trial is not realizable, use it only when it gives ordered Smith costs throughout, a Smith sum of the form on page 162, and a unique optimum at equal counts exposing the central entry. These tests are finite by the formulas on pages 162 and 178, or by real algebraic inequalities at a rational discount after writing the discounted minima as maxima of monomials.
+Only finitely many integer tables need be tried. If a trial is not realizable, use it only when it gives ordered Smith costs throughout, a Smith sum of the form on page 175, and a unique optimum at equal counts exposing the central entry. These tests are finite by the formulas on pages 175 and 191, or by real algebraic inequalities at a rational discount after writing the discounted minima as maxima of monomials.
 
-For a quantitative gap take $q$ as on page 179. On $[1,2]^2$ the old objective has a uniform positive lower bound on curvature from the charges, and both Smith sums are uniformly Lipschitz by page 162 for realizable tables. At the old optimum the increase is at least $q^P (1-q)^2$. Indeed the second discounted pivot $v$ increases to at least $v slash q$, the third was at most $v$ and their product is fixed. Within a small constant times $(1-q)^2$ of the old optimum at least half this gain persists. Farther away the old cost alone gains order $(1-q)^4$. Both optima lie in this box.
+For a quantitative gap take $q$ as on page 192. On $[1,2]^2$ the old objective has a uniform positive lower bound on curvature from the charges, and both Smith sums are uniformly Lipschitz by page 175 for realizable tables. At the old optimum the increase is at least $q^P (1-q)^2$. Indeed the second discounted pivot $v$ increases to at least $v slash q$, the third was at most $v$ and their product is fixed. Within a small constant times $(1-q)^2$ of the old optimum at least half this gain persists. Farther away the old cost alone gains order $(1-q)^4$. Both optima lie in this box.
 
 #pagebreak()
-#tag[THE PAIR CASES   /   187]
+#tag[THE PAIR CASES   /   200]
 = Keeping a singleton at the top price
 For the pair cases with $p>0$ write $e_1,e_2$ for the two larger indices. If there is a singleton, first omit it to recover the quotas omitting it. For the quotas containing it we need to contract its power-zero column. This is accomplished whenever its price is maximal, by taking the unit pivot there and continuing with the other columns.
 
 On the two remaining branches consider the Smith sum after that pivot, or the ordinary sum when there is no singleton. Use $pi$ units and orient the branches so $y_1 slash y_2=q^(-w)$ with $w>0$. On each sector
 $ j<w<j+1, quad j=0,1,dots,P, $
-the sum has the form $a_1 y_1+a_2 y_2$ with the exponents of page 162. The same exponents work throughout a sector for every discount. The last sector gives the whole extreme ray beyond $P$. Interchange the two branches for negative $w$.
+the sum has the form $a_1 y_1+a_2 y_2$ with the exponents of page 175. The same exponents work throughout a sector for every discount. The last sector gives the whole extreme ray beyond $P$. Interchange the two branches for negative $w$.
 
 #band[In the singleton experiment use $c_0=kappa c_1$ with $e_1<=kappa<=2e_1$. Define
 $ beta=cases(e_1 slash a_1 &"without a singleton", min(e_1 slash a_1,(e_1+kappa) slash (1+a_1)) &"with a singleton"). $
@@ -3417,14 +3651,14 @@ $ q R_j<c_1 slash c_2<R_j slash q, quad R_j=q^(-2j-1)e_2 slash (beta a_2). $]
 
 Indeed set $y_1^2=beta c_1$, $y_2^2=e_2 c_2 slash a_2$. These prices have the required ratio. Without a singleton the supporting equations hold. With it, if $beta=e_1 slash a_1$, then $y_0=sqrt(c_0)>=y_1$ works. In the remaining case set $y_0=y_1$. The next page proves that the unit contribution can be split as required.
 
-All count choices below satisfy the congruences on page 165 for the retained branches. Thus we can recognize a successful query from the prices. With a singleton the slopes are recovered by $a_1=b_0+b_1-1$, $a_2=b_2$, since no wall joins the second branch to a tied maximum in an open sector.
+All count choices below satisfy the congruences on page 178 for the retained branches. Thus we can recognize a successful query from the prices. With a singleton the slopes are recovered by $a_1=b_0+b_1-1$, $a_2=b_2$, since no wall joins the second branch to a tied maximum in an open sector.
 
 #pagebreak()
-#tag[SHARING THE UNIT   /   188]
+#tag[SHARING THE UNIT   /   201]
 = Why the two count bounds agree at a tie
 At $y_0=y_1>y_2$ and nonintegral $w$, the first pivot can be taken on branch zero. Its slope is then one, and the other slopes are $a_1,a_2$. Taking the first pivot instead on branch one gives slope at least one there, hence a slope at most $a_1$ on branch zero since the sum of these two slopes is fixed. The second branch slope has not changed.
 
-When the second expression for $beta$ on page 187 is smaller we have $a_1<=e_1 slash kappa<=1$. The required singleton slope is
+When the second expression for $beta$ on page 200 is smaller we have $a_1<=e_1 slash kappa<=1$. The required singleton slope is
 $ b_0=kappa (1+a_1) slash (e_1+kappa) in [a_1,1]. $
 Take a convex combination. The resulting $b_1=1+a_1-b_0$ supplies the other supporting equation.
 
@@ -3439,73 +3673,73 @@ as the supporting slope varies. On moving to the right, $a_1$ increases weakly a
 $ 1<=beta<=3 e_1, quad q^P<= a_2 slash e_2<=1. $
 For the ordinary sum the upper bound follows from the unit pivot on branch one. For the contracted sum use the second expression in the minimum.
 
-The two-sided collection of sector formulas supplies every quota by page 178. At a successful query the individual exponents of each $a_i$ can be read at the chosen rational discount by page 166, even if a different discount is used in the next sector.
+The two-sided collection of sector formulas supplies every quota by page 191. At a successful query the individual exponents of each $a_i$ can be read at the chosen rational discount by page 179, even if a different discount is used in the next sector.
 
 #pagebreak()
-#tag[ONE DISCOUNT   /   189]
+#tag[ONE DISCOUNT   /   202]
 = A linear list with fewer copies
 A pair calculation will be run in each orientation and, if a singleton occurs, both with it and with it omitted. Within a calculation keep $kappa$ constant. For this take admissible integers $h_0,h_1$ in the required proportion and multiply both by the same integer congruent to one modulo $H_0$. Such a starting pair exists since the congruence classes have fixed spacing. With no singleton take $c_1$ in its original class. Thus the admissible $c_1,c_2$ can each be rounded upward with gaps bounded in terms of $e$ alone.
 
 #band[Use a single rational $q$ with
 $ frac(log(P+2),16(P+1)) <= t_0=-log q <= frac(log(P+2),8(P+1)). $
-Then $1 slash (3 e_1)<= R_j <= (P+2)^(3/8)$ by page 188. A geometric grid over this range with log spacing at most $t_0 slash 4$ needs $O_e (P+1)$ entries.]
+Then $1 slash (3 e_1)<= R_j <= (P+2)^(3/8)$ by page 201. A geometric grid over this range with log spacing at most $t_0 slash 4$ needs $O_e (P+1)$ entries.]
 
-For each grid value $v$ round $c_2$ upward from $B slash (t_0 v)$ and $c_1$ upward from $v c_2$. Here $B$ is a sufficiently large constant depending only on $e$. The second rounding changes the log ratio by at most $t_0 slash 4$ since $v c_2>=B slash t_0$. All counts are $O_e (1 slash t_0)$ because $(P+2)^(3/8)=O(1 slash t_0)$. This supplies a hit on page 187 for every sector, although the slopes were unknown when the list was made. The grid can equivalently be chosen by rational comparisons with fixed fractional powers of $q$.
+For each grid value $v$ round $c_2$ upward from $B slash (t_0 v)$ and $c_1$ upward from $v c_2$. Here $B$ is a sufficiently large constant depending only on $e$. The second rounding changes the log ratio by at most $t_0 slash 4$ since $v c_2>=B slash t_0$. All counts are $O_e (1 slash t_0)$ because $(P+2)^(3/8)=O(1 slash t_0)$. This supplies a hit on page 200 for every sector, although the slopes were unknown when the list was made. The grid can equivalently be chosen by rational comparisons with fixed fractional powers of $q$.
 
 == Decoding
-Use a rational $q$ in the prescribed open interval for the exact alternative of page 171. The denominator can be an arbitrarily large prime and the difference between numerator and denominator a multiple of $H_0$, so the required choices are dense. For finitely many calculations impose all the denominator and congruence requirements on $q$ simultaneously.
+Use a rational $q$ in the prescribed open interval for the exact alternative of page 184. The denominator can be an arbitrarily large prime and the difference between numerator and denominator a multiple of $H_0$, so the required choices are dense. For finitely many calculations impose all the denominator and congruence requirements on $q$ simultaneously.
 
-One can also use the separation grid on pages 169–170 inside this interval. The inverse interval length is still polynomial in $P+2$ and $q^P$ is bounded below by an inverse polynomial, which suffices in the determinant estimate. Thus the logarithmic precision bound is retained for a suitable single discount.
+One can also use the separation grid on pages 182–183 inside this interval. The inverse interval length is still polynomial in $P+2$ and $q^P$ is bounded below by an inverse polynomial, which suffices in the determinant estimate. Thus the logarithmic precision bound is retained for a suitable single discount.
 
 #pagebreak()
-#tag[CHANGING THE DISCOUNT   /   190]
+#tag[CHANGING THE DISCOUNT   /   203]
 = A linear list with bounded counts
-Now fix one admissible count tuple for each calculation so that $gamma=c_1 slash c_2>1$ and $kappa$ is as on page 187 when needed. Everything here is constant in the defect. For any proposed sector and its actual exponents write
+Now fix one admissible count tuple for each calculation so that $gamma=c_1 slash c_2>1$ and $kappa$ is as on page 200 when needed. Everything here is constant in the defect. For any proposed sector and its actual exponents write
 $ F(t)=log R_j (exp(-t)). $
 This function is continuous for $t>=0$. At zero its value is zero. As $t$ tends to infinity it tends to infinity since $F(t)>=(2j+1)t-log(3e_1)$. A crossing $F(t_*)=log gamma$ therefore exists.
 
 #band[A grid of $O_e (P+1)$ discounts suffices for all crossings. It is enough to use bounded spacing, sufficiently small in terms of $e$, in the reciprocal $1 slash t$.]
 
-Indeed $F(t)<=(3P+1)t$ by page 188. Consequently
+Indeed $F(t)<=(3P+1)t$ by page 201. Consequently
 $ frac(log gamma,3P+1)<=t_*<=frac(log(3e_1 gamma),2j+1). $
 On $[t_* slash 2,2t_*]$ we claim a Lipschitz bound $C_e slash t_*$. The linear term has this bound. Each slope is a sum of $e_i$ exponentials with nonnegative exponents in the expression $exp(-h t)$. Its derivative is bounded in magnitude by $2e_i slash t_*$ since $x exp(-x)<=1$ for $x>=0$.
 
 At the crossing $a_2>=e_2 slash (3e_1 gamma)$. At twice the time it is at least the square of this lower bound divided by $e_2$, by Cauchy–Schwarz. Thus its logarithm satisfies the bound on the interval. In the ordinary problem $a_1>=1$. With the singleton the first expression for $beta$ is used only when $a_1>=e_1 slash kappa>=1/2$, and the other denominator is always at least one. This proves the claim for the logarithm of the minimum too.
 
-Hence every $abs(t-t_*)<c_e t_*^2$ gives $abs(F(t)-log gamma)<t$ for a small fixed $c_e>0$. This is exactly the hit condition of page 187. Use a sufficiently fine constant spacing in $1 slash t$, then perturb to the dense set of exact discounts on page 189. This use of varying discounts concerns exact observations.
+Hence every $abs(t-t_*)<c_e t_*^2$ gives $abs(F(t)-log gamma)<t$ for a small fixed $c_e>0$. This is exactly the hit condition of page 200. Use a sufficiently fine constant spacing in $1 slash t$, then perturb to the dense set of exact discounts on page 202. This use of varying discounts concerns exact observations.
 
 #pagebreak()
-#tag[ADAPTING THE SMALL BUDGETS   /   191]
+#tag[ADAPTING THE SMALL BUDGETS   /   204]
 = Finding just the missing lines
-We finish the pair cases by achieving bounded adaptive query count at either copy budget. The lines are the distinct pairs of slope polynomials observed on open sectors. Their number is bounded by $n!$. The lines and their order are independent of discount, for the rational discounts of denominator greater than $n$, by the pivot comparisons and page 166. A boundary between lines has integral log price ratio $w$.
+We finish the pair cases by achieving bounded adaptive query count at either copy budget. The lines are the distinct pairs of slope polynomials observed on open sectors. Their number is bounded by $n!$. The lines and their order are independent of discount, for the rational discounts of denominator greater than $n$, by the pivot comparisons and page 179. A boundary between lines has integral log price ratio $w$.
 
 == Learn the two extremes
-For a single discount use a count ratio greater than $q^(-2P-1) q^(-P)$, possible with $O_e (1 slash t_0)$ copies by page 189. The slope bounds on page 188 force $w>P$. For changing discounts take $q$ sufficiently close to one that $q^(-3P-1)<gamma$, with the same effect. Apply both orientations. With no changes the same line is returned twice. In all open extreme regions we know the exponent lists by the last paragraph of page 188.
+For a single discount use a count ratio greater than $q^(-2P-1) q^(-P)$, possible with $O_e (1 slash t_0)$ copies by page 202. The slope bounds on page 201 force $w>P$. For changing discounts take $q$ sufficiently close to one that $q^(-3P-1)<gamma$, with the same effect. Apply both orientations. With no changes the same line is returned twice. In all open extreme regions we know the exponent lists by the last paragraph of page 201.
 
-#band[For neighboring lines on the discovered list, compute their crossing at a reference discount of denominator greater than $n$. Orient the branches so that this crossing is at $w>=0$. Put $j=floor(w)$. Predict the right known line on sector $j$, and ask for a hit on this prediction using page 189 or 219.]
+#band[For neighboring lines on the discovered list, compute their crossing at a reference discount of denominator greater than $n$. Orient the branches so that this crossing is at $w>=0$. Put $j=floor(w)$. Predict the right known line on sector $j$, and ask for a hit on this prediction using page 202 or 219.]
 
 If there is a missing line, the crossing lies strictly between the first wall leaving the left line and the last wall entering the right line. Indeed at the first wall the left line strictly exceeds the right, and the opposite holds at the last. Consequently sector $j$ is inside this gap, and the same wall positions apply at the chosen discount.
 
-On that sector the right line predicts count ratios no smaller than the actual ones, by the monotonicity on page 188. The chosen ratio thus forces an actual optimum with $w>j$, at or before the final wall, since at that wall the right line already gives a larger required ratio. This uses the coverage of the intervals on page 188, so it also forces the singleton to be maximal if present. An open answer gives a missing line. A wall answer gives a missing neighbor as explained on page 192.
+On that sector the right line predicts count ratios no smaller than the actual ones, by the monotonicity on page 201. The chosen ratio thus forces an actual optimum with $w>j$, at or before the final wall, since at that wall the right line already gives a larger required ratio. This uses the coverage of the intervals on page 201, so it also forces the singleton to be maximal if present. An open answer gives a missing line. A wall answer gives a missing neighbor as explained on page 205.
 
 #pagebreak()
-#tag[WALL NEIGHBORS   /   192]
+#tag[WALL NEIGHBORS   /   205]
 = A bounded number of assignments
-Suppose the preceding query gives an integral ratio exponent $k>0$, with the singleton price maximal when it is included. Read the discounted pivots by page 179. With a singleton discard one term of value $y_0$. The unit can always be used first there. Divide the remaining list by $y_2$. This gives the powers of $q$ with exponents
+Suppose the preceding query gives an integral ratio exponent $k>0$, with the singleton price maximal when it is included. Read the discounted pivots by page 192. With a singleton discard one term of value $y_0$. The unit can always be used first there. Divide the remaining list by $y_2$. This gives the powers of $q$ with exponents
 $ h_(1 j)-k quad "and" quad h_(2 j) $
 from either incident sector, without identifying their branches. Indeed the ordered Smith costs are continuous in the price shifts. Recover the integers by comparisons with powers of $q$.
 
 #band[Try all assignments of $e_1$ entries to the first branch and the rest to the second. Add $k$ back to the first entries. There are at most $binom(e_1+e_2,e_1)$ assignments. For the correct assignment for either neighbor the predicted hit on its sector recovers that line.]
 
-Discard impossible assignments, including negative or excessive exponents and a missing unit on the top branch in the ordinary problem. Use pages 189–190 on the remaining predictions for sectors $k-1$ and $k$. Keep an answer only if the observed price lies in the intended open sector with the singleton maximal when present. In that case the supporting combination always gives the true line, regardless of the prediction. An integer price on which no line changes is handled by this same rule.
+Discard impossible assignments, including negative or excessive exponents and a missing unit on the top branch in the ordinary problem. Use pages 202–203 on the remaining predictions for sectors $k-1$ and $k$. Keep an answer only if the observed price lies in the intended open sector with the singleton maximal when present. In that case the supporting combination always gives the true line, regardless of the prediction. An integer price on which no line changes is handled by this same rule.
 
 == Termination
-In a gap with a missing line the first query must either exhibit one or give a wall with at least one missing neighbor, by page 191. Answers outside the indicated range can simply be discarded. Thus if the test supplies no new line the original neighbors are consecutive. Repeating after each insertion takes a bounded number of tests since the number of possible lines is bounded in terms of $e$ alone.
+In a gap with a missing line the first query must either exhibit one or give a wall with at least one missing neighbor, by page 204. Answers outside the indicated range can simply be discarded. Thus if the test supplies no new line the original neighbors are consecutive. Repeating after each insertion takes a bounded number of tests since the number of possible lines is bounded in terms of $e$ alone.
 
-This completes the proof of page 177. The role of omission is explicit. With a single singleton in the pair calculation it lets us run the ordinary two-branch experiment and then the contracted one. All lower bounds allowed such omission. Pages 160–170 and 178–181 give the asserted query bounds with positive counts throughout. #h(1fr) □
+This completes the proof of page 190. The role of omission is explicit. With a single singleton in the pair calculation it lets us run the ordinary two-branch experiment and then the contracted one. All lower bounds allowed such omission. Pages 173–183 and 191–194 give the asserted query bounds with positive counts throughout. #h(1fr) □
 
 #pagebreak()
-#tag[CHECKING THE CLASSIFICATION   /   193]
+#tag[CHECKING THE CLASSIFICATION   /   206]
 = Examples with the same list length
 The next three tuples all have $p=1$, so each needs a preselected list of linear size in the worst case. They have different copy requirements. The depth vectors and precision vectors are in the branch order displayed. In each pair change just the independence of the first marked columns.
 
@@ -3516,19 +3750,19 @@ The next three tuples all have $p=1$, so each needs a preselected list of linear
  [$(2,2,1,1)$],[$(1,4,12,12)$],[$(3,9,13,13)$],[16, 15],
  [$(1,2,2)$],[$(9,2,9)$],[$(10,5,19)$],[12, 11])
 
-In the first example on page 182 use the third branch as high, marking the coefficient of $u_3^25$. In the second use the third branch again, marking the coefficient of $u_3^12$ and leaving the fourth branch unmarked. In the third use page 184 with the singleton listed first.
+In the first example on page 195 use the third branch as high, marking the coefficient of $u_3^25$. In the second use the third branch again, marking the coefficient of $u_3^12$ and leaving the fourth branch unmarked. In the third use page 197 with the singleton listed first.
 
 #band[*What changes on adding a singleton?* With two double branches alone even a preselected list has bounded size. Adding one singleton makes the list linear but permits bounded repetitions with a varying discount. Adding a second singleton forces linear repetitions too. These are worst-case statements over all curves with the specified indices.]
 
 == Finite checks
-#raw("invariants/lab/check_branch_counts.py") uses the matrix of powers of consecutive positive integers as on page 176 and replaces the last first mark by the sum of the preceding first marks. It computes every power-column determinantal order and compares the changes to the marked-column test. Truncation of the generating rows gives the Hilbert values directly.
+#raw("invariants/lab/check_branch_counts.py") uses the matrix of powers of consecutive positive integers as on page 189 and replaces the last first mark by the sum of the preceding first marks. It computes every power-column determinantal order and compares the changes to the marked-column test. Truncation of the generating rows gives the Hilbert values directly.
 
-The checks also expose every quota in each example by integer price differences, verify the two endpoint inequalities of page 181 at three discounts, and compare both allocations of the unit on page 188. Two more singleton examples use indices $(1,2,3)$ and $(1,3,3)$. The bounds for arbitrary inputs and the adaptive budget argument are written proofs.
+The checks also expose every quota in each example by integer price differences, verify the two endpoint inequalities of page 194 at three discounts, and compare both allocations of the unit on page 201. Two more singleton examples use indices $(1,2,3)$ and $(1,3,3)$. The bounds for arbitrary inputs and the adaptive budget argument are written proofs.
 
 #pagebreak()
-#tag[WHEN NO BRANCH MAY BE OMITTED   /   194]
+#tag[WHEN NO BRANCH MAY BE OMITTED   /   207]
 = A divisibility condition for positive counts <retained>
-The preceding copy classification allowed us to set a branch count to zero. Suppose now that $c_i>=1$ for every branch in every query. The list and adaptive query counts on page 177 already hold under this requirement. Outside the tuple $(1,e,f)$ with $e,f>=2$, the constructions for the sharp copy bounds have positive counts throughout.
+The preceding copy classification allowed us to set a branch count to zero. Suppose now that $c_i>=1$ for every branch in every query. The list and adaptive query counts on page 190 already hold under this requirement. Outside the tuple $(1,e,f)$ with $e,f>=2$, the constructions for the sharp copy bounds have positive counts throughout.
 
 #band[*Positive counts theorem.* For $(1,e,f)$ with $2<=e<=f$, one discount still requires order $D slash log D$ copies. With varying discounts the sharp orders are
 #table(columns:(62%,38%),stroke:none,inset:4pt,
@@ -3540,12 +3774,12 @@ The same copy orders suffice with a linear preselected list or with a bounded nu
 For instance $(1,3,3)$ and $(1,3,4)$ both have a linear preselected list. The former requires growing counts even if the discount can vary. The latter permits bounded counts. With omission both would permit bounded counts.
 
 == Where the distinction occurs
-On the two larger branches we need both contraction of the singleton and deletion of the singleton. Contraction is already available with positive counts by pages 187–192. To measure deletion we will place the singleton last in the pivot order. The obstacle is the need for two large, almost equal counts while a third one must stay positive. We first show how repeated relative multiplicities in the two larger branches force this obstruction.
+On the two larger branches we need both contraction of the singleton and deletion of the singleton. Contraction is already available with positive counts by pages 200–205. To measure deletion we will place the singleton last in the pivot order. The obstacle is the need for two large, almost equal counts while a third one must stay positive. We first show how repeated relative multiplicities in the two larger branches force this obstruction.
 
-Use $L="lcm"(e,f)$. In the next two pages use prices $U^(w_i)$ with $U=q^(-L)$ as in the lower bounds on page 172. From page 197 on use $pi$ orders and prices $q^(-w_i)$ as in the upper bounds. Number the branches $0,1,2$, with $e_0=1,e_1=e,e_2=f$.
+Use $L="lcm"(e,f)$. In the next two pages use prices $U^(w_i)$ with $U=q^(-L)$ as in the lower bounds on page 185. From page 210 on use $pi$ orders and prices $q^(-w_i)$ as in the upper bounds. Number the branches $0,1,2$, with $e_0=1,e_1=e,e_2=f$.
 
 #pagebreak()
-#tag[THE COMMON DIVISOR   /   195]
+#tag[THE COMMON DIVISOR   /   208]
 = Two marks above a common fraction of powers
 Take $g=gcd(e,f)>1$ and $e>=3$. In the power basis on branch $i=1,2$ call a residue $j$ low if $g$ divides $j$. The low fraction is $1 slash g$ on both branches, including the zero residue. At least two high residues remain on each. Mark the first two high residues on each branch. Use depths $n_1=N,n_2=N+8$ with $N>=4$.
 
@@ -3559,14 +3793,14 @@ with $b=1$ in the first ring and $b=0$ in the second.
 
 #band[The defects are equal and $O_(e,f) (N)$ for fixed indices. The two Hilbert functions differ by one with singleton precision zero and with precisions $e_i n_i+2$ on the other branches.]
 
-The low residues form a subgroup on each branch, so products of low powers stay low. A product of a positive-order low generator with a marked row lands in the tails, as does every product of two marked rows. The zero residue tails start at order two. These facts give closure. As on page 172 the rings are complete and reduced, with common constant residue and full normalization. The tails bound the defect. The precision test keeps exactly the two first marks in the last two generators and suppresses their singleton component. Their rank changes from two to one. The equality of defects follows from the determinant calculation on page 196.
+The low residues form a subgroup on each branch, so products of low powers stay low. A product of a positive-order low generator with a marked row lands in the tails, as does every product of two marked rows. The zero residue tails start at order two. These facts give closure. As on page 185 the rings are complete and reduced, with common constant residue and full normalization. The tails bound the defect. The precision test keeps exactly the two first marks in the last two generators and suppresses their singleton component. Their rank changes from two to one. The equality of defects follows from the determinant calculation on page 209.
 
 #pagebreak()
-#tag[WHY THE SMALL COUNT MATTERS   /   196]
+#tag[WHY THE SMALL COUNT MATTERS   /   209]
 = Suppressing the singleton has a cost
 A least minor order changes only for sets containing exactly the first two marks among the marked powers, and missing at least one of the power-zero columns of branches zero and two. This increases the order by one in $t$ units.
 
-Indeed factor out the indicated powers on the high columns. If the two specified zero columns are not both present, the common unit and $t E_1$ give the minimum order on the selected zero columns, one less than their number when nonempty. The singleton term of the last row can be cleared by these rows there. The rank calculation on page 173 applies. If both specified columns are present, their difference uses the last row at order one. Freeing this row costs one extra order by the tails. It saves at most one on the marked columns. Thus only the all-ones marked row is needed independently and the orders agree.
+Indeed factor out the indicated powers on the high columns. If the two specified zero columns are not both present, the common unit and $t E_1$ give the minimum order on the selected zero columns, one less than their number when nonempty. The singleton term of the last row can be cleared by these rows there. The rank calculation on page 186 applies. If both specified columns are present, their difference uses the last row at order one. Freeing this row costs one extra order by the tails. It saves at most one on the marked columns. Thus only the all-ones marked row is needed independently and the orders agree.
 
 At distinguishing prices some changed set must win strictly against all unchanged competitors. Both zero powers of the two larger branches must be present. Replacing a first mark by a missing zero on its own branch would cost at most two for the added power and save at least $N$. Thus the singleton must be absent. Replacing a first mark by a second, or the first mark of branch one by the singleton, gives
 $ 7<w_2-w_1<9, quad w_1-w_0>N-1. $
@@ -3574,14 +3808,14 @@ $ 7<w_2-w_1<9, quad w_1-w_0>N-1. $
 #band[The necessary count ratios are
 $ U^4<c_2 slash c_1<U^20, quad c_1 slash c_0> U^(2N-4) slash g. $]
 
-Every pivot on a low power costs between zero and two before pricing, and on a high power between $n_i$ and $n_i+2$. Use the entries and the separate tails. The common low fractions therefore bound $(b_2 slash f) slash (b_1 slash e)$ between $U^(-10)$ and $U^2$ for each active slope and hence their mixture. Also $b_1 slash e>=U^(-2) slash g$. Apply page 162.
+Every pivot on a low power costs between zero and two before pricing, and on a high power between $n_i$ and $n_i+2$. Use the entries and the separate tails. The common low fractions therefore bound $(b_2 slash f) slash (b_1 slash e)$ between $U^(-10)$ and $U^2$ for each active slope and hence their mixture. Also $b_1 slash e>=U^(-2) slash g$. Apply page 175.
 
 For budget $C$ we need $U^20>1+1 slash C$ and $g C>U^(2N-4)$ since $c_0>=1$. Thus $C log(g C)$ is at least of order $N$ uniformly in the chosen discount. This gives the claimed lower bound after taking $N$ proportional to $D$.
 
 #pagebreak()
-#tag[PLACING THE SINGLETON LAST   /   197]
+#tag[PLACING THE SINGLETON LAST   /   210]
 = A bound from the projected ring
-Return to $pi$ units. Let $A'$ be the order on the two larger branches obtained by projection, with normalization defect $d$. Let $T$ be its full determinantal order in the power calculation on page 161, so
+Return to $pi$ units. Let $A'$ be the order on the two larger branches obtained by projection, with normalization defect $d$. Let $T$ be its full determinantal order in the power calculation on page 174, so
 $ T=L(d+(e+f-2) slash 2)>=L. $
 The kernel of the projection from $A$ is $t^h O E_0$ for some $h$.
 
@@ -3590,27 +3824,27 @@ The kernel of the projection from $A$ is $t^h O E_0$ for some $h$.
 Projection gives an $O$-algebra map $A' arrow.r O slash (t^h)$ by taking the singleton coordinate of a lift. In $A'$ put $b_i=t^d E_i$ and $a_i=t^d u_i E_i$ for $i=1,2$, using the conductor inclusion. The two $b_i$ sum to $t^d$. If $h>f d+1$, some $b_i$ has image of order at most $d$. But $a_i^(e_i)=t b_i^(e_i)$ gives a nonzero right side of order one modulo $e_i$, impossible. Hence $h<=f d+1$. The determinant assertion follows by expansion at the kernel generator.
 
 == At a single chosen discount
-Use the grid on page 189 for the pair with the singleton deleted, choosing the counts in the full congruence classes. Give the singleton a fixed admissible count. Both large-branch counts are at least a constant times $(P+2)^(5 slash 8) slash log(P+2)$ by the grid construction, also at the extremes by using a ratio just above the bound on page 191. The price of the singleton is at most $sqrt(c_0 q^(-P))$ and the other prices are at least the square roots of their counts. Since $q^P>=(P+2)^(-1 slash 8)$, the singleton pivots strictly last for large $P$.
+Use the grid on page 202 for the pair with the singleton deleted, choosing the counts in the full congruence classes. Give the singleton a fixed admissible count. Both large-branch counts are at least a constant times $(P+2)^(5 slash 8) slash log(P+2)$ by the grid construction, also at the extremes by using a ratio just above the bound on page 204. The price of the singleton is at most $sqrt(c_0 q^(-P))$ and the other prices are at least the square roots of their counts. Since $q^P>=(P+2)^(-1 slash 8)$, the singleton pivots strictly last for large $P$.
 
-Thus its slope is the fixed last increment and can be discarded. All deletion arguments on pages 189–192 go through. This proves the positive single-discount bound. It also supplies the matching varying-discount upper bound for the obstruction on page 196.
+Thus its slope is the fixed last increment and can be discarded. All deletion arguments on pages 202–205 go through. This proves the positive single-discount bound. It also supplies the matching varying-discount upper bound for the obstruction on page 209.
 
 #pagebreak()
-#tag[MEASURING THE DELETION   /   198]
+#tag[MEASURING THE DELETION   /   211]
 = The scale at which two slopes separate
-Write $t_0=-log q$ for the price scale. When $0<t_0<=2 slash T$, every unpriced pivot term in the full problem is at least $b_*=exp(-2(f+2))$ by page 197. We can therefore force the singleton last by giving each other branch count greater than $b_*^(-3)c_0$. Indeed $y_i>=sqrt(c_i)$ and $y_0<=sqrt(c_0 slash b_*)$, so even the largest possible singleton term is below all terms on the pair.
+Write $t_0=-log q$ for the price scale. When $0<t_0<=2 slash T$, every unpriced pivot term in the full problem is at least $b_*=exp(-2(f+2))$ by page 210. We can therefore force the singleton last by giving each other branch count greater than $b_*^(-3)c_0$. Indeed $y_i>=sqrt(c_i)$ and $y_0<=sqrt(c_0 slash b_*)$, so even the largest possible singleton term is below all terms on the pair.
 
-The value of $T$ itself can be obtained by one preliminary query. Use $q$ sufficiently close to one in terms of $P$, and fixed admissible counts giving this strict separation. Restore the shifts in the sum of the first $e+f$ Smith costs by page 179. The same procedure with the two branch orders forced in turn gives all quota entries on the boundary of the two-branch rectangle. In these preliminary queries a sufficiently large fixed count ratio suffices at every step.
+The value of $T$ itself can be obtained by one preliminary query. Use $q$ sufficiently close to one in terms of $P$, and fixed admissible counts giving this strict separation. Restore the shifts in the sum of the first $e+f$ Smith costs by page 192. The same procedure with the two branch orders forced in turn gives all quota entries on the boundary of the two-branch rectangle. In these preliminary queries a sufficiently large fixed count ratio suffices at every step.
 
 #band[Let $w$ be a desired log price ratio on the pair, so $y_1 slash y_2=q^(-w)$. For an incident open sector with slope exponents $h_(i j)$ define
 $ F(s)=2s w slash T+log(frac(1,e) sum_j exp(-s h_(1j) slash T))
  -log(frac(1,f) sum_j exp(-s h_(2j) slash T)). $]
 
-The exponents are the increments of a greedy order on the deletion, nonnegative with sum $T$. At discount $exp(-s slash T)$, $F(s)$ is the logarithm of the count ratio $c_1 slash c_2$ predicted by this slope at $w$, by page 162. At fixed positive scale the interval of possible log count ratios increases by at least $2t_0$ per unit increase of $w$, in the sense of page 188. This also holds at negative $w$ by symmetry.
+The exponents are the increments of a greedy order on the deletion, nonnegative with sum $T$. At discount $exp(-s slash T)$, $F(s)$ is the logarithm of the count ratio $c_1 slash c_2$ predicted by this slope at $w$, by page 175. At fixed positive scale the interval of possible log count ratios increases by at least $2t_0$ per unit increase of $w$, in the sense of page 201. This also holds at negative $w$ by symmetry.
 
 We will require a fixed $epsilon>0$ such that $abs(F(s))>=epsilon$ at some $0<s<=1$. This permits a count ratio of bounded complexity between one and the predicted ratio. The number of different possible exponents is immaterial here.
 
 #pagebreak()
-#tag[THE COMPACTNESS TEST   /   199]
+#tag[THE COMPACTNESS TEST   /   212]
 = When the normalized spectra can coincide
 Keep $abs(w)<=2T$. Normalize all exponents by $T$, so they lie in $[0,1]$ and have total one. Let $w'$ be any open-sector price giving the recorded greedy increments.
 
@@ -3631,55 +3865,55 @@ Indeed if the two measures agreed in the limit, each would have half its mass at
 The constants can in principle be obtained by a finite rational search. It suffices to test $s=j slash (e+f)$ for $0<=j<e+f$, by the Vandermonde determinant for the exponentials. Subdivision on the compact normalized lists with the closed ordering constraints then certifies positive separation.
 
 #pagebreak()
-#tag[TURNING SEPARATION INTO A LIST   /   200]
+#tag[TURNING SEPARATION INTO A LIST   /   213]
 = A bounded set of count ratios
-Fix a small tolerance $tau>0$, less than $1 slash (10n)$. Use a constant collection of admissible count triples as on page 198. Include log count ratios in $(epsilon slash 4,epsilon slash 2)$ and the negative interval. All required ratios can be approximated by taking the two counts sufficiently large in their fixed congruence classes.
+Fix a small tolerance $tau>0$, less than $1 slash (10n)$. Use a constant collection of admissible count triples as on page 211. Include log count ratios in $(epsilon slash 4,epsilon slash 2)$ and the negative interval. All required ratios can be approximated by taking the two counts sufficiently large in their fixed congruence classes.
 
-#band[Given a slope with the separation on page 199, one can choose a discount from a common list of $O_e (D+1)$ exact choices so that this slope predicts a price within $tau$ of $w$. The singleton stays last.]
+#band[Given a slope with the separation on page 212, one can choose a discount from a common list of $O_e (D+1)$ exact choices so that this slope predicts a price within $tau$ of $w$. The singleton stays last.]
 
 Since $F(0)=0$, one of the two chosen log ratios is reached at some $0<s_*<=1$. We have $abs(F')<=6$ by the normalized bounds. Thus $s_*>=epsilon slash 24$. At $t_*=s_* slash T$ the predicted price is exactly $w$. For an altered scale $t_0$ the error in predicted log price is bounded by
 $ 3T abs(t_0-t_*) slash t_0 <=3 abs(1 slash t_0-1 slash t_*). $
-Use spacing smaller than $tau slash 6$ on the reciprocal scale over the required range. It extends only to $24n P slash epsilon$ since $T<=n P$. Perturb to the dense exact discounts on page 189. One can stay within $t_0<=2 slash T$ by the choice of spacing. For a preselected list include the full range, then discard scales beyond this bound once $T$ is known.
+Use spacing smaller than $tau slash 6$ on the reciprocal scale over the required range. It extends only to $24n P slash epsilon$ since $T<=n P$. Perturb to the dense exact discounts on page 202. One can stay within $t_0<=2 slash T$ by the choice of spacing. For a preselected list include the full range, then discard scales beyond this bound once $T$ is known.
 
 == Using an incident slope
-If the chosen slope is incident at $w$, the actual optimal price on the deletion also lies within $tau$, by the price comparison on page 198. Thus a quota exposed at $w$ is read by rounding up on page 179. All computations in choosing a hit from the list can use powers of rational numbers since we can take $w,tau$ rational. The approximate price requirement concerns an exact decoded answer.
+If the chosen slope is incident at $w$, the actual optimal price on the deletion also lies within $tau$, by the price comparison on page 211. Thus a quota exposed at $w$ is read by rounding up on page 192. All computations in choosing a hit from the list can use powers of rational numbers since we can take $w,tau$ rational. The approximate price requirement concerns an exact decoded answer.
 
-For coprime indices use all open sectors as targets, taking their midpoints up to the last wall at either end, as on page 187. No wall lies outside $[-T,T]$. This gives the entire table with bounded counts. The list is independent of the input ring.
+For coprime indices use all open sectors as targets, taking their midpoints up to the last wall at either end, as on page 200. No wall lies outside $[-T,T]$. This gives the entire table with bounded counts. The list is independent of the input ring.
 
 #pagebreak()
-#tag[THE INTERVAL FOR ONE COLUMN   /   201]
+#tag[THE INTERVAL FOR ONE COLUMN   /   214]
 = The only missing quota at a given size
-Let $e=2$ and $f$ be even. The boundary entries have already been obtained on page 198. For a total $k$ with a remaining unknown entry put
+Let $e=2$ and $f$ be even. The boundary entries have already been obtained on page 211. For a total $k$ with a remaining unknown entry put
 $ d_0=d(0,k), quad d_1=d(1,k-1), quad d_2=d(2,k-2). $
-By exposure on page 178 the interval of prices giving the middle entry is nonempty, namely
+By exposure on page 191 the interval of prices giving the middle entry is nonempty, namely
 $ d_1-d_0<=w<=d_2-d_1. $
 It has known midpoint $w_c=(d_2-d_0) slash 2$. Both ends lie in $[-T,T]$ since all unshifted costs are between zero and $T$.
 
-For $k>=l$ on page 199 use the left endpoint and the incident slope from its left. The first $k$ columns then contain no first-branch column. For $k<l$ use the right endpoint and the slope from its right, where both occur. In either case the required separation holds and the preselected list on page 200 gives the entry. The endpoint need not be known. Just maximize the rounded lower bounds over valid queries.
+For $k>=l$ on page 212 use the left endpoint and the incident slope from its left. The first $k$ columns then contain no first-branch column. For $k<l$ use the right endpoint and the slope from its right, where both occur. In either case the required separation holds and the preselected list on page 213 gives the entry. The endpoint need not be known. Just maximize the rounded lower bounds over valid queries.
 
 #band[*Why a bounded number of adaptive answers suffices.* We can approach the known midpoint from the same side, learning a new price region at each step until the entry is determined.]
 
-Start with a discount at $1 slash (2T)<t_0<1 slash T$. Include a fixed, sufficiently fine set of log count ratios covering $[-6,6]$, with admissible positive counts as on page 198. The interval of predicted ratios in log units at $w_c$ is contained in $[-3,3]$. Use spacing smaller than $delta slash 2$ on that scale. By page 198 this produces actual prices on both sides of $w_c$ within $delta T$ or at $w_c$ itself. They are recognized from the answers. All subsequent steps stay within this distance until reaching the required tolerance.
+Start with a discount at $1 slash (2T)<t_0<1 slash T$. Include a fixed, sufficiently fine set of log count ratios covering $[-6,6]$, with admissible positive counts as on page 211. The interval of predicted ratios in log units at $w_c$ is contained in $[-3,3]$. Use spacing smaller than $delta slash 2$ on that scale. By page 211 this produces actual prices on both sides of $w_c$ within $delta T$ or at $w_c$ itself. They are recognized from the answers. All subsequent steps stay within this distance until reaching the required tolerance.
 
-If the quota has not yet been exposed, the incident sector toward the target on the chosen side still satisfies the extra restriction of page 199. Indeed all prices strictly before the interval use zero first-branch columns and all strictly after it use two. If a query already exposed the quota, maximizing the lower bounds will recover it whether or not we detect this immediately.
+If the quota has not yet been exposed, the incident sector toward the target on the chosen side still satisfies the extra restriction of page 212. Indeed all prices strictly before the interval use zero first-branch columns and all strictly after it use two. If a query already exposed the quota, maximizing the lower bounds will recover it whether or not we detect this immediately.
 
 #pagebreak()
-#tag[THE ADAPTIVE SEARCH   /   202]
+#tag[THE ADAPTIVE SEARCH   /   215]
 = Advancing through the price regions
-Use as target $w$ the midpoint on page 201. For coprime indices we can take instead the midpoint of any open unit sector needed in the search on page 191. The same initial grid at $1 slash (2T)<t_0<1 slash T$ puts us within $delta T$ on a prescribed side. For these targets $abs(w)<=T+1/2$ so the log bounds still fit strictly inside the grid.
+Use as target $w$ the midpoint on page 214. For coprime indices we can take instead the midpoint of any open unit sector needed in the search on page 204. The same initial grid at $1 slash (2T)<t_0<1 slash T$ puts us within $delta T$ on a prescribed side. For these targets $abs(w)<=T+1/2$ so the log bounds still fit strictly inside the grid.
 
-At a price within $tau$ of the target the desired quota is recovered, or the desired open sector is hit. Otherwise take the observed price between the starting side and the target that is closest to the target. We need the incident slope facing the target. In an open sector the observations give this slope. At an integral price use all the assignments on page 192, here deleting the last, singleton pivot first. For each proposed slope use the bounded counts and list of page 200 to predict a price within $tau$ of the target if possible. Discard scales larger than $2 slash T$.
+At a price within $tau$ of the target the desired quota is recovered, or the desired open sector is hit. Otherwise take the observed price between the starting side and the target that is closest to the target. We need the incident slope facing the target. In an open sector the observations give this slope. At an integral price use all the assignments on page 205, here deleting the last, singleton pivot first. For each proposed slope use the bounded counts and list of page 213 to predict a price within $tau$ of the target if possible. Discard scales larger than $2 slash T$.
 
 #band[Unless the desired entry is already obtained, the actual incident slope is among the successful predictions. Its query either reaches the tolerance interval or crosses a region where the current slope is active, possibly stopping on its next wall.]
 
-Indeed page 199 supplies separation for this slope, taking $w'$ just inside its sector. Use initial spacing strictly smaller than required there. Suppose we approach from below. The query predicted by the right incident slope forces a strict increase in the actual price by monotonicity of the count ratios, since the predicted position lies strictly beyond the current price. The actual price is at most the predicted one. As long as the same slope applies it reaches the prediction itself. Thus any shortfall before the tolerance interval must reach at least the next change of slope. The opposite approach is identical after reversal.
+Indeed page 212 supplies separation for this slope, taking $w'$ just inside its sector. Use initial spacing strictly smaller than required there. Suppose we approach from below. The query predicted by the right incident slope forces a strict increase in the actual price by monotonicity of the count ratios, since the predicted position lies strictly beyond the current price. The actual price is at most the predicted one. As long as the same slope applies it reaches the prediction itself. Thus any shortfall before the tolerance interval must reach at least the next change of slope. The opposite approach is identical after reversal.
 
-Keep the best progress on the chosen side and repeat at most $(e+f)!+1$ times. The number of assignments per step is bounded in terms of the indices. At $e=2$ this procedure supplies every required middle entry in the even case. For coprime indices the ability to hit any specified sector replaces the adjacency test on page 191. Each gap containing a missing line supplies another one. This proves the bounded adaptive count and finishes page 194. #h(1fr) □
+Keep the best progress on the chosen side and repeat at most $(e+f)!+1$ times. The number of assignments per step is bounded in terms of the indices. At $e=2$ this procedure supplies every required middle entry in the even case. For coprime indices the ability to hit any specified sector replaces the adjacency test on page 204. Each gap containing a missing line supplies another one. This proves the bounded adaptive count and finishes page 207. #h(1fr) □
 
 #pagebreak()
-#tag[CHECKING THE DIVISIBILITY CONDITION   /   203]
+#tag[CHECKING THE DIVISIBILITY CONDITION   /   216]
 = Which quota changes?
-Use $N=4$ on page 195. The table gives the common normalization defect, the only changed entry of the power-column quota table, and a Hilbert value distinguishing the pair. The precision is $(0,4e+2,12f+2)$, with the singleton first.
+Use $N=4$ on page 208. The table gives the common normalization defect, the only changed entry of the power-column quota table, and a Hilbert value distinguishing the pair. The precision is $(0,4e+2,12f+2)$, with the singleton first.
 
 #table(columns:(26%,17%,30%,27%),stroke:none,inset:5pt,
  fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
@@ -3694,27 +3928,27 @@ These examples lose the distinction upon contraction of the singleton. The copy 
 == Independent finite tests
 #raw("invariants/lab/check_retained_branch.py") factors powers from the columns and rows of the proposed generators. It computes all minor orders from ranks of constant matrices at successive row weights. It also checks multiplication modulo the tail, the defect and the two reported values by direct truncation. Each quota in these examples is exposed using integer log prices.
 
-For the index-two alternative take pair indices $(2,f)$ with $f=2,4,6,8$. Use the common unit, even powers starting at depth one, and odd powers starting at depth $N$. The low fraction is one half for both branches. At $q=2T slash (2T+1)$ the normalized slope means at log price ratio $1/2$ approach each other as $N$ increases. Nevertheless the appropriate endpoint of each middle interval on page 201 still supplies a separation. The script checks the incident slopes there at $N=4,40,400$. These tests concern the slopes before count rounding. Compactness on page 199 is the uniform argument.
+For the index-two alternative take pair indices $(2,f)$ with $f=2,4,6,8$. Use the common unit, even powers starting at depth one, and odd powers starting at depth $N$. The low fraction is one half for both branches. At $q=2T slash (2T+1)$ the normalized slope means at log price ratio $1/2$ approach each other as $N$ increases. Nevertheless the appropriate endpoint of each middle interval on page 214 still supplies a separation. The script checks the incident slopes there at $N=4,40,400$. These tests concern the slopes before count rounding. Compactness on page 212 is the uniform argument.
 
 #pagebreak()
-#part[XII   /   Which observations distinguish an action from a matrix?][BLOCKS OF SHEETS   /   204]
+#part[XIII   /   Which observations distinguish an action from a matrix?][BLOCKS OF SHEETS   /   217]
 = A stronger comparison <block-test>
-Return to the question on page 132. What do the two copies of a sheet label contribute when individual sheets cannot be observed? Partition the labels $E$ into blocks $B_g$ of sizes $m_g$. Treat an arbitrary full row lattice $L subset.eq O^E$ over a discrete valuation ring. Split orders are the main case. Fix an interior placement $0<a<1$ and a discount $q=exp(-s slash a)$ in $(0,1)$.
+Return to the question on page 145. What do the two copies of a sheet label contribute when individual sheets cannot be observed? Partition the labels $E$ into blocks $B_g$ of sizes $m_g$. Treat an arbitrary full row lattice $L subset.eq O^E$ over a discrete valuation ring. Split orders are the main case. Fix an interior placement $0<a<1$ and a discount $q=exp(-s slash a)$ in $(0,1)$.
 
 + *Matrix observations.* Allow a different shift $t^(-w_g)$ of each block of columns before taking the entire Smith list. Use rational shifts after extending the valuation, in original units. This includes the lists on all block unions by taking large gaps.
 + *Action observations.* Give each sheet in block $g$ exactly $c_g$ separate inputs and outputs, sharing the function leg. Read one scalar $Z(c)$ for each choice of positive integer counts. The counts are constant within a block. The prices in the variational formula are free.
 
 #band[*Comparison theorem for a partition.* The shifted Smith lists give an upper bound $U(c)$ on every action reading. For an infinite residue field it is achieved simultaneously by a generic change of column basis within each block, considered as a row lattice. For the actual lattice,
 $ Z(c)=U(c) quad "for every count vector" $
-if and only if a finite family of flags of leading coefficients satisfies the rank inequalities on page 205. At fixed $q$ the criterion is independent of $a$.]
+if and only if a finite family of flags of leading coefficients satisfies the rank inequalities on page 218. At fixed $q$ the criterion is independent of $a$.]
 
-The generic change of basis can destroy coordinatewise multiplication. The two lattices on page 211 are themselves local orders. All shifted Smith lists agree and the action readings differ. Three sheets suffice.
+The generic change of basis can destroy coordinatewise multiplication. The two lattices on page 224 are themselves local orders. All shifted Smith lists agree and the action readings differ. Three sheets suffice.
 
 == Why the stronger comparison matters
-The branch result on page 160 distinguished repetitions from unshifted Smith lists on unions. With shifts allowed, cyclic inertia forces equality here. For arbitrary partitions a failure of equality is exactly a failure of semistability for one of the weighted flags, in the sense made precise on page 209. The matrix and action data need not be related by symmetry. The test is on the actual integral lattice.
+The branch result on page 173 distinguished repetitions from unshifted Smith lists on unions. With shifts allowed, cyclic inertia forces equality here. For arbitrary partitions a failure of equality is exactly a failure of semistability for one of the weighted flags, in the sense made precise on page 222. The matrix and action data need not be related by symmetry. The test is on the actual integral lattice.
 
 #pagebreak()
-#tag[THE CRITERION   /   205]
+#tag[THE CRITERION   /   218]
 = The flags to test
 Let $C>=0$ satisfy $t^C O^E subset.eq L$ and write $k$ for the residue field. Fix one block $B_g$ and integers $ell_h$ with $ell_g=0$. At each integer $j>=0$ take the following subspace of $k^(B_g)$.
 $ W_j= { (t^(-j) f_i " mod " t)_(i in B_g) :
@@ -3734,20 +3968,20 @@ Indeed for $j<C$ an offset below $-C$ has no effect and an offset above $C$ can 
 == Computing the ranks
 For an integral vector $p$ on the sheets write $H(p)$ for the length of the image of $L$ in the sum of the coordinate quotients modulo $t^(max(0,p_i))$. At $p_i=j+ell_h$ on each $B_h$,
 $ r_j (J)=H(p+bold(1)_J)-H(p). $
-This follows by projecting the more precise image onto the former one. The kernel consists of the new leading coefficients at the specified zeros. Therefore every quantity in the test can be computed by ordinary linear algebra. A failure at a rational discount supplies an explicit separating count vector at the midpoint by page 210.
+This follows by projecting the more precise image onto the former one. The kernel consists of the new leading coefficients at the specified zeros. Therefore every quantity in the test can be computed by ordinary linear algebra. A failure at a rational discount supplies an explicit separating count vector at the midpoint by page 223.
 
 #pagebreak()
-#tag[THE TWO OPTIMIZATIONS   /   206]
+#tag[THE TWO OPTIMIZATIONS   /   219]
 = What is allowed to vary?
 Let $y_i=q^(-w_i)>0$ be individual prices. Denote the Smith orders after shifting each column by $-w_i$ by $beta_j (w)$ and set
 $ M(y)=sum_j q^(beta_j (w))=max_pi sum_i q^(h_i^pi) y_i. $
-Here $h_i^pi$ are the ordinary permutation increments of page 140. That formula proves the equality, including at real shifts by continuity. All slopes are positive. Let $T y$ replace the prices in each block by their arithmetic mean.
+Here $h_i^pi$ are the ordinary permutation increments of page 153. That formula proves the equality, including at real shifts by continuity. All slopes are positive. Let $T y$ replace the prices in each block by their arithmetic mean.
 
 #band[With $b=a slash (1-a)$ and $c_i$ on a sheet denoting its block count, put
 $ F_c (y)=a M(y)+(1-a)sum_i c_i y_i^(-b). $
 Then $Z(c)=min_(y>0) F_c (y)$ and $U(c)=min_(y=T y>0) F_c (y)$.]
 
-Indeed the homogeneous price formula on page 136 is the minimum of $M(y)^a (sum_i y_i^(-b))^(1-a)$ for unrepeated labels. Optimizing the common scale gives the additive form. For copies at different prices only the largest price of a sheet enters $M$, by column subtraction. Raising the other prices to it reduces the second term. This yields the formula with counts. Positivity of the slopes gives coercivity at infinity and the charges diverge at zero. Strict convexity gives unique minimizing prices. Both minima are continuous in positive real counts and homogeneous of degree $1-a$. Thus equality for integer counts also implies equality for real counts.
+Indeed the homogeneous price formula on page 149 is the minimum of $M(y)^a (sum_i y_i^(-b))^(1-a)$ for unrepeated labels. Optimizing the common scale gives the additive form. For copies at different prices only the largest price of a sheet enters $M$, by column subtraction. Raising the other prices to it reduces the second term. This yields the formula with counts. Positivity of the slopes gives coercivity at infinity and the charges diverge at zero. Strict convexity gives unique minimizing prices. Both minima are continuous in positive real counts and homogeneous of degree $1-a$. Thus equality for integer counts also implies equality for real counts.
 
 == The block bound is attainable for lattices
 For block quotas $d_g$ let $D(d)$ be the least $delta(S)$ over subsets with $abs(S ∩ B_g)=d_g$. Block shifts use just $D$, by taking the minimum of $D(d)-d dot w$ at each size. Every invertible integral change within blocks preserves $D$ by Cauchy–Binet in both directions.
@@ -3755,7 +3989,7 @@ For block quotas $d_g$ let $D(d)$ be the least $delta(S)$ over subsets with $abs
 Over an infinite residue field a generic such change gives $delta(S)=D(d)$ for every $S$. Indeed for a fixed $S$ a block permutation already brings a minimizing subset to it. Nonvanishing of some leading minor after division by $t^(D(d))$ is consequently a nonempty open condition on the residue matrices. Impose the finitely many conditions together. Now all within-block permutations preserve $M$. Uniqueness forces the minimizing prices to be block constant, giving the upper bound exactly.
 
 #pagebreak()
-#tag[THE ROLE OF SYMMETRY   /   207]
+#tag[THE ROLE OF SYMMETRY   /   220]
 = When averaging prices is valid
 We shall use the following equivalence for the actual lattice.
 #band[$ Z(c)=U(c) " for all " c
@@ -3764,25 +3998,25 @@ We shall use the following equivalence for the actual lattice.
 
 If the right side holds, Jensen’s inequality reduces the charge under averaging, so restricting the prices preserves the minimum. Conversely fix any positive $z=T z$. Take an active permutation vector $x=(q^(h_i^pi))_i$ at $z$ and choose counts constant in each block by
 $ c_i=(T x)_i z_i^(b+1). $
-The linear lower bound $M(y)>=x dot y$ is tight at $z$. On the block subspace this lower bound plus the charge, with the factors on page 206, is minimized at $z$ by differentiation. Equality of the two readings therefore makes $z$ a global minimum for $F_c$.
+The linear lower bound $M(y)>=x dot y$ is tight at $z$. On the block subspace this lower bound plus the charge, with the factors on page 219, is minimized at $z$ by differentiation. Equality of the two readings therefore makes $z$ a global minimum for $F_c$.
 
 For any direction $u$ with $T u=0$ the charge has zero derivative at $z$. The right derivative of $M$ in that direction is consequently nonnegative. Convexity gives $M(z+u)>=M(z)$ whenever $z+u>0$. Take $z=T y$ and $u=y-z$ to prove the equivalence.
 
 == A symmetry hypothesis suffices
-If a group preserving $delta$ has the given blocks as its orbits, averaging the prices over the group is precisely $T$. Convexity and invariance of $M$ give the right side. Independent permutations on different blocks are unnecessary. In particular the simultaneous inertia rotation on the split complex curve of page 160 suffices. Thus the information gain demonstrated on page 176 is relative to *unshifted* Smith lists on unions. The shifted lists already give the branch Hilbert function by page 161.
+If a group preserving $delta$ has the given blocks as its orbits, averaging the prices over the group is precisely $T$. Convexity and invariance of $M$ give the right side. Independent permutations on different blocks are unnecessary. In particular the simultaneous inertia rotation on the split complex curve of page 173 suffices. Thus the information gain demonstrated on page 189 is relative to *unshifted* Smith lists on unions. The shifted lists already give the branch Hilbert function by page 174.
 
 == What replaces symmetry?
-It suffices to test the directional inequalities at block prices $z_i=q^(-w_g)$ where distinct blocks have distinct $w_g$ modulo $ZZ$. Indeed these prices are dense. For any zero-mean direction use the inequality $M(z+u)>=M(z)$ and continuity, holding $u$ fixed. At a price of this kind the first variation splits into the flags of page 205. The next two pages prove the precise formula.
+It suffices to test the directional inequalities at block prices $z_i=q^(-w_g)$ where distinct blocks have distinct $w_g$ modulo $ZZ$. Indeed these prices are dense. For any zero-mean direction use the inequality $M(z+u)>=M(z)$ and continuity, holding $u$ fixed. At a price of this kind the first variation splits into the flags of page 218. The next two pages prove the precise formula.
 
 #pagebreak()
-#tag[RECOVERING THE FACE   /   208]
+#tag[RECOVERING THE FACE   /   221]
 = A jump formula at each price
 First use arbitrary real shifts $w_i$ on the individual sheets. For a real threshold $u$, take $p_i=ceil(w_i+u)$. Then
 $ #text[cardinality of ]{l:beta_l (w)<u}= H(p)-H(p-bold(1)). $
 To verify this, initially take rational shifts and threshold. Rounding the column shifts $w_i+u$ up to $p_i$ rounds each shifted Smith order down to its floor. Indeed in minimum-entry elimination each unshifted entry has integral order, so the chosen pivot remains minimal after rounding. Clearing other rows in its column is independent of the shift in that column. The operations are integral. Clearing its row by column operations preserves the remaining rectangle. Induct on the pivots. At integer shifts the image of the shifted lattice modulo $O^E$ has length equal to the sum of the negative parts of its orders, which is $H(p)$. Lowering all shifts by one proves the formula. The same elimination comparisons work with real orders, or approximate while preserving all ties and strict comparisons.
 
 == Separate the blocks by fractional parts
-At a block price as on page 207 fix $g$ and take
+At a block price as on page 220 fix $g$ and take
 $ ell_h=ceil(w_h-w_g). $
 At $u=j-w_g$ the vector $p$ equals $j+ell_h$ on $B_h$. Just after this threshold precisely $B_g$ increases by one. Thus the number of Smith orders at $j-w_g$ is $r_j (B_g)-r_(j-1)(B_g)$, with zero ranks for negative levels. Their contribution to $M$ is $q^j z_g$ apiece.
 
@@ -3792,39 +4026,39 @@ $ partial_(bold(1)_J)^+ M(z)=sum_(j>=0) q^j (r_j (J)-r_(j-1)(J))=R(J). $]
 Indeed the first jump uses $H(p+bold(1)_J)-H(p)$ and the same difference one level lower. The remaining jump at the old threshold is reduced by that amount. No other block changes its jumps. More generally, perturbing all coordinates slightly in a fixed order, each prefix in decreasing price within a block has exactly these cumulative jumps. Sum over the prefix before the following prices enter. This argument holds simultaneously at all levels since the fractional gaps repeat.
 
 #pagebreak()
-#tag[THE GEOMETRIC CRITERION   /   209]
+#tag[THE GEOMETRIC CRITERION   /   222]
 = Weighted flags and semistability
-For a direction $u$, list its entries within a block in decreasing order $u_1>=dots>=u_m$ with prefixes $J_l$. Using page 208 and summation by parts, this block contributes to the right derivative of $M$ exactly
+For a direction $u$, list its entries within a block in decreasing order $u_1>=dots>=u_m$ with prefixes $J_l$. Using page 221 and summation by parts, this block contributes to the right derivative of $M$ exactly
 $ u_m R(B_g)+sum_(l<m)(u_l-u_(l+1)) R(J_l). $
-Sum these contributions over the blocks. For a block of mean zero this expression is nonnegative for all such directions precisely when the inequalities of page 205 hold. Sufficiency follows by substituting the lower bounds on the prefixes. For necessity take $u=bold(1)_J-(abs(J) slash m)bold(1)_(B_g)$ supported on this block.
+Sum these contributions over the blocks. For a block of mean zero this expression is nonnegative for all such directions precisely when the inequalities of page 218 hold. Sufficiency follows by substituting the lower bounds on the prefixes. For necessity take $u=bold(1)_J-(abs(J) slash m)bold(1)_(B_g)$ supported on this block.
 
-Every offset vector of page 205 is realized for its distinguished block. Set $w_g=0$ and choose $w_h$ in $(ell_h-1,ell_h)$ with distinct fractional parts for the other blocks. Thus the criterion is necessary and sufficient by page 207. This proves the comparison theorem on page 204. #h(1fr) □
+Every offset vector of page 218 is realized for its distinguished block. Set $w_g=0$ and choose $w_h$ in $(ell_h-1,ell_h)$ with distinct fractional parts for the other blocks. Thus the criterion is necessary and sufficient by page 220. This proves the comparison theorem on page 217. #h(1fr) □
 
 == A classical interpretation
-For a subspace $W_j$ use the convex hull $P_j$ of indicator vectors of bases of its coordinate matroid. Its support in direction $u$ is the formula above with $r_j$ in place of $R$. The upper bound on every prefix holds by dimension, and greedy selection of independent coordinate functionals attains all prefix bounds together. Hence the face of the permutation polytope of page 140 exposed by $z$ is the product over blocks of
+For a subspace $W_j$ use the convex hull $P_j$ of indicator vectors of bases of its coordinate matroid. Its support in direction $u$ is the formula above with $r_j$ in place of $R$. The upper bound on every prefix holds by dimension, and greedy selection of independent coordinate functionals attains all prefix bounds together. Hence the face of the permutation polytope of page 153 exposed by $z$ is the product over blocks of
 $ q^C bold(1)_(B_g) + (1-q) sum_(j<C) q^j P_j. $
 This follows by equality of support functions. The rank test says that this sum contains the constant vector with its prescribed total.
 
 For rational $q$ over $CC$, clear the denominators of the positive weights. Use the corresponding tensor powers of the Plücker vectors of the spaces $W_j$, omitting the constant translation. The weights with nonzero coordinates sum by Minkowski addition. On the diagonal torus of determinant one in the block, a constant vector restricts to zero. The test is therefore precisely torus semistability of this weighted flag. Compare #link("https://arxiv.org/pdf/0810.3947#page=12")[Ardila, Benedetti and Doker, Theorem 5.1] for flag polytopes and #link("https://arxiv.org/pdf/1601.00340#page=8")[Bérczi, Doran, Hawes and Kirwan, Proposition 1.4(ii)] for the weight criterion. For real weights the convex formulation above suffices.
 
 #pagebreak()
-#tag[FROM A FAILURE TO A QUERY   /   210]
+#tag[FROM A FAILURE TO A QUERY   /   223]
 = An explicit separating experiment
-Suppose a subset $J$ fails the rank test at block $g$, with offsets $ell$ and rational $0<q<1$. Use the midpoint. In the price notation of page 207 choose $z_g=1$, $z_h=q^(-ell_h) v_h$ for the remaining blocks, with distinct rational $q<v_h<1$. These realize the prescribed offsets. Let $A_h$ be the sum of the slopes in block $h$ of any active permutation at $z$. The jump formula with that block distinguished shows that this sum is independent of the active choice.
+Suppose a subset $J$ fails the rank test at block $g$, with offsets $ell$ and rational $0<q<1$. Use the midpoint. In the price notation of page 220 choose $z_g=1$, $z_h=q^(-ell_h) v_h$ for the remaining blocks, with distinct rational $q<v_h<1$. These realize the prescribed offsets. Let $A_h$ be the sum of the slopes in block $h$ of any active permutation at $z$. The jump formula with that block distinguished shows that this sum is independent of the active choice.
 
 #band[Take counts $c_h=A_h z_h^2 slash m_h$ and clear denominators by a common multiplier. Then the action reading is strictly below the answer for block prices. All calculations giving a strict certificate can be made rational.]
 
-Before clearing denominators $z$ minimizes the restricted objective by page 207. Now move in direction $m_g bold(1)_J-abs(J) bold(1)_(B_g)$. The derivative of the charge vanishes and the derivative of $M$ is strictly negative. Thus small enough rational steps lower the full objective. Halve the step until a positive competitor proves the strict inequality. Clearing denominators rescales both readings by the same square root. Before rescaling, both the restricted optimum and the upper bound for the action are rational. One can compute $M$ at both price vectors by the least minor order at each size. No numerical solution of the unrestricted optimization is needed.
+Before clearing denominators $z$ minimizes the restricted objective by page 220. Now move in direction $m_g bold(1)_J-abs(J) bold(1)_(B_g)$. The derivative of the charge vanishes and the derivative of $M$ is strictly negative. Thus small enough rational steps lower the full objective. Halve the step until a positive competitor proves the strict inequality. Clearing denominators rescales both readings by the same square root. Before rescaling, both the restricted optimum and the upper bound for the action are rational. One can compute $M$ at both price vectors by the least minor order at each size. No numerical solution of the unrestricted optimization is needed.
 
 == Exact calculations
 The program #raw("block_actions.py") takes all $delta(S)$ as input. Use
 $ H(p)=max_(S subset.eq E) (sum_(i in S)p_i-delta(S)), $
-by the negative parts formula on page 208, minimizing shifted minors at every size. The least conductor exponent $C$ is the maximum of $delta(E)-delta(E without {i})$, by the supported coordinate kernels. Enumerate the finite offsets and subset inequalities. The program also constructs the strict certificate above.
+by the negative parts formula on page 221, minimizing shifted minors at every size. The least conductor exponent $C$ is the maximum of $delta(E)-delta(E without {i})$, by the supported coordinate kernels. Enumerate the finite offsets and subset inequalities. The program also constructs the strict certificate above.
 
 The separate check #raw("check_block_actions.py") computes ranks from truncated polynomial rows over $QQ$. It verifies the simultaneous greedy equalities against all permutations in 90 instances with three to five sheets, including 48 strict certificates. The test is finite and exponential in general. The formula itself applies to arbitrary rank-$n$ lattices in $O^n$.
 
 #pagebreak()
-#tag[THREE SHEETS   /   211]
+#tag[THREE SHEETS   /   224]
 = What no common shift can see
 Take $O=QQ[[t]]$, with blocks ${1,2}$ and ${3}$. Consider the rows
 $ L_(+)=O bold(1)+O t(0,1,2)+t^2 O^3, quad
@@ -3833,22 +4067,22 @@ Both are local orders. Constants agree on all sheets, and products of positive-o
 
 #band[Every quota minimum $D$ agrees. Consequently *all* shifted block Smith lists agree. At $a=q=1 slash 2$ with counts $(1,4)$,
 $ Z_(+)=2+sqrt(3 slash 2), quad Z_(-)=2+1 slash 2+1 slash sqrt(2). $
-Thus one action reading separates these orders even with the strengthened matrix observations of page 204.]
+Thus one action reading separates these orders even with the strengthened matrix observations of page 217.]
 
 == Where the difference occurs
-On the first block impose one more order of vanishing on the third sheet. At level zero both leading spaces vanish. At level one the vectors on the first block are spanned by $(-2,-1)$ and $(0,1)$ respectively. Indeed subtract the third coordinate from the linear row. At level two both flags are full. For $J={1}$ the polynomial on page 205 for the second order is $-q$. The first order is symmetric in its minor data. It attains the common block bound at all counts.
+On the first block impose one more order of vanishing on the third sheet. At level zero both leading spaces vanish. At level one the vectors on the first block are spanned by $(-2,-1)$ and $(0,1)$ respectively. Indeed subtract the third coordinate from the linear row. At level two both flags are full. For $J={1}$ the polynomial on page 218 for the second order is $-q$. The first order is symmetric in its minor data. It attains the common block bound at all counts.
 
 == Verifying the two values
-By page 140, with repetitions the maximum for these counts is $sqrt(x_1)+sqrt(x_2)+2 sqrt(x_3)$ on the convex hull of the vectors $q^(h^pi)$. This follows also by minimizing the linear supports in the formula on page 206 and using the gradient at a maximizing $x$ as on page 140.
+By page 153, with repetitions the maximum for these counts is $sqrt(x_1)+sqrt(x_2)+2 sqrt(x_3)$ on the convex hull of the vectors $q^(h^pi)$. This follows also by minimizing the linear supports in the formula on page 219 and using the gradient at a maximizing $x$ as on page 153.
 
 For $L_(+)$ take $x=(3 slash 8,3 slash 8,1)$ by putting label three first and averaging the two remaining orders. For $L_(-)$ take $x=(1 slash 4,1 slash 2,1)$ with label three first. In each case the vector $(1 slash sqrt(x_1),1 slash sqrt(x_2),2 slash sqrt(x_3))$ supports the hull at that point, by substitution of the six permutations. Concavity proves the displayed optima.
 
 #pagebreak()
-#tag[THE CONVERSE QUESTION   /   212]
+#tag[THE CONVERSE QUESTION   /   225]
 = Which way does information flow?
-For a fixed $q$, let $P$ be the convex hull of the vectors $(q^(h_i^pi))_i$ as on page 140. All coordinates are in $[q^C,1]$. For every block price $z>0$ and placement $a$ form the normalized experiment
+For a fixed $q$, let $P$ be the convex hull of the vectors $(q^(h_i^pi))_i$ as on page 153. All coordinates are in $[q^C,1]$. For every block price $z>0$ and placement $a$ form the normalized experiment
 $ V_a (z)=Z(c), quad c_g=z_g^(1 slash (1-a)). $
-Positive real counts mean continuous extension from normalized integer counts by page 206. The support calculation of page 140 gives
+Positive real counts mean continuous extension from normalized integer counts by page 219. The support calculation of page 153 gives
 $ V_a (z)=max_(x in P) sum_g z_g sum_(i in B_g)x_i^a. $
 In fact the gradient at the maximizing $x$ is a positive multiple of a minimizing price in the sense that one may take $y_i=z_g x_i^(a-1)$ in $F_c$. This price supports $P$ there and minimizes the cost with $M(y)$ replaced by the supporting linear form.
 
@@ -3861,51 +4095,51 @@ This follows termwise from $q^C<=x_i<=1$. The counts change with $a$. Keeping th
 == Inverting the matrix sum
 Choose $q=1 slash B$ with $B$ an integer greater than every block size. The function $M$ on block prices determines all the shifted Smith lists. At a regular price, meaning distinct fractional parts of the shifts across blocks, its gradient in block $g$ is
 $ R(B_g)=sum_(j=0)^C q^j (r_j (B_g)-r_(j-1)(B_g)). $
-Indeed page 208 gives this in a neighborhood with constant offsets. The base-$B$ digits give all these nonnegative multiplicities without carries. Each copy has order $j-w_g$, giving the entire list. Pass to ties by continuity.
+Indeed page 221 gives this in a neighborhood with constant offsets. The base-$B$ digits give all these nonnegative multiplicities without carries. Each copy has order $j-w_g$, giving the entire list. Pass to ties by continuity.
 
 Even one placement sufficiently close to one, chosen using a conductor bound, will suffice. A stronger inverse also gives a geometric meaning to the first term that can distinguish the two observations.
 
 #pagebreak()
-#tag[THE FIRST LOSS OF INFORMATION   /   213]
+#tag[THE FIRST LOSS OF INFORMATION   /   226]
 = The entropy of a conditional flag
-At a regular block price $z$ write $P(z)$ for the exposed face of $P$. By page 209 it is a product of translated weighted sums of matroid base polytopes. In each factor take the unique point of minimum Euclidean norm, giving $x^*$ in $P(z)$. Write $d(z)$ for the smallest circular gap between the fractional parts of the distinct block shifts, or one for a single block.
+At a regular block price $z$ write $P(z)$ for the exposed face of $P$. By page 222 it is a product of translated weighted sums of matroid base polytopes. In each factor take the unique point of minimum Euclidean norm, giving $x^*$ in $P(z)$. Write $d(z)$ for the smallest circular gap between the fractional parts of the distinct block shifts, or one for a single block.
 
 #band[For $C(1-a)<d(z)$ the exact answer is
 $ V_a (z)=sum_g z_g sum_(i in B_g) (x_i^*)^a. $
 At a fixed discount the same vector works throughout this range.]
 
-*Proof.* In a factor the minimum-norm vector minimizes the linear form with itself as coefficient vector, by first variation. Thus it maximizes the form with coefficients $-x_i^*$. The prefix formula of page 209 shows that the maximizing face depends only on the weak ordering of coefficients. In particular this point maximizes also with coefficients $(x_i^*)^(a-1)$. This is the minimum-norm property of the principal partition. Compare #link("https://www.kurims.kyoto-u.ac.jp/~fujishig/Preprint010208.pdf#page=16")[Fujishige, Theorems 18–19].
+*Proof.* In a factor the minimum-norm vector minimizes the linear form with itself as coefficient vector, by first variation. Thus it maximizes the form with coefficients $-x_i^*$. The prefix formula of page 222 shows that the maximizing face depends only on the weak ordering of coefficients. In particular this point maximizes also with coefficients $(x_i^*)^(a-1)$. This is the minimum-norm property of the principal partition. Compare #link("https://www.kurims.kyoto-u.ac.jp/~fujishig/Preprint010208.pdf#page=16")[Fujishige, Theorems 18–19].
 
-Now use prices $y_i=z_g (x_i^*)^(a-1)$. Each shift increases by a number in $[0,C(1-a)]$. No inequality between different fractional classes crosses an integer difference. Ties inside a block can only refine. Thus the maximizing face for $y$ is contained in $P(z)$. Indeed the only walls of $M$ are $y_i q^h=y_l q^k$ with integral $h,k$, by minimum-entry elimination as on page 163. Along the segment from $z$ to $y$ all such comparisons are fixed after departure, so an active form at $y$ stays active back to $z$. Hence $x^*$ supports $y$ also in the full polytope. The gradient test on page 212 proves the formula. #h(1fr) □
+Now use prices $y_i=z_g (x_i^*)^(a-1)$. Each shift increases by a number in $[0,C(1-a)]$. No inequality between different fractional classes crosses an integer difference. Ties inside a block can only refine. Thus the maximizing face for $y$ is contained in $P(z)$. Indeed the only walls of $M$ are $y_i q^h=y_l q^k$ with integral $h,k$, by minimum-entry elimination as on page 176. Along the segment from $z$ to $y$ all such comparisons are fixed after departure, so an active form at $y$ stays active back to $z$. Hence $x^*$ supports $y$ also in the full polytope. The gradient test on page 225 proves the formula. #h(1fr) □
 
 == The size of the discrepancy
 For $mu=T x^*$ the block bound has the same formula with $mu$ throughout. Indeed $z_g mu_i^(a-1)$ remains on the same block chamber. Thus for these normalized counts
 $ lim_(a arrow.r 1^-) frac(U(c)-Z(c),1-a)=sum_g z_g sum_(i in B_g) x_i^* log frac(x_i^*,mu_i). $
-This weighted relative entropy vanishes exactly when every flag at these prices passes the test of page 205.
+This weighted relative entropy vanishes exactly when every flag at these prices passes the test of page 218.
 
 #pagebreak()
-#tag[ONE FIXED PLACEMENT   /   214]
+#tag[ONE FIXED PLACEMENT   /   227]
 = Recovering the conditional distributions
-Supply a bound $C$ as on page 205 and choose any integer $B>max_g m_g$, $B>=2$. For each distinguished block $g$ and offset tuple in the box on page 205 choose a rational regular price as on page 210. Also choose one nearby rational price varying only $z_g$ and leaving all offsets unchanged. Take $d>0$ to be the least circular gap for this finite list.
+Supply a bound $C$ as on page 218 and choose any integer $B>max_g m_g$, $B>=2$. For each distinguished block $g$ and offset tuple in the box on page 218 choose a rational regular price as on page 223. Also choose one nearby rational price varying only $z_g$ and leaving all offsets unchanged. Take $d>0$ to be the least circular gap for this finite list.
 
 #band[*Fixed-placement inverse.* Put $m=max_g m_g$. Choose a prime $p$ with
 $ p>C slash d, quad 2^p> m^2 B^C. $
 At $a=1-1 slash p$ and $q=1 slash B$, a finite list of exact integer repetition readings recovers
-+ the multiset of entries of the minimum-norm vector in every conditional flag factor on page 205,
++ the multiset of entries of the minimum-norm vector in every conditional flag factor on page 218,
 + every block-shifted Smith list, and
 + whether the rank criterion holds at this discount, for all placements.]
 
-Use $c_h=z_h^p$ and clear denominators, undoing a known scaling in the answer. Subtract the two normalized readings at each pair of prices and divide by the change in $z_g$. Since the face has stayed fixed, page 213 gives exactly
+Use $c_h=z_h^p$ and clear denominators, undoing a known scaling in the answer. Subtract the two normalized readings at each pair of prices and divide by the change in $z_g$. Since the face has stayed fixed, page 226 gives exactly
 $ sum_(i in B_g) (x_i^*)^(1-1 slash p). $
-Every distinct entry $x_i^*$ is an average of at most $m$ powers $B^(-j)$ with $0<=j<=C$. Indeed the subsets where $x_i^*$ is below any strict gap between its levels are tight for $R$ by the greedy formula with coefficients $-x_i^*$. Subtract successive tight totals. On any greedy vertex of this factor the entries are individual powers, by page 208. The average on each level gives its common value.
+Every distinct entry $x_i^*$ is an average of at most $m$ powers $B^(-j)$ with $0<=j<=C$. Indeed the subsets where $x_i^*$ is below any strict gap between its levels are tight for $R$ by the greedy formula with coefficients $-x_i^*$. Subtract successive tight totals. On any greedy vertex of this factor the entries are individual powers, by page 221. The average on each level gives its common value.
 
 == What is being recovered
-The multiset determines its sum $R(B_g)$ and hence the digits on page 212. It tests equality by constancy, since a constant vector in a factor necessarily minimizes its Euclidean norm. Arbitrary offsets outside the box give the same flags as their clamped versions. No labels inside a block are recovered by this argument. The step separating the finitely many possible multisets is proved next. The measurement assertion concerns exact answers and allows large repetition counts.
+The multiset determines its sum $R(B_g)$ and hence the digits on page 225. It tests equality by constancy, since a constant vector in a factor necessarily minimizes its Euclidean norm. Arbitrary offsets outside the box give the same flags as their clamped versions. No labels inside a block are recovered by this argument. The step separating the finitely many possible multisets is proved next. The measurement assertion concerns exact answers and allows large repetition counts.
 
 #pagebreak()
-#tag[SEPARATING THE AVERAGES   /   215]
+#tag[SEPARATING THE AVERAGES   /   228]
 = Why a single power sum suffices
-Every possible distinct entry $u$ on page 214 is a positive rational of the form $A slash (r B^C)$ for $1<=r<=m$ and $1<=A<=r B^C$. For distinct entries $u,v$, both numerator and denominator of $u slash v$ in lowest terms are less than $2^p$. Consequently the ratio cannot be a rational $p$th power, since at least one of those two integers exceeds one.
+Every possible distinct entry $u$ on page 227 is a positive rational of the form $A slash (r B^C)$ for $1<=r<=m$ and $1<=A<=r B^C$. For distinct entries $u,v$, both numerator and denominator of $u slash v$ in lowest terms are less than $2^p$. Consequently the ratio cannot be a rational $p$th power, since at least one of those two integers exceeds one.
 
 #band[For the finite set of possible entries the numbers $u^(1-1 slash p)$ are linearly independent over $QQ$.]
 
@@ -3913,15 +4147,15 @@ Every possible distinct entry $u$ on page 214 is a positive rational of the form
 
 Adjoin to $K$ the positive $p$th roots of all the entries. This is a finite Galois extension since all roots of unity needed are present. Each $u^(1-1 slash p)$ spans a character line for the Galois group over $K$, the action multiplying it by a $p$th root of unity. Two characters cannot agree, for then the quotient of the two roots would be fixed and their ratio would be a $p$th power in $K$. Distinct characters give independent eigenvectors. Indeed from a shortest relation apply a group element distinguishing two terms, then subtract a multiple of the relation to cancel just one of those two. This proves the assertion. #h(1fr) □
 
-Now equality of the observed power sums forces equality of the multiplicities by linear independence. One possible decoder enumerates the finite candidate multisets, evaluating the sums in real algebraic arithmetic. This completes the proof on page 214. The finite list can use $2 r(2C+1)^(r-1)$ readings for $r$ blocks. It is selected before the answers.
+Now equality of the observed power sums forces equality of the multiplicities by linear independence. One possible decoder enumerates the finite candidate multisets, evaluating the sums in real algebraic arithmetic. This completes the proof on page 227. The finite list can use $2 r(2C+1)^(r-1)$ readings for $r$ blocks. It is selected before the answers.
 
 == Scope
-For a class of lattices satisfying the criterion at this discount, the action data at the chosen placement and the shifted Smith lists are equivalent. For general lattices the same observations recover at least those lists and detect every failure of the criterion. This proves a direction of recovery in addition to the upper bound of page 204. The finite-precision bounds on page 160 apply to a more structured class. No comparable precision or efficiency is assumed in this argument.
+For a class of lattices satisfying the criterion at this discount, the action data at the chosen placement and the shifted Smith lists are equivalent. For general lattices the same observations recover at least those lists and detect every failure of the criterion. This proves a direction of recovery in addition to the upper bound of page 217. The finite-precision bounds on page 173 apply to a more structured class. No comparable precision or efficiency is assumed in this argument.
 
 #pagebreak()
-#tag[UNIVERSAL SUFFICIENCY   /   216]
+#tag[UNIVERSAL SUFFICIENCY   /   229]
 = Exactly which partitions can lose data?
-Fix $a,q$ as on page 204 and orders in $O^E$, with $O=CC[[t]]$. Call a partition sufficient for a class of orders if any two in the class with equal block-shifted Smith lists give identical readings at all positive integer block counts. This asks for determination within the class. The equality $Z=U$ on each member is sufficient but can be stronger. Call an order local if the residues of all its sheets agree for every function in it.
+Fix $a,q$ as on page 217 and orders in $O^E$, with $O=CC[[t]]$. Call a partition sufficient for a class of orders if any two in the class with equal block-shifted Smith lists give identical readings at all positive integer block counts. This asks for determination within the class. The equality $Z=U$ on each member is sufficient but can be stronger. Call an order local if the residues of all its sheets agree for every function in it.
 
 #band[*Classification.* For the class of all orders, the sufficient partitions are
 + all singleton blocks, and
@@ -3938,11 +4172,11 @@ Indeed the constant term has dimension one, and the image of $W$ loses one dimen
 The next page separates them at the *same counts* for every placement at the prescribed discount. In particular the least size allowing any strict separation of orders under block shifts is three.
 
 #pagebreak()
-#tag[ASYMMETRY INSIDE A BLOCK   /   217]
+#tag[ASYMMETRY INSIDE A BLOCK   /   230]
 = An experiment independent of the placement
-For $A_F$ on page 216 every permutation vector is $q$ on all labels except for one entry $1$ at the first label and one entry $q^2$ at the last member of $F$. The exceptional entries must be distinct. Every such assignment is attainable.
+For $A_F$ on page 229 every permutation vector is $q$ on all labels except for one entry $1$ at the first label and one entry $q^2$ at the last member of $F$. The exceptional entries must be distinct. Every such assignment is attainable.
 
-Give each sheet in $G$ one copy and every sheet of $H$ the same integer number $N>=q^(-2)$ of copies. Write $m=abs(G)$, $h=abs(H)$ and $l=abs(J)$. In the convex hull on page 212 consider
+Give each sheet in $G$ one copy and every sheet of $H$ the same integer number $N>=q^(-2)$ of copies. Write $m=abs(G)$, $h=abs(H)$ and $l=abs(J)$. In the convex hull on page 225 consider
 $ x_i=cases(
  q+(1-q) slash h & "on " H,
  q-q(1-q) slash l & "on " J,
@@ -3953,17 +4187,17 @@ To realize it choose the first label uniformly on $H$ and the last member of $F$
 $ N^(1-a) h (q+(1-q) slash h)^a+(m-l) q^a + l (q-q(1-q) slash l)^a. $
 It is strictly larger at $l=2$ than at $l=1$.]
 
-Indeed the gradient divided by $a$ on $H$ is at least $N^(1-a)$, and the entries on $G$ are at most $q^(-2(1-a))$. Thus the largest gradient occurs on $H$. Among the members of $F$ the smallest occurs on $J$. The two choices can be made together. This supports the proposed vector, proving optimality by concavity. For the inequality, changing $l=1$ to $l=2$ replaces $q,q^2$ by two copies of their mean. Strict concavity proves the claim. The experiment of page 211 is the smallest instance.
+Indeed the gradient divided by $a$ on $H$ is at least $N^(1-a)$, and the entries on $G$ are at most $q^(-2(1-a))$. Thus the largest gradient occurs on $H$. Among the members of $F$ the smallest occurs on $J$. The two choices can be made together. This supports the proposed vector, proving optimality by concavity. For the inequality, changing $l=1$ to $l=2$ replaces $q,q^2$ by two copies of their mean. Strict concavity proves the claim. The experiment of page 224 is the smallest instance.
 
 == Why shifts cannot simulate this observation
 With a common price on $G$ a matrix can only minimize over which sheets in this block are used. At any nonfull quota the unique relation may be avoided, so these minima lose the size of its support in $G$. The action records a strict concavity difference between concentrating the loss on a single sheet and sharing it between two. This persists even if arbitrarily large shifts are allowed. No individual sheet is named by the experiment.
 
 #pagebreak()
-#tag[ONE BLOCK   /   218]
+#tag[ONE BLOCK   /   231]
 = A sharp discount threshold
-With only one block all counts amount to an overall factor. For one or two sheets the unshifted Smith list determines all subset colengths of an order. Page 219 treats three. Assume here $n>=4$.
+With only one block all counts amount to an overall factor. For one or two sheets the unshifted Smith list determines all subset colengths of an order. Page 232 treats three. Assume here $n>=4$.
 
-For a local order, the flag on page 205 begins with the constants. For every nonempty proper $J$ of size $l$,
+For a local order, the flag on page 218 begins with the constants. For every nonempty proper $J$ of size $l$,
 $ n r_0 (J)-l r_0 (E)=n-l. $
 At every later level $r_j (J)>=1$ and $r_j (E)<=r_j (J)+n-l$, so the difference is at least $(n-l)(1-l)$. After weighting by $(1-q)q^j$, the total is at least $(n-l)(1-l q)$. Thus the rank inequalities hold when $q<=1 slash (n-1)$. The common block bound is then the answer for all local orders.
 
@@ -3980,36 +4214,36 @@ $ u+v slash l, quad u+w slash (n-l). $
 For $b=0$ the inequality always holds. For $b=1$ and $q>1 slash (n-1)$ take $d$ large. This proves both claims at $n>=4$.
 
 #pagebreak()
-#tag[THREE SHEETS TOGETHER   /   219]
+#tag[THREE SHEETS TOGETHER   /   232]
 = A consequence of multiplication
 Let the three pair colengths be $c>=b=b$, relabelling the sheets so that $c$ occurs on $1,2$. Indeed the colength of a pair is the minimum order of its difference, by subtracting constants. The two smaller orders agree by the valuation inequality. The Smith list is $0,b,d$, where $b+d$ is the full colength.
 
 #band[Multiplication in the order gives
 $ c<=d<=b+c. $
-The one-block answer depends only on $b,d$, even when the rank criterion on page 205 fails.]
+The one-block answer depends only on $b,d$, even when the rank criterion on page 218 fails.]
 
 The supported kernel on the third sheet has order $b+d-c>=b$, giving the first inequality. Take a general integral function $f$ attaining all three difference orders. This requires avoiding finitely many proper linear subspaces over the infinite residue field. The rows $1,f,f^2$ then have determinant of order $2b+c$ by Vandermonde, proving the other inequality.
 
 == The optimizing vector
 Put $u=q^b$ and $v=(1+q^d) slash 2$. A permutation using a pair of order $b$ across the split first gives increments $0,b,d$. Taking the two labels of that pair in either order and using the symmetry between labels one and two, we can attain a vector constant on those two labels with third entry anywhere from $u$ to one.
 
-If $v>=u$ this includes the constant vector with entry $(2v+u) slash 3$. All permutation vectors have the same sum or a smaller one by the Smith bound on page 140. Hence the constant vector maximizes the sum of the $a$th powers.
+If $v>=u$ this includes the constant vector with entry $(2v+u) slash 3$. All permutation vectors have the same sum or a smaller one by the Smith bound on page 153. Hence the constant vector maximizes the sum of the $a$th powers.
 
 If $v<u$, take $x=(v,v,u)$. Write $Y=v^(a-1)$ and $T=u^(a-1)$. The linear coefficient vector $(Y,Y,T)$ supports $x$ against the permutations using a cross pair first. Against either remaining permutation its advantage is
 $ (1-q^(d-c))(T q^b-Y q^c). $
 This too is nonnegative. Indeed $v>=q^(d slash 2)$, so $v<u$ implies $d>2b$. Thus
 $ Y slash T=(u slash v)^(1-a)<= q^(-(d slash 2-b)(1-a))<= q^(-(c-b)) $
-by $d<=b+c$. This proves optimality. In both cases the formula depends only on the Smith list, completing page 216. For $b=0<d$ we have $c=d$, $v<u$ and a strict loss from the constant-vector bound. This illustrates the distinction between the two sufficiency statements.
+by $d<=b+c$. This proves optimality. In both cases the formula depends only on the Smith list, completing page 229. For $b=0<d$ we have $c=d$, $v<u$ and a strict loss from the constant-vector bound. This illustrates the distinction between the two sufficiency statements.
 
 #pagebreak()
-#tag[THE INVERSE IN FINITE ARITHMETIC   /   220]
+#tag[THE INVERSE IN FINITE ARITHMETIC   /   233]
 = From the scalar back to the minors
-The inverse on page 214 recovers all the ranks $r_j (B_g)$ by digits. Hence it recovers $H$ on block-constant precision vectors in the integer cube $[0,C]^r$, by unit steps using page 205. For a step in coordinate $g$ starting at $v$, take $j=v_g$ and $ell_h=v_h-v_g$. Write $H_B (v)$ for this block restriction.
+The inverse on page 227 recovers all the ranks $r_j (B_g)$ by digits. Hence it recovers $H$ on block-constant precision vectors in the integer cube $[0,C]^r$, by unit steps using page 218. For a step in coordinate $g$ starting at $v$, take $j=v_g$ and $ell_h=v_h-v_g$. Write $H_B (v)$ for this block restriction.
 
-#band[For each admissible quota $d$ on page 206,
+#band[For each admissible quota $d$ on page 219,
 $ D(d)=max_(v in {0,dots,C}^r)(d dot v-H_B (v)). $]
 
-Here are details of the finite range. For real $v$ extend $H_B$ by taking the maximum of $e dot v-D(e)$ over all quotas $e$. This is the sum of negative parts of shifted orders by page 210. Clamp prices to the cube when maximizing $d dot v-H_B (v)$. Negative coordinates have zero maximizing count and above $C$ each count is full, by the bounds on permutation increments. Within the cube the function is affine on each simplex fixing integer parts and the weak order of fractional parts. Indeed elimination compares shifted integral orders and then compares each pivot with zero. These simplices have integer vertices.
+Here are details of the finite range. For real $v$ extend $H_B$ by taking the maximum of $e dot v-D(e)$ over all quotas $e$. This is the sum of negative parts of shifted orders by page 223. Clamp prices to the cube when maximizing $d dot v-H_B (v)$. Negative coordinates have zero maximizing count and above $C$ each count is full, by the bounds on permutation increments. Within the cube the function is affine on each simplex fixing integer parts and the weak order of fractional parts. Indeed elimination compares shifted integral orders and then compares each pivot with zero. These simplices have integer vertices.
 
 At an optimizing integer $v$ the quota $d$ lies in the convex hull of active quotas by convexity. Adjoin the identity to a shifted generating matrix in row basis. The least maximal minors correspond to those active choices, completing each minor by identity columns. Normalize on one least basis and reduce. Cramer’s rule makes the entries integral and the residue bases are exactly the least bases. Add the identity group with requested count $n-sum_g d_g$. Every group union has enough rank by the convex combination. #link("https://doi.org/10.1093/qmath/os-13.1.83")[Rado’s independent transversal theorem] applied to one slot per requested column supplies a basis with the exact counts. This proves the formula. Compare #link("../invariants/branch-filtrations.pdf")[Branch filtrations, pp. 5–6] for the selection argument.
 
@@ -4017,7 +4251,7 @@ At an optimizing integer $v$ the quota $d$ lies in the convex hull of active quo
 The decoder #raw("block_inverse.py") receives only scalar intervals and the design parameters. It rejects ambiguity. The check #raw("check_block_inverse.py") generates 290 outward-rounded intervals using the earlier #link("../invariants/central-level.pdf")[principal partition algorithm], then recovers 145 conditional distributions and all quota minima in eight examples. Its 44 fractional bits concern these examples alone.
 
 #pagebreak()
-#part[XIII   /   Why degree three matters][FROM THE HERMITE FORM TO MULTIPLICATION   /   221]
+#part[XIV   /   Why degree three matters][FROM THE HERMITE FORM TO MULTIPLICATION   /   234]
 = Can quadratic data replace the third leg? <trace-degree>
 Take $O=RR[[t]]$ or $CC[[t]]$ and a split order $A subset.eq B=O^E$ with labelled blocks $B_g$. We ask what survives even if the matrix observer keeps the *whole inclusion of modules*. Allow a simultaneous integral change of basis on the rows and one in each target block fixing its constant vector. The observer knows the block decomposition, but has no distinguished basis within a block. In particular every shifted Smith list is available.
 
@@ -4035,12 +4269,12 @@ These are block traces. Their sum in degree two polarizes to the Hermite trace f
  [One block, at least four sheets],[3])
 For local orders change just the last entry to zero when $q<=1 slash (n-1)$.]
 
-At every positive entry of the table this degree even determines the order up to permutations within blocks. At degree zero the statement concerns the scalar observations. The one-block three-sheet example on page 139 illustrates the distinction between the order and those readings.
+At every positive entry of the table this degree even determines the order up to permutations within blocks. At degree zero the statement concerns the scalar observations. The one-block three-sheet example on page 152 illustrates the distinction between the order and those readings.
 
 The same minimum degrees hold for an observer given all the shifted Smith lists, the abstract unital module of functions and the polynomial probes on that module, without a specified inclusion up to block basis change. The bounds below use this weaker input for recovery and give identical data even for the stronger input in the counterexamples.
 
 #pagebreak()
-#tag[THE UPPER BOUNDS   /   222]
+#tag[THE UPPER BOUNDS   /   235]
 = What the first three traces determine
 At degree one, invariance forces equal coefficients within each block on each input. At degree two a cross-block monomial sums over its orbit to a product of linear traces. Within a block the two possibilities are a product on one coordinate or on two distinct coordinates. Their sums are a polarized quadratic trace and its difference from the product of linear traces, up to scalar factors. Thus the first two traces on each block account for *all* the permitted probes through degree two.
 
@@ -4059,14 +4293,14 @@ Although the determinant of $Q$ on the order can have high valuation, $Q$ is non
 $ Q(f g,h)=P(f,g,h) quad "for every " h. $
 It exists integrally since the data come from an order.]
 
-Thus any common integral identification of the probes is an algebra isomorphism. The primitive factors over the fraction field give the individual labels. The linear block traces identify their blocks, by evaluating on the primitive idempotents. Page 133 gives the corresponding action equivalence. This is the classical trace argument. It needs no tensor functional. The degree zero upper bounds follow from pages 216–219, since both observation conventions include the shifted lists.
+Thus any common integral identification of the probes is an algebra isomorphism. The primitive factors over the fraction field give the individual labels. The linear block traces identify their blocks, by evaluating on the primitive idempotents. Page 146 gives the corresponding action equivalence. This is the classical trace argument. It needs no tensor functional. The degree zero upper bounds follow from pages 229–232, since both observation conventions include the shifted lists.
 
 #pagebreak()
-#tag[THE LOWER BOUNDS   /   223]
+#tag[THE LOWER BOUNDS   /   236]
 = A separation even under isometries
-Suppose there are at least two blocks. On a block $G$ choose a vector $u$ with coordinate sum one and take a label $o$ outside. In the construction on page 216 use the equation
+Suppose there are at least two blocks. On a block $G$ choose a vector $u$ with coordinate sum one and take a label $o$ outside. In the construction on page 229 use the equation
 $ u dot x_G = x_o. $
-The initial choice $u=e_1$ gives one supported coordinate inside $G$. The action experiment on page 217 distinguishes this from any choice with support of size $l>1$. Indeed the value there has a contribution of $l$ copies of the average of $q^2$ and $l-1$ copies of $q$, each raised to the power $a$.
+The initial choice $u=e_1$ gives one supported coordinate inside $G$. The action experiment on page 230 distinguishes this from any choice with support of size $l>1$. Indeed the value there has a contribution of $l$ copies of the average of $q^2$ and $l-1$ copies of $q$, each raised to the power $a$.
 
 If $G$ has size two take $v=(2,-1)$. The linear map on $G$ fixing the constant vector and multiplying the zero-sum line by $1 slash 3$ sends $v$ to $u$. It is symmetric, preserves the trace and fixes the unit. Applying it to functions sends the first equation to the one with $v$ in place of $u$. This proves failure at degree one.
 
@@ -4077,10 +4311,10 @@ It has sum and squared norm one. Reflection with normal $u-v$ fixes the unit and
 In particular even preserving all block Hermite forms in a simultaneous integral basis does not remove the obstruction. All these constructions work over the reals, including the reflection with rational coefficients. In the smallest quadratic example $G$ has size three and the other block has size one.
 
 == One block
-Use the two clusters of page 218 with sizes $1,n-1$ and $2,n-2$. Project the two indicator vectors off the constants. Their squared norms are the positive units $l(n-l) slash n$, $l=1,2$. A real constant orthogonal map fixing the constants takes one normalized projection to the other. It therefore takes the two displayed lattices into each other, preserving every quadratic probe. The same map works over the complex numbers. Page 218 gives strict separation in precisely the ranges needed. This proves page 221. #h(1fr) □
+Use the two clusters of page 231 with sizes $1,n-1$ and $2,n-2$. Project the two indicator vectors off the constants. Their squared norms are the positive units $l(n-l) slash n$, $l=1,2$. A real constant orthogonal map fixing the constants takes one normalized projection to the other. It therefore takes the two displayed lattices into each other, preserving every quadratic probe. The same map works over the complex numbers. Page 231 gives strict separation in precisely the ranges needed. This proves page 234. #h(1fr) □
 
 #pagebreak()
-#tag[THE ROLE OF THE NORMALIZATION   /   224]
+#tag[THE ROLE OF THE NORMALIZATION   /   237]
 = A choice of coordinate lines
 For one block over $RR[[t]]$, remembering the entire quadratic form together with the inclusion and its unit adds no information to the Smith list. Here is the direct integral explanation.
 
@@ -4088,39 +4322,39 @@ For one block over $RR[[t]]$, remembering the entire quadratic form together wit
 
 First project off $bold(1)$ by subtracting the mean. This splits off a unit line in the lattice, so the remaining Smith list drops one zero. In the orthogonal complement choose an element of the residual lattice with minimum coordinate valuation $h$. Dividing by $t^h$ gives a primitive vector of unit norm squared, by positivity in the residue field. Normalize it to a unit vector by taking the square root with positive constant coefficient. The residual lattice contains $t^h$ times this vector and is contained in $t^h$ times the ambient complement. Orthogonal projection onto the new line thus preserves the residual lattice. Iterate. Matching these two orthonormal bases in Smith order proves the assertion.
 
-The argument uses positivity. Over $CC[[t]]$ primitive vectors may be isotropic. The isometries on page 223 are real and already suffice for the lower bounds over both fields.
+The argument uses positivity. Over $CC[[t]]$ primitive vectors may be isotropic. The isometries on page 236 are real and already suffice for the lower bounds over both fields.
 
 == What the tensor contributes
 The trace pairing identifies the normalization with its dual. Multiplication by a function gives a symmetric bilinear form on this module. For the true split algebra these bilinear forms are simultaneously diagonal on the primitive lines. Forgetting the multiplication allows orthogonal changes which may move those lines. Preserving the multiplication allows just permutations. The repeated action can distinguish some of these choices even when the names of the individual lines are hidden.
 
-The separation is an assertion about the information given to an observer. With the multiplication table in hand one can recover every order and compute all the numerical formulas by classical methods. The cubic trace, for example, provides exactly such a method. Degree three is forced in the observation problem on page 221 even though a single action reading may detect the particular difference.
+The separation is an assertion about the information given to an observer. With the multiplication table in hand one can recover every order and compute all the numerical formulas by classical methods. The cubic trace, for example, provides exactly such a method. Degree three is forced in the observation problem on page 234 even though a single action reading may detect the particular difference.
 
 == A geometric restriction
 The examples above use arbitrary orders. On the much smaller class generated by one function, every subset colength is a sum of pair contacts. The next question is whether this constraint makes the shifts alone sufficient. The answer will depend on the block sizes.
 
 #pagebreak()
-#tag[ONE GENERATOR   /   225]
+#tag[ONE GENERATOR   /   238]
 = When the sheets are roots of one polynomial <pairs-test>
 Suppose $A=O[x] subset.eq O^E$, with $x=(x_i)_i$ pairwise distinct over the fraction field. The elements $1,x,dots,x^(n-1)$ form a basis by the monic root polynomial. Let $d_(i j)=v(x_i-x_j)$ for distinct indices. Then
 $ delta(S)=sum_({i,j} subset.eq S) d_(i j). $
 Indeed the lowest powers through degree $abs(S)-1$ give the Vandermonde determinant, and any alternating polynomial in those variables is divisible by it. The contact matrix is intrinsic to the order since its entries are the pair colengths. The valuation inequality makes $d_(i j)>b$ an equivalence relation at each level, with the diagonal included.
 
-#band[*Classification for monogenic orders.* Keep the field and observation conventions of pages 216 and 221. For at least two blocks the following are equivalent at every fixed $a,q$.
+#band[*Classification for monogenic orders.* Keep the field and observation conventions of pages 229 and 234. For at least two blocks the following are equivalent at every fixed $a,q$.
 + Every block has at most two sheets.
 + All shifted block Smith lists determine the entire contact matrix up to permutations within blocks.
 + All shifted block Smith lists determine the repeated action readings.
 
-This holds for both local orders and unrestricted orders. With a single block the sufficiency threshold for the readings is exactly the one on page 216, including the discount dependence for local orders.]
+This holds for both local orders and unrestricted orders. With a single block the sufficiency threshold for the readings is exactly the one on page 229, including the discount dependence for local orders.]
 
-For at least two blocks, sizes one and two even allow a reconstruction using only quota minima on at most *four blocks at a time*. Four is sharp. For a supplied partition into $r$ blocks the procedure asks only $O(r^2)$ quota questions. Page 220 converts shifted lists into quota minima. This count concerns the minima themselves.
+For at least two blocks, sizes one and two even allow a reconstruction using only quota minima on at most *four blocks at a time*. Four is sharp. For a supplied partition into $r$ blocks the procedure asks only $O(r^2)$ quota questions. Page 233 converts shifted lists into quota minima. This count concerns the minima themselves.
 
-The blocks here can be any prescribed grouping of roots. If the original problem specifies that each block is a full orbit under a group preserving the contacts, the symmetry argument of page 207 applies for any block size. In particular assigning a separate block to each branch of a reduced plane curve gives more structure than is assumed here.
+The blocks here can be any prescribed grouping of roots. If the original problem specifies that each block is a full orbit under a group preserving the contacts, the symmetry argument of page 220 applies for any block size. In particular assigning a separate block to each branch of a reduced plane curve gives more structure than is assumed here.
 
 == Why the difference from general orders?
-The triangle on page 211 already separates general orders for blocks of sizes two and one. Its second order has full colength three but sum of pair orders four. It cannot be generated by one function. In this sense the contact formula imposes a genuine extra restriction on the comparison.
+The triangle on page 224 already separates general orders for blocks of sizes two and one. Its second order has full colength three but sum of pair orders four. It cannot be generated by one function. In this sense the contact formula imposes a genuine extra restriction on the comparison.
 
 #pagebreak()
-#tag[THE TWO ENDPOINTS OF A PAIR   /   226]
+#tag[THE TWO ENDPOINTS OF A PAIR   /   239]
 = Orienting the contacts
 Assume all blocks are singletons or pairs. Call the two endpoints of a pair $G$ temporarily 0 and 1. For each other block $H$ write
 $ s_i (G,H)=sum_(j in H)d_(i j) quad (i in G). $
@@ -4139,9 +4373,9 @@ The only remaining contacts are between two pairs. Subtract the minimum $b$ of t
 It remains to determine a perfect matching with two equal positive entries $h$. The two possible matrices differ by exchanging the two classes. A block with no orientation can still be labelled either way. The next page shows that this freedom accounts for all the remaining ambiguity.
 
 #pagebreak()
-#tag[CONSISTENCY OF THE MATCHINGS   /   227]
+#tag[CONSISTENCY OF THE MATCHINGS   /   240]
 = Why four blocks suffice
-Take two oriented pairs $G,H$ with the undetermined matching on page 226. They cannot be each other’s distinguishing block, since both their sums agree. Select their two references, keeping just one if it distinguishes both pairs. This gives a union $T$ of at most two whole external blocks such that on each of $G,H$ the sums of contacts with $T$ have a strict minimum. Indeed if neither reference works by itself, each has equal sums on the other pair.
+Take two oriented pairs $G,H$ with the undetermined matching on page 239. They cannot be each other’s distinguishing block, since both their sums agree. Select their two references, keeping just one if it distinguishes both pairs. This gives a union $T$ of at most two whole external blocks such that on each of $G,H$ the sums of contacts with $T$ have a strict minimum. Indeed if neither reference works by itself, each has equal sums on the other pair.
 
 Take the quota of one from $G$, one from $H$, and all of $T$. From its minimum subtract $delta(T)$, the two separate minimum sums with $T$ and the common contact $b$.
 
@@ -4150,13 +4384,13 @@ Take the quota of one from $G$, one from $H$, and all of $T$. From its minimum s
 The assertion follows by minimizing over the four endpoint choices. Thus all matchings between oriented pairs are known.
 
 == Unoriented pairs cause no further ambiguity
-The relation of having a perfect matching is an equivalence relation on pairs after adjoining the diagonal. Indeed two pairs match exactly when they have the same internal contact $b$ and meet the same two classes at the strict threshold $b$. Matching identifies endpoints in the same class and is automatically consistent along every path. Within each group choose an oriented reference pair if available. Label each unoriented pair to agree with the reference. Outside its matching group an unoriented pair has identical rows in every contact matrix. This follows from the zero-row or zero-column case on page 226 and equality of the row sums. Thus the labels can be chosen independently across groups. This proves the recovery on page 225.
+The relation of having a perfect matching is an equivalence relation on pairs after adjoining the diagonal. Indeed two pairs match exactly when they have the same internal contact $b$ and meet the same two classes at the strict threshold $b$. Matching identifies endpoints in the same class and is automatically consistent along every path. Within each group choose an oriented reference pair if available. Label each unoriented pair to agree with the reference. Outside its matching group an unoriented pair has identical rows in every contact matrix. This follows from the zero-row or zero-column case on page 239 and equality of the row sums. Thus the labels can be chosen independently across groups. This proves the recovery on page 238.
 
 == Four really are needed
 Use four pairs $A,B,C,D$. Each pair has one leaf in each of two children. Cross-child contacts are one and contacts within each child are two, except for the following two increases. Increase $A C$ in child zero to three and $B D$ in one child to three. Compare putting the two increases in the same child and in different children. These are contact trees, realized by assigning distinct coefficients at each split. Deleting any pair leaves the same tree up to exchanges of the children. But the quota $(1,1,2,2)$ costs 22 and 21 respectively by the comparison above. Thus even all three-block tables can fail. The orientation procedure uses a bounded number of queries per ordered pair of blocks.
 
 #pagebreak()
-#tag[THE SMALLEST MONOGENIC OBSTRUCTION   /   228]
+#tag[THE SMALLEST MONOGENIC OBSTRUCTION   /   241]
 = A block of three and an outside root
 Take three roots in one block and put a fourth outside it. Use the following two contact trees. The common depth is $b>=1$, and $h>=1$.
 #table(columns:(25%,42%,33%),stroke:none,inset:5pt,fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
@@ -4167,17 +4401,17 @@ The quota minima coincide. Subtracting $b$ per pair and dividing by $h$, the cos
 
 #band[At $b=h=1$ take $q=1 slash 2$. Even one copy per sheet separates the actions for *every* interior placement. Both Smith lists are $0,1,3,5$.]
 
-Indeed at price one the exposed face in tree $A$ includes the uniform vector of mean $53 slash 128$. First take one root from each of 12 and 34, then the remaining members of 12 and 34 in that order. Average within pairs. Reversing which pair starts lets the total on 12 vary from $1 slash 2+1 slash 8$ to $1+1 slash 8$, bracketing the required $53 slash 64$. Thus strict concavity gives the constant-vector upper bound. In tree $B$ any maximizing permutation for the sum must have label 3 first or second. Indeed the increment multiset must agree with the Smith list by strict convexity in the majorization argument on page 140. To have the second increment one requires a cross pair. Hence the coordinate on 3 is at least $1 slash 2$ throughout this face and the constant vector is excluded.
+Indeed at price one the exposed face in tree $A$ includes the uniform vector of mean $53 slash 128$. First take one root from each of 12 and 34, then the remaining members of 12 and 34 in that order. Average within pairs. Reversing which pair starts lets the total on 12 vary from $1 slash 2+1 slash 8$ to $1+1 slash 8$, bracketing the required $53 slash 64$. Thus strict concavity gives the constant-vector upper bound. In tree $B$ any maximizing permutation for the sum must have label 3 first or second. Indeed the increment multiset must agree with the Smith list by strict convexity in the majorization argument on page 153. To have the second increment one requires a cross pair. Hence the coordinate on 3 is at least $1 slash 2$ throughout this face and the constant vector is excluded.
 
 == Embedding in a larger partition
 Keep labels 1, 2, 3 in a block $G$ and label 4 outside. Give every additional pair involving a new root contact one, with $b>1$. These are again contact trees. Given any quotas, fix the selection of the new labels and whether label 4 is taken. All their interactions with the three distinguished roots except those of label 4 depend only on counts. Minimize first on the three roots. Thus all quota minima agree even after adding the extra roots.
 
 #pagebreak()
-#tag[AN ARBITRARY DISCOUNT   /   229]
+#tag[AN ARBITRARY DISCOUNT   /   242]
 = Forcing the outside roots to enter first
-Fix $0<a,q<1$. Use the padded examples on page 228 with $b=h$ tending to infinity. Put $H=E without G$, $m=abs(H)$, and let $l=abs(G)-3$ count the additional roots in $G$. Give each sheet in $H$ a common count $N$ and each sheet in $G$ count one.
+Fix $0<a,q<1$. Use the padded examples on page 241 with $b=h$ tending to infinity. Put $H=E without G$, $m=abs(H)$, and let $l=abs(G)-3$ count the additional roots in $G$. Give each sheet in $H$ a common count $N$ and each sheet in $G$ count one.
 
-Use probability laws on permutations as on page 140. Write $x_i$ for the average $q$ to the power of the increment at $i$. In a monogenic order that increment is the sum of contacts with the preceding labels. We use twice the elementary compactness rule
+Use probability laws on permutations as on page 153. Write $x_i$ for the average $q$ to the power of the increment at $i$. In a monogenic order that increment is the sum of contacts with the preceding labels. We use twice the elementary compactness rule
 $ max (T f+g_T)-T max f arrow.r max_("argmax " f) g $
 for continuous functions on a fixed compact set, $T arrow.r infinity$, $g_T arrow.r g$ uniformly. Evaluate at a maximizing point on the right for the lower bound. For the upper bound any limit point of optimizers must maximize $f$, and dropping the nonpositive term $T(f-max f)$ suffices.
 
@@ -4192,9 +4426,9 @@ The contributions of the $l$ new roots within $G$ are independent of $b$. Their 
 Apply the compactness rule with $T=q^(-a(m-1+b+l))$. Thus first choose $b$ sufficiently large, then an integer $N$ sufficiently large. This gives strict separation at the prescribed parameters, including when $l=0$.
 
 #pagebreak()
-#tag[THE INCLUSION WITH TRACE   /   230]
+#tag[THE INCLUSION WITH TRACE   /   243]
 = A simultaneous integral equivalence
-Even the whole inclusion with its unit and linear block traces fails on pages 228–229. Write $e=t^h$, $s=t^b$ and place root 4 at zero. Take $l$ further roots at distinct nonzero constant multiples of $t$, with $b>l$ and $h>=l$. For the chosen triples use
+Even the whole inclusion with its unit and linear block traces fails on pages 241–242. Write $e=t^h$, $s=t^b$ and place root 4 at zero. Take $l$ further roots at distinct nonzero constant multiples of $t$, with $b>l$ and $h>=l$. For the chosen triples use
 $ X=s (1,1+e,e^2), quad Y=s (e,e slash 2,2-e slash 2+e^2). $
 They have equal sums and give trees $A,B$. Write $P_X,P_Y$ for the monic cubics and $P_0$ for the monic polynomial on the remaining nodes including zero. For a vector $v$ denote its coordinate sum by $S(v)$ and take powers componentwise.
 
@@ -4210,12 +4444,12 @@ At zero $P_X slash P_Y=1+O(t^h)$. At the $l$ other outside nodes the ratio is $1
 
 For an integral polynomial $f=R+P_X Q$ with $deg R<=2$, the mapped row on the new configuration is the evaluation of
 $ R+U P_Y Q+([X^2]R) lambda P_0. $
-This proves inclusion. The unit determinant and equal full colengths give equality. Padding on page 229 permits the imposed bounds on $b,h$, since these can be arbitrarily large.
+This proves inclusion. The unit determinant and equal full colengths give equality. Padding on page 242 permits the imposed bounds on $b,h$, since these can be arbitrarily large.
 
 #pagebreak()
-#tag[ONE POLYNOMIAL AND ONE BLOCK   /   231]
+#tag[ONE POLYNOMIAL AND ONE BLOCK   /   244]
 = The threshold persists for roots
-Consider one block of $n>=4$ roots. The upper bounds on pages 218–219 already apply. To prove the matching lower bounds within monogenic orders, use contact $b=1$ between two clusters in the local case and $b=0$ without the locality restriction. For an integer $K>=1$ take the following trees.
+Consider one block of $n>=4$ roots. The upper bounds on pages 231–232 already apply. To prove the matching lower bounds within monogenic orders, use contact $b=1$ between two clusters in the local case and $b=0$ without the locality restriction. For an integer $K>=1$ take the following trees.
 + One singleton and $n-1$ roots with common internal contact $b+K$.
 + Two roots at contact $b+(n-2)K$ and $n-2$ roots at common contact $b+K$.
 
@@ -4225,33 +4459,33 @@ Subtract $b$ per pair from the subset colength. In a cluster of size $m$ with ex
 $ 0,0,K,2K,dots,(n-2)K. $
 Restoring $b$ per pair proves the Smith assertion.
 
-For each permutation only the first root of each cluster contributes a nonvanishing pivot power in the limit $K arrow.r infinity$. The first contribution is one and the other is at most $q^b$. Choosing the two prescribed roots first attains both bounds. Thus the limiting maximum on laws is exactly the two-cluster calculation of page 218 at $u=0$. The finite list gives uniform convergence of the objective. Since $(n-1)q^b>1$, the chord argument there gives a strict difference. This completes page 225. #h(1fr) □
+For each permutation only the first root of each cluster contributes a nonvanishing pivot power in the limit $K arrow.r infinity$. The first contribution is one and the other is at most $q^b$. Choosing the two prescribed roots first attains both bounds. Thus the limiting maximum on laws is exactly the two-cluster calculation of page 231 at $u=0$. The finite list gives uniform convergence of the objective. Since $(n-1)q^b>1$, the chord argument there gives a strict difference. This completes page 238. #h(1fr) □
 
 == Computational checks
 The algorithm #raw("block_contacts.py") uses only quota minima. The program #raw("check_block_contacts.py") tests all contact trees with levels in $1,2,3$ through six roots, using each possible number of pairs in a fixed partition. Permuting the input labels covers other partitions of the same sizes. It checks 11,169 instances against the full contact matrices up to swaps. It also checks the four-block obstruction and a further hundred trees through ten roots. These are checks of the finite reconstruction, separate from the limiting proofs.
 
-For one block the real isometry of page 224 applies to the two trees just constructed. Thus even quadratic trace data can fail on the monogenic class.
+For one block the real isometry of page 237 applies to the two trees just constructed. Thus even quadratic trace data can fail on the monogenic class.
 
 #pagebreak()
-#part[XIV   /   A single flag of a polynomial order][HIDDEN TRIPLES   /   232]
+#part[XV   /   A single flag of a polynomial order][HIDDEN TRIPLES   /   245]
 = How much of the Hermite form survives? <flag-tree>
-For a monogenic order $A$ as on page 225 consider just the increasing sequence of subspaces over the residue field
+For a monogenic order $A$ as on page 238 consider just the increasing sequence of subspaces over the residue field
 $ F_j (A)= t^(-j)(A ∩ t^j O^E) " mod " t, quad j>=0. $
 Give the levels and subspaces, the constant vector, the decomposition into labelled blocks and the ordinary dot product on each block. Inside each block allow a common unknown orthogonal change of basis fixing the constant vector. In the complex case use the bilinear form. No multiplication table or generator is given.
 
 #band[*Reconstruction from one flag.* If every block has at most three roots, these data determine the entire contact tree up to permutations within blocks. In particular they determine all the repeated action readings at all placements and discounts.]
 
-Recall that an integral orthogonal change on the normalization reduces to one such transformation on the flag. Thus for at least two blocks with maximum size three, the least trace degree of page 221 for *monogenic* orders with the inclusion supplied is two. This is sharp even locally by page 230. Up through pairs the answer was already zero by page 225.
+Recall that an integral orthogonal change on the normalization reduces to one such transformation on the flag. Thus for at least two blocks with maximum size three, the least trace degree of page 234 for *monogenic* orders with the inclusion supplied is two. This is sharp even locally by page 243. Up through pairs the answer was already zero by page 238.
 
 Over $RR[[t]]$ the abstract integral module with unit and the block quadratic traces gives the same upper bound without the inclusion. Indeed an isometry extends over the fraction field. The radicals of the individual block forms identify their complementary blocks, so the extension is block orthogonal. Every column of a real orthogonal matrix over $RR((t))$ is integral by the sum of squares. This last argument is specific to the real field.
 
 == What the proof has to distinguish
-For known labels the flag at one price will suffice by the splitting formula on page 233. With hidden labels, simultaneous eigenspaces identify sets of children with equal proportions of the blocks. The issue is that the corresponding subspaces can be rotated into one another. With at most three occurrences of each block there are only two possibilities for a repeated proportion. Both can be resolved without choosing the individual sheets.
+For known labels the flag at one price will suffice by the splitting formula on page 246. With hidden labels, simultaneous eigenspaces identify sets of children with equal proportions of the blocks. The issue is that the corresponding subspaces can be rotated into one another. With at most three occurrences of each block there are only two possibilities for a repeated proportion. Both can be resolved without choosing the individual sheets.
 
-The method recovers contacts. It need not recover the order itself. Even the one-block example on page 139 has the same Smith list and hence an isometry by page 224, over the real disk. Its two orders differ.
+The method recovers contacts. It need not recover the order itself. Even the one-block example on page 152 has the same Smith list and hence an isometry by page 237, over the real disk. Its two orders differ.
 
 #pagebreak()
-#tag[THE SPLITTING FORMULA   /   233]
+#tag[THE SPLITTING FORMULA   /   246]
 = How to read a contact tree from one flag
 Let $alpha_1<=dots<=alpha_n$ be the Smith orders. The dimension of $F_j$ counts them through $j$. Assume $n>=2$. Put $b=alpha_2$, the smallest pair contact, and take the children $C$ to be the classes of contact strictly above $b$, including singletons. Subtract one common root and divide the roots by $t^b$. On each child let $A_C$ be the monogenic evaluation order of these new roots.
 
@@ -4266,9 +4500,9 @@ Exactly $(i-1)b$ of the cost is common to all remaining choices. The residual ch
 On any child with roots remaining, the divided row reduces to zero if the child's next residual cost is larger than $rho_i$. At equality it reduces to a unit scalar times the corresponding divided child row, because all outside factors have constant nonzero residue on that child. On an exhausted child it vanishes. This proves containment in the displayed sum. The dimensions agree by the multiset assertion and *ending at the last member of a tie*. #h(1fr) □
 
 #pagebreak()
-#tag[THE FIRST SPLIT   /   234]
+#tag[THE FIRST SPLIT   /   247]
 = Proportions visible to the quadratic form
-Let $D$ be the space for $u=0$ on page 233, $P$ the orthogonal projection onto $D$, and $P_g$ the coordinate projection to block $g$. The space $D$ has an orthogonal basis of child indicators, with squared lengths $abs(C)$. These lengths are nonzero even over the complex numbers. Thus $P$ exists. On $D$ the operators $P P_g P$ are simultaneously diagonal, with joint eigenvalues
+Let $D$ be the space for $u=0$ on page 246, $P$ the orthogonal projection onto $D$, and $P_g$ the coordinate projection to block $g$. The space $D$ has an orthogonal basis of child indicators, with squared lengths $abs(C)$. These lengths are nonzero even over the complex numbers. Thus $P$ exists. On $D$ the operators $P P_g P$ are simultaneously diagonal, with joint eigenvalues
 $ p(C)=(abs(C ∩ B_g) slash abs(C))_g. $
 We call this vector the proportions of the child. A block isometry carrying the flags to each other must match all the simultaneous eigenspaces and the projection of the constant vector to each of them.
 
@@ -4281,10 +4515,10 @@ Indeed the count vectors are positive integer multiples of one primitive vector.
 == The remaining directions inside each block
 Project $D$ to $B_g$. Its image is spanned by the indicators of the nonempty intersections of that block with children. Their orthogonal complement in the block consists of the zero-sum directions on those intersections. At most one child contains more than one sheet of a given block. Its identity among the child sizes is known from the preceding count. Therefore this whole complement, if present, must go to the corresponding complement on the other side.
 
-For a proportion occurring just once the child indicator is the projection of the constant vector onto its eigenspace. Its block projections and the assigned zero-sum complements give its entire coordinate space. The isometry on that child thus preserves the block decomposition, the constant vector and the flags on page 233. We can apply induction there. It remains to prove that the two repeated patterns also allow induction.
+For a proportion occurring just once the child indicator is the projection of the constant vector onto its eigenspace. Its block projections and the assigned zero-sum complements give its entire coordinate space. The isometry on that child thus preserves the block decomposition, the constant vector and the flags on page 246. We can apply induction there. It remains to prove that the two repeated patterns also allow induction.
 
 #pagebreak()
-#tag[REPEATED PROPORTIONS   /   235]
+#tag[REPEATED PROPORTIONS   /   248]
 = Resolving the hidden rotations
 Let $T$ be a block isometry matching the two flags. At every residual level $u$ it matches the direct sums in the splitting formula. Thus each component $T_(D C)$ from a child $C$ to a child $D$ on the other side maps the level on $C$ into the level on $D$. Its transpose maps the levels in the reverse direction. This uses just the direct sums and $T^(-1)=T^t$. No orthogonal projection onto a possibly isotropic level is needed.
 
@@ -4294,16 +4528,16 @@ On the repeated indicator space the change is an invertible matrix $R$. Project 
 == One small and one large child
 In indicator coordinates the form is proportional to $"diag"(1,2)$, and the sum of indicators is fixed. There are just two possibilities, the identity and reflection in the constant line. The reflection has matrix
 $ mat(-1 slash 3,4 slash 3; 2 slash 3,1 slash 3). $
-In particular the small-to-small component is a nonzero scalar on the block coordinates. On the large child the component $S$ to the other large child is multiplication by $c=1$ or $1 slash 3$ on the means inside the pairs. On each of their zero-sum lines it acts by a sign, by page 234. It is invertible, and carries each level onto its partner by the two inclusions above.
+In particular the small-to-small component is a nonzero scalar on the block coordinates. On the large child the component $S$ to the other large child is multiplication by $c=1$ or $1 slash 3$ on the means inside the pairs. On each of their zero-sum lines it acts by a sign, by page 247. It is invertible, and carries each level onto its partner by the two inclusions above.
 
 #band[If $c=1 slash 3$, then $S^t S$ preserves each level and acts by $1 slash 9$ on the means and one on the zero-sum lines. Thus the projection onto the means preserves every level. Replacing $c$ by one still matches the levels.]
 
-This gives an actual block isometry fixing the constant vector on that child, just independent swaps within the pairs. We can now apply induction on the number of leaves to every matched child. Single leaves give the initial case. Restoring the common contact at each step completes the proof of page 232. #h(1fr) □
+This gives an actual block isometry fixing the constant vector on that child, just independent swaps within the pairs. We can now apply induction on the number of leaves to every matched child. Single leaves give the initial case. Restoring the common contact at each step completes the proof of page 245. #h(1fr) □
 
 #pagebreak()
-#tag[RECOVERY OVER THE REALS   /   236]
+#tag[RECOVERY OVER THE REALS   /   249]
 = Constructing the tree without the roots
-Over $RR$ all subspaces have orthogonal projections. The following procedure uses only the given flag, the blocks and the constant vector. At each node compute the coarser list of spaces on page 233, ending at the last occurrence of each residual level. Split the first space into the joint eigenspaces of page 234. A unique proportion already gives its whole child subspace by the rule there.
+Over $RR$ all subspaces have orthogonal projections. The following procedure uses only the given flag, the blocks and the constant vector. At each node compute the coarser list of spaces on page 246, ending at the last occurrence of each residual level. Split the first space into the joint eigenspaces of page 247. A unique proportion already gives its whole child subspace by the rule there.
 
 == Identical multiplicities
 Consider a repeated space $W$ with one occurrence per child of every block present. Let $P_W$ be its projector. For each coarser level with projector $Q$ and for any two present blocks $g,h$, restrict to $W$ the operator
@@ -4313,32 +4547,32 @@ In the orthonormal basis of normalized child indicators this is diagonal. Indeed
 For one of those eigenspaces project the constant vector to it. The projections of that vector onto the separate blocks span a diagonal copy of a representative child. The inner product there is multiplied by the multiplicity. Read the restricted flag, recurse once, and return as many copies as the dimension of the eigenspace.
 
 == Unequal multiplicities
-In the other pattern there are two possible decompositions of the projected constant vector into orthogonal indicators with the required squared lengths. Try both. Adjoin the zero-sum lines to the large child. Keep a choice for which the resulting child projectors commute with all the coarser level projectors. At least the true splitting works. If both work, the component proof on page 235 shows that the two restricted flags on the large child are isometric after correcting the scalar on the means. The small child flags agree as well. This justifies either choice before recursion.
+In the other pattern there are two possible decompositions of the projected constant vector into orthogonal indicators with the required squared lengths. Try both. Adjoin the zero-sum lines to the large child. Keep a choice for which the resulting child projectors commute with all the coarser level projectors. At least the true splitting works. If both work, the component proof on page 248 shows that the two restricted flags on the large child are isometric after correcting the scalar on the means. The small child flags agree as well. This justifies either choice before recursion.
 
 The implementation #raw("flag_contacts.py") uses rational input and assumes a rational orthogonal change. The independent #raw("check_flag_contacts.py") computes leading spaces by row reduction of the actual power evaluations. It changes their block coordinates by undisclosed rational orthogonal maps. The recovered trees are checked against direct comparison of the coefficients of the roots, including repeated equal and unequal child sizes.
 
 #pagebreak()
-#tag[THE FOURTH OCCURRENCE   /   237]
+#tag[THE FOURTH OCCURRENCE   /   250]
 = A hidden group of four
-For monogenic orders, four is the first block size at which even quadratic traces with the full inclusion can miss an action reading. Here and below we use the stronger convention of page 221.
+For monogenic orders, four is the first block size at which even quadratic traces with the full inclusion can miss an action reading. Here and below we use the stronger convention of page 234.
 
 #band[*Sharpness.* With at least two blocks and maximum block size at least four, degree three is necessary on the full monogenic class at each fixed $a,q$. Even among local monogenic orders it is necessary if all measurement parameters are to be covered. In the local assertion one may fix $a$ and take $q$ sufficiently close to one.]
 
-The nonlocal assertion follows by putting the two four-root orders of page 231 with contact $b=0$ inside one block. Use distinct new residues for all other labels. This gives direct sums as orders by the Chinese remainder theorem. On the four coordinates use the orthogonal equivalence of page 224, extending by the identity. Additivity of readings proves the assertion already with one copy. It remains to keep every sheet at the same center.
+The nonlocal assertion follows by putting the two four-root orders of page 244 with contact $b=0$ inside one block. Use distinct new residues for all other labels. This gives direct sums as orders by the Chinese remainder theorem. On the four coordinates use the orthogonal equivalence of page 237, extending by the identity. Additivity of readings proves the assertion already with one copy. It remains to keep every sheet at the same center.
 
 == Four roots and the remaining sheets
 Let $l$ denote the number of remaining sheets. Choose $b>=l+4$ and $K>=b$. Write $s=t^b$, $e=t^K$. Use the roots
 $ X=s(0,1,1+e,1-e), quad
  Y=s(0,beta e^2,gamma,gamma+eta e), $
 $ gamma=sqrt(3) slash 2, quad eta=4 slash sqrt(3), quad beta=8 sqrt(3) slash 9. $
-These have exactly the two contact trees of page 231 at size four. On both sides take the other $l$ roots to be the same distinct nonzero real multiples of $t$. The special four may lie in a larger block. We shall fix every additional coordinate separately.
+These have exactly the two contact trees of page 244 at size four. On both sides take the other $l$ roots to be the same distinct nonzero real multiples of $t$. The special four may lie in a larger block. We shall fix every additional coordinate separately.
 
 #band[There is an integral orthogonal matrix on the four coordinates fixing the constant vector which, extended by the identity, carries one full evaluation lattice to the other.]
 
 An arbitrary orthogonal match of the four unital lattices need not respect the attached roots. The choice of constants above makes the first terms of the Gram determinants agree. This will give an orthogonal change compatible with all the outside evaluations simultaneously. The construction uses real constants and so applies also over the complex numbers.
 
 #pagebreak()
-#tag[AN ORTHOGONAL CHANGE WITH ATTACHMENTS   /   238]
+#tag[AN ORTHOGONAL CHANGE WITH ATTACHMENTS   /   251]
 = Matching the Gram determinants
 For a tuple $X$ of four roots write $G_j (X)$ for the Gram determinant of the first $j$ powers beginning with one. Let $Delta(S)$ denote the Vandermonde on a subset. Thus $G_0=1$ and $G_j=sum_(abs(S)=j) Delta(S)^2$. The monic orthogonal polynomial $P_j^X$ of degree $j$ for the counting measure on the roots, $0<=j<=3$, is
 $ P_j^X (Z)= frac(1,G_j (X)) sum_(abs(S)=j) Delta(S)^2 product_(i in S)(Z-X_i). $
@@ -4352,14 +4586,14 @@ Indeed the bordered moment determinant with final row $1,Z,dots,Z^j$ has leading
  [3],[2],[6],[$2 gamma^4 eta^2=6$],
  [4],[6],[4],[$gamma^8 eta^2 beta^2=4$])]
 
-This follows by retaining the subsets with least contact sum. Hence the ratio $r_j$ of the norm on $X$ to the norm on $Y$ is $1+O(t^K)$ by taking the unit square root. Send $P_j^X (X)$ to $r_j P_j^Y (Y)$. These vectors are orthogonal bases over the fraction field and $r_0=1$. The matrix is integral by the real sum of squares as on page 232.
+This follows by retaining the subsets with least contact sum. Hence the ratio $r_j$ of the norm on $X$ to the norm on $Y$ is $1+O(t^K)$ by taking the unit square root. Send $P_j^X (X)$ to $r_j P_j^Y (Y)$. These vectors are orthogonal bases over the fraction field and $r_0=1$. The matrix is integral by the real sum of squares as on page 245.
 
-Extend by the identity on the other roots. For a row $P_j^X$ the target polynomial $r_j P_j^Y$ needs corrections at those roots of order at least $b$. Divide each correction by the monic root polynomial of $Y$ evaluated there, of order four. Interpolation on the $l$ outside roots costs at most $l-1$ further orders. Multiply the interpolant back by that root polynomial. This gives an integral correction vanishing on $Y$. The four rows extend. For the other rows, multiples of the monic root polynomial of $X$, use the ratio of the two monic polynomials at the outside roots as on page 239.
+Extend by the identity on the other roots. For a row $P_j^X$ the target polynomial $r_j P_j^Y$ needs corrections at those roots of order at least $b$. Divide each correction by the monic root polynomial of $Y$ evaluated there, of order four. Interpolation on the $l$ outside roots costs at most $l-1$ further orders. Multiply the interpolant back by that root polynomial. This gives an integral correction vanishing on $Y$. The four rows extend. For the other rows, multiples of the monic root polynomial of $X$, use the ratio of the two monic polynomials at the outside roots as on page 252.
 
 #pagebreak()
-#tag[THE LOCAL LOWER BOUND   /   239]
+#tag[THE LOCAL LOWER BOUND   /   252]
 = Checking that the observations differ
-At every remaining root the ratio of the monic root polynomial of $X$ to that of $Y$ is $1+O(t^(b-1))$. Interpolating its difference from one gives an integral polynomial as on page 230. Hence a multiple of the first polynomial extends as a multiple of the second. Such rows and the four rows of page 238 generate the whole lattice by monic division. The construction is reversible, so the extended orthogonal map gives the asserted equivalence.
+At every remaining root the ratio of the monic root polynomial of $X$ to that of $Y$ is $1+O(t^(b-1))$. Interpolating its difference from one gives an integral polynomial as on page 243. Hence a multiple of the first polynomial extends as a multiple of the second. Such rows and the four rows of page 251 generate the whole lattice by monic division. The construction is reversible, so the extended orthogonal map gives the asserted equivalence.
 
 == A single reading
 Use one copy per sheet throughout. Fix $a$ in $(0,1)$. Take the limit as $K$ tends to infinity first, keeping $b$ and $q$ fixed. In the permutation formula only the first root from each of the two special clusters can contribute a nonzero pivot power in the limit. A later root from the same cluster has incremental contact at least $K$. All other increments are bounded independently of $K$, including those of the additional roots. Now let $q$ increase to one. The surviving powers all tend to one. Both limits pass through the maximum over probability laws by uniform convergence on the simplex of a finite list.
@@ -4368,7 +4602,7 @@ Each additional root therefore contributes one. Within a cluster of size $h$, th
 
 #band[The two successive limits of the readings are
 $ l+1+3^(1-a) quad "and" quad l+2 dot 2^(1-a). $
-They are different. Thus first choose $q$ close enough to one, then choose a sufficiently large finite $K$. This proves the local assertion of page 237.]
+They are different. Thus first choose $q$ close enough to one, then choose a sufficiently large finite $K$. This proves the local assertion of page 250.]
 
 The order of limits matters. With fixed roots the limit as $q$ tends to one counts only the sheets. This proof concerns the same discount on both examples. It makes no claim for every fixed discount on local monogenic orders with several blocks of which one contains at least four sheets.
 
@@ -4376,25 +4610,25 @@ The order of limits matters. With fixed roots the limit as $q$ tends to one coun
 For arbitrary partitions of roots, hidden pairs allow recovery from shifted Smith lists. Hidden triples can require a quadratic trace, but their Hermite data still recover the whole contact tree from the single unshifted flag. At a hidden group of four, an orthogonal change can preserve even the integral inclusion while altering the tree and an action reading.
 
 #pagebreak()
-#part[XV   /   Comparing sheets across Cartesian powers][THE DIAGONAL   /   240]
+#part[XVI   /   Comparing sheets across Cartesian powers][THE DIAGONAL   /   253]
 = What if copies can recognize each other? <coincidence>
 In the preceding comparison the two observers could treat the same sheet differently. The matrix observer could shift an entire block, while the action retained a separate input and output on each sheet. We now give both observers the same elementary geometric operation on a product of fibers.
 
-Take any full lattice $L subset.eq O^E$. In its $k$th tensor power the new labels are words in $E^k$. Partition $E$ into blocks as on page 204 and let $G$ be the product of their permutation groups. Allow a subset $Omega subset.eq E^k$ precisely when it is invariant under the *same* permutation in $G$ on all positions.
+Take any full lattice $L subset.eq O^E$. In its $k$th tensor power the new labels are words in $E^k$. Partition $E$ into blocks as on page 217 and let $G$ be the product of their permutation groups. Allow a subset $Omega subset.eq E^k$ precisely when it is invariant under the *same* permutation in $G$ on all positions.
 
 #band[In each position we know the block. We can also ask whether any two positions contain the same sheet. The allowed sets are exactly the unions of patterns of answers. No actual sheet name is supplied.]
 
-Indeed any two words with the same pattern are related by partial bijections inside the blocks. Complete those bijections to permutations. For an order, equality is the diagonal in the split generic fiber product. Projection to the chosen words always uses the original integral functions, as on page 132. The positions in the product are distinguished. We can use arbitrary Boolean combinations of the equalities.
+Indeed any two words with the same pattern are related by partial bijections inside the blocks. Complete those bijections to permutations. For an order, equality is the diagonal in the split generic fiber product. Projection to the chosen words always uses the original integral functions, as on page 145. The positions in the product are distinguished. We can use arbitrary Boolean combinations of the equalities.
 
 == Why this is a change of operations
-Without equality, one could require invariance under *independent* relabellings of the positions. Then the sets would be unions of products of whole blocks. Every integral equivalence within blocks as on page 221 respects those product subspaces in all powers. The separating pair on page 223 would still have identical matrix lists even with arbitrary shifts by block words, since the product basis changes are integral on each word of blocks. This also holds for the two polynomial orders on page 230.
+Without equality, one could require invariance under *independent* relabellings of the positions. Then the sets would be unions of products of whole blocks. Every integral equivalence within blocks as on page 234 respects those product subspaces in all powers. The separating pair on page 236 would still have identical matrix lists even with arbitrary shifts by block words, since the product basis changes are integral on each word of blocks. This also holds for the two polynomial orders on page 243.
 
-The result changes with the diagonal. Even when a matrix gives only one number on each permitted subset, all powers together recover the labelled information on every power up to a single relabelling. The same assertion holds for the action. We shall apply this to the affine parameter lost on page 139. Neither coefficient tests nor external rows are needed.
+The result changes with the diagonal. Even when a matrix gives only one number on each permitted subset, all powers together recover the labelled information on every power up to a single relabelling. The same assertion holds for the action. We shall apply this to the affine parameter lost on page 152. Neither coefficient tests nor external rows are needed.
 
 #pagebreak()
-#tag[THE COMMON OBSERVATION MODEL   /   241]
+#tag[THE COMMON OBSERVATION MODEL   /   254]
 = One matrix scalar suffices <frame-test>
-Fix $s>0$ and $0<a<=1$. For $a<1$ use the action reading of page 134. For $a=1$ use the ordinary two-site scalar
+Fix $s>0$ and $0<a<=1$. For $a<1$ use the action reading of page 147. For $a=1$ use the ordinary two-site scalar
 $ R(V)=sum_j exp(-s alpha_j) $
 of a matrix with Smith orders $alpha_j$. Denote either choice by $R$. Write $R_k (S)$ for its value on generators of the projection of $L^(⊗ k)$ to a nonempty subset $S$ of words. The corresponding colength is $delta_k (S)$.
 
@@ -4402,15 +4636,15 @@ of a matrix with Smith orders $alpha_j$. Denote either choice by $R$. Write $R_k
 $ R_k (Omega) quad (k>=1, quad G Omega=Omega, quad Omega!=emptyset) $
 determine all the labelled tables $delta_k (S)$ up to a common permutation in $G$. Conversely those tables modulo a common permutation give the observations. In particular the matrix and the action have the same distinguishing power in this model.]
 
-The theorem holds for any specified subgroup $G$ of permutations if its entire family of invariant subsets is allowed. For the block groups, equality and block membership suffice. The proof uses arbitrarily many copies. Page 243 bounds how many copies can witness a difference at a specified depth with a conductor bound.
+The theorem holds for any specified subgroup $G$ of permutations if its entire family of invariant subsets is allowed. For the block groups, equality and block membership suffice. The proof uses arbitrarily many copies. Page 256 bounds how many copies can witness a difference at a specified depth with a conductor bound.
 
 == Reduction to a finite group orbit
-First keep all nonempty subsets of words through a fixed arity $d$. Once the vector of their readings is recovered up to $G$, Theorem B gives all their colengths with the same labelling. At $a=1$ use the same induction. On any subset the proper colengths give all Smith orders except the last by determinantal ideals. Subtract their contributions and take one logarithm. In the reverse direction the formulas of pages 136–137 apply directly.
+First keep all nonempty subsets of words through a fixed arity $d$. Once the vector of their readings is recovered up to $G$, Theorem B gives all their colengths with the same labelling. At $a=1$ use the same induction. On any subset the proper colengths give all Smith orders except the last by determinantal ideals. Subtract their contributions and take one logarithm. In the reverse direction the formulas of pages 149–150 apply directly.
 
 If two inputs agree at every finite arity up to some matching permutation, the sets of permissible matchings through arity $d$ are decreasing nonempty subsets of the finite group. Their intersection gives a single permutation working for all powers. It remains to recover each finite orbit. We will use only multiplicativity, additivity on disjoint sums, monotonicity under inclusion, and the value of a scalar power of $t$. These are common to both observers.
 
 #pagebreak()
-#tag[NO SHEET NAMES   /   242]
+#tag[NO SHEET NAMES   /   255]
 = A frame of temporary labels
 Choose a tuple $u$ of $f$ labels with trivial stabilizer in $G$. For block permutations it suffices to list all but one label in each block. If $G$ is trivial, use the empty tuple. Fix any finite $G$-stable collection of word subsets $S$, possibly of different arities, and nonnegative integer weights $w_S$, not all zero. Write $R(S)$ for the corresponding labelled reading. Form the following invariant subset for a positive integer $k$.
 $ Omega_k=limits(union.big)_(sigma in G) {sigma u} times product_S (sigma S)^(k w_S). $
@@ -4420,17 +4654,17 @@ Here the powers are Cartesian and $sigma$ acts on every letter. Distinct permuta
 $ e^(-s f C) sum_sigma product_S R(sigma S)^(k w_S)
 <= R(Omega_k) <= sum_sigma product_S R(sigma S)^(k w_S). $]
 
-Indeed after projecting to one frame, the functions on its positions contribute only integral scalars. The image lies in the direct sum of the products of the projected lattices on the remaining positions. Conversely $t^(f C)$ times every coordinate vector supported on an individual frame is available by the conductor bound. This gives $t^(f C)$ times the direct sum inside the image. The common scalar is paid once, independently of $k$. Apply the four properties on page 241.
+Indeed after projecting to one frame, the functions on its positions contribute only integral scalars. The image lies in the direct sum of the products of the projected lattices on the remaining positions. Conversely $t^(f C)$ times every coordinate vector supported on an individual frame is available by the conductor bound. This gives $t^(f C)$ times the direct sum inside the image. The common scalar is paid once, independently of $k$. Apply the four properties on page 254.
 
 == Inverting the bound
 Take the logarithm and divide by $k$. The limit is
 $ max_(sigma in G) sum_S w_S log R(sigma S). $
 These are the support values of the convex hull of the orbit of the log vector. Homogeneity and continuity give nonnegative real directions. Adding a common constant to any direction reduces to this case since the sum of the coordinates is known from the all-ones direction and is constant on the orbit.
 
-Every orbit point is exposed by its own vector since all have equal Euclidean norm. Thus the vertices give exactly the orbit, including the case of a single point. This completes the proof of page 241. #h(1fr) □
+Every orbit point is exposed by its own vector since all have equal Euclidean norm. Thus the vertices give exactly the orbit, including the case of a single point. This completes the proof of page 254. #h(1fr) □
 
 #pagebreak()
-#tag[FINITE DETECTION   /   243]
+#tag[FINITE DETECTION   /   256]
 = How many positions can witness a difference?
 Here is one explicit, large bound. Suppose $n=abs(E)$, $t^C O^E$ is contained in both input lattices, and no permutation matches the labelled colengths through arity $d$. Put
 $ N=n^d, quad q=exp(-s slash a), quad
@@ -4438,35 +4672,35 @@ $ N=n^d, quad q=exp(-s slash a), quad
  B=1+log N+s d C. $
 For each permutation choose a disagreement on a smallest subset at some arity at most $d$. Include its translates. This gives a stable collection of size $m<=abs(G)^2$.
 
-#band[One invariant subset as on page 242 with at most
+#band[One invariant subset as on page 255 with at most
 $ f+d m ceil(T B) quad "positions, where" quad
  T=frac(2(m B+s f C+log abs(G)+1),epsilon^2), $
 gives a difference at least one between the two log readings.]
 
-To see the separation in one coordinate, on the chosen subset the two lists have equal proper colengths. Thus their first Smith orders agree and the last orders differ by at least one, each at most $d C$. At $a=1$ the mass difference is at least $(1-q)q^(d C)$. At $a<1$ apply page 137. If $B_0$ is the common denominator $G_(m'-1)$ of the last term for a subset of size $m'$, it is at most $q$ raised to the common sum of the first $m'-1$ orders. The last terms therefore differ in a fixed direction by at least the same amount for every trial. Take infima. Since $R^(1 slash a)<=N^(1 slash a)$ the log readings differ by at least $epsilon$.
+To see the separation in one coordinate, on the chosen subset the two lists have equal proper colengths. Thus their first Smith orders agree and the last orders differ by at least one, each at most $d C$. At $a=1$ the mass difference is at least $(1-q)q^(d C)$. At $a<1$ apply page 150. If $B_0$ is the common denominator $G_(m'-1)$ of the last term for a subset of size $m'$, it is at most $q$ raised to the common sum of the first $m'-1$ orders. The last terms therefore differ in a fixed direction by at least the same amount for every trial. Take infima. Since $R^(1 slash a)<=N^(1 slash a)$ the log readings differ by at least $epsilon$.
 
 Add $s d C$ to the log coordinates of both vectors on the stable collection. All entries now lie in $[0,B]$ by the conductor bound. Take a longer vector $x$ and write $y$ for the other, using Euclidean length. For every translate $y'$,
 $ x dot (x-y')=(norm(x)^2-norm(y')^2+norm(x-y')^2) slash 2>=epsilon^2 slash 2. $
-Use integer weights $floor(T x_i)$. The support gap is at least $T epsilon^2 slash 2-m B$, even after removing the common translation. The estimate of page 242 with $k=1$ loses at most $s f C+log abs(G)$. This proves the bound. It is an existence result for a distinguishing experiment. An exhaustive procedure may use all subsets up to this arity.
+Use integer weights $floor(T x_i)$. The support gap is at least $T epsilon^2 slash 2-m B$, even after removing the common translation. The estimate of page 255 with $k=1$ loses at most $s f C+log abs(G)$. This proves the bound. It is an existence result for a distinguishing experiment. An exhaustive procedure may use all subsets up to this arity.
 
 #pagebreak()
-#tag[AN ARITHMETIC INVARIANT   /   244]
+#tag[AN ARITHMETIC INVARIANT   /   257]
 = All polynomial relations of a configuration <cone-id>
 Consider a finite configuration $X=(x_i)_(i in E)$ of distinct points over a field $k$ of characteristic zero. Use its affine span of dimension $d>=1$. Fix $b>=1$ and let $A_X$ be the evaluations of polynomials over $k[[t]]$ at the sections $t^b x_i$. Choose an ordered affine basis from the points and send it to $0,e_1,dots,e_d$. Write $Z_X$ for the remaining normalized coordinates. A rational polynomial relation means $P(Z_X)=0$ with coefficients in $QQ$.
 
-#band[*Configuration theorem.* For fixed blocks, the equality tests of page 241 on all Cartesian powers determine exactly the ideal of rational polynomial relations of $Z_X$, up to a common block permutation. This holds for either scalar at every fixed allowed placement and scale.
+#band[*Configuration theorem.* For fixed blocks, the equality tests of page 254 on all Cartesian powers determine exactly the ideal of rational polynomial relations of $Z_X$, up to a common block permutation. This holds for either scalar at every fixed allowed placement and scale.
 
 For rational points the answer is precisely the affine configuration up to relabelling. For algebraic points over $CC$ it is the configuration up to affine equivalence, relabelling and *simultaneous* algebraic conjugation.]
 
-To compare configurations use corresponding affine bases. The dimension, affine independence of every candidate basis and the scale $b$ are available once the labelled tables have been recovered by page 241. Indeed a pair has colength $b$. On any subset, the number of Smith orders at most $b$ is the rank of affine evaluations there.
+To compare configurations use corresponding affine bases. The dimension, affine independence of every candidate basis and the scale $b$ are available once the labelled tables have been recovered by page 254. Indeed a pair has colength $b$. On any subset, the number of Smith orders at most $b$ is the rank of affine evaluations there.
 
 == From relations to the entire measurement family
-On a power the evaluations are those of the Cartesian configuration with each position scaled by $t^b$. As on page 143 the number of Smith orders at most $b j$ on any subset equals the rank of polynomial evaluations of degree at most $j$ there. For each coefficient of $t$ we may choose the polynomial coefficients independently subject to the degree bound from the scale. This also proves that all Smith orders are multiples of $b$.
+On a power the evaluations are those of the Cartesian configuration with each position scaled by $t^b$. As on page 156 the number of Smith orders at most $b j$ on any subset equals the rank of polynomial evaluations of degree at most $j$ there. For each coefficient of $t$ we may choose the polynomial coefficients independently subject to the degree bound from the scale. This also proves that all Smith orders are multiples of $b$.
 
 The ranks are determined by which rational polynomial minors vanish in the normalized coordinates. A common affine change gives an integral substitution on the scaled positions, including the translated constant multiplied by $t^b$. Hence the asserted relation data determine all readings. The converse uses only *affine* ranks on large powers. It will allow the polynomial to be chosen after the family has been specified.
 
 #pagebreak()
-#tag[ENCODING EQUATIONS BY WORDS   /   245]
+#tag[ENCODING EQUATIONS BY WORDS   /   258]
 = One affine dependency tests a polynomial
 Label the affine basis $0,1,dots,d$. A list of $m$ words can be specified by its columns, which are maps $f$ from the $m$ positions to the sheet labels. A dependency among these points in a Cartesian power is a vector $lambda$ with
 $ sum_i lambda_i=0, quad sum_i lambda_i x_(f(i))=0 quad "for each column " f. $
@@ -4481,19 +4715,19 @@ Represent each scalar unknown $u$ by two positions. In one new column send these
 
 #band[Clear denominators of $P$ and start with a free scalar $v$. Form the monomials times $v$ by the second operation. Add and subtract with integer multiplicities and impose zero on the result. Every variable is forced by $v$. Thus the dependency space has dimension one if $P(Z_X)=0$, zero otherwise.]
 
-Only selections of words were made. The integer coefficients are implemented by extra positions and columns. If some words coincide the rank on the set of distinct words is the same as on the list, and we subtract this rank from the original $m$. This proves the converse on page 244. Equality of relation ideals on algebraic tuples identifies the fields they generate with the indicated matching of generators, giving simultaneous conjugation.
+Only selections of words were made. The integer coefficients are implemented by extra positions and columns. If some words coincide the rank on the set of distinct words is the same as on the list, and we subtract this rank from the original $m$. This proves the converse on page 257. Equality of relation ideals on algebraic tuples identifies the fields they generate with the indicated matching of generators, giving simultaneous conjugation.
 
 For background on encoding arithmetic by incidence see #link("https://arxiv.org/abs/2012.07361")[Kühne, Pendavingh and Yashfe]. Here the ambient configuration is fixed. All points in every test are words formed from its own labels.
 
 #pagebreak()
-#tag[FINITE AND INFINITE PRECISION   /   246]
+#tag[FINITE AND INFINITE PRECISION   /   259]
 = What is visible for moving directions?
 Take now $x_i=x_i (t)$ over $O=k[[t]]$ with distinct reductions, and a chosen affine basis independent on reduction. Normalize over $O$ and keep the scale $t^b$. This time let the target be the order of $P(Z_X (t))$ truncated at $b$.
 
-#band[Use the same list of $m$ words on page 245. Let $H$ be the length of the image of their evaluation lattice modulo $t^(2b)$. Then
+#band[Use the same list of $m$ words on page 258. Let $H$ be the length of the image of their evaluation lattice modulo $t^(2b)$. Then
 $ min(b,v(P(Z_X (t))))=(m+1)b-H. $]
 
-Indeed the constant coefficients below $b$ contribute $b$. The other $b$ levels are the image of affine evaluations over $R=O slash (t^b)$, since every nonlinear term vanishes to order at least $2b$. The length missing from $m b$ is the length of the dependency module over $R$ by Smith reduction. The image length is unchanged by removing repetitions but we keep the original list size $m$ for the deficiency. Every auxiliary variable on page 245 is still determined by the free variable. Its allowed values form the annihilator in $R$ of the polynomial value. This has the claimed length. The number $H$ follows from the projected Smith orders. Thus after the common labelling of page 241 there is no need to specify coefficient probes.
+Indeed the constant coefficients below $b$ contribute $b$. The other $b$ levels are the image of affine evaluations over $R=O slash (t^b)$, since every nonlinear term vanishes to order at least $2b$. The length missing from $m b$ is the length of the dependency module over $R$ by Smith reduction. The image length is unchanged by removing repetitions but we keep the original list size $m$ for the deficiency. Every auxiliary variable on page 258 is still determined by the free variable. Its allowed values form the annihilator in $R$ of the polynomial value. This has the claimed length. The number $H$ follows from the projected Smith orders. Thus after the common labelling of page 254 there is no need to specify coefficient probes.
 
 == A limitation already on constant directions
 On $0,1,c$ any transcendental $c$ has the same rational relation ideal. In particular there are uncountably many affinely distinct real configurations indistinguishable by the entire collection. For rational $c$ by contrast every different affine class can be separated at some finite arity. A single fixed bound on arity cannot work for all the rational classes. At bounded arity only finitely many ranks of the indicated evaluation matrices occur, hence there are only finitely many outcomes for the whole bounded experiment at fixed $b$.
@@ -4501,16 +4735,16 @@ On $0,1,c$ any transcendental $c$ has the same rational relation ideal. In parti
 More precisely, through arity $k$ every entry in the tests of ranks is polynomial in $c$ with integer coefficients. There are only finitely many relevant minors and only finitely many exceptional parameters at which a generically nonzero minor can vanish. Thus even the labelled rank tables through this arity take their generic values away from a finite set.
 
 == The first example revisited
-The midpoint property of the example on page 139 is invariant under all permutations of the three labels. The next calculation separates it by a single equality pattern union on four positions. This avoids the large frame construction in that case.
+The midpoint property of the example on page 152 is invariant under all permutations of the three labels. The next calculation separates it by a single equality pattern union on four positions. This avoids the large frame construction in that case.
 
 #pagebreak()
-#tag[THE MIDPOINT REVISITED   /   247]
+#tag[THE MIDPOINT REVISITED   /   260]
 = Three positions versus four
-Consider the two real orders on $0,t,2t$ and $0,t,3t$ with all labels in one block. On each Cartesian power group words by their equality pattern. Allow the matrix observer all shifted Smith lists on these blocks. Allow the action observer any union of the blocks, with any positive number of copies per retained block as on page 204.
+Consider the two real orders on $0,t,2t$ and $0,t,3t$ with all labels in one block. On each Cartesian power group words by their equality pattern. Allow the matrix observer all shifted Smith lists on these blocks. Allow the action observer any union of the blocks, with any positive number of copies per retained block as on page 217.
 
 #band[*Sharp arity for this pair.* The least arity distinguishing the two orders is three for the action and four for the matrix. The action experiment works at every fixed interior placement and scale. It uses no root names, external rows or numerical coefficient tests.]
 
-The bound counts positions in the Cartesian product. It does not count repetitions of a word. With all powers available, even the matrix scalar without shifts suffices by page 241. At arity one the orders in this example agreed on *all* labelled scalar readings.
+The bound counts positions in the Cartesian product. It does not count repetitions of a word. With all powers available, even the matrix scalar without shifts suffices by page 254. At arity one the orders in this example agreed on *all* labelled scalar readings.
 
 == The three-position experiment
 Keep the three constant words $D$ and the six words $P$ having all letters distinct. Let $q=exp(-s slash a)$. Give each word of $P$ the same integer number $N>=q^(-2)$ of copies and each word of $D$ one copy. Put
@@ -4524,7 +4758,7 @@ Strict concavity gives $Z_2<Z_3$. For example at $a=q=1 slash 2$ we can take $N=
 Center the three unscaled roots by subtracting their mean. On the six permutations their coordinate sum vanishes. On a constant word it is three times the corresponding centered root. Exactly in the midpoint case this linear function misses one constant word. The conditional flag on the three constant words measures how evenly this mode can be shared. The next page gives the complete optimization.
 
 #pagebreak()
-#tag[THE EXACT THREE-POSITION FORMULA   /   248]
+#tag[THE EXACT THREE-POSITION FORMULA   /   261]
 = A single missing coefficient changes the answer
 Write $X,Y,U$ for the three coordinates. Use the centered roots of $f(U)=U^3+p U+r$ with pairwise distinct real constants. Thus $p!=0$. The affine change at scale $t$ preserves the order. On $P$ the equations are
 $ X+Y+U=0, quad g(Y,U)=Y^2+Y U+U^2+p=0, quad f(U)=0. $
@@ -4533,25 +4767,25 @@ The standard powers $Y^i U^j$ for $i<2,j<3$ are a basis by the two choices for $
 After $P$ has been taken, the linear evaluations left on $D$ form the line of the centered root vector by the first equation. In degree two all three values are available. Indeed $3U$, $3U^2$ and $g(U,U)=3U^2+p$ occur by evaluations of the equations and their multiples. The line has support two or three according as there is or is not a midpoint.
 
 == Maximizing over permutations
-For these constant configurations the slopes on page 140 are precisely $q^(h_i)$ with $h_i$ the first separating degree along a permutation. The total slope is fixed and any linear objective with positive weights is maximized by visiting the labels in decreasing weight. Indeed this greedily maximizes each separate degree rank, whose increments enter with weights $(1-q)q^j$ by page 143.
+For these constant configurations the slopes on page 153 are precisely $q^(h_i)$ with $h_i$ the first separating degree along a permutation. The total slope is fixed and any linear objective with positive weights is maximized by visiting the labels in decreasing weight. Indeed this greedily maximizes each separate degree rank, whose increments enter with weights $(1-q)q^j$ by page 156.
 
-Visit $P$ first. On $D$ give the first degree to a uniformly chosen member of the support of the line. The rest receive degree two. Average also over the permutations of the three word positions. They fix $D$ and equalize all entries on $P$ at $m$. This gives the following attainable coordinates on $D$ in the convex hull of page 140.
+Visit $P$ first. On $D$ give the first degree to a uniformly chosen member of the support of the line. The rest receive degree two. Average also over the permutations of the three word positions. They fix $D$ and equalize all entries on $P$ at $m$. This gives the following attainable coordinates on $D$ in the convex hull of page 153.
 $ ((q+q^2) slash 2,(q+q^2) slash 2,q^2)
  quad "or" quad
  (q+2q^2) slash 3 dot bold(1). $
 
 #band[The gradient divided by $a$ on $P$ is $(N slash m)^(1-a)$. On $D$ it is at most $q^(-2(1-a))$, so $P$ can indeed go first. In the midpoint case the zero of the line can go next. It still receives degree two and leaves the first degree to the same support.]
 
-Thus the displayed vectors maximize the objective on page 212 with the given counts. Substitution proves both formulas.
+Thus the displayed vectors maximize the objective on page 225 with the given counts. Substitution proves both formulas.
 
 #pagebreak()
-#tag[THE MATRIX LOWER BOUND   /   249]
+#tag[THE MATRIX LOWER BOUND   /   262]
 = Every shift through arity three
 For a configuration $t X$, including any Cartesian power, let $r_j (S)$ be the rank of degree at most $j$ on the unscaled subset. For any integer precision $v_i$ constant on equality patterns, the length in the coordinate quotients is
 $ H(v)=sum_(j>=0) r_j ({i:v_i>j}). $
-Indeed each coefficient of $t$ is free within its own degree space. Thus agreement of all ordinary Smith lists on unions of patterns implies agreement under all pattern shifts by page 208. This implication uses the constant directions.
+Indeed each coefficient of $t$ is free within its own degree space. Thus agreement of all ordinary Smith lists on unions of patterns implies agreement under all pattern shifts by page 221. This implication uses the constant directions.
 
-#band[On the configurations of page 247 all these ranks agree through arity three. Here are the cumulative ranks at arity three. Stop at saturation.]
+#band[On the configurations of page 260 all these ranks agree through arity three. Here are the cumulative ranks at arity three. Stop at saturation.]
 #table(columns:(24%,26%,50%),stroke:none,inset:3pt,fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
  [$(d,m,p)$],[Number of words],[Ranks from degree zero],
  [$(0,0,1),(0,1,0)$],[6],[1, 3, 5, 6],
@@ -4566,13 +4800,13 @@ Indeed each coefficient of $t$ is free within its own degree space. Thus agreeme
  [$(1,2,1),(1,3,0)$],[21],[1, 4, 10, 16, 20, 21],
  [$(1,3,1)$],[27],[1, 4, 10, 17, 23, 26, 27])
 
-Here $d,p$ indicate the constant and all-distinct words, and $m$ counts the included patterns having exactly two distinct letters. Position permutations act transitively on those choices. For the finite calculation list $u in {0,1,c}^3$ in each union, $c=2,3$. Use columns indexed by $alpha in {0,1,2}^3$ of total degree at most $j$ and take the integer matrix rank of $u^alpha$. Higher powers reduce by the cubic. The check on page 251 includes every union, also for arities one and two.
+Here $d,p$ indicate the constant and all-distinct words, and $m$ counts the included patterns having exactly two distinct letters. Position permutations act transitively on those choices. For the finite calculation list $u in {0,1,c}^3$ in each union, $c=2,3$. Use columns indexed by $alpha in {0,1,2}^3$ of total degree at most $j$ and take the integer matrix rank of $u^alpha$. Higher powers reduce by the cubic. The check on page 264 includes every union, also for arities one and two.
 
 == The action through pairs
-At arity two the diagonal is a triple. The six other points lie on the smooth conic $g=0$ of page 248. No three are collinear. Quadratics separate any five by products of two lines and the sixth requires degree three. Thus projected degree ranks on each block depend only on size. The conditional spaces needed for simultaneous repetition are treated on page 251.
+At arity two the diagonal is a triple. The six other points lie on the smooth conic $g=0$ of page 261. No three are collinear. Quadratics separate any five by products of two lines and the sixth requires degree three. Thus projected degree ranks on each block depend only on size. The conditional spaces needed for simultaneous repetition are treated on page 264.
 
 #pagebreak()
-#tag[THE FOUR-POSITION TEST   /   250]
+#tag[THE FOUR-POSITION TEST   /   263]
 = A polynomial behind the rank change
 Allow three directions over $O=k[[t]]$ with distinct reductions in characteristic zero. Center them and write $f(U)=U^3+p U+r$ for their monic cubic. Use sections at scale $t^b$, $b>=1$. Denote its unit discriminant by $Delta$. On four positions $X,Y,U,V$ retain precisely the following words.
 + For $U!=V$ require $X=Y$.
@@ -4580,36 +4814,36 @@ Allow three directions over $O=k[[t]]$ with distinct reductions in characteristi
 
 #band[The resulting 27 words have colength
 $ 68 b+min(b,v(p r)). $
-For the two triples on page 247 the numbers are 69 and 68. The ordinary matrix scalar distinguishes them for every positive scale.]
+For the two triples on page 260 the numbers are 69 and 68. The ordinary matrix scalar distinguishes them for every positive scale.]
 
 *Proof.* Use unscaled variables with cost $b$ per degree. Whenever we first project to one part of the words, use a basis there with monic degree-preserving reduction. Lift its evaluations to the full set. The unscaled lifts split the ambient module, since their projected determinant is a unit. From each remaining row of degree $j$ we may subtract these basis rows with the original factor $t^(b j)$, since they have degree at most $j$. Thus the remaining weighted rows are evaluations of the vanishing ideal on the first part, filtered by degree. This separates their Smith lists.
 
-On the 18 words $X=Y$, $U!=V$, use the equations $X-Y,f(X),f(U),g(U,V)$ of page 248. Eliminate $Y$ and reduce in $V,X,U$. Standard monomials have degrees counted by $(1+z+z^2)^2 (1+z)$, with evaluation determinant a unit by the distinct reductions. On the remaining nine words the only generators needed from this ideal are
+On the 18 words $X=Y$, $U!=V$, use the equations $X-Y,f(X),f(U),g(U,V)$ of page 261. Eliminate $Y$ and reduce in $V,X,U$. Standard monomials have degrees counted by $(1+z+z^2)^2 (1+z)$, with evaluation determinant a unit by the distinct reductions. On the remaining nine words the only generators needed from this ideal are
 $ D=X-Y, quad F=3U^2+p=f'(U) $
 in degrees one and two, since $V=U$. Monic division above gives the corresponding degree bounds on their multipliers.
 
 Next project to the three equal words. The lifts $F,U F,U^2 F$ give degrees two, three and four since $F$ is a unit on the roots. It remains to evaluate on the six permutations. Up through degree three the multiples of $F$ that vanish on the equal words are spanned by $F(X-U),F(Y-U)$ in degree three. The other generator $D$ vanishes on the equal words already.
 
 #pagebreak()
-#tag[THE LAST PIVOT   /   251]
+#tag[THE LAST PIVOT   /   264]
 = When an incidence moves one Smith order
 On the permutations use $U,D$ with $X+Y=-U$, $D^2=-3U^2-4p$ and $f(U)=0$. The six monomials $U^i D^j$, $i<3,j<2$ are an integral basis by the distinct reductions. Multiplication by $D$ is invertible here. Thus the multiples of $D$ alone have degrees $1,2,2,3,3,4$.
 
-The additional terms of page 250 reduce to $F D$ and $F U$. The first is already available. For the other divide by $D$. Since $F^2 D^2=Delta$ on the permutations,
+The additional terms of page 263 reduce to $F D$ and $F U$. The first is already available. For the other divide by $D$. Since $F^2 D^2=Delta$ on the permutations,
 $ frac(F U,D)=frac(D U F^3,Delta), quad
  U F^3 equiv 27 p r U^2+(27 r^2-8 p^3)U-9p^2 r mod f. $
-Hence the coefficient of the missing basis term $D U^2$ is $27 p r slash Delta$. The last order becomes $3 b+min(b,v(p r))$. Higher rows cannot change it. Adding the three lists proves page 250. Only one Smith order changes between the two triples. #h(1fr) □
+Hence the coefficient of the missing basis term $D U^2$ is $27 p r slash Delta$. The last order becomes $3 b+min(b,v(p r))$. Higher rows cannot change it. Adding the three lists proves page 263. Only one Smith order changes between the two triples. #h(1fr) □
 
 == Completion of the action lower bound
-At arity two, forcing the diagonal to vanish leaves on the conic just $Y-U$ times polynomials of one lower degree. Indeed subtract the value at $Y=U$, which is divisible by $f(U)$. Conversely forcing the conic to vanish leaves on the diagonal just $f'(U)$ times forms of two lower degrees by monic division by $g,f(U)$. The two multipliers are units on their target sets. Thus the conditional ranks depend only on subset size in each block, as on page 249. For constant directions the flag of page 205 at level $j$ is obtained by requiring precisely the blocks with positive offset to vanish in degree $j$, since different coefficient levels are independent. Consequently every rank test passes by averaging bases, and page 204 proves equality of the action answers through pairs. This completes page 247.
+At arity two, forcing the diagonal to vanish leaves on the conic just $Y-U$ times polynomials of one lower degree. Indeed subtract the value at $Y=U$, which is divisible by $f(U)$. Conversely forcing the conic to vanish leaves on the diagonal just $f'(U)$ times forms of two lower degrees by monic division by $g,f(U)$. The two multipliers are units on their target sets. Thus the conditional ranks depend only on subset size in each block, as on page 262. For constant directions the flag of page 218 at level $j$ is obtained by requiring precisely the blocks with positive offset to vanish in degree $j$, since different coefficient levels are independent. Consequently every rank test passes by averaging bases, and page 217 proves equality of the action answers through pairs. This completes page 260.
 
 == A separate test for the quadratic coefficient
-The nine words on page 247 alone have colength $14 b+min(b,v(p))$. First take the permutations. On equal words the remaining generators are $3 U$ and $3 U^2+p$. Through degree two these give $U,U^2,p$. Degree three adds $U^3=-p U-r$, and either $p$ or $r$ is a unit. This proves the formula. The checks in #raw("check_coincidence.py") compare both colengths with direct truncated evaluations in characteristic 37 and compute all 35 smaller nonempty pattern unions over $QQ$.
+The nine words on page 260 alone have colength $14 b+min(b,v(p))$. First take the permutations. On equal words the remaining generators are $3 U$ and $3 U^2+p$. Through degree two these give $U,U^2,p$. Degree three adds $U^3=-p U-r$, and either $p$ or $r$ is a unit. This proves the formula. The checks in #raw("check_coincidence.py") compare both colengths with direct truncated evaluations in characteristic 37 and compute all 35 smaller nonempty pattern unions over $QQ$.
 
 #pagebreak()
-#part[XVI   /   The cost of replacing an action by matrices][UNBOUNDED ARITY   /   252]
+#part[XVII   /   The cost of replacing an action by matrices][UNBOUNDED ARITY   /   265]
 = One reading against all short products <arity-gap>
-Consider the strongest matrix experiment on page 247. All sheets belong to one observed block. In each Cartesian power one may retain any union of equality patterns, shift each pattern by any valuation and read the entire Smith list. Call the number of positions in the power its arity. On the action side take just the full scalar on the original fiber, with one copy of every sheet.
+Consider the strongest matrix experiment on page 260. All sheets belong to one observed block. In each Cartesian power one may retain any union of equality patterns, shift each pattern by any valuation and read the entire Smith list. Call the number of positions in the power its arity. On the action side take just the full scalar on the original fiber, with one copy of every sheet.
 
 #band[*Unbounded arity theorem.* Fix any $0<q_0<1$. For every $k>=2$ there are two local split orders of the same rank $n$, with the following properties.
 + They have the same generic algebra, isomorphic special algebras and conductor $t^2 O^n$.
@@ -4618,7 +4852,7 @@ Consider the strongest matrix experiment on page 247. All sheets belong to one o
 
 One can take $n=O_(q_0)(k^4 log^2 (k+1))$. In a simpler explicit family the first distinguishing matrix experiment has arity exactly $k+1$.]
 
-Thus the equivalence with arbitrarily many positions on page 241 has no absolute cutoff, even at fixed conductor exponent. The comparison charges arity only. It allows the matrix observer arbitrarily many experiments of each permitted arity and exact values. It does not compare the cost of evaluating the tensor functional from a presentation.
+Thus the equivalence with arbitrarily many positions on page 254 has no absolute cutoff, even at fixed conductor exponent. The comparison charges arity only. It allows the matrix observer arbitrarily many experiments of each permitted arity and exact values. It does not compare the cost of evaluating the tensor functional from a presentation.
 
 == A family with a hidden partition
 Work over $O=QQ[[t]]$. Partition $E$ into $r$ nonempty clusters of sizes $m=(m_1,dots,m_r)$ summing to $n$. Use the lattice
@@ -4628,17 +4862,17 @@ where $W$ consists of the rows constant on each cluster. The observer is *not* g
 The exact matrix information through a prescribed arity is a short list of power sums of the cluster sizes. The action can evaluate a function of the sizes outside the span of these moments. This gives the comparison its quantitative form.
 
 #pagebreak()
-#tag[THE MATRIX INFORMATION   /   253]
+#tag[THE MATRIX INFORMATION   /   266]
 = Exactly which moments are visible? <cluster-moments>
 For $j>=0$ put $p_j=sum_i m_i^j$, so $p_0=r$ and $p_1=n$.
-#band[*Moment theorem.* Let $k>=2$ and every $m_i>=2k-1$. The complete matrix data of page 252 through arity $k$ are equivalent to
+#band[*Moment theorem.* Let $k>=2$ and every $m_i>=2k-1$. The complete matrix data of page 265 through arity $k$ are equivalent to
 $ p_0,p_1,dots,p_(k-1). $
 For each $d=2,dots,k-1$ one further multiplicity suffices to read $p_d$ after the preceding moments are known. At arity $d+1$ retain all words with exactly $d$ distinct letters. Read the multiplicity of Smith order $2(d+1)$.]
 
 == From shifts to ranks
 On $h$ positions, $h<=k$, a row function may ignore a position at cost zero, use the cluster there at cost one, or use the full letter at cost two. More precisely take all choices of these three operations, and for each take the indicator rows of all possible outputs. Write $r_j (Omega)$ for their rank on the permitted words $Omega$ using total cost at most $j$.
 
-These ranks count the Smith orders through $j$. Indeed at each coefficient of $t$ we can choose all the functions of cost at most its degree independently, by expanding the products of the generators of $A(m)$. As on page 249 the same ranks on all unions give every shifted list. Conversely unshifted lists give the ranks. In particular arity one gives $r,n$.
+These ranks count the Smith orders through $j$. Indeed at each coefficient of $t$ we can choose all the functions of cost at most its degree independently, by expanding the products of the generators of $A(m)$. As on page 262 the same ranks on all unions give every shifted list. Conversely unshifted lists give the ranks. In particular arity one gives $r,n$.
 
 == Why polynomiality matters
 For $j<2h$ we claim that $r_j (Omega)$ is a symmetric polynomial in the $r$ sizes of total degree at most $h-1$ throughout the stated range. For $j>=2h$ it is just the number of words in $Omega$, determined by $n$. The claim implies the upper bound by the symmetric polynomial theorem and Newton identities.
@@ -4646,9 +4880,9 @@ For $j<2h$ we claim that $r_j (Omega)$ is a symmetric polynomial in the $r$ size
 The point is a stable range *uniform over all unions*. This is an application of the ideas of representation stability. Compare #link("https://arxiv.org/pdf/1204.4533#page=24")[Church, Ellenberg and Farb, Theorem 3.3.4] and #link("https://arxiv.org/abs/1608.02664")[Gadish on products of categories of injections]. The following proof gives the range and total degree directly. It uses only permutations, ranks and traces.
 
 #pagebreak()
-#tag[THE STABLE RANGE   /   254]
+#tag[THE STABLE RANGE   /   267]
 = Characters of the image
-Use a rational vector space with basis the permitted words. Map each basis word to the list of its outputs in the direct sum of the free spaces on the outputs of each choice of cost at most $j$. In each summand send the word to the basis element of its output. Image dimension is precisely the rank on page 253.
+Use a rational vector space with basis the permitted words. Map each basis word to the list of its outputs in the direct sum of the free spaces on the outputs of each choice of cost at most $j$. In each summand send the word to the basis element of its output. Image dimension is precisely the rank on page 266.
 
 The product of the symmetric groups within the hidden clusters acts on this map. More generally injections within clusters preserve the map, since they preserve equality and the hidden cluster of each letter. The source uses at most $h$ letter positions per basis element. The target uses at most $l=h-1$ full letters if $j<2h$. Cluster names cost no letter positions in this last count.
 
@@ -4663,12 +4897,12 @@ $ sum_(d divides b) d X_(i,d). $
 Multiplication over components gives the degree bound. In this argument the constant $m_i$ could still enter the coefficients. We next eliminate that dependence.
 
 #pagebreak()
-#tag[REMOVING THE SIZE PARAMETERS   /   255]
+#tag[REMOVING THE SIZE PARAMETERS   /   268]
 = Mark a few letters and average over the rest
 For each cluster mark $s_i$ letters with $sum s_i<=l$. Take coinvariants by the permutations of the unmarked letters, identifying all basis vectors in the same orbit. Since $m_i-s_i>=h$ there is room for every possible pattern of unmarked letters. Thus the source and target orbit bases and the matrix between them are independent of the sizes. The permutations of the marked letters still act. Taking coinvariants preserves images over $QQ$, by averaging. Therefore the image character averaged over all permutations of the unmarked letters has values independent of $m$ at every marked permutation.
 
 == A triangular change of coordinates
-Write the character polynomial on page 254 in the basis of products
+Write the character polynomial on page 267 in the basis of products
 $ B_lambda (X)=product_(i,d) binom(X_(i,d),lambda_(i,d)), quad
  sum_(i,d) d lambda_(i,d)<=l. $
 The cycle variables split into the sum of marked and unmarked counts, denoted by $Y$ and $Z$. When the unmarked permutation is uniform,
@@ -4679,10 +4913,10 @@ Indeed count ways of selecting disjoint cycles of those types and the fraction o
 
 The averaged values determine the averaged polynomial. Every nonnegative integral array $Y$ of weight at most $l$ occurs by marking exactly the letters of those cycles. Evaluation on those arrays is triangular with unit diagonal in the displayed binomial basis, by coordinatewise comparison. This proves that the coefficients of the original character polynomial are independent of the sizes too.
 
-Finally evaluate at the identity. Only the one-cycle counts survive, so the dimension is polynomial of total degree at most $l$. It is symmetric since renaming the hidden clusters preserves the calculation. This proves the upper bound on page 253. The proof also gives a finite calculation at fixed $r,h$ by compressing the matrix to the orbit bases. If both source and target use at most $l$ full letters, the same proof only needs $m_i>=2l$.
+Finally evaluate at the identity. Only the one-cycle counts survive, so the dimension is polynomial of total degree at most $l$. It is symmetric since renaming the hidden clusters preserves the calculation. This proves the upper bound on page 266. The proof also gives a finite calculation at fixed $r,h$ by compressing the matrix to the orbit bases. If both source and target use at most $l$ full letters, the same proof only needs $m_i>=2l$.
 
 #pagebreak()
-#tag[THE NEW MOMENT   /   256]
+#tag[THE NEW MOMENT   /   269]
 = One duplicated letter
 Take $h=d+1$ positions, $d>=2$, and retain exactly the words using $d$ distinct letters. We now compute the coefficient of $p_d$ in the last Smith multiplicity $K_d$. It suffices here to have $m_i>=2d$ since both the retained words and the lower-cost outputs use at most $d$ distinct letters.
 
@@ -4700,12 +4934,12 @@ This formula also gives zero at $p=0$, where no word is available.
 There are $h! slash (p+1)!$ ways to place the outside letters. All these systems are independent as they involve disjoint words. The equations left over, with fewer than $d$ distinct remaining letters, number at most $O_(h,r)(n^(d-1))$. They cannot affect the highest homogeneous part of the missing rank polynomial, as we verify next.
 
 #pagebreak()
-#tag[THE TRIANGULAR INVERSE   /   257]
+#tag[THE TRIANGULAR INVERSE   /   270]
 = No moment is skipped
-Sum the calculation on page 256 over sets, clusters and placements. Before imposing the remaining equations the missing rank equals
+Sum the calculation on page 269 over sets, clusters and placements. Before imposing the remaining equations the missing rank equals
 $ L_d=h! sum_(i=1)^r sum_(p=0)^d binom(m_i,p) binom(n-m_i,d-p)
   (p slash 2-1+1 slash (p+1)!). $
-Both $L_d$ and $K_d$ are symmetric polynomials in the cluster sizes of total degree at most $d$ on the stable range. For $K_d$ subtract the rank on page 255 from the number of words, which is also polynomial there. Since $0<=L_d-K_d=O_(d,r)(n^(d-1))$, the difference has degree at most $d-1$. Indeed scale any positive integer size vector by a common growing integer. The top part of the difference vanishes on all such vectors and therefore identically.
+Both $L_d$ and $K_d$ are symmetric polynomials in the cluster sizes of total degree at most $d$ on the stable range. For $K_d$ subtract the rank on page 268 from the number of words, which is also polynomial there. Since $0<=L_d-K_d=O_(d,r)(n^(d-1))$, the difference has degree at most $d-1$. Indeed scale any positive integer size vector by a common growing integer. The top part of the difference vanishes on all such vectors and therefore identically.
 
 #band[For a polynomial $F$ depending also on $r$,
 $ K_d=frac(gamma_d,d!) p_d + F(p_1,dots,p_(d-1)), $
@@ -4713,14 +4947,14 @@ $ gamma_d=sum_(p=0)^d (-1)^(d-p) binom(d,p) frac((d+1)!,(p+1)!) equiv 1 mod (d+1
 
 To isolate the new term in $L_d$, retain $m_i^p (n-m_i)^(d-p)$ in the top part with the corresponding factorials, and substitute $n=p_1$. Any term with a positive power of $n$ involves only lower moments. The coefficient of $m_i^d$ from the linear expression $p slash 2-1$ vanishes by the $d$th difference. The factorial term gives $gamma_d slash d!$. Its last summand before division by $d!$ is one and all the others are divisible by $d+1$. This proves the formula even if the moments themselves satisfy relations for small $r$.
 
-Consequently the first differing moment $p_d$ forces a difference in the indicated multiplicity. Conversely the formula recovers successive moments. For an explicit finite procedure, enumerate all size lists of the given total and number of parts satisfying the lower size bound, keeping the ones with the observed multiplicities. All survivors have the same required moments. This proves page 253. #h(1fr) □
+Consequently the first differing moment $p_d$ forces a difference in the indicated multiplicity. Conversely the formula recovers successive moments. For an explicit finite procedure, enumerate all size lists of the given total and number of parts satisfying the lower size bound, keeping the ones with the observed multiplicities. All survivors have the same required moments. This proves page 266. #h(1fr) □
 
-For $h=3$ this is already the familiar dimension of alternating matrices with zero row sums within each cluster, giving $K_2=sum_i binom(m_i-1,2)$. The next case appears on page 259.
+For $h=3$ this is already the familiar dimension of alternating matrices with zero row sums within each cluster, giving $K_2=sum_i binom(m_i-1,2)$. The next case appears on page 272.
 
 #pagebreak()
-#tag[THE SINGLE ACTION READING   /   258]
+#tag[THE SINGLE ACTION READING   /   271]
 = A nonlinear function of the cluster sizes
-For $A(m)$ on page 252, a permutation has increment zero on its first sheet, one at the first occurrence of each other cluster and two at every subsequent occurrence. This follows by projecting the two coefficient spaces of the order, the constants and the cluster indicators. In the variational formula on page 140 average within each cluster, which can only increase the objective. If $u_i$ is the probability of starting in cluster $i$, the common entry there is
+For $A(m)$ on page 265, a permutation has increment zero on its first sheet, one at the first occurrence of each other cluster and two at every subsequent occurrence. This follows by projecting the two coefficient spaces of the order, the constants and the cluster indicators. In the variational formula on page 153 average within each cluster, which can only increase the objective. If $u_i$ is the probability of starting in cluster $i$, the common entry there is
 $ x_i=q^2+frac(q-q^2+(1-q)u_i,m_i). $
 All probability vectors occur by choosing the first cluster and then symmetrizing. The reading is the maximum of $sum_i m_i x_i^a$ on that simplex.
 
@@ -4742,7 +4976,7 @@ $ frac(j,1+t)+frac(c t,(1+t)^2)(1-frac(y,j+y)), quad y=c slash (1+t). $
 The first two sums cancel, leaving a strictly negative integrand. In particular the hypothesis holds if $sum w_j z^j$ is nonnegative and nonzero on $(0,1)$, by integrating against $z^(y-1)$.
 
 #pagebreak()
-#tag[EXPLICIT EXAMPLES   /   259]
+#tag[EXPLICIT EXAMPLES   /   272]
 = Fifty-four sheets and two answers
 For a compact example take the following lists of hidden cluster sizes.
 $ A:(6,9,9,30), quad B:(7,7,10,30). $
@@ -4750,22 +4984,22 @@ The two lists have the same number of parts, sum and sum of squares. All sizes a
 
 #band[One action reading gives $Z(A)<Z(B)$ for every $q>=1 slash 2$ with $q<1$ and every interior placement. At $a=q=1 slash 2$ the values are approximately $28.459336$ and $28.459492$.]
 
-Indeed the largest cluster meets the bound on page 258. For the smaller parts the signed polynomial is $z^6 (1-z)^3 (1+z)$, proving strict separation. The numerical values are sums of square roots divided by two, with radicands $m_i (m_i+1)$ on the small parts and $30 dot 33$ on the last.
+Indeed the largest cluster meets the bound on page 271. For the smaller parts the signed polynomial is $z^6 (1-z)^3 (1+z)$, proving strict separation. The numerical values are sums of square roots divided by two, with radicands $m_i (m_i+1)$ on the small parts and $30 dot 33$ on the last.
 
 == Independent checks of the first mismatch
-The program #raw("check_cluster_moments.py") evaluates all ranks on the 35 nonempty unions through arity three by the character calculation of page 255. It checks 44 compressed ranks directly on smaller word sets.
+The program #raw("check_cluster_moments.py") evaluates all ranks on the 35 nonempty unions through arity three by the character calculation of page 268. It checks 44 compressed ranks directly on smaller word sets.
 
-For the last multiplicity at arity four, let $J_d (m)$ denote the line-sum nullity on $d$ letters used in $d+1$ positions within one cluster of size $m$. Direct rational elimination at $m=6,7,8,9$ gives $J_3=104,228,417,684$. Interpolate by page 255. A word can also have the duplicate in a cluster occupying three positions and a singleton elsewhere. Its nullity contribution factors into $J_2 (m_i)$ and the dimension $m_j-1$ of a zero-sum vector in the other cluster. A cluster occupying only the duplicate pair cannot contribute because its line sum fixes that entry alone. Summing over placements gives
+For the last multiplicity at arity four, let $J_d (m)$ denote the line-sum nullity on $d$ letters used in $d+1$ positions within one cluster of size $m$. Direct rational elimination at $m=6,7,8,9$ gives $J_3=104,228,417,684$. Interpolate by page 268. A word can also have the duplicate in a cluster occupying three positions and a singleton elsewhere. Its nullity contribution factors into $J_2 (m_i)$ and the dimension $m_j-1$ of a zero-sum vector in the other cluster. A cluster occupying only the duplicate pair cannot contribute because its line sum fixes that entry alone. Summing over placements gives
 $ sum_i (J_3 (m_i)+4 J_2 (m_i) sum_(j!=i) (m_j-1)). $
 The values are $94 116$ and $94 118$ respectively. These are counts of the final order eight. They verify the sign and size of the discrepancy by a separate calculation.
 
 #pagebreak()
-#tag[ARBITRARILY MANY POSITIONS   /   260]
+#tag[ARBITRARILY MANY POSITIONS   /   273]
 = Two constructions of indistinguishable lists
 Fix $k>=2$, $0<q_0<1$ and put $c_0=(1-q_0) slash q_0$.
 
 == Explicit separation first visible at the next position
-Use the positive and negative coefficients of $z^(2k)(1-z)^k$ as multiplicities of the exponents in two lists. Append to both one further common part at least $3k (1+q_0) slash q_0$. The counts and first $k-1$ power sums agree because the first $k$ operators $(z partial_z)^i$, $0<=i<k$, give zero at one. The $k$th sums differ. The minimum part is $2k$, so pages 253 and 257 give agreement through arity $k$ and a difference at $k+1$ on the single-duplicate set. By page 258 the action readings differ for every stated $q,a$. For $q_0=1 slash 2$ the script #raw("cluster_moments.py") uses $9k$ for the common part.
+Use the positive and negative coefficients of $z^(2k)(1-z)^k$ as multiplicities of the exponents in two lists. Append to both one further common part at least $3k (1+q_0) slash q_0$. The counts and first $k-1$ power sums agree because the first $k$ operators $(z partial_z)^i$, $0<=i<k$, give zero at one. The $k$th sums differ. The minimum part is $2k$, so pages 266 and 270 give agreement through arity $k$ and a difference at $k+1$ on the single-duplicate set. By page 271 the action readings differ for every stated $q,a$. For $q_0=1 slash 2$ the script #raw("cluster_moments.py") uses $9k$ for the common part.
 
 == Polynomial size
 Choose $R=ceil(C k^2 log(k+1))$ with a sufficiently large absolute $C$. Two distinct subsets of $1,dots,R$ have matching power sums of orders $0$ through $k-1$. Indeed there are $2^R$ subsets and at most $product_(j=0)^(k-1)(1+R^(j+1))$ possible moment vectors. Taking logarithms proves the assertion, increasing $C$ for small $k$. This is the elementary pigeonhole construction for equal sums of like powers. For context see #link("https://www.cecm.sfu.ca/~pborwein/PAPERS/P127.pdf")[Borwein and Erdélyi on polynomials with restricted coefficients].
@@ -4774,34 +5008,34 @@ Let $w_j$ be the difference of the two indicator vectors. Translating the indice
 $ g(x)=sum_(j=1)^R frac(w_j,j+x) $
 has fewer than $R$ positive zeros by clearing denominators. It is nonzero by its residues. Take $R$ disjoint closed intervals $[h,h+c_0]$ with integer starts $h>=2k$ and spacing $floor(c_0)+1$. Choose one with no zero, reversing the two lists if needed to make $g$ positive there.
 
-#band[Use the shifted sizes $j+h$ and one common part at least $(R+h)(1+q_0) slash q_0$, rounded up. Their total is $O_(q_0)(R^2)$. The matrix agreement persists and the single action readings are strictly ordered by page 258.]
+#band[Use the shifted sizes $j+h$ and one common part at least $(R+h)(1+q_0) slash q_0$, rounded up. Their total is $O_(q_0)(R^2)$. The matrix agreement persists and the single action readings are strictly ordered by page 271.]
 
-This proves page 252. The polynomial-size family need not first separate at exactly $k+1$.
+This proves page 265. The polynomial-size family need not first separate at exactly $k+1$.
 
 #pagebreak()
-#tag[PRECISION AND INTERPRETATION   /   261]
+#tag[PRECISION AND INTERPRETATION   /   274]
 = How small can the observed gap be?
-On any compact subintervals of $0<a<1$ and $q_0<=q<1$, the polynomial-size examples on page 260 have an absolute gap of at least
+On any compact subintervals of $0<a<1$ and $q_0<=q<1$, the polynomial-size examples on page 273 have an absolute gap of at least
 $ exp(-O(R)), quad R=ceil(C k^2 log(k+1)). $
 The constants may depend on these intervals. Thus the lower bound for matrix arity can be witnessed with $O(R)$ bits per action answer including the integer part.
 
-Choose a fixed positive rational $y_0$ strictly below the least $(1-q) slash q$ in the chosen range. The positive value $g(h+y_0)$ on page 260 has denominator dividing the least common multiple of integers up to $O(R)$, after writing out the fixed denominator of $y_0$. Its magnitude is at least $exp(-O(R))$. For the elementary bound let $L(m)$ be the least common multiple through $m$. The quotient $L(2m) slash L(m)$ divides $binom(2m,m)$. Indeed it takes one prime factor for each prime power in $(m,2m]$, and the factorial valuations supply that factor. Iteration at powers of two gives $log L(m)=O(m)$.
+Choose a fixed positive rational $y_0$ strictly below the least $(1-q) slash q$ in the chosen range. The positive value $g(h+y_0)$ on page 273 has denominator dividing the least common multiple of integers up to $O(R)$, after writing out the fixed denominator of $y_0$. Its magnitude is at least $exp(-O(R))$. For the elementary bound let $L(m)$ be the least common multiple through $m$. The quotient $L(2m) slash L(m)$ divides $binom(2m,m)$. Indeed it takes one prime factor for each prime power in $(m,2m]$, and the factorial valuations supply that factor. Iteration at powers of two gives $log L(m)=O(m)$.
 
-For positive arguments $abs(g')<=sum_(j>=1)1 slash j^2$. Hence $g(h+y)$ is at least half the stated lower bound on an interval of length $exp(-O(R))$ around $y_0$. In the integral on page 258 the corresponding $t$ stays in a fixed compact interval inside the positive line. The change of variable has derivative bounded away from zero in magnitude there. All prefactors are bounded below by positive constants, including the normalization of the integral. There is no cancellation. This proves the claim.
+For positive arguments $abs(g')<=sum_(j>=1)1 slash j^2$. Hence $g(h+y)$ is at least half the stated lower bound on an interval of length $exp(-O(R))$ around $y_0$. In the integral on page 271 the corresponding $t$ stays in a fixed compact interval inside the positive line. The change of variable has derivative bounded away from zero in magnitude there. All prefactors are bounded below by positive constants, including the normalization of the integral. There is no cancellation. This proves the claim.
 
 == How to read the comparison
 The special algebra in every example is a square-zero extension by a vector space of dimension $n-1$. All unshifted Smith orders are zero once, one $r-1$ times and two $n-r$ times. At every prescribed arity the matrix can use an entire list, any pattern shifts and any number of queries. The claim concerns the geometry of allowed subsets. Arbitrary changes exposing the hidden cluster labels are beyond this observation model.
 
-Taken with page 241, the result specifies two distinct senses in which an action and a matrix can be compared. They determine the same information on allowing every Cartesian power with equality tests. Already at conductor exponent two a single action can require arbitrarily high powers to distinguish by these matrix tests.
+Taken with page 254, the result specifies two distinct senses in which an action and a matrix can be compared. They determine the same information on allowing every Cartesian power with equality tests. Already at conductor exponent two a single action can require arbitrarily high powers to distinguish by these matrix tests.
 
 #pagebreak()
-#tag[ROBUST SEPARATION   /   262]
+#tag[ROBUST SEPARATION   /   275]
 = A gap at fixed absolute precision
 We can instead make the difference larger than one while retaining polynomial rank. Fix compact subintervals of $0<a<1$ and $0<q<1$. Choose $q_0$ no larger than the least allowed $q$.
 
-#band[*Robust form of page 252.* At rank $O(k^5 log^2 (k+1))$ one can obtain a gap at least $c_1 slash k$ on the whole rectangle, for some $c_1>0$. At rank $O(k^6 log^2 (k+1))$ one can obtain a gap larger than one. All matrix answers through arity $k$ still agree exactly.]
+#band[*Robust form of page 265.* At rank $O(k^5 log^2 (k+1))$ one can obtain a gap at least $c_1 slash k$ on the whole rectangle, for some $c_1>0$. At rank $O(k^6 log^2 (k+1))$ one can obtain a gap larger than one. All matrix answers through arity $k$ still agree exactly.]
 
-Take the moment collision on page 260. Remove common parts, translate the smallest remaining index to zero and if necessary exchange the lists. Thus
+Take the moment collision on page 273. Remove common parts, translate the smallest remaining index to zero and if necessary exchange the lists. Thus
 $ P(z)=sum_(j=0)^(R-1) w_j z^j, quad w_0=1, quad w_j in {-1,0,1}. $
 Write $g(v)=sum w_j slash (j+v)$. One of $v=2,3,4,5$ satisfies $abs(g(v))>=1 slash 480$. Indeed
 $ sum_(i=0)^3 (-1)^i binom(3,i)g(2+i)
@@ -4812,16 +5046,16 @@ Here $P(z)>=1-z slash (1-z)$ by the coefficient bound. The absolute coefficients
 Choose such a $v$, reversing the signs if needed. Let $L$ be the larger of $k$ and a fixed integer exceeding $960 c_0$, with $c_0=(1-q_0) slash q_0$. Since $abs(g'(x))<=sum_(j>=0) (j+2)^(-2)<1$ for $x>=2$, the new sizes $L(j+v)$ satisfy
 $ sum_j frac(w_j,L(j+v)+y) = frac(1,L) g(v+y slash L) >= frac(1,960 L)
 quad (0<y<=c_0). $
-They preserve moment equality through order $k-1$. Adjoin a common large part as on page 258. Their total is $O(L R^2)$. In the integral of page 258 keep just $1<=t<=2$. All positive factors apart from the displayed sum are bounded below on this range by constants on the fixed rectangle. The action gap is therefore at least a constant times $1 slash L$.
+They preserve moment equality through order $k-1$. Adjoin a common large part as on page 271. Their total is $O(L R^2)$. In the integral of page 271 keep just $1<=t<=2$. All positive factors apart from the displayed sum are bounded below on this range by constants on the fixed rectangle. The action gap is therefore at least a constant times $1 slash L$.
 
 Finally repeat the *list of small cluster sizes* a common $O(k)$ number of times, keeping a single large part. This changes the orders themselves, and the experiment is still one scalar with no sheet repetitions. The gap multiplies by the same number and can be made larger than one. #h(1fr) □
 
 #pagebreak()
-#part[XVII   /   The classical operations that change the answer][LINEAR OPERATIONS   /   263]
+#part[XVIII   /   The classical operations that change the answer][LINEAR OPERATIONS   /   276]
 = Counting distinct sheets <local-linear>
-The separation on page 252 allows a matrix observer to read every shifted list. Is it fragile under linear combinations of the columns? We enlarge that observer in two steps. The first permits arbitrary linear combinations using a bounded number of sheets at a time. The second also makes the trace dual available. The two steps have very different consequences.
+The separation on page 265 allows a matrix observer to read every shifted list. Is it fragile under linear combinations of the columns? We enlarge that observer in two steps. The first permits arbitrary linear combinations using a bounded number of sheets at a time. The second also makes the trace dual available. The two steps have very different consequences.
 
-Use the one-block order $A=A(m)$ of page 252, with normalization $B=O^E$. Take any finite list of independent input rows $f_i$, each ranging over an arbitrary tensor product of copies of $A$ and $B$. A tensor with $d_i$ factors is a function on $E^(d_i)$. The empty tensor product is allowed.
+Use the one-block order $A=A(m)$ of page 265, with normalization $B=O^E$. Take any finite list of independent input rows $f_i$, each ranging over an arbitrary tensor product of copies of $A$ and $B$. A tensor with $d_i$ factors is a function on $E^(d_i)$. The empty tensor product is allowed.
 
 == Specify a linear map
 Choose finitely many output lists, each indexed by all tuples $u$ of one prescribed equality pattern with at most $k$ distinct letters. At $u$ take any finite sum of terms
@@ -4835,9 +5069,9 @@ The number of tensor factors and number of linear combinations may be arbitraril
 For comparison the earlier arity-$k$ model allows every pattern with at most $k$ *positions*, including an all-distinct tuple. It stops at order $k-1$ of the moments when $k>=2$. Both measures of cost have a sharp interpretation in this family.
 
 #pagebreak()
-#tag[THE LINEAR BOUND   /   264]
+#tag[THE LINEAR BOUND   /   277]
 = Why many terms cannot bypass the bound
-The lower bound on information follows by taking all the experiments with one duplicate on page 256, through $d=k$. These require at most $k$ distinct letters. At the last step the source consists of $k+1$ positions but uses only $k$ letters. The range $m_i>=2k$ suffices by page 257. The empty and first moments come from a single unshifted list.
+The lower bound on information follows by taking all the experiments with one duplicate on page 269, through $d=k$. These require at most $k$ distinct letters. At the last step the source consists of $k+1$ positions but uses only $k$ letters. The range $m_i>=2k$ suffices by page 270. The empty and first moments come from a single unshifted list.
 
 == The upper bound at any precision
 Fix a precision $N$ and compute the length of the joint image modulo $t^N$ as a rational rank. For each input row take all tensor products of the following generating lists.
@@ -4850,21 +5084,21 @@ Include their multiples by $1,t,dots,t^(N-1)$ and take the outputs coefficient b
 
 Indeed a nonzero contribution from a sheet indicator requires that sheet to appear in the tuple. Discard all remaining target indices with more than $k$ distinct sheet names as they never occur. Cluster indices, powers of $t$, repeated references to the same letter and the finite list tags do not increase the number of letters. This map commutes with injections within clusters. Neither the substitution rule nor the coefficient of any specified output uses the sizes. When comparing two inputs use the very same experiment.
 
-Apply pages 254–255 with bound $k$ on both sides. In the projector count use one variable per distinct letter of an output type. The length is a symmetric polynomial of total degree at most $k$ on the stated range. This holds at every precision and for every prescribed experiment, proving the theorem on page 263 by successive differences of lengths. In particular adaptively selecting later formulas cannot distinguish inputs agreeing on these moments.
+Apply pages 267–268 with bound $k$ on both sides. In the projector count use one variable per distinct letter of an output type. The length is a symmetric polynomial of total degree at most $k$ on the stated range. This holds at every precision and for every prescribed experiment, proving the theorem on page 276 by successive differences of lengths. In particular adaptively selecting later formulas cannot distinguish inputs agreeing on these moments.
 
 == Robustness
-Use the construction on page 262 with $k+1$ in place of $k$. All these larger matrix data agree and the action gap can still exceed one. The argument includes arbitrary integral coefficients fixed for each pattern. It uses no bound on their precision.
+Use the construction on page 275 with $k+1$ in place of $k$. All these larger matrix data agree and the action gap can still exceed one. The argument includes arbitrary integral coefficients fixed for each pattern. It uses no bound on their precision.
 
 #pagebreak()
-#tag[ADDING THE TRACE DUAL   /   265]
+#tag[ADDING THE TRACE DUAL   /   278]
 = A two-letter classical reconstruction <dual-bound>
 Now also permit an independent input from $t^2 A^(sharp)$, where
 $ A^(sharp)= {x in K^E: sum_i x_i f_i in O " for every " f in A}. $
-This is the ordinary trace dual of the split order. Use $V=QQ^E$ and let $W subset.eq V$ be the cluster-constant space from page 252. With perpendiculars for the dot product, direct comparison of coefficients gives
+This is the ordinary trace dual of the split order. Use $V=QQ^E$ and let $W subset.eq V$ be the cluster-constant space from page 265. With perpendiculars for the dot product, direct comparison of coefficients gives
 $ t^2 A^(sharp)= W^perp + t bold(1)^perp+t^2 B. $
-The first term imposes zero sums separately within each cluster. These formulas use the displayed generating lattice on page 264.
+The first term imposes zero sums separately within each cluster. These formulas use the displayed generating lattice on page 277.
 
-#band[*Two letters suffice.* With the trace dual the observations on page 263 recover the multiset of all cluster sizes, at every size and with $k=2$. Hence they determine every action reading in the family. The only orders of the new matrix that are needed are zero and one.]
+#band[*Two letters suffice.* With the trace dual the observations on page 276 recover the multiset of all cluster sizes, at every size and with $k=2$. Hence they determine every action reading in the family. The only orders of the new matrix that are needed are zero and one.]
 
 Use the independent rows $x in B$, $U in A ⊗ B$ and $V' in t^2 A^(sharp) ⊗ B$, writing two-coordinate rows as matrices with their second index the column. For a rational parameter $lambda$ read the image of
 $ (t "diag"(x)-U-t V', quad (U_(i i)-lambda t x_i)_i). $
@@ -4878,7 +5112,7 @@ Projection to $W$ takes the average within each cluster. Thus $U_(i i)=x_i slash
 Test $lambda=1 slash j$ for $1<=j<=n$ and divide the answers by $j$. The result counts the clusters of each size, without a supplied partition into clusters.
 
 #pagebreak()
-#tag[THE BOUNDARY OF THE COMPARISON   /   266]
+#tag[THE BOUNDARY OF THE COMPARISON   /   279]
 = Why the extra operation works
 In the previous experiment the dual supplies the missing complement. It converts a question about a dimension into a question about individual diagonal entries of a projector. For a general rational subspace $W$ of $V$ the same construction with $W$ and $W^perp$ recovers the distribution of the diagonal of the orthogonal projector. These are the leverage scores of a matrix with row space $W$. In the cluster family their reciprocals are exactly the cluster sizes.
 
@@ -4893,12 +5127,12 @@ Indeed constants act as a unit, $W W=W$, $W W^perp=W^perp$ and $W^perp W^perp=V$
 
 Choose a single linear isomorphism fixing the constant and matching
 $ V=QQ bold(1) ⊕ (W ∩ bold(1)^perp) ⊕ W^perp $
-as an orthogonal direct sum. The dimensions are $1,r-1,n-r$. Apply it coefficientwise to every diagonal output. It respects the allowed linear combinations including repeated uses of the same input. Scalar inputs with no letters give constants and are fixed. Hence all lists agree. Page 259 now witnesses strict insufficiency with one letter. This proves sharpness for recovery in this family.
+as an orthogonal direct sum. The dimensions are $1,r-1,n-r$. Apply it coefficientwise to every diagonal output. It respects the allowed linear combinations including repeated uses of the same input. Scalar inputs with no letters give constants and are fixed. Hence all lists agree. Page 272 now witnesses strict insufficiency with one letter. This proves sharpness for recovery in this family.
 
 #pagebreak()
-#tag[GEOMETRIC ORIGIN   /   267]
+#tag[GEOMETRIC ORIGIN   /   280]
 = The same orders on a marked critical level
-Are the orders on page 252 compatible with a geometric observation that selects a whole group of sheets? There is a direct realization by one tied critical value of a polynomial. This also describes a boundary of the assertion. The full critical algebra generally has many other sheets.
+Are the orders on page 265 compatible with a geometric observation that selects a whole group of sheets? There is a direct realization by one tied critical value of a polynomial. This also describes a boundary of the assertion. The full critical algebra generally has many other sheets.
 
 Use a map $g:E arrow.r {1,dots,r}$ with the desired fiber sizes and distinct rational numbers $1<c_j<2$. Write $P_d (x)=x^3 slash 3-t^(2d)x$. Consider the real polynomial in $r+n$ state variables
 $ F=sum_(j=1)^r (1-c_j t^3) P_1 (X_j)
@@ -4917,31 +5151,31 @@ On these $n$ sheets the rows $(t-X_j) slash 2$ are $t$ times the hidden cluster 
 The examples can have the same $n,r$ and the same critical height polynomial on the retained level after subtracting $h_0$. The comparison concerns the integral image on that level. It gives no lower bound when marked coordinates, the defining polynomial or observations on the other critical levels are supplied as additional data.
 
 #pagebreak()
-#tag[THE SMALLEST REFINEMENT   /   268]
+#tag[THE SMALLEST REFINEMENT   /   281]
 = A canonical partition of an arbitrary fiber <stable-refinement>
-Return to an arbitrary full lattice $L subset.eq O^E$ and a supplied partition $cal(P)$. Call a partition sufficient for the *price minimization* if at the given discount restricting prices to be constant on its blocks always gives the true action, for every count vector constant on its blocks. This is the equality in the comparison theorem on page 204. The condition is independent of the interior placement.
+Return to an arbitrary full lattice $L subset.eq O^E$ and a supplied partition $cal(P)$. Call a partition sufficient for the *price minimization* if at the given discount restricting prices to be constant on its blocks always gives the true action, for every count vector constant on its blocks. This is the equality in the comparison theorem on page 217. The condition is independent of the interior placement.
 
 #band[*Canonical refinement.* Among the refinements of $cal(P)$ sufficient for price minimization there is a unique coarsest one. This holds for a given discount and also if sufficiency is required simultaneously at every discount. It can be obtained by successive forced splits.]
 
-At any stage take a regular price $z$ on the current blocks as on page 212. In the face of the permutation polytope exposed by $z$ compute the minimum-norm point $x^*$ of page 213. If it varies within a block, split that block by the distinct coordinates. For a uniform-in-discount result any discount revealing such a split may be used. Stop when no split is possible.
+At any stage take a regular price $z$ on the current blocks as on page 225. In the face of the permutation polytope exposed by $z$ compute the minimum-norm point $x^*$ of page 226. If it varies within a block, split that block by the distinct coordinates. For a uniform-in-discount result any discount revealing such a split may be used. Stop when no split is possible.
 
 == Every split is forced
-Suppose $cal(R)$ refines the current partition and is sufficient at the tested discount. Write $T$ for averaging in its blocks. Then $M(T y)<=M(y)$ for all positive $y$ by page 207. For a point $x$ in the exposed face,
+Suppose $cal(R)$ refines the current partition and is sufficient at the tested discount. Write $T$ for averaging in its blocks. Then $M(T y)<=M(y)$ for all positive $y$ by page 220. For a point $x$ in the exposed face,
 $ (T x) dot y=x dot T y<=M(T y)<=M(y). $
 At $y=z$ both inequalities are equalities since $T z=z$. Thus $T x$ lies in the same exposed face. Indeed it is a subgradient of the finite maximum of linear forms at the interior point $z$. Orthogonal averaging strictly reduces norm unless it fixes the point. Consequently $T x^*=x^*$. This proves that every sufficient refinement respects the proposed split.
 
-If a rank inequality fails, the corresponding regular face has a nonconstant minimum-norm point by page 209. Thus termination implies sufficiency. Each step strictly increases the number of blocks. Starting from any choices, the final partition is sufficient and coarser than every sufficient refinement, as asserted. The all-discount test is finite too. Check each polynomial on page 205 for negativity on $(0,1)$ by real root isolation, choosing a rational witness on any negative interval. This procedure assumes the original labelled lattice data.
+If a rank inequality fails, the corresponding regular face has a nonconstant minimum-norm point by page 222. Thus termination implies sufficiency. Each step strictly increases the number of blocks. Starting from any choices, the final partition is sufficient and coarser than every sufficient refinement, as asserted. The all-discount test is finite too. Check each polynomial on page 218 for negativity on $(0,1)$ by real root isolation, choosing a rational witness on any negative interval. This procedure assumes the original labelled lattice data.
 
 #pagebreak()
-#tag[AN ALTERNATIVE TO MINIMUM-NORM BASES   /   269]
+#tag[AN ALTERNATIVE TO MINIMUM-NORM BASES   /   282]
 = Refinement by leverage scores
 Now take a real residue field, with its ordinary positive definite dot product. For a subspace $W$ in a block $G$ let $P_W$ be orthogonal projection. Write $d_i=(P_W)_(i i)$ for the leverage scores. For a subset $S$ the principal submatrix on $S$ is a positive contraction of rank equal to the dimension of the restriction of $W$ to $S$. Thus
 $ sum_(i in S)d_i<=dim W|_S, quad sum_(i in G)d_i=dim W. $
 Here $dim W|_S$ means the dimension of the projected space.
 
-#band[Starting with any partition, for each block refine by the joint list of leverage scores of its conditional spaces on page 205. Recompute the spaces after each refinement. At the first stage with no change, block pricing gives the true action for all counts on the final blocks, at all discounts and all interior placements.]
+#band[Starting with any partition, for each block refine by the joint list of leverage scores of its conditional spaces on page 218. Recompute the spaces after each refinement. At the first stage with no change, block pricing gives the true action for all counts on the final blocks, at all discounts and all interior placements.]
 
-At termination every indicated projector has constant diagonal inside its block. The inequalities above, summed with the positive weights on page 205, give the rank criterion. This also computes readings for the original blocks by giving all their pieces the same counts. This refinement may be finer than the canonical one. For example a subspace can have nonconstant leverage scores even if its matroid is uniform. The flag test depends only on ranks.
+At termination every indicated projector has constant diagonal inside its block. The inequalities above, summed with the positive weights on page 218, give the rank criterion. This also computes readings for the original blocks by giving all their pieces the same counts. This refinement may be finer than the canonical one. For example a subspace can have nonconstant leverage scores even if its matroid is uniform. The flag test depends only on ranks.
 
 == Finding a conditional space and its complement
 Let $O=QQ[[t]]$ for exact computation. For any integral precision vector $p$ set
@@ -4951,12 +5185,12 @@ Here reduction is modulo $t$ in $B$. The trace dual gives
 $ R_p^perp="red"(t D_p^(-1) L^sharp ∩ B). $
 To see this, pair the two lattices to get orthogonality. Their dimensions are complementary since the Smith orders before intersection change by $h mapsto 1-h$. The orders at most zero are precisely the ones counted on reduction.
 
-At $p_i=j+ell_h$ on $B_h$, projecting $R_p$ to $B_g$ gives $W_j$ on page 205. Its perpendicular inside that block is obtained by taking the rows of $R_p^perp$ supported there. Thus the two subspaces needed for the projector experiment are both accessible to linear systems if the current blocks can be selected.
+At $p_i=j+ell_h$ on $B_h$, projecting $R_p$ to $B_g$ gives $W_j$ on page 218. Its perpendicular inside that block is obtained by taking the rows of $R_p^perp$ supported there. Thus the two subspaces needed for the projector experiment are both accessible to linear systems if the current blocks can be selected.
 
 #pagebreak()
-#tag[SIMULATING THE ACTION   /   270]
+#tag[SIMULATING THE ACTION   /   283]
 = A classical algorithm without sheet names <leverage-simulation>
-We make the access hypothesis on page 269 explicit. Supply a full rational lattice $L subset.eq B=QQ[[t]]^E$ with $t^C B subset.eq L$, the integer $C$, and $r$ initial blocks. Use linear measurements as on page 263. The formulas may depend on the initial block of each letter. Allow inputs from $B,L,t^C L^sharp$, including tensoring any one of them with free $B$ factors. Allow simultaneous use of substitutions $t mapsto t^d$ at chosen positive integers $d$ on the separate inputs. A substitution takes the span over $O$ of the substituted rows, keeping the sheet labels matched. The sign of a coefficient and any valuation shift may be chosen by the observer.
+We make the access hypothesis on page 282 explicit. Supply a full rational lattice $L subset.eq B=QQ[[t]]^E$ with $t^C B subset.eq L$, the integer $C$, and $r$ initial blocks. Use linear measurements as on page 276. The formulas may depend on the initial block of each letter. Allow inputs from $B,L,t^C L^sharp$, including tensoring any one of them with free $B$ factors. Allow simultaneous use of substitutions $t mapsto t^d$ at chosen positive integers $d$ on the separate inputs. A substitution takes the span over $O$ of the substituted rows, keeping the sheet labels matched. The sign of a coefficient and any valuation shift may be chosen by the observer.
 
 #band[*Simulation theorem.* These Smith observations determine every action value with counts constant on the given blocks. If the leverage procedure makes $h$ passes including its last test, it suffices to use at most $h+1$ positions in any input or output tuple, where $h<=n-r$. Stop immediately if all blocks are singletons. For lattices given by independent coefficient spaces no substitutions of the parameter are needed.]
 
@@ -4968,7 +5202,7 @@ Take any system of the permitted linear expressions in independent lattice rows,
 We can therefore use a system whose projection onto input and output variables gives the graph of a linear map modulo a chosen precision. Graphs compose by identifying variables. Their sums use the same input with separate auxiliary variables. All intermediate values can be kept as variables in one system. In these constructions a free variable on $d$ positions ranges over $B^(⊗ d)$.
 
 #pagebreak()
-#tag[FROM A TEST TO A DIAGONAL OPERATOR   /   271]
+#tag[FROM A TEST TO A DIAGONAL OPERATOR   /   284]
 = How a new block becomes selectable
 A diagonal selector acts on a vector on the sheets by retaining entries in a set and setting the rest to zero. Initially the given blocks have selectors using one position. Suppose the current selectors have graphs modulo $t$ using at most $w$ positions.
 
@@ -4978,7 +5212,7 @@ $ QQ[[t]]=limits(⊕)_(j=0)^(D-1) t^j QQ[[t^D]] $
 splits the substituted system into $D$ independent copies of the old one, one for each residue of the exponent. Thus the lifted output applies the rational selector coefficient by coefficient, exactly to the stated precision. Substitution in the lattice generators is essential in this argument.
 
 == Computing one projection
-For a precision vector $p$ constant on the current blocks, membership of a residue $v$ in $R_p$ of page 269 is expressed on each block of precision $p_i>=0$ by
+For a precision vector $p$ constant on the current blocks, membership of a residue $v$ in $R_p$ of page 282 is expressed on each block of precision $p_i>=0$ by
 $ f_i equiv t^(p_i) v_i mod t^(p_i+1), quad f in L, $
 using the lifted selectors and arbitrary representatives of $v$. For $p_i<0$ impose just $v_i=0$ modulo $t$ there. One common row $f$ is used across all blocks. The same construction with $t^C L^sharp$ and precisions $C-1-p_i$ gives $R_p^perp$. Thus membership in $W_j$ and its perpendicular is expressible, with the latter extended by all coordinates outside the chosen block. Split a free residue vector as a sum from these two spaces. The component in $W_j$ is unique by positivity. This gives the graph of its projector.
 
@@ -4987,9 +5221,9 @@ using the lifted selectors and arbitrary representatives of $v$. For $p_i<0$ imp
 All input columns in this simultaneous application are independent before the constraints because $B$ is free with its sheet basis. The diagonal insertion requires only equality. The diagonal extraction repeats the same letter in the two positions. Neither operation sums over any new unobserved letter.
 
 #pagebreak()
-#tag[TERMINATION   /   272]
+#tag[TERMINATION   /   285]
 = Converting diagonal values into selectors
-Each diagonal map constructed on page 271 has rational entries. Test the rank of its difference from $lambda I$ for rational $lambda$ by the graph rule on page 270. The nullity is the multiplicity. Enumerate the rationals without repetitions until these multiplicities sum to $n$. The finitely many entries are now known as a set.
+Each diagonal map constructed on page 284 has rational entries. Test the rank of its difference from $lambda I$ for rational $lambda$ by the graph rule on page 283. The nullity is the multiplicity. Enumerate the rationals without repetitions until these multiplicities sum to $n$. The finitely many entries are now known as a set.
 
 #band[For each distinct value $lambda$ of a diagonal map $D$, the polynomial
 $ product_(mu!=lambda) frac(D-mu I,lambda-mu) $
@@ -4998,35 +5232,35 @@ over the other distinct values gives the selector of that level set. Composition
 Intersect the selectors by multiplication, taking all the conditional flags of the pass and all previous block selectors. A rank test gives the size of each resulting block. Thus even the joint refinement can be computed without identifying one of its members by name. A strict pass increases the number of blocks. If it reaches $n$, no final test is needed. Otherwise one final unsuccessful pass gives the bound $h<=n-r$.
 
 == Returning to the scalar
-With the final selectors, read the lengths $H_B$ of page 220 for all precision choices in the conductor box by lifting the selectors once more and applying them to an input from $L$. These lengths give all block-shifted Smith lists. By page 269 the price calculation on these blocks is exact for every requested discount. This proves the general simulation. Computing the scalar from the resulting data uses the same finite-dimensional optimization on page 206.
+With the final selectors, read the lengths $H_B$ of page 233 for all precision choices in the conductor box by lifting the selectors once more and applying them to an input from $L$. These lengths give all block-shifted Smith lists. By page 282 the price calculation on these blocks is exact for every requested discount. This proves the general simulation. Computing the scalar from the resulting data uses the same finite-dimensional optimization on page 219.
 
 == When no substitution is needed
-Suppose that each coefficient of degree $j$ can be chosen independently from a subspace $F_j$, increasing in $j$. A conditional space in block $g$ at level $j$ is obtained by imposing zeros on $F_j$ in precisely the blocks of positive offset and projecting to $g$. For the perpendicular use $F_j^perp$, impose zeros off the union of block $g$ with the positive-offset blocks and project to $g$. This follows by taking the annihilator of the intersection. The two spaces $F_j,F_j^perp$ themselves come from page 269 at common precision $j$, without selectors. Thus all graph operations after these tests use only residues. To get $H_B$ sum the projected ranks at successive levels as on page 249. This completes page 270. #h(1fr) □
+Suppose that each coefficient of degree $j$ can be chosen independently from a subspace $F_j$, increasing in $j$. A conditional space in block $g$ at level $j$ is obtained by imposing zeros on $F_j$ in precisely the blocks of positive offset and projecting to $g$. For the perpendicular use $F_j^perp$, impose zeros off the union of block $g$ with the positive-offset blocks and project to $g$. This follows by taking the annihilator of the intersection. The two spaces $F_j,F_j^perp$ themselves come from page 282 at common precision $j$, without selectors. Thus all graph operations after these tests use only residues. To get $H_B$ sum the projected ranks at successive levels as on page 262. This completes page 283. #h(1fr) □
 
-The substitution option by itself does not weaken the lower bound on page 263. In its proof only the degrees of the generating rows change. It is the availability of the complementary rows that distinguishes the simulation.
+The substitution option by itself does not weaken the lower bound on page 276. In its proof only the degrees of the generating rows change. It is the availability of the complementary rows that distinguishes the simulation.
 
 #pagebreak()
-#part[XVIII   /   Signed tropicalization of a lattice][THE SIGNED COMPARISON   /   273]
+#part[XIX   /   Signed tropicalization of a lattice][THE SIGNED COMPARISON   /   286]
 = What positive tests measure <signed>
-Return to the linear problem on page 132. Let $O=RR[[t]]$, let $v(t)=1$, and let $L subset.eq O^E$ be any row lattice, allowing rank deficiency. For each $x in L$ record the valuation and the sign of the leading coefficient at each coordinate. Record zero as $(infinity,0)$. Write $"sv"(L)$ for this set of signed valuation vectors and $"val"(L)$ for the result of forgetting the signs. We use actual integer orders, with the side $t>0$ understood.
+Return to the linear problem on page 145. Let $O=RR[[t]]$, let $v(t)=1$, and let $L subset.eq O^E$ be any row lattice, allowing rank deficiency. For each $x in L$ record the valuation and the sign of the leading coefficient at each coordinate. Record zero as $(infinity,0)$. Write $"sv"(L)$ for this set of signed valuation vectors and $"val"(L)$ for the result of forgetting the signs. We use actual integer orders, with the side $t>0$ understood.
 
 #band[*Signed comparison theorem.* At one fixed interior placement and positive scale the following data determine each other.
-+ The scalar readings of every labelled restriction together with the finite family of binary positive tests on page 274.
++ The scalar readings of every labelled restriction together with the finite family of binary positive tests on page 287.
 + The signed valuation set $"sv"(L)$.
 
-The scalar readings alone are equivalent to $"val"(L)$. The signed set has a unique minimal generating family up to signs for the operation on page 275. Its supports are already determined by the unsigned data.]
+The scalar readings alone are equivalent to $"val"(L)$. The signed set has a unique minimal generating family up to signs for the operation on page 288. Its supports are already determined by the unsigned data.]
 
-For a split real order the scalar readings therefore have a tropical interpretation. The positive tests recover the missing orientations. Keeping even the actual leading coefficients can leave continuous parameters in the integral action, as shown on pages 280–283.
+For a split real order the scalar readings therefore have a tropical interpretation. The positive tests recover the missing orientations. Keeping even the actual leading coefficients can leave continuous parameters in the integral action, as shown on pages 293–296.
 
 == Context and conventions
 For the unsigned construction see Y. Elmaazouz, #link("https://arxiv.org/pdf/2512.12127#page=4")[*How to Tropicalize a non-Archimedean Lattice*], Theorems 1.10 and 1.12. We use his entropy differences and identify exactly which supports are indispensable. For the sign interpretation of initial spaces compare J. A. Olarte, F. Rincón and B. Smith, #link("https://arxiv.org/pdf/2612.01369#page=19")[*The Topology of Real Tropical Linear Spaces*], Theorem 3.14. Here we keep the lattice over the valuation ring. Passing to the fraction field span can erase all the information for a full lattice.
 
-The proofs below use the ordinary exchange of bases and linear algebra over the residue field. The tensor input is the equivalence of scalar readings with the entropy table and the strict membership test of page 138.
+The proofs below use the ordinary exchange of bases and linear algebra over the residue field. The tensor input is the equivalence of scalar readings with the entropy table and the strict membership test of page 151.
 
 #pagebreak()
-#tag[CONDITIONAL MINIMA   /   274]
+#tag[CONDITIONAL MINIMA   /   287]
 = The finite list of probes
-Use the least valuations $delta(S)$ of maximal minors on $S$, with $infinity$ for dependent columns. The argument of Theorem B still recovers this table. If a proper subset is dependent so is $S$. Otherwise $S$ has rank at least $abs(S)-1$, and the inverse on page 137 works unchanged, with zero last term in the dependent case. A zero singleton has reading zero. The forward formula is on page 136.
+Use the least valuations $delta(S)$ of maximal minors on $S$, with $infinity$ for dependent columns. The argument of Theorem B still recovers this table. If a proper subset is dependent so is $S$. Otherwise $S$ has rank at least $abs(S)-1$, and the inverse on page 150 works unchanged, with zero last term in the dependent case. A zero singleton has reading zero. The forward formula is on page 149.
 
 For independent $J$ let $M_J$ consist of rows of $L$ vanishing on $J$. For $i$ outside $J$ put
 $ m_i (J)=delta(J i)-delta(J), $
@@ -5041,12 +5275,12 @@ Normalize the coordinates on $D$ by dividing by $t^(m_i (J))$. The reductions of
 == One bit relative to a reference label
 Choose $i in D$. For each other $j in D$, on $J i j$ adjoin $t^(m_i+1)e_i$ and $t^(m_j+1)e_j$. This gives a full lattice. Ask whether for some real $z>0$ a further row
 $ t^(m_i)e_i+z t^(m_j)e_j $
-leaves its reading unchanged. By Theorem C the answer is yes exactly when the two coordinates have the same sign on the normalized line. This quantifier is a feasibility test as on page 158.
+leaves its reading unchanged. By Theorem C the answer is yes exactly when the two coordinates have the same sign on the normalized line. This quantifier is a feasibility test as on page 171.
 
 #pagebreak()
-#tag[SIGNED GENERATORS   /   275]
+#tag[SIGNED GENERATORS   /   288]
 = The operations and the inverse
-For each selected flat choose $g_F in M_J$ attaining all finite minima. Such a row exists since the normalized line has no zero coordinate. Its signed valuation is determined up to simultaneous reversal by page 274. It has zero set $F$.
+For each selected flat choose $g_F in M_J$ attaining all finite minima. Such a row exists since the normalized line has no zero coordinate. Its signed valuation is determined up to simultaneous reversal by page 287. It has zero set $F$.
 
 We allow three operations on these vectors.
 + Reverse all finite signs at once.
@@ -5057,13 +5291,13 @@ Each operation preserves realizability. For the last, add the corresponding rows
 
 #band[*Generation.* Every signed valuation in $L$ is such a minimum of at most $abs(E)$ shifted, possibly reversed generators. Conversely, every generating set with these operations must include each displayed vector up to reversal.]
 
-Here is the necessity. To produce the signed valuation of $g_F$, every term must vanish on $F$. A term attaining a finite minimum has shift zero, since that coordinate is already minimal under the zero constraints. Its normalized reduction is nonzero on the line of page 274. Hence it attains *all* minima and has the required signs up to reversal. The same argument applies without signs.
+Here is the necessity. To produce the signed valuation of $g_F$, every term must vanish on $F$. A term attaining a finite minimum has shift zero, since that coordinate is already minimal under the zero constraints. Its normalized reduction is nonzero on the line of page 287. Hence it attains *all* minima and has the required signs up to reversal. The same argument applies without signs.
 
 == Recovering the observations
-The signed set itself gives the minima under every list of zero constraints. For each coordinate ordering of a subset, add these successive minima while imposing zero on all preceding labels. This recovers $delta$ by telescoping, stopping at infinity for dependence. Signs on the selected lines are read directly. This proves both inverse assertions of page 273 once generation is established. For the unsigned forward assertion one can forget signs in the generation proof. Conversely arbitrary unsigned minima are realizable since generic real multipliers avoid cancellation simultaneously in all coordinates.
+The signed set itself gives the minima under every list of zero constraints. For each coordinate ordering of a subset, add these successive minima while imposing zero on all preceding labels. This recovers $delta$ by telescoping, stopping at infinity for dependence. Signs on the selected lines are read directly. This proves both inverse assertions of page 286 once generation is established. For the unsigned forward assertion one can forget signs in the generation proof. Conversely arbitrary unsigned minima are realizable since generic real multipliers avoid cancellation simultaneously in all coordinates.
 
 #pagebreak()
-#tag[INITIAL SPACES   /   276]
+#tag[INITIAL SPACES   /   289]
 = An entropy minimizer gives a basis
 Prescribe the exact zero set $Z$ of a row to be represented, and let $I$ be a column basis of $Z$. Then $Z$ is a flat. On $D=E without Z$ specify finite nonnegative integer orders $a_i$. Form the initial space
 $ W(a)= { (t^(-a_i) x_i mod t)_(i in D) : x in M_I, v(x_i)>=a_i " on " D }. $
@@ -5076,14 +5310,14 @@ and among minimizers maximize $abs(B)$. Such $I union B$ is independent since th
 Fix a maximizing minimizer and let $J=I union (B without {i})$. Comparing to deletion and exchange gives
 $ m_i (J)<=a_i, quad
  m_j (J)-m_i (J)>=a_j-a_i quad (j in D without B). $
-Choose a maximal independent superset $K$ of $J$ keeping $m_i (K)=m_i (J)$. Coordinate minima can only increase. For every other coordinate outside the flat of $K$, the inequality on page 274 for its pair with $i$ is strict by maximality. Thus on the normalized reduction every such coordinate is proportional to $i$, and this flat is selected.
+Choose a maximal independent superset $K$ of $J$ keeping $m_i (K)=m_i (J)$. Coordinate minima can only increase. For every other coordinate outside the flat of $K$, the inequality on page 287 for its pair with $i$ is strict by maximality. Thus on the normalized reduction every such coordinate is proportional to $i$, and this flat is selected.
 
 Multiply its chosen row by $t^(a_i-m_i (J))$. It satisfies all the bounds and gives the desired nonzero coordinate at $i$, vanishing on the other basis coordinates even before reduction. These rows give surjectivity. To see injectivity, if all leading entries on $B$ vanish, subtract multiples of the rows by coefficients divisible by $t$ to make those entries exactly zero. At each outside $j$ the remaining coordinate then has order at least $m_j (I union B)>a_j$ by the maximal cardinality condition.
 
 #pagebreak()
-#tag[ORIENTATIONS   /   277]
+#tag[ORIENTATIONS   /   290]
 = Recovering every sign vector
-If the fundamental vector for $i$ has a nonzero entry at $j$ outside $B$, equality must hold in the exchange inequality on page 276. Thus every exchange leading to a new basis gives another minimizer of the same size. All coordinate bases are connected by exchanges, by successively replacing coordinates using a nonsingular minor. This proves the assertion about bases.
+If the fundamental vector for $i$ has a nonzero entry at $j$ outside $B$, equality must hold in the exchange inequality on page 289. Thus every exchange leading to a new basis gives another minimizer of the same size. All coordinate bases are connected by exchanges, by successively replacing coordinates using a nonsingular minor. This proves the assertion about bases.
 
 For any vector in $W(a)$ with minimal nonempty support the subspace on that support is a line. Indeed two independent vectors there would allow cancellation of a coordinate. The coordinate functionals outside its support therefore have rank $dim W(a)-1$. Complete an independent set of those by a coordinate in the support. This makes the line fundamental for the resulting basis. Hence each such sign vector is available from a selected generator.
 
@@ -5091,15 +5325,15 @@ For any vector in $W(a)$ with minimal nonempty support the subspace on that supp
 
 For a nonzero vector $w$ choose a nonzero vector conforming to $w$ with smallest support. Here conforming means zero off the support and the same sign wherever nonzero. If a vector in the subspace had strictly smaller nonempty support contained in this chosen one, move along it in a direction that reaches a first vanishing coordinate. This gives a nonzero conforming vector of smaller support. Thus the chosen vector has minimal support without sign constraints. Subtract its largest nonnegative multiple preserving conformity of the remainder. The support drops. Iterate.
 
-Apply this to the reduction of an actual row with orders $a_i$ and zeros $Z$. Shift the generators as on page 276 and choose their overall signs. The minima agree in sign wherever they tie, and every required coordinate is attained. This proves generation and the signed comparison theorem. #h(1fr) □
+Apply this to the reduction of an actual row with orders $a_i$ and zeros $Z$. Shift the generators as on page 289 and choose their overall signs. The minima agree in sign wherever they tie, and every required coordinate is attained. This proves generation and the signed comparison theorem. #h(1fr) □
 
 == Keeping the positive witness
-Allow both signs in the probe and record the unique successful signed coefficient. Then each selected line is known numerically. Pages 276–277 recover the full linear spaces $W(a)$ by using the same lifted basis rows. Conversely these spaces with arbitrary zero constraints contain the normalized lines on page 274. The sign version recovers exactly the covectors of all these real initial spaces, in oriented matroid terminology.
+Allow both signs in the probe and record the unique successful signed coefficient. Then each selected line is known numerically. Pages 289–290 recover the full linear spaces $W(a)$ by using the same lifted basis rows. Conversely these spaces with arbitrary zero constraints contain the normalized lines on page 287. The sign version recovers exactly the covectors of all these real initial spaces, in oriented matroid terminology.
 
 #pagebreak()
-#tag[SIZE OF THE TESTS   /   278]
+#tag[SIZE OF THE TESTS   /   291]
 = How many labels and how many lines?
-Let $r$ denote the column rank and $n=abs(E)$. Given the unsigned table, a probe on page 274 uses at most $min(n,r+1)$ labels. Indeed a proper flat has a basis of size at most $r-1$. The number of binary answers requested by that construction is $sum_F (abs(E without F)-1)$ over selected flats.
+Let $r$ denote the column rank and $n=abs(E)$. Given the unsigned table, a probe on page 287 uses at most $min(n,r+1)$ labels. Indeed a proper flat has a basis of size at most $r-1$. The number of binary answers requested by that construction is $sum_F (abs(E without F)-1)$ over selected flats.
 
 #band[The label bound is sharp in general. For full lattices it is sharp even among orders with a common residue field when $n>=3$.]
 
@@ -5110,14 +5344,14 @@ $ A=O bold(1)+t (O ⊗ W)+t^2 O^n. $
 This is an order under coordinate multiplication. Every proper projection consists of rows congruent to a constant modulo $t$. On the full set the Smith list is $0,1,...,1,2$. The coefficient space at order one is $W$. Its signs determine those of $rho$ up to reversal. One can change this sign pattern while keeping the sum condition, proving sharpness.
 
 == The number of generators
-At the opposite extreme, evaluate the powers of a single coordinate on the positions $t u_i$ with distinct constants $u_i$. Then $delta(S)=binom(abs(S),2)$, and the difference in the test on page 274 is one on every pair. All $2^n-1$ proper subsets are selected. Even the unsigned generation rule needs that many vectors. This statement concerns generation by nonnegative shifts and minima. It gives no lower bound on the size of a formula describing these vectors.
+At the opposite extreme, evaluate the powers of a single coordinate on the positions $t u_i$ with distinct constants $u_i$. Then $delta(S)=binom(abs(S),2)$, and the difference in the test on page 287 is one on every pair. All $2^n-1$ proper subsets are selected. Even the unsigned generation rule needs that many vectors. This statement concerns generation by nonnegative shifts and minima. It gives no lower bound on the size of a formula describing these vectors.
 
 #pagebreak()
-#tag[LOCAL SIGN TESTS   /   279]
+#tag[LOCAL SIGN TESTS   /   292]
 = Two useful forms of the positive test <coefftest>
-In full rank there is a shorter description of the bit on page 274. Put $S=J i j$, $d_i=delta(S)-delta(S without {i})$, and similarly for $j$. Suppose
+In full rank there is a shorter description of the bit on page 287. Put $S=J i j$, $d_i=delta(S)-delta(S without {i})$, and similarly for $j$. Suppose
 $ gamma=delta(S)-delta(J)-m_i (J)-m_j (J)>0. $
-The normalized pair in the proof on page 274 projects onto each copy of $O$ and has colength $gamma$. Hence it has the form
+The normalized pair in the proof on page 287 projects onto each copy of $O$ and has colength $gamma$. Hence it has the form
 $ {(u,v) : v equiv xi u mod t^gamma}, quad xi in O^times. $
 Indeed lift one in the first coordinate and use the supported second-coordinate kernel. Thus $d_i=m_i+gamma$ and $d_j=m_j+gamma$.
 
@@ -5128,12 +5362,12 @@ This also describes the conductor relation on a pair of labels when the entire p
 == Leading differences at a common label
 Suppose now $L$ is an order containing constants on real sheets that meet at the center. Put $c_(i k)=delta({i,k})$. The functional
 $ ell_(i k)(f)=[t^(c_(i k))](f_i-f_k) $
-is nonzero and factors through the cotangent space of the special algebra, by the product rule. For a pair $i,j$ with common reference $k$ use page 274 with $J={k}$. Then $m_i=c_(i k)$ and $m_j=c_(j k)$. Indeed one subtracts $f_k$ from all three coordinates.
+is nonzero and factors through the cotangent space of the special algebra, by the product rule. For a pair $i,j$ with common reference $k$ use page 287 with $J={k}$. Then $m_i=c_(i k)$ and $m_j=c_(j k)$. Indeed one subtracts $f_k$ from all three coordinates.
 
-The inequality of page 274 says exactly that $ell_(i k), ell_(j k)$ are proportional. In that case the bit compares their signs. Thus the table with positive tests records both parallelism and the relative orientation of leading differences. In coordinates these functionals are the first nonzero vectors of the differences of the two positions, evaluated by linear forms. Higher Taylor terms cannot affect them since the positions tend to zero.
+The inequality of page 287 says exactly that $ell_(i k), ell_(j k)$ are proportional. In that case the bit compares their signs. Thus the table with positive tests records both parallelism and the relative orientation of leading differences. In coordinates these functionals are the first nonzero vectors of the differences of the two positions, evaluated by linear forms. Higher Taylor terms cannot affect them since the positions tend to zero.
 
 #pagebreak()
-#tag[SPARSE ROWS   /   280]
+#tag[SPARSE ROWS   /   293]
 = A stronger observation and its limit
 Suppose that for every projection we can append one specified integral row with at most $k$ nonzero coordinates. Read the entire scalar table after this addition. Allow every such row, with arbitrary power series entries. Different queries start again from the original lattice. At support two this includes all the signs in the comparison theorem.
 
@@ -5144,56 +5378,56 @@ The upper bound follows by subtracting the first entry times the unit row in any
 == What an oracle of support $k$ knows
 For disjoint $J,S$ put
 $ L_(J,S)={x_S:x in L, x_J=0}. $
-The exact observations for a full lattice amount to the colength table and all these projected contractions for $abs(S)<=k$. Indeed append the trial row on $J union S$, with zeros on $J$, and apply Theorem C. Conversely for a given trial row and any projection, membership of all its multiples by powers of $t$ gives the colength drop by page 138. Thus all augmented scalar readings follow by Theorem B.
+The exact observations for a full lattice amount to the colength table and all these projected contractions for $abs(S)<=k$. Indeed append the trial row on $J union S$, with zeros on $J$, and apply Theorem C. Conversely for a given trial row and any projection, membership of all its multiples by powers of $t$ gives the colength drop by page 151. Thus all augmented scalar readings follow by Theorem B.
 
-For $k=2$ this records complete conditional congruences like the one on page 279. Even knowing them to every available order can miss the effect of a simultaneous cancellation on three or more entries.
+For $k=2$ this records complete conditional congruences like the one on page 292. Even knowing them to every available order can miss the effect of a simultaneous cancellation on three or more entries.
 
 == A family from critical points
 Let $x_i=t u_i (t)$ with the $u_i (0)$ distinct and real. Use the primitive of $product_i (x-x_i)$ as a potential. The local gradient quotient is precisely $O[x] slash product_i (x-x_i)$ and the ordinary order is $A=O[(x_i)_i]$. All sheets are real and simple off zero. Its stationary orders will provide the lower bound and a more precise description of what the queries recover.
 
 #pagebreak()
-#tag[INTERPOLATION FLAGS   /   281]
+#tag[INTERPOLATION FLAGS   /   294]
 = What a sparse observation sees on a flag
 Consider a basis matrix of a full lattice, with rows
 $ t^(d_j) V_j (t), quad 1<=j<=n, quad d_1<=dots<=d_n. $
 For each $j$ suppose the first $j$ rows of $V(0)$ have every maximal minor nonzero. Then $delta(S)=sum_(j<=abs(S)) d_j$.
 
-For $a=abs(J)$ and $b=abs(S)$ in the contraction of page 280, pivot on $J$ using the first $a$ rows. On the unscaled matrix subtract their combinations to clear $J$ from all lower rows. These are permissible operations on the scaled rows, since the exponents are nondecreasing. The next $b$ cleared rows, restricted to $S$ and multiplied by their original powers of $t$, form a basis of $L_(J,S)$. Indeed their unscaled square matrix is invertible by the minor on $J union S$. Later rows have no smaller exponent and are redundant.
+For $a=abs(J)$ and $b=abs(S)$ in the contraction of page 293, pivot on $J$ using the first $a$ rows. On the unscaled matrix subtract their combinations to clear $J$ from all lower rows. These are permissible operations on the scaled rows, since the exponents are nondecreasing. The next $b$ cleared rows, restricted to $S$ and multiplied by their original powers of $t$, form a basis of $L_(J,S)$. Indeed their unscaled square matrix is invertible by the minor on $J union S$. Later rows have no smaller exponent and are redundant.
 
 #band[Suppose $d_2,...,d_n$ are consecutive integers and the first basis row is the unit. For $k>=2$, keeping the unscaled matrix modulo $t^(k-1)$ fixes every query of support at most $k$.]
 
 When $a>=1$ the cleared unscaled rows agree modulo that power because the pivot uses a unit minor. The changes after scaling are divisible by $t^(d_(a+b))$ for $b<=k$, so the projected lattice is unchanged. For $a=0$ the first row is fixed and use the same estimate starting with row two. Empty projections require no test. For $k=1$ the single-coordinate contractions always depend just on the exponents.
 
 == The stationary basis
-Set $H(X)=product_i (X-u_i (t))$. For $P_s$ on page 280 take the unit and, for $1<=j<=n-1$, the rows
+Set $H(X)=product_i (X-u_i (t))$. For $P_s$ on page 293 take the unit and, for $1<=j<=n-1$, the rows
 $ t^(n s+j) (integral_0^(u_i (t)) X^(j-1) H(X)^s thin d X)_i. $
 The derivative of a qualifying primitive must be divisible by $product_i (x-x_i)^s$ by monic division, since it is so over the fraction field. Integrating the successive monomials times this product gives the stated rows, up to the irrelevant constant. The next page verifies that higher powers are unnecessary.
 
 #pagebreak()
-#tag[AN EXACT TRUNCATION   /   282]
+#tag[AN EXACT TRUNCATION   /   295]
 = The missing coefficients for one variable
-The unscaled matrix on page 281 is invertible at zero. Indeed a linear combination of the corresponding polynomials vanishing at every $u_i (0)$ has zeros of order at least $s+1$ there. Its degree is at most $n s+n-1$, forcing zero. Hence the displayed lattice contains $t^(n s+n-1) O^n$, covering the remaining integral terms.
+The unscaled matrix on page 294 is invertible at zero. Indeed a linear combination of the corresponding polynomials vanishing at every $u_i (0)$ has zeros of order at least $s+1$ there. Its degree is at most $n s+n-1$, forcing zero. Hence the displayed lattice contains $t^(n s+n-1) O^n$, covering the remaining integral terms.
 
 For each prefix there is at least one nonzero maximal minor. Permuting the distinct positions shows that each prescribed minor is nonzero generically. Work outside the countable union of the zero sets for all $s$ and all prefixes. This fixes the leading positions alone. One may normalize two of them to zero and one, since affine changes preserve all the prefix spaces by substitution in the integral.
 
-#band[*Exact result on these configurations.* For $2<=k<=n-1$ the total data of page 280, including all the stationary orders separately, are equivalent to the image of $A$ modulo $t^k O^n$.]
+#band[*Exact result on these configurations.* For $2<=k<=n-1$ the total data of page 293, including all the stationary orders separately, are equivalent to the image of $A$ modulo $t^k O^n$.]
 
-Indeed equality of the data gives equality of the orders on every $k+1$ labels by the upper bound on page 280. Given another generator $y=(y_i)$, interpolate it on a fixed set of $k$ labels by an integral polynomial $Q$ in $x$ of degree less than $k$, using monic division. On each extra label the simultaneous integral interpolant differs by a multiple of the product of the $k$ linear factors, hence by zero modulo $t^k$ on evaluation. Thus $y in A+t^k O^n$ and the reverse inclusion holds in the same way.
+Indeed equality of the data gives equality of the orders on every $k+1$ labels by the upper bound on page 293. Given another generator $y=(y_i)$, interpolate it on a fixed set of $k$ labels by an integral polynomial $Q$ in $x$ of degree less than $k$, using monic division. On each extra label the simultaneous integral interpolant differs by a multiple of the product of the $k$ linear factors, hence by zero modulo $t^k$ on evaluation. Thus $y in A+t^k O^n$ and the reverse inclusion holds in the same way.
 
-Conversely if the images agree, choose $Q$ with $y=Q(x) mod t^k$. The derivative $Q'(0)$ is a unit since every difference has order one. The inverse function theorem makes $Q(x)$ another generator of $A$. The stationary orders are intrinsic by page 328. After this change the unscaled rows on page 281 agree modulo $t^(k-1)$, which proves equality of the data. The generic prefix condition persists since the first directions have only undergone an affine change. #h(1fr) □
+Conversely if the images agree, choose $Q$ with $y=Q(x) mod t^k$. The derivative $Q'(0)$ is a unit since every difference has order one. The inverse function theorem makes $Q(x)$ another generator of $A$. The stationary orders are intrinsic by page 341. After this change the unscaled rows on page 294 agree modulo $t^(k-1)$, which proves equality of the data. The generic prefix condition persists since the first directions have only undergone an affine change. #h(1fr) □
 
 == Four sheets
 For instance start with $x=t u$ on four labels and change it to $t u+t^2 u^3$, using coordinatewise powers. The two orders agree modulo $t^2$ but differ at the next level since $u^3$ is independent of $bold(1),u,u^2$. All two-entry queries agree. A row supported on three labels separates them. Take the new generator and subtract its first entry on all four coordinates. It belongs to the new order and fails the old membership test by Theorem C.
 
 #pagebreak()
-#tag[THE LOST PARAMETERS   /   283]
+#tag[THE LOST PARAMETERS   /   296]
 = Continuous ambiguity at every lower support
 Use $2<=k<=n-2$ and fix generic leading positions $u_i$. For each $j=k,...,n-2$ take a complement $C_j$ to the span of $bold(1),u,...,u^j$ in $RR^n$. Use the generator
 $ x=t u+sum_(j=k)^(n-2)t^j v_j, quad v_j in C_j. $
 
 #band[All the observations of support $k$ agree on this family of dimension $binom(n-k,2)$. Distinct parameters give distinct labelled orders.]
 
-At the first differing coefficient, of degree $j$, the leading difference cannot lie in the order of either generator. Indeed the initial space at uniform order $j$ is the span of the powers through $j$ by the basis on page 281 with $s=0$. Membership would contradict the chosen complement. The dimension is $sum_(j=k)^(n-2)(n-j-1)$. For $k=1$ even the leading configuration can vary modulo affine equivalence, since all single-coordinate contractions are fixed by page 281. This completes the sharp support bound.
+At the first differing coefficient, of degree $j$, the leading difference cannot lie in the order of either generator. Indeed the initial space at uniform order $j$ is the span of the powers through $j$ by the basis on page 294 with $s=0$. Membership would contradict the chosen complement. The dimension is $sum_(j=k)^(n-2)(n-j-1)$. For $k=1$ even the leading configuration can vary modulo affine equivalence, since all single-coordinate contractions are fixed by page 294. This completes the sharp support bound.
 
 == Why the truncation statement needs a hypothesis
 For $n>=4$ let $u$ have distinct entries, $W="span"(bold(1),u,...,u^(n-2))$ and $v=u^(n-1)$, with powers taken coordinatewise. Consider
@@ -5204,7 +5438,7 @@ These are orders since $u^2 in W$. They differ already modulo $t^3$. The full ex
 #raw("foundation/signed_lattice.py") decodes signs from the table and the binary answers. #raw("check_signed.py") compares 2099 initial spaces with direct coefficient elimination. #raw("check_sparse_probes.py") checks 7224 projected contractions in ranks three through six at orders zero to two, and verifies the separate family $A_c$.
 
 #pagebreak()
-#tag[REVERSING THE DISK   /   284]
+#tag[REVERSING THE DISK   /   297]
 = A sign change detected by unsigned data
 Let $L^-$ be obtained by $t mapsto -t$. Every scalar restriction reading is unchanged. On signed valuations the operation multiplies the sign of a finite coordinate of value $a$ by $(-1)^a$. The unsigned table can tell us whether this changes the signed *set*.
 
@@ -5213,23 +5447,23 @@ $ delta(J i j)+delta(J)>delta(J i)+delta(J j), $
 $ delta(J i) equiv.not delta(J j) mod 2. $
 The least number of labels in a projection witnessing the difference is the minimum of $abs(J)+2$ over the successful tests.]
 
-Indeed on that pair the leading coefficient ratio on page 274 changes sign. Conversely, if the two sets differ on a projection, apply the signed comparison theorem to that projection. Some bit on a selected line must change. Its two finite orders have different parity. The colengths involved are precisely those of the original lattice on the named subsets. This proves both assertions.
+Indeed on that pair the leading coefficient ratio on page 287 changes sign. Conversely, if the two sets differ on a projection, apply the signed comparison theorem to that projection. Some bit on a selected line must change. Its two finite orders have different parity. The colengths involved are precisely those of the original lattice on the named subsets. This proves both assertions.
 
-Equivalently every selected generator on the full set must have constant parity on its support for invariance. Each sign vector of a minimal generator must return to itself up to reversal, by uniqueness on page 275.
+Equivalently every selected generator on the full set must have constant parity on its support for invariance. Each sign vector of a minimal generator must return to itself up to reversal, by uniqueness on page 288.
 
 == Other roots of unity
-For the initial *linear spaces* with zero constraints the same test works over $CC$ with congruence modulo $d$ for rotation by a primitive $d$th root of unity. A successful pair gives a changed line. If every test fails, the selected normalized lines agree. The lifted bases on page 276 recover the same initial spaces. The proof of that basis statement only uses linear algebra over the residue field.
+For the initial *linear spaces* with zero constraints the same test works over $CC$ with congruence modulo $d$ for rotation by a primitive $d$th root of unity. A successful pair gives a changed line. If every test fails, the selected normalized lines agree. The lifted bases on page 289 recover the same initial spaces. The proof of that basis statement only uses linear algebra over the residue field.
 
-The criterion need not recognize equality of the full integral orders. In the four-point example on page 282 take $t u+t^2 u^3$ and its reversal. All conditional orders on each support are constant. Yet after negating the second generator to align the first directions, the quadratic coefficients differ by $2u^3$, outside the span of $bold(1),u,u^2$. In the statistics chapter a prescribed even height mark removes this ambiguity for the real $D_n$ inverse.
+The criterion need not recognize equality of the full integral orders. In the four-point example on page 295 take $t u+t^2 u^3$ and its reversal. All conditional orders on each support are constant. Yet after negating the second generator to align the first directions, the quadratic coefficients differ by $2u^3$, outside the span of $bold(1),u,u^2$. In the statistics chapter a prescribed even height mark removes this ambiguity for the real $D_n$ inverse.
 
 #pagebreak()
-#tag[DUALITY OF THE PROBES   /   285]
+#tag[DUALITY OF THE PROBES   /   298]
 = Comparing two complementary tests
-Return to a full real order $A$ with invertible trace dual, with every sheet through the same real point. Identify its dual by the ordinary dot product on the split algebra. Write $A^"∨"=lambda A$, $lambda_i=t^(-c_i) L_i$ with $L_i$ a unit, as on page 157. In particular $c_i$ is the deletion cost on the full set.
+Return to a full real order $A$ with invertible trace dual, with every sheet through the same real point. Identify its dual by the ordinary dot product on the split algebra. Write $A^"∨"=lambda A$, $lambda_i=t^(-c_i) L_i$ with $L_i$ a unit, as on page 170. In particular $c_i$ is the deletion cost on the full set.
 
 Fix $i,j$ and split the other labels as $J$ and $K$. For $T=J,K$ put
 $ gamma_T=delta(T i j)+delta(T)-delta(T i)-delta(T j). $
-When positive, write $xi_T$ for the unit modulo $t^(gamma_T)$ in the normalized pair on page 279, taking $i$ first and $j$ second.
+When positive, write $xi_T$ for the unit modulo $t^(gamma_T)$ in the normalized pair on page 292, taking $i$ first and $j$ second.
 
 #band[*Complementary test identity.*
 $ gamma_J=gamma_K=gamma, quad
@@ -5246,38 +5480,38 @@ In $M_J$ lift a normalized pair with first entry one, and do the same in $M_K$. 
 On a gradient scheme the ratio on the left is the ratio of inverse Hessian determinants after removal of their orders. Thus two smaller projected tests can give a sign relation at the full conductor, and even several leading coefficients if the actual pair congruences are known.
 
 #pagebreak()
-#tag[REDUCING THE NUMBER OF LABELS   /   286]
+#tag[REDUCING THE NUMBER OF LABELS   /   299]
 = A graph on the sheets
 Give the full scalar table and allow the binary tests on at most $k$ labels. Join $i$ and $j$ if the other labels can be split into $J,K$ with $gamma_J>0$, $abs(J)+2<=k$ and $abs(K)+2<=k$. The graph is read from the scalar table alone.
 
 #band[If the graph is connected, the tests recover all relative signs of the trace dual. For $k>=ceil((n+2)/2)$, $n=abs(E)$, they then recover the whole signed valuation set.]
 
-Use a spanning tree and page 285 for the first assertion. For any pair of complementary tests, at least one now uses at most $k$ labels. The identity supplies the other sign whenever the difference is positive. This includes every bit on page 274.
+Use a spanning tree and page 298 for the first assertion. For any pair of complementary tests, at least one now uses at most $k$ labels. The identity supplies the other sign whenever the difference is positive. This includes every bit on page 287.
 
 == A uniform flag
-Suppose the hypotheses of page 281 hold with strictly increasing exponents. For $abs(J)=j$ each difference $gamma_J=d_(j+2)-d_(j+1)$ is positive. The graph is complete at the displayed bound. More generally for uniform projected lists, any strict step admitting both sizes gives the complete graph.
+Suppose the hypotheses of page 294 hold with strictly increasing exponents. For $abs(J)=j$ each difference $gamma_J=d_(j+2)-d_(j+1)$ is positive. The graph is complete at the displayed bound. More generally for uniform projected lists, any strict step admitting both sizes gives the complete graph.
 
 One can also see the complementary minor rule directly in a uniform flag of a self-dual order. Let $U_j$ be the real span of the first $j$ unscaled leading rows. The full conductors are all $c=d_n$, and the complement identity gives $d_i+d_(n+1-i)=c$. Pairing any of the first $j$ rows with any of the first $n-j$ gives total weight below $c$, using strict increase. The negative-order coefficient in the trace must vanish. Thus
 $ U_j^perp=op("diag")(L_i (0)) U_(n-j). $
 In this last argument it already suffices that the ordered leading rows are independent and the exponents strictly increasing with the stated symmetry. Uniformity of all the projected lists follows if the initial maximal minors through rank $floor(n/2)$ are nonzero. Indeed the complementary minors of a subspace and its orthogonal complement agree up to a common factor and the permutation signs. This cuts down the checks in the exceptional height inverse in the statistics chapter.
 
 #pagebreak()
-#tag[SMALL PROJECTIONS   /   287]
+#tag[SMALL PROJECTIONS   /   300]
 = How much of the scalar table suffices?
-Keep the assumptions of page 285, with $n>=3$. Put $r=floor((n-1)/2)$ and $k=n-r$. Thus $k$ is just over half the number of labels. The arguments about colengths and ideals also hold over the complex disk.
+Keep the assumptions of page 298, with $n>=3$. Put $r=floor((n-1)/2)$ and $k=n-r$. Thus $k$ is just over half the number of labels. The arguments about colengths and ideals also hold over the complex disk.
 
-#band[The projected colengths through size $k$ determine *all* the projected colengths. In particular the graph on page 286 can be used without any initial scalar readings on larger sets.]
+#band[The projected colengths through size $k$ determine *all* the projected colengths. In particular the graph on page 299 can be used without any initial scalar readings on larger sets.]
 
 Write $D=delta(E)$. For every $r$-set $T$ we know
 $ b_T=delta(E without T)-delta(T)=D-sum_(i in T)c_i. $
-The average of $b_T$ is $(1-2r/n)D$ since $sum c_i=2D$. This gives $D$. A single exchange in $T$ gives any desired difference $c_i-c_j$, so their sum determines all $c_i$. For each larger set now apply page 285 to its complement. For odd $n$, $k$ is one less than the graph bound for the signed problem.
+The average of $b_T$ is $(1-2r/n)D$ since $sum c_i=2D$. This gives $D$. A single exchange in $T$ gives any desired difference $c_i-c_j$, so their sum determines all $c_i$. For each larger set now apply page 298 to its complement. For odd $n$, $k$ is one less than the graph bound for the signed problem.
 
 == Seeing the graph in the special algebra
 Write $R=A slash t A$, $I_T=ker(R arrow.r A_T slash t A_T)$. These are ideals of codimension $abs(T)$. The sequences of projections stay exact after reduction since the projected orders are free. In particular $M_T slash t M_T=I_T$.
 
 #band[For $i,j$ outside $J$, one has $gamma_J>0$ exactly when $I_(J i)=I_(J j)$.]
 
-Indeed the two leading coordinate maps on page 274 are nonzero linear forms on $I_J$. Their kernels are $I_(J i)$ and $I_(J j)$, respectively. For instance, a row in $M_J$ with $i$-coordinate divisible by $t^(m_i (J)+1)$ can be made zero there by subtracting an element of $t M_J$. Proportionality is exactly the asserted equality.
+Indeed the two leading coordinate maps on page 287 are nonzero linear forms on $I_J$. Their kernels are $I_(J i)$ and $I_(J j)$, respectively. For instance, a row in $M_J$ with $i$-coordinate divisible by $t^(m_i (J)+1)$ can be made zero there by subtracting an element of $t M_J$. Proportionality is exactly the asserted equality.
 
 Also $I_(E without T)$ is the annihilator of $I_T$. Their product vanishes by lifting to disjoint supports. The dimensions then suffice, since pairing by $lambda$ on products in $A$ reduces to a perfect pairing on $R$. The statistics chapter uses the equality test at six critical points.
 
@@ -5288,7 +5522,7 @@ $ 0, quad 2 " repeated " h-1, quad (3 " if odd"), quad
 Both give orders. In the second, products of two weight-two rows have degree at most $2h-2$, and those of weights two and three at most $2h-1$ when $n$ is odd. Both have dual $lambda A$ with $lambda_i=t^(-d_n) slash product_(j!=i)(u_i-u_j)$. Indeed products below total weight $d_n$ have degree at most $n-2$ by symmetry of the lists. Interpolation kills their weighted sum, and determinants give equality. The first $h$ entries agree, so Vandermonde minors give equal tables through $h$. The next entries differ.
 
 #pagebreak()
-#part[XIX   /   Recognizing gradient orders][THE INVERSE PROBLEM   /   288]
+#part[XX   /   Recognizing gradient orders][THE INVERSE PROBLEM   /   301]
 = Can this order come from a gradient? <recognition>
 An integral action gives an order. For a flat family of critical points there must also be a single potential generating all the equations. Theorem Q tests this by a determinant on the space of marks. Here we give a scalar criterion with no mark supplied, on a specified class of orders. The critical points in Part XII motivate the class. The converse starts without any equations.
 
@@ -5296,7 +5530,7 @@ On the real or complex analytic disk let $A subset.eq O^n$ be a full order. Put
 $ n=r+2>=5, quad a in ZZ_(>0), quad b=r a/2 in ZZ, quad p=floor(r/2). $
 Assume every projected Smith list is the prefix of the corresponding length of the following sorted multiset
 $ 0,a,2a,dots,r a quad "with one additional" b. $
-These are hypotheses on the ordinary table by Theorem B. For orders with invertible trace dual they can be checked through $floor(n/2)+1$ labels by page 287. Set
+These are hypotheses on the ordinary table by Theorem B. For orders with invertible trace dual they can be checked through $floor(n/2)+1$ labels by page 300. Set
 $ P=ker(d\:A arrow.r Omega^1_(A slash O)), quad d_* = 2b+a. $
 Write $e$ for the second Smith exponent of $P$ in $O^n$, the least order of a pair difference among its rows. Indeed the unit row reduces two-column determinants to differences.
 
@@ -5304,13 +5538,13 @@ Write $e$ for the second Smith exponent of $P$ in $O^n$, the least order of a pa
 $ min_(i!=j) v(h_i-h_j)=d_* $
 generate the critical ideal by stationary lifting in minimal coordinates.]
 
-One full scalar reading of $P$ at a suitable positive scale suffices for the test, with an explicit gap on page 293. Its classical counterpart is a first difference in the kernel of relative differentiation. Pages 294–295 give a formula and a potential in integral coordinates. In contrast, the entire signed valuation set of $A$ can agree between positive and negative instances, even with all initial linear spaces retained.
+One full scalar reading of $P$ at a suitable positive scale suffices for the test, with an explicit gap on page 306. Its classical counterpart is a first difference in the kernel of relative differentiation. Pages 307–308 give a formula and a potential in integral coordinates. In contrast, the entire signed valuation set of $A$ can agree between positive and negative instances, even with all initial linear spaces retained.
 
 == Relation to the classical recognition problem
 For complex homogeneous maps compare #link("https://arxiv.org/pdf/1203.5549#page=6")[Isaev and Kruzhilin, Remark 2.1 and §3]. They extract the equations by linear algebra and solve for an invertible matrix making a form closed in their reconstruction procedure. The input here is an entire order over a disk. Even when the algebra at zero is already a Milnor algebra, compatibility in the parameter imposes further conditions.
 
 #pagebreak()
-#tag[THE FLAG OF LEADING SPACES   /   289]
+#tag[THE FLAG OF LEADING SPACES   /   302]
 = Two possibilities for the first extra row
 Let $U_j$ be the residue space of $t^(-j)(A inter t^j O^n)$ in the split coordinates. The dimension is the number of exponents through $j$ and $U_i U_j subset.eq U_(i+j)$. Write $V_l (u)$ for the values of polynomials of degree at most $l$ on a vector $u$ of residue constants. We use coordinatewise powers.
 
@@ -5329,7 +5563,7 @@ If $c$ were a position, $Q(c)=0$ and $v$ would agree with a polynomial of degree
 In the reciprocal case the rows $1,x,dots,x^r,y$ form an integral basis. Their leading vectors are independent by multiplying by $u$ and using Vandermonde. Their weights sum to the colength, which proves the basis assertion. Both this argument and the next one apply to actual analytic rows with arbitrary higher coefficients.
 
 #pagebreak()
-#tag[INTEGRAL COORDINATES   /   290]
+#tag[INTEGRAL COORDINATES   /   303]
 = Presentations on the disk
 For reciprocal leading directions expand $x y$ in the preceding basis as $L(x)+c y$, with $deg L<=r$. Every term in that expansion has order at least $a+b$, by independence of normalized leading rows. At exactly that order the product is the unit vector after scaling, so $v(c)>a$, and $L(c)$ has order $a+b$. Replace $x$ by $x-c$ and $y$ by
 $ y-(L(x)-L(c)) slash (x-c) $
@@ -5350,9 +5584,9 @@ $ t^((p+1)a-b)y-x^(p+1) $
 has order strictly above $(p+1)a$. Subtract its basis expansion to get an exact relation with this lowest weighted part, using weights $1,a,b,(p+1)a$ on $t,x,y,z$ and omitting $z$ in even rank.
 
 #pagebreak()
-#tag[THE LEADING HEIGHT   /   291]
+#tag[THE LEADING HEIGHT   /   304]
 = Which low weights can be stationary?
-Every class in $P$ lifts to a stationary function in the generators just constructed. Indeed, for any ideal of relations, vanishing of the relative differential says that the gradient of a lift is a combination of gradients of relations on the scheme. Subtract that combination of relations as on page 327. This existence argument needs no complete intersection assumption. Also $P$ has full rank since the relative differentials are torsion over the disk.
+Every class in $P$ lifts to a stationary function in the generators just constructed. Indeed, for any ideal of relations, vanishing of the relative differential says that the gradient of a lift is a combination of gradients of relations on the scheme. Subtract that combination of relations as on page 340. This existence argument needs no complete intersection assumption. Also $P$ has full rank since the relative differentials are torsion over the disk.
 
 Remove terms in $t$ alone. Let $f$ be the lowest weighted part of a nonzero stationary lift, with $t=1$ in that part, and denote its weight by $l$. Assume $l<=d_*$. Taking the lowest equations on the sheets gives
 $ nabla f(u_i,v_i)=0 $
@@ -5369,12 +5603,12 @@ up to a constant. Its values coincide.
 
 #band[Every stationary mark in the polynomial case has all its differences of order strictly greater than $d_*$.]
 
-Moreover, no stationary lift generates the ideal. All its derivatives have weight above $(p+1)a$. For even $r$ use $l>d_*$ and for odd $r$ observe that even the term at $d_*$ is independent of $z$. This contradicts the exact relation on page 290 if the derivatives generate.
+Moreover, no stationary lift generates the ideal. All its derivatives have weight above $(p+1)a$. For even $r$ use $l>d_*$ and for odd $r$ observe that even the term at $d_*$ is independent of $z$. This contradicts the exact relation on page 303 if the derivatives generate.
 
 #pagebreak()
-#tag[THE RECIPROCAL CASE   /   292]
+#tag[THE RECIPROCAL CASE   /   305]
 = A sharp threshold for generation
-Continue the test on page 291 with $v_i=1/u_i$. Multiplication by $X$ in the equation for $f_Y$ gives
+Continue the test on page 304 with $v_i=1/u_i$. Multiplication by $X$ in the equation for $f_Y$ gives
 $ 2(lambda X+mu)+X R(X)=0 $
 identically by degree. Hence $mu=0$, $R=-2lambda$. In $f_X$ multiply by $X^2$. A polynomial of degree at most $r+2=n$ vanishes on the $n$ distinct nodes. Thus
 $ lambda+X^2 Q'(X)=lambda H(X)|_(t=0). $
@@ -5382,7 +5616,7 @@ Here $lambda!=0$ since $f$ is nonconstant. The term $X Y^2$ forces $l=d_*$. In p
 
 The values of $f$ cannot all coincide. Otherwise $X(Q(X)-c)-lambda$ would have a double root at each $u_i$ for the common value $c$, by differentiation along $Y=1/X$. The polynomial has degree at most $n$ and nonzero constant. This proves that the least order of the differences is $d_*$ whenever this term occurs.
 
-#band[For the actual lift $F$, this leading term occurs precisely when its two derivatives generate $(G,L)$ on page 290.]
+#band[For the actual lift $F$, this leading term occurs precisely when its two derivatives generate $(G,L)$ on page 303.]
 
 Indeed at the origin the two equations have independent quadratic parts in the central variables, $x y$ and $y^2$. In the central function the coefficient of $x y^2$ is $lambda$, and smaller weights have vanished. Thus the quadratic parts of its derivatives are $lambda y^2$ and $2lambda x y$ plus a possible multiple of $y^2$ in the second. This proves generation by Nakayama and proves the converse since without that coefficient the first derivative has zero quadratic part. The central leading form is
 $ lambda (x y^2+H_n (0) x^(r+1) slash (r+1)). $
@@ -5391,10 +5625,10 @@ $ I_q subset.eq sum_i I_(q-d_*+w_i) partial_i F_u+I_(q+1) $
 by homogeneous reduction, with state weights $w_i$. Iterate until the last ideal lies in $(x,y)I_(d_*+1)$. Nakayama expresses $H$ by the derivatives with coefficients vanishing at zero. Their negative flow removes $H$, working locally in $u$ along $[0,1]$.
 
 == Independence of the presentation
-A minimal set of generators of the special maximal ideal lifts to analytic coordinates in any minimal presentation by the inverse function theorem. A redundant generator can be replaced by its difference from an expression in those coordinates. Its equation is then obtained by adding a square. Thus a gradient realization would give one in the presentations used here, by splitting and adding squares. The reciprocal presentation is minimal. This completes the proof on page 288. #h(1fr) □
+A minimal set of generators of the special maximal ideal lifts to analytic coordinates in any minimal presentation by the inverse function theorem. A redundant generator can be replaced by its difference from an expression in those coordinates. Its equation is then obtained by adding a square. Thus a gradient realization would give one in the presentations used here, by splitting and adding squares. The reciprocal presentation is minimal. This completes the proof on page 301. #h(1fr) □
 
 #pagebreak()
-#tag[ONE FULL READING   /   293]
+#tag[ONE FULL READING   /   306]
 = Measuring the first nonconstant exponent
 Let $M subset.eq O^n$ be any full order whose sheets meet, $n>=2$, with second Smith exponent $e>=1$. At the midpoint choose $q=exp(-2s)<1/(n-1)$. Denote the reading on the whole set by $Z$.
 
@@ -5402,24 +5636,24 @@ Let $M subset.eq O^n$ be any full order whose sheets meet, $n>=2$, with second S
 $ q^e <= Z^2/n-1 <= (n-1)q^e. $
 The intervals for the possible integers $e$ are disjoint.]
 
-The upper bound uses uniform probabilities on page 137, with every exponent except the first at least $e$. For the lower bound take any trial and put $m=min p_i$. The first summand in that formula is $1/m$. Take a pair $i,j$ of colength $e$. The second summand is at least $q^e m slash (p_i p_j)$, so the first two together are at least
+The upper bound uses uniform probabilities on page 150, with every exponent except the first at least $e$. For the lower bound take any trial and put $m=min p_i$. The first summand in that formula is $1/m$. Take a pair $i,j$ of colength $e$. The second summand is at least $q^e m slash (p_i p_j)$, so the first two together are at least
 $ 1/m + 4 q^e m slash (1-(n-2)m)^2. $
 This function is convex on $0<m<=1/n$, for instance by the power series of the second term. At the right endpoint its derivative is $n^2 ((n-1)q^e-1)<0$. Its minimum is therefore $n(1+q^e)$. Take the infimum over trials. #h(1fr) □
 
 == Recognizing a gradient order
-For $M=P$ from page 288, use $q=1/(2(n-1))$. The normalized excess $Z^2/n-1$ is at least $q^(d_*)$ in the gradient case and at most $q^(d_*)/2$ otherwise. This permits absolute error strictly below $q^(d_*)/4$ on that excess. The error tolerance can be exponentially small in the order of contact.
+For $M=P$ from page 301, use $q=1/(2(n-1))$. The normalized excess $Z^2/n-1$ is at least $q^(d_*)$ in the gradient case and at most $q^(d_*)/2$ otherwise. This permits absolute error strictly below $q^(d_*)/4$ on that excess. The error tolerance can be exponentially small in the order of contact.
 
 The ordinary table is an input to the recognition theorem. The additional reading is on a different order constructed from the action, without choosing a potential. In classical terms one may compute $P$ by relative differentiation, subtract the first coordinate of each basis row from all its entries and take the minimum valuation. This gives the same decision. A direct query about an arbitrary mark in $A$ would also have to test membership in $P$.
 
 == Checking the two tests
 #raw("foundation/recognition.py") takes a proposed monomial basis and verifies the leading minors and closure under multiplication. It eliminates derivative columns of the first jets to read $e$. To span the jets it uses all products of two basis monomials, with or without one further coordinate factor. Indeed the multiplication relations present the algebra and their products by basis elements suffice modulo the square of the ideal.
 
-#raw("check_recognition.py") compares 98 such calculations with the formulas on pages 295 and 298. It checks the gradient identity symbolically and tests the signed search on 672 examples through rank 25.
+#raw("check_recognition.py") compares 98 such calculations with the formulas on pages 308 and 311. It checks the gradient identity symbolically and tests the signed search on 672 examples through rank 25.
 
 #pagebreak()
-#tag[AN EXPLICIT POTENTIAL   /   294]
+#tag[AN EXPLICIT POTENTIAL   /   307]
 = A coefficient test for the reciprocal case
-Use page 290 and let $D_j$ denote the coefficients of $D(x)$.
+Use page 303 and let $D_j$ denote the coefficients of $D(x)$.
 
 #band[*Integral criterion.* The reciprocal order admits a potential exactly when
 $ B in (C,D_1), quad "equivalently" quad
@@ -5430,7 +5664,7 @@ To prove necessity write the two derivatives of a stationary lift as
 $ F_x=A L+M G, quad F_y=N L+T G. $
 Evaluate the mixed derivative identity at $x=y=0$ over the whole disk, writing $alpha=A(0,0)$ and $gamma=N(0,0)$ with the parameter suppressed. Since $D_0$ is divisible by $C$, we have
 $ alpha B equiv gamma D_1 mod C. $
-Generation requires $alpha$ a unit by the quadratic parts on page 292. This proves necessity including the term at rank five.
+Generation requires $alpha$ a unit by the quadratic parts on page 305. This proves necessity including the term at rank five.
 
 == A construction also allowing a nonunit
 Choose $alpha,gamma,phi in O$ with $alpha B+phi C=gamma D_1$. Write
@@ -5445,61 +5679,61 @@ $ F_y=gamma L+(2alpha+phi x)G. $
 At the origin the coefficient of $G$ in the first equation vanishes since $D_2$ and $B$ vanish. For the stated criterion take $alpha=1$. The matrix determinant at the origin is two, proving sufficiency. One can also insert the least possible power of $t$ for $alpha$ to study the first stationary exponent.
 
 #pagebreak()
-#tag[LOSS OF PRECISION   /   295]
+#tag[LOSS OF PRECISION   /   308]
 = The exact first stationary exponent
 Keep the reciprocal presentation. With $v(0)=infinity$, put
 $ m=min(a,b-a), quad
  h=max(0,min(a,b-a+v(H_3))-v(H_1)). $
-Thus $t^h$ is the smallest power that works as $alpha$ on page 294.
+Thus $t^h$ is the smallest power that works as $alpha$ on page 307.
 
 #band[For every analytic reciprocal family,
 $ e=2b+a+min(h,m). $
 In rank five the term $H_3$ can affect the threshold itself.]
 
-For a stationary lift of first weight $l<d_*+m$, the analysis on page 292 still applies. Indeed $l<3b$ and $l<2b+2a$. In the equation for $f_Y$ the polynomial $R$ may now have degree up to $p+2$ but $p+3<n$ in odd rank, and the old bound $p+1$ holds in even rank. The degree of $Q$ stays at most $r+1$. Thus the term $x y^2$ has coefficient of order $l-d_*$. Comparing the coefficient of $y^2$ at $x=0$ in $F_x=A L+M G$ identifies it with $alpha$ modulo $(B,C,D_0)$, all of order at least $b$. The congruence of page 294 shows $l-d_*>=h$. This proves the lower bound.
+For a stationary lift of first weight $l<d_*+m$, the analysis on page 305 still applies. Indeed $l<3b$ and $l<2b+2a$. In the equation for $f_Y$ the polynomial $R$ may now have degree up to $p+2$ but $p+3<n$ in odd rank, and the old bound $p+1$ holds in even rank. The degree of $Q$ stays at most $r+1$. Thus the term $x y^2$ has coefficient of order $l-d_*$. Comparing the coefficient of $y^2$ at $x=0$ in $F_x=A L+M G$ identifies it with $alpha$ modulo $(B,C,D_0)$, all of order at least $b$. The congruence of page 307 shows $l-d_*>=h$. This proves the lower bound.
 
-For the reverse bound let $g=min(h,m)$ and take $alpha=t^h$. If $h<=m$, choose any solution for the other two coefficients on page 294. If $h>m$ then $n=5$ and $v(B)+m<min(v(C),v(D_1))$. In this case instead take $gamma=1$, $phi=0$, $alpha=D_1 slash B$. This has order above $m$.
+For the reverse bound let $g=min(h,m)$ and take $alpha=t^h$. If $h<=m$, choose any solution for the other two coefficients on page 307. If $h>m$ then $n=5$ and $v(B)+m<min(v(C),v(D_1))$. In this case instead take $gamma=1$, $phi=0$, $alpha=D_1 slash B$. This has order above $m$.
 
-The three contributions to $F$ from $alpha,gamma,phi$ start at weights at least $d_*+v(alpha),3b, d_*+a$, respectively. At weight $d_*+g$ the gradient restricted to $X Y=1$ after setting $t=1$ is nonzero as a pair of rational functions. In the first case its first component contains $(1+c X) H(X)|_(t=0) slash X^2$ for some $c$, by page 294. In the second case use the second component with coefficient one. The leading values cannot all agree. Otherwise the restriction minus a constant, multiplied by $X^3$, has $n$ double roots and degree at most $n+3<2n$. If identically zero, the transverse derivative also vanishes identically, as verified on page 296.
+The three contributions to $F$ from $alpha,gamma,phi$ start at weights at least $d_*+v(alpha),3b, d_*+a$, respectively. At weight $d_*+g$ the gradient restricted to $X Y=1$ after setting $t=1$ is nonzero as a pair of rational functions. In the first case its first component contains $(1+c X) H(X)|_(t=0) slash X^2$ for some $c$, by page 307. In the second case use the second component with coefficient one. The leading values cannot all agree. Otherwise the restriction minus a constant, multiplied by $X^3$, has $n$ double roots and degree at most $n+3<2n$. If identically zero, the transverse derivative also vanishes identically, as verified on page 309.
 
 #pagebreak()
-#tag[WHAT THE SIGNS CAN DECIDE   /   296]
+#tag[WHAT THE SIGNS CAN DECIDE   /   309]
 = Compatibility with a gradient order
-To finish page 295, if the leading polynomial minus a constant vanishes on $X Y=1$, divide it by $X Y-1$. The quotient has weight at most $b+g<=a+b$, using highest weights with $t$ set to one. It vanishes at every node by stationarity. On the hyperbola its exponents in $X$ run from at least $-1$ to at most $p+1$ since $a<b$. Multiplication by $X$ gives degree at most $p+2<n$. So the quotient also vanishes identically on the hyperbola, contradicting the nonzero gradient there. #h(1fr) □
+To finish page 308, if the leading polynomial minus a constant vanishes on $X Y=1$, divide it by $X Y-1$. The quotient has weight at most $b+g<=a+b$, using highest weights with $t$ set to one. It vanishes at every node by stationarity. On the hyperbola its exponents in $X$ run from at least $-1$ to at most $p+1$ since $a<b$. Multiplication by $X$ gives degree at most $p+2<n$. So the quotient also vanishes identically on the hyperbola, contradicting the nonzero gradient there. #h(1fr) □
 
 == The signed classification over the real disk
-Assume the ordinary table on page 288. The signed triple observations recover the order of the $u_i$ up to reversal by page 279. Choose one of the two orders. Orient each maximal minor below by listing its columns in that order.
+Assume the ordinary table on page 301. The signed triple observations recover the order of the $u_i$ up to reversal by page 292. Choose one of the two orders. Orient each maximal minor below by listing its columns in that order.
 
 #band[With that order fixed, there are exactly $n$ signed valuation sets. One is realized by polynomial leading directions or a reciprocal pole outside the positions. The other $n-1$ correspond to an interior gap for the pole. Precisely the latter sets are compatible with a gradient realization.]
 
-In the bases on pages 289–290 order the rows by increasing weight, placing $x^p$ before $y$ in a tie. On the polynomial side each leading prefix is a Vandermonde matrix. In the reciprocal case the prefixes through size $p+1$ are the same. Every later leading prefix of size $j$ has determinant, up to a common sign for that size,
+In the bases on pages 302–303 order the rows by increasing weight, placing $x^p$ before $y$ in a tie. On the polynomial side each leading prefix is a Vandermonde matrix. In the reciprocal case the prefixes through size $p+1$ are the same. Every later leading prefix of size $j$ has determinant, up to a common sign for that size,
 $ product_(i in S) (1/u_i) product_(i<l " in " S) (u_l-u_i) $
-on a $j$-set $S$, by moving the reciprocal row and multiplying the columns by their nodes. Thus only the side of the pole can matter. Indeed all conditional differences are successive exponent gaps. At a strict step after $j$ rows, the binary answers on $j+1$ labels are ratios of the two $j$-minors with a common ordered prefix of $j-1$ columns, by expanding the cofactor relation after setting the prefix entries to zero in the leading space, as on page 279. The answers and the colengths give the whole signed set by page 273.
+on a $j$-set $S$, by moving the reciprocal row and multiplying the columns by their nodes. Thus only the side of the pole can matter. Indeed all conditional differences are successive exponent gaps. At a strict step after $j$ rows, the binary answers on $j+1$ labels are ratios of the two $j$-minors with a common ordered prefix of $j-1$ columns, by expanding the cofactor relation after setting the prefix entries to zero in the leading space, as on page 292. The answers and the colengths give the whole signed set by page 286.
 
 #pagebreak()
-#tag[SHARP SIGNED TESTS   /   297]
+#tag[SHARP SIGNED TESTS   /   310]
 = One binary answer after sorting
-For two labels $i,k$ choose any other $p+1$ labels $J$. The step after $p+2$ rows is strict. Compare $i,k$ in $J i k$ by page 279. Use as reference the answer for polynomial leading directions. It is positive precisely when an even number of elements of $J$ lie strictly between $i$ and $k$, by the Vandermonde formula.
+For two labels $i,k$ choose any other $p+1$ labels $J$. The step after $p+2$ rows is strict. Compare $i,k$ in $J i k$ by page 292. Use as reference the answer for polynomial leading directions. It is positive precisely when an even number of elements of $J$ lie strictly between $i$ and $k$, by the Vandermonde formula.
 
 #band[Disagreement with the reference means the pole lies strictly between $i,k$. Using the two extremes therefore decides compatibility with a gradient order in one bit. It takes exactly $ceil(log_2 n)$ bits in the worst case to recover the whole signed set after sorting.]
 
-An interval of gaps is tested by its endpoints. Number the internal gaps consecutively and place the outside case last. Successively test the first half of the remaining list, rounding down. The $n$ possibilities give the matching lower bound. A reciprocal gradient needs nodes on both sides of zero by page 292. Conversely put a pole in any specified internal gap by translating fixed distinct real positions so that the reciprocal sum is zero. This is possible by the endpoint limits on page 430. Use constant nodes and page 294. All claims on page 296 follow.
+An interval of gaps is tested by its endpoints. Number the internal gaps consecutively and place the outside case last. Successively test the first half of the remaining list, rounding down. The $n$ possibilities give the matching lower bound. A reciprocal gradient needs nodes on both sides of zero by page 305. Conversely put a pole in any specified internal gap by translating fixed distinct real positions so that the reciprocal sum is zero. This is possible by the endpoint limits on page 443. Use constant nodes and page 307. All claims on page 309 follow.
 
 == The number of labels is also sharp
-On fixed distinct constants $u_i$, take the polynomial rows of pages 289–290 with exactly the indicated powers of $t$ and of $u$, with no higher terms. They form an order. Indeed these are consecutive powers of $u$ with the weights on page 288. Products up to degree $n-1$ have at least the prescribed weight, and beyond that degree they have weight at least $2b$. The symmetric weights give invertible dual as on page 287. In even rank the special algebra is $k[x,y] slash (x^(p+1), y^2)$ after translating the nodes to have sum zero. This follows by reducing $u^(2p+2)$ by the polynomial of the nodes. In particular these are complete intersections, by lifting the two special relations and comparing ranks.
+On fixed distinct constants $u_i$, take the polynomial rows of pages 302–303 with exactly the indicated powers of $t$ and of $u$, with no higher terms. They form an order. Indeed these are consecutive powers of $u$ with the weights on page 301. Products up to degree $n-1$ have at least the prescribed weight, and beyond that degree they have weight at least $2b$. The symmetric weights give invertible dual as on page 300. In even rank the special algebra is $k[x,y] slash (x^(p+1), y^2)$ after translating the nodes to have sum zero. This follows by reducing $u^(2p+2)$ by the polynomial of the nodes. In particular these are complete intersections, by lifting the two special relations and comparing ranks.
 
 Compare with a reciprocal gradient on the same positions translated as above. Every projection through $p+2$ labels agrees *integrally*. The rows below weight $b$ are weighted polynomial evaluations unchanged in span by translation, and at weight $b$ every such projection is full. Even all ordinary scalar readings agree. The polynomial signed data exclude every gradient by the test on the extremes.
 
 #pagebreak()
-#tag[THE POLYNOMIAL CASE   /   298]
+#tag[THE POLYNOMIAL CASE   /   311]
 = The opposite endpoint of the range
-There is also an exact formula for the order with polynomial leading directions. Keep the notation of pages 288–291. In this case put $U=x slash t^a$, $V=y slash t^b$ and, in odd rank, $W=z slash t^((p+1)a)$. These are integral position vectors in the normalization.
+There is also an exact formula for the order with polynomial leading directions. Keep the notation of pages 301–304. In this case put $U=x slash t^a$, $V=y slash t^b$ and, in odd rank, $W=z slash t^((p+1)a)$. These are integral position vectors in the normalization.
 
-#band[In the polynomial case $e=d_*+m$ where $m=min(a,b-a)$. Thus in the entire class on page 288 we have
+#band[In the polynomial case $e=d_*+m$ where $m=min(a,b-a)$. Thus in the entire class on page 301 we have
 $ d_*<=e<=d_*+m. $
 Every integer in this interval occurs.]
 
-We prove the lower bound by removing the initial terms of a stationary polynomial or series without changing its values, apart from constants. Suppose its first weight $l$ is less than $d_*+m$. This is at most $3b$, so only quadratic terms in $Y,Z$ are possible. In even rank the proof on page 291 is unchanged. Indeed $l<(2p+2)a$ leaves the same bounds on $R,Q$ and the coefficient of $Y^2$. There is no such nonconstant term.
+We prove the lower bound by removing the initial terms of a stationary polynomial or series without changing its values, apart from constants. Suppose its first weight $l$ is less than $d_*+m$. This is at most $3b$, so only quadratic terms in $Y,Z$ are possible. In even rank the proof on page 304 is unchanged. Indeed $l<(2p+2)a$ leaves the same bounds on $R,Q$ and the coefficient of $Y^2$. There is no such nonconstant term.
 
 == The additional coordinate in odd rank
 Now $l<(2p+3)a$. In the scaled polynomial $f$, write $A(X),B(X),C(X)$ for the coefficients of $Y^2,Y Z,Z^2$. They have degrees at most one, one and zero respectively. The linear coefficients of $Y,Z$ have degrees at most $p+2,p+1$, and the pure polynomial degree is at most $2p+2$.
@@ -5511,9 +5745,9 @@ $ A(X)(Y-X^(p+1))^2+B(Y-X^(p+1))(Z-X^(p+2)). $
 The pure polynomial degree bound forces the coefficient of $X$ in $A$ to be $-B$. Hence the only terms to remove are a square and a product of two relations.
 
 #pagebreak()
-#tag[LIFTING THE TWO RELATIONS   /   299]
+#tag[LIFTING THE TWO RELATIONS   /   312]
 = Exact stationarity in the extra coordinates
-Denote the polynomial relation at the end of page 290 by $G$. For odd rank, expand $x y$ in the same basis to get a second exact relation $K$ of initial part $x y-t^(a/2)z$. This follows since the scaled product has leading vector $u^(p+2)$. The two terms at the end of page 298 lift to multiples of $G^2,G K$. Their weights are $d_*$ and $d_*+a/2$. When present in $f$ they fit the weight $l$, as seen from $X^(2p+2)$ and $X^(p+2)Y$, respectively. Multiply by the corresponding powers of $t$ and subtract. Products of relations have zero value and zero derivative on the sheets. This increases $l$ and proves the lower bound in finitely many steps.
+Denote the polynomial relation at the end of page 303 by $G$. For odd rank, expand $x y$ in the same basis to get a second exact relation $K$ of initial part $x y-t^(a/2)z$. This follows since the scaled product has leading vector $u^(p+2)$. The two terms at the end of page 311 lift to multiples of $G^2,G K$. Their weights are $d_*$ and $d_*+a/2$. When present in $f$ they fit the weight $l$, as seen from $X^(2p+2)$ and $X^(p+2)Y$, respectively. Multiply by the corresponding powers of $t$ and subtract. Products of relations have zero value and zero derivative on the sheets. This increases $l$ and proves the lower bound in finitely many steps.
 
 == Attainment for $n>=6$
 Write $d=d_*+a=n a$. In even rank first take $F^0$ with $F^0_y=x G$, integrating in $y$ with zero constant. This has weight at least $d$, with leading part at $t=1$
@@ -5521,7 +5755,7 @@ $ X Y^2/2-X^(p+2) Y. $
 
 In odd rank $K=(x-c)y-N(x)z-R(x)$ with $v(c)>a$ and $N(0)$ of order $a/2$ with leading coefficient one. Replace $y$ by
 $ y-(N(x)-N(c))z slash (x-c). $
-The change preserves all leading terms. Now $K_z=-N(c)$ is constant in the states. Also $G_y$ is a series in $t$ alone of order $a/2$ with leading coefficient one, by the basis expansion on page 290.
+The change preserves all leading terms. Now $K_z=-N(c)$ is constant in the states. Also $G_y$ is a series in $t$ alone of order $a/2$ with leading coefficient one, by the basis expansion on page 303.
 
 #band[Take $F^0$ by integrating the compatible equations
 $ F^0_y=x K, quad F^0_z=x (K_z slash G_y) G. $]
@@ -5531,11 +5765,11 @@ $ X^2 Y^2/2-X Y Z+X^(p+2) Z. $
 These constructions use exact relations, so all derivatives except possibly the first already vanish on the actual analytic sheets.
 
 #pagebreak()
-#tag[THE LAST INTERPOLATION   /   300]
+#tag[THE LAST INTERPOLATION   /   313]
 = Correcting the first derivative
 For $n>=6$, $F^0_x$ has values of order at least $d-a=(n-1)a$. Interpolate their negatives in $x$ alone at the $n$ positions. This polynomial of degree at most $n-1$ has weight at least $(n-1)a$. Indeed divide the values by $t^((n-1)a)$ and use the unit Vandermonde determinant on $U$. Undoing the scaling is integral. Add its primitive in $x$ to $F^0$.
 
-On the leading graph the restriction at weight $d$ has degree $n+1$ with leading coefficient $-1/2$ in even rank or $1/2$ in odd rank by page 299. The correction has degree at most $n$. The derivative vanishes at all nodes, so the values cannot coincide by the double root count. This proves attainment.
+On the leading graph the restriction at weight $d$ has degree $n+1$ with leading coefficient $-1/2$ in even rank or $1/2$ in odd rank by page 312. The correction has degree at most $n$. The derivative vanishes at all nodes, so the values cannot coincide by the double root count. This proves attainment.
 
 == The earlier threshold at five
 Write $a=2c$ and use weights $2,3,4$ on $X,Y,Z$ in units of $c$. Translate the leading nodes to sum zero, keeping the graph $Y=X^2,Z=X^3$ by triangular adjustments of $y,z$ with lower powers and powers of $t$. Start with
@@ -5550,7 +5784,7 @@ Indeed substitute $x slash t^(2c), y slash t^(3c), z slash t^(4c)$ and multiply 
 Consider the three derivative columns in blocks of five evaluations each. On the leading nodes the following monomials of weight at most nine give rank fourteen. We list them on the next page together with the final column needed for the correction.
 
 #pagebreak()
-#tag[A LIFT AT FIVE   /   301]
+#tag[A LIFT AT FIVE   /   314]
 = One missing derivative direction
 Use the following fourteen polynomials at the five leading points. In the first two blocks of derivatives they give all directions, with zero third block, by the first two rows of this list.
 $ X,X^2,X^3,X^4,X Y^2-2 X^3 Y, $
@@ -5558,21 +5792,21 @@ $ Y,X Y,X^2 Y,X^3 Y,Y^3, $
 $ Z,X Z,X^2 Z,Z^2. $
 Indeed the fifth polynomial has first derivative $-5X^4$ and second derivative zero on the graph. The last four give third derivatives spanning powers through degree three. Adjoin $Y^2 Z$, of weight ten, to obtain $X^4$ there. This gives a unit determinant for the fifteen derivative vectors at $U,V,W$.
 
-Solve with these columns to cancel the derivatives of $f$ on page 300. All corrections vanish at zero. The last coefficient is divisible by $t^c$. To see this, reduce modulo $t^c$ and consider just the third block. The derivative $f_Z= X Y-Z$ belongs there to the span of $1,U,V,W$ since $U V$ lies in that span modulo $t^c$ by the order basis $1,x,y,z,x z$. The same is true of $U^2$. More precisely the $x z$ term has weight $6c$, and these products have weights $5c$ and $4c$. Independence of the normalized basis excludes any lower coefficients. Thus $1,U,U^2,W$ span these same four directions modulo $t^c$, by reduction at zero. The last coefficient vanishes modulo $t^c$ as asserted. #h(1fr) □
+Solve with these columns to cancel the derivatives of $f$ on page 313. All corrections vanish at zero. The last coefficient is divisible by $t^c$. To see this, reduce modulo $t^c$ and consider just the third block. The derivative $f_Z= X Y-Z$ belongs there to the span of $1,U,V,W$ since $U V$ lies in that span modulo $t^c$ by the order basis $1,x,y,z,x z$. The same is true of $U^2$. More precisely the $x z$ term has weight $6c$, and these products have weights $5c$ and $4c$. Independence of the normalized basis excludes any lower coefficients. Thus $1,U,U^2,W$ span these same four directions modulo $t^c$, by reduction at zero. The last coefficient vanishes modulo $t^c$ as asserted. #h(1fr) □
 
 == All intermediate exponents
-In every rank take reciprocal constants $v_i=1/u_i$ distinct, nonzero and summing to zero. At rank five require $H_3!=0$, for instance take $1,2,3,4,-10$ for the $v_i$. Vary one $v_i$ by $t^l$ for $l>=1$. Then $e=d_*+max(0,m-l)$ by page 295. A sufficiently small nonzero constant variation gives the upper endpoint.
+In every rank take reciprocal constants $v_i=1/u_i$ distinct, nonzero and summing to zero. At rank five require $H_3!=0$, for instance take $1,2,3,4,-10$ for the $v_i$. Vary one $v_i$ by $t^l$ for $l>=1$. Then $e=d_*+max(0,m-l)$ by page 308. A sufficiently small nonzero constant variation gives the upper endpoint.
 
-All perturbations with $l>=1$ preserve every signed projection and even all initial linear spaces. Indeed a conditional sign or ratio is needed only at a strict step, where the two leading minors on page 296 compute the actual residue ratio. Apply page 277. Thus if $m>=2$ those data can miss the existence of a potential even for complete intersections with the same special algebra.
+All perturbations with $l>=1$ preserve every signed projection and even all initial linear spaces. Indeed a conditional sign or ratio is needed only at a strict step, where the two leading minors on page 309 compute the actual residue ratio. Apply page 290. Thus if $m>=2$ those data can miss the existence of a potential even for complete intersections with the same special algebra.
 
 #pagebreak()
-#part[XX   /   From small projections back to the action][THE MARKED INVERSE   /   302]
+#part[XXI   /   From small projections back to the action][THE MARKED INVERSE   /   315]
 = An inverse in every dimension <ordinary>
 Consider an analytic potential on a disk. Remove the nonsingular quadratic directions, retaining their ranks. In $k>=2$ residual variables assume the first homogeneous part at the central point has degree $d>=3$ and its gradient has no nonzero complex zero. The central germ may have higher terms. Put
 $ n=(d-1)^k, quad L=k(d-2). $
 On the chosen side let all $n$ critical sheets be real and simple. Use common splitting units with parameter $t$. Assume all ordinary pair colengths equal one integer $s>0$.
 
-Give the ordinary scalar readings on labelled projections through a size cutoff. At a positive conditional difference retain also the actual successful real coefficient of page 279, with either sign. For heights subtract the first label's height throughout. Use the marked values over the same splitting as the order.
+Give the ordinary scalar readings on labelled projections through a size cutoff. At a positive conditional difference retain also the actual successful real coefficient of page 292, with either sign. For heights subtract the first label's height throughout. Use the marked values over the same splitting as the order.
 
 #band[*Reconstruction theorem.* The sharp label cutoff is $k+2$. With this cutoff the following assertions hold.
 + The height coefficients through order $d s$ determine every Morse index and the central homogeneous part up to linear equivalence.
@@ -5580,13 +5814,13 @@ Give the ordinary scalar readings on labelled projections through a size cutoff.
 $ T=(L+d-1)s. $
 + The complete height germs recover the analytic right class over the original base, up to a parameter-dependent additive term.]
 
-In the band the observations on the indicated projections are always supplied. The sharpness for the indices persists even with the full labelled height germs, all integral projections through $k+1$ and the entire scalar tables at every separate stationary order. Page 308 gives a separate sharpness result for height precision in recovering the order.
+In the band the observations on the indicated projections are always supplied. The sharpness for the indices persists even with the full labelled height germs, all integral projections through $k+1$ and the entire scalar tables at every separate stationary order. Page 321 gives a separate sharpness result for height precision in recovering the order.
 
 == The geometric meaning of the data
-The first observations give the affine configuration at the common separation scale. One linear system gives a polynomial with these positions as its simple critical points and the assigned leading heights. Higher coefficients are then determined successively modulo coordinate changes. The proof uses the stationary order on page 327 to describe exactly which choices of higher heights give the same integral action.
+The first observations give the affine configuration at the common separation scale. One linear system gives a polynomial with these positions as its simple critical points and the assigned leading heights. Higher coefficients are then determined successively modulo coordinate changes. The proof uses the stationary order on page 340 to describe exactly which choices of higher heights give the same integral action.
 
 #pagebreak()
-#tag[WHY ONE SCALE SUFFICES   /   303]
+#tag[WHY ONE SCALE SUFFICES   /   316]
 = A homogeneous tangent cone
 Translate the critical branch at the first label to zero on the splitting disk and subtract its value. Let $f$ be the central homogeneous part of degree $d$. Its partial derivatives form a homogeneous regular sequence. Their quotient has Hilbert series
 $ (1+z+dots+z^(d-2))^k, $
@@ -5602,15 +5836,15 @@ The minimum is finite since the branch is simple away from zero. Scale the varia
 Suppose zero were its only critical point over $CC$. Its local length would be $n$ by reduction with the highest parts of the derivatives. Thus $H(z,w)=w^d P(z slash w)$ is a family of isolated singularities of constant Milnor number at zero. By the #link("https://arxiv.org/pdf/1202.5177#page=2")[Lê–Saito–Teissier criterion, as stated by Plénat and Trotman] the ratio $abs(H_w) slash norm(nabla_z H)$ tends to zero. Along $z=w u$ it is constant for any noncritical $u$, forcing $d P(u)=u dot nabla P(u)$. This contradicts the lower term. All the critical positions of $P$ are accounted for by the sheets by conservation of local length. This proves the assertion.
 
 #pagebreak()
-#tag[THE FIRST OBSERVATIONS   /   304]
+#tag[THE FIRST OBSERVATIONS   /   317]
 = An affine configuration from the probes
-Write $u_i$ for the distinct limiting critical points on page 303. They span the affine space. Indeed the gradient ideal of $P$ is radical, and contains no nonzero polynomial of degree below $d-1$. Here and below reduction by the highest parts has the following degree property. A polynomial of degree at most $h$ vanishing at the points is in the gradient ideal with multipliers of degree at most $h-d+1$. Cancel any excess highest degrees in a presentation by lifting homogeneous Koszul relations. This terminates by decreasing degree.
+Write $u_i$ for the distinct limiting critical points on page 316. They span the affine space. Indeed the gradient ideal of $P$ is radical, and contains no nonzero polynomial of degree below $d-1$. Here and below reduction by the highest parts has the following degree property. A polynomial of degree at most $h$ vanishing at the points is in the gradient ideal with multipliers of degree at most $h-d+1$. Cancel any excess highest degrees in a presentation by lifting homogeneous Koszul relations. This terminates by decreasing degree.
 
 A subset of $j$ labels has colength at least $(j-1)s$, with equality exactly when it is affinely independent. Subtract one column in each minor. Equality can use just the unit and linear functions, and is attained by them precisely with this independence.
 
 #band[Choose one affine basis, using the colengths. At most $k(n-k-1)$ numerical coefficients on $k+2$ labels recover the configuration up to a common affine change.]
 
-Take the basis to zero and the $k$ coordinate vectors. For another label replace one of the latter by this label. Its corresponding coordinate is zero if the new set is dependent. Otherwise it is the ratio of the new oriented simplex determinant to the old. These leading determinants come from the unit and all linear rows. On their union any full minor must use at least one row of weight at least $2s$ after the linear rows. Thus the conditional difference is at least $s$. In scaled coordinates take the affine form vanishing on the $k$ shared moving vertices, one at the old vertex. Its coefficients are integral by independence. Multiply it by $t^s$ to lift it. Its two remaining values after division by $t^s$ give the pair on page 279, with residue ratio as claimed.
+Take the basis to zero and the $k$ coordinate vectors. For another label replace one of the latter by this label. Its corresponding coordinate is zero if the new set is dependent. Otherwise it is the ratio of the new oriented simplex determinant to the old. These leading determinants come from the unit and all linear rows. On their union any full minor must use at least one row of weight at least $2s$ after the linear rows. Thus the conditional difference is at least $s$. In scaled coordinates take the affine form vanishing on the $k$ shared moving vertices, one at the old vertex. Its coefficients are integral by independence. Multiply it by $t^s$ to lift it. Its two remaining values after division by $t^s$ give the pair on page 292, with residue ratio as claimed.
 
 == First heights
 The values of $P$ at these positions are the coefficients of the centered heights at order $d s$. They are not all equal. If they were, the difference from this constant would be an affine field applied to $P$, by the degree property. Differentiating at the simple critical points forces the field to vanish there. It must be zero since they span. Hence the first separation order of the heights is exactly $d s$.
@@ -5618,41 +5852,41 @@ The values of $P$ at these positions are the coefficients of the centered height
 In particular if only this class of germs is specified, the ratio of the first height order to the pair order gives $d$ and the rank gives $k$. In a fixed number of state variables the split quadratic ranks already give $k$.
 
 #pagebreak()
-#tag[INTERPOLATING A POTENTIAL   /   305]
+#tag[INTERPOLATING A POTENTIAL   /   318]
 = The leading polynomial and its Hessians
-Seek a polynomial $P$ of degree at most $d$ with all the assigned values and zero first derivatives at the recovered positions. The linear system is consistent by page 303. A difference of solutions vanishes at all the positions, so it is $V dot nabla P$ with $V$ affine. At each position its gradient is the invertible Hessian times the value of $V$. Thus $V$ is zero as on page 304.
+Seek a polynomial $P$ of degree at most $d$ with all the assigned values and zero first derivatives at the recovered positions. The linear system is consistent by page 316. A difference of solutions vanishes at all the positions, so it is $V dot nabla P$ with $V$ affine. At each position its gradient is the invertible Hessian times the value of $V$. Thus $V$ is zero as on page 317.
 
 #band[The unique solution determines the central form by its homogeneous part of degree $d$. The negative ranks of its Hessians, plus the negative rank removed by splitting, give the actual indices.]
 
-The state scaling has a positive factor on the chosen parameter side. The scaled Hessians are nonsingular at zero and their inertia is constant there. This proves the first assertion of page 302. It uses only the real coefficients and an elementary interpolation problem once the configuration has been measured.
+The state scaling has a positive factor on the chosen parameter side. The scaled Hessians are nonsingular at zero and their inertia is constant there. This proves the first assertion of page 315. It uses only the real coefficients and an elementary interpolation problem once the configuration has been measured.
 
 == The full lattice in the same coordinates
 Take a homogeneous basis modulo the partials of the central form, with degrees $e_1<=dots<=e_n$. On the original disk it gives evaluation rows
 $ t^(s e_j) V_j (t) $
 in coordinates with the first point translated to zero. The matrix $V(0)$ is invertible by reduction at the distinct positions. Its columns are labelled as in the original problem. In particular
 $ c=L s $
-is the largest Smith order and $t^c O^n$ is contained in the order. Each individual conductor also equals $c$, by the inverse Hessian determinant on page 157.
+is the largest Smith order and $t^c O^n$ is contained in the order. Each individual conductor also equals $c$, by the inverse Hessian determinant on page 170.
 
 The top degree occurs once. The other leading rows have a normal vector with all coordinates nonzero. Indeed take the leading terms of the inverse Hessian determinants after multiplication by $t^c$. They pair to zero with every row of smaller weight by integrality of the trace pairing. Thus every proper projection contains $t^((L-1)s)$ times its entire normalization, using those $n-1$ rows. This gain of one homogeneous degree will matter for sharpness.
 
 #pagebreak()
-#tag[THE HIGHER COEFFICIENTS   /   306]
+#tag[THE HIGHER COEFFICIENTS   /   319]
 = A finite reconstruction of the order
 Work on the splitting disk. In the scaled variables the potential, after centering its heights, has the form
 $ P(z)+sum_(q>=1) t^q P_q (z), quad deg P_q<=d+floor(q slash s). $
-The bound follows from undoing the scaling. An affine change in the scaled variables lifts integrally, with the translation multiplied by $t^s$. Fix the affine coordinates on page 304 once.
+The bound follows from undoing the scaling. An affine change in the scaled variables lifts integrally, with the translation multiplied by $t^s$. Fix the affine coordinates on page 317 once.
 
 #band[At step $q$ compute the critical heights of the polynomial already constructed through degree $q-1$ in $t$. On the $n$ positions $u_i$ interpolate the missing height coefficients of order $q$ in scaled units by a polynomial $P_q$ of the displayed degree. *Any* solution works.]
 
 To prove this, suppose the true potential has been matched through the previous step by an analytic state change. Since the scaled critical points are simple they lift by the implicit function theorem. Changing the next coefficient by $R$ changes the corresponding height coefficients exactly by $R(u_i)$, since the first derivatives vanish. This gives consistency. A discrepancy vanishing on the positions is
 $ V(z) dot nabla P(z), quad deg V<=1+floor(q slash s) $
-by page 304. Correct it by a state change $z mapsto z plus.minus t^q V(z)$. In the unscaled variables each correction term of degree $m$ has a factor $t^(q+s-s m)$ of nonnegative order. The state derivative at the total origin is the identity. Thus the correction is analytic, and future steps still satisfy the degree condition.
+by page 317. Correct it by a state change $z mapsto z plus.minus t^q V(z)$. In the unscaled variables each correction term of degree $m$ has a factor $t^(q+s-s m)$ of nonnegative order. The state derivative at the total origin is the identity. Thus the correction is analytic, and future steps still satisfy the degree condition.
 
 == The stopping rule
 Run this for $q<(L-1)s$, omitting zero. The normalized positions now agree with the true positions in the new coordinates modulo $t^((L-1)s)$. Undoing the scale gives agreement modulo $t^c$ with $c=L s$. The candidate polynomial in the original variables has the same central form of degree $d$ and the same leading positions, so its order too contains $t^c O^n$. Evaluating the coordinates themselves in the two orders proves equality. No infinite composition of coordinate changes is used. The highest height coefficient requested has original order $d s+(L-1)s-1=T-1$.
 
 #pagebreak()
-#tag[THE FIBERS OF RECONSTRUCTION   /   307]
+#tag[THE FIBERS OF RECONSTRUCTION   /   320]
 = Exactly which height changes are invisible?
 Keep the leading configuration in one affine frame and the heights through order $d s$. Write $A$ for the order at one given height vector $h$, and
 $ P_A=ker(d\:A arrow.r Omega^1_(A slash O)). $
@@ -5662,34 +5896,34 @@ The following comparison is on the splitting disk. Constants may be restored in 
 $ h'-h in P_A. $
 Every such stationary change agreeing through order $d s$ occurs.]
 
-Necessity is immediate by page 327. For sufficiency lift the stationary difference to an analytic function on the original state space with gradient zero on the same sheets, using Theorem O. In its expansion with weights one on $t$ and $s$ on the states there can be no nonzero term of weight at most $d s$. Indeed set $t=1$ in the first nonzero part of such a weight. Its values and all state derivatives vanish on the $u_i$, contradicting uniqueness on page 305. Use the centered state coordinates of the reconstruction for this argument.
+Necessity is immediate by page 340. For sufficiency lift the stationary difference to an analytic function on the original state space with gradient zero on the same sheets, using Theorem O. In its expansion with weights one on $t$ and $s$ on the states there can be no nonzero term of weight at most $d s$. Indeed set $t=1$ in the first nonzero part of such a weight. Its values and all state derivatives vanish on the $u_i$, contradicting uniqueness on page 318. Use the centered state coordinates of the reconstruction for this argument.
 
-Add this lift to the original potential. The central homogeneous part is unchanged, the marked positions are all stationary, and the central length is still $n$. Hence these points account for the whole gradient order. This realizes $h'$. Any other family with the same leading data and these heights has exactly this order by page 306. This proves both assertions.
+Add this lift to the original potential. The central homogeneous part is unchanged, the marked positions are all stationary, and the central length is still $n$. Hence these points account for the whole gradient order. This realizes $h'$. Any other family with the same leading data and these heights has exactly this order by page 319. This proves both assertions.
 
 == Why the full height germs give analytic equivalence
 In comparing families over a common base we now have equality of labelled lattices on the splitting disk. The deck action on the labels is already visible. Subtract the centroid of the positions in the original variables, which is analytic on the base by the trace. If the base parameter is $t^e$, a rotation by an $e$th root $zeta$ multiplies all the centered leading positions by $zeta^s$. These positions are distinct, so the permutation is determined in any affine frame. Conjugation fixes the labels since all the series are real on the chosen side. Theorem L now gives the required analytic equivalence on the original disk.
 
 #pagebreak()
-#tag[SHARPNESS OF THE HEIGHT PRECISION   /   308]
+#tag[SHARPNESS OF THE HEIGHT PRECISION   /   321]
 = One last coefficient can be necessary
-At the scaled polynomial $P$ of page 305 put $J=det D^2 P$. On the unscaled order the first stationary conductor $d_i (1)$ satisfies
+At the scaled polynomial $P$ of page 318 put $J=det D^2 P$. On the unscaled order the first stationary conductor $d_i (1)$ satisfies
 $ (L+d-2)s<=d_i (1)<=T. $
-Indeed the Hessian is $t^((d-2)s)$ times an invertible matrix, and differentiating its determinant in state variables costs at most another $s$ in the logarithmic derivative of page 330. Equality at the top holds exactly where $nabla J(u_i)!=0$.
+Indeed the Hessian is $t^((d-2)s)$ times an invertible matrix, and differentiating its determinant in state variables costs at most another $s$ in the logarithmic derivative of page 343. Equality at the top holds exactly where $nabla J(u_i)!=0$.
 
 Such a position always exists. If all these derivatives vanished, the polynomial
 $ J-(z dot nabla J) slash L $
-of degree below $L$ would give the same values as $J$. But the first $n-1$ rows on page 305 are orthogonal to $(1 slash J(u_i))_i$, whereas the values of $J$ give a pairing of $n$.
+of degree below $L$ would give the same values as $J$. But the first $n-1$ rows on page 318 are orthogonal to $(1 slash J(u_i))_i$, whereas the values of $J$ give a pairing of $n$.
 
-#band[If $T-1>d s$, the precision on page 306 is sharp at *every* leading configuration. Even every proper integral projection and every numerical coefficient test on the full set can be kept the same.]
+#band[If $T-1>d s$, the precision on page 319 is sharp at *every* leading configuration. Even every proper integral projection and every numerical coefficient test on the full set can be kept the same.]
 
-Work on the splitting disk as base. At a label with top conductor change its height by $t^(T-1)$, leaving all other heights fixed. To see existence, on the scaled disk vary $P$ or the actual scaled potential by coefficients of a basis of degrees at most $L$ from page 305. The value derivative is invertible. Thus the prescribed change is obtained with coefficients divisible by $t^q$, $q=(L-1)s-1$. Undoing the scaling is integral since $d s+q-L s=(d-1)s-1>0$.
+Work on the splitting disk as base. At a label with top conductor change its height by $t^(T-1)$, leaving all other heights fixed. To see existence, on the scaled disk vary $P$ or the actual scaled potential by coefficients of a basis of degrees at most $L$ from page 318. The value derivative is invertible. Thus the prescribed change is obtained with coefficients divisible by $t^q$, $q=(L-1)s-1$. Undoing the scaling is integral since $d s+q-L s=(d-1)s-1>0$.
 
-By page 307 the action changes. Yet each original position changes only at order $s+q=c-1$ or higher. Every proper projection agrees by the last paragraph on page 305. On the full set the colength is unchanged and each probe compares two proper minors, or equivalently uses the leading trace-dual ratios on page 285, unchanged because the leading Hessians agree. This proves sharpness. When $T-1=d s$ there is no additional precision beyond the initial height data.
+By page 320 the action changes. Yet each original position changes only at order $s+q=c-1$ or higher. Every proper projection agrees by the last paragraph on page 318. On the full set the colength is unchanged and each probe compares two proper minors, or equivalently uses the leading trace-dual ratios on page 298, unchanged because the leading Hessians agree. This proves sharpness. When $T-1=d s$ there is no additional precision beyond the initial height data.
 
 #pagebreak()
-#tag[THE LABEL LOWER BOUND   /   309]
+#tag[THE LABEL LOWER BOUND   /   322]
 = A real pair with the same first height
-We prepare a configuration with two different Morse indices at equal height. We need the further condition that *every* $k+1$ positions be affinely independent. For $k=d-1=2$ we will instead give a separate cubic argument on page 313.
+We prepare a configuration with two different Morse indices at equal height. We need the further condition that *every* $k+1$ positions be affinely independent. For $k=d-1=2$ we will instead give a separate cubic argument on page 326.
 
 #band[For $k>=2,d>=3$ outside that exception there is a polynomial of degree $d$ with smooth projective top part, all $n$ critical points real and simple, two marked points of equal value and different indices, and the stated affine independence.]
 
@@ -5705,7 +5939,7 @@ By an affine change and subtraction of a constant, fix the two points at $P=0$ a
 The example gives a nonempty real open subset where every point is real and the two specified indices persist. We will show that the monodromy on the remaining points is symmetric. This lets us impose the affine independence simultaneously for every labelling.
 
 #pagebreak()
-#tag[MONODROMY WITH TWO MARKS   /   310]
+#tag[MONODROMY WITH TWO MARKS   /   323]
 = Two further critical points
 Call two different remaining points $R,S$. We first prove double transitivity. Generically neither point lies on the marked line. On that line with coordinate $x$, the polynomial $x^2 (x-1)^2$ and the transverse terms $x(x-1)y_j$ give independent gradient conditions at a further point, except at the midpoint where we lose one. Since $k>=2$, counting also the one position parameter excludes this incidence generically. For cubics, three critical points on a line would force a critical line.
 
@@ -5721,31 +5955,31 @@ For $h!=1$ the last two give both $y$ derivatives. The first two give both $x$ d
 Hence for $d>=4$ the full rank always holds. For cubics the loss of at most one occurs on a locus of codimension at least one more, and $k>=3$. Thus when $k>=3$ no coplanar incidence is dominant. For $k=2$ the plane calculation itself gives the vector bundle. In either case the ordered pair cover has only one dominant component. Every component is dominant by finite étaleness, proving the assertion.
 
 #pagebreak()
-#tag[ONE TRANSPOSITION   /   311]
+#tag[ONE TRANSPOSITION   /   324]
 = Keeping just one double critical point
 We show that within the marked space one can make a simple fold at a further point, keeping all other points simple. We can fix any two distinct marked positions first and take them to $0,e_1$ at the end.
 
-For cubics take the first $k-1$ variables $x$ and a cubic $G(x)$ with simple critical points, smooth projective top and two marked points of equal height. In the first two variables use $C_q$ on page 316, marking its tied points. Use independent cubics with simple critical points in the remaining variables. There is a further critical point $R$ off the line of the marks. Normalize the marked height to zero.
+For cubics take the first $k-1$ variables $x$ and a cubic $G(x)$ with simple critical points, smooth projective top and two marked points of equal height. In the first two variables use $C_q$ on page 329, marking its tied points. Use independent cubics with simple critical points in the remaining variables. There is a further critical point $R$ off the line of the marks. Normalize the marked height to zero.
 
 Take a last coordinate $z$ and an affine function $L(x)$ vanishing at $R$ and no other critical point. Use
 $ G(x)+z^3/3+epsilon z^2 L(x). $
 For small nonzero $epsilon$ the point $(R,0)$ is a fold. Each other point over $z=0$ is simple, and each gives one further simple point on $z=-2epsilon L(x)$ by the implicit function theorem. These exhaust the length. Adding a small multiple of $z M(x)$ with $M$ affine and zero at the marks but nonzero at $R$ opens the fold.
 
 == Degrees four and higher
-Take $G(x)$ a sum of $k-1$ univariate polynomials of degree $d$ with simple critical points. Arrange a pair of equal values using the equal minima on page 309 in the first variable. Let $H(z)$ have degree $d$ with a simple critical point at zero and one double critical point at one, all others simple. Mark the two points of $G$ at $z=0$ and adjust the common constant.
+Take $G(x)$ a sum of $k-1$ univariate polynomials of degree $d$ with simple critical points. Arrange a pair of equal values using the equal minima on page 322 in the first variable. Let $H(z)$ have degree $d$ with a simple critical point at zero and one double critical point at one, all others simple. Mark the two points of $G$ at $z=0$ and adjust the common constant.
 
 For $G+H$ choose any one point $R$ of $G$ and let $L$ vanish only there among those points. Add
 $ epsilon z^2 (z-1)L(x)+a z^2 (z-1)^2. $
 This preserves the marks and the critical point $(R,1)$. Choose $a=O(epsilon^2)$ to keep its Schur complement zero, possible since the derivative in $a$ is two. Its third derivative after splitting stays nonzero. Every other fold opens to first order by $L$. Smoothness at infinity persists. Varying the coefficient of $z^2$ now opens the single remaining fold without changing the marks.
 
-In both constructions a loop gives a transposition. With page 310 this proves full symmetric monodromy.
+In both constructions a loop gives a transposition. With page 323 this proves full symmetric monodromy.
 
 #pagebreak()
-#tag[THE ORDERED CONFIGURATION   /   312]
+#tag[THE ORDERED CONFIGURATION   /   325]
 = A label exchange over the given field
-The ordered cover with the two fixed marks is irreducible by pages 310–311. Indeed it is smooth and connected. The residual positions always span the affine space. To see this recall that $L=k(d-2)>=3$ here. If an affine function vanished at all remaining points, its values would be supported at the two marks. Pair with each affine function using the inverse Hessian determinants. The pairing vanishes by page 305 since the product has degree at most two. Independent values at the two marks force the original affine function to vanish everywhere.
+The ordered cover with the two fixed marks is irreducible by pages 323–324. Indeed it is smooth and connected. The residual positions always span the affine space. To see this recall that $L=k(d-2)>=3$ here. If an affine function vanished at all remaining points, its values would be supported at the two marks. Pair with each affine function using the inverse Hessian determinants. The pairing vanishes by page 318 since the product has degree at most two. Independent values at the two marks force the original affine function to vanish everywhere.
 
-Consequently there exists an affine basis avoiding the marks, one including exactly either prescribed mark, and one including both. For each case use the spanning set just proved. By monodromy every given choice of $k+1$ labels of that kind is generically independent. These are finitely many open conditions. The real open subset on page 309 is Zariski dense since it is open in the real part of a smooth variety of full dimension. This proves the assertion there.
+Consequently there exists an affine basis avoiding the marks, one including exactly either prescribed mark, and one including both. For each case use the spanning set just proved. By monodromy every given choice of $k+1$ labels of that kind is generically independent. These are finitely many open conditions. The real open subset on page 322 is Zariski dense since it is open in the real part of a smooth variety of full dimension. This proves the assertion there.
 
 == Letting the marked positions vary
 Allow the two labelled marks to move, still at value zero. The ordered incidence remains irreducible, since affine transformations and the preceding fixed-mark incidence map onto it. It is smooth by the independent conditions on the two first jets and simplicity of the other points.
@@ -5757,9 +5991,9 @@ Indeed choose a point generic over $K$ in the indicated real open set of the mov
 The use of moving marks is important for this last argument. Points fixed to be rational would have no such field symmetry.
 
 #pagebreak()
-#tag[SHARPNESS FOR THE LABELS   /   313]
+#tag[SHARPNESS FOR THE LABELS   /   326]
 = Making the two heights different
-Use the example on page 312 and one basis modulo the gradient, of degree at most $L$, chosen from monomials using the polynomial alone. In scaled coordinates vary the polynomial by coefficients on this basis. The differential of the ordered critical values is the evaluation matrix, which is invertible.
+Use the example on page 325 and one basis modulo the gradient, of degree at most $L$, chosen from monomials using the polynomial alone. In scaled coordinates vary the polynomial by coefficients on this basis. The differential of the ordered critical values is the evaluation matrix, which is invertible.
 
 Prescribe the initial values plus distinct rational multiples of $t^q$, with $q>L s$. Use two assignments of the limiting positions to the labels, interchanging just the marked pair of equal value. The implicit function theorem gives two analytic solutions with these very same assigned value germs. All Taylor coefficients at the second are obtained from those at the first by the field automorphism. Indeed the system defining them has fixed coefficients and the recursion starts at the exchanged labelled points. Undo the scaling by multiplying the potential by $t^(d s)$ and substituting $z=x slash t^s$. Even higher basis terms are integral because of the choice of $q$.
 
@@ -5768,45 +6002,45 @@ Prescribe the initial values plus distinct rational multiples of $t^q$, with $q>
 For the integral projections the unit and linear rows already generate all rows agreeing modulo $t^s$ by affine independence. For the scalar assertions the automorphism preserves every valuation of every minor. Indeed for stationarity through any order $m$ take monomials generating the evaluations of values and jets through $m$ on the positions. A finite list suffices by reduction in each variable modulo the product of the $(m+1)$st powers of its linear factors. Eliminate the derivative columns by integral row operations to obtain the value lattice of stationary functions. The field map commutes with this calculation, and scalar extension to the real valuation ring preserves the resulting Smith lists. The two exchanged labels have different indices and distinct actual height germs. Hence the labelled integral actions differ by Theorem L as well.
 
 == The plane cubic
-For $k=2,d=3$ use the two cubics of page 316 with the same four distinct real heights and different labelled indices. The isomorphism of their coefficient fields fixes those heights and matches the labelled positions. Scale directly, without further perturbation. The same proof applies and completes the label lower bound of page 302. #h(1fr) □
+For $k=2,d=3$ use the two cubics of page 329 with the same four distinct real heights and different labelled indices. The isomorphism of their coefficient fields fixes those heights and matches the labelled positions. Scale directly, without further perturbation. The same proof applies and completes the label lower bound of page 315. #h(1fr) □
 
 #pagebreak()
-#tag[REALIZABILITY   /   314]
+#tag[REALIZABILITY   /   327]
 = Which analytic height germs can occur?
-Prescribe distinct real positions $u_i$ in one affine frame and centered analytic heights $h_i$ divisible by $t^(d s)$ on the splitting disk. Keep $k,d,s,n$ as on page 302. Require an ordinary central germ of degree $d$ and these limiting positions at scale $s$. The leading homogeneous form itself is free.
+Prescribe distinct real positions $u_i$ in one affine frame and centered analytic heights $h_i$ divisible by $t^(d s)$ on the splitting disk. Keep $k,d,s,n$ as on page 315. Require an ordinary central germ of degree $d$ and these limiting positions at scale $s$. The leading homogeneous form itself is free.
 
-#band[*Finite existence test.* Require the interpolation on page 305 to succeed with invertible Hessians. Then run the height interpolation on page 306 only at the positive integers $q<(L-d)s$. The data occur exactly when all these steps succeed.]
+#band[*Finite existence test.* Require the interpolation on page 318 to succeed with invertible Hessians. Then run the height interpolation on page 319 only at the positive integers $q<(L-d)s$. The data occur exactly when all these steps succeed.]
 
 First, smoothness of the projective top is automatic in the leading test. Homogenize the $k$ derivatives to degree $d-1$. If there were a common zero at infinity, perturb these homogeneous equations independently, keeping this point and making it simple. This is possible arbitrarily close, since forms vanishing there have arbitrary first derivatives in a local projective chart. The $n$ simple finite zeros persist. A further general perturbation would have at least $n+1$ simple projective zeros, contradicting Bézout.
 
-For sufficiency, let $b_j$ represent a homogeneous basis as on page 305. In scaled variables use
+For sufficiency, let $b_j$ represent a homogeneous basis as on page 318. In scaled variables use
 $ P(z)+sum_j a_j (t)b_j (z), quad a_j (0)=0. $
 The map from the $n$ coefficients to the values at the labelled simple points has invertible derivative, the evaluation matrix. Apply its analytic inverse to the scaled heights. The resulting coefficients give an analytic potential after undoing the scaling precisely when
 $ nu(a_j)>=max(1,s(e_j-d)). $
-These are exactly the tests above. Indeed the evaluations of the basis elements of degrees at most $h$ span all evaluations through that degree by the reduction on page 304. At each stage the inverse uses their unique coordinates. After the indicated stages the entire basis is allowed. This proves the equivalence, necessity following from page 306.
+These are exactly the tests above. Indeed the evaluations of the basis elements of degrees at most $h$ span all evaluations through that degree by the reduction on page 317. At each stage the inverse uses their unique coordinates. After the indicated stages the entire basis is allowed. This proves the equivalence, necessity following from page 319.
 
 For fixed admissible leading data the higher height germs therefore have
 $ sum_j max(0,s(e_j-d)-1) $
 independent scalar constraints. This counts codimension in sufficiently long jets, since the coefficient inverse is an analytic change of coordinates at each order. Centering removes only a free additive parameter.
 
 #pagebreak()
-#tag[RECONSTRUCTION IN PRACTICE   /   315]
+#tag[RECONSTRUCTION IN PRACTICE   /   328]
 = A degree-five example
 For a plane germ of degree five, $n=16$, $L=6$. Take $s=2$. The first height data are at order ten. There is exactly one constraint on the higher coefficients. At order eleven the residual values must be evaluations of a polynomial of degree at most five. There are fifteen independent evaluations by the Hilbert series. Equivalently the residuals must pair to zero with the vector of inverse Hessian determinants of the first polynomial. At order twelve there is no constraint.
 
 #band[The integral order needs the heights through order nineteen. Once the leading data are fixed, the stationary order describes all height changes preserving that integral order. The indices do not use any of these later coefficients.]
 
-For instance take a sum of two primitives of polynomials with simple real roots $0,1,4,9$, using weights one and two in the sum. Its sixteen critical points form a grid. Starting from just this scaled polynomial, changing a single height at order eleven is impossible, since every entry of the inverse Hessian vector is nonzero. A change at order nineteen is possible. At the corner $(0,0)$ the gradient of the Hessian determinant is nonzero, so the action must change by page 308. This is a distinction between the precision for existence, for the integral action and for the right class.
+For instance take a sum of two primitives of polynomials with simple real roots $0,1,4,9$, using weights one and two in the sum. Its sixteen critical points form a grid. Starting from just this scaled polynomial, changing a single height at order eleven is impossible, since every entry of the inverse Hessian vector is nonzero. A change at order nineteen is possible. At the corner $(0,0)$ the gradient of the Hessian determinant is nonzero, so the action must change by page 321. This is a distinction between the precision for existence, for the integral action and for the right class.
 
 == Reproduction
 #raw("foundation/ordinary_inverse.py") implements the frame, inertia calculation, interpolation constraints and reconstruction over rational coefficients. It takes the affine independence tests and the successful coefficients, with heights as polynomials in the splitting parameter. The returned module generators are used together with $t^(L s) O^n$. They do not require choosing how to continue the height series above the input precision.
 
-#raw("foundation/check_ordinary_inverse.py") exercises seven examples in two through four variables. A separate elimination tests membership in the original order one digit at a time. In six examples a change at the final order is detected on the whole set but on no proper subset. The three examples with a nonempty obstruction range reject an incompatible height jet. The planar ranks on page 310 and both cubics on page 316 are checked symbolically. The general position and monodromy arguments for sharpness are written proofs.
+#raw("foundation/check_ordinary_inverse.py") exercises seven examples in two through four variables. A separate elimination tests membership in the original order one digit at a time. In six examples a change at the final order is detected on the whole set but on no proper subset. The three examples with a nonempty obstruction range reject an incompatible height jet. The planar ranks on page 323 and both cubics on page 329 are checked symbolically. The general position and monodromy arguments for sharpness are written proofs.
 
 #pagebreak()
-#tag[THE EXCEPTIONAL PAIR   /   316]
+#tag[THE EXCEPTIONAL PAIR   /   329]
 = Four critical points of a plane cubic
-We supply the plane calculation needed on page 313. For $q=plus.minus sqrt(3)$ set
+We supply the plane calculation needed on page 326. For $q=plus.minus sqrt(3)$ set
 $ C_q=x^3/3-x y^2+q y^2-x. $
 The four labelled critical points are
 $ (1,0), quad (-1,0), quad (q,sqrt(2)), quad (q,-sqrt(2)). $
@@ -5821,10 +6055,10 @@ Send the first three points by an affine map to $0,(1,0),(0,1)$ and write the fo
 $ c+A(x^3/3-x^2/2)+B(y^3/3-y^2/2)+C x y(x+y-1). $
 At the last point the remaining equations are
 $ A a(a-1)=-C b(2a+b-1), quad B b(b-1)=-C a(a+2b-1). $
-None of the factors on the left multiplying $A,B$ vanishes, by the two open conditions. All four values are therefore the same rational expressions in $a,b,C,c$ for each solution. These four parameters must themselves be algebraically independent. Matching them gives a field isomorphism over $K$ that fixes every labelled height. Affine normalization preserves the indices by congruence. This gives the two normalized configurations required on page 313.
+None of the factors on the left multiplying $A,B$ vanishes, by the two open conditions. All four values are therefore the same rational expressions in $a,b,C,c$ for each solution. These four parameters must themselves be algebraically independent. Matching them gives a field isomorphism over $K$ that fixes every labelled height. Affine normalization preserves the indices by congruence. This gives the two normalized configurations required on page 326.
 
 #pagebreak()
-#part[XXI   /   Analytic equivalence and a distance on orders][MARKED ACTIONS   /   317]
+#part[XXII   /   Analytic equivalence and a distance on orders][MARKED ACTIONS   /   330]
 = Recovering an analytic family <families>
 Let $F(x,u)$ be real or complex analytic with an isolated complex critical point in the state variables at $u=0$, $x=0$. The parameters $u$ range in a smooth germ. Write $O$ for their analytic local ring, $S=O\{x\}$ for the ambient analytic ring and
 $ I_F=(nabla_x F), quad A_F=S slash I_F, quad n="rank"_O A_F. $
@@ -5842,7 +6076,7 @@ Indeed an isomorphism gives such a permutation. Conversely matching the lattices
 The functions $x^2$ and $-x^2$ have identical critical algebras and centered heights. Their real quadratic data differ. For a different omission take $x^3/3-t^2 x$ and twice this function. Their ideals and quadratic data agree. Their two height gaps differ by a factor of two, so no parameter-preserving right equivalence exists. If positive rescaling is permitted, compare the heights after the same rescaling.
 
 #pagebreak()
-#tag[LIFTING AN ISOMORPHISM   /   318]
+#tag[LIFTING AN ISOMORPHISM   /   331]
 = Why the height mark suffices
 *Proof of L.* Necessity follows from the chain rule, congruence of Hessians and trace invariance. For sufficiency center both functions. The analytic splitting lemma with parameters separates a common nonsingular quadratic form. One can solve the corresponding state derivatives, translate, then complete squares with analytic unit pivots. This identifies the critical algebras and preserves the marks. We now have zero central state Hessians.
 
@@ -5855,13 +6089,13 @@ For $0<=r<=1$ take $F_r=F+r H$ and integrate the analytic vector field
 $ X_r=-(1+r C)^(-"T") v. $
 The inverses exist near the origin uniformly in $r$. The field fixes the origin and vanishes on the critical scheme, so the local flow exists up to time one and induces the identity there. Along the flow the derivative of $F_r$ is zero. Restoring the quadratic variables proves the assertion with the prescribed isomorphism. #h(1fr) □
 
-For one complex function, the marked Milnor algebra criterion is classical [10]. Page 386 gives the real sign test with fixed quadratic data. The square of the critical ideal also appears in Joyce's critical charts [11]. Here we use relative derivatives. Generic simplicity makes the relative conormal map injective, so equality in the critical algebra already forces equality modulo the square in the common coordinates.
+For one complex function, the marked Milnor algebra criterion is classical [10]. Page 399 gives the real sign test with fixed quadratic data. The square of the critical ideal also appears in Joyce's critical charts [11]. Here we use relative derivatives. Generic simplicity makes the relative conormal map injective, so equality in the critical algebra already forces equality modulo the square in the common coordinates.
 
 == Where generic simplicity enters
 Without it a prescribed algebra automorphism need not lift. For the constant family $F=x^3$ the algebra is $O[x] slash (x^2)$. Its automorphism $x mapsto 2x$ fixes the zero height. Any equivalence preserving $F$ has linear coefficient whose cube is one at the central point, excluding this automorphism. This example concerns lifting a given isomorphism. The unmarked existence of an equivalence is a different assertion.
 
 #pagebreak()
-#tag[ONE ARC   /   319]
+#tag[ONE ARC   /   332]
 = A test over several parameters
 Define $P_F (z)=det(z-"mult"_(h_F))$ over the full base. Its roots are the centered critical values with multiplicity. Suppose $P_F=P_G$ as analytic polynomials and this common polynomial is generically squarefree. Choose *one* analytic arc $u=gamma(t)$ through the origin along which the discriminant is not identically zero. A generic line works, also over $RR$. After splitting along the arc each height singles out one sheet, giving a unique matching compatible with descent.
 
@@ -5885,7 +6119,7 @@ Thus the test also has a classical implementation by minors. The additional meas
 Let $F=x^3/3-u_1 x$ and $G=x^3/3-(u_1+u_2^q)x$ with $q>=1$. Their restrictions agree on $u_2=0$, where the critical values separate generically. Their full polynomials are $z^2-4u_1^3/9$ and $z^2-4(u_1+u_2^q)^3/9$. Thus the global polynomial identity cannot be replaced by a test on this arc, even together with jets of any fixed order if $q$ is free to grow.
 
 #pagebreak()
-#tag[EXTENSION FROM A CURVE   /   320]
+#tag[EXTENSION FROM A CURVE   /   333]
 = Transverse uniqueness
 *Completion of M.* Center both families, add independent variables $w$ and substitute $u=gamma(t)+w$. Apply the equivalence on the arc, extended independently of $w$. Both restrictions at $w=0$ are now the same function $D(x,t)$, since centering removed the additive term. Choose representatives $phi_1,dots,phi_n$ of a basis of its central critical algebra. Put
 $ U(x,t,a)=D(x,t)+sum_j a_j phi_j (x). $
@@ -5901,7 +6135,7 @@ At any sufficiently small good $t != 0$, the derivative in $a$ at zero of the ve
 [11] D. Joyce, #link("https://arxiv.org/pdf/1304.4508#page=7")[*A classical model for derived critical loci*], Theorem 2.1 and Definition 2.5, for the absolute complex analytic comparison.
 
 #pagebreak()
-#tag[TRACE COORDINATES   /   321]
+#tag[TRACE COORDINATES   /   334]
 = A comparison without finding the roots
 Along the arc of Theorem M work first over the original analytic disk. For each critical algebra $A$ with mark $h$ form the full lattice
 $ D(A,h)= { ("Tr"(a h^j))_(0<=j<n) : a in A } subset.eq O^n. $
@@ -5919,7 +6153,7 @@ $ delta(L) + 1/2 v("disc" P_F)=delta(L)+sum_(i<j) v(h_i-h_j). $
 The second summand is the colength of $O[h]$ after splitting. Across the full base the determinant of the moment differential thus has square equal to the product of the discriminants of the critical algebra and its critical-value polynomial, in the chosen basis. This also follows directly by taking determinants of the two trace pairings. Only the first summand measures interpolation by all functions on the critical scheme.
 
 #pagebreak()
-#tag[COMPARING ROW MODULES   /   322]
+#tag[COMPARING ROW MODULES   /   335]
 = A metric at every positive scale <metric>
 Fix $n=abs(E)$, an interior position $a$ and $s>0$. Allow any submodule $L subset.eq O^E$, even of smaller rank. The reading $Z_s (L)$ uses a generating matrix. Delete identically zero columns, since they make no contribution. For $q=exp(-s/a)$ define
 $ G(L)=sum_j q^(alpha_j (L)), quad
@@ -5933,13 +6167,13 @@ Both constants are sharp uniformly in scale for $n>=2$. The lower bound holds wi
 This concerns changing the functions with the sheet coordinates held fixed. The results for selecting columns in the earlier #link("../invariants/rank-inequalities.pdf")[*Rank inequalities for evaluation actions*] concern a different operation. The proof below varies the row module and the prices simultaneously.
 
 == Removing the probability constraint
-For $b_i>0$ let $G(L,b)$ be the priced Smith sum of page 136, namely $exp(M(V;u)/a)$ with $u_i=-(1-a)log b_i$. Then
+For $b_i>0$ let $G(L,b)$ be the priced Smith sum of page 149, namely $exp(M(V;u)/a)$ with $u_i=-(1-a)log b_i$. Then
 $ Z_s (L)=inf_(b>0) B(L,b), quad
  B(L,b)=a G(L,b)+(1-a)sum_i b_i. $
 Indeed replacing $b$ by $r p$ with $p$ a probability vector multiplies the priced sum at $p$ by $r^(-(1-a)/a)$. Minimizing in $r$ gives $G(L,p)^a$. An unused coordinate can tend to zero. For rational $u_i/s$, $G(L,b)$ is the ordinary Smith sum after dividing coordinate $i$ by $t^(u_i/s)$ in a common extension, keeping the original valuation units.
 
 #pagebreak()
-#tag[JOINT SUBMODULARITY   /   323]
+#tag[JOINT SUBMODULARITY   /   336]
 = Comparing two moving kernels
 For price variables $b,c$ let $∨,∧$ denote coordinatewise maximum and minimum. We claim
 #band[$ G(L+M,b ∨ c)+G(L ∩ M,b ∧ c)
@@ -5962,27 +6196,27 @@ $ f(L+M)+f(N)<= f(L+N)+f(M+N). $
 This is the triangle inequality for $d_f$. Strict increase separates distinct modules. The argument is the classical metric construction from an upper valuation [12]. We prove strictness and the sharp estimates next.
 
 #pagebreak()
-#tag[SHARP COMPARISON   /   324]
+#tag[SHARP COMPARISON   /   337]
 = Controlling the optimal prices
-Suppose first that $L$ has full rank. By page 140, $G(L,b)$ is a maximum over permutations of
+Suppose first that $L$ has full rank. By page 153, $G(L,b)$ is a maximum over permutations of
 $ sum_i q^(h_i) b_i^(-beta), quad beta=(1-a)/a. $
 Each summand has positive coefficient and each candidate is strictly convex. Hence the finite maximum is strictly convex. The charge prevents escape to infinity, and the inverse powers prevent approach to zero. Denote the unique minimizer of $B$ by $b(L)$. Then $sum_i b_i (L)=G(L,b(L))=Z_s (L)$ by scalar minimization.
 
-If $L subset.eq U$ are full, page 323 compares their two minima with $b(L) ∧ b(U)$ at $L$ and $b(L) ∨ b(U)$ at $U$. Uniqueness forces $b(L)<=b(U)$ coordinatewise. Thus $b_i (L)<=1$ by comparison with $O^E$. If $bold(1) in L$, use instead the lower comparison with $O bold(1)$. The latter has one finite priced Smith order and $G(O bold(1),b)=max_i b_i^(-beta)$. Its unique minimizer after adding the charge as in $B$ is constant $n^(-a)$. The same comparison gives $b_i (L)>=n^(-a)$.
+If $L subset.eq U$ are full, page 336 compares their two minima with $b(L) ∧ b(U)$ at $L$ and $b(L) ∨ b(U)$ at $U$. Uniqueness forces $b(L)<=b(U)$ coordinatewise. Thus $b_i (L)<=1$ by comparison with $O^E$. If $bold(1) in L$, use instead the lower comparison with $O bold(1)$. The latter has one finite priced Smith order and $G(O bold(1),b)=max_i b_i^(-beta)$. Its unique minimizer after adding the charge as in $B$ is constant $n^(-a)$. The same comparison gives $b_i (L)>=n^(-a)$.
 
 == An increment between nested modules
-At any common price set $D(b)=G(U,b)-G(L,b)$. Page 323 with the smaller prices on $U$ shows that $D$ is decreasing. Using the optimizer at either end gives
+At any common price set $D(b)=G(U,b)-G(L,b)$. Page 336 with the smaller prices on $U$ shows that $D$ is decreasing. Using the optimizer at either end gives
 $ a D(b(U)) <= Z_s (U)-Z_s (L) <= a D(b(L)). $
 At constant price $z$ the difference is $z^(-beta)(G(U)-G(L))$. The bounds on prices prove the desired inequalities for nested modules. Add the two comparisons into $L+M$ to obtain Theorem N for full lattices.
 
-The lower estimate extends to arbitrary ranks by replacing both lattices by their sums with $t^k O^E$ and sending $k$ to infinity. Both readings converge, since submodularity bounds the increase by the reading of $t^k O^E$, tending to zero. The same argument extends the upper estimate for modules containing $bold(1)$. Strict increase of $G$ follows from the finite quotients on page 325. #h(1fr) □
+The lower estimate extends to arbitrary ranks by replacing both lattices by their sums with $t^k O^E$ and sending $k$ to infinity. Both readings converge, since submodularity bounds the increase by the reading of $t^k O^E$, tending to zero. The same argument extends the upper estimate for modules containing $bold(1)$. Strict increase of $G$ follows from the finite quotients on page 338. #h(1fr) □
 
 #pagebreak()
-#tag[PRECISION   /   325]
+#tag[PRECISION   /   338]
 = The first disagreement
 Let $L_j,M_j$ be the images modulo $t^j$ and put
 $ D_j=ℓ((L_j+M_j) slash (L_j ∩ M_j)). $
-The Smith sum is submodular by page 323 at constant prices. It is strictly increasing since
+The Smith sum is submodular by page 336 at constant prices. It is strictly increasing since
 #band[$ d_G=(1-q)^2 sum_(j>=1) q^(j-1) D_j. $]
 Indeed $ℓ(L_j)=sum_i (j-alpha_i (L))_+$, and summing a single ramp against the displayed weights gives $q^(alpha_i)$. Apply length additivity at each level. Distinct modules differ at finite precision by Smith reduction of the quotient.
 
@@ -5993,18 +6227,18 @@ At fixed scale this is uniform bi-Lipschitz equivalence to the ultrametric $q^m$
 == A leading coefficient for a single collision
 Suppose both reductions modulo $t$ consist of constants. Then
 $ d_s (L,M) tilde.op a n^(1-a) D_(m+1) q^m quad (s arrow.r infinity). $
-For full lattices, every optimizing coordinate is at least $n^(-a)$ and the sum is at most $n^(1-a)G(L)^a$ by uniform probabilities. Here $G(L)$ tends to one, also for $M$ and $L+M$. All prices thus tend to $n^(-a)$. Squeeze the nested comparisons on page 324 between the extreme constant prices and use the series above. For lower ranks approximate by adding $t^k O^E$ with $k>m$, using the upper bound already proved.
+For full lattices, every optimizing coordinate is at least $n^(-a)$ and the sum is at most $n^(1-a)G(L)^a$ by uniform probabilities. Here $G(L)$ tends to one, also for $M$ and $L+M$. All prices thus tend to $n^(-a)$. Squeeze the nested comparisons on page 337 between the extreme constant prices and use the series above. For lower ranks approximate by adding $t^k O^E$ with $k>m$, using the upper bound already proved.
 
-For $L=O bold(1)+t O^E$ and $M=O bold(1)+t^2 O^E$ this attains the upper constant asymptotically. At small scale $d_s tilde.op s D$ and $d_G tilde.op (s/a)D$ for full distinct lattices by pages 137 and 319, where $D=ℓ((L+M) slash (L ∩ M))$. This gives the lower constant.
+For $L=O bold(1)+t O^E$ and $M=O bold(1)+t^2 O^E$ this attains the upper constant asymptotically. At small scale $d_s tilde.op s D$ and $d_G tilde.op (s/a)D$ for full distinct lattices by pages 150 and 332, where $D=ℓ((L+M) slash (L ∩ M))$. This gives the lower constant.
 
 #pagebreak()
-#tag[COMPLETION AND PRODUCTS   /   326]
+#tag[COMPLETION AND PRODUCTS   /   339]
 = Geometry of the space of orders
-With fixed labels, identify a split order with its image in $O^E$. Its isomorphism class forgets the labelling by Theorem A. The minimum of $d_s$ over permutations of one argument is a metric on these classes, since the finite group acts by isometries. For marked orders one can restrict to the permissible permutations. The minimum still detects the largest precision at which *some* permissible permutation gives equality, by page 325.
+With fixed labels, identify a split order with its image in $O^E$. Its isomorphism class forgets the labelling by Theorem A. The minimum of $d_s$ over permutations of one argument is a metric on these classes, since the finite group acts by isometries. For marked orders one can restrict to the permissible permutations. The minimum still detects the largest precision at which *some* permissible permutation gives equality, by page 338.
 
 #band[*Completion.* Complete the base to $hat(O)$. The metric completion of labelled full split orders consists of all unital $hat(O)$-subalgebras of $hat(O)^E$, allowing smaller rank. With labels forgotten take the finite permutation quotient. For finite residue field these spaces are compact.]
 
-*Proof.* A Cauchy sequence stabilizes modulo each $t^j$, and conversely by page 325. The stabilized subalgebras form an inverse system with surjective transition maps. Their inverse limit is a unital subalgebra and has precisely the prescribed reductions by successive lifting. Every such algebra is closed by Smith reduction. Its approximants in $O^E$ are the full inverse images of its reductions, which contain $t^j O^E$. These facts prove the assertion for labelled orders. For the finite quotient take a rapidly Cauchy subsequence and align successive terms by permutations with summable distances. Finite residue fields give finitely many reductions at each depth, hence total boundedness. #h(1fr) □
+*Proof.* A Cauchy sequence stabilizes modulo each $t^j$, and conversely by page 338. The stabilized subalgebras form an inverse system with surjective transition maps. Their inverse limit is a unital subalgebra and has precisely the prescribed reductions by successive lifting. Every such algebra is closed by Smith reduction. Its approximants in $O^E$ are the full inverse images of its reductions, which contain $t^j O^E$. These facts prove the assertion for labelled orders. For the finite quotient take a rapidly Cauchy subsequence and align successive terms by permutations with summable distances. Finite residue fields give finitely many reductions at each depth, hence total boundedness. #h(1fr) □
 
 == Operations on the distance
 Adding the same row module to both arguments contracts the distance. Indeed for $L subset.eq U$, submodularity gives $Z_s (U+N)-Z_s (L+N)<=Z_s (U)-Z_s (L)$. Apply this twice into the sum. For disjoint unions the distances add. For a common tensor factor $R$, the product and direct sum laws give
@@ -6014,7 +6248,7 @@ The product uses the paired labels, and $(L+M) ⊗ R=L ⊗ R+M ⊗ R$ in the pro
 [12] C. Orum and C. A. Joslyn, #link("https://arxiv.org/pdf/0903.2679#page=3")[*Valuations and metrics on partially ordered sets*], Proposition 1, for the classical metric construction in the finite case.
 
 #pagebreak()
-#part[XXII   /   Stationary heights and Morse indices][ADMISSIBLE HEIGHTS   /   327]
+#part[XXIII   /   Stationary heights and Morse indices][ADMISSIBLE HEIGHTS   /   340]
 = Which functions can be critical values? <stationary>
 Work over a real or complex analytic disk with local ring $O$. Let $S=O\{x_1,dots,x_k\}$ and let $A=S slash I$ be local, finite flat and generically simple, with $I=(G_1,dots,G_k)$ a complete intersection. Write $G$ as a column. A function $F$ is stationary on this scheme if each state derivative belongs to $I$. Generation of the entire ideal will be tested separately. Use relative differentials over $O$ throughout.
 
@@ -6028,29 +6262,29 @@ The correction is zero exactly when the special algebra has embedding dimension 
 $ 0 arrow.r I slash I^2 arrow.r A^k arrow.r Omega^1_(A slash O) arrow.r 0. $
 In the chosen generating basis of the conormal module the first map is the transpose of the Jacobian matrix of $G$. It is injective by generic invertibility and flatness. Thus if a lift has zero differential in the quotient, subtract a linear combination of the $G_j$ to kill its gradient on the scheme. Injectivity gives uniqueness modulo the square.
 
-The length of the differential module is the valuation of the determinant of this map over $O$, namely the sum of the Jacobian orders, equal to $2D$ by page 148. Since $A slash P$ is the image $d A$ as an $O$-module, the formula follows. Flat splitting commutes with these kernels and images.
+The length of the differential module is the valuation of the determinant of this map over $O$, namely the sum of the Jacobian orders, equal to $2D$ by page 161. Since $A slash P$ is the image $d A$ as an $O$-module, the formula follows. Flat splitting commutes with these kernels and images.
 
 If the special algebra is generated by one element, lift that generator by Nakayama. Every differential is exact by integration of a polynomial in that element. Otherwise let $r$ be its embedding dimension. Exterior differentiation kills exact forms and maps onto the residue space of two-forms, since $d(x_i d x_j)=d x_i ∧ d x_j$. Hence the correction has length at least $binom(r,2)$. #h(1fr) □
 
 One can also write $P$ by requiring the absolute differential to be a multiple of the base differential. Compare the ramification module for smooth map germs in [13]. Here the source may be singular and the differentials retain torsion.
 
 #pagebreak()
-#tag[JET EVALUATION   /   328]
+#tag[JET EVALUATION   /   341]
 = An exact conductor from a column deletion
 Work over the split analytic disk, with uniformizer $pi$ of order one and fraction field $K$. Write $p_i$ for the sheet coordinates, $H_i=D_x G(p_i)$, $J=det D_x G$, $J_i=J(p_i)$ and $b_i=v(J_i)$. For $m>=0$ let $P_m$ consist of values of functions whose state derivatives of orders one through $m$ vanish on the scheme. Thus $P_0=A$ and $P_1=P$. These orders are independent of the chosen presentation, since lifting the coordinates from one to another and composing preserves the vanishing by the chain rule.
 
-Map $S slash I^(m+1)$ to the array of all Taylor coefficients through order $m$ on each sheet. It is a full lattice $T_m$. Indeed with new parameters $z=G(x)$, $S$ is finite free over $O\{z\}$ by the parameter argument on page 317. After inverting $pi$, formal inversion of $G$ at each simple point identifies the truncated algebra with a product of truncated Taylor algebras. This proves injectivity before inversion by freeness.
+Map $S slash I^(m+1)$ to the array of all Taylor coefficients through order $m$ on each sheet. It is a full lattice $T_m$. Indeed with new parameters $z=G(x)$, $S$ is finite free over $O\{z\}$ by the parameter argument on page 330. After inverting $pi$, formal inversion of $G$ at each simple point identifies the truncated algebra with a product of truncated Taylor algebras. This proves injectivity before inversion by freeness.
 
 #band[Let $d_i (m)$ be the least $d$ with $pi^d e_i in P_m$. Then $d_i (m)$ is the full colength of $T_m$ minus the colength after deleting the single *value* column on sheet $i$.]
-The kernel of that projection is the supported lattice with all derivatives zero. This proves the assertion as on page 149. Thus first variations of evaluation readings measure the conductors, using enlarged matrices whose extra labels signify derivatives.
+The kernel of that projection is the supported lattice with all derivatives zero. This proves the assertion as on page 162. Thus first variations of evaluation readings measure the conductors, using enlarged matrices whose extra labels signify derivatives.
 
 == Total cost of first jets
-For $m=1$ the colength of $T_1$ is $(k+3)D$. Projection to the values contributes $D$. The kernel comes from $I slash I^2$ by the conormal injection of page 327. Its image in the gradient columns has colength $k D+2D$ by factoring through $A^k$.
+For $m=1$ the colength of $T_1$ is $(k+3)D$. Projection to the values contributes $D$. The kernel comes from $I slash I^2$ by the conormal injection of page 340. Its image in the gradient columns has colength $k D+2D$ by factoring through $A^k$.
 
 If the image order $P$ is given directly, ordinary value-column deletion in $P$ gives the same $d_i (1)$. The first-jet construction shows how to obtain it without finding generators of the differential kernel.
 
 #pagebreak()
-#tag[INVERSE BRANCHES   /   329]
+#tag[INVERSE BRANCHES   /   342]
 = Computing one conductor locally
 Let $p_i (z) in K[[z]]^k$ solve $G(p_i (z))=z$ with constant term $p_i$. Put $X_i (z)=p_i (z)-p_i$. For a vector of series, $v$ of a coefficient means the minimum component order, with $v(0)=+infinity$.
 
@@ -6061,21 +6295,21 @@ Only inverse series at the selected sheet occur.]
 
 *Proof.* The family $G(x)=z$ has a perfect residue pairing over $O\{z\}$, given generically by summing products divided by the Jacobian. Here is a verification using just the different identity on the disk.
 
-Write $G(x)-G(y)=B(x,y)(x-y)$ by divided differences with $B(x,x)=D_x G(x)$. Express $det B$ in the tensor square of the free algebra over $O\{z\}$ in a fixed basis. Its coefficient matrix $C$ is integral. Evaluating the two variables at $p_i (z),p_j (z)$ yields zero off the diagonal, since the difference of the points is a nonzero kernel vector. On the diagonal it gives $J(p_i (z))$. Thus $C$ is the inverse Gram matrix of the indicated pairing over $K[[z]]$. At $z=0$ this pairing is perfect over $O$ by page 148, so $C$ has unit determinant at the closed point. This proves perfection over the full parameter ring and after reduction modulo $(z)^(m+1)$.
+Write $G(x)-G(y)=B(x,y)(x-y)$ by divided differences with $B(x,x)=D_x G(x)$. Express $det B$ in the tensor square of the free algebra over $O\{z\}$ in a fixed basis. Its coefficient matrix $C$ is integral. Evaluating the two variables at $p_i (z),p_j (z)$ yields zero off the diagonal, since the difference of the points is a nonzero kernel vector. On the diagonal it gives $J(p_i (z))$. Thus $C$ is the inverse Gram matrix of the indicated pairing over $K[[z]]$. At $z=0$ this pairing is perfect over $O$ by page 161, so $C$ has unit determinant at the closed point. This proves perfection over the full parameter ring and after reduction modulo $(z)^(m+1)$.
 
 The required element on the inverse branches is the constant vector $pi^d e_i$ modulo $(z)^(m+1)$, because inverse substitution preserves vanishing of positive jets. By perfection it is integral exactly when the pairings with all functions are integral. Test the monomials $(x-p_i)^alpha$. Degrees above $m$ vanish after substitution, and Taylor expansion at $p_i$ shows that degrees through $m$ suffice. Their pairings are the series in the theorem multiplied by $pi^d$. This proves the formula. #h(1fr) □
 
 This argument uses no convergence radius for the inverse branches uniform in $pi$. All coefficient tests take place at finite order in the new variables.
 
 #pagebreak()
-#tag[PRECISION BOUNDS   /   330]
+#tag[PRECISION BOUNDS   /   343]
 = Two sharp bounds for every jet order
 Write $u_i$ for the largest Smith exponent of $H_i$, equivalently the smallest $u$ making $pi^u H_i^(-1)$ integral. Use $k>=1$. The following bounds include cancellation among the coefficients of the inverse series.
 #band[$ b_i + m u_i <= d_i (m) <= b_i+2m u_i. $
 For the first derivative the exact result is
 $ d_i (1)= b_i + max{u_i, -v(H_i^(-"T") nabla_x J(p_i) slash J_i)} <= 3 b_i. $]
 
-*Proof.* The linear inverse term is $H_i^(-1) z$. Taking the $m$th power of one component and a pure $m$th power of one input attaining the worst pole gives the lower bound on page 329. For the upper bound solve recursively. Each degree-$j$ coefficient of $X_i$, $j>=1$, has pole order at most $(2j-1)u_i$. Indeed, multiplying at least two earlier terms of degrees summing to $j$ costs at most $(2j-2)u_i$, followed by one inverse matrix.
+*Proof.* The linear inverse term is $H_i^(-1) z$. Taking the $m$th power of one component and a pure $m$th power of one input attaining the worst pole gives the lower bound on page 342. For the upper bound solve recursively. Each degree-$j$ coefficient of $X_i$, $j>=1$, has pole order at most $(2j-1)u_i$. Indeed, multiplying at least two earlier terms of degrees summing to $j$ costs at most $(2j-2)u_i$, followed by one inverse matrix.
 
 The normalized Jacobian is
 $ frac(J(p_i (z)),J_i)=det(1+H_i^(-1)(D_x G(p_i (z))-H_i)). $
@@ -6089,9 +6323,9 @@ $ d_i (1)=2b_i+max(0,-v(sum_(j!=i) 1/(r_i-r_j))). $
 For $(-pi,0,pi)$ the middle order is four and the outer two are five, despite identical ordinary conductors of two.
 
 #pagebreak()
-#tag[THE GRADIENT CONDITION   /   331]
+#tag[THE GRADIENT CONDITION   /   344]
 = An intrinsic test for a critical order <inertia>
-Work over the original analytic disk, with parameter $t$ and residue field $K_0$. Use a minimal presentation on page 327, so $D_x G(0,0)=0$ and the number of variables $k$ is the special embedding dimension. One obtains it by solving out independent linear equations. Write $frak(m)$ for the ambient maximal ideal.
+Work over the original analytic disk, with parameter $t$ and residue field $K_0$. Use a minimal presentation on page 340, so $D_x G(0,0)=0$ and the number of variables $k$ is the special embedding dimension. One obtains it by solving out independent linear equations. Write $frak(m)$ for the ambient maximal ideal.
 
 Given $h in P$, take its stationary lift $F$. Write
 $ nabla_x F=C_F G, quad R(h)=C_F (0,0) in "Mat"_k (K_0). $
@@ -6099,15 +6333,15 @@ Rows are the coefficients of the state derivatives in $I slash frak(m) I$, in th
 
 #band[*Theorem Q.* A height $h in A$ comes from a function with critical ideal exactly $I$ if and only if $h in P$ and $det R(h) != 0$. In particular, a minimal complete intersection presentation admits a potential if and only if the determinant of this linear matrix on $P slash t P$ is not the zero polynomial.]
 
-*Proof.* Use the exact lift criterion on page 327 and Nakayama on the ideal. The last assertion uses that the residue field is infinite and every residue class lifts. A different minimal presentation lifts to an analytic change of variables as in L. Equation changes and the chain rule only change the bases on the two sides of the matrix at the origin. #h(1fr) □
+*Proof.* Use the exact lift criterion on page 340 and Nakayama on the ideal. The last assertion uses that the residue field is infinite and every residue class lifts. A different minimal presentation lifts to an analytic change of variables as in L. Equation changes and the chain rule only change the bases on the two sides of the matrix at the origin. #h(1fr) □
 
 == Constructing the data
 The order as an algebra supplies this test. Lift a basis of the cotangent space of its special algebra to generators, compute relations, and use the relative conormal map. In a basis of the resulting kernel $P$ choose stationary lifts and form the constant matrices above. This requires the coefficient data of the order. Ordinary restriction values do not give these matrices, as the same-height example demonstrates.
 
-The theorem concerns minimal coordinates. Any prescribed extra nonsingular quadratic form can be added independently. For a nonminimal potential, first split it off and retain its inertia as on page 317.
+The theorem concerns minimal coordinates. Any prescribed extra nonsingular quadratic form can be added independently. For a nonminimal potential, first split it off and retain its inertia as on page 330.
 
 #pagebreak()
-#tag[INTEGER MORSE INDICES   /   332]
+#tag[INTEGER MORSE INDICES   /   345]
 = Reading inertia from the special fiber
 Take a real potential as in Q. On a real normalization branch use a parameter $w$, positive or negative on the chosen half-branch. Evaluate the equation Jacobian along it and choose a Smith decomposition over convergent series
 $ U (D_x G) V=T="diag"(w^(e_j)), quad e_1<= dots <=e_k. $
@@ -6125,9 +6359,9 @@ Fix the real order and vary the mark. Form the indicated real symmetric matrices
 By the statistical realization theorem on pages~17–21 of the application, every such pattern for fixed $k$ and bounded rank occurs locally at positive data in one rational covariance model. The additional square is positive. The realized heights are subject to the positive scale and common additive term of that theorem.
 
 #pagebreak()
-#tag[FINITE HEIGHT DATA   /   333]
+#tag[FINITE HEIGHT DATA   /   346]
 = A conductor threshold for every index
-Fix an order and a matching of its sheets including descent. Compare heights of stationary functions after splitting, with all valuations in split units. Write $d_i=d_i (1)$. If all differences have orders *strictly larger* than $d_i$, their difference lies in $pi P$ after splitting. By flat base change the marks agree in the original residue space $P slash t P$. Thus Q and the index formula apply identically. By page 330, orders through $b_i+2u_i$ always suffice.
+Fix an order and a matching of its sheets including descent. Compare heights of stationary functions after splitting, with all valuations in split units. Write $d_i=d_i (1)$. If all differences have orders *strictly larger* than $d_i$, their difference lies in $pi P$ after splitting. By flat base change the marks agree in the original residue space $P slash t P$. Thus Q and the index formula apply identically. By page 343, orders through $b_i+2u_i$ always suffice.
 
 The strict inequality is needed for some small ranks. The two potentials $plus.minus(x^3/3-t^(2b)x)$ have the same order and exchange the two labelled indices. Their height differences have exact order $3b=d_i$.
 
@@ -6140,22 +6374,22 @@ If one mark generates the critical ideal, the other does as well. The two give i
 Write $S_0$ for the central ambient ring, $I_0=(G(x,0))$, $A_0=S_0 slash I_0$ and $frak(n)$ for the maximal ideal of $A_0$. This is an Artinian local Gorenstein algebra with a one-dimensional socle. We have $frak(n)^3 != 0$. Otherwise $frak(n)^2$ has dimension at most one, and the dimension over the residue field is at most $k+2$. For $k>=3$, the $k$ equations can eliminate at most $k$ of the $binom(k+1,2)$ quadratic monomials modulo cubes, a contradiction. For $k<=2$ the rank bound contradicts $n>=5$. Consequently the socle is contained in $frak(n)^3$.
 
 #pagebreak()
-#tag[PROOF OF THE THRESHOLD   /   334]
+#tag[PROOF OF THE THRESHOLD   /   347]
 = A nilpotent change of the gradient
 Let $H$ be a stationary lift of a supported generator on sheet $i$. Since $u_i>0$ in minimal coordinates, $d_i>b_i$. The mark therefore belongs to $pi A$, so $H(x,0)=v^("T") G(x,0)$ for a column $v$ over $S_0$. Write $W="Ann"_(A_0)(frak(n)^2)$. We claim that modulo $I_0$
 $ v_j in W, quad tau(x_l v_j)=tau(x_j v_l), $
-where $tau$ is the residue functional of page 329 at the closed point, with perfect multiplication pairing.
+where $tau$ is the residue functional of page 342 at the closed point, with perfect multiplication pairing.
 
-Indeed $(x_l-p_(i l))(x_r-p_(i r)) H$ has zero values and first derivatives on every sheet, hence lies in $I^2$. Specialize and use the conormal basis to get $v_j in W$. For symmetry pair $H$ with $x_l-p_(i l)$ in the deformation $G(x)=z$ on page 329. The coefficient of $z_j$, reduced modulo $pi$, equals $tau(x_l v_j)$ since the central $H$ equals $v^("T") z$. On the inverse branches $H$ is constant through first order, supported at $i$. Thus the same coefficient is the reduction of
+Indeed $(x_l-p_(i l))(x_r-p_(i r)) H$ has zero values and first derivatives on every sheet, hence lies in $I^2$. Specialize and use the conormal basis to get $v_j in W$. For symmetry pair $H$ with $x_l-p_(i l)$ in the deformation $G(x)=z$ on page 342. The coefficient of $z_j$, reduced modulo $pi$, equals $tau(x_l v_j)$ since the central $H$ equals $v^("T") z$. On the inverse branches $H$ is constant through first order, supported at $i$. Thus the same coefficient is the reduction of
 $ pi^(d_i) (H_i^(-1))_(l j) slash J_i. $
-It is integral by page 330 and symmetric since $H_i$ is a Hessian. Both claims are linear, hence hold for arbitrary combinations of the supported changes.
+It is integral by page 343 and symmetric since $H_i$ is a Hessian. Both claims are linear, hence hold for arbitrary combinations of the supported changes.
 
 Let $D=v · nabla_x$. Differentiating $H(x,0)$ shows $D G in I_0 S_0^k$ by stationarity and Hessian symmetry. Thus $D$ induces a derivation of $A_0$ with image in $W$, killing $frak(n)^3$. For $a,b in frak(n)$ the products $b D(a),a D(b)$ are in the socle and equal by the pairing symmetry, since only linear terms matter. If $b in W subset.eq frak(n)$, then $a b$ is in the socle, so $0=D(a b)=2b D(a)$. Perfect pairing gives $D(a) in W^⊥=frak(n)^2$.
 
 Thus $v$ has no constant or linear terms. The derivation raises order, so induces a nilpotent on $I_0 slash (x) I_0$ since $I_0$ contains a power of $(x)$. This is the matrix $R([H])$ up to transpose, since the derivatives of $v$ vanish at zero. The segment from the identity to $1+R([H])$ stays invertible. Apply Q and continuity of the inertia blocks to finish. #h(1fr) □
 
 #pagebreak()
-#tag[THE FOUR-SHEET BOUNDARY   /   335]
+#tag[THE FOUR-SHEET BOUNDARY   /   348]
 = Rank four genuinely differs
 For a real example with four simple real sheets, all with distinct generic values, take
 $ F=x^3/3-x y^2+t(x^2+y^2)/2+t^3 y,
@@ -6168,14 +6402,14 @@ Its Hessian is $mat(1+2X,-2Y;-2Y,1-2X)$. The determinants are $1,-3,-3,-3$. All 
 For the scaled function the perturbation term is $t Y$. At the first point the value is $O(t^2)$, while at the outer three it is $1/6+t Y_i+O(t^2)$, with $Y_i$ the distinct limiting second coordinates. This follows by differentiating along the critical points. Thus $F'-F$ has order three on the first sheet and order at least four on the other three.
 
 == The conductors
-The initial sheet has $(x,y)=O(t^2)$ and $J=t^2-4(x^2+y^2)$. Its Jacobian gradient has order at least two. Page 330 gives $d_1=3$. On the outer sheets the Jacobian gradient has order one and the inverse Hessian is $t^(-1)$ times an invertible integral matrix. Thus $d_i=4$ there.
+The initial sheet has $(x,y)=O(t^2)$ and $J=t^2-4(x^2+y^2)$. Its Jacobian gradient has order at least two. Page 343 gives $d_1=3$. On the outer sheets the Jacobian gradient has order one and the inverse Hessian is $t^(-1)$ times an invertible integral matrix. Thus $d_i=4$ there.
 
 #band[The marks agree modulo the conductor of $P$. Yet for $t>0$ the first sheet has index zero for $F$ and index two for $F'$. On the three outer sheets both functions have index one. The rank hypothesis in R is sharp.]
 
-[13] G. Ishikawa, #link("https://www.math.sci.hokudai.ac.jp/~ishikawa/IshikawaGoo-Kobe11-revised.pdf#page=3")[*Openings of differentiable map-germs and unfoldings*], definition preceding Definition 1.1. The relative differential kernel and finite-order calculations on pages 327–334 are developed here for the complete intersection source.
+[13] G. Ishikawa, #link("https://www.math.sci.hokudai.ac.jp/~ishikawa/IshikawaGoo-Kobe11-revised.pdf#page=3")[*Openings of differentiable map-germs and unfoldings*], definition preceding Definition 1.1. The relative differential kernel and finite-order calculations on pages 340–347 are developed here for the complete intersection source.
 
 #pagebreak()
-#tag[MINIMAL LINEAR INFORMATION   /   336]
+#tag[MINIMAL LINEAR INFORMATION   /   349]
 = The determinant decides which marks matter
 Assume some mark generates the critical ideal. On $V=P slash t P$ form $D(h)=det R(h)$ and the linear subspace
 $ N={v in V : partial_v D " is the zero polynomial"}. $
@@ -6183,14 +6417,14 @@ This uses the directional derivative as a polynomial on all of $V$. It can be co
 
 #band[*Theorem S.* The quotient $V slash N$ suffices for gradient generation and every real labelled index. It is the smallest linear quotient for deciding generation over $CC$. If some real generating mark has a definite Hessian on some real half-branch, it is also the smallest linear quotient for recovering all real labelled indices, even among marks already known to generate.]
 
-*Proof.* Translation by each $v in N$ preserves $D$ along entire lines. Every segment between generating marks with the same image stays invertible, so the block indices on page 332 are constant. Conversely over $CC$, if $partial_v D$ is nonzero, choose $h$ with $D(h) partial_v D(h) != 0$. The polynomial $D(h+s v)$ is nonconstant and has a complex root. A linear statistic killing $v$ cannot detect the loss of generation.
+*Proof.* Translation by each $v in N$ preserves $D$ along entire lines. Every segment between generating marks with the same image stays invertible, so the block indices on page 345 are constant. Conversely over $CC$, if $partial_v D$ is nonzero, choose $h$ with $D(h) partial_v D(h) != 0$. The polynomial $D(h+s v)$ is nonconstant and has a complex root. A linear statistic killing $v$ cannot detect the loss of generation.
 
 In the real case use the definite half-branch and one generating mark $h_0$ giving definiteness. Up to a constant the determinant is the product of the determinants of the signed blocks on this branch, by block triangularity. Thus a direction outside $N$ changes at least one block by a nonzero real symmetric matrix. A quadratic form of this change is nonzero on some vector. For one sign of sufficiently large $s$, that vector in the changed block of $h_0+s v$ has sign opposite to the original definite sign. Avoid the finitely many roots of $D$ on this line. The total index has changed, proving necessity. #h(1fr) □
 
-For a linear observation of the heights, consider the possible differences in its kernel intersected with $P$, reduced into $V$. If this image is a vector subspace, containment in $N$ suffices and in the definite case is necessary. In particular testing successive truncations gives the optimal common jet precision by finite linear algebra. The upper bound on page 333 terminates the search.
+For a linear observation of the heights, consider the possible differences in its kernel intersected with $P$, reduced into $V$. If this image is a vector subspace, containment in $N$ suffices and in the definite case is necessary. In particular testing successive truncations gives the optimal common jet precision by finite linear algebra. The upper bound on page 346 terminates the search.
 
 #pagebreak()
-#tag[PRODUCT ORDERS   /   337]
+#tag[PRODUCT ORDERS   /   350]
 = One sign per factor
 Suppose a real order comes with the presentation
 $ G_j (x)=product_(l=1)^(n_j)(x_j-r_(j l)(t)), quad 1<=j<=k, $
@@ -6202,33 +6436,33 @@ All $2^k$ sign lists $(sigma_j)$ occur. A comparison of the two heights on any o
 
 *Proof.* The displayed equations give a minimal presentation. For any stationary lift, $C_F D_x G$ is symmetric modulo the ideal. In the central algebra with relations $x_j^(n_j)=0$, the off-diagonal identity reads
 $ (C_F)_(i j) n_j x_j^(n_j-1)=(C_F)_(j i) n_i x_i^(n_i-1). $
-Compare the pure power of $x_j$ to obtain $R(h)_(i j)=0$ for $i != j$. The diagonal entries are nonzero by Q. Choose their signs as $sigma_j$. Smith reduction of the diagonal Jacobian on each sheet gives the formula by page 332, since the sign of the derivative at a root is $(-1)^(n_j-l_j)$.
+Compare the pure power of $x_j$ to obtain $R(h)_(i j)=0$ for $i != j$. The diagonal entries are nonzero by Q. Choose their signs as $sigma_j$. Smith reduction of the diagonal Jacobian on each sheet gives the formula by page 345, since the sign of the derivative at a root is $(-1)^(n_j-l_j)$.
 
 Hold the other variables at roots. Along an edge the remaining derivative is exactly $(C_F)_(j j) G_j$. Its sign on an adjacent open interval is $sigma_j$ times the sign of $G_j$ there, so the sign of the oriented height difference determines $sigma_j$. Taking sums of independently signed primitives of the $G_j$ realizes every list. Two different lists give different labelled indices, since moving along an edge changes the index by a signed unit determined by that factor. The binary lower bound follows. #h(1fr) □
 
 The presentation, order of roots and edge labels are part of this comparison. The result concerns the additional information about the potential once the order and its factors are known.
 
 #pagebreak()
-#tag[OPTIMAL PRECISION FOR PRODUCTS   /   338]
+#tag[OPTIMAL PRECISION FOR PRODUCTS   /   351]
 = The closest pair need not set the precision
 In Theorem T put
 $ a_j=min_(l!=r) v(r_(j l)-r_(j r)), quad
  p_j=(n_j+1)a_j, quad p=max_j p_j. $
 All valuations on this page use $v(t)=1$. The exponents $a_j$ are read from two-sheet colengths along factor edges. Terms through degree $p$ of all labelled height differences suffice, and terms through degree $p-1$ do not suffice in general for this very same order.
 
-*Proof.* On $t>0$, pick adjacent roots in factor $j$ belonging to two consecutive distinct clusters after subtracting one root and dividing by $t^(a_j)$. The integral of $G_j$ between them has exact valuation $p_j$. The change of variable contributes one power of $t^(a_j)$ and all factors together contribute $n_j$ more. The limiting polynomial has constant nonzero sign inside the limiting open gap and its integral cannot vanish. Including $(C_F)_(j j)$ multiplies this limit by the nonzero central coefficient. Page 337 now recovers $sigma_j$ and hence the indices on both sides.
+*Proof.* On $t>0$, pick adjacent roots in factor $j$ belonging to two consecutive distinct clusters after subtracting one root and dividing by $t^(a_j)$. The integral of $G_j$ between them has exact valuation $p_j$. The change of variable contributes one power of $t^(a_j)$ and all factors together contribute $n_j$ more. The limiting polynomial has constant nonzero sign inside the limiting open gap and its integral cannot vanish. Including $(C_F)_(j j)$ multiplies this limit by the nonzero central coefficient. Page 350 now recovers $sigma_j$ and hence the indices on both sides.
 
-All edge integrals of $G_j$ have order at least $p_j$ by the same change of variable. In the separated potentials used on page 337, choose a primitive based at one root and flip its sign in a factor attaining $p$. All heights still agree through degree $p-1$ while the labelled index function changes. #h(1fr) □
+All edge integrals of $G_j$ have order at least $p_j$ by the same change of variable. In the separated potentials used on page 350, choose a primitive based at one root and flip its sign in a factor attaining $p$. All heights still agree through degree $p-1$ while the labelled index function changes. #h(1fr) □
 
 == Examples
 For $G=x(x-t)(x-t-t^N)$ with $N>1$, precision four suffices although the conductor of the ordinary order at either close root grows with $N$. For $G_j=x_j^2-t^(2a_j)$ the answer is $3 max_j a_j$ for $2^k$ real sheets.
 
-The second example makes the quotient on page 336 explicit. Write $h=sum_S c_S product_(j in S)x_j$ with $c_S in O$. Then $h in P$ precisely when $v(c_S)>=2 max_(j in S) a_j$ for every nonempty $S$. Indeed the derivative in direction $j$ must be in $2x_j A$. Subtracting $G_j$ times that derivative divided in $A$ by $2x_j$ kills it. The singleton coefficients give $R(h)_(j j)=-3/2 (c_({j})/t^(2a_j))(0)$, and higher products contribute zero by degree. Thus the minimal linear quotient has dimension $k$.
+The second example makes the quotient on page 349 explicit. Write $h=sum_S c_S product_(j in S)x_j$ with $c_S in O$. Then $h in P$ precisely when $v(c_S)>=2 max_(j in S) a_j$ for every nonempty $S$. Indeed the derivative in direction $j$ must be in $2x_j A$. Subtracting $G_j$ times that derivative divided in $A$ by $2x_j$ kills it. The singleton coefficients give $R(h)_(j j)=-3/2 (c_({j})/t^(2a_j))(0)$, and higher products contribute zero by degree. Thus the minimal linear quotient has dimension $k$.
 
 #pagebreak()
-#tag[REAL DETERMINANT FACTORS   /   339]
+#tag[REAL DETERMINANT FACTORS   /   352]
 = A minimal quotient without definiteness
-In the real setting of page 336 suppose the input is promised to generate. Factor $D$ over $RR$ and retain the distinct irreducible factors $p$. At a real point of $p=0$ with $d p != 0$ and all other factors nonzero, a small ball has two sides. The vector of labelled indices is constant on each side, by page 332. Call $p$ active if at some such point the vectors differ. Put
+In the real setting of page 349 suppose the input is promised to generate. Factor $D$ over $RR$ and retain the distinct irreducible factors $p$. At a real point of $p=0$ with $d p != 0$ and all other factors nonzero, a small ball has two sides. The vector of labelled indices is constant on each side, by page 345. Call $p$ active if at some such point the vectors differ. Put
 $ N_R=⋂_(p " active") {v in V : partial_v p=0 " identically"}. $
 Use $N_R=V$ for an empty intersection.
 
@@ -6241,9 +6475,9 @@ Conversely take $v in N_R$, $v != 0$. Consider any segment parallel to $v$ with 
 The criterion also works if only a specified list of branches or a single side matters. Use just those indices in the definition of activity. It does not decide generation on the omitted determinant factors.
 
 #pagebreak()
-#tag[TESTING A REAL FACTOR   /   340]
+#tag[TESTING A REAL FACTOR   /   353]
 = Which crossings change an index?
-For one half-branch assemble the signed blocks on page 332 into a single real symmetric matrix $B(h)$ of linear forms. Over the localization of the polynomial ring at an irreducible factor $p$, diagonalize by congruence as
+For one half-branch assemble the signed blocks on page 345 into a single real symmetric matrix $B(h)$ of linear forms. Over the localization of the polynomial ring at an irreducible factor $p$, diagonalize by congruence as
 $ B(h) tilde.op "diag"(p^(a_j) u_j), quad a_j>=0, $
 where every $u_j$ is a unit there. This ring is a discrete valuation ring. Pick an entry of least order. If no diagonal entry attains it, add the corresponding two basis vectors to obtain a diagonal pivot, using that two is a unit. Clear its row and column and continue.
 
@@ -6251,17 +6485,17 @@ where every $u_j$ is a unit there. This ring is a discrete valuation ring. Pick 
 $ sum_(j : a_j " odd") "sign"(u_j). $
 A factor is active exactly when this sum is nonzero at some such point for at least one selected half-branch.]
 
-This is immediate from the signs of the diagonal entries. Excluding the extra polynomial zeros loses no open patch by the divisibility argument on page 339. Thus deciding activity reduces to finitely many polynomial sign conditions. An odd determinant multiplicity forces a jump wherever a smooth real patch exists and a half-branch is selected. Even multiplicity requires the signed sum. Compare the classical partial-signature approach to spectral flow [14].
+This is immediate from the signs of the diagonal entries. Excluding the extra polynomial zeros loses no open patch by the divisibility argument on page 352. Thus deciding activity reduces to finitely many polynomial sign conditions. An odd determinant multiplicity forces a jump wherever a smooth real patch exists and a half-branch is selected. Even multiplicity requires the signed sum. Compare the classical partial-signature approach to spectral flow [14].
 
 == A real loss of information that is harmless
 In two real variables put $z=x+i y$ and take the real part of $z^3/3-t^2 z$. On complexification the order is the product presentation $z^2=t^2$, $w^2=t^2$ in independent coordinates $z,w$, with conjugation interchanging them. The two real sheets satisfy $z=w=plus.minus t$.
 
-By page 337 the central gradient matrix in these coordinates is diagonal. Its entries are conjugate for real potentials and all such pairs occur by taking real parts of complex multiples of the displayed function. Thus the determinant is proportional to $a^2+b^2$ in two independent real coordinates on the mark space. There is no active factor. All generating marks give index one on both real sheets. The generation test still uses both coordinates.
+By page 350 the central gradient matrix in these coordinates is diagonal. Its entries are conjugate for real potentials and all such pairs occur by taking real parts of complex multiples of the displayed function. Thus the determinant is proportional to $a^2+b^2$ in two independent real coordinates on the mark space. There is no active factor. All generating marks give index one on both real sheets. The generation test still uses both coordinates.
 
 [14] Giambò, Piccione and Portaluri, #link("https://comptes-rendus.academie-sciences.fr/mathematique/articles/10.1016/j.crma.2004.01.004/")[*Computation of the Maslov index and the spectral flow via partial signatures*].
 
 #pagebreak()
-#part[XXIII   /   Caustic, Maxwell and Stokes multiplicities][GENERIC DEFORMATIONS   /   341]
+#part[XXIV   /   Caustic, Maxwell and Stokes multiplicities][GENERIC DEFORMATIONS   /   354]
 = Multiplicity of the caustic <caustic>
 Let $f:(CC^n,0) arrow.r (CC,0)$ have an isolated critical point of Milnor number $mu$. The *caustic* of a versal deformation is the reduced locus of parameters with a degenerate critical point nearby. Let $C(f)$ be its multiplicity at the origin, zero for the empty germ. Vassiliev [15, p. 2] asks whether $C(f)<=n mu$ in general. The following argument gives an affirmative answer.
 
@@ -6272,7 +6506,7 @@ $ C(f)=-2 Z'_0 = sum_i b_i <= mu(n-c)
  <= n mu (1-mu^(-1/n)). $
 In fact $b_i<=n-c$ separately on each sheet. Equality of the two ends holds exactly when the first nonzero homogeneous part of $f$ has an isolated critical point.]
 
-Here $b_i$ is itself the loss in colength on deleting one label, by page 149. Thus the bounds concern measurements of the evaluation action. The proof of the bound on $b_i$ uses ordinary inverse branches. Even the assertion $C(f)<n mu$ requires no threshold estimate. The threshold gives a sharp improvement in terms of $n$ and $mu$ and specifies its equality cases.
+Here $b_i$ is itself the loss in colength on deleting one label, by page 162. Thus the bounds concern measurements of the evaluation action. The proof of the bound on $b_i$ uses ordinary inverse branches. Even the assertion $C(f)<n mu$ requires no threshold estimate. The threshold gives a sharp improvement in terms of $n$ and $mu$ and specifies its equality cases.
 
 One may first split off nonsingular quadratic variables and use the residual dimension in the last bound. The Milnor number and the caustic are unchanged. The case of residual dimension zero has $mu=1$ and $C(f)=0$.
 
@@ -6280,30 +6514,30 @@ One may first split off nonsingular quadratic variables and use the residual dim
 [15] V. A. Vassiliev, #link("https://arxiv.org/pdf/1701.03909#page=2")[*Multiplicities of bifurcation sets of Pham singularities*], question after (5). We address the stated inequality here. We make no assertion about priority or whether that question remained open.
 
 #pagebreak()
-#tag[REDUCED DISCRIMINANT   /   342]
+#tag[REDUCED DISCRIMINANT   /   355]
 = Why a norm counts once
 Use a large polynomial unfolding
 $ F(x,a,b)=f(x)-a dot x - sum_j b_j phi_j (x), $
-including all nonlinear monomials through at least degree five and enough to span the central critical algebra together with linear functions and one. A free constant can be added. This is versal by the flow on page 320. In general we use right versality with constants included or supplied separately.
+including all nonlinear monomials through at least degree five and enough to span the central critical algebra together with linear functions and one. A free constant can be added. This is versal by the flow on page 333. In general we use right versality with constants included or supplied separately.
 
-All such versal families have the same reduced caustic multiplicity. Indeed take a basis of the central algebra as on page 320. The map to the corresponding unfolding has differential given, up to coordinates, by reduction of the parameter derivatives modulo $I$. This is onto for a versal family, by applying versality to the basis unfolding and differentiating. Thus the map is a submersion. The caustic pulls back and adding smooth parameters preserves multiplicity.
+All such versal families have the same reduced caustic multiplicity. Indeed take a basis of the central algebra as on page 333. The map to the corresponding unfolding has differential given, up to coordinates, by reduction of the parameter derivatives modulo $I$. This is onto for a versal family, by applying versality to the basis unfolding and differentiating. Thus the map is a submersion. The caustic pulls back and adding smooth parameters preserves multiplicity.
 
 #band[In the displayed unfolding a reduced local equation of the caustic, up to a unit, is the norm of the state Hessian determinant in the finite critical algebra.]
 
-*Proof.* The critical incidence is smooth since the equations solve for $a$. Its projection to the parameters is finite flat of degree $mu$ locally, by the parameter argument on page 317. The norm vanishes precisely over a degenerate point. On the incidence, quadratic perturbations give all symmetric Hessians and cubic perturbations give all third derivatives after lower jets are fixed. Generically on the determinant divisor there is exactly one null direction with nonzero third derivative along it. The exceptional conditions have codimension at least two in the incidence.
+*Proof.* The critical incidence is smooth since the equations solve for $a$. Its projection to the parameters is finite flat of degree $mu$ locally, by the parameter argument on page 330. The norm vanishes precisely over a degenerate point. On the incidence, quadratic perturbations give all symmetric Hessians and cubic perturbations give all third derivatives after lower jets are fixed. Generically on the determinant divisor there is exactly one null direction with nonzero third derivative along it. The exceptional conditions have codimension at least two in the incidence.
 
 Two distinct degenerate points also project to codimension at least two. At fixed distinct positions the two gradients and both Hessians can be specified independently. To prescribe jets of order two at one, multiply by the cube of an affine form zero at the other and invert this factor to order two at the first. Degree five suffices. The $2n+2$ conditions on the parameters have $2n$ free position coordinates. Finiteness of the projection preserves the dimension bound on taking closure.
 
 At the remaining general point eliminate the nonsingular variables. The last derivative has a double zero, and a linear perturbation varies its constant term transversely. Weierstrass preparation gives a quadratic with simple discriminant divisor. The product of its two root derivatives is minus that discriminant. All omitted factors are units. #h(1fr) □
 
 #pagebreak()
-#tag[LINEAR PERTURBATIONS   /   343]
+#tag[LINEAR PERTURBATIONS   /   356]
 = Which slice computes the multiplicity?
 An arbitrary subfamily can overcount the caustic. We show that the special perturbations $f-t a dot x$ suffice for the multiplicity in the entire versal base.
 
 For general $a$ in a small ball write $X_i (t,a)$ for the $mu$ solutions of $G(x)=t a$. After a common substitution $t=u^L$ these are holomorphic in $(u,a)$ and zero at $u=0$. Indeed the first nonzero homogeneous term of the discriminant of $G$ is nonzero on a suitable ball. The punctured disk times this ball has cyclic fundamental group. After killing the finite permutation, bounded branches extend across zero. Shrink further so the leading coefficients under consideration do not vanish.
 
-Take a general line $(t a,t b)$ in the larger family of page 342. Its equations have the form
+Take a general line $(t a,t b)$ in the larger family of page 355. Its equations have the form
 $ G(x)=t(a+R_b (x)), quad R_b (0)=0. $
 On branch $i$ solve
 $ a_i=a+R_b (X_i (t,a_i)), quad Y_i=X_i (t,a_i). $
@@ -6313,19 +6547,19 @@ The implicit derivative in $a_i$ of the equation with all terms on the left is t
 
 Indeed $D_a X_i=t(D G(X_i))^(-1)$ has entries vanishing at zero. Factoring $D G(Y_i)$ from $D G(Y_i)-t D R_b (Y_i)$ leaves a determinant with constant term one. Substitution of $a_i$ preserves the original leading term. For positions subtract $X_j (t,a_i)$ between $Y_i$ and $Y_j$. The term due to changing $a_i$ to $a_j$ has order strictly larger than $v(Y_i-Y_j)$, since $a_i-a_j$ has at least that order and $D_a X_j$ vanishes. Here vector order is the minimum of its coordinate orders.
 
-The norm on a general line therefore has order $sum_i b_i$. This proves the first equalities of V by pages 148 and 342. No assumption that the image of a branch divisor of $G$ occurs with multiplicity one is needed.
+The norm on a general line therefore has order $sum_i b_i$. This proves the first equalities of V by pages 161 and 355. No assumption that the image of a branch divisor of $G$ occurs with multiplicity one is needed.
 
 #pagebreak()
-#tag[INVERSE BRANCHES   /   344]
+#tag[INVERSE BRANCHES   /   357]
 = Two bounds on each sheet
-These estimates work for every finite holomorphic map germ $G:(CC^n,0) arrow.r (CC^n,0)$. Let $r_i=v(X_i)>0$ in the notation of page 343. Differentiation with respect to the direction does not decrease the generic order, since the coefficients of the series vary holomorphically and the first nonzero term was chosen generically. Hence
+These estimates work for every finite holomorphic map germ $G:(CC^n,0) arrow.r (CC^n,0)$. Let $r_i=v(X_i)>0$ in the notation of page 356. Differentiation with respect to the direction does not decrease the generic order, since the coefficients of the series vary holomorphically and the first nonzero term was chosen generically. Hence
 $ n-b_i=v(det D_a X_i)>=n r_i. $
 In particular $sum b_i<n mu$. This already proves the inequality asked in [15]. On a branch of ramification index $e$, every one of its $e$ sheets has $r_i>=1/e$. Thus each branch saves at least $n$ in this estimate.
 
 == The threshold bound
 Use the convention that $c$ is the supremum of $s$ for which $norm(G(x))^(-2s)$ is locally integrable in complex volume at zero. For $0<s<c$ change variables to $y=G(x)$ off the branch locus. The integrand in $y$ becomes
 $ norm(y)^(-2s) sum_(G(x)=y) abs(det D G(x))^(-2). $
-All summands are nonnegative. Integrate in a small open set of directions $y=t(1,z)$ where the leading coefficients of page 343 stay bounded away from zero and infinity after shrinking. A fixed angular sector of the punctured $t$-disk suffices to follow a single sheet. The complex volume factor is $abs(t)^(2(n-1))$ and $norm(y)$ is comparable with $abs(t)$ there.
+All summands are nonnegative. Integrate in a small open set of directions $y=t(1,z)$ where the leading coefficients of page 356 stay bounded away from zero and infinity after shrinking. A fixed angular sector of the punctured $t$-disk suffices to follow a single sheet. The complex volume factor is $abs(t)^(2(n-1))$ and $norm(y)$ is comparable with $abs(t)$ there.
 
 #band[The radial integral for sheet $i$ is comparable to
 $ integral_0^epsilon rho^(2(n-1)-2s-2b_i+1) dif rho. $
@@ -6334,7 +6568,7 @@ Its finiteness forces $s+b_i<n$. Letting $s$ increase to $c$ gives $b_i<=n-c$.]
 This use of a generic sector gives an inequality only. More special directions can affect integrability. For example $G=(x^p,y^q)$ has $b_i=2-1/p-1/q$ on all sheets and $c=1/p+1/q$ by direct integration. The bound can therefore be sharp even with unequal exponents.
 
 #pagebreak()
-#tag[SHARP CONSTANT   /   345]
+#tag[SHARP CONSTANT   /   358]
 = When the homogeneous bound is attained
 Keep the gradient ideal $I$. Let $e_j$ be the mixed multiplicity of $j$ copies of $I$ and $n-j$ copies of the maximal ideal. Then $e_0=1$, $e_1="ord"(I)$ and $e_n=mu$, the last equality because $I$ is a parameter ideal. Write $p=e_1$.
 
@@ -6354,9 +6588,9 @@ Conversely suppose the initial gradient forms have no common projective zero. Pu
 [18] T. de Fernex, L. Ein and M. Mustaţă, #link("https://arxiv.org/pdf/math/0205171")[*Multiplicities and log canonical threshold*], Theorems 1.2 and 1.4.
 
 #pagebreak()
-#tag[CRITICAL VALUES   /   346]
+#tag[CRITICAL VALUES   /   359]
 = A derivative in a generic direction <maxwell>
-Return to a full versal deformation $F(x,u)$, taking $f(0)=0$ and including a constant parameter. Write $u=t a$ and choose a generic direction. Work over a small ball of directions with holomorphic labelled branches after a common power substitution, as on page 343. Let $p_i$ be the critical points and $h_i=F(p_i,t a)$ their values. The parameter derivatives evaluated there form a matrix
+Return to a full versal deformation $F(x,u)$, taking $f(0)=0$ and including a constant parameter. Write $u=t a$ and choose a generic direction. Work over a small ball of directions with holomorphic labelled branches after a common power substitution, as on page 356. Let $p_i$ be the critical points and $h_i=F(p_i,t a)$ their values. The parameter derivatives evaluated there form a matrix
 $ V_(j i)=(partial_(u_j) F)(p_i,t a). $
 Its rows generate the entire evaluation order $A$ by versality, finiteness and Nakayama. For a fixed nonzero complex column $w$ put
 $ lambda(w)=min_j v((V w)_j). $
@@ -6369,42 +6603,42 @@ $ v(sum_i w_i h_i)=1+lambda(w). $]
 $ sum_j a_j partial_(a_j) H=t partial_t H. $
 This follows on the punctured family by varying $t a$ radially. The first nonzero exponent of $H$ is positive, so the right side has the same order as $H$. The two bounds coincide. Finitely many generic requirements can be imposed together. #h(1fr) □
 
-For $w=e_i-e_j$ one gets $lambda(w)=v(p_i-p_j)=delta({i,j})$. The coordinates are among the available analytic functions and every analytic difference belongs to their difference ideal. This order is also unchanged in the passage to a linear perturbation on page 343. The formula for general $w$ uses the full versal directions. Special perturbations can leave a linear relation between distinct heights identically zero.
+For $w=e_i-e_j$ one gets $lambda(w)=v(p_i-p_j)=delta({i,j})$. The coordinates are among the available analytic functions and every analytic difference belongs to their difference ideal. This order is also unchanged in the passage to a linear perturbation on page 356. The formula for general $w$ uses the full versal directions. Special perturbations can leave a linear relation between distinct heights identically zero.
 
 #pagebreak()
-#tag[MAXWELL MULTIPLICITY   /   347]
+#tag[MAXWELL MULTIPLICITY   /   360]
 = Two loci from one evaluation action
-Let $M(f)$ be the multiplicity of the reduced closure of the locus of two distinct Morse points of equal value in the versal base. Write $D=delta(E)$ and $c_(i j)=delta({i,j})$ for the full and pair colengths over a generic line, in base units. One can use the gradient line of page 341.
+Let $M(f)$ be the multiplicity of the reduced closure of the locus of two distinct Morse points of equal value in the versal base. Write $D=delta(E)$ and $c_(i j)=delta({i,j})$ for the full and pair colengths over a generic line, in base units. One can use the gradient line of page 354.
 
 #band[*Theorem W.* With $N=binom(mu,2)$, the two multiplicities are
 $ C(f)=2D, quad M(f)=N+sum_(i<j)c_(i j)-3D. $
 In particular the full and pair first variations determine both. Moreover
 $ N-C(f)<=M(f)<=3/2(N-C(f)). $]
 
-*Proof.* The first formula is V. The discriminant of the monic polynomial of critical values is the product of all squared height differences. On the simple locus the heights are independent local coordinates after retaining unused smooth parameters, by the rank of $V$ on page 346. Hence a generic Maxwell point contributes order two. At a generic caustic point there is a single fold as on page 342. The two nearby critical values differ to order $3/2$ in a transverse parameter, by integrating the quadratic derivative times a unit between its two roots. Other values are generically distinct and different from the fold value. Indeed on the caustic the evaluations at the distinct points are independent even with the null derivative prescribed to be zero, by surjection onto the whole critical algebra.
+*Proof.* The first formula is V. The discriminant of the monic polynomial of critical values is the product of all squared height differences. On the simple locus the heights are independent local coordinates after retaining unused smooth parameters, by the rank of $V$ on page 359. Hence a generic Maxwell point contributes order two. At a generic caustic point there is a single fold as on page 355. The two nearby critical values differ to order $3/2$ in a transverse parameter, by integrating the quadratic derivative times a unit between its two roots. Other values are generically distinct and different from the fold value. Indeed on the caustic the evaluations at the distinct points are independent even with the null derivative prescribed to be zero, by surjection onto the whole critical algebra.
 
-Thus the discriminant divisor is three times the caustic plus twice the Maxwell divisor, as in [15, p. 4]. Taking the multiplicity on a general line, page 346 gives $3C+2M=2N+2 sum c_(i j)$. This proves the formula.
+Thus the discriminant divisor is three times the caustic plus twice the Maxwell divisor, as in [15, p. 4]. Taking the multiplicity on a general line, page 359 gives $3C+2M=2N+2 sum c_(i j)$. This proves the formula.
 
 A generic linear state coordinate separates at the exact pair orders. Its powers give a Vandermonde determinant, so $D<=sum c_(i j)$. For the other bound, restrict the function to the segment between two critical points. Its first derivative vanishes at both ends and its third derivative has order at least $3c_(i j)$ in the segment parameterization. Taylor expansion gives $1+c_(i j)>=3c_(i j)$, hence $c_(i j)<=1/2$. Substitution gives both inequalities. #h(1fr) □
 
 #pagebreak()
-#tag[EXTREMES   /   348]
+#tag[EXTREMES   /   361]
 = The two equality cases
 Assume $mu>1$ and first split off nonsingular quadratic variables. Write $k$ for the remaining dimension. Pair contacts are preserved under analytic state isomorphism and by adjoining the zero coordinates in a split presentation.
 
 #band[The lower bound of W is attained exactly at corank one. The upper bound is attained exactly when the residual cubic has an isolated critical point. The cases overlap at $mu=2$.]
 
-For the lower bound, equality says that the projected linear coordinate of page 347 generates the order, since the suborder has the same colength. This forces embedding dimension at most one on the special fiber, whose cotangent dimension is $k$. Conversely in one variable that coordinate generates the full order. In particular the lower endpoint at $mu$ is $(mu-1)(mu-2)/2$ for the univariate power.
+For the lower bound, equality says that the projected linear coordinate of page 360 generates the order, since the suborder has the same colength. This forces embedding dimension at most one on the special fiber, whose cotangent dimension is $k$. Conversely in one variable that coordinate generates the full order. In particular the lower endpoint at $mu$ is $(mu-1)(mu-2)/2$ for the univariate power.
 
-For the upper bound all contacts have to be $1/2$. Use the gradient inverse $G(x)=t a$ of page 343. The average of the positions is a holomorphic trace divided by $mu$, zero at the origin. Thus each sheet has position order at least $1/2$. In the variables $x=t^(1/2) z$ all positions stay bounded and specialize to solutions of
+For the upper bound all contacts have to be $1/2$. Use the gradient inverse $G(x)=t a$ of page 356. The average of the positions is a holomorphic trace divided by $mu$, zero at the origin. Thus each sheet has position order at least $1/2$. In the variables $x=t^(1/2) z$ all positions stay bounded and specialize to solutions of
 $ Q(z)=a, $
-where $Q$ is the degree-two part of $G$. This holds over an open set of $a$, so $Q$ is dominant and its generic affine fiber is simple and finite. The specialized solutions are distinct because all contacts are exactly $1/2$. Bézout gives $mu<=2^k$. On the other hand $I$ is contained in the square of the maximal ideal, so its multiplicity is at least $2^k$ by comparing powers. The monomial argument on page 345 forces absence of common projective zeros. The converse follows from the same scaling with $p=2$.
+where $Q$ is the degree-two part of $G$. This holds over an open set of $a$, so $Q$ is dominant and its generic affine fiber is simple and finite. The specialized solutions are distinct because all contacts are exactly $1/2$. Bézout gives $mu<=2^k$. On the other hand $I$ is contained in the square of the maximal ideal, so its multiplicity is at least $2^k$ by comparing powers. The monomial argument on page 358 forces absence of common projective zeros. The converse follows from the same scaling with $p=2$.
 
 == Example
 For the sum of $k$ cubes, $mu=2^k$, $C=k 2^(k-1)$ and $M=3(N-C)/2$. At $k=2$ this gives $C=4$, $M=3$. A univariate germ of the same Milnor number has $C=3$, $M=3$. The two origins of the equal Maxwell count are visible in the full and pair readings.
 
 #pagebreak()
-#tag[GENERALIZED STOKES SETS   /   349]
+#tag[GENERALIZED STOKES SETS   /   362]
 = A measurement for each linear relation
 Fix a nonzero vector $w in CC^mu$ of sum zero, considered up to scaling. Let $W$ be its orbit of distinct lines under permutations. Except for the pair-difference orbit, consider the closure of the locus on the Morse part of the versal base where
 $ sum_i w_i h_i=0 $
@@ -6412,19 +6646,19 @@ for some ordering. Take the reduced structure. Examples include the mixed Stokes
 
 #band[*Theorem X.* The multiplicity of this locus is
 $ sum_([w] in W)(1+lambda(w)), $
-using the contracted evaluation columns of page 346 on one generic versal line. For the pair-difference orbit the sum counts $M+3 C/2$, as in W.]
+using the contracted evaluation columns of page 359 on one generic versal line. For the pair-difference orbit the sum counts $M+3 C/2$, as in W.]
 
 *Proof.* Form a polynomial in the ordered values by multiplying one linear form per line in $W$. Permutation acts on this product by a character. If a transposition changed its sign the product would vanish on that pair hyperplane, which would force a pair factor. Thus the polynomial is symmetric and gives a holomorphic function of the critical-value polynomial.
 
-There is no extra caustic component. At a generic fold the only forced linear relation is equality of the two coalescing values, by the independent evaluations on page 347. Off the caustic the map to ordered values is submersive. Each factor occurs simply there and distinct hyperplanes have intersection of codimension two. This proves that the symmetric product is a reduced equation of the specified closure. Take its order on the line using page 346. #h(1fr) □
+There is no extra caustic component. At a generic fold the only forced linear relation is equality of the two coalescing values, by the independent evaluations on page 360. Off the caustic the map to ordered values is submersive. Each factor occurs simply there and distinct hyperplanes have intersection of codimension two. This proves that the symmetric product is a reduced equation of the specified closure. Take its order on the line using page 359. #h(1fr) □
 
 == What the tensor supplies
 For W ordinary colengths suffice, with no height labels or signs. For X one can ask for one additional column per relation by a specified linear combination before forming the one-sheet tensor. Its negative first variation is $lambda(w)$. Classically this is the valuation of the ideal of weighted row sums. In particular the answer uses cancellation of leading coefficients. A calculation using the orders of individual entries of $V$ alone would miss it.
 
 #pagebreak()
-#tag[SECTIONAL LOWER BOUND   /   350]
+#tag[SECTIONAL LOWER BOUND   /   363]
 = A lower bound using only the Milnor number <polar>
-The inequalities on page 347 still involve $C(f)$. There is a sharp minimum for $M(f)$ at fixed $mu$. Split off nonsingular quadratic variables and write $k$ for the residual dimension. Assume $mu>1$. For $k>=2$ let $d$ be the Milnor number of a generic hyperplane section of the residual germ. Put $d=1$ for $k=1$.
+The inequalities on page 360 still involve $C(f)$. There is a sharp minimum for $M(f)$ at fixed $mu$. Split off nonsingular quadratic variables and write $k$ for the residual dimension. Assume $mu>1$. For $k>=2$ let $d$ be the Milnor number of a generic hyperplane section of the residual germ. Put $d=1$ for $k=1$.
 
 #band[*Theorem Y.* For an arbitrary isolated holomorphic critical point,
 $ M(f)>=binom(mu-1,2). $
@@ -6433,19 +6667,19 @@ Equality holds precisely for $k=1$ or for $k=2$ with nonzero residual cubic. In 
 The equality class includes all simple types and also germs with moduli. For $k>=2$ the derivatives of a generic section have order at least two, so $d>=2^(k-1)$ by comparison of powers of ideals. When $k=2$ the section is univariate and $d$ is the multiplicity of the residual function minus one. Thus the asserted equality class is exactly $d<=2$.
 
 == Change the parameter on the same curve
-Work in residual variables $z$. Choose a generic direction $a$ and put $x=a dot z$, completing this to coordinates $(x,y)$. The curve of page 343 is the polar curve
+Work in residual variables $z$. Choose a generic direction $a$ and put $x=a dot z$, completing this to coordinates $(x,y)$. The curve of page 356 is the polar curve
 $ B: quad f_y=0, quad t=f_x. $
-Here $B$ also denotes its local ring. Over $t$ it has degree $mu$. Over $x$ it has degree $d$. To check finiteness in the second direction, write $z_i (t,a)$ for the inverse sheets and $H_i=f(z_i)-t a dot z_i$. The proof of page 346 applies to single values and pair differences with *only* the linear parameters, since $D_a H_i=-t z_i^("T")$. Differentiating in $t$ gives $partial_t H_i=-x_i$. Consequently
+Here $B$ also denotes its local ring. Over $t$ it has degree $mu$. Over $x$ it has degree $d$. To check finiteness in the second direction, write $z_i (t,a)$ for the inverse sheets and $H_i=f(z_i)-t a dot z_i$. The proof of page 359 applies to single values and pair differences with *only* the linear parameters, since $D_a H_i=-t z_i^("T")$. Differentiating in $t$ gives $partial_t H_i=-x_i$. Consequently
 $ v_t (x_i)=v_t (z_i), quad v_t (x_i-x_j)=v_t (z_i-z_j). $
 In particular no branch lies over $x=0$. The degree over $x$ is the length cut out by $f_y (0,y)=0$, as claimed. Every position over $x$ has $v_x (y)>=1$ by the first equality.
 
 #pagebreak()
-#tag[THE POLAR CURVE   /   351]
+#tag[THE POLAR CURVE   /   364]
 = Comparing the two plane projections
-Use $D_t$ and $D_x$ for full colengths of $B$ over the respective disks. All orders are in the indicated base units. In the plane $(x,t)$ let $R$ be the image of $CC\{x,t\}$ in $B$. By separation on page 350 this is a finite birational inclusion. Write $e=dim_CC (B slash R)$ and $mu_B$ for the Milnor number of the reduced curve. Page 148 gives
+Use $D_t$ and $D_x$ for full colengths of $B$ over the respective disks. All orders are in the indicated base units. In the plane $(x,t)$ let $R$ be the image of $CC\{x,t\}$ in $B$. By separation on page 363 this is a finite birational inclusion. Write $e=dim_CC (B slash R)$ and $mu_B$ for the Milnor number of the reduced curve. Page 161 gives
 $ mu_B=2D_t-mu+1=2D_x-d+1. $
 
-Over $t$ the order $R$ is generated by $x$, so its colength is $sum c_(i j)$ by page 350 and Vandermonde. Subtracting the proposed minimum from W gives
+Over $t$ the order $R$ is generated by $x$, so its colength is $sum c_(i j)$ by page 363 and Vandermonde. Subtracting the proposed minimum from W gives
 $ M(f)-binom(mu-1,2)=e-mu_B. $
 
 Over $x$, let $g_i (x)=f(x,y_i (x))$ be the values on the $d$ polar sheets. They vanish at zero. Their derivatives are the $t_i$, since $f_y=0$. These are distinct as series by birationality of $R$. For $H_x=sum_(i<j)v_x (g_i-g_j)$, the colength of $R$ over this second disk is $H_x-binom(d,2)$. Indeed $R$ is now generated by $t$, and differentiating each difference lowers its order by one. Both colength comparisons add the same $e$ by flat splitting and normalization in base units. Hence
@@ -6453,10 +6687,10 @@ Over $x$, let $g_i (x)=f(x,y_i (x))$ be the values on the $d$ polar sheets. They
 
 If $d=1$ this vanishes. At $d=2$ the residual section has one state variable $y$ with a cubic leading term. Its derivative is a unit times $(y-y_1)(y-y_2)$. Integration between the two roots gives $H_x=3v_x (y_1-y_2)=3D_x$, since the rescaled integral of $u(u-1)$ is nonzero.
 
-For $d>=3$, the contact estimate on pages 352–353 gives $H_x-3D_x>=binom(d,2)$ since all the positions have order at least one over $x$. The difference is then at least $d-1$. This proves Y subject to that estimate.
+For $d>=3$, the contact estimate on pages 365–366 gives $H_x-3D_x>=binom(d,2)$ since all the positions have order at least one over $x$. The difference is then at least $d-1$. This proves Y subject to that estimate.
 
 #pagebreak()
-#tag[CONTACTS ON THREE SHEETS   /   352]
+#tag[CONTACTS ON THREE SHEETS   /   365]
 = The cost of a third stationary point
 On a split analytic disk consider distinct positions $p_i$ through the origin and values $h_i$ of one analytic function stationary at them. Write $v$ in split units. On any subset $S$ let $D(S)$ be the colength of the values of *all* analytic functions. Put
 $ c_(i j)=v(p_i-p_j), quad E(S)=sum_(i<j, i,j in S)c_(i j)-D(S). $
@@ -6475,22 +6709,22 @@ with integral vectors $u,w$. Substitute in the function to get $L(X,Y)$. The two
 Divide that derivative by the monic factors at $i$ and $j$. The quotient retains the same divisibility by monic division. Integration between the two arguments contributes at least $3(c_(i j)-b)$ more. This proves the claim. #h(1fr) □
 
 #pagebreak()
-#tag[CONTACT TREE   /   353]
+#tag[CONTACT TREE   /   366]
 = A bound on every labelled subset
-Use the notation of page 352. For each pair let $r_(i j)$ be the largest minimum contact of a triple containing it, using only the given subset $S$. Set it to zero on a pair alone. Let $H(S)=sum_(i<j, i,j in S) v(h_i-h_j)$, allowing infinity.
+Use the notation of page 365. For each pair let $r_(i j)$ be the largest minimum contact of a triple containing it, using only the given subset $S$. Set it to zero on a pair alone. Let $H(S)=sum_(i<j, i,j in S) v(h_i-h_j)$, allowing infinity.
 
 #band[*Contact estimate.* For every $S$,
 $ H(S)-3D(S)>=sum_(i<j, i,j in S) r_(i j). $
 All quantities on the right are determined by pair readings. The inequality holds in base units as well as split units.]
 
-*Proof.* Set $q_(i j)=v(h_i-h_j)-3c_(i j)>=0$ by the segment argument on page 347. We need $sum q_(i j)+3E(S)>=sum r_(i j)$. Order the labels. The increment of $D$ at label $i$ is the minimum order of an analytic function there vanishing at all earlier points, by projection and its supported kernel. A linear factor costs $c_(i j)$ to kill $j$. To kill $j,k$ together costs $c_(i j)+c_(i k)-E({i,j,k})$ by the same increment formula. Products add costs. Thus any disjoint pairing of earlier labels saves at least the sum of these triple terms.
+*Proof.* Set $q_(i j)=v(h_i-h_j)-3c_(i j)>=0$ by the segment argument on page 360. We need $sum q_(i j)+3E(S)>=sum r_(i j)$. Order the labels. The increment of $D$ at label $i$ is the minimum order of an analytic function there vanishing at all earlier points, by projection and its supported kernel. A linear factor costs $c_(i j)$ to kill $j$. To kill $j,k$ together costs $c_(i j)+c_(i k)-E({i,j,k})$ by the same increment formula. Products add costs. Thus any disjoint pairing of earlier labels saves at least the sum of these triple terms.
 
-For $n=abs(S)>=3$ let $b$ be the smallest contact. Group labels by contact strictly greater than $b$, splitting groups of size two into singletons. Each pair across groups has $r_(i j)=b$. If some group has at least three labels, process such a group first and keep groups consecutive. Use optimal separators inside each group. For each new label with $l>=3$ preceding outsiders, pair the outsiders uniformly, leaving one unpaired if necessary. Each paired triple saves at least the average of $(b-q_(i j))_+$ on its two edges from $i$, by page 352. The expected saving is at least $floor(l/2)/l>=1/3$ times the sum of these deficits. Induction within the groups proves the result.
+For $n=abs(S)>=3$ let $b$ be the smallest contact. Group labels by contact strictly greater than $b$, splitting groups of size two into singletons. Each pair across groups has $r_(i j)=b$. If some group has at least three labels, process such a group first and keep groups consecutive. Use optimal separators inside each group. For each new label with $l>=3$ preceding outsiders, pair the outsiders uniformly, leaving one unpaired if necessary. Each paired triple saves at least the average of $(b-q_(i j))_+$ on its two edges from $i$, by page 365. The expected saving is at least $floor(l/2)/l>=1/3$ times the sum of these deficits. Induction within the groups proves the result.
 
 If all groups are singletons use a random order and uniform pairings. There are $floor((n-1)^2/4)$ paired triples, uniformly distributed. Their mean saving is at least the mean deficit over edges. Since $3 floor((n-1)^2/4)>=binom(n,2)$ this suffices. The cases of at most two labels start the induction. This also completes Y. #h(1fr) □
 
 #pagebreak()
-#tag[POLAR EXAMPLES   /   354]
+#tag[POLAR EXAMPLES   /   367]
 = A plane family with two exponents
 Take $f=x^p/p+x y^m/m$ with $p>=3,m>=2$. Then $mu=p(m-1)+1$. Let $L=M(f)-binom(mu-1,2)$. The calculation gives
 
@@ -6506,30 +6740,30 @@ In particular $m=2$ or $p=3$ gives equality in Y. For $m=3$ and $p>=4$ the incre
 $ y^mu - m a t y^((p-1)(m-1)) + m(b t)^(p-1)=0. $
 For $p<m+1$ the initial balance is between the first and last terms. The $mu$ leading $y$-coefficients are distinct, with orders $(p-1)/mu$ below the $x$-orders $m/mu$. Every Hessian determinant
 $ (p-1)(m-1)x^(p-1)y^(m-2)-y^(2m-2) $
-has order $(2m-2)(p-1)/mu$ since $x^(p-1)$ has leading term $-y^m/m$. The homogeneous case $p=m+1$ follows from page 345.
+has order $(2m-2)(p-1)/mu$ since $x^(p-1)$ has leading term $-y^m/m$. The homogeneous case $p=m+1$ follows from page 358.
 
 For $p>m+1$ there are $m$ sheets of position order $1/m$ with distinct leading $y$ and determinant order $2-2/m$. The other $(p-1)(m-1)$ sheets have $x$-order $1/(p-1)$ and $y$-order $r=(p-2)/((p-1)(m-1))$. Their determinant order is $1+(m-2)r$. Each of the $p-1$ leading $x$-values gives $m-1$ different leading $y$-values. Within such a group contact is $r$ by the first gradient equation. All other pairs involving this second collection have contact $1/(p-1)$. Now use W.
 
 #text(size: 10pt)[The script #raw("invariants/lab/bifurcation.py") checks fifteen gradient lines by resultants and ten of the corresponding polar projections independently.]
 
 #pagebreak()
-#tag[PHAM SINGULARITIES   /   355]
+#tag[PHAM SINGULARITIES   /   368]
 = Stokes multiplicities from a product of roots <pham>
 Consider a Pham singularity
 $ f(x)=sum_(i=1)^n x_i^(a_i+1)/(a_i+1), quad mu=product_i a_i. $
 Discard quadratic summands. Thus $a_i>=2$. Put $rho_i=1/a_i$ in increasing order, allowing ties. Label the critical points by $z$ in the grid $E=product_i mu_(a_i)$, where $mu_a$ denotes the group of complex $a$-th roots of unity.
 
-#band[*Grid formula.* On a general versal line the evaluation order is that of the points $(t^(rho_i) z_i)_i$. For any nonzero weight vector $w$ on the labels, the contracted order on page 346 is
+#band[*Grid formula.* On a general versal line the evaluation order is that of the points $(t^(rho_i) z_i)_i$. For any nonzero weight vector $w$ on the labels, the contracted order on page 359 is
 $ lambda(w)=min_(0<=beta_i<a_i) {sum_i rho_i beta_i : sum_(z in E) w_z z^beta != 0}. $]
 
 *Proof.* Use a polynomial versal deformation on a general line, with critical equations $x_i^(a_i)=t B_i (x)$ and $B_i (0)!=0$. Choose analytic $a_i$-th roots of the units $B_i$. The coordinate change $x_i arrow.r x_i/B_i (x)^(1/a_i)$ has invertible linear part and carries all equations to the product model. Evaluations of the monomials in the given box are a basis. The character table is invertible, so the minimum is finite. #h(1fr) □
 
-This works on the full line even when the unperturbed product has extra cancellations. A relation among the *values of an additive potential* on a rectangle may hold identically for pure linear perturbations. Page 346 instead uses derivatives in the entire versal space, whose evaluation order we have just computed.
+This works on the full line even when the unperturbed product has extra cancellations. A relation among the *values of an additive potential* on a rectangle may hold identically for pure linear perturbations. Page 359 instead uses derivatives in the entire versal space, whose evaluation order we have just computed.
 
 [15] gives the caustic, Maxwell and mixed Stokes counts for Pham germs and the pure Stokes count in one variable and for two odd derivative exponents. We derive one counting formula for the pure locus in arbitrary dimension and parity. It involves products over the coordinates rather than a search over the $mu$ points.
 
 #pagebreak()
-#tag[FOUR LABELS   /   356]
+#tag[FOUR LABELS   /   369]
 = Which moments can be first?
 For a tuple of four grid points use signs $(+,+,-,-)$ in order. Write $lambda$ for the minimum weight of a monomial with nonzero signed sum. Allow repeated labels for now, taking $lambda=infinity$ if all sums vanish. The entries in a single coordinate have one of the following types.
 
@@ -6554,7 +6788,7 @@ Conversely any monomial cheaper than the displayed minimum avoids $D$. If it use
 For mixed signs $(2,-1,-1)$ and three distinct points the least weight is simply the first coordinate weight where they are not all equal. A point on the circle cannot be the midpoint of two different points on it.
 
 #pagebreak()
-#tag[PURE STOKES FORMULA   /   357]
+#tag[PURE STOKES FORMULA   /   370]
 = A count without listing quadruples
 For $j=2,3,4$ let $B_j (u)$ count ordered tuples of $j$ distinct points with $lambda>=u$, using a pair difference, the mixed relation and the pure relation respectively. Use $u>0$ and write $(v)_j=v(v-1) dots (v-j+1)$. Let $I={i:rho_i<u}$ and $L={i:rho_i<u/2}$. Put $b=product_(i in I)a_i$, $h=mu/b$. The pair and triple counts are $B_j (u)=b(h)_j$ for $j=2,3$.
 
@@ -6568,16 +6802,16 @@ $ A/h^4= product_(i in L) a_i product_(j in I without L)s_j
 The desired count is
 $ B_4 (u)= A-(2mu^2-mu)-(4mu-3) B_2 (u)-2B_3 (u). $]
 
-*Proof.* The first term has constant entries on $L$. In the sum, $i$ is the first nonconstant coordinate. It must have type $P$ or $Q$ by page 356. For $j in J_i$ only that matching type and constants are possible. Every remaining active coordinate can use all types except $D$. The strict cutoffs account for ties.
+*Proof.* The first term has constant entries on $L$. In the sum, $i$ is the first nonconstant coordinate. It must have type $P$ or $Q$ by page 369. For $j in J_i$ only that matching type and constants are possible. Every remaining active coordinate can use all types except $D$. The strict cutoffs account for ties.
 
 Exactly $2mu^2-mu$ tuples have the same two multisets. With three distinct labels, repeating across signs contributes $4(mu-2) B_2$ and repeating on one side contributes $2B_3$. With two distinct labels remaining, the patterns of multiplicities three and one or two on each side of opposite sign contribute $4 B_2+B_2$. This proves the subtraction. #h(1fr) □
 
 #pagebreak()
-#tag[INTEGRATING THE COUNT   /   358]
+#tag[INTEGRATING THE COUNT   /   371]
 = Four multiplicities for every grid
 Form the sorted set $0=u_0<u_1<dots<u_s$ consisting of zero, the coordinate weights and all sums of two coordinate weights, permitting repetition. For $j=2,3,4$ put
 $ T_j=(mu)_j+sum_(l=1)^s (u_l-u_(l-1)) B_j (u_l). $
-On distinct tuples all weights are finite by the character table. The list contains every possible first nonzero weight by page 356. Thus the sum adds up $1+lambda$ over the ordered tuples.
+On distinct tuples all weights are finite by the character table. The list contains every possible first nonzero weight by page 369. Thus the sum adds up $1+lambda$ over the ordered tuples.
 
 #band[For every list of positive integer derivative exponents the four multiplicities are
 $ C=sum_i mu(1-1/a_i), quad M=(T_2-3C)/2, quad
@@ -6594,12 +6828,12 @@ The first follows from the diagonal Hessian for a linear perturbation. The next 
  [$(3,4,6)$], [72], [162], [2778], [209076], [3620127])
 
 == Calculation
-Run #raw("python3 -B invariants/lab/pham_stokes.py 3 4 6") for the last row. Prefix products evaluate page 357 using at most a linear number of integer products and divisions per threshold, with binary searches for the cutoffs. There are at most quadratically many thresholds in the number of coordinates. The bit lengths of the counts grow with $log mu$.
+Run #raw("python3 -B invariants/lab/pham_stokes.py 3 4 6") for the last row. Prefix products evaluate page 370 using at most a linear number of integer products and divisions per threshold, with binary searches for the cutoffs. There are at most quadratically many thresholds in the number of coordinates. The bit lengths of the counts grow with $log mu$.
 
 Without arguments the program checks [15, Theorems 3–5] for 199 univariate cases and 231 odd plane cases. Independently it enumerates signed tuples up to symmetry on 32 small grids and checks every tail count by direct evaluation of the character table in cyclotomic fields.
 
 #pagebreak()
-#tag[INDEPENDENT ELIMINATION   /   359]
+#tag[INDEPENDENT ELIMINATION   /   372]
 = Checking the counts without labelling
 Let $P$ be the monic critical-value polynomial and $Q$ the monic polynomial at the pair sums $h_i+h_j$ for $i<j$. Put $P_2 (z)=2^mu P(z/2)$. Suppose the arc meets the simple locus and avoids all the relations generically. Write $A=v("disc" P)$. In the versal base let $U$ and $W$ denote the orders along the arc of the reduced mixed and pure equations.
 
@@ -6617,12 +6851,12 @@ The script #raw("invariants/lab/stokes_resultants.py") perturbs each plane examp
 $ -t(2x+3y+5x^2/2+7y^2/2+11x y). $
 It eliminates $y$ from the first critical equation over the punctured disk and obtains $P$ by a resultant. For three univariate examples it uses $-t(2x+3x^2/2)$. It then computes the orders above for seven examples through nine sheets. At a singular constant Sylvester matrix, replace the dependent rows by their relations with the independent rows and divide each by its largest common power of the parameter. This records the determinant order exactly and terminates for a nonzero determinant.
 
-These checks compare particular lines with the generic answers. The proof of the general counts is on pages 346 and 349 and 355–358.
+These checks compare particular lines with the generic answers. The proof of the general counts is on pages 359 and 362 and 368–371.
 
 #pagebreak()
-#part[XXIV   /   Four measurements of a Milnor algebra][FROM THE SPECIAL FIBER   /   360]
+#part[XXV   /   Four measurements of a Milnor algebra][FROM THE SPECIAL FIBER   /   373]
 = Four measurements of the Milnor algebra <four>
-An input on page 346 still involved a whole versal deformation. We can remove it for the four principal bifurcation loci. Let $A_0$ be the abstract complex Milnor algebra of length $mu$. We do not specify a class of the potential in it. Use any minimal analytic complete intersection presentation with equations $G$ and take the generic line $G(x)=t a$.
+An input on page 359 still involved a whole versal deformation. We can remove it for the four principal bifurcation loci. Let $A_0$ be the abstract complex Milnor algebra of length $mu$. We do not specify a class of the potential in it. Use any minimal analytic complete intersection presentation with equations $G$ and take the generic line $G(x)=t a$.
 
 Choose a generic polynomial $g$ of degree at most two in the state variables. Write $A$ for the finite algebra on the line and $T$ for multiplication by $g$. On the exterior and symmetric squares of $A$ use the endomorphism induced by $T ⊗ 1+1 ⊗ T$. Denote these by $T_-$ and $T_+$. With valuations in base units measure the full colengths
 $ D=delta(A), quad S=delta(O[T]), quad
@@ -6638,7 +6872,7 @@ Conversely these four multiplicities and $mu$ determine the four colengths.]
 The last two formulas use a generic quadratic probe even if the original perturbation is linear. The special fiber by itself is usually nonreduced. We first form a generic deformation of its *equations*, then use the actions on that deformation. This is an invariant of the special algebra, with no claim that this algebra classifies analytic functions.
 
 #pagebreak()
-#tag[GENERIC EVALUATION   /   361]
+#tag[GENERIC EVALUATION   /   374]
 = Independence of the equations
 More generally let $A_0$ be any finite local analytic complete intersection over $CC$. In minimal coordinates $x$ use a minimal system of equations $G$. Consider $G(x)=t a$ with $a$ generic. For a subset $J$ of the geometric sheets split with $t=pi^e$ and keep the labels. In the projected evaluation lattice $A_J$ define
 $ F_d (J)={pi^(-d) u mod pi : u in A_J, u in pi^d O'^J}, $
@@ -6646,16 +6880,16 @@ where $O'=CC\{pi\}$. Its dimension counts the Smith orders at most $d$ in split 
 
 #band[*Invariance of the generic readings.* Replace the equations by
 $ G(x)=t(a+R(t,a,x)), quad R(0,a,0)=0. $
-For matched generic directions the spaces $F_d (J)$ are unchanged for every $J,d$ under the implicit matching of page 343. In particular every projected Smith list and every ordinary collinear scalar table is unchanged.]
+For matched generic directions the spaces $F_d (J)$ are unchanged for every $J,d$ under the implicit matching of page 356. In particular every projected Smith list and every ordinary collinear scalar table is unchanged.]
 
-*Proof.* Write $X_i (t,a)$ for the original sheets and $Y_i=X_i (t,a+R(t,a,Y_i))$ for the new ones. The branch construction on page 343 uses only finiteness. Choose rows adapted to the Smith filtration of a projection of the original lattice. They can be taken as evaluations of functions $P(pi,a,x)$ analytic jointly near a generic direction. Indeed a finite monomial generating list exists by Nakayama. Perform the finitely many Smith operations with the direction variable, shrinking around a general point to make all leading divisors units after removal of the required powers of $pi$.
+*Proof.* Write $X_i (t,a)$ for the original sheets and $Y_i=X_i (t,a+R(t,a,Y_i))$ for the new ones. The branch construction on page 356 uses only finiteness. Choose rows adapted to the Smith filtration of a projection of the original lattice. They can be taken as evaluations of functions $P(pi,a,x)$ analytic jointly near a generic direction. Indeed a finite monomial generating list exists by Nakayama. Perform the finitely many Smith operations with the direction variable, shrinking around a general point to make all leading divisors units after removal of the required powers of $pi$.
 
 If a row starts at degree $d$ with leading vector $v(a)$, use $P(pi,a+R(t,a,x),x)$ on the new sheets. Entry $i$ is obtained from the old series by substituting $a+R(t,a,Y_i)$ for $a$. It has the same coefficient through its first possible degree $d$. Thus all the old leading spaces are contained in the new ones. For fixed $(t,x)$ the substitution $a arrow.r a+R(t,a,x)$ is analytically invertible with the same initial identity. Use its inverse in the reverse argument. #h(1fr) □
 
 The spaces may depend on direction. Their numerical ranks are generic up to permutations. One may equivalently perform Smith reduction at the generic point in the direction variables and then specialize the finitely many nonvanishing leading minors.
 
 #pagebreak()
-#tag[CONTRACTIONS ON FOUR LABELS   /   362]
+#tag[CONTRACTIONS ON FOUR LABELS   /   375]
 = The second moments that matter
 A leading space alone need not specify the order of every contraction. For the following three patterns we can control the contractions directly. Use the signed tuples
 $ (i,j;k,l) quad "with signs" quad (+,+,-,-), $
@@ -6678,47 +6912,47 @@ If $kappa<m_X$ this attains $kappa$. The degree-two space therefore suffices, an
 For a repeated positive slot the same proof applies. The mixed and pure orders are at most one when the pair orders are at most $1/2$. This will give a finite precision bound for all four readings.
 
 #pagebreak()
-#tag[CHANGE OF GENERATORS   /   363]
+#tag[CHANGE OF GENERATORS   /   376]
 = Preserving the contracted orders
-We show that $lambda(w)$ on page 362 is also unchanged under the perturbations of page 361. Write $m_Y=v([Y])$. Pair contacts are unchanged, so $kappa$ is common. Let $eta>0$ be a lower bound for all position orders and for the order of $t$.
+We show that $lambda(w)$ on page 375 is also unchanged under the perturbations of page 374. Write $m_Y=v([Y])$. Pair contacts are unchanged, so $kappa$ is common. Let $eta>0$ be a lower bound for all position orders and for the order of $t$.
 
 Taylor expansion in the direction gives
 $ Y_i-X_i=sum_(abs(alpha)>0) A_i^alpha B_i^alpha, quad
  A_i^alpha=frac(partial_a^alpha X_i,alpha!), quad B_i^alpha=R(t,a,Y_i)^alpha. $
 Here $A_i^alpha$ is a vector, and the remaining factor is a monomial in the components of the direction change. These series converge in the split parameter, since the latter factor has order at least $eta abs(alpha)$.
 
-Every entry of both lists has order at least $eta$. Their pair differences have at least the original contacts. For $A$ this follows by differentiation in generic directions, and for $B$ by analytic substitution. Also $v([A])>=m_X$ and $v([B])>=lambda_Y (w)$. Apply the product identity on page 362 componentwise.
+Every entry of both lists has order at least $eta$. Their pair differences have at least the original contacts. For $A$ this follows by differentiation in generic directions, and for $B$ by analytic substitution. Also $v([A])>=m_X$ and $v([B])>=lambda_Y (w)$. Apply the product identity on page 375 componentwise.
 #band[$ v([Y]-[X])>=min(m_X+eta, lambda_Y (w)+eta, kappa). $]
 If $lambda_X (w)$ and $lambda_Y (w)$ differed, the smaller would be strictly below $kappa$ and would equal the order of the left side. This contradicts the inequality. Thus the contractions agree, including their leading coefficients when the common order is below $kappa$.
 
 == Why the input is an abstract algebra
-An isomorphism between minimal presentations lifts by choosing representatives of the coordinates. Its derivative on the cotangent spaces is invertible, hence the lift is an analytic coordinate isomorphism. Two minimal generating lists of the same ideal differ by an invertible analytic matrix $U(x)$ by Nakayama. The equations $U(x)G(x)=t U(0)a$ have exactly the form on page 361. The preceding arguments therefore apply. State coordinate changes also preserve every evaluation order and its contractions by composition. A general direction is carried to a general direction by $U(0)$.
+An isomorphism between minimal presentations lifts by choosing representatives of the coordinates. Its derivative on the cotangent spaces is invertible, hence the lift is an analytic coordinate isomorphism. Two minimal generating lists of the same ideal differ by an invertible analytic matrix $U(x)$ by Nakayama. The equations $U(x)G(x)=t U(0)a$ have exactly the form on page 374. The preceding arguments therefore apply. State coordinate changes also preserve every evaluation order and its contractions by composition. A general direction is carried to a general direction by $U(0)$.
 
 #pagebreak()
-#tag[THE FOUR FORMULAS   /   364]
+#tag[THE FOUR FORMULAS   /   377]
 = Removing the versal family
-We now prove the theorem on page 360. First take the minimal gradient presentation after splitting off nonsingular quadratic directions. Page 343 matches a generic line of the large versal family to $G(x)=t a$. Pages 361–363 preserve its pair, mixed and pure contraction orders, as well as its full colength. Consequently the orders needed on page 346 may all be read on this one gradient line. The same conclusions hold for any minimal presentation by page 363. For $mu=1$ take the constant one-point family.
+We now prove the theorem on page 373. First take the minimal gradient presentation after splitting off nonsingular quadratic directions. Page 356 matches a generic line of the large versal family to $G(x)=t a$. Pages 374–376 preserve its pair, mixed and pure contraction orders, as well as its full colength. Consequently the orders needed on page 359 may all be read on this one gradient line. The same conclusions hold for any minimal presentation by page 376. For $mu=1$ take the constant one-point family.
 
-Write $u_i=g(X_i)$ for the probe values. All relevant differences are nonzero over the fraction field by page 362. The three power orders are monogenic, with colengths given by the Vandermonde formula. Thus
+Write $u_i=g(X_i)$ for the probe values. All relevant differences are nonzero over the fraction field by page 375. The three power orders are monogenic, with colengths given by the Vandermonde formula. Thus
 $ S=sum_(i<j)c_(i j), quad
  L_-=sum_(A<B) v(u_A-u_B), quad u_({i,j})=u_i+u_j, $
 where $A,B$ are two-element subsets with an arbitrary ordering. In $L_+$ also include the doubled indices with values $2u_i$.
 
 #band[The sum of the contraction orders for pure relations is $L_- -(mu-2) S$. The corresponding sum for mixed relations is $L_+-L_- -3S$.]
 
-Indeed the overlapping pairs in $L_-$ contribute exactly $(mu-2) S$, leaving the disjoint pairs. Among the extra comparisons in $L_+$, two doubled indices contribute $S$ in total. A doubled index against a pair containing that index contributes $2S$ in total. The rest are the mixed relations. Adding one per distinct relation as on page 346 gives the formulas. V and W give the other two. All operations are reversible at fixed $mu$. #h(1fr) □
+Indeed the overlapping pairs in $L_-$ contribute exactly $(mu-2) S$, leaving the disjoint pairs. Among the extra comparisons in $L_+$, two doubled indices contribute $S$ in total. A doubled index against a pair containing that index contributes $2S$ in total. The rest are the mixed relations. Adding one per distinct relation as on page 359 gives the formulas. V and W give the other two. All operations are reversible at fixed $mu$. #h(1fr) □
 
 == What is actually measured
 This is a comparison of four constructed actions. One ordinary full reading on the original action is not asserted to suffice. A classical computation takes trace determinants instead of derivatives at scale zero. The constructions work on the original disk. Splitting was used in the proof to explain the answer and to establish invariance.
 
 #pagebreak()
-#tag[FINITE PRECISION   /   365]
+#tag[FINITE PRECISION   /   378]
 = Trace matrices on the original disk
 Let $r=mu(mu+1)/2$. With a generic direction and probe as above, set $K=2r-1$. For a matrix $B$ over the parameter disk put $q(B)=dim_CC "coker"(B mod t^K)$, as a map of truncated free modules. Use the trace pairing $B_A$ of $A$. For $T,T_-,T_+$ take the Hankel matrices of their power traces $(p_(i+j))_(0<=i,j<d)$, where $d$ is the dimension of the space acted upon and $p_0=d$.
 
-#band[In the order on page 360 the four numbers are $q(B)/2$. Thus all four multiplicities can be computed with coefficients through degree $mu(mu+1)-2$.]
+#band[In the order on page 373 the four numbers are $q(B)/2$. Thus all four multiplicities can be computed with coefficients through degree $mu(mu+1)-2$.]
 
-*Proof.* For a matrix of powers $V$ on $d$ distinct integral eigenvalues, $B=V V^("T")$. Every difference has order at most one by pages 347 and 362, including all comparisons with doubled labels. The entries of $V^(-1)$ are coefficients of Lagrange interpolation polynomials and have order at least $-(d-1)$. Hence $B^(-1)$ has entries of order at least $-2(d-1)$, so every Smith order of $B$ is at most $K-1$. For $B_A$ the same bound follows from the inclusion of $O[T]$ in $A$. The inverse of an evaluation matrix for $A$ is the inverse of the powers matrix times an integral matrix. Truncation therefore retains the full determinant order, which is twice the colength. #h(1fr) □
+*Proof.* For a matrix of powers $V$ on $d$ distinct integral eigenvalues, $B=V V^("T")$. Every difference has order at most one by pages 360 and 375, including all comparisons with doubled labels. The entries of $V^(-1)$ are coefficients of Lagrange interpolation polynomials and have order at least $-(d-1)$. Hence $B^(-1)$ has entries of order at least $-2(d-1)$, so every Smith order of $B$ is at most $K-1$. For $B_A$ the same bound follows from the inclusion of $O[T]$ in $A$. The inverse of an evaluation matrix for $A$ is the inverse of the powers matrix times an integral matrix. Truncation therefore retains the full determinant order, which is twice the colength. #h(1fr) □
 
 No exterior powers need be constructed. If $p_j="Tr"(T^j)$ then the traces of the two squares are
 $ p_k^plus.minus = frac(1,2) (sum_(j=0)^k binom(k,j)p_j p_(k-j) plus.minus 2^k p_k). $
@@ -6727,9 +6961,9 @@ The plus sign includes doubled labels. The same identity at $k=0$ gives the two 
 A computation may terminate earlier when all four residue reductions have reached full rank. The stated precision is a uniform sufficient bound. It does not assume that the determinant order itself is smaller than $K$.
 
 #pagebreak()
-#tag[COMPUTATION IN A FIXED BASIS   /   366]
+#tag[COMPUTATION IN A FIXED BASIS   /   379]
 = Lifting the multiplication matrices
-Here is an implementation of page 365 with no root finding. Choose a monomial basis $m_1=1,dots,m_mu$ of $A_0$. The same monomials form a basis on the generic line over the local base by freeness and Nakayama. Let $X_i$ be the unknown matrix of multiplication by coordinate $x_i$ in this basis and $e_j$ the coordinate columns. Impose
+Here is an implementation of page 378 with no root finding. Choose a monomial basis $m_1=1,dots,m_mu$ of $A_0$. The same monomials form a basis on the generic line over the local base by freeness and Nakayama. Let $X_i$ be the unknown matrix of multiplication by coordinate $x_i$ in this basis and $e_j$ the coordinate columns. Impose
 $ X_i X_j=X_j X_i, quad G_i (X)e_1=t a_i e_1, quad
  m_j (X)e_1=e_j. $
 Use any fixed word order in each monomial.
@@ -6747,7 +6981,7 @@ $ D_5: (5/2,7/2,31/2,36), quad E_6: (7/2,11/2,39,151/2). $
 It tests symbolic and rational specializations and changes of generators. For the product of two squares, a linear probe alone forces a repeated pair sum on the rectangle. The quadratic term separates the diagonals.
 
 #pagebreak()
-#tag[NEWTON DIAGRAMS   /   367]
+#tag[NEWTON DIAGRAMS   /   380]
 = A finite formula from the allowed exponents <newton>
 On p. 3 of [15] Vassiliev asks for computations for generic functions with specified Newton diagrams. We give a rank formula. Its inputs are the exponent vectors. It uses symbolic linear algebra and can be more expensive than a closed formula on a particular class.
 
@@ -6762,22 +6996,22 @@ Conversely use a finite support through degree $B=1+max abs(alpha)$ over the ver
 [19] G. Oleksik, #link("https://doi.org/10.1007/s00025-020-1183-8")[*On a Generic Dimension of the Critical Locus*], Definitions 2.1–2.2 and Theorem 3.1 for the Kouchnirenko support condition in the nondegenerate setting. The argument here uses upward closure.
 
 #pagebreak()
-#tag[SYMBOLIC RANKS   /   368]
+#tag[SYMBOLIC RANKS   /   381]
 = How much of the diagram is needed?
-For an isolated diagram on page 367 give each allowed monomial an independent indeterminate as coefficient. Compute over the rational function field. Put $h_0=1$ and for $s>=1$ let $h_s$ be the dimension of the local polynomial quotient by the gradient and the $(s+1)$-st power of the maximal ideal $frak(m)$. This is the number of monomials through degree $s$ minus the rank of the truncated rows $x^beta partial_i f$. Only coefficients through degree $s+1$ occur.
+For an isolated diagram on page 380 give each allowed monomial an independent indeterminate as coefficient. Compute over the rational function field. Put $h_0=1$ and for $s>=1$ let $h_s$ be the dimension of the local polynomial quotient by the gradient and the $(s+1)$-st power of the maximal ideal $frak(m)$. This is the number of monomials through degree $s$ minus the rank of the truncated rows $x^beta partial_i f$. Only coefficients through degree $s+1$ occur.
 
-#band[*Newton rank formula.* Stop at the first $h_s=h_(s-1)$. Set $mu=h_s$ and form the four trace matrices of pages 365–366 from the gradient of this jet, using independent direction and probe coefficients. For each matrix $B$ of size $d$, form the lower triangular block matrix $L_K (B)$ with block $(i,j)$ the coefficient of $t^(i-j)$ in $B$ for $0<=j<=i<K$. Insert
+#band[*Newton rank formula.* Stop at the first $h_s=h_(s-1)$. Set $mu=h_s$ and form the four trace matrices of pages 378–379 from the gradient of this jet, using independent direction and probe coefficients. For each matrix $B$ of size $d$, form the lower triangular block matrix $L_K (B)$ with block $(i,j)$ the coefficient of $t^(i-j)$ in $B$ for $0<=j<=i<K$. Insert
 $ (K d-"rank" L_K (B))/2 $
-in the corresponding slot of page 360. This gives the four generic multiplicities from the diagram.]
+in the corresponding slot of page 373. This gives the four generic multiplicities from the diagram.]
 
-*Proof.* The finite example on page 367 bounds all generic $h_s$ by $(B-1)^n$ with $B$ there denoting the degree cutoff, since specialization can only lower matrix rank. A plateau therefore occurs by that step. At the first plateau, Nakayama gives $frak(m)^s subset.eq I$ for the gradient ideal of the truncated function. Higher terms change the gradient by elements of $frak(m)^(s+1) subset.eq frak(m) I$. Hence the ideal is unchanged. This also shows why higher coefficients required to keep the specified vertices do not invalidate the stopping rule.
+*Proof.* The finite example on page 380 bounds all generic $h_s$ by $(B-1)^n$ with $B$ there denoting the degree cutoff, since specialization can only lower matrix rank. A plateau therefore occurs by that step. At the first plateau, Nakayama gives $frak(m)^s subset.eq I$ for the gradient ideal of the truncated function. Higher terms change the gradient by elements of $frak(m)^(s+1) subset.eq frak(m) I$. Hence the ideal is unchanged. This also shows why higher coefficients required to keep the specified vertices do not invalidate the stopping rule.
 
-Page 360 now applies, including with redundant smooth variables by page 366. The rank is that of multiplication by the trace matrix modulo $t^K$ in coefficient coordinates. This proves the formula by page 365. Only finitely many ranks, pivot choices and leading coefficients were used. Their generic values hold on a nonempty Zariski open set of the corresponding finite jet space. #h(1fr) □
+Page 373 now applies, including with redundant smooth variables by page 379. The rank is that of multiplication by the trace matrix modulo $t^K$ in coefficient coordinates. This proves the formula by page 378. Only finitely many ranks, pivot choices and leading coefficients were used. Their generic values hold on a nonempty Zariski open set of the corresponding finite jet space. #h(1fr) □
 
 A rational specialization gives a test instance. Equality to the generic ranks requires a separate justification whenever parameters are specialized.
 
 #pagebreak()
-#tag[AN ISOLATED INITIAL FORM   /   369]
+#tag[AN ISOLATED INITIAL FORM   /   382]
 = Which leading coefficients matter?
 Suppose the lowest homogeneous part $F$ has degree $p+1>=3$ and isolated gradient zero. Put $mu=p^n$. For a generic direction $a$ let $Z$ be the $mu$ solutions of $nabla F(z)=a$. Let $R$ count the partitions of four distinct points into two pairs of equal *vector* sum. Count all choices of the four points and the partition. Then
 
@@ -6785,47 +7019,47 @@ Suppose the lowest homogeneous part $F$ has degree $p+1>=3$ and isolated gradien
 $ "mixed"=3(1+1/p) binom(mu,3), quad
 "pure"=3(1+1/p) binom(mu,4)+R/p. $]
 
-*Proof.* The scaling on page 345 makes all pair contacts $1/p$. Each sheet has expansion $t^(1/p) z+O(t^(2/p))$. All mixed and pure contractions on page 362 therefore have order $1/p$ unless the linear vector sum vanishes, in which case the order is exactly $2/p$ by the quadratic test.
+*Proof.* The scaling on page 358 makes all pair contacts $1/p$. Each sheet has expansion $t^(1/p) z+O(t^(2/p))$. All mixed and pure contractions on page 375 therefore have order $1/p$ unless the linear vector sum vanishes, in which case the order is exactly $2/p$ by the quadratic test.
 
 No mixed relation can persist on an open set of directions. The finite homogeneous gradient map has connected simple covering over the complement of its discriminant. Indeed the preimage is a nonempty Zariski open subset of affine space. Thus the solution germs $z_i (a)$ form one orbit under analytic continuation. Their finite-dimensional complex span as vector-valued germs is acted on by a finite group, since continuation permutes the generators. Average a positive definite Hermitian form over that group. The distinct germs now have the same norm, so one cannot be the midpoint of two others. Shrink to generic directions to exclude all nonidentical equalities.
 
-Every leading pure relation contributes one extra unit of $1/p$ to X. This proves the formulas by pages 347 and 364. #h(1fr) □
+Every leading pure relation contributes one extra unit of $1/p$ to X. This proves the formulas by pages 360 and 377. #h(1fr) □
 
 The directions $a$ are generic throughout. The integer $R$ measures special features of the initial homogeneous polynomial. All higher terms of the potential disappear from these four formulas.
 
 #pagebreak()
-#tag[THE HOMOGENEOUS SIMPLEX   /   370]
+#tag[THE HOMOGENEOUS SIMPLEX   /   383]
 = A closed Newton formula
-For the polyhedron of all exponents of total degree at least $p+1$, take a generic initial form $F$. With the notation of page 369,
+For the polyhedron of all exponents of total degree at least $p+1$, take a generic initial form $F$. With the notation of page 382,
 #band[$ R=cases(0 & "if " p " is odd", binom(mu/2,2) & "if " p " is even"). $]
 This determines all four multiplicities without symbolic elimination.
 
 *Proof.* If a pure relation persists under variation of $F$ and $a$, the corresponding signed sum of critical values of $F(z)-a dot z$ is identically zero. Indeed its value at a critical point is $-p a dot z/(p+1)$ by Euler's identity. Differentiate in an arbitrary homogeneous coefficient direction $B$ of degree $p+1$. The same signed sum of $B(z)$ must vanish.
 
-There are at most four different projective directions in the relation. Forms of degree $p+1>=3$ separate these directions by products of linear forms. Within a direction the points are multiples by $p$-th roots of unity, on which the degree $p+1$ power is the identity. Hence the signed sum of the roots of unity must vanish separately on each direction. A direction occupied only once is impossible. In a direction occupied twice with opposite signs the points would coincide. With equal signs the two must be antipodal. For all four in one direction use the chord argument on page 356. Thus the only persistent relations are pairs of antipodal pairs. These occur exactly as counted above. The argument applies on the finite étale space of labelled simple solutions. Relations not identically satisfied on a component disappear generically. #h(1fr) □
+There are at most four different projective directions in the relation. Forms of degree $p+1>=3$ separate these directions by products of linear forms. Within a direction the points are multiples by $p$-th roots of unity, on which the degree $p+1$ power is the identity. Hence the signed sum of the roots of unity must vanish separately on each direction. A direction occupied only once is impossible. In a direction occupied twice with opposite signs the points would coincide. With equal signs the two must be antipodal. For all four in one direction use the chord argument on page 369. Thus the only persistent relations are pairs of antipodal pairs. These occur exactly as counted above. The argument applies on the finite étale space of labelled simple solutions. Relations not identically satisfied on a component disappear generically. #h(1fr) □
 
 == Two checks with the same diagram
 In two variables take $(x^4+y^4)/4+b x^2 y^2$. At $b=0,1$ one gets $R=9,0$ and pure counts $507,504$. For $(x^3+y^3+z^3)/3+b x y z$ the counts are $R=12,6$ and $321,318$. The program #raw("invariants/lab/newton_bifurcation.py") eliminates at directions $(2,3)$ and $(2,3,7)$ using the projection by the direction itself. It counts equal projected sums by squarefree factorization. At $b=0$ the grid supplies that many vector relations. At $b=1$ the mandatory relations already exhaust the projected count. Thus the specializations certify both extremes in these comparisons.
 
 #pagebreak()
-#tag[ONE POSITIVE SCALE   /   371]
+#tag[ONE POSITIVE SCALE   /   384]
 = A finite measurement with error tolerance <sampling>
-The four numbers on page 360 have a second interpretation at a single positive scale, with no subset queries. Here $mu>=2$ is given. Put $r=mu(mu+1)/2$ and $B=sum_(j=0)^(r-1) j^2$. Use the same interior site $0<a<1$ for each action.
+The four numbers on page 373 have a second interpretation at a single positive scale, with no subset queries. Here $mu>=2$ is given. Put $r=mu(mu+1)/2$ and $B=sum_(j=0)^(r-1) j^2$. Use the same interior site $0<a<1$ for each action.
 
 #band[*Finite measurement.* At scale $s=a/(4B)$ measure the four full readings, each with absolute error at most $s/16$. For a reading $Z$ on $d$ sheets, round
 $ (d-Z)/s $
 to the nearest half-integer. This recovers the corresponding colength. The four rounded results determine all four bifurcation multiplicities.]
 
-*Proof.* Each colength belongs to $(1/2) ZZ$ because the trace determinants on the original disk have integer order. For each action let $0<=alpha_1<=dots<=alpha_d$ be its Smith orders in base units. We have $alpha_j<=j-1$. Indeed on any $j$ labels the projected order contains the powers of a separating function with all contacts at most one, by page 365. Lagrange interpolation bounds the largest Smith order on those labels by $j-1$. Projection cannot decrease the $j$-th smallest order. This follows from the determinantal ideals in Smith coordinates, or from the number of generators needed for the images modulo each power of the uniformizer.
+*Proof.* Each colength belongs to $(1/2) ZZ$ because the trace determinants on the original disk have integer order. For each action let $0<=alpha_1<=dots<=alpha_d$ be its Smith orders in base units. We have $alpha_j<=j-1$. Indeed on any $j$ labels the projected order contains the powers of a separating function with all contacts at most one, by page 378. Lagrange interpolation bounds the largest Smith order on those labels by $j-1$. Projection cannot decrease the $j$-th smallest order. This follows from the determinantal ideals in Smith coordinates, or from the number of generators needed for the images modulo each power of the uniformizer.
 
-Put $D=sum alpha_i$. The two estimates on page 137 give
+Put $D=sum alpha_i$. The two estimates on page 150 give
 $ 0<= Z_s-(d-s D) <= frac(s^2,2a) sum_i alpha_i^2. $
 For the upper bound take the tangent line to the concave power at the unweighted sum $d$ and use $exp(-x)<=1-x+x^2/2$ for $x>=0$. Thus the systematic error after division by $s$ is at most $1/8$. With the stated measurement error it is at most $3/16$, strictly below $1/4$. #h(1fr) □
 
 The choice of scale is sufficient. No optimality in scale or number of queries is asserted. The measurement model supplies the constructed actions. In an exact symbolic calculation one can instead use the trace matrices directly.
 
 #pagebreak()
-#tag[SMALLER DEFORMATIONS   /   372]
+#tag[SMALLER DEFORMATIONS   /   385]
 = How many parameter directions are needed?
 Let $F(x,u)$ be an analytic deformation of a complex isolated critical germ. Include constants in the space of infinitesimal variations
 $ W="span"_CC {1, [partial_(u_j)F(x,0)]} subset.eq A_0. $
@@ -6835,18 +7069,18 @@ Fix $l=2,3$ or $4$. Require that $W$ map onto every algebra quotient of $A_0$ of
 
 *Proof of the orders.* The condition persists near zero. In a local frame of the finite critical algebra, a sequence of failing quotient maps would have a subsequence with kernels converging in a Grassmannian to an ideal of the same codimension. Failure of surjectivity is closed by minors. This contradicts the hypothesis.
 
-After splitting off quadratic variables the parameter derivatives span the entire cotangent space, since a missing direction would give a failing length-two quotient. Thus a generic parameter line has a generic constant force in the gradient equations. Choose that force as part of the direction coordinates. The other terms constitute an analytic perturbation as on page 361. The full colength and the needed contraction orders are unchanged by pages 361–363.
+After splitting off quadratic variables the parameter derivatives span the entire cotangent space, since a missing direction would give a failing length-two quotient. Thus a generic parameter line has a generic constant force in the gradient equations. Choose that force as part of the direction coordinates. The other terms constitute an analytic perturbation as on page 374. The full colength and the needed contraction orders are unchanged by pages 374–376.
 
-For any selected set of at most $l$ labels along this line, the projected order after splitting is a quotient of the finite algebra. Its special fiber is a quotient of $A_0$ of the corresponding length. By Nakayama, the parameter rows and one generate that entire projection. The proof on page 346 therefore applies to the signed weights on those labels, since constants have zero contraction. We obtain the versal orders of the products of linear relations and the Hessian norm. It remains to check that no multiplicities were added by pullback.
+For any selected set of at most $l$ labels along this line, the projected order after splitting is a quotient of the finite algebra. Its special fiber is a quotient of $A_0$ of the corresponding length. By Nakayama, the parameter rows and one generate that entire projection. The proof on page 359 therefore applies to the signed weights on those labels, since constants have zero contraction. We obtain the versal orders of the products of linear relations and the Hessian norm. It remains to check that no multiplicities were added by pullback.
 
 #pagebreak()
-#tag[REDUCED PULLBACK   /   373]
+#tag[REDUCED PULLBACK   /   386]
 = Excluding simultaneous events in codimension one
 Suppose a component of the caustic is given. Work on a general smooth open part with distinct support points moving analytically and local lengths constant. Such parts exist by taking the reduced critical incidence over the component and removing the branch and rank-drop loci of these finite maps. We need only local labels.
 
 For a tangent variation $H=dot(F)$ within that component, differentiation of the critical equations makes its differential zero on every Hessian null space. Corank at least two would impose two independent conditions on $H$. Indeed take the local critical algebra modulo the square of its maximal ideal and retain any two independent cotangent directions. Surjectivity onto this length-three quotient contradicts codimension one.
 
-At corank one reduce locally to a single state coordinate by eliminating the nonsingular directions, also in the family. If the local length were at least three, the first three state derivatives would vanish. Differentiating the first two along the component forces the linear and quadratic coefficients of the variation to vanish. Again these are independent in a length-three quotient. Two separate degenerate points would similarly give independent null derivatives in the direct sum of their length-two quotients. Thus there is just one ordinary fold. Its smoothing direction is available, and the Hessian norm is reduced as on page 342.
+At corank one reduce locally to a single state coordinate by eliminating the nonsingular directions, also in the family. If the local length were at least three, the first three state derivatives would vanish. Differentiating the first two along the component forces the linear and quadratic coefficients of the variation to vanish. Again these are independent in a length-three quotient. Two separate degenerate points would similarly give independent null derivatives in the direct sum of their length-two quotients. Thus there is just one ordinary fold. Its smoothing direction is available, and the Hessian norm is reduced as on page 355.
 
 #band[No further relation of the specified types is forced along this fold. On the simple locus each occurs simply and two distinct relations cannot share a divisor.]
 
@@ -6855,16 +7089,16 @@ At the fold retain the derivative in its null direction and the values on the di
 Off the caustic, take any two distinct relations as projective weight vectors. Their differentials are independent by surjectivity onto the values on the union of their supports, of size at most $2l$. A single relation is transverse for the same reason. This proves the assertion about reduced pullbacks and finishes the criterion. #h(1fr) □
 
 #pagebreak()
-#part[XXV   /   Higher stationary jets][STATIONARY JETS   /   374]
+#part[XXVI   /   Higher stationary jets][STATIONARY JETS   /   387]
 = Colength and a truncated de Rham complex <jets>
-Return to the complete intersection $A=S slash I$ on the split disk on page 327, with $k>=1$ state variables. Write $D=delta(A)$ and $P_m$ for the order of values with state derivatives of orders one through $m$ zero on the scheme. For $0<=j<=min(k,m)$ take
+Return to the complete intersection $A=S slash I$ on the split disk on page 340, with $k>=1$ state variables. Write $D=delta(A)$ and $P_m$ for the order of values with state derivatives of orders one through $m$ zero on the scheme. For $0<=j<=min(k,m)$ take
 $ C_m^j=(S slash I^(m+1-j)) ⊗_O Λ^j O^k, $
 with the relative exterior derivative in the state variables. The differential is well-defined since differentiation reduces the power of $I$ by at most one.
 
 #band[*Colength formula.* The zeroth cohomology is $P_m$, higher cohomology has finite length, and
 $ delta(P_m)=(2m+1)D-sum_(j>=1)(-1)^(j-1) ℓ H^j (C_m). $]
 
-*Proof.* Evaluate Taylor coefficients on the sheets as on page 328, including the form components. This embeds $C_m$ in the direct sum of ordinary polynomial de Rham complexes at the individual points, truncated at total degree $m$ counting each differential as degree one. The target contracts to the constants by the radial homotopy in each positive total degree. The inclusion is generically an isomorphism. A closed element in degree zero has precisely the indicated stationary Taylor data. This proves the cohomology assertions.
+*Proof.* Evaluate Taylor coefficients on the sheets as on page 341, including the form components. This embeds $C_m$ in the direct sum of ordinary polynomial de Rham complexes at the individual points, truncated at total degree $m$ counting each differential as degree one. The target contracts to the constants by the radial homotopy in each positive total degree. The inclusion is generically an isomorphism. A closed element in degree zero has precisely the indicated stationary Taylor data. This proves the cohomology assertions.
 
 Let $T_l$ denote the Taylor lattice through degree $l$. In homogeneous Taylor degree $i$ the corresponding increment of its colength is
 $ binom(k+i-1,i) (1+2i/k)D. $
@@ -6873,9 +7107,9 @@ Indeed $I^i slash I^(i+1)$ has the monomial basis in $G$ over $A$. Each copy cos
 Thus $sum_(l>=0)delta(T_l) z^l=D (1+z)/(1-z)^(k+2)$. Alternation over the form degrees multiplies by $(1-z)^k$. In degree $m$ the quotient complex has Euler length $(2m+1)D$. Its long exact sequence gives the formula. #h(1fr) □
 
 #pagebreak()
-#tag[PLANE JET ORDERS   /   375]
+#tag[PLANE JET ORDERS   /   388]
 = A strict correction in two variables
-For one state variable every one-form in the complex on page 374 has a primitive by ordinary integration. In two variables every two-form has a primitive by integrating one coefficient. Both operations can be performed on representatives before passing to the quotients. Hence, for $k<=2$,
+For one state variable every one-form in the complex on page 387 has a primitive by ordinary integration. In two variables every two-form has a primitive by integrating one coefficient. Both operations can be performed on representatives before passing to the quotients. Hence, for $k<=2$,
 #band[$ delta(P_m)=(2m+1)D-ℓ H^1 (C_m). $
 For positive $m$ the correction vanishes in one variable. It is strictly positive in a minimal presentation in two variables.]
 
@@ -6887,7 +7121,7 @@ $ i+j+m max(p bold(1)_(i>0), q bold(1)_(j>0)). $
 Indeed on the directions use character averaging. A representative is $X^i Y^j R(X^p-1,Y^q-1)$. The Taylor coefficients of $R$ through total degree $m$ are forced by the product $(1+u)^(-i/p)(1+v)^(-j/q)$. Truncation attains the bound, and the required pure coefficient in a variable of largest active degree forces it. After $x=t X,y=t Y$ each coefficient of $t^h$ has degree at most $h$, and every such polynomial lifts by homogenization. Summing the degrees gives $ℓ H^1 (C_m)=m q(p-1)(q-1)$.
 
 #pagebreak()
-#tag[DISCRIMINANTS OF HIGHER JETS   /   376]
+#tag[DISCRIMINANTS OF HIGHER JETS   /   389]
 = The residual factor of a value polynomial
 Let a finite flat critical scheme over a smooth analytic base be generically simple. Let $h$ be the class of an analytic function whose state derivatives of orders one through $m$ vanish there. It need not itself generate the gradient ideal. For $d=2m+1$ and its monic value polynomial $P_h$ one has, in a local frame,
 #band[$ "disc" P_h = ("disc" A)^d M_m^2, quad
@@ -6903,12 +7137,12 @@ As before, $D<=sum c_(i j)$ by linear projection. Therefore $M_m$ has nonnegativ
 == Separating the two contributions
 On a split disk with distinct generic heights put $H=sum_(i<j) v(h_i-h_j)$. Then $v(M_m)=H-d D$. For at most two state variables the inclusion $O[h] subset.eq P_m$ gives
 $ ℓ(P_m slash O[h])=v(M_m)+ℓ H^1 (C_m). $
-In particular the residual factor measures only part of the index. For $m=1$ on the versal gradient family, with its own height, this is the Maxwell factor of page 347 up to a unit. The next estimate strengthens the pair argument at deeper collisions.
+In particular the residual factor measures only part of the index. For $m=1$ on the versal gradient family, with its own height, this is the Maxwell factor of page 360 up to a unit. The next estimate strengthens the pair argument at deeper collisions.
 
 #pagebreak()
-#tag[HIGHER CONTACT ESTIMATE   /   377]
+#tag[HIGHER CONTACT ESTIMATE   /   390]
 = Real and complex contact costs
-For any finite set of distinct positions through the origin on a split disk take heights from one analytic function stationary there through order $m>=1$. Keep $d=2m+1$. On each labelled subset $S$ use $D(S),H(S)$ and the largest triple depths $r_(i j)$ of pages 352–353. Write
+For any finite set of distinct positions through the origin on a split disk take heights from one analytic function stationary there through order $m>=1$. Keep $d=2m+1$. On each labelled subset $S$ use $D(S),H(S)$ and the largest triple depths $r_(i j)$ of pages 365–366. Write
 $ L=floor((3m+1)/2), quad J=floor((3m+2)/2). $
 
 #band[*Higher contact theorem.* In base or split units
@@ -6917,17 +7151,17 @@ One may use the following constants.
 $ A_m^CC=d/3 min(m/(L-1),(m+1)/J), quad A_m^RR=(2d+3)/9. $
 The second applies when the positions are real. Both are sharp through $m=3$ for the class of triples considered here.]
 
-At $m=1$ both give one. At $m=2$ the constants are $5/4$ and $13/9$. At $m=3$ they are $7/4$ and $17/9$. They bound the order of the residual factor on page 376 when $S$ is the entire fiber. More generally the inequality involves only the projected position and height orders. It imposes no complete intersection condition on $S$.
+At $m=1$ both give one. At $m=2$ the constants are $5/4$ and $13/9$. At $m=3$ they are $7/4$ and $17/9$. They bound the order of the residual factor on page 389 when $S$ is the entire fiber. More generally the inequality involves only the projected position and height orders. It imposes no complete intersection condition on $S$.
 
 == Reduction to triples
-For a triple $T$ with minimum contact $b$ use $e=E(T)$ from page 352. For each of its pairs put $q_(i j)=v(h_i-h_j)-d c_(i j)$. It suffices to prove
+For a triple $T$ with minimum contact $b$ use $e=E(T)$ from page 365. For each of its pairs put $q_(i j)=v(h_i-h_j)-d c_(i j)$. It suffices to prove
 $ q_(i j) + d e/3 >= A_m b. $
-Indeed the proof on page 353 sums nonnegative deficits at each node of the contact tree. Use $(A_m b-q_(i j))_+$ for the deficit there. Every paired triple with an incident edge of that node contributes at least $3/d$ times its deficit as a saving. The factor $1/3$ from pairing is now multiplied by $d$, since the excess to be bounded is $sum q_(i j)+d E(S)$.
+Indeed the proof on page 366 sums nonnegative deficits at each node of the contact tree. Use $(A_m b-q_(i j))_+$ for the deficit there. Every paired triple with an incident edge of that node contributes at least $3/d$ times its deficit as a saving. The factor $1/3$ from pairing is now multiplied by $d$, since the excess to be bounded is $sum q_(i j)+d E(S)$.
 
 #pagebreak()
-#tag[PARABOLIC INTERPOLATION   /   378]
+#tag[PARABOLIC INTERPOLATION   /   391]
 = Two competing weighted degrees
-Use the same parameterization of a triple as on page 352, changing the letter for the substituted function to $F(X,Y)$. The three arguments are $(z_i,z_i^2)$, where $v(z_i-z_j)=c_(i j)-b$ and not all $z_i$ coincide modulo $pi$. The coefficient of $X^i Y^j$ has order at least $b(i+2j)-e j$. Keep $L,J$ from page 377.
+Use the same parameterization of a triple as on page 365, changing the letter for the substituted function to $F(X,Y)$. The three arguments are $(z_i,z_i^2)$, where $v(z_i-z_j)=c_(i j)-b$ and not all $z_i$ coincide modulo $pi$. The coefficient of $X^i Y^j$ has order at least $b(i+2j)-e j$. Keep $L,J$ from page 390.
 
 #band[For all three pairs,
 $ q_(i j)>=max(0,min(m b-(L-1)e,(m+1)b-J e)). $]
@@ -6938,14 +7172,14 @@ Now $F_Y (X,X^2)$ has degree at most $n-2=3m-1$. Before reduction it is divisibl
 
 Consequently the derivative of $F(X,X^2)$ has degree at most $3m-1$ after reduction. The same divisibility shows it vanishes there. Monic division by the two endpoint powers and integration give
 $ v(h_i-h_j)>= B+d(c_(i j)-b). $
-Combine with the pair bound on page 376. #h(1fr) □
+Combine with the pair bound on page 389. #h(1fr) □
 
-For complex positions this is enough. Put $x=e/b$ in $[0,1]$. Both descending affine functions of $x$ on the right after division by $b$ have slope of absolute value at least $d/3$. Adding $d x/3$ therefore gives its minimum at the first zero of either affine function, the constant stated on page 377.
+For complex positions this is enough. Put $x=e/b$ in $[0,1]$. Both descending affine functions of $x$ on the right after division by $b$ have slope of absolute value at least $d/3$. Adding $d x/3$ therefore gives its minimum at the first zero of either affine function, the constant stated on page 390.
 
 #pagebreak()
-#tag[REAL CANCELLATION   /   379]
+#tag[REAL CANCELLATION   /   392]
 = The signed sum around a triple
-Assume now that the three positions are real. We claim $q_(i j)>=b-e$ for each pair. Use the same $F$ and $z_i$ as on page 378. Let $a$ be the coefficient of $X^d$ and set $s=b-e$. On the line joining the points with arguments $u,v$ write
+Assume now that the three positions are real. We claim $q_(i j)>=b-e$ for each pair. Use the same $F$ and $z_i$ as on page 391. Let $a$ be the coefficient of $X^d$ and set $s=b-e$. On the line joining the points with arguments $u,v$ write
 $ f(X)=F(X,(u+v)X-u v). $
 Every coefficient of ordinary degree at least $d$ in $f$ vanishes modulo $pi^(d b+s)$, except for the contribution $a X^d$. Indeed an original monomial of ordinary degree $d$ involving $Y$ costs at least $d b+s$.
 
@@ -6958,14 +7192,14 @@ Let $u,v$ be a closest pair and $w$ the other argument. Add the differences from
 $ ((v-u)^d+(w-v)^d-(w-u)^d)/(v-u). $
 It is a unit. For three distinct real residues this follows by strict superadditivity of the odd power on positive lengths. When $u,v$ coincide in residue the limit is $-d(w-u)^(d-1)$. Thus the order of $a$ is at least $d b+s$, proving the claim.
 
-After division by $b$ include the bound $1-x$ in the maximum on page 378. It meets the smaller descending affine function at $x=2/3$. The minimum after addition of $d x/3$ is $(2d+3)/9$. This proves the inequality.
+After division by $b$ include the bound $1-x$ in the maximum on page 391. It meets the smaller descending affine function at $x=2/3$. The minimum after addition of $d x/3$ is $(2d+3)/9$. This proves the inequality.
 
 #pagebreak()
-#tag[SHARP TRIPLES   /   380]
+#tag[SHARP TRIPLES   /   393]
 = Examples through third order
 These examples concern three prescribed positions and stationary interpolation on them. We make no assumption that the positions exhaust a critical scheme. Put
 $ (x,y)=(t^b X,t^(b+1) X^2). $
-For the real examples use $b=3$ and $X=0,1,3$. For the complex ones use $b=4$ and the three cube roots of unity. All contacts are $b$. The position order has basis $1,x,y$ by the calculation on page 352, so $D=2b+1$.
+For the real examples use $b=3$ and $X=0,1,3$. For the complex ones use $b=4$ and the three cube roots of unity. All contacts are $b$. The position order has basis $1,x,y$ by the calculation on page 365, so $D=2b+1$.
 
 Seek $t^a F(x/t^b,y/t^(b+1))$ with $F$ a polynomial in $X,Y$ without constant term. Use just the monomials $X^i Y^j$ with $b i+(b+1)j<=a$. Require all derivatives of orders one through $m$ to vanish at $(X,X^2)$, and normalize the coefficient of $X^d$ to one.
 
@@ -6982,10 +7216,10 @@ The finite linear systems are reproduced in #raw("invariants/lab/jet_contacts.py
 
 In particular the complex second-order example is
 $ F=X^5-10X^3 Y/3+5X Y^2-5Y^4/6-10Y/3. $
-Each list is distinct, so $H=3a$. The ratio $(3a-d(2b+1))/(3b)$ is exactly the corresponding constant on page 377. The real example for $m=1$ also proves complex sharpness in that case. No optimality beyond order three is asserted. #h(1fr) □
+Each list is distinct, so $H=3a$. The ratio $(3a-d(2b+1))/(3b)$ is exactly the corresponding constant on page 390. The real example for $m=1$ also proves complex sharpness in that case. No optimality beyond order three is asserted. #h(1fr) □
 
 #pagebreak()
-#part[XXVI   /   Recovering a real modulus from the height mark][HEIGHT AND MULTIPLICATION   /   381]
+#part[XXVII   /   Recovering a real modulus from the height mark][HEIGHT AND MULTIPLICATION   /   394]
 = A number in the socle <socle>
 Theorem L recovers a family using the evaluation order with its heights. What part of the heights must remain even to recover a central germ? Here are two infinite series for which the answer is a single nonzero real number in a canonical coordinate.
 
@@ -7007,7 +7241,7 @@ The input may be obtained by reducing an integral evaluation order with its cent
 [20] Böhm, Marais and Steenpaß, #link("https://arxiv.org/pdf/1512.09028#page=7")[*The classification of real singularities using Singular*, Part III], Table 1. We assume membership in the indicated series. Our input is an algebra with a mark, in place of a power series in chosen state coordinates.
 
 #pagebreak()
-#tag[THE SPECIAL ALGEBRA   /   382]
+#tag[THE SPECIAL ALGEBRA   /   395]
 = Two multiplication tables
 Write $h=-2b/(p c)$ and $s=-n d/(2b)$. Both are nonzero. The critical equations in $R$ read
 $ y^(p-1)=h x^2 y, quad x y^2=s x^(n-1). $
@@ -7032,16 +7266,16 @@ All reductions weakly increase ordinary degree. The last nonzero power of the ma
 #band[Apply the weighted Euler field with weights $1,m/p$ to $f$. The first two terms have weight $m$. In the critical algebra this gives $[f]=-(k/m) d x^n$.]
 
 #pagebreak()
-#tag[CHOOSING DIRECTIONS   /   383]
+#tag[CHOOSING DIRECTIONS   /   396]
 = A normalization using only products
 Here is an algorithm on the abstract algebra. Write $T=frak(m) slash frak(m)^2$. Relations of degree $j$ mean the kernel of $"Sym"^j T arrow.r frak(m)^j slash frak(m)^(j+1)$.
 
 + For $p=4$, the two cubic relations have a common linear factor. Take its line for $overline(Y)$. Choose a complementary direction $overline(X)$ with $overline(X) overline(Y)^2=0$ in degree three.
 + For $p=3$, take the line whose square generates the quadratic relation for $overline(Y)$. Any complementary direction $overline(X)$ works.
 
-In the first case the relations are $x y^2,y^3-h x^2 y$. They specify the $y$-line and then the $x$-line uniquely. In the second they specify the $y$-line. Lift $overline(X)$ arbitrarily to $X$. Choose a lift $Y$ of $overline(Y)$ in the annihilator of $frak(m)^l$ with $l=4$ for $p=4$, $l=5$ for $p=3$. Such lifts exist by page 382. Compute $H,S$ by
+In the first case the relations are $x y^2,y^3-h x^2 y$. They specify the $y$-line and then the $x$-line uniquely. In the second they specify the $y$-line. Lift $overline(X)$ arbitrarily to $X$. Choose a lift $Y$ of $overline(Y)$ in the annihilator of $frak(m)^l$ with $l=4$ for $p=4$, $l=5$ for $p=3$. Such lifts exist by page 395. Compute $H,S$ by
 $ Y^(p-1) equiv H X^2 Y mod frak(m)^4, quad X Y^2 equiv S X^(n-1) mod frak(m)^n. $
-These equations specify nonzero numbers, as proved on page 384.
+These equations specify nonzero numbers, as proved on page 397.
 
 == Fixing the freedom
 First normalize $abs(H)=1/2$ if $p=4$, or $H=-2/3$ if $p=3$, by scaling $Y$. Then scale $X,Y$ by $a,a^(m/p)$ respectively. This preserves $H$ and replaces $S$ by $S/a^k$. Choose
@@ -7053,9 +7287,9 @@ in the final coordinates. The sign of $S$ for even $k$ is retained.
 The annihilator condition is relevant. An arbitrary higher-order term in a lift of the distinguished line could contribute a pure power to $X Y^2$ before the order where we need to read $S$.
 
 #pagebreak()
-#tag[INDEPENDENCE OF LIFTS   /   384]
+#tag[INDEPENDENCE OF LIFTS   /   397]
 = Why the normalization works
-In the presentation of page 382 write the linear parts of $X,Y$ as $alpha x+gamma y,beta y$, with $alpha beta!=0$ and $gamma=0$ for $p=4$. Write $Y=U y+P(x)$ with $U(0)=beta$. Because $x^l y=0$ and $x^l Y=0$, the first possible pure term of $P$ has degree $r=n-l+1$. Thus $r=n-3$ or $n-4$ respectively. We claim
+In the presentation of page 395 write the linear parts of $X,Y$ as $alpha x+gamma y,beta y$, with $alpha beta!=0$ and $gamma=0$ for $p=4$. Write $Y=U y+P(x)$ with $U(0)=beta$. Because $x^l y=0$ and $x^l Y=0$, the first possible pure term of $P$ has degree $r=n-l+1$. Thus $r=n-3$ or $n-4$ respectively. We claim
 $ H= h beta^(p-2)/alpha^2, quad
  S=s beta^2/alpha^(n-2), quad X^n=alpha^n x^n. $
 
@@ -7066,7 +7300,7 @@ For $S$, the term $X P^2$ lies in $frak(m)^n$ since $1+2r>=n$. Also $X U y P$ li
 == The remaining scalar
 In normalized coordinates $abs(beta)=abs(alpha)$ for $p=4$ and $beta=b alpha^2$ for $p=3$. Thus the normalized $S$ is $s/alpha^k$ and $abs(alpha)=abs(s)^(1/k)$. When $k$ is odd even its sign is fixed. When $k$ is even, $n$ is even as well. This proves independence of $kappa$ in both cases.
 
-Combining $[f]=-(k/m)d x^n$ with $kappa=alpha^n x^n$ proves the absolute value formula on page 381.
+Combining $[f]=-(k/m)d x^n$ with $kappa=alpha^n x^n$ proves the absolute value formula on page 394.
 
 == Exact arithmetic in a given presentation
 With rational multiplication matrices there is no need to adjoin the normalizing root. Before either scaling let $w$ be the coefficient of the mark on $X^n$. Set $S_0=S/(2 abs(H))$ for $p=4$ and $S_0=4 S/(9 H^2)$ for $p=3$. Then
@@ -7075,14 +7309,14 @@ $ abs(d)^m=(k/m)^k (2/n)^n abs(S_0)^n/abs(w)^k, quad
 The program #raw("check_socle.py") takes the matrices of two centered generators, the unit and the mark. It computes the powers of the maximal ideal by matrix multiplication, finds the distinguished line by the low-degree relations and corrects its lift by solving a linear system. Its tests start from derivative ideals, change both generators by nonlinear terms and conjugate the matrices before reconstruction.
 
 #pagebreak()
-#tag[RECOVERING THE MARK   /   385]
+#tag[RECOVERING THE MARK   /   398]
 = The signs and the missing real number
 For odd $k$, $d>0$ and $"sign"(alpha)="sign"(s)=-b$. Thus $b="sign"(omega)$. For even $k$,
 $ "sign"(d)=-"sign"(omega), quad b=-"sign"(S) "sign"(d). $
-For $p=4$ the remaining sign is $c=-b "sign"(H)$. This completes the reconstruction. Conversely, keeping the signs fixed, the weighted rescaling on page 383 identifies the unmarked algebras for all $abs(d)>0$. Indeed the normalized monomial relations of page 382 then agree exactly. #h(1fr) □
+For $p=4$ the remaining sign is $c=-b "sign"(H)$. This completes the reconstruction. Conversely, keeping the signs fixed, the weighted rescaling on page 396 identifies the unmarked algebras for all $abs(d)>0$. Indeed the normalized monomial relations of page 395 then agree exactly. #h(1fr) □
 
 == From heights on a split fiber
-Take a real one-parameter deformation as on page 317 and pass to a splitting extension with uniformizer $pi$. Reconstruct the row lattice $L$ from the integral action, using the real structure for descent. Compute products by multiplying evaluation vectors coordinatewise and expressing the answers back in a lattice basis. Reduce the resulting tables and the centered height vector modulo $pi L$. This gives the complexified special algebra and its mark with their real structure. Equivalently use a descended basis first. At the central point the normalized trace subtracts exactly the common critical value, since the remaining class is nilpotent.
+Take a real one-parameter deformation as on page 330 and pass to a splitting extension with uniformizer $pi$. Reconstruct the row lattice $L$ from the integral action, using the real structure for descent. Compute products by multiplying evaluation vectors coordinatewise and expressing the answers back in a lattice basis. Reduce the resulting tables and the centered height vector modulo $pi L$. This gives the complexified special algebra and its mark with their real structure. Equivalently use a descended basis first. At the central point the normalized trace subtracts exactly the common critical value, since the remaining class is nilpotent.
 
 In particular reducing the entries of the evaluation vector separately would lose the mark. Every centered height vanishes on the closed sheet, while its coordinates in the order can be units. Only the class modulo $pi L$ is needed here. For example, if $pi^e O^E subset.eq L$, knowledge modulo $pi^(e+1) O^E$ suffices.
 
@@ -7090,10 +7324,10 @@ In particular reducing the entries of the evaluation vector separately would los
 $ omega=b/(4 (5/2)^5 d^4). $
 The companion constructs one positive covariance model for every real value of this nonzero invariant and both choices of $c$.]
 
-The same unmarked family of critical ideals can occur for any two positive multiples of a potential. Their height vectors scale. The mark measures precisely this distinction for the normal forms on page 381. This computation concerns the special algebra. The equivalence of entire generically simple families still uses the relative data of Theorem L.
+The same unmarked family of critical ideals can occur for any two positive multiples of a potential. Their height vectors scale. The mark measures precisely this distinction for the normal forms on page 394. This computation concerns the special algebra. The equivalence of entire generically simple families still uses the relative data of Theorem L.
 
 #pagebreak()
-#part[XXVII   /   Real forms of a marked Milnor algebra][THE REAL CENTRAL INVERSE   /   386]
+#part[XXVIII   /   Real forms of a marked Milnor algebra][THE REAL CENTRAL INVERSE   /   399]
 = How many real functions can remain? <realforms>
 In Theorem L generic simplicity gives a unique stationary lift modulo the square of the critical ideal. On a special fiber alone this uniqueness can fail. We describe the exact extra information for a single real analytic function with isolated complex critical point.
 
@@ -7101,15 +7335,15 @@ Split off nonsingular squares, keep their positive and negative ranks fixed, and
 
 #band[*Real classification theorem.* For fixed $(R,h)$ there are at most $2^k$ right-equivalence classes. For $h!=0$ necessarily $k>=2$ and there are at most $2^(k-2)$. Both bounds are attained at every allowed $k$. In particular a nonzero centered mark determines the real right class in corank two once its algebra and the nonsingular quadratic part are given.]
 
-More precisely, form the affine space of stationary lifts of $h$ and the determinant polynomial on it defined on page 387. Count its distinct complex irreducible factors preserved up to scalar by complex conjugation. Choose real representatives. If the determinant is nonzero as a polynomial, every choice of their signs occurs. The signs distinguish the connected components of the generating locus exactly. The ordinary right classes are the orbits of these sign choices under the real automorphisms of $(R,h)$.
+More precisely, form the affine space of stationary lifts of $h$ and the determinant polynomial on it defined on page 400. Count its distinct complex irreducible factors preserved up to scalar by complex conjugation. Choose real representatives. If the determinant is nonzero as a polynomial, every choice of their signs occurs. The signs distinguish the connected components of the generating locus exactly. The ordinary right classes are the orbits of these sign choices under the real automorphisms of $(R,h)$.
 
 == Why the qualification about automorphisms?
 For $x^3$ the two leading signs lie in distinct components of lifts with identified algebra. Reflection identifies the two functions. For $x^4$ both signs remain distinct even after allowing every automorphism. Multiplicity of a determinant factor does not count as another sign.
 
-The argument for the signs is classical algebraic group theory applied to the stationary lift space. The evaluation action supplies the algebra and can retain the lift in a generically simple family. Pages 395–396 explain the distinction between these inputs.
+The argument for the signs is classical algebraic group theory applied to the stationary lift space. The evaluation action supplies the algebra and can retain the lift in a generically simple family. Pages 408–409 explain the distinction between these inputs.
 
 #pagebreak()
-#tag[STATIONARY LIFTS   /   387]
+#tag[STATIONARY LIFTS   /   400]
 = An affine space of stationary lifts
 Use a minimal presentation $R=S slash I$ with $S=RR\{x_1,dots,x_k\}$, $I subset.eq frak(m)^2$, $frak(m)=(x)$, and $I=(G_1,dots,G_k)$ primary to $frak(m)$. The equations form a regular sequence. Write $cal(K)=ker(d\:R arrow.r Omega^1_(R slash RR))$. For $h in cal(K)$ of residue zero form
 $ W_h={F in S slash I^2 : F mod I=h, quad nabla F=0 mod I}. $
@@ -7118,14 +7352,14 @@ This is a nonempty affine space. In fact a lift of $h$ has gradient in the image
 == The determinant
 For any representative in $S$ write $nabla F=C_F G$ with $G$ a column and put
 #band[$ D(F)=det C_F (0), quad U_h={F in W_h:D(F)!=0}. $]
-As on page 331, this matrix is well defined since differentiation sends $I^2$ into $frak(m) I$. Its entries are affine linear on $W_h$. Nakayama identifies $U_h$ with precisely the lifts having gradient ideal $I$. If $D$ vanishes identically the mark has no such realization. Otherwise there is a real point since the real affine space is Zariski dense. At $k=0$ the determinant is one and the result is immediate.
+As on page 344, this matrix is well defined since differentiation sends $I^2$ into $frak(m) I$. Its entries are affine linear on $W_h$. Nakayama identifies $U_h$ with precisely the lifts having gradient ideal $I$. If $D$ vanishes identically the mark has no such realization. Otherwise there is a real point since the real affine space is Zariski dense. At $k=0$ the determinant is one and the result is immediate.
 
 All these tests are finite. If the length is $mu$, then $frak(m)^(2mu) subset.eq I^2$. Polynomials of degree below $2mu$ suffice. A change of minimal presentation identifies the lift spaces by substitution. The determinant changes by a nonzero constant factor, coming from changes of basis of the cotangent space and of $I slash frak(m) I$.
 
-The kernel $cal(K)$ is taken on the special algebra. It can contain nonconstant elements even though the scheme is supported at one point. The class on page 382 is an example.
+The kernel $cal(K)$ is taken on the special algebra. It can contain nonconstant elements even though the scheme is supported at one point. The class on page 395 is an example.
 
 #pagebreak()
-#tag[WHAT AN ISOMORPHISM MUST PRESERVE   /   388]
+#tag[WHAT AN ISOMORPHISM MUST PRESERVE   /   401]
 = One layer more for a specified map
 An algebra isomorphism lifts to a local analytic coordinate change in minimal presentations. Choose representatives of the images of the state coordinates. Their linear parts are independent on cotangent spaces. This identifies the defining ideals by the inverse function theorem and the given isomorphism.
 
@@ -7133,7 +7367,7 @@ The induced map on stationary lifts is independent of the choice. Changing the r
 
 #band[*Prescribed map.* With matching quadratic data, an isomorphism carrying the centered mark is induced by a right equivalence if and only if it carries the stationary class modulo the square of the defining ideal.]
 
-Indeed in common minimal coordinates the condition is $H=F'-F in I^2$. Write $H=v^("T") nabla F$ with entries of $v$ in $I$. Differentiating the quadratic expression gives $nabla H=B nabla F$ with $B(0)=0$. The flow on page 318 gives a right equivalence inducing the identity on $R$. Necessity follows directly from the independence of the lift.
+Indeed in common minimal coordinates the condition is $H=F'-F in I^2$. Write $H=v^("T") nabla F$ with entries of $v$ in $I$. Differentiating the quadratic expression gives $nabla H=B nabla F$ with $B(0)=0$. The flow on page 331 gives a right equivalence inducing the identity on $R$. Necessity follows directly from the independence of the lift.
 
 == Splitting off squares
 Even if a given equivalence mixes the split variables and the remaining ones, restrict it to zero values of the split variables on its source. The images of the split target coordinates lie in the source critical ideal there, by the chain rule and the invertible quadratic form. Their squares vanish modulo $I^2$. The map on the remaining variables induces the given isomorphism and is invertible in minimal presentation. Conversely a minimal equivalence extends by a linear isometry of the split terms.
@@ -7141,7 +7375,7 @@ Even if a given equivalence mixes the split variables and the remaining ones, re
 Consequently the right classes with the specified abstract marked algebra are exactly the orbits in $U_h (RR)$ under $"Aut"(R,h)(RR)$. The next pages give the components of this space without tracing paths between the lifts.
 
 #pagebreak()
-#tag[THE TANGENT TO THE ORBIT   /   389]
+#tag[THE TANGENT TO THE ORBIT   /   402]
 = Every generating lift has an open orbit
 Let $G$ now denote the algebraic identity component of $"Aut"(R)$, defined over $RR$. Its Lie algebra is $"Der"(R)$, by the product rule for infinitesimal automorphisms. Every derivation kills $cal(K)$ by the universal property of differentials. Hence $G$ fixes it pointwise. Indeed stabilizers have full Lie algebra and algebraic groups in characteristic zero are smooth.
 
@@ -7158,7 +7392,7 @@ All assertions hold over $CC$ as well. Every complex orbit in $U_h$ is open by t
 Over $RR$ distinguish $G$ from the ordinary identity component of its real points. The latter has open orbits by the real inverse function theorem. These orbits are connected and partition $U_h (RR)$ into open pieces, so are precisely its connected components. It remains to describe those pieces algebraically.
 
 #pagebreak()
-#tag[THE SOLVABLE GROUP   /   390]
+#tag[THE SOLVABLE GROUP   /   403]
 = A torus controls the components
 Schulze's solvability theorem [21] applies to the zero-dimensional complete intersection $R_C=R ⊗_RR CC$. Hence $G$ is solvable. Indeed Lie's theorem triangularizes its complex Lie algebra in the faithful representation on $R_C$. The corresponding flag is preserved by the connected group, since its stabilizer has the full Lie algebra.
 
@@ -7176,7 +7410,7 @@ Over $CC$ the dimension of $B$ is the rank of $G$, meaning the dimension of a ma
 [22] J. S. Milne, #link("https://www.jmilne.org/math/Books/iAG2022.pdf#page=153")[*Algebraic Groups*], Corollary 7.13 and #link("https://www.jmilne.org/math/Books/iAG2022.pdf#page=347")[Theorem 16.33].
 
 #pagebreak()
-#tag[THE FACTORS OF THE DETERMINANT   /   391]
+#tag[THE FACTORS OF THE DETERMINANT   /   404]
 = Independent coordinates on the torus
 Factor $D$ over $CC$ on the affine space $W_h$. Denote the distinct irreducibles by $p_1,dots,p_l$, each normalized to equal one at $F_0$. Their classes form a free basis of the multiplicative group of regular units on $U_h$ modulo constants. This follows immediately by localizing a polynomial ring at $D$.
 
@@ -7192,25 +7426,25 @@ $ B(RR) ≃ (RR^*)^a times (CC^*)^b. $
 Only the fixed factors can give sign choices. For example a real polynomial irreducible over $RR$ but splitting into two conjugate factors contributes a single complex coordinate. Its zero set need not separate the real generating locus.
 
 #pagebreak()
-#tag[ALL SIGN PATTERNS   /   392]
+#tag[ALL SIGN PATTERNS   /   405]
 = Why every sign occurs
-We show that the projection on page 390 is onto on real points with connected real fibers. Fix a real point of $B$ and a complex point $u$ above it. There is a unique $v in V(CC)$ with $overline(u)=v u$. Then $overline(v) v=1$ by freeness. Let $w=v^(1/2)$ be the unipotent square root. This element belongs to $V$ since the polynomial powers of $v$ belong to $V$ at all integer arguments, hence at all arguments. We have $overline(w)=w^(-1)$ and
+We show that the projection on page 403 is onto on real points with connected real fibers. Fix a real point of $B$ and a complex point $u$ above it. There is a unique $v in V(CC)$ with $overline(u)=v u$. Then $overline(v) v=1$ by freeness. Let $w=v^(1/2)$ be the unipotent square root. This element belongs to $V$ since the polynomial powers of $v$ belong to $V$ at all integer arguments, hence at all arguments. We have $overline(w)=w^(-1)$ and
 $ overline(w u)=w^(-1) v u=w u. $
 This gives a real point in the fiber. Every other real point in it is a translate by a real element of $V$, again by uniqueness. Polynomial powers give a real path from the identity to each such element.
 
-The projection is open on real points by the submersion theorem. A connected component of $U_h (RR)$ is open and is a union of full fibers. Its image is connected and open, and these images are disjoint. They are exactly the components of $B(RR)$. By page 391 there are $2^a$ and the signs of the fixed factors distinguish them.
+The projection is open on real points by the submersion theorem. A connected component of $U_h (RR)$ is open and is a union of full fibers. Its image is connected and open, and these images are disjoint. They are exactly the components of $B(RR)$. By page 404 there are $2^a$ and the signs of the fixed factors distinguish them.
 
 == Allowing all automorphisms
-A real automorphism preserving the mark acts by an affine automorphism of $W_h$ preserving the determinant complement. It therefore permutes the irreducible factors up to constant multiples, and on the fixed factors these constants are real. It acts on the sign patterns by permutation and sign changes. By page 389 each pattern already forms one orbit of the ordinary identity component. This proves the asserted finite classification and the first upper bound on page 386.
+A real automorphism preserving the mark acts by an affine automorphism of $W_h$ preserving the determinant complement. It therefore permutes the irreducible factors up to constant multiples, and on the fixed factors these constants are real. It acts on the sign patterns by permutation and sign changes. By page 402 each pattern already forms one orbit of the ordinary identity component. This proves the asserted finite classification and the first upper bound on page 399.
 
 #band[*A decision procedure.* Compute $W_h$ by linear equations and factor the determinant. To check any proposed action on its real factors, the entries of an invertible multiplication-preserving matrix on $R$ must fix $h$ and induce the indicated polynomial identities up to scalars of the prescribed signs. This is a finite real algebraic feasibility test.]
 
 The open-orbit step is also why a determinant factor of even multiplicity may carry a necessary sign, even when the determinant itself has constant sign.
 
 #pagebreak()
-#tag[THE EFFECT OF A NONZERO MARK   /   393]
+#tag[THE EFFECT OF A NONZERO MARK   /   406]
 = A drop of two in the bound
-Assume $h!=0$ in the maximal ideal of $R$. Let a maximal complex torus of $G_C$ have dimension $r$. Choose an eigenbasis of the cotangent space with characters $w_1,dots,w_k$ and lift its vectors to eigenvectors in the maximal ideal. This is possible by diagonalizability. The weights span rank $r$ by faithfulness on page 390. These generators give an equivariant minimal power series presentation of $R_C$.
+Assume $h!=0$ in the maximal ideal of $R$. Let a maximal complex torus of $G_C$ have dimension $r$. Choose an eigenbasis of the cotangent space with characters $w_1,dots,w_k$ and lift its vectors to eigenvectors in the maximal ideal. This is possible by diagonalizability. The weights span rank $r$ by faithfulness on page 403. These generators give an equivariant minimal power series presentation of $R_C$.
 
 Since $G_C$ fixes $h$, at least one nonconstant monomial of weight zero survives. Indeed expand $h$ in a finite spanning set of monomials in the generators and project to the zero weight space. The relation among the weights implies $r<=k-1$.
 
@@ -7226,11 +7460,11 @@ For $k=2$ the group $G$ is then unipotent. Its real points act simply transitive
 This is a statement about one germ. For an entire generically simple family the distinction disappears at the level of prescribed maps by Theorem L.
 
 #pagebreak()
-#tag[SHARPNESS   /   394]
+#tag[SHARPNESS   /   407]
 = Signs that no coordinate change identifies
 Choose distinct even exponents $d_1,dots,d_l>=8$. Use
 $ F_e=F_0+sum_(i=1)^l e_i z_i^(d_i), quad e_i in {1,-1}. $
-For the first bound take $l=k$ and omit $F_0$. For the nonzero-mark bound take $l=k-2$ and use $F_0=y^4+x^2 y^2+x^5$ in the two remaining variables. In either family the gradient ideal is independent of the signs and so is the centered mark. In the second it is nonzero by page 382.
+For the first bound take $l=k$ and omit $F_0$. For the nonzero-mark bound take $l=k-2$ and use $F_0=y^4+x^2 y^2+x^5$ in the two remaining variables. In either family the gradient ideal is independent of the signs and so is the centered mark. In the second it is nonzero by page 395.
 
 Suppose $F_e=F_(e') ∘ phi$. Restrict to the $j$-th source axis $z_j=t$. Every target derivative evaluated there has order at least $d_j-1$ by the chain rule and invertibility of $D phi$. Hence a target coordinate of order at least two contributes to the derivative along the axis only in order at least $d_j$.
 
@@ -7239,18 +7473,18 @@ $ e_j=e'_j (partial_(z_j) phi_j (0))^(d_j). $
 All signs must agree. This proves sharpness in both cases. #h(1fr) □
 
 == A small calculation
-The program #raw("check_forms.py") takes a derivative ideal and computes the kernel of its Hessian on $R$, the matrices on page 387 and the determinant on that affine space. For $x^3+y^3$ it gets $(1+3u)(1+3v)$ in the two effective directions. For $x^3-3x y^2$ it gets $(1+3u)^2+9v^2$, with one conjugate pair. The first has four sign components and the second has one. Reflections identify all four in the first example. For $F_0$ the determinant is constant and for $F_0+z^4$ it has one real linear factor.
+The program #raw("check_forms.py") takes a derivative ideal and computes the kernel of its Hessian on $R$, the matrices on page 400 and the determinant on that affine space. For $x^3+y^3$ it gets $(1+3u)(1+3v)$ in the two effective directions. For $x^3-3x y^2$ it gets $(1+3u)^2+9v^2$, with one conjugate pair. The first has four sign components and the second has one. Reflections identify all four in the first example. For $F_0$ the determinant is constant and for $F_0+z^4$ it has one real linear factor.
 
 #pagebreak()
-#tag[THE INPUT FROM THE ACTION   /   395]
+#tag[THE INPUT FROM THE ACTION   /   408]
 = Specializing two kinds of height data
-Return to a generically simple critical order $A$ over a real analytic disk, with parameter $t$ and minimal presentation $S slash I$ as on page 327. Let $R=A slash t A$. The action supplies this algebra, after descent if necessary. In the stationary order $P$ on page 327 center the height by subtracting its normalized trace.
+Return to a generically simple critical order $A$ over a real analytic disk, with parameter $t$ and minimal presentation $S slash I$ as on page 340. Let $R=A slash t A$. The action supplies this algebra, after descent if necessary. In the stationary order $P$ on page 340 center the height by subtracting its normalized trace.
 
-There are two reductions. Its image in $R$ is $h$, the mark on page 386. Its class in $P slash t P$ retains the stationary lift modulo the square. Indeed the relative gradient map from $S slash I^2$ to $A^k$ has kernel identified with $P$ by page 327. Its image is free over the disk, so taking the special fiber gives an injection
+There are two reductions. Its image in $R$ is $h$, the mark on page 399. Its class in $P slash t P$ retains the stationary lift modulo the square. Indeed the relative gradient map from $S slash I^2$ to $A^k$ has kernel identified with $P$ by page 340. Its image is free over the disk, so taking the special fiber gives an injection
 $ P slash t P arrow.r (S slash I^2) slash t(S slash I^2). $
-The target is the special presentation modulo the square of its defining ideal. Thus this second reduction supplies a point of $W_h$. By page 388 it tests the lifting of a specified isomorphism of special algebras.
+The target is the special presentation modulo the square of its defining ideal. Thus this second reduction supplies a point of $W_h$. By page 401 it tests the lifting of a specified isomorphism of special algebras.
 
-#band[For ordinary right equivalence of the central germs, the second reduction can be replaced by the real factor signs of page 392, allowing the action of marked automorphisms. In corank two with nonzero $h$ even these signs are unnecessary. The quadratic data are retained throughout.]
+#band[For ordinary right equivalence of the central germs, the second reduction can be replaced by the real factor signs of page 405, allowing the action of marked automorphisms. In corank two with nonzero $h$ even these signs are unnecessary. The quadratic data are retained throughout.]
 
 == What multiplication alone leaves open
 For fixed real $R$ admitting a potential, vary the centered mark. Its allowed locus is a nonempty Zariski open set in the residue-zero part of $cal(K)$. Choose linear sections of $W_h$ in $h$, then expand the determinant in the difference variables. At least one coefficient must be nonzero at the chosen $h$. This is also sufficient over the reals.
@@ -7258,11 +7492,11 @@ For fixed real $R$ admitting a potential, vary the centered mark. Its allowed lo
 The algebraic identity component fixes $cal(K)$, so the entire automorphism group has finite image on this vector space. Hence the dimension of the continuous freedom at fixed multiplication is exactly $dim cal(K)-1$. Over each marked class only the finite ambiguity above remains. In particular, any local family of pairwise distinct mark parameters survives up to a finite identification.
 
 #pagebreak()
-#tag[THE LIMIT OF AN UNMARKED ACTION   /   396]
+#tag[THE LIMIT OF AN UNMARKED ACTION   /   409]
 = Exponentially many independent coefficients
-One can keep the entire critical scheme fixed while varying all the continuous parameters of page 395. Let $f=y^4+x^2 y^2+x^5$ and let $R_0$ be its Milnor algebra. It has length ten, and
+One can keep the entire critical scheme fixed while varying all the continuous parameters of page 408. Let $f=y^4+x^2 y^2+x^5$ and let $R_0$ be its Milnor algebra. It has length ten, and
 $ ker(d\:R_0 arrow.r Omega^1_(R_0))=⟨ 1,[f] ⟩. $
-For example, compute the kernel by reducing the ordinary derivatives of the basis on page 382 modulo the image of the Hessian, as verified over the rationals by #raw("check_forms.py"). For tensor products the kernel is the tensor product of the kernels. Indeed the two differential components take values in separate summands, and the two kernels intersect in the tensor product.
+For example, compute the kernel by reducing the ordinary derivatives of the basis on page 395 modulo the image of the Hessian, as verified over the rationals by #raw("check_forms.py"). For tensor products the kernel is the tensor product of the kernels. Indeed the two differential components take values in separate summands, and the two kernels intersect in the tensor product.
 
 Use $r$ disjoint pairs of variables. For copies $f_i$ form
 $ G_lambda=sum_(emptyset != S subset.eq {1,dots,r}) lambda_S product_(i in S) f_i, quad lambda_({i})>0. $
@@ -7274,9 +7508,9 @@ Replace each $f_i$ by a generically simple deformation with zero central constan
 The statistical realization on pages~173–180 of the companion applies to this joint family near a chosen parameter, with $k=2r$, $M=10^r$. A common scale and the additional positive square preserve the distinction. This is ambiguity for the full unmarked action, even before passing to any scalar measurements.
 
 #pagebreak()
-#part[XXVIII   /   What a direction remembers about a plane germ][THE PLANE DETERMINANT   /   397]
+#part[XXIX   /   What a direction remembers about a plane germ][THE PLANE DETERMINANT   /   410]
 = In the plane the mark has one linear test <plane>
-Suppose a plane Milnor algebra $R$ in minimal coordinates has a nonconstant element of $cal(K)=ker d$. Denote the residue-zero part by $K$. Fix a potential $f$ and write $I=J(f)$ for the ideal of state derivatives. By page 393 there is no positive-dimensional torus in the algebraic identity component of the automorphism group. The proof there uses only the existence of a nonzero element of $K$.
+Suppose a plane Milnor algebra $R$ in minimal coordinates has a nonconstant element of $cal(K)=ker d$. Denote the residue-zero part by $K$. Fix a potential $f$ and write $I=J(f)$ for the ideal of state derivatives. By page 406 there is no positive-dimensional torus in the algebraic identity component of the automorphism group. The proof there uses only the existence of a nonzero element of $K$.
 
 #band[*Plane criterion.* For a stationary function $g$ write $nabla g=C nabla f$. Then $L([g])="tr"(C(0))/2$ is a well-defined linear form on $K$ and
 $ det C(0)=L([g])^2. $
@@ -7284,18 +7518,18 @@ In particular the admissible centered marks are exactly the complement of one hy
 
 *Proof.* Suppose $C(0)$ has distinct eigenvalues over $CC$. The two analytic eigenline fields of the transpose are transverse near the origin. Take first integrals of these two nonsingular line fields as coordinates. Then $g_x=lambda f_x$ and $g_y=nu f_y$ for distinct analytic eigenvalues. Equality of mixed derivatives gives $f_(x y)=a f_x+b f_y$ since $lambda-nu$ is a unit.
 
-Let $p=f_x (x,0)$, $q=f_y (0,y)$. Integrate the mixed derivative in $y$ and $x$ respectively to recover $f_x,f_y$ from $p,q$. The ideal $(p,q)$ is generated by pure powers up to units, allowing an absent generator. Both integrations send this monomial ideal into $frak(m)(p,q)$. Iterating the two integral equations gives $f_x=p$, $f_y=q$ modulo $frak(m)(p,q)$, since the remainders gain an order at each step. Thus $I=(p,q)$, contradicting page 393 by the Euler derivation.
+Let $p=f_x (x,0)$, $q=f_y (0,y)$. Integrate the mixed derivative in $y$ and $x$ respectively to recover $f_x,f_y$ from $p,q$. The ideal $(p,q)$ is generated by pure powers up to units, allowing an absent generator. Both integrations send this monomial ideal into $frak(m)(p,q)$. Iterating the two integral equations gives $f_x=p$, $f_y=q$ modulo $frak(m)(p,q)$, since the remainders gain an order at each step. Thus $I=(p,q)$, contradicting page 406 by the Euler derivation.
 
-Hence the eigenvalues coincide. On $W_0$ the determinant vanishes identically. Otherwise by page 391 its nonzero polynomial would have no factors, yet vanish at zero. Thus the trace vanishes there as well. This proves the claim. #h(1fr) □
+Hence the eigenvalues coincide. On $W_0$ the determinant vanishes identically. Otherwise by page 404 its nonzero polynomial would have no factors, yet vanish at zero. Thus the trace vanishes there as well. This proves the claim. #h(1fr) □
 
 #pagebreak()
-#tag[ONE FIXED PLANE ALGEBRA   /   398]
+#tag[ONE FIXED PLANE ALGEBRA   /   411]
 = Contact equivalence can depend on the arc
 A weaker question than recovering a function is recovering its zero hypersurface, allowing multiplication by any analytic unit as well as a coordinate change. We call this contact equivalence. We will work even over $CC$, with explicit examples defined over $RR$.
 
 For $m>=4$ put
 $ n=2m, quad Z=(x y)^m, quad s=x+y, quad f=x^n+2 y^n+Z s. $
-Let $R$ be its Milnor algebra, $h=[f]$ and $K$ the centered kernel on page 397.
+Let $R$ be its Milnor algebra, $h=[f]$ and $K$ the centered kernel on page 410.
 
 #band[*Plane theorem.* The Milnor number is $(2m-1)^2$ and
 $ dim K=(m-2)^2+1, quad dim "im"(K arrow.r R slash (h))=m-3. $
@@ -7311,7 +7545,7 @@ after a common splitting. No height vector is given. Among plane potentials real
 These statements concern comparison over the same parameter. Over $CC$ a contact equivalence identifies the reduced hypersurface germs. By the Mather–Yau theorem [10, I, Theorem 2.26], inequivalent members also have nonisomorphic Tjurina algebras. Thus the unmarked action in the second case even misses the isomorphism type of a natural quotient of the special algebra.
 
 #pagebreak()
-#tag[THE TWO TRUNCATIONS   /   399]
+#tag[THE TWO TRUNCATIONS   /   412]
 = A square of monomials inside the algebra
 Use $P=(m+1)x+m y$, $Q=m x+(m+1)y$. The initial derivatives of $f$ generate $(x^(n-1),y^(n-1))$ and form a regular sequence. Thus $R$ has basis $x^i y^j$ for $0<=i,j<=n-2$ and the corresponding graded quotient. For example any cancellation of lowest terms of derivative multiples can be removed to the next order by subtracting the exact Koszul relation. In $R$ we have
 $ x^n=-Z P/n, quad 2 y^n=-Z Q/n, quad h=-Z s/n. $
@@ -7329,7 +7563,7 @@ The monomials of the original basis outside the rectangle remain a basis. A posi
 In a stationary lift both $x partial_x$ and $y partial_y$ of the lift vanish in this quotient. At a position receiving two contributions the two exponent vectors are linearly independent. One coordinate strictly increases and the other strictly decreases. Thus both contributions vanish. The same holds for a single contribution except at the constant, proving the claim.
 
 #pagebreak()
-#tag[HOMOGENEOUS EQUATIONS   /   400]
+#tag[HOMOGENEOUS EQUATIONS   /   413]
 = Producing functions with a common gradient ideal
 For $d>=1$ take homogeneous forms $U,V$ of degree $d-1$. Write $N=n+d-1$, $T=P U+Q V$, $theta=x partial_x$, and set
 $ C_d=mat(U+x U_x/n, y V_x/n; x U_y/n, V+y V_y/n), $
@@ -7338,7 +7572,7 @@ Use the linear test
 #band[$ E=(N+1)((n P-(m+1)x)U-m x V)-N m T+theta T=0. $]
 If it holds, direct differentiation gives
 $ nabla g_d=C_d nabla f, quad [g_d]=-frac(Z T,n(N+1)) " in " R. $
-Indeed the two derivative equations on the pure powers hold identically. For the remaining terms the first discrepancy multiplied by $x$ is $-Z E/(n(N+1))$. The second multiplied by $y$ is its negative by Euler's identity. The mark formula follows from page 399.
+Indeed the two derivative equations on the pure powers hold identically. For the remaining terms the first discrepancy multiplied by $x$ is $-Z E/(n(N+1))$. The second multiplied by $y$ is its negative by Euler's identity. The mark formula follows from page 412.
 
 == Necessity in low degrees
 Subtract the constant from a stationary lift $g$. Its terms below degree $n$ vanish. At the first step $d=1$, then successively for $d<=m-2$, suppose the remainder starts in degree $N$. Its degree-$N$ part must have the form $x^n U+2y^n V$. In fact both its derivatives belong to the initial ideal. A monomial outside $(x^n,y^n)$ could only have both exponents at least $n-1$, impossible in this range.
@@ -7346,7 +7580,7 @@ Subtract the constant from a stationary lift $g$. Its terms below degree $n$ van
 In $nabla g=C nabla f$ the matrix must start in degree at least $d-1$ and that component must be $C_d$. Any discrepancy at these orders would be a syzygy of the initial derivatives with coefficients of degree below $n-1$. This proves the first step of the coefficient comparison. The next degree will force $E=0$.
 
 #pagebreak()
-#tag[NECESSITY AND DIMENSION   /   401]
+#tag[NECESSITY AND DIMENSION   /   414]
 = The two rows at the next degree
 At degree $n+d-1$ in the gradient, the two derivatives of the next term of $g$ must equal $C_d nabla (Z s)$ modulo the initial ideal. All monomials in this column are standard since their exponents are at most $m+d<=n-2$. The first row is divisible by $x^(m-1)y^m$ and the second by $x^m y^(m-1)$.
 
@@ -7357,12 +7591,12 @@ For $d=1$ the test gives $U=V$, hence a multiple of $f$. For $d=2,dots,m-2$ the 
 == The linear calculation to be used
 #band[For $2<=d<=2m-4$, the solutions of $E=0$ map isomorphically onto the list of the $d-1$ mixed coefficients of $T$, omitting only $x^d$ and $y^d$.]
 
-In particular at $d>=m-1$ the discarded pure powers already vanish in $B$. Hence all of the higher part described above is attainable. Pages 402–403 give the linear calculation, including a check that no rank is lost for any $m$.
+In particular at $d>=m-1$ the discarded pure powers already vanish in $B$. Hence all of the higher part described above is attainable. Pages 415–416 give the linear calculation, including a check that no rank is lost for any $m$.
 
 #pagebreak()
-#tag[THE MIXED COEFFICIENTS   /   402]
+#tag[THE MIXED COEFFICIENTS   /   415]
 = A determinant of order two
-Fix $2<=d<=2m-4$. There are $2d$ coefficients in $U,V$ and $d+1$ equations in $E=0$, so it suffices to prove injectivity on the mixed coefficients. Eliminate $V$ from $T=P U+Q V$ and the equation on page 400. Write
+Fix $2<=d<=2m-4$. There are $2d$ coefficients in $U,V$ and $d+1$ equations in $E=0$, so it suffices to prove injectivity on the mixed coefficients. Eliminate $V$ from $T=P U+Q V$ and the equation on page 413. Write
 $ A=2m^2 (m+1), quad Delta=n P Q-(n+1)x y=A(x+y)^2-x y. $
 Then
 $ (N+1) Delta U=B_0 T-Q theta T, quad
@@ -7380,12 +7614,12 @@ $ z=(-1+i u)/(1+i u)=-exp(-2i phi), quad
 $ B_0 (z,1)=m frac(-1+i a u,1+i u), quad a=1+2N(m+1). $
 Here $i$ denotes the imaginary unit. In particular neither coefficient of the two equations vanishes.
 
-The phase estimate on the next page is only needed for the dimension count. The individual deformations on page 408 can be verified directly from the coefficient test on page 400.
+The phase estimate on the next page is only needed for the dimension count. The individual deformations on page 421 can be verified directly from the coefficient test on page 413.
 
 #pagebreak()
-#tag[THE RANK IN ALL DEGREES   /   403]
+#tag[THE RANK IN ALL DEGREES   /   416]
 = A strict phase inequality
-The quotient on page 402 has argument modulo $pi$
+The quotient on page 415 has argument modulo $pi$
 $ -2d phi+arctan(a u)-arctan(b u), quad
  b=frac(m a-d(2m+1),m+d). $
 Indeed this follows by taking the arguments of $z^d$ and $(B_0-d Q)/B_0$. Here $0<b<a$ since $m>=4$ and $2<=d<=2m-4$. Moreover $2d phi<pi/2$ since $phi<u$ and $4m u<1$.
@@ -7397,27 +7631,27 @@ $ tan(arctan(a u)-arctan(b u))
 For the last strict comparison use $tan(2phi)=2u/(1-u^2)$. Clearing denominators leaves the positive difference
 $ 2(m+d)T_0+2a(m a-d(2m+1))-(a+2m+1)(T_0-1) $
 $ =4(d-1)(m+1)(2d m^2-d+4m^3+2m^2-2m). $
-Convexity gives $d tan(2phi)<=tan(2d phi)$. Thus the argument lies strictly between $-pi/2$ and zero. The pure pair must be zero. The determinant calculation then gives $U=V=0$, proving the assertion on page 401. #h(1fr) □
+Convexity gives $d tan(2phi)<=tan(2d phi)$. Thus the argument lies strictly between $-pi/2$ and zero. The pure pair must be zero. The determinant calculation then gives $U=V=0$, proving the assertion on page 414. #h(1fr) □
 
 == Counting the marks
-The contribution in degree one in $B$ is one. Up to degree $m-2$ no truncation occurs. In degrees $d>=m-1$ every surviving monomial is mixed, so pages 400–402 give every class there. We obtain
+The contribution in degree one in $B$ is one. Up to degree $m-2$ no truncation occurs. In degrees $d>=m-1$ every surviving monomial is mixed, so pages 413–415 give every class there. We obtain
 #band[$ dim K=1+sum_(d=2)^(m-2)(d-1)+sum_(d=m-1)^(2m-4)(2m-3-d)
 =1+(m-2)^2. $]
 The marked classes that generate are exactly those with a nonzero coefficient in degree one, since this coefficient is supplied by a multiple of $f$ and all other derivative matrices vanish at the origin.
 
 #pagebreak()
-#tag[THE CONTACT PARAMETERS   /   404]
+#tag[THE CONTACT PARAMETERS   /   417]
 = Quotienting by multiplication by units
-In the module of page 399 we have $h R=Z s B$ and
+In the module of page 412 we have $h R=Z s B$ and
 $ B slash (s) ≃ CC[x] slash (x^(m-1)), quad y=-x. $
-This gives $dim h R=(m-1)(m-2)$. The image of $K$ in the Tjurina algebra $R slash (h)$ lies in the span of $Z x^d$ for $2<=d<=m-2$. We show that it fills this span. It suffices to obtain $T(1,-1)!=0$ in each of these degrees on page 400.
+This gives $dim h R=(m-1)(m-2)$. The image of $K$ in the Tjurina algebra $R slash (h)$ lies in the span of $Z x^d$ for $2<=d<=m-2$. We show that it fills this span. It suffices to obtain $T(1,-1)!=0$ in each of these degrees on page 413.
 
 + At $d=2$, take $U=m(2m+3)x/((m+1)(2m+1))+y$ and $V=U(y,x)$. Direct substitution gives $E=0$ and $T(1,-1)=-2/((m+1)(2m+1))$.
 + At $d=3$, take $V=-U(y,x)$ and
 $ U=-frac(m(m+2),(m+1)^2)x^2+frac(2x y,4m^3+8m^2+2m-1)+y^2. $
 Again $E=0$ and $T(1,-1)$ equals
 $ frac(2(2m+3)(2m^2-1),(m+1)^2 (4m^3+8m^2+2m-1)). $
-+ For $d>=4$ prescribe $T=Delta^2 (x-y)^(d-4)$ and use the two linear equations on page 402. Divisibility holds and $Delta(1,-1)=1$.
++ For $d>=4$ prescribe $T=Delta^2 (x-y)^(d-4)$ and use the two linear equations on page 415. Divisibility holds and $Delta(1,-1)=1$.
 
 == The family
 Choose one such pair for each available degree. Use arbitrary scalars $b_d$ in
@@ -7427,7 +7661,7 @@ Its gradient ideal is $I$ since the matrix relating the gradients is the identit
 The calculation gives the contact tangent directions. We still have to exclude separate points in the same contact orbit.
 
 #pagebreak()
-#tag[SEPARATING THE ORBITS   /   405]
+#tag[SEPARATING THE ORBITS   /   418]
 = No two parameters give equivalent curves
 Suppose $f_c=u (f_b ∘ phi)$ for a unit and a change of state coordinates. In degree $n$ the linear substitution must preserve $x^n+2 y^n$ up to a scalar. The determinant of its Hessian is proportional to $(x y)^(n-2)$, so the substitution preserves or exchanges the two axes.
 
@@ -7438,88 +7672,88 @@ Let $d$ be the first differing parameter. Work through degree $n+d$. The operato
 $ L^t (p q) L^t (1)= L^t (p)L^t (q) $
 for every nonnegative integer, hence identically. Differentiating at zero gives a derivation plus a multiplication operator. This proves the membership claim.
 
-But $(L-1) f_b=f_c-f_b$. The first term has degree $n+d-1$ and belongs to $(x^n,y^n)$. Applying $L-1$ once more gives only multiples of $x^(n-1),y^(n-1)$ in degree $n+d$, hence zero modulo $I$ to this precision. The same is true of the first term of $g_(d+1)$. Higher terms disappear. The logarithm therefore gives the nonzero multiple of $Z T$ on page 400 in degree $n+d$.
+But $(L-1) f_b=f_c-f_b$. The first term has degree $n+d-1$ and belongs to $(x^n,y^n)$. Applying $L-1$ once more gives only multiples of $x^(n-1),y^(n-1)$ in degree $n+d$, hence zero modulo $I$ to this precision. The same is true of the first term of $g_(d+1)$. Higher terms disappear. The logarithm therefore gives the nonzero multiple of $Z T$ on page 413 in degree $n+d$.
 
 In $B$ the lowest term of a multiple of the mark of $f_b$ in this degree must be divisible by $s$, since $d<=m-2$ and no truncation has yet occurred. This contradicts $T(1,-1)!=0$. #h(1fr) □
 
 #pagebreak()
-#tag[THE DIRECTION TEST   /   406]
+#tag[THE DIRECTION TEST   /   419]
 = Which marks extend along a gradient line?
-For $F_a=f+t(x+a y)$ set $I_a=J(F_a)$ using only the two state derivatives. Let $K_a$ be the centered special marks of stationary functions along this family. We determine the image of $K_a$ in $R slash (h)$. When the generic fiber is simple, this is precisely the reduction of the stationary order of page 327, followed by removing constants and projecting to the Tjurina algebra.
+For $F_a=f+t(x+a y)$ set $I_a=J(F_a)$ using only the two state derivatives. Let $K_a$ be the centered special marks of stationary functions along this family. We determine the image of $K_a$ in $R slash (h)$. When the generic fiber is simple, this is precisely the reduction of the stationary order of page 340, followed by removing constants and projecting to the Tjurina algebra.
 
 #band[For $2<=d<=m-2$ include the line generated by $Z x^d$ precisely when the following linear tests have a solution,
 $ E=0, quad U_y=a V_x, quad T(1,-1)!=0. $
 The direct sum of the included lines is exactly the image in question.]
 
-*Proof.* Let a stationary lift have gradient $C(x,y,t) nabla F_a$. Comparing coefficients of $t$ shows that $C(x,y,0)(1,a)^("T")$ must be a gradient modulo $I$. In the low degrees on pages 400–401 the successive homogeneous terms of the matrix are $C_d$. Indeed the initial gradients have no syzygy of coefficient degree below $n-1$. Thus the indicated column of each $C_d$ must be an exact gradient. The difference of the two cross derivatives is
+*Proof.* Let a stationary lift have gradient $C(x,y,t) nabla F_a$. Comparing coefficients of $t$ shows that $C(x,y,0)(1,a)^("T")$ must be a gradient modulo $I$. In the low degrees on pages 413–414 the successive homogeneous terms of the matrix are $C_d$. Indeed the initial gradients have no syzygy of coefficient degree below $n-1$. Thus the indicated column of each $C_d$ must be an exact gradient. The difference of the two cross derivatives is
 $ (1-1/n)(U_y-a V_x). $
-Terms of $I$ have too high an order to affect this condition. The only possible images of the special mark are consequently the stated lines, by page 404.
+Terms of $I$ have too high an order to affect this condition. The only possible images of the special mark are consequently the stated lines, by page 417.
 
 Conversely when the equality holds take a homogeneous polynomial $H_d$ with gradient $C_d (1,a)^("T")$. Then $g_d+t H_d$ has gradient $C_d nabla F_a$ exactly. This supplies the line whenever the last inequality holds. #h(1fr) □
 
 The same necessity holds after replacing $t$ by $w^e$ for any integer $e>=1$. Compare the coefficient of $w^e$ instead. This matters when the only observations are on the split disk.
 
 #pagebreak()
-#tag[GENERAL DIRECTIONS   /   407]
+#tag[GENERAL DIRECTIONS   /   420]
 = Most slopes recover the contact class
-The two equalities on page 406 give $2d$ equations for the $2d$ coefficients of $U,V$. We show the determinant is nonzero at $a=0$. This specialization is just a test of a polynomial. We do not require a simple deformation at zero slope.
+The two equalities on page 419 give $2d$ equations for the $2d$ coefficients of $U,V$. We show the determinant is nonzero at $a=0$. This specialization is just a test of a polynomial. We do not require a simple deformation at zero slope.
 
 Order coefficients by increasing power of $x$ and set
 $ e_j=m(N(m+1)-j), quad h_j=(m+1)(N m-j). $
-In the row list for $E$ beginning at row zero, the coefficient of $x^j y^(d-1-j)$ in $U$ contributes $e_(d-1-j),h_(d-1-j)$ to rows $j,j+1$. In $V$ it contributes $-h_j,-e_j$. This follows by expansion of page 400. Now $U_y=0$ leaves only $U=u x^(d-1)$. Successive rows force all coefficients of $V$ below $x^(d-1)$ to vanish. The last two rows give $u=0$ and the last coefficient of $V$ zero because $e_0=h_0$ and $e_(d-1)-h_(d-1)=d-1!=0$.
+In the row list for $E$ beginning at row zero, the coefficient of $x^j y^(d-1-j)$ in $U$ contributes $e_(d-1-j),h_(d-1-j)$ to rows $j,j+1$. In $V$ it contributes $-h_j,-e_j$. This follows by expansion of page 413. Now $U_y=0$ leaves only $U=u x^(d-1)$. Successive rows force all coefficients of $V$ below $x^(d-1)$ to vanish. The last two rows give $u=0$ and the last coefficient of $V$ zero because $e_0=h_0$ and $e_(d-1)-h_(d-1)=d-1!=0$.
 
 == Why the algebra of the arc suffices
-Outside the finitely many roots of these determinants, page 406 gives zero image. Consider a plane potential with the same split integral action as $F_a$. Theorem A identifies the orders. For $a!=0$ the splitting and generic simplicity are verified on page 409. Lift the algebra isomorphism to state coordinates over the split disk as on page 318. Its special function $G$ has gradient ideal $I$ and lies in $(f)+I$ after subtraction of the constant. Its degree-$n$ part is $lambda (x^n+2y^n)$ with $lambda!=0$. In fact
+Outside the finitely many roots of these determinants, page 419 gives zero image. Consider a plane potential with the same split integral action as $F_a$. Theorem A identifies the orders. For $a!=0$ the splitting and generic simplicity are verified on page 422. Lift the algebra isomorphism to state coordinates over the split disk as on page 331. Its special function $G$ has gradient ideal $I$ and lies in $(f)+I$ after subtraction of the constant. Its degree-$n$ part is $lambda (x^n+2y^n)$ with $lambda!=0$. In fact
 $ G=lambda f+H, quad H=beta f+v^("T") nabla f, quad beta(0)=0, quad v(0)=0. $
-For $beta$ use the degree-one mark in $B$ from page 403. For $v$ use the order of the derivatives.
+For $beta$ use the degree-one mark in $B$ from page 416. For $v$ use the order of the derivatives.
 
 Along $G_r=lambda f+r H$, the gradient change has constant matrix $lambda$ times the identity, so is invertible. Write
 $ H=frac(beta,lambda+r beta) G_r+frac(lambda,lambda+r beta) v^("T") nabla f. $
 Rewrite the last term in $nabla G_r$ and integrate the negative vector field. The remaining multiple of $G_r$ integrates to a unit. This proves contact equivalence.
 
 #pagebreak()
-#tag[AN EXCEPTIONAL DIRECTION   /   408]
+#tag[AN EXCEPTIONAL DIRECTION   /   421]
 = An explicit solution in every even degree
 Take $a=1$. Write $z=x-y$, $s=x+y$ as before. The equation $U_y=V_x$ is equivalent to $U=L_x,V=L_y$ for a homogeneous form $L$ of degree $d$. Its contribution to $T$ is
 $ T=(n+1)s L_s+z L_z. $
-The action of $E$ on the monomial $s^(d-j) z^j$ of $L$, from page 400, is
+The action of $E$ on the monomial $s^(d-j) z^j$ of $L$, from page 413, is
 $ n/2 (d-j)(d-j-1)s^(d-j-1)z^(j+1) $
 $ +n/2 j ((n+d)(n+1)+d-j-1) s^(d-j+1) z^(j-1). $
-A zero prefactor means the term is omitted. For example, substitute $P=((n+1)s+z)/2$, $Q=((n+1)s-z)/2$ in the two rows on page 400 to obtain these expressions.
+A zero prefactor means the term is omitted. For example, substitute $P=((n+1)s+z)/2$, $Q=((n+1)s-z)/2$ in the two rows on page 413 to obtain these expressions.
 
 #band[There is one solution line. Put $L=sum_j c_j s^(d-j) z^j$ with $c_0=1$, all odd coefficients zero, and
 $ c_(j+2)=-frac((d-j)(d-j-1)c_j,(j+2)((n+d)(n+1)+d-j-3)) $
 for even $j<=d-2$.]
 Indeed the first equation kills $c_1$ and the others give precisely this recurrence. The last potential term vanishes by the factor $(d-j)(d-j-1)$. Thus $T(1,-1)=2^d d c_d$ is nonzero exactly in even degrees.
 
-The homogeneous primitive in the converse on page 406 can be taken as $(N/n)L$, by Euler's identity. Consequently the following family, with a parameter for each even $d$ in the stated range, has exactly the same relative critical ideal as $F_1$,
+The homogeneous primitive in the converse on page 419 can be taken as $(N/n)L$, by Euler's identity. Consequently the following family, with a parameter for each even $d$ in the stated range, has exactly the same relative critical ideal as $F_1$,
 $ F_1+sum_(2<=d<=m-2, d " even") b_d (g_d+t N_d L_d/n), quad N_d=n+d-1. $
-Indeed each $C_d$ vanishes at the origin. By page 405 distinct parameters give inequivalent central curves. This realizes all $floor((m-2)/2)$ of the independent contact directions found by the test.
+Indeed each $C_d$ vanishes at the origin. By page 418 distinct parameters give inequivalent central curves. This realizes all $floor((m-2)/2)$ of the independent contact directions found by the test.
 
 #pagebreak()
-#tag[SEPARATED HEIGHTS   /   409]
+#tag[SEPARATED HEIGHTS   /   422]
 = What the leading values miss
 Set $t=w^(n-1)$, $x=w X$, $y=w Y$. For $a!=0$ the leading critical points of $F_a$ are the grid
 $ n X^(n-1)=-1, quad 2n Y^(n-1)=-a. $
-The leading derivative matrix is invertible at every grid point. Each therefore lifts analytically and the count on page 398 proves exhaustion. The critical heights have leading polynomial in order $n$ given by $(n-1)(X+a Y)/n$. Distinctness holds except at finitely many slopes, by comparing the two finite lists of differences after taking $(n-1)$st powers.
+The leading derivative matrix is invertible at every grid point. Each therefore lifts analytically and the count on page 411 proves exhaustion. The critical heights have leading polynomial in order $n$ given by $(n-1)(X+a Y)/n$. Distinctness holds except at finitely many slopes, by comparing the two finite lists of differences after taking $(n-1)$st powers.
 
-At $a=1$ all the sums $X+Y$ are nonzero and pairwise distinct. Equality of two different sums would put $2^(-1/(n-1))$ in the cyclotomic field of the $(n-1)$st roots of unity. Its inverse has degree $n-1$ by Eisenstein, whereas that field has degree strictly smaller. Nonvanishing follows already from the absolute values. There is one real grid point and its Hessian is positive definite on either real half-arc. The family on page 408 preserves the index by continuity of its invertible gradient matrix along the parameter segment.
+At $a=1$ all the sums $X+Y$ are nonzero and pairwise distinct. Equality of two different sums would put $2^(-1/(n-1))$ in the cyclotomic field of the $(n-1)$st roots of unity. Its inverse has degree $n-1$ by Eisenstein, whereas that field has degree strictly smaller. Nonvanishing follows already from the absolute values. There is one real grid point and its Hessian is positive definite on either real half-arc. The family on page 421 preserves the index by continuity of its invertible gradient matrix along the parameter segment.
 
 == Exact order of first disagreement
 Suppose two parameters first differ at degree $d$. On the very same labelled solutions the first difference, divided by that parameter difference, occurs in order $n+d-1$ with coefficient vector
 $ X^n U+2Y^n V+N_d L_d/n=frac(n-1,n)L_d (X,Y). $
 The grid equations and homogeneity give the equality. The vector is nonconstant since $d<n-1$ and grid interpolation is injective through that degree. Thus the order is exact also after centering. Even the height power orders on every subset have the same Smith lists throughout the family, by Vandermonde and the common order $n$ of every pairwise gap.
 
-The full unmarked action distinguishes the general and exceptional directions, since the set of possible central contact classes is an invariant of that action. This proves the assertions of page 398. #h(1fr) □
+The full unmarked action distinguishes the general and exceptional directions, since the set of possible central contact classes is an invariant of that action. This proves the assertions of page 411. #h(1fr) □
 
 #pagebreak()
-#tag[THE FIRST EXAMPLE   /   410]
+#tag[THE FIRST EXAMPLE   /   423]
 = A calculation with 49 sheets
 Put $m=4$. Here $n=8$, $Z=x^4 y^4$ and the entire contact image has dimension one. The construction at slope one takes
 $ L=(x+y)^2-(x-y)^2/89, quad U=L_x, quad V=L_y. $
-Form $g_2$ on page 400 with $N=9$. Every member of
+Form $g_2$ on page 413 with $N=9$. Every member of
 $ x^8+2y^8+Z(x+y)+t(x+y)+b(g_2+9t L/8) $
-has the same critical ideal over the disk. The special Tjurina number is 43, and the Tjurina algebra distinguishes every two values of $b$. Over $t=w^7$ the leading heights have order eight. Their first difference on changing $b$ occurs in order nine. At slope two the degree-two determinant is nonzero, so page 407 applies.
+has the same critical ideal over the disk. The special Tjurina number is 43, and the Tjurina algebra distinguishes every two values of $b$. Over $t=w^7$ the leading heights have order eight. Their first difference on changing $b$ occurs in order nine. At slope two the degree-two determinant is nonzero, so page 420 applies.
 
 == Repeating the checks
 #table(columns: (12%, 18%, 18%, 26%, 26%), stroke: none, inset: 5pt,
@@ -7533,26 +7767,26 @@ has the same critical ideal over the disk. The special Tjurina number is 43, and
 
 The program #raw("check_plane.py") computes the last three columns by ordinary jet reduction. For the last column subtract the dimension of the intersection of the centered kernel with $h R$, using the differential restricted to that ideal. It also checks the homogeneous equations, the exact identities on the gradient line and the leading height calculation. The option #raw("--pencil 6") prints the slope determinants for $m=6$.
 
-#band[*Statistical reading.* Locally in all the parameters at once, the uniform theorem on pages~173–180 of the companion realizes the family on page 408 by positive samples in one rational three-dimensional diagonal covariance model, up to the common positive scale, additive term and scale square. The residual plane contact distinction survives. The order and its matching of the critical points survive by the chain rule.]
+#band[*Statistical reading.* Locally in all the parameters at once, the uniform theorem on pages~173–180 of the companion realizes the family on page 421 by positive samples in one rational three-dimensional diagonal covariance model, up to the common positive scale, additive term and scale square. The residual plane contact distinction survives. The order and its matching of the critical points survive by the chain rule.]
 
 #pagebreak()
-#part[XXIX   /   A test on the unmarked order][PRINCIPAL IDEALS   /   411]
+#part[XXX   /   A test on the unmarked order][PRINCIPAL IDEALS   /   424]
 = Which contact classes does an action allow? <contact>
-Work now over $CC$ in minimal state dimension, with contact equivalence of the centered central functions. Fix a generically simple complete intersection order $A$ on a disk as on page 327. Suppose it admits a potential. The data can be the full unmarked evaluation action on the split disk. Use that disk throughout, or keep the original order with descent. Let $R=A slash w A$ for parameter $w$.
+Work now over $CC$ in minimal state dimension, with contact equivalence of the centered central functions. Fix a generically simple complete intersection order $A$ on a disk as on page 340. Suppose it admits a potential. The data can be the full unmarked evaluation action on the split disk. Use that disk throughout, or keep the original order with descent. Let $R=A slash w A$ for parameter $w$.
 
-Reduce the stationary order $P$ to $R$ and remove constants. Denote the resulting linear subspace by $V$. The admissible centered marks form a nonempty Zariski open subset $V^*$ of $V$. Indeed page 331 gives one polynomial on $P slash w P$ for generation. Expand it in the kernel coordinates of the linear projection to $V$. At least one coefficient must be nonzero for a mark to be admissible. The same description works for a special algebra alone, with $V=K$ the entire centered kernel and using page 387.
+Reduce the stationary order $P$ to $R$ and remove constants. Denote the resulting linear subspace by $V$. The admissible centered marks form a nonempty Zariski open subset $V^*$ of $V$. Indeed page 344 gives one polynomial on $P slash w P$ for generation. Expand it in the kernel coordinates of the linear projection to $V$. At least one coefficient must be nonzero for a mark to be admissible. The same description works for a special algebra alone, with $V=K$ the entire centered kernel and using page 400.
 
 #band[*Contact criterion.* For $h in V^*$ record the principal ideal $h R$. It determines the central contact class. Only finitely many of these ideals can give the same class. In particular the unmarked input determines a unique contact class exactly when all the ideals agree.]
 
 The criterion is over a fixed algebra with its own elements. Isomorphic quotients can occur at distinct ideals. The assertion of finiteness is needed to pass from ideal comparisons to actual recovery.
 
 == From the order to potentials
-When comparing to another realization, lift its order isomorphism in minimal coordinates as on page 407. Its centered height thus contributes to $V^*$. Conversely each member of $V^*$ is represented by a generating potential. Keeping its state derivatives as the equations gives the same order. The result is about central contact classes, with no assertion of contact equivalence of whole families.
+When comparing to another realization, lift its order isomorphism in minimal coordinates as on page 420. Its centered height thus contributes to $V^*$. Conversely each member of $V^*$ is represented by a generating potential. Keeping its state derivatives as the equations gives the same order. The result is about central contact classes, with no assertion of contact equivalence of whole families.
 
-In particular $V$ can differ greatly between orders with the same special algebra. We compute the difference for the plane problem on pages 415–420.
+In particular $V$ can differ greatly between orders with the same special algebra. We compute the difference for the plane problem on pages 428–433.
 
 #pagebreak()
-#tag[THE FINITENESS STEP   /   412]
+#tag[THE FINITENESS STEP   /   425]
 = A contact orbit meets only finitely many ideals
 The Tjurina algebra of a central potential with mark $h$ is $R slash (h)$. By the complex Mather–Yau theorem [10], equality of the principal ideals is sufficient, and isomorphism of the quotients is equivalent to contact equivalence.
 
@@ -7561,14 +7795,14 @@ $ h mapsto h R in "Gr"(p,R) $
 is algebraic, given by the image of the multiplication matrix. Fix a Tjurina algebra. Its isomorphism locus is constructible. Locally on an invertible minor write the quotient multiplication in a basis and project the polynomial equations for an invertible algebra map. We show that on every irreducible locally closed piece of this locus the ideal map is constant.
 
 == The differential
-At a smooth point lift varying marks locally to central functions $G$ with the same critical ideal $I$. Use the stationary classes of page 387, or the subspace of page 395 in the relative case. A linear section adjusted to pass through one generating lift gives such a choice nearby by openness. Polynomial representatives suffice.
+At a smooth point lift varying marks locally to central functions $G$ with the same critical ideal $I$. Use the stationary classes of page 400, or the subspace of page 408 in the relative case. A linear section adjusted to pass through one generating lift gives such a choice nearby by openness. Polynomial representatives suffice.
 
 The jets of the functions lie in a single orbit of the finite jet group of contact transformations. Use degree at least $2 mu$ for $mu=dim R$. The orbit is smooth and locally closed, and its tangent is the image of the infinitesimal action in characteristic zero. Thus for any tangent vector the derivative of $G$ lies in $(G)+I$ to the chosen precision. Indeed the infinitesimal operations are multiplication by a function and differentiation along a vector field vanishing at the origin. In $R$ this gives $dot(h) in h R$.
 
 The differential of the ideal map sends $h r$ to $dot(h) r$ modulo $h R$, hence vanishes. This expression follows by varying the columns with $r$ fixed. A morphism on an irreducible complex variety with zero differential on a dense smooth open is constant, by separability. There are only finitely many pieces. Finally, if all contact classes agree, rank is constant and the image of the irreducible $V^*$ is finite, hence a point. #h(1fr) □
 
 #pagebreak()
-#tag[ONE COMPARISON AND A DETERMINANT   /   413]
+#tag[ONE COMPARISON AND A DETERMINANT   /   426]
 = An intrinsic test for uniqueness
 Fix any admissible $h$ and choose any lift $z in A$ of it. Define two full lattices
 $ L_h=O dot 1+z A+w A, quad M_h=L_h+P. $
@@ -7576,37 +7810,37 @@ They do not depend on the lift. The first is the inverse image of $CC+h R$ and t
 #band[$ q(h)=dim "im"(V arrow.r R slash (h))=delta(L_h)-delta(M_h). $
 The equality $q(h)=0$ can be tested by equality of the two full readings at any one positive scale and interior site, by Theorem C.]
 
-If this test fails, contact uniqueness fails by page 411. Otherwise $V subset.eq h R$. For $h=0$ we are done. For nonzero $h$, project $P slash w P$ to $V$ as on page 411 and restrict the generation determinant to the inverse image of
+If this test fails, contact uniqueness fails by page 424. Otherwise $V subset.eq h R$. For $h=0$ we are done. For nonzero $h$, project $P slash w P$ to $V$ as on page 424 and restrict the generation determinant to the inverse image of
 $ V ∩ frak(m)_R h R, $
 where $frak(m)_R$ is the maximal ideal. Uniqueness holds exactly when this restricted polynomial is identically zero. Indeed every other element of $V$ generates the same ideal as $h$ by Nakayama. An admissible mark on the indicated subspace gives a strictly smaller ideal and a larger Tjurina number.
 
 == Counting finite possibilities
-A recursive version uses only linear subspaces and polynomial tests. At a stage with admissible marks in a subspace $W$ starting at $V$, form the ideal $J=R W$. If $J$ is not principal, infinitely many contact classes occur. Indeed if only finitely many classes occurred, by page 412 finitely many principal ideals would cover a dense open of $W$ and one would contain $W$, forcing $J$ principal.
+A recursive version uses only linear subspaces and polynomial tests. At a stage with admissible marks in a subspace $W$ starting at $V$, form the ideal $J=R W$. If $J$ is not principal, infinitely many contact classes occur. Indeed if only finitely many classes occurred, by page 425 finitely many principal ideals would cover a dense open of $W$ and one would contain $W$, forcing $J$ principal.
 
 If $J$ is principal and nonzero, the open part outside $frak(m)_R J$ gives one class. Count it and continue on $W ∩ frak(m)_R J$, testing again for any admissible mark. If $J=0$ and a mark is admissible count just one. Each continuation strictly lowers the ideal dimension, so the counted classes have different Tjurina numbers. This is a finite decision procedure for uniqueness, finite ambiguity or infinitely many classes.
 
 #pagebreak()
-#tag[MEASURING MODULI   /   414]
+#tag[MEASURING MODULI   /   427]
 = How many parameters can vary?
-The answer can be expressed without selecting normal forms. For each dimension of principal ideal take the Grassmannian image on page 412. Consider the maximum of the dimensions of these constructible images. This counts continuous contact parameters in the following precise sense. Each ideal determines a class and the fibers of the identification of equal classes are finite. A smooth patch of the image therefore parametrizes classes up to finite identification. Conversely the image dimension bounds the dimension of any algebraic family in the given locus with finite identifications.
+The answer can be expressed without selecting normal forms. For each dimension of principal ideal take the Grassmannian image on page 425. Consider the maximum of the dimensions of these constructible images. This counts continuous contact parameters in the following precise sense. Each ideal determines a class and the fibers of the identification of equal classes are finite. A smooth patch of the image therefore parametrizes classes up to finite identification. Conversely the image dimension bounds the dimension of any algebraic family in the given locus with finite identifications.
 
 If $dim h R$ is constant on $V^*$, the number is
 #band[$ max_(h in V^*) q(h). $]
-Indeed the differential of the ideal map on the open set has kernel $V ∩ h R$ by page 412, using $r=1$ for the reverse implication. The generic rank equals the image dimension and is maximal. With different ideal dimensions one instead uses the tangent spaces to smooth rank strata.
+Indeed the differential of the ideal map on the open set has kernel $V ∩ h R$ by page 425, using $r=1$ for the reverse implication. The generic rank equals the image dimension and is maximal. With different ideal dimensions one instead uses the tangent spaces to smooth rank strata.
 
-For example at the special algebra of page 398 all marks with nonzero degree-one coefficient are admissible. In $B$ of page 399 the corresponding relation is $s$ plus higher terms, up to a scalar. Its quotient has length $m-1$ as on page 404. The image of $K$ consists of powers starting at degree two on the resulting truncated curve. All these powers occur, by the triangular list on page 404, so the dimension $m-3$ is exact for this whole special-algebra problem.
+For example at the special algebra of page 411 all marks with nonzero degree-one coefficient are admissible. In $B$ of page 412 the corresponding relation is $s$ plus higher terms, up to a scalar. Its quotient has length $m-1$ as on page 417. The image of $K$ consists of powers starting at degree two on the resulting truncated curve. All these powers occur, by the triangular list on page 417, so the dimension $m-3$ is exact for this whole special-algebra problem.
 
 == The number of right parameters
-Over the disk the analogous right-equivalence count in the central fiber is $dim V$, by page 395 and the complex marked criterion. It also has a lattice formula,
+Over the disk the analogous right-equivalence count in the central fiber is $dim V$, by page 408 and the complex marked criterion. It also has a lattice formula,
 $ dim V=mu-1+delta(A)-delta(P+w A). $
 These tests assume the constructed lattices are supplied. The full action recovers the underlying multiplication and the differential kernel used to build them. A fixed scalar table of the original action alone is a weaker observation.
 
 #pagebreak()
-#tag[THE FULL SPECIAL IMAGE   /   415]
+#tag[THE FULL SPECIAL IMAGE   /   428]
 = Two ranks along a gradient line
-Return to $n=2m$ and $F_a$ on page 398. Write $A$ for the critical order on the splitting disk $t=w^(n-1)$, and $V_a$ for its space $V$ of centered special marks. We now count all the independent coefficients, including the ones lost on passage to contact equivalence.
+Return to $n=2m$ and $F_a$ on page 411. Write $A$ for the critical order on the splitting disk $t=w^(n-1)$, and $V_a$ for its space $V$ of centered special marks. We now count all the independent coefficients, including the ones lost on passage to contact equivalence.
 
-#band[*Full rank theorem.* The following are the numbers of central parameters at a fixed unmarked order, with the meaning on page 414.
+#band[*Full rank theorem.* The following are the numbers of central parameters at a fixed unmarked order, with the meaning on page 427.
 #table(columns: (34%, 28%, 38%), stroke: none, inset: 5pt,
  [Slope], [Right], [Contact],
  [General $a$], [$2m-4$], [$0$],
@@ -7615,14 +7849,14 @@ In both rows every admissible mark gives the listed $q(h)$.]
 
 The contact rank at $a=1$ needs only the low degrees already computed. In the rectangle $B$ a generating mark has the form
 $ Z (lambda s+sum_(d=2)^(m-2) b_d T_d + "higher terms"), quad lambda!=0, $
-where $T_d$ is from the one solution line on page 408. All those $T_d$ are even in $z=x-y$. To compute in the quotient by the mark, eliminate $s$ as a function of $z$ in the parentheses. This gives an even series beginning in degree at least two through degree $m-2$, by uniqueness in the implicit function theorem. The truncations on $x,y$ give $z^(m-1)=0$ since each has a nonzero linear coefficient after elimination. The image consists of even powers starting at two, and each is attained to leading order by the corresponding $T_d$. This proves the stated dimension, and page 414 applies since the ideal dimension is constant.
+where $T_d$ is from the one solution line on page 421. All those $T_d$ are even in $z=x-y$. To compute in the quotient by the mark, eliminate $s$ as a function of $z$ in the parentheses. This gives an even series beginning in degree at least two through degree $m-2$, by uniqueness in the implicit function theorem. The truncations on $x,y$ give $z^(m-1)=0$ since each has a nonzero linear coefficient after elimination. The image consists of even powers starting at two, and each is attained to leading order by the corresponding $T_d$. This proves the stated dimension, and page 427 applies since the ideal dimension is constant.
 
-For general slope all low coefficients except the one of $s$ vanish by page 407, so the contact rank is zero. To compute the right column we need the higher terms as well.
+For general slope all low coefficients except the one of $s$ vanish by page 420, so the contact rank is zero. To compute the right column we need the higher terms as well.
 
 #pagebreak()
-#tag[BOUNDARY COEFFICIENTS   /   416]
+#tag[BOUNDARY COEFFICIENTS   /   429]
 = Continuing beyond the contact quotient
-Use the notation of page 400 with degrees $d>=m-1$. For $d<=2m-4$ put
+Use the notation of page 413 with degrees $d>=m-1$. For $d<=2m-4$ put
 $ l=d-m+2, quad b=m-2, quad J_d={l,dots,b}. $
 An empty range gives no indices. The monomials of $Z B$ at this degree have the form $Z x^i y^(d-i)$ with $i in J_d$. Use subscript $i$ for a coefficient of $x$-exponent $i$ in a form of fixed degree.
 
@@ -7632,74 +7866,74 @@ The choices at different degrees are independent.]
 
 To see the boundary issue, write any stationary representative, after removal of its constant, as a sum of terms
 $ x^n U+2 y^n V+Z W, $
-where $U,V$ have degree $d-1$ and $W$ has degree $d$. In the low degrees use page 401. For higher degrees the decomposition exists since any term of degree at least $n+m-1$ outside $(x^n,y^n)$ is divisible by $Z$. Keep $W$ only on exponents less than $m$ in each variable, assigning the others to the pure-power summands of the next degree.
+where $U,V$ have degree $d-1$ and $W$ has degree $d$. In the low degrees use page 414. For higher degrees the decomposition exists since any term of degree at least $n+m-1$ outside $(x^n,y^n)$ is divisible by $Z$. Keep $W$ only on exponents less than $m$ in each variable, assigning the others to the pure-power summands of the next degree.
 
-After using $C_d$ from page 400, the remaining column to be represented in the critical ideal is
+After using $C_d$ from page 413, the remaining column to be represented in the critical ideal is
 $ nabla (Z W)-C_d nabla (Z s). $
-Its first component is divisible by $x^(m-1)y^m$, and its second by $x^m y^(m-1)$. Every nonstandard monomial of this column vanishes in $R$. Indeed it is divisible by $x^(n-1)y^(m-1)$ or its transpose. The first derivative substitution then forces the other variable up to exponent at least $n-1$, and the second brings back a multiple of the first monomial with a factor of order at least two. This is the argument on page 399 with one less power.
+Its first component is divisible by $x^(m-1)y^m$, and its second by $x^m y^(m-1)$. Every nonstandard monomial of this column vanishes in $R$. Indeed it is divisible by $x^(n-1)y^(m-1)$ or its transpose. The first derivative substitution then forces the other variable up to exponent at least $n-1$, and the second brings back a multiple of the first monomial with a factor of order at least two. This is the argument on page 412 with one less power.
 
 #pagebreak()
-#tag[THE RECURSION   /   417]
+#tag[THE RECURSION   /   430]
 = Why there are no hidden compatibility tests
-At index $i$ the equations for $W_i$ concern the two derivatives of $Z x^i y^(d-i)$. Both are standard exactly for $i in J_d$. Then page 400 applies at this coefficient. The equations impose $E_i=0$ and the indicated value of the mark. With one standard derivative the corresponding coefficient of $W$ is fixed by that one equation. It does not affect the mark since its exponent in $W$ reaches $m-1$. With neither standard there is no condition. This analysis applies to the sum over all degrees because the remaining standard monomials are a basis.
+At index $i$ the equations for $W_i$ concern the two derivatives of $Z x^i y^(d-i)$. Both are standard exactly for $i in J_d$. Then page 413 applies at this coefficient. The equations impose $E_i=0$ and the indicated value of the mark. With one standard derivative the corresponding coefficient of $W$ is fixed by that one equation. It does not affect the mark since its exponent in $W$ reaches $m-1$. With neither standard there is no condition. This analysis applies to the sum over all degrees because the remaining standard monomials are a basis.
 
-The nonstandard remainder on page 416 is represented by a matrix times $nabla f$, of order at least $d$ with entries in
+The nonstandard remainder on page 429 is represented by a matrix times $nabla f$, of order at least $d$ with entries in
 $ (x^(m-1), y^(m-1)). $
 Indeed in reducing a monomial by one initial derivative, the quotient retains at least $m-1$ powers of the other variable. Subsequent substitutions retain this property, increasing the order at each step. Thus the expression exists in formal series.
 
 == The curl
 To make the matrix times $(1,a)^("T")$ a gradient, at degree $d-2$ in its curl the contribution from $C_d$ is
 $ (1-1/n)((d-i)U_(i-1)-a i V_i) $
-at $x^(i-1)y^(d-i-1)$ for $1<=i<=d-1$. Earlier remainders contribute only in $(x^(m-2),y^(m-2))$. This misses exactly the displayed interior positions. Necessity follows as on page 406, since changing the gradient matrix adds syzygies with entries of order at least $n-1$.
+at $x^(i-1)y^(d-i-1)$ for $1<=i<=d-1$. Earlier remainders contribute only in $(x^(m-2),y^(m-2))$. This misses exactly the displayed interior positions. Necessity follows as on page 419, since changing the gradient matrix adds syzygies with entries of order at least $n-1$.
 
-For sufficiency correct the known curl at every outside position. At $i<l$ use $U_(i-1)$, absent from every interior equation. At $i>b$ use $V_i$, also absent there. These choices do not interfere, and $a!=0$. For $d>2m-4$ all positions are free. Now choose $W$ and represent the remaining column as above, continuing recursively. This gives a formal matrix with exact curl zero and therefore a stationary lift linear in $t$. Formal marks suffice since completion of the disk is flat and commutes with the finite kernel on page 327. This proves page 416.
+For sufficiency correct the known curl at every outside position. At $i<l$ use $U_(i-1)$, absent from every interior equation. At $i>b$ use $V_i$, also absent there. These choices do not interfere, and $a!=0$. For $d>2m-4$ all positions are free. Now choose $W$ and represent the remaining column as above, continuing recursively. This gives a formal matrix with exact curl zero and therefore a stationary lift linear in $t$. Formal marks suffice since completion of the disk is flat and commutes with the finite kernel on page 340. This proves page 429.
 
 #pagebreak()
-#tag[THE TWO FREE ENDS   /   418]
+#tag[THE TWO FREE ENDS   /   431]
 = Only two coefficients per higher degree
-Let $k_d=abs(J_d)=2m-3-d$. The terms of $U,V$ entering the equations and the $T_i$ on page 416 are
+Let $k_d=abs(J_d)=2m-3-d$. The terms of $U,V$ entering the equations and the $T_i$ on page 429 are
 $ V_(l-1), V_l,dots,V_b, quad U_(l-1),dots,U_b. $
-Eliminate $U_(i-1)$ for $i in J_d$ by the curl equation. The equations $E_i=0$ then allow exactly two free values. Start with $V_(l-1),V_l$. In successive rows solve for $U_i$ using the nonzero coefficient $e_(d-1-i)$ of page 407. If $i<b$, the curl equation supplies $V_(i+1)$. For the last row $U_b$ itself is the endpoint.
+Eliminate $U_(i-1)$ for $i in J_d$ by the curl equation. The equations $E_i=0$ then allow exactly two free values. Start with $V_(l-1),V_l$. In successive rows solve for $U_i$ using the nonzero coefficient $e_(d-1-i)$ of page 420. If $i<b$, the curl equation supplies $V_(i+1)$. For the last row $U_b$ itself is the endpoint.
 
 When $k_d=1$, taking $U_(i-1)=V_i=0$ and $U_i=V_(i-1)=1$ gives nonzero $T_i$. For $k_d>=2$ we test when the two free values map injectively into the list of $T_i$.
 
 == Vanishing of all interior coefficients
 Put $r_i=a i/(d-i)$ and $c=(m+1)/(m(n+1))$. Setting both $E_i$ and $T_i$ zero gives
 $ U_i=-c(n r_i+1)V_i, quad V_(i-1)=-c(r_i+n)V_i. $
-Indeed in the coefficient formula of page 400 both $T_i$ and the corresponding coefficient of $theta T$ vanish. Solve the remaining two equations and substitute $U_(i-1)=r_i V_i$.
+Indeed in the coefficient formula of page 413 both $T_i$ and the corresponding coefficient of $theta T$ vanish. Solve the remaining two equations and substitute $U_(i-1)=r_i V_i$.
 
 If one interior $V_i$ vanishes all entries vanish. This follows in both directions by the recurrence, using $r_j!=0$. A nonzero kernel thus requires, for every adjacent pair,
 #band[$ r_(i+1)=c^2 (n r_i+1)(r_(i+1)+n). $]
 After clearing denominators this is a quadratic in $a$ with nonzero constant term. Hence the map is injective for general $a$.
 
 #pagebreak()
-#tag[THE EXACT RANK   /   419]
+#tag[THE EXACT RANK   /   432]
 = Counting the extra marks
-At $a=1$ the left side of the boxed equality on page 418 is strictly larger. After multiplication of the difference by $m^2 (n+1)^2 (d-i)(d-i-1)$ the result is
+At $a=1$ the left side of the boxed equality on page 431 is strictly larger. After multiplication of the difference by $m^2 (n+1)^2 (d-i)(d-i-1)$ the result is
 $ d(4m^4+6m^3+4m^2-1-2d m(m+1)^2) $
 $ +(4m^2+2m-1)i(d-1-i)>0. $
 Indeed the expression in the first parentheses is at least $8m^3+20m^2+10m-1$ since $d<=2m-5$ when there are adjacent positions. Thus at both slopes in the theorem the higher part has dimension
 $ sum_(d=m-1)^(2m-4) min(2,2m-3-d)=2m-5. $
-The mark from $f$ adds one. At $a=1$ each degree from $2$ to $m-2$ adds one more by page 408 and injectivity on the mixed coefficients. For a general slope none does, by page 407. This proves the full rank theorem. #h(1fr) □
+The mark from $f$ adds one. At $a=1$ each degree from $2$ to $m-2$ adds one more by page 421 and injectivity on the mixed coefficients. For a general slope none does, by page 420. This proves the full rank theorem. #h(1fr) □
 
 == A finite procedure at any nonzero slope
-Take the rank of the map $T$ on the solution space at each degree. Up to $m-2$ use all rows of $E$ and of the curl. From $m-1$ use just the rows of page 416. This computes $dim V_a$ exactly. For contact dimensions, keep the low polynomials $T$ and eliminate $s$ as on page 415, allowing arbitrary coefficients on a basis of the low image. The quotient by a generating mark always has the same dimension, so page 414 gives the generic rank of the resulting list.
+Take the rank of the map $T$ on the solution space at each degree. Up to $m-2$ use all rows of $E$ and of the curl. From $m-1$ use just the rows of page 429. This computes $dim V_a$ exactly. For contact dimensions, keep the low polynomials $T$ and eliminate $s$ as on page 428, allowing arbitrary coefficients on a basis of the low image. The quotient by a generating mark always has the same dimension, so page 427 gives the generic rank of the resulting list.
 
-Only one high degree can have an exceptional drop. For three or more consecutive positions the necessary quadratics on page 418 for $i=l$ and $i=b-1$ have reversed coefficients, since the indices sum to $d-1$. Their leading and constant coefficients are unequal. A common root must thus be $1$ or $-1$. The strict inequality above excludes $1$. The quadratic of the cleared difference has negative leading and constant coefficients and is positive at one, so both roots are positive. This leaves $d=2m-5$ as the sole possible high exception.
+Only one high degree can have an exceptional drop. For three or more consecutive positions the necessary quadratics on page 431 for $i=l$ and $i=b-1$ have reversed coefficients, since the indices sum to $d-1$. Their leading and constant coefficients are unequal. A common root must thus be $1$ or $-1$. The strict inequality above excludes $1$. The quadratic of the cleared difference has negative leading and constant coefficients and is positive at one, so both roots are positive. This leaves $d=2m-5$ as the sole possible high exception.
 
 #pagebreak()
-#tag[THREE FULL READINGS   /   420]
+#tag[THREE FULL READINGS   /   433]
 = Measuring the ambiguity at a positive scale
-For the family of page 398 the closed fiber rank is $mu=(n-1)^2$. In the splitting parameter $w$ the Smith orders of the full evaluation lattice are $i+j$ with $0<=i,j<=n-2$, independent of nonzero $a$. Indeed evaluate the monomial basis on page 399. The row of $x^i y^j$ has factor $w^(i+j)$, and the remaining rows reduce to the invertible grid matrix on page 409.
+For the family of page 411 the closed fiber rank is $mu=(n-1)^2$. In the splitting parameter $w$ the Smith orders of the full evaluation lattice are $i+j$ with $0<=i,j<=n-2$, independent of nonzero $a$. Indeed evaluate the monomial basis on page 412. The row of $x^i y^j$ has factor $w^(i+j)$, and the remaining rows reduce to the invertible grid matrix on page 422.
 
-Thus $delta(A)=mu(n-2)$. Use the three suborders of pages 413–414. For general slope or slope one and any one admissible $h$, the number of right parameters and the number of contact parameters are respectively
+Thus $delta(A)=mu(n-2)$. Use the three suborders of pages 426–427. For general slope or slope one and any one admissible $h$, the number of right parameters and the number of contact parameters are respectively
 #band[$ mu(n-1)-1-delta(P+w A), quad delta(L_h)-delta(M_h). $]
-All the lattices are constructed from the order. Pick the mark by the determinant test on page 331. A supplied height vector is unnecessary. These are readings of additional actions and require the coefficients of the original order to construct them.
+All the lattices are constructed from the order. Pick the mark by the determinant test on page 344. A supplied height vector is unnecessary. These are readings of additional actions and require the coefficients of the original order to construct them.
 
 == The scale
 Each of these orders lies between $w A$ and $A$. Thus all Smith orders in nonnegative $w$-units are at most $2n-3$. At an interior site $b$, take
 $ s=b/(4 mu (2n-3)^2). $
-Round $(mu-Z_s)/s$ to the nearest integer. The estimate on page 371 bounds the systematic error by $1/8$ and a measurement error at most $s/16$ is allowed. The three colengths also follow from ordinary determinants or Smith reduction without the placed functional.
+Round $(mu-Z_s)/s$ to the nearest integer. The estimate on page 384 bounds the systematic error by $1/8$ and a measurement error at most $s/16$ is allowed. The three colengths also follow from ordinary determinants or Smith reduction without the placed functional.
 
 For the 49-sheet case with $h=[f]$,
 #table(columns: (22%, 26%, 26%, 26%), stroke: none, inset: 5pt,
@@ -7710,13 +7944,13 @@ For the 49-sheet case with $h=[f]$,
 The program #raw("check_plane.py") checks the formulas through $m=8$ at both slopes, including an independent upper bound on the possible marks by direct jet reduction with $t$ of weight $n-1$. Agreement with the constructive lower bound gives the exact ranks.
 
 #pagebreak()
-#part[XXX   /   Reciprocal directions and all stationary jets][RECIPROCAL DIRECTIONS   /   421]
+#part[XXXI   /   Reciprocal directions and all stationary jets][RECIPROCAL DIRECTIONS   /   434]
 = A full Smith list in every jet order <reciprocal>
 Let $n=r+2>=4$. Take distinct nonzero real numbers $u_i$ satisfying $sum_i 1/u_i=0$, and set
 $ H(X)=product_i (1-X/u_i), quad H_0=1, quad H_1=0. $
 Subscripts on polynomials denote coefficients. Evaluate on the $n$ sheets
 $ (x_i,y_i)=(t^2 u_i,t^r/u_i). $
-Write $P_s$ for the order with all state derivatives of orders one through $s$ zero, as on page 328. In particular $P_0=A$ is the ordinary order.
+Write $P_s$ for the order with all state derivatives of orders one through $s$ zero, as on page 341. In particular $P_0=A$ is the ordinary order.
 
 #band[*Stationary interpolation theorem.* Suppose $n>=6$. The ordinary Smith list consists of $0,2,4,...,2r$ and one extra $r$. For $s>=1$ put
 $ e_s=bold(1)_(((H^s)_(2s-1)=0)). $
@@ -7724,7 +7958,7 @@ The Smith list of $P_s$ consists of one zero and $2r s$ added to each member of 
 $ 4-2e_s, quad 6,8,...,2r, quad r, quad r+2. $
 Sort after adjoining both extra entries. In particular $e_1=1$.]
 
-The list is for the full order. Its truncations give all projected lists for general choices in the sense of page 431. The formula itself holds even for exceptional real configurations. Pages 427–429 treat the smaller ranks.
+The list is for the full order. Its truncations give all projected lists for general choices in the sense of page 444. The formula itself holds even for exceptional real configurations. Pages 440–442 treat the smaller ranks.
 
 == Why a critical algebra occurs
 Give $x,y,t$ weights $2,r,1$. Take $Q'(X)=(H(X)-1)/X^2$ and $Q(0)=0$. The weighted homogenization of
@@ -7732,7 +7966,7 @@ $ F(X,Y)=X Y^2-2Y+Q(X) $
 has degree $2r+2$. Its critical points on the disk are precisely the displayed sheets. At $t=1$ use $X Y=1$ and then $H(X)=0$. At zero the critical algebra has equations $x y=y^2+H_n x^r=0$ and basis $1,x,...,x^r,y$. This is a finite flat complete intersection of rank $n$, by lifting the basis and using the distinct generic points. The central potential is of type $D_n$.
 
 #pagebreak()
-#tag[WEIGHTED INTERPOLATION   /   422]
+#tag[WEIGHTED INTERPOLATION   /   435]
 = From functions to a sequence of spaces
 At the fixed points $(u_i,1/u_i)$ let $W_s (d)$ be the space of value vectors of polynomials of weighted degree at most $d$ whose derivatives of orders one through $s$ vanish at every point. The weights are $2,r$.
 
@@ -7752,7 +7986,7 @@ $ H^s ∣ X q'_0, quad
 with divisibility in the Laurent ring. The values are $q_0 (u_i)$. Among the solutions their common kernel consists of $q_0$ divisible by $H^(s+1)$, since vanishing of the value adds one order at each point. We must still decide which coefficients can be obtained with the given weight bound.
 
 #pagebreak()
-#tag[THE LAURENT COEFFICIENTS   /   423]
+#tag[THE LAURENT COEFFICIENTS   /   436]
 = Which coefficients are free?
 Write $L=floor(d/r)$, $U=floor(d/2)$. We use $s>=1$ and $2r s<=d<=2r(s+1)$. For $0<=j<=s$ set
 $ E_j=d-n j, quad U_j=floor(E_j/2), quad L_j=floor(E_j/r). $
@@ -7772,13 +8006,13 @@ $ X q'_0=X^(-a) H^s V, quad
 The coefficient condition removes the constant term of the derivative. Once imposed, the primitive has one free constant. Two consecutive coefficients of $H^s$ inside its degree range cannot both vanish. Otherwise a derivative has a multiple zero at zero. By Rolle's theorem each multiple zero of a derivative of a real-rooted polynomial is inherited from the polynomial, whereas $H(0)=1$.
 
 #pagebreak()
-#tag[THE FIRST POSSIBLE JUMP   /   424]
+#tag[THE FIRST POSSIBLE JUMP   /   437]
 = The low weights
-Assume $r>=4$. Write $d=2r s+h$, $0<=h<r$ and $b=floor(h/2)$. Here $L=2s$, $U=r s+b$. The whole range $[-L,U_1]$ has length less than $n s$. Thus $q_1$ divisible by $H^s$ must be zero. At $p=-2s$ the list on page 423 has only the power $(1+z)^(2s)$, so that coefficient of $q_0$ vanishes.
+Assume $r>=4$. Write $d=2r s+h$, $0<=h<r$ and $b=floor(h/2)$. Here $L=2s$, $U=r s+b$. The whole range $[-L,U_1]$ has length less than $n s$. Thus $q_1$ divisible by $H^s$ must be zero. At $p=-2s$ the list on page 436 has only the power $(1+z)^(2s)$, so that coefficient of $q_0$ vanishes.
 
 Now use $a=2s-1$ in the derivative formula. The degree of $V$ is at most $b-1$. For $h=0,1$ only constants occur, also accounting for all lower weights. For $h>=2$ a zero $q_1$ can be realized throughout the shortened range since $L_1>=2s-1$. When $h>=4$, all $j>=2$ are free enough to enforce the divisibilities, because
 $ E_j-2r(s-j+1)=(j-2)r+h-2j>=0. $
-The coefficient condition on $V$ then has rank one by page 423.
+The coefficient condition on $V$ then has rank one by page 436.
 
 #band[For $h=2,3$ there is an extra dimension precisely when $(H^s)_(2s-1)=0$.]
 
@@ -7789,11 +8023,11 @@ At $1-a$ this is zero since $1-a!=0$ and $H_1=0$. At $-a$ call the coefficient $
 In this range evaluation on the directions is injective on the allowed $q_0$, since its exponent span is shorter than the degree of $H^(s+1)$.
 
 #pagebreak()
-#tag[THE LAST TWO RANGES   /   425]
+#tag[THE LAST TWO RANGES   /   438]
 = Completing the Smith list
-For $r<=h<2r$ we have $L=2s+1$, $U=r s+b$ with $b=floor(h/2)$. All conditions from $q_2$ onward are solvable by page 424. First let $h=r$ or $r+1$. Then $U_1=r s-1$ and $L_1=2s-1$. Consequently $q_1$ has to be a scalar multiple of $X^(-L)H^s$.
+For $r<=h<2r$ we have $L=2s+1$, $U=r s+b$ with $b=floor(h/2)$. All conditions from $q_2$ onward are solvable by page 437. First let $h=r$ or $r+1$. Then $U_1=r s-1$ and $L_1=2s-1$. Consequently $q_1$ has to be a scalar multiple of $X^(-L)H^s$.
 
-The two forced coefficients at $-L,1-L$ are $L(q_0)_(-L)$ and $(L-1)(q_0)_(1-L)$. The second must vanish since $H_1=0$. Equivalently $V_1=0$ in the formula on page 423 with $a=L$. The first coefficient simply sets the scalar. We have $deg V<=b+1$. The condition $(H^s V)_L=0$ remains independent after $V_1=0$, since $V_2,V_3$ test consecutive coefficients, with $b>=2$.
+The two forced coefficients at $-L,1-L$ are $L(q_0)_(-L)$ and $(L-1)(q_0)_(1-L)$. The second must vanish since $H_1=0$. Equivalently $V_1=0$ in the formula on page 436 with $a=L$. The first coefficient simply sets the scalar. We have $deg V<=b+1$. The condition $(H^s V)_L=0$ remains independent after $V_1=0$, since $V_2,V_3$ test consecutive coefficients, with $b>=2$.
 
 For $r+2<=h<=2r$ even the first derivative condition in $z$ has enough free coefficients. At $h=2r$ the lower exponent changes again. The exponent span of $q_0$ reaches $n(s+1)$ for the first time, giving one dimension in the evaluation kernel. Thus $W_s$ is then the whole space.
 
@@ -7805,17 +8039,17 @@ b & quad 4<=h<r,
 1+b & quad r<=h<=r+1,
 2+b & quad r+2<=h<=2r.
 ) $]
-The jumps give the list on page 421. In particular the last jump always occurs at $2r(s+1)$. Summing the exponents and using the plane formula on page 375 gives a cohomological interpretation of the exception.
+The jumps give the list on page 434. In particular the last jump always occurs at $2r(s+1)$. Summing the exponents and using the plane formula on page 388 gives a cohomological interpretation of the exception.
 $ delta(P_s)=2r s(n-1)+r(r+3)-2e_s, $
 $ ℓ H^1 (C_s)=(2s-1)r+2e_s. $
 All these conclusions use the initial real-root condition on $H$. The next page explains what the exceptional coefficient measures.
 
 #pagebreak()
-#tag[WHAT THE EXCEPTION MEASURES   /   426]
+#tag[WHAT THE EXCEPTION MEASURES   /   439]
 = A reflection test from stationary orders
-Continue with $n>=6$. A coefficient condition in the coordinates of page 421 can be measured on the lattice itself. Choose one label $i$. Subtract that value from every other value in $P_s$ and delete label $i$. Denote the resulting lattice by $B_s$. Set
+Continue with $n>=6$. A coefficient condition in the coordinates of page 434 can be measured on the lattice itself. Choose one label $i$. Subtract that value from every other value in $P_s$ and delete label $i$. Denote the resulting lattice by $B_s$. Set
 $ L_s=t^(-2r s-2) B_s. $
-By page 425 this is integral. Its reduction has dimension $e_s$.
+By page 438 this is integral. Its reduction has dimension $e_s$.
 
 #band[At one prescribed positive scale and interior placement, measure the full evaluation action of $L_s+t O^(n-1)$. A strict increase over the known reading of $t O^(n-1)$ detects $e_s=1$, by Theorem C.]
 
@@ -7830,12 +8064,12 @@ One isolated jump need not indicate a symmetry. Take
 $ H=1-5X^2+X^3/1000+4X^4+X^5/100-X^6/10000. $
 It has six distinct real roots by Sturm's test. Here $(H^2)_3!=0$ while $(H^3)_5=0$. The third jet order sees the exceptional coefficient and the second does not.
 
-For fixed $s>=2$ the exception is a proper condition. The polynomial $(H^s)_(2s-1)$ contains the term $s(s-1)H_2^(s-2)H_3$. The real polynomials in question contain open sets in the coefficient space with $H_0=1,H_1=0$, since simple real roots persist. Page 431 treats the simultaneous conditions and the ranks of projections.
+For fixed $s>=2$ the exception is a proper condition. The polynomial $(H^s)_(2s-1)$ contains the term $s(s-1)H_2^(s-2)H_3$. The real polynomials in question contain open sets in the coefficient space with $H_0=1,H_1=0$, since simple real roots persist. Page 444 treats the simultaneous conditions and the ranks of projections.
 
 #pagebreak()
-#tag[FIVE DIRECTIONS   /   427]
+#tag[FIVE DIRECTIONS   /   440]
 = An additional condition in rank five
-Let $n=5$, $r=3$, $s>=1$. Use the coordinates and polynomials of pages 421–423, and write $T=H^s$. Set
+Let $n=5$, $r=3$, $s>=1$. Use the coordinates and polynomials of pages 434–436, and write $T=H^s$. Set
 $ c_2=bold(1)_(s=1 " or " (H_3=T_(2s-1)=0)), quad
  c_3=2-"rank" mat(T_(2s+1),T_(2s-1);H_3,0). $
 
@@ -7843,26 +8077,26 @@ $ c_2=bold(1)_(s=1 " or " (H_3=T_(2s-1)=0)), quad
 $ 2 quad (c_2 " times"), quad 3 quad (c_3-c_2 " times"), quad
  4 quad (2-c_3 " times"), quad 5,6. $]
 
-Write $d=6s+h$. At $h=0,1$ only constants occur, by the same low exponent argument as on page 424. At $h=4$ the argument of page 425 at $r+1$ gives dimension three. At $h=5,6$ it gives dimensions four and five. We check the two weights between these ranges.
+Write $d=6s+h$. At $h=0,1$ only constants occur, by the same low exponent argument as on page 437. At $h=4$ the argument of page 438 at $r+1$ gives dimension three. At $h=5,6$ it gives dimensions four and five. We check the two weights between these ranges.
 
 == The weight with $h=3$
-Put $a=2s+1$. As on page 425,
+Put $a=2s+1$. As on page 438,
 $ X q'_0=X^(-a) T (V_0+V_2 X^2), quad q_1=a c X^(-a) T, $
-where $c=(q_0)_(-a)$ and $V_0=-a c$. The first row of the matrix is the integration condition. For $s=1$ it already imposes the second row. For $s>=2$ only $q_2$ can give a further obstruction, by the inequality on page 424.
+where $c=(q_0)_(-a)$ and $V_0=-a c$. The first row of the matrix is the integration condition. For $s=1$ it already imposes the second row. For $s>=2$ only $q_2$ can give a further obstruction, by the inequality on page 437.
 
-For this calculation use brackets $q[j]$ for the coefficient at $-a+j$. A possible $q_2$ must have the form $X^(-a) H^(s-1) R$ with $deg R<=2$. Its first four coefficients are forced by page 423. At these exponents the allowed polynomial in $z$ after removal of $(1+z)^(a-j)$ has degree at most one. Consequently for $M=a-j$ the forced coefficient is
+For this calculation use brackets $q[j]$ for the coefficient at $-a+j$. A possible $q_2$ must have the form $X^(-a) H^(s-1) R$ with $deg R<=2$. Its first four coefficients are forced by page 436. At these exponents the allowed polynomial in $z$ after removal of $(1+z)^(a-j)$ has degree at most one. Consequently for $M=a-j$ the forced coefficient is
 $ q_2 [j]=M q_1 [j]-binom(M+1,2) q_0 [j]. $
 We match the first three by choosing $R$. In particular $R_0=binom(a,2)c$, $R_1=0$. The fourth is tested on the next page.
 
 #pagebreak()
-#tag[FIVE DIRECTIONS   /   428]
+#tag[FIVE DIRECTIONS   /   441]
 = The last forced coefficients
-For $h=3$, $s>=2$, the first two formulas on page 427 give
+For $h=3$, $s>=2$, the first two formulas on page 440 give
 $ q_0 [3]=a s H_3 c/(a-3), quad q_1 [3]=a s H_3 c. $
 At $j=3$ subtract the available coefficient $R_0 (s-1)H_3$ from the forced coefficient. The difference is $-a s H_3 c/2$. Its vanishing gives the second row of the matrix. The remaining coefficients are free, and evaluation of $q_0$ is injective in this weight range. Thus the dimension is $1+c_3$.
 
 == The weight with $h=2$
-Now take $a=2s-1$ and index the brackets from $-a$ again. As on page 424 we need
+Now take $a=2s-1$ and index the brackets from $-a$ again. As on page 437 we need
 $ X q'_0=-a c X^(-a) T, quad q_1=0, quad c=(q_0)_(-a). $
 A nonconstant solution requires $T_a=0$. For $s>=2$ we must use
 $ q_2=B c X^(-a) H^(s-1), quad B=-binom(a+1,2). $
@@ -7876,25 +8110,25 @@ $ (a-3)B(s-1)+binom(a-1,3) frac(a s,a-3)-C(s-2)
 Thus a nonconstant solution needs exactly $T_a=H_3=0$. This gives the dimension $1+c_2$ and proves the rank-five list. #h(1fr) □
 
 #pagebreak()
-#tag[FOUR DIRECTIONS   /   429]
+#tag[FOUR DIRECTIONS   /   442]
 = When all higher orders coincide
 Let $n=4$. For clarity first use the disk parameter $w=t^2$. All exponents on this page are in $w$ units. The four points $(u_i,1/u_i)$ are scaled by $w$. They are a parallelogram exactly when $H_3=0$. Indeed an even polynomial pairs them by negation. Conversely any parallelogram on this hyperbola has center zero. Substitution of its two independent half-diagonals into $X Y=1$ forces the polar form of each with the center to vanish.
 
 #band[Outside the parallelogram case the first stationary order and every higher one are
 $ P_1=O bold(1)+w^3 O h+w^4 O^4, quad
  P_s=O bold(1)+w^(2s+2) O^4 quad (s>=2), $
-where $h$ lists the four values of $F$ on page 421.]
+where $h$ lists the four values of $F$ on page 434.]
 
 Write $A=F_X$, $B=F_Y$. The ideal of the points is $(A,B)$. For a stationary polynomial through order $s$, both derivatives belong to $(A,B)^s$ by comaximality at the four points. In degree at most $2s$ every element of that power is a homogeneous polynomial of degree $s$ in $A,B$. Indeed $1,X,Y,X^2$ are a free basis over $RR[A,B]$ compatible with degree. Reduce by $X Y$ and $Y^2+H_4 X^2$ at the top degree. The resulting spanning graded dimensions equal those of the polynomial ring by $(1+z)^2/(1-z^2)^2=1/(1-z)^2$.
 
-In degree at most $2s+1$ write the two derivatives as $U(A,B),V(A,B)$. Equality of mixed derivatives gives $U_B=V_A=0$, $U_A=V_B$, since the three Hessian entries $2H_4 X+H_3,2Y,2X$ are independent over $RR[A,B]$. Only at $s=1$ can a nonzero multiple of the gradient remain. The upper bound of page 330 gives all values at $2s+2$ since the Hessian orders are both one. This proves the formulas. The passage between parameters is legitimate since the extension given by $w=t^2$ is flat and the jet condition is a kernel of maps on the finite Taylor image.
+In degree at most $2s+1$ write the two derivatives as $U(A,B),V(A,B)$. Equality of mixed derivatives gives $U_B=V_A=0$, $U_A=V_B$, since the three Hessian entries $2H_4 X+H_3,2Y,2X$ are independent over $RR[A,B]$. Only at $s=1$ can a nonzero multiple of the gradient remain. The upper bound of page 343 gives all values at $2s+2$ since the Hessian orders are both one. This proves the formulas. The passage between parameters is legitimate since the extension given by $w=t^2$ is flat and the jet condition is a kernel of maps on the finite Taylor image.
 
 An affine change on the directions induces a linear change in the states and a translation by a multiple of $w$. Hence the formulas also apply after this change. In particular jets of order two and higher give the same labelled suborders for every nonparallelogram considered here.
 
-For a parallelogram use an affine change on the directions and page 375 with $p=q=2$. The Smith list is $0,2s+1,2s+1,2s+2$. For the original parameter $t$ double each exponent in both cases.
+For a parallelogram use an affine change on the directions and page 388 with $p=q=2$. The Smith list is $0,2s+1,2s+1,2s+2$. For the original parameter $t$ double each exponent in both cases.
 
 #pagebreak()
-#tag[RECOVERING THE POLE   /   430]
+#tag[RECOVERING THE POLE   /   443]
 = How many labels locate the origin?
 Assume $n>=5$. Given the integral evaluation action with labels, recover its order by Theorem A with labels retained. The coefficients at $t^2$ of rows vanishing to order two form the span of $bold(1)$ and $u=(u_i)$. Thus the positions are determined up to an affine change. At $t^r$, put $p=floor(r/2)$. The corresponding coefficient space is
 $ "span"(bold(1),u,...,u^p,1/u). $
@@ -7903,13 +8137,13 @@ $ "span"(bold(1),u,...,u^p,1/u). $
 
 Indeed use all triples first to recover the affine chart. Fix two labels at zero and one. On each triple containing those labels the affine space of rows determines the third coordinate uniquely. In this chart let the recovered coordinates be $v_i$, with the missing pole at $c$. On any $p+3$ labels the layer at $r$ contains $1/(v-c)$. If $1/(v-b)$ is also there, clearing both denominators gives a polynomial of degree at most $p+2$ vanishing on the entire subset. It must vanish identically and the two poles coincide.
 
-For sharpness, fix any distinct real $v_i$. In each successive gap there is one $c$ with $sum_i 1/(v_i-c)=0$, by strict increase and the endpoint limits. Each choice gives $u=v-c$ as on page 421. Below weight $r$ the coefficient spaces are ordinary polynomial evaluations, which ignore the translation. At weight $r$ every projection through size $p+2$ is already full. The projected orders agree since each weighted piece lifts independently as on page 422.
+For sharpness, fix any distinct real $v_i$. In each successive gap there is one $c$ with $sum_i 1/(v_i-c)=0$, by strict increase and the endpoint limits. Each choice gives $u=v-c$ as on page 434. Below weight $r$ the coefficient spaces are ordinary polynomial evaluations, which ignore the translation. At weight $r$ every projection through size $p+2$ is already full. The projected orders agree since each weighted piece lifts independently as on page 435.
 
 == Less information from a positive test
-On three labels $i,j,k$ the row $t^2 (e_i+z e_j)$ belongs to the projected order for some $z>0$ exactly when $u_i,u_j$ are on the same side of $u_k$. The required number is $(u_j-u_k)/(u_i-u_k)$. Theorem C implements this test as on page 158. Thus the binary answers recover betweenness, hence the linear order up to reversal, without the magnitudes.
+On three labels $i,j,k$ the row $t^2 (e_i+z e_j)$ belongs to the projected order for some $z>0$ exactly when $u_i,u_j$ are on the same side of $u_k$. The required number is $(u_j-u_k)/(u_i-u_k)$. Theorem C implements this test as on page 171. Thus the binary answers recover betweenness, hence the linear order up to reversal, without the magnitudes.
 
 #pagebreak()
-#tag[PROJECTED STATIONARY RANKS   /   431]
+#tag[PROJECTED STATIONARY RANKS   /   444]
 = When only the subset size matters
 Keep the labels and $n$ fixed. Use coordinates $v_i=1/u_i$ on the hyperplane $sum v_i=0$, removing coincidences and zero coordinates. In each nonempty real open chart the following conclusion holds outside a countable union of proper algebraic subsets.
 
@@ -7917,15 +8151,15 @@ Keep the labels and $n$ fixed. Use coordinates $v_i=1/u_i$ on the hyperplane $su
 $ a sum_(j=1)^a q^(alpha_j), $
 where $alpha_j$ are the successive full exponents.]
 
-*Proof.* For fixed $s,d$ project the space on page 422. Its rank is the rank of the matrix of all derivative rows together with the selected value rows, less the rank of the derivative rows. The entries are rational in the $v_i$. Each matrix has maximal rank on a nonempty Zariski open set. The hyperplane is irreducible and the set of positions is invariant under every permutation, so the generic projected dimension depends only on the subset size. A subspace of dimension $l$ has some independent projection to $l$ coordinates. Thus all projected dimensions are $min(l,a)$ simultaneously on the common open set. Apply page 422, take the countable intersection and use the symmetric formula on page 139. #h(1fr) □
+*Proof.* For fixed $s,d$ project the space on page 435. Its rank is the rank of the matrix of all derivative rows together with the selected value rows, less the rank of the derivative rows. The entries are rational in the $v_i$. Each matrix has maximal rank on a nonempty Zariski open set. The hyperplane is irreducible and the set of positions is invariant under every permutation, so the generic projected dimension depends only on the subset size. A subspace of dimension $l$ has some independent projection to $l$ coordinates. Thus all projected dimensions are $min(l,a)$ simultaneously on the common open set. Apply page 435, take the countable intersection and use the symmetric formula on page 152. #h(1fr) □
 
-In the generic full list on page 421 only $e_1$ is one. In rank five $c_2=c_3=1$ at $s=1$, and both vanish thereafter, by the coefficient test on page 426. In rank four use the first case on page 429. The conclusion about all subsets requires genericity even when the full list can be written down without it.
+In the generic full list on page 434 only $e_1$ is one. In rank five $c_2=c_3=1$ at $s=1$, and both vanish thereafter, by the coefficient test on page 439. In rank four use the first case on page 442. The conclusion about all subsets requires genericity even when the full list can be written down without it.
 
 == Checks
 The script #raw("foundation/check_reciprocal.py") verifies 70 full Smith lists by direct jet interpolation in $QQ[X] slash (H)$, including exceptional coefficients and the two smaller ranks. It checks 6037 maximal minors on rational examples with $4<=n<=10$, through jet order three. The proof for all orders uses the Laurent equations and density. In particular algebraic independence of $v_1,...,v_(n-1)$ over $QQ$ suffices, since the minors use only rational coefficients after substituting $v_n=-sum_(i<n) v_i$.
 
 #pagebreak()
-#part[XXXI   /   From a linear perturbation to a polar fiber][A CHANGE OF SCALE   /   432]
+#part[XXXII   /   From a linear perturbation to a polar fiber][A CHANGE OF SCALE   /   445]
 = Recovering the scaled order <radial>
 The action has so far been observed on subsets, repeated on entire branches or enlarged by rows. We now study a different operation. Can we read the algebra obtained by rescaling a collision in the state variables, even if no state coordinates were supplied?
 
@@ -7935,14 +8169,14 @@ Here we adjoin all indicated fractions. This is the classical affine blowup alge
 
 #band[*Scaling rule.* The integral evaluation action determines $B$ up to the same permutation. If $A$ is generated by coordinate rows $x_j$, subtract any one sheet from each entire row. The new order is generated by the resulting rows divided by $tau$.]
 
-Indeed call the translated coordinates $z_j$. Each belongs to $I$. A polynomial in them with values in $tau O^E$ has constant term divisible by $tau$, by evaluating at the translating label. After division all its terms belong to the algebra generated by the $z_j slash tau$. This proves both inclusions. For analytic coordinates one can work in the finite algebra, where monomials already span by reduction with the characteristic polynomials. Use page 133 for intrinsic recovery.
+Indeed call the translated coordinates $z_j$. Each belongs to $I$. A polynomial in them with values in $tau O^E$ has constant term divisible by $tau$, by evaluating at the translating label. After division all its terms belong to the algebra generated by the $z_j slash tau$. This proves both inclusions. For analytic coordinates one can work in the finite algebra, where monomials already span by reduction with the characteristic polynomials. Use page 146 for intrinsic recovery.
 
 The construction commutes with labelled projection by the coordinate description. Two successive scalings add their exponents whenever both are defined. At the largest common pair order, the scaled algebra separates precisely those groups of sheets with different limiting positions. Indeed the residues of the new coordinates distinguish them.
 
 The application below identifies the resulting algebra for a linear perturbation of a homogeneous potential. A finite symmetry then removes one state variable. The order on the original disk still records the cost of undoing the scaling.
 
 #pagebreak()
-#tag[THE POLAR MAP   /   433]
+#tag[THE POLAR MAP   /   446]
 = One fewer variable
 Let $C$ be a homogeneous polynomial of degree $d>=3$ in $k+1$ state variables, $k>=1$, over the real or complex numbers, with smooth complex projective hypersurface. Let $L$ be a nonzero linear form and set
 $ F=L+C slash d, quad m=d-1. $
@@ -7960,9 +8194,9 @@ Its derivatives are equivalent to $1+lambda^m g=0$ and the derivatives of $g$. A
 Start with any polynomial $g$ of degree $d$ in $k$ variables with smooth projective top and no zero critical value. Homogenize using one more variable $L$. The resulting $C$ is smooth in projective space by the same derivative tests in the two charts. An affine state change on $L=1$ extends uniquely to a linear change preserving $L$. Thus the two descriptions correspond also up to their respective changes of variables. All heights here are actual values, with their common additive normalization fixed.
 
 #pagebreak()
-#tag[THE CRITICAL MARK   /   434]
+#tag[THE CRITICAL MARK   /   447]
 = Values and Hessians on the cover
-In coordinates $L=x_0$, the scaled-to-affine substitution on page 433 has Jacobian determinant $lambda^k$. At a critical point the Hessian in the new coordinates is block diagonal, with blocks
+In coordinates $L=x_0$, the scaled-to-affine substitution on page 446 has Jacobian determinant $lambda^k$. At a critical point the Hessian in the new coordinates is block diagonal, with blocks
 $ -m slash lambda, quad lambda^d (nabla^2 g) slash d. $
 Thus in the original coordinates
 $ det(nabla^2 F)=-m d^(-k) lambda^(k(d-2)-1) det(nabla^2 g). $
@@ -7974,14 +8208,14 @@ If the smaller Morse index is $j$, the index at the positive height is $j+1$ and
 Here all-real means that all the complex points are real, and the assertion about indices assumes simple points. The reverse implication on the hyperplane hypothesis is useful. A nonzero singular direction of the restriction to $L=0$ has derivative of $C$ a nonzero multiple of $L$. Over the complex numbers rescaling that direction produces a critical point of height zero.
 
 == The action before the collision
-Over a complex analytic disk the cover of page 433 splits as $m$ copies of the critical algebra on the hyperplane. Indeed on each local factor one can take an analytic $m$th root of the indicated unit, since the residue is nonzero. Over the real disk the same holds at $d=3$ if every center is real of negative height. The action tensor is then the direct sum of $m$ copies by page 132. For complete inverse images of label sets the scalar is multiplied by $m$ by the direct sum rule.
+Over a complex analytic disk the cover of page 446 splits as $m$ copies of the critical algebra on the hyperplane. Indeed on each local factor one can take an analytic $m$th root of the indicated unit, since the residue is nonzero. Over the real disk the same holds at $d=3$ if every center is real of negative height. The action tensor is then the direct sum of $m$ copies by page 145. For complete inverse images of label sets the scalar is multiplied by $m$ by the direct sum rule.
 
 This comparison is directly computable with classical gradient algebras. It is useful precisely because it matches the mark and the integral action as well as the number of points. When the common scale of the points tends to zero the direct sum statement must be modified.
 
 #pagebreak()
-#tag[EVEN WHEN A HEIGHT IS ZERO   /   435]
+#tag[EVEN WHEN A HEIGHT IS ZERO   /   448]
 = Keeping the projective directions
-Allow $C,L$ to vary analytically with the hypotheses of page 433 on $C$ and with $L$ nonzero at the center. Drop the condition on the hyperplane $L=0$. The projective directions are the polar fiber over $[L]$ of the map $[v] mapsto [D C(v)]$. Its equations are the $k$ derivatives along a basis of $ker L$. The fiber is finite of length $m^k$. Indeed a positive-dimensional component would meet the zero locus of the remaining derivative, impossible by smoothness. The complete intersection length follows by Bézout.
+Allow $C,L$ to vary analytically with the hypotheses of page 446 on $C$ and with $L$ nonzero at the center. Drop the condition on the hyperplane $L=0$. The projective directions are the polar fiber over $[L]$ of the map $[v] mapsto [D C(v)]$. Its equations are the $k$ derivatives along a basis of $ker L$. The fiber is finite of length $m^k$. Indeed a positive-dimensional component would meet the zero locus of the remaining derivative, impossible by smoothness. The complete intersection length follows by Bézout.
 
 Choose a linear coordinate $z$ nonzero on every central direction. On $z=1$ write $p=(1,p_1,dots,p_k)$. Let $B$ be the algebra of the polar fiber there. In this chart the top parts of the $k$ equations have no common projective zero. They give a basis of monomials modulo the equations of degrees at most $k(m-1)$ by regular sequence reduction.
 
@@ -7996,18 +8230,18 @@ Use a splitting extension and assume simple generic critical points from now on.
 The algebra $B$ consists exactly of the invariants under $r mapsto zeta r$. This gives a description by equality of sheet values on each orbit. The chosen hyperplane chart does not affect the invariant algebra. The next page compares its lattice to the observations on the unscaled family.
 
 #pagebreak()
-#tag[THE ORIGINAL ORDER   /   436]
+#tag[THE ORIGINAL ORDER   /   449]
 = Restoring the common scale
 Consider the analytic family
 $ tau^m L(x)+C(x) slash d, quad tau=t^s, quad s>=1, $
-with the conventions on page 435. Its critical positions are $x=tau v$, where $v$ is a critical point of $L+C slash d$, and its heights are multiplied by $tau^d$. For an orbit set $J$ write $B_J$ for the projected polar order and $V_h (J)$ for the evaluations there of polynomials in $p$ of degree at most $h$ over the disk. Denote by $A$ the order on the original critical positions and by $A[J]$ its projection to all labels above $J$.
+with the conventions on page 448. Its critical positions are $x=tau v$, where $v$ is a critical point of $L+C slash d$, and its heights are multiplied by $tau^d$. For an orbit set $J$ write $B_J$ for the projected polar order and $V_h (J)$ for the evaluations there of polynomials in $p$ of degree at most $h$ over the disk. Denote by $A$ the order on the original critical positions and by $A[J]$ its projection to all labels above $J$.
 
 #band[*Integral formula.* Inside the split scaled algebra one has
 $ A[J]=limits(⊕)_(a=0)^(m-1) tau^a r^a W_a (J), $
 $ W_a (J)=sum_(j>=0) tau^(m j) u^j V_(a+m j) (J). $
 Stop each sum at the first $a+m j>=k(m-1)$.]
 
-Indeed homogeneous functions of degree $h$ on the original positions give exactly $tau^h r^h V_h (J)$ since $p$ has a unit coordinate. Reduce powers by $r^m=u$. Once $V_h (J)=B_J$ every later term in that residue is already included. The sum is direct by the free basis of the cover on page 435. This basis is integral even in the normalization, by the unit Vandermonde determinant over each direction. Thus
+Indeed homogeneous functions of degree $h$ on the original positions give exactly $tau^h r^h V_h (J)$ since $p$ has a unit coordinate. Reduce powers by $r^m=u$. Once $V_h (J)=B_J$ every later term in that residue is already included. The sum is direct by the free basis of the cover on page 448. This basis is integral even in the normalization, by the unit Vandermonde determinant over each direction. Thus
 $ delta(A[J])=m delta(B_J)+s abs(J) binom(m,2)+sum_a ℓ(B_J slash W_a (J)). $
 
 == The full determinant
@@ -8016,7 +8250,7 @@ $ delta(A)=m delta(B)+s m^(k+1)(k+1)(m-1) slash 2. $
 Indeed a homogeneous monomial basis modulo the highest derivatives of $C$ is also a basis on the scaled critical scheme and on the original one by highest degree reduction. Passing to original positions multiplies a row of degree $h$ by $tau^h$. The average degree is $(k+1)(m-1)/2$ by symmetry of $(1+z+dots+z^(m-1))^(k+1)$.
 
 #pagebreak()
-#tag[THE TERNARY CUBIC   /   437]
+#tag[THE TERNARY CUBIC   /   450]
 = Four directions, eight sheets
 Take $d=3$, $k=2$. The polar scheme is a complete intersection of two conics of length four. No subscheme of length three on the special fiber lies on a line, since both conics would then vanish identically on it. For any projection of length three the special fiber of the projected order is such a subscheme by surjectivity and flatness. Therefore $1,p_1,p_2$ are a basis there. They also generate every smaller projection. On all four labels they extend to a basis by one quadratic.
 
@@ -8024,17 +8258,17 @@ Take $d=3$, $k=2$. The polar scheme is a complete intersection of two conics of 
 $ delta(A[J])=2 delta(B_J)+s(3j-2+2 bold(1)_(j=4)). $
 Thus colengths on complete opposite pairs recover all projected colengths of the polar order. The common $s$ is itself the colength within any pair.]
 
-Indeed the even part in the notation of page 436 is $W_0=O bold(1)+tau^2 B_J$. The odd part after dividing off $tau r$ is $W_1=V_1 (J)+tau^2 B_J$. Their colengths in $B_J$ are $2s(j-1)$ and $2s bold(1)_(j=4)$. This proves the formula. Page 440 shows how to obtain the result with scalar readings only on unions of pairs and at one fixed scale.
+Indeed the even part in the notation of page 449 is $W_0=O bold(1)+tau^2 B_J$. The odd part after dividing off $tau r$ is $W_1=V_1 (J)+tau^2 B_J$. Their colengths in $B_J$ are $2s(j-1)$ and $2s bold(1)_(j=4)$. This proves the formula. Page 453 shows how to obtain the result with scalar readings only on unions of pairs and at one fixed scale.
 
 == Integral recovery
-The entire polar order is intrinsic to the unscaled action with its pairing. For general $d,k$ apply the blowup on page 432 and take orbit invariants. For the ternary cubic one can instead take the even rows of $A$, viewed on the four directions, intersect with $tau^2 O^4$ and divide by $tau^2$. This gives exactly $B$ by the even formula above.
+The entire polar order is intrinsic to the unscaled action with its pairing. For general $d,k$ apply the blowup on page 445 and take orbit invariants. For the ternary cubic one can instead take the even rows of $A$, viewed on the four directions, intersect with $tau^2 O^4$ and divide by $tau^2$. This gives exactly $B$ by the even formula above.
 
-At a nonzero central critical height on every orbit the affine gradient interpretation on page 433 applies. When some scaled height vanishes at zero, the projective formula continues to hold and the relative signs below can still be read on the original disk.
+At a nonzero central critical height on every orbit the affine gradient interpretation on page 446 applies. When some scaled height vanishes at zero, the projective formula continues to hold and the relative signs below can still be read on the original disk.
 
 #pagebreak()
-#tag[THE SIGNS OF A LINEAR RELATION   /   438]
+#tag[THE SIGNS OF A LINEAR RELATION   /   451]
 = Two representatives and their common frame
-Keep the ternary cubic hypotheses. Write its scaled critical positions in opposite pairs as $plus.minus v_i$ for $1<=i<=4$, with one representative chosen per direction. On the generic fiber any three directions are linearly independent by the conic argument of page 437. Let
+Keep the ternary cubic hypotheses. Write its scaled critical positions in opposite pairs as $plus.minus v_i$ for $1<=i<=4$, with one representative chosen per direction. On the generic fiber any three directions are linearly independent by the conic argument of page 450. Let
 $ sum_(i=1)^4 c_i v_i=0 $
 be the unique relation up to scale. Every coefficient is nonzero.
 
@@ -8047,37 +8281,37 @@ Let $k,l$ be the other two indices. Write $bar(k)$ for the opposite label and pu
 $ 2 tau^3 det(v_k,v_l,v_i), quad 2 tau^3 det(v_k,v_l,v_j). $
 All oriented representatives together form one section of the scaled split cover over the polar algebra. Indeed on each local factor a root of the unit is uniquely specified by its residue. Thus all scaled polynomial rows on these representatives belong to $B$.
 
-On a triple of aligned representatives the three coordinates of $v$ form an integral basis of the projected order. They are $r$ times the affine basis on page 437, with $r$ a unit in that order. Hence the first displayed determinant has order $3s+delta(B_({k,l,i}))$, and similarly for the second.
+On a triple of aligned representatives the three coordinates of $v$ form an integral basis of the projected order. They are $r$ times the affine basis on page 450, with $r$ a unit in that order. Hence the first displayed determinant has order $3s+delta(B_({k,l,i}))$, and similarly for the second.
 
 #pagebreak()
-#tag[AN EXCHANGE ON FIVE LABELS   /   439]
+#tag[AN EXCHANGE ON FIVE LABELS   /   452]
 = The missing sign is measurable
 Let $T={k,l}$ in the set of polar directions. On any subset containing the opposite pair at $k$, expand a determinant along the column at $bar(k)$. All other scaled entries are rows of the projected polar order. Before expansion remove the powers of $tau$ from the monomial rows. The five least possible row degrees are $0,1,1,1,2$.
 
-#band[The colengths on $I i,I j$ attain the bounds of page 438 and
+#band[The colengths on $I i,I j$ attain the bounds of page 451 and
 $ delta(A_I)>=2s+delta(B_T), quad
  delta(A_(I i j))>=5s+delta(B_(T i j)). $
 Thus the conditional difference on the five labels is at least $s$ by supermodularity of the projected polar colengths.]
 
-Expand a determinant of the first four rows on a variable last column following $I$ and divide by $t^(delta(A_I))$. Its cofactors are integral after this division and the row vanishes on $I$. It attains both coordinate minima on the remaining pair. The sign of the successful coefficient on page 279 is therefore the sign of
+Expand a determinant of the first four rows on a variable last column following $I$ and divide by $t^(delta(A_I))$. Its cofactors are integral after this division and the row vanishes on $I$. It attains both coordinate minima on the remaining pair. The sign of the successful coefficient on page 292 is therefore the sign of
 $ frac(det(v_k,v_l,v_j),det(v_k,v_l,v_i))=-c_i slash c_j $
-after the indicated alignment. Undoing any sign changes proves page 438. #h(1fr) □
+after the indicated alignment. Undoing any sign changes proves page 451. #h(1fr) □
 
 == A trace interpretation
-The relation can also be read without choosing coordinates for the conics. In the scaled critical algebra take the inverse Hessian determinant vector. It is orthogonal to the original three linear rows in the sense that the weighted sums vanish. Indeed the highest degree of the homogeneous basis is three. The residue functional kills lower degrees by homogeneous reduction, or by dilating the whole configuration and applying integrality as on page 305. For the latter proof use a new independent parameter and work over the generic field.
+The relation can also be read without choosing coordinates for the conics. In the scaled critical algebra take the inverse Hessian determinant vector. It is orthogonal to the original three linear rows in the sense that the weighted sums vanish. Indeed the highest degree of the homogeneous basis is three. The residue functional kills lower degrees by homogeneous reduction, or by dilating the whole configuration and applying integrality as on page 318. For the latter proof use a new independent parameter and work over the generic field.
 
 The Hessian is negated at the opposite point and has odd size three. Thus the two contributions of a pair agree in each weighted sum and $c_i$ is proportional to the inverse Hessian determinant at $v_i$. The comparison above is a way to obtain this relative parity without a full conductor test. The odd real inverse in the statistics chapter uses it for all rates of collision.
 
 #pagebreak()
-#tag[PRICING THE ORBITS   /   440]
+#tag[PRICING THE ORBITS   /   453]
 = Only complete pairs at one scale
-Return to the unscaled ternary cubic. Give the opposite pairing and only the scalar on each union of pairs at one fixed midpoint discount $0<q<1$. In particular the single-pair squared reading $2(1+q^s)$ gives $s$ by transitivity. Use the notation of page 436.
+Return to the unscaled ternary cubic. Give the opposite pairing and only the scalar on each union of pairs at one fixed midpoint discount $0<q<1$. In particular the single-pair squared reading $2(1+q^s)$ gives $s$ by transitivity. Use the notation of page 449.
 
 #band[*Equivalence.* This table of fifteen readings and the data $s,(delta(B_J))_J$ determine each other. Thus the measurements on complete pairs give exactly the ordinary scalar table on the four projective directions together with the scale.]
 
 On a set $J$ of directions take prices $y_i=q^(-w_i)$. Define
 $ U_j=max_(S subset.eq J, abs(S)=j) q^(delta(B_S)) product_(i in S)y_i, quad U_0=1, quad V_j=U_j slash U_(j-1). $
-For $B_J$ the discounted Smith sum is $sum_j V_j$ by page 140. At equal price on the two members of each pair pass by the invertible sum and difference operations to the even and odd parts on page 437. The unit factors in the odd part preserve all priced determinants.
+For $B_J$ the discounted Smith sum is $sum_j V_j$ by page 153. At equal price on the two members of each pair pass by the invertible sum and difference operations to the even and odd parts on page 450. The unit factors in the odd part preserve all priced determinants.
 
 For $b=abs(J)>0$ the even part has sum
 $ V_1+q^(2s) sum_(j=2)^b V_j $
@@ -8085,34 +8319,34 @@ since its colength on a nonempty subset of size $j$ increases by $2s(j-1)$. The 
 $ q^s sum_(j=1)^b V_j-(q^s-q^(3s)) bold(1)_(b=4) V_b $
 by the corresponding increase $s j+2s bold(1)_(j=4)$.
 
-By simultaneous negation of the state variables the priced objective is invariant under exchanging all the pairs' ends at once. The unique optimum therefore has equal prices within every pair. By page 162 twice the reading is the minimum of the two displayed sums together with the charge $sum_i 2 slash y_i$.
+By simultaneous negation of the state variables the priced objective is invariant under exchanging all the pairs' ends at once. The unique optimum therefore has equal prices within every pair. By page 175 twice the reading is the minimum of the two displayed sums together with the charge $sum_i 2 slash y_i$.
 
 Induct on $b$. With proper subset colengths known only $V_b$ involves the missing value. Its coefficient is positive, and $V_b$ is a positive multiple of $q^(delta(B_J))$ at every trial. The minimum is strictly increasing in that power, by using the minimizer for the larger power in both objectives. This proves the inverse and the claim.
 
 #pagebreak()
-#tag[THE EXPONENTS IN THE SIGN TEST   /   441]
+#tag[THE EXPONENTS IN THE SIGN TEST   /   454]
 = Using the polar conductor
-The five-label sign test on page 439 can be prepared from just the orbit data of page 440 when the alignment is known. In particular, its exponents have a direct description. Let $E$ denote the four directions and set
+The five-label sign test on page 452 can be prepared from just the orbit data of page 453 when the alignment is known. In particular, its exponents have a direct description. Let $E$ denote the four directions and set
 $ b_i=delta(B)-delta(B_(E without {i})). $
 
 #band[In the test comparing $i,j$ use the row
 $ t^(2s+b_i-1) e_i+z t^(2s+b_j-1) e_j. $
-The sign of its successful coefficient is the one on page 439.]
+The sign of its successful coefficient is the one on page 452.]
 
-Indeed both lower bounds on page 439 are equalities. The three-label assertion follows by taking two of the three linear coordinates which give a basis on the two chosen directions. They exist since all three generate and we can reduce modulo the parameter. For the five labels use the unit, the three linear coordinates and one homogeneous quadratic $Q$.
+Indeed both lower bounds on page 452 are equalities. The three-label assertion follows by taking two of the three linear coordinates which give a basis on the two chosen directions. They exist since all three generate and we can reduce modulo the parameter. For the five labels use the unit, the three linear coordinates and one homogeneous quadratic $Q$.
 
 Add the column at $k$ to the opposite column in the scaled matrix and expand. Up to sign and a factor two this gives the determinant on the four aligned representatives of the rows
 $ v_1^*,v_2^*,v_3^*, quad Q(v)-Q(v_k) bold(1), $
-where $v_l^*$ denotes the row of the $l$th state coordinate. The three linear rows are independent on reduction in $B$ by page 437. As $Q$ varies, its values on the representatives span all of $B$, since they give $u$ times all degree-at-most-two evaluations in the affine chart of the polar fiber. Subtracting the $k$th value spans the kernel of that evaluation, of rank three. On reduction this kernel cannot equal the span of the three coordinate rows, since $v_k$ has a unit coordinate. Thus a quadratic completes the basis, giving the required equality after restoring the powers of $tau$.
+where $v_l^*$ denotes the row of the $l$th state coordinate. The three linear rows are independent on reduction in $B$ by page 450. As $Q$ varies, its values on the representatives span all of $B$, since they give $u$ times all degree-at-most-two evaluations in the affine chart of the polar fiber. Subtracting the $k$th value spans the kernel of that evaluation, of rank three. On reduction this kernel cannot equal the span of the three coordinate rows, since $v_k$ has a unit coordinate. Thus a quadratic completes the basis, giving the required equality after restoring the powers of $tau$.
 
-The cost of deleting $i$ on the five-set is therefore $2s+b_i$ by page 438, proving the claim. If the only change needed for alignment is to reverse the order of $k,bar(k)$, the actual query and answer are unchanged. No decision about which end is first is needed in this case.
+The cost of deleting $i$ on the five-set is therefore $2s+b_i$ by page 451, proving the claim. If the only change needed for alignment is to reverse the order of $k,bar(k)$, the actual query and answer are unchanged. No decision about which end is first is needed in this case.
 
 #pagebreak()
-#part[XXXII   /   The algebra of the inverse problem][FOUR GIVEN HEIGHTS   /   442]
+#part[XXXIII   /   The algebra of the inverse problem][FOUR GIVEN HEIGHTS   /   455]
 = A finite fiber of marked actions <inverse-ring>
 Start with the heights. Let $P(w)$ be a monic quartic. Seek plane cubics with squarefree binary top for which multiplication by the potential in the critical algebra has characteristic polynomial $P$. We include the constant term. The state variables may undergo an invertible affine change.
 
-#band[*Inverse algebra theorem.* Over the complex numbers take a monic quadratic $Q=w^2+a w+b$. Require $Q^2-P$ to be the cube of a polynomial of degree at most one, allowing zero. The three minor equations on page 444 define a finite free algebra of rank nine over the coefficients of $P$. It is the affine quotient of the cubic inverse problem, including over repeated heights.]
+#band[*Inverse algebra theorem.* Over the complex numbers take a monic quadratic $Q=w^2+a w+b$. Require $Q^2-P$ to be the cube of a polynomial of degree at most one, allowing zero. The three minor equations on page 457 define a finite free algebra of rank nine over the coefficients of $P$. It is the affine quotient of the cubic inverse problem, including over repeated heights.]
 
 For distinct heights the nine solutions are the flex tangents of a smooth plane cubic determined by $P$. They also distinguish the nine possible marked integral actions after a simultaneous collision. More generally take a complex analytic disk of heights tending to zero, pairwise distinct off the center. After a common ramification these same nine branches classify the marked actions of cubic families with homogeneous central term. Their own evaluation action has colength twice the order of the quartic discriminant.
 
@@ -8122,11 +8356,11 @@ The Lyashko–Looijenga map for the simple singularity $D_4$ has degree 162. See
 The classical Hessian construction identifies the algebra. The integral action enters twice. It distinguishes realizations with the same critical heights, and it measures the collision among the realizations themselves. The real comparison with a prescribed ternary cubic starts on page~344 of the statistics chapter.
 
 #pagebreak()
-#tag[AFFINE RIGIDITY   /   443]
+#tag[AFFINE RIGIDITY   /   456]
 = An analytic change can be taken affine
 Let two analytic families be polynomials of degree $d>=3$ in the states. Suppose that at the central parameter each is homogeneous with smooth projective zero set. If they are analytically right equivalent they are equivalent by a parameter-dependent affine change of states. Use the same additive parameter function on both comparisons.
 
-#band[Consequently with simple generic critical points, the marked integral action with descent on page 317 distinguishes exactly the affine classes over the disk, with constants centered. If the absolute heights agree, the added function is zero by the trace.]
+#band[Consequently with simple generic critical points, the marked integral action with descent on page 330 distinguishes exactly the affine classes over the disk, with constants centered. If the absolute heights agree, the added function is zero by the trace.]
 
 Absorb the given additive term first. The derivative of the state change identifies the two central forms. Apply it to make them the same $f$ and the derivative the identity. For both families replace $x$ by $s x$, parameters $t$ by $s^(d+1)t$, and divide the function by $s^d$. Divide the similarly substituted state change by $s$. Everything is analytic at $s=0$. The functions reduce to $f$ and the change to the identity there.
 
@@ -8136,7 +8370,7 @@ Work formally. Suppose $P=R compose phi$ in the scaled variables with $phi=x+s^j
 Absorb the remaining affine change at order $j$ into $R$ and continue. This gives a formal affine comparison. The derivative of the affine coefficient equations is injective at the identity, since the Koszul generators have degree $d-1$. Choose a square invertible subsystem. Its analytic solution equals the formal one by uniqueness and satisfies the remaining equations by convergence. Fixing any sufficiently small nonzero $s$ and undoing the scaling proves the claim. The proof works over both real and complex bases.
 
 #pagebreak()
-#tag[THREE MINORS   /   444]
+#tag[THREE MINORS   /   457]
 = A free basis over the space of heights
 Write $P=w^4+p_1 w^3+p_2 w^2+p_3 w+p_4$, $Q=w^2+a w+b$. Define $A,B,C,D$ by
 $ Q^2-P=A w^3+3B w^2+3C w+D. $
@@ -8156,7 +8390,7 @@ $ frac((1+z^2+z^3)(1-z^3),1-z)=(1+z^2+z^3)(1+z+z^2). $
 These are exactly the nine weights counted with multiplicity. The spanning map from the free module is therefore an isomorphism. This argument gives the scheme structure even when the whole fiber is supported at one point.
 
 #pagebreak()
-#tag[THE AFFINE QUOTIENT   /   445]
+#tag[THE AFFINE QUOTIENT   /   458]
 = Eliminating a binary cubic and its symmetries
 Over the complex numbers normalize the squarefree top and translate away the two pure squares. This gives
 $ g=(x^3+y^3) slash 3+u x y+v x+r y+k. $
@@ -8168,50 +8402,50 @@ $ S=24 u d+16n+u^4. $
 
 #band[The characteristic polynomial of multiplication by $g$ in its critical algebra is
 $ P=Q^2-S^3 slash 72^2. $
-The coefficients of $P,Q$ generate the full invariant ring of the normalized family, with exactly the relations on page 444.]
+The coefficients of $P,Q$ generate the full invariant ring of the normalized family, with exactly the relations on page 457.]
 
 For the determinant use the basis $1,x,y,x y$. Reduce by $x^2=-u y-v$, $y^2=-u x-r$. In this basis $3(g-k)=u x y+2 v x+2 r y$. Taking the determinant of $w-g$ gives the formula. These degree reductions hold even at a multiple critical point.
 
-After the two cube-root actions the monomials $u^i v^j r^h$ require $j,h$ congruent to $-i$ modulo three. Taking the interchange invariants leaves $k$, $v^3+r^3$ and the four degree-three monomials in $u,n$. Indeed the symmetric product $v^3 r^3=n^3$ is already included. Equivalently use $u$ and $m=16n+u^4-24u k$ in place of $u,n$. The change is triangular and both new variables transform by the same character. Their four monomials are recovered from $Q^2-P$ by the formula for $S$. The coefficient $a$ of $Q$ recovers $k$ and then $b$ recovers $v^3+r^3$. This identifies the two polynomial variables and the cone on page 444. It proves the quotient assertion.
+After the two cube-root actions the monomials $u^i v^j r^h$ require $j,h$ congruent to $-i$ modulo three. Taking the interchange invariants leaves $k$, $v^3+r^3$ and the four degree-three monomials in $u,n$. Indeed the symmetric product $v^3 r^3=n^3$ is already included. Equivalently use $u$ and $m=16n+u^4-24u k$ in place of $u,n$. The change is triangular and both new variables transform by the same character. Their four monomials are recovered from $Q^2-P$ by the formula for $S$. The coefficient $a$ of $Q$ recovers $k$ and then $b$ recovers $v^3+r^3$. This identifies the two polynomial variables and the cone on page 457. It proves the quotient assertion.
 
 #pagebreak()
-#tag[THE NINE CHOICES   /   446]
+#tag[THE NINE CHOICES   /   459]
 = Classifying marked actions over a disk
-For $P$ with distinct roots all critical points on page 445 are simple, since a multiple point repeats a root. The differential of the ordered heights in the parameters $k,v,r,u$ is evaluation of $1,x,y,x y$. This is an isomorphism by the basis calculation. Passage to unordered heights also has invertible differential, by the ordinary Vandermonde determinant.
+For $P$ with distinct roots all critical points on page 458 are simple, since a multiple point repeats a root. The differential of the ordered heights in the parameters $k,v,r,u$ is evaluation of $1,x,y,x y$. This is an isomorphism by the basis calculation. Passage to unordered heights also has invertible differential, by the ordinary Vandermonde determinant.
 
 #band[There are nine reduced points of $R$ and exactly eighteen normalized polynomials above each. There are nine different marked actions on a common splitting disk for any arc of distinct generic heights tending to zero.]
 
-Indeed the stabilizer of a normalized polynomial must fix every critical point since the heights are distinct. Any three of the points are affinely independent by the conic argument on page 437. Thus the stabilizer is trivial. A free orbit of a finite group has disjoint isomorphic neighborhoods in the analytic quotient. This proves reducedness and the count by page 444. The quotient is finite since each parameter satisfies the monic polynomial obtained from its orbit.
+Indeed the stabilizer of a normalized polynomial must fix every critical point since the heights are distinct. Any three of the points are affinely independent by the conic argument on page 450. Thus the stabilizer is trivial. A free orbit of a finite group has disjoint isomorphic neighborhoods in the analytic quotient. This proves reducedness and the count by page 457. The quotient is finite since each parameter satisfies the monic polynomial obtained from its orbit.
 
 == Extension to the central parameter
-Take analytic $P$ with $P_0=w^4$. After finite ramification all nine choices and all the lifts on page 445 are analytic by finiteness and convergent Puiseux expansion. Above the central point $a=b=0$, the only normalized parameters are zero by the invariant description. Every lift thus gives a cubic family with central homogeneous form. Conversely any such polynomial family can be normalized analytically. The three simple projective roots of its top vary analytically, as do the scalar normalization and the translation removing the squares.
+Take analytic $P$ with $P_0=w^4$. After finite ramification all nine choices and all the lifts on page 458 are analytic by finiteness and convergent Puiseux expansion. Above the central point $a=b=0$, the only normalized parameters are zero by the invariant description. Every lift thus gives a cubic family with central homogeneous form. Conversely any such polynomial family can be normalized analytically. The three simple projective roots of its top vary analytically, as do the scalar normalization and the translation removing the squares.
 
-Two lifts of the same branch agree by a *constant* symmetry on the disk. One of the eighteen choices works identically by analyticity. If the marked actions agree with the absolute heights, pages 317 and 443 force affine equivalence and hence equality of $Q$. This proves the assertion. We always use a common base splitting the critical sheets as well. Over the original base there may be descent conditions on the lifts.
+Two lifts of the same branch agree by a *constant* symmetry on the disk. One of the eighteen choices works identically by analyticity. If the marked actions agree with the absolute heights, pages 330 and 456 force affine equivalence and hence equality of $Q$. This proves the assertion. We always use a common base splitting the critical sheets as well. Over the original base there may be descent conditions on the lifts.
 
-Multiplication on the nine solutions now gives a second action of the form on page 132, associated with the inverse problem itself.
+Multiplication on the nine solutions now gives a second action of the form on page 145, associated with the inverse problem itself.
 
 #pagebreak()
-#tag[THE DISCRIMINANT OF THE INVERSE   /   447]
+#tag[THE DISCRIMINANT OF THE INVERSE   /   460]
 = Measuring all nine branches at once
-Use the trace over the coefficient ring of the monic quartic. Write $e_i$ for the ordered basis on page 444 and $Delta(P)=product_(i<j)(h_i-h_j)^2$ with $h_i$ the four heights.
+Use the trace over the coefficient ring of the monic quartic. Write $e_i$ for the ordered basis on page 457 and $Delta(P)=product_(i<j)(h_i-h_j)^2$ with $h_i$ the four heights.
 
 #band[*Trace determinant.*
 $ det("Tr"_R (e_i e_j))=-2^4 3^21 Delta(P)^4. $
 On a common splitting disk with distinct generic heights the inverse order $R$ has colength
 $ delta(R)=2 nu(Delta(P))=4 sum_(i<j) nu(h_i-h_j). $]
 
-By page 446 the determinant can vanish only on the discriminant of $P$. This hypersurface is irreducible, as the closure of the image of a quartic with one prescribed double root and two simple ones, all three varying. The discriminant cuts it out with multiplicity one. For instance a quadratic factor $w^2-t$ splitting at zero gives a simple discriminant zero when the two other roots are fixed and distinct away from zero. The matrix determinant is homogeneous of weight twice the sum of the basis weights, or 48. The discriminant has weight 12. This gives the exponent.
+By page 459 the determinant can vanish only on the discriminant of $P$. This hypersurface is irreducible, as the closure of the image of a quartic with one prescribed double root and two simple ones, all three varying. The discriminant cuts it out with multiplicity one. For instance a quadratic factor $w^2-t$ splitting at zero gives a simple discriminant zero when the two other roots are fixed and distinct away from zero. The matrix determinant is homogeneous of weight twice the sum of the basis weights, or 48. The discriminant has weight 12. This gives the exponent.
 
 == Checking the constant
 For $P=w^4-1$ the four reductions in the given basis are
 $ a^4=8a^2 b-4b^2, quad a^3 b=7a b^2+9a, $
 $ a^2 b^2=21 a^2-12 b, quad b^3=3a^2-3b. $
-These follow from the minors as on page 444. Form the two multiplication matrices by reducing $a e_i,b e_i$ and substitute in the nine monomials. Taking the traces of their pairwise products gives determinant $-2^36 3^21$. Since $Delta=-256$ this is the stated constant.
+These follow from the minors as on page 457. Form the two multiplication matrices by reducing $a e_i,b e_i$ and substitute in the nine monomials. Taking the traces of their pairwise products gives determinant $-2^36 3^21$. Since $Delta=-256$ this is the stated constant.
 
-Over a splitting disk the trace matrix is the evaluation matrix times its transpose. This proves the colength and hence gives the first variation on page 137 in its colength normalization. For example if the four heights are $t^s$ times constants with distinct residues, the nine Smith orders are exactly the nine weights times $s$, by scaling $a,b$ by $t^s,t^(2s)$ in the basis. The sum is $24s$.
+Over a splitting disk the trace matrix is the evaluation matrix times its transpose. This proves the colength and hence gives the first variation on page 150 in its colength normalization. For example if the four heights are $t^s$ times constants with distinct residues, the nine Smith orders are exactly the nine weights times $s$, by scaling $a,b$ by $t^s,t^(2s)$ in the basis. The sum is $24s$.
 
 #pagebreak()
-#tag[THE FLEX TANGENTS   /   448]
+#tag[THE FLEX TANGENTS   /   461]
 = A plane curve constructed from the heights
 For $P$ with distinct roots take the projective closure of the plane curve
 $ z^2-2 w^2 z-p_1 w^3-p_2 w^2-p_3 w-p_4=0. $
@@ -8223,10 +8457,10 @@ This gives exactly the nine flex tangents. In particular for four distinct real 
 
 The tangent at $U$ is the line at infinity, meeting the cubic with multiplicity two there and once at $V$. Thus no flex tangent passes through $U$. Every other line has the displayed form. Its intersection polynomial is the degree-three homogenization of $Q^2-P$. Hence it meets at a single triple point exactly under the minor equations. The pure constant case gives the flex at $V$ when it occurs. The identically zero polynomial is impossible here. This proves the assertion, including the tangent at infinity case. For the real count see also #link("https://content.ems.press/assets/public/full-texts/serials/lem/63/1/15340/online/10.4171-lem-63-1-2-2.pdf#page=34")[Bonifant and Milnor, Corollary 6.5].
 
-A real choice with four distinct real heights does give a real affine cubic class. To see this, choose a complex representative on page 445 and take three critical points to $(0,0),(1,0),(0,1)$ in the prescribed order. Complex conjugation preserves the quotient point and fixes the labels. The normalized polynomial and its conjugate must coincide since an affine map fixing the three points is the identity. This also gives uniqueness over the reals. The central real form after collision will matter in the application.
+A real choice with four distinct real heights does give a real affine cubic class. To see this, choose a complex representative on page 458 and take three critical points to $(0,0),(1,0),(0,1)$ in the prescribed order. Complex conjugation preserves the quotient point and fixes the labels. The normalized polynomial and its conjugate must coincide since an affine map fixing the three points is the identity. This also gives uniqueness over the reals. The central real form after collision will matter in the application.
 
 #pagebreak()
-#tag[HESSIAN COEFFICIENTS   /   449]
+#tag[HESSIAN COEFFICIENTS   /   462]
 = A formula independent of the binary chart
 Let $H(F)$ be the Hessian determinant of a ternary cubic $F$. Use the following normalization of its classical invariants $S,T$, of weights four and six. See #link("https://www.dpmms.cam.ac.uk/~taf1000/papers/g1hessians.pdf#page=4")[Fisher, The Hessian of a genus one curve] for the general covariant setting. Here the formulas can be checked directly.
 $ H(F+q H(F))=H(F)+12 q S F $
@@ -8239,7 +8473,7 @@ $ Q(w)=T(F_w) slash (72 D_0), quad
 Here $S(F_w)$ has degree at most one. At each critical point of height $h_i$ with binary Hessian determinant $J_i$,
 $ S(F_(h_i))=J_i^2, quad T(F_(h_i))=-J_i^3. $]
 
-On page 445 the binary top has $D_0=-1$. Direct differentiation gives exactly the displayed expansion with $S$ as on that page and $T=-72 Q$. For the last two identities at a critical point $(x,y)$ substitute
+On page 458 the binary top has $D_0=-1$. Direct differentiation gives exactly the displayed expansion with $S$ as on that page and $T=-72 Q$. For the last two identities at a critical point $(x,y)$ substitute
 $ v=-x^2-u y, quad r=-y^2-u x, quad
  w-k=-2(x^3+y^3) slash 3-u x y. $
 This gives $S=(4x y-u^2)^2$ and $T=-(4x y-u^2)^3$.
@@ -8247,7 +8481,7 @@ This gives $S=(4x y-u^2)^2$ and $T=-(4x y-u^2)^3$.
 An affine change of the binary variables has the same determinant in homogeneous coordinates. The binary discriminant has weight six. This proves the formulas in any chart. The expansion itself extends to arbitrary nonzero cubics by density, using any nonzero coefficient of $F$ to recover the two invariants locally.
 
 #pagebreak()
-#tag[THE RELATION AT FOUR POINTS   /   450]
+#tag[THE RELATION AT FOUR POINTS   /   463]
 = Reading the flex from the original action
 Take four distinct constant heights $h_i$ and a cubic realization $g$ with critical positions $p_i$. Form the collision with positions $t p_i$, using the polynomial $t^3 g(x slash t,y slash t)$ and heights $t^3 h_i$. Write $L$ for the resulting order. Its first rows modulo $t^2$ after removing constants give
 $ ((L ∩ t O^4) slash t) mod t= "span"(bold(1),x(p),y(p)). $
@@ -8257,16 +8491,16 @@ Indeed every term of degree at least two vanishes at this precision. There is a 
 $ rho_i prop W(h_i) slash Q(h_i), $
 where $W$ is any nonzero constant multiple of the linear or constant polynomial whose cube is proportional to $Q^2-P$.]
 
-For the proof, $rho_i$ is proportional to $1 slash J_i$. In the coordinates of page 445 the residue functional which extracts the coefficient of $x y$ kills all affine rows. Its values on the four idempotents are $1 slash J_i$. Explicitly at a point $(l,m)$ use the polynomial
+For the proof, $rho_i$ is proportional to $1 slash J_i$. In the coordinates of page 458 the residue functional which extracts the coefficient of $x y$ kills all affine rows. Its values on the four idempotents are $1 slash J_i$. Explicitly at a point $(l,m)$ use the polynomial
 $ ((x+l)(y+m)-u^2) slash (4l m-u^2). $
-It evaluates to one there and zero at every other solution, by subtracting the two gradient equations and taking the determinant. Page 449 now proves both formulas. The quadratic has nonzero leading coefficient. All the denominators on the four labels are nonzero.
+It evaluates to one there and zero at every other solution, by subtracting the two gradient equations and taking the determinant. Page 462 now proves both formulas. The quadratic has nonzero leading coefficient. All the denominators on the four labels are nonzero.
 
 The relation determines the labelled affine configuration. There is no further integral datum in this collision, since affine changes of the original positions extend by multiplying their translation by $t$. In contrast every projected colength is independent of which flex we chose. The full basis has degrees $0,1,1,2$ and the affine rows span on any triple. Thus the scalar table forgets the entire nine-way choice.
 
 #pagebreak()
-#tag[REPEATED HEIGHTS   /   451]
+#tag[REPEATED HEIGHTS   /   464]
 = The local lengths on the discriminant
-The flex description of page 448 used a smooth curve. The minor equations still give the full inverse scheme for arbitrary repetitions. The following list is over the complex numbers. Multiplicities in the first column concern the critical *values*. In particular two equal values need not come from a multiple critical point.
+The flex description of page 461 used a smooth curve. The minor equations still give the full inverse scheme for arbitrary repetitions. The following list is over the complex numbers. Multiplicities in the first column concern the critical *values*. In particular two equal values need not come from a multiple critical point.
 
 #table(columns:(25%,34%,41%),stroke:none,inset:4pt,
  fill:(x,y)=>if calc.even(y){rgb("#eaf5f2")},
@@ -8275,7 +8509,7 @@ The flex description of page 448 used a smooth curve. The minor equations still 
  [$2+1+1$], [$3,3,1,1,1$], [Both triples curvilinear],
  [$2+2$], [$3,3,3$], [One triple has square-zero maximal ideal],
  [$3+1$], [$8,1$], [The length eight has embedding dimension two],
- [$4$], [$9$], [Page 444])
+ [$4$], [$9$], [Page 457])
 
 Translate a repeated height to zero, so $P=w^2 (w-r)(w-s)$. The variable change on $Q$ is an invertible affine one. Now
 $ A=2a+r+s, quad 3B=a^2+2b-r s, quad 3C=2a b, quad D=b^2. $
@@ -8289,15 +8523,15 @@ Indeed solve for $B=C^2 slash D$ and $A=C^3 slash D^2$. This gives the two equat
 It remains to describe the local algebras at $b=0$. Two different kinds of length-three collision will occur, with different consequences for the evaluation action.
 
 #pagebreak()
-#tag[THE SPECIAL LOCAL ALGEBRAS   /   452]
+#tag[THE SPECIAL LOCAL ALGEBRAS   /   465]
 = Two ways a triple can occur
 When $b=0$, the minor equations force $a^2=r s$. First suppose $r s!=0$. At either root for which $A!=0$ the variables $B,b$ are local parameters. One can solve the minors by
 $ 2 a b slash 3=B^2 slash A, quad b^2=B^3 slash A^2. $
 The first equation eliminates $b$ as $B^2$ times a unit. The second then gives $B^3=0$. This proves the curvilinear triple assertions, including the root $a=r$ when $s=r$.
 
-If $A=0$ here then $r=s$ and $a=-r$. We have $Q^2=P$, the vertex of the cone on page 444. All three equations have zero differential, and the remaining length is three by the free basis and page 451. The local algebra therefore has a square-zero maximal ideal of dimension two.
+If $A=0$ here then $r=s$ and $a=-r$. We have $Q^2=P$, the vertex of the cone on page 457. All three equations have zero differential, and the remaining length is three by the free basis and page 464. The local algebra therefore has a square-zero maximal ideal of dimension two.
 
-For $r=0$ and $s!=0$ the only root at $b=0$ has $a=0$. The two equations above with $A$ a unit have no linear part. The local length is eight by subtraction. For $r=s=0$ the basis calculation on page 444 applies. This proves the table. #h(1fr) □
+For $r=0$ and $s!=0$ the only root at $b=0$ has $a=0$. The two equations above with $A$ a unit have no linear part. The local length is eight by subtraction. For $r=s=0$ the basis calculation on page 457 applies. This proves the table. #h(1fr) □
 
 == Distinguishing the triples
 Take a splitting disk approaching a quartic with two double roots. The inverse order is a product of three orders on triples by the distinct centers just computed. Their numbers of generators as algebras over the disk are one, one and two respectively. Indeed these numbers on the special fiber follow from the embedding dimensions. Lift generators and apply Nakayama to the finite module quotient by the subalgebra that they generate.
@@ -8307,26 +8541,26 @@ In particular a single coordinate cannot describe the entire integral inverse ne
 The file `check_inverse_algebra.py` verifies the universal identities and computes the trace and local lengths in examples of every row of the table.
 
 #pagebreak()
-#tag[FROM A QUARTIC TO CUBICS   /   453]
+#tag[FROM A QUARTIC TO CUBICS   /   466]
 = Exact coordinates for the inverse
-The routine `InverseAlgebra` in `inverse_algebra.py` takes a rational monic quartic. It uses multiplication by $a,b$ in the basis on page 444. Let $r$ be the rank of the trace pairing. This is the number of geometric points. Indeed the trace of multiplication in a local factor over the algebraic closure is its length times the residue, by the filtration by powers of the maximal ideal.
+The routine `InverseAlgebra` in `inverse_algebra.py` takes a rational monic quartic. It uses multiplication by $a,b$ in the basis on page 457. Let $r$ be the rank of the trace pairing. This is the number of geometric points. Indeed the trace of multiplication in a local factor over the algebraic closure is its length times the residue, by the filtration by powers of the maximal ideal.
 
 #band[Take the first integer $j>=0$ such that multiplication by $z=a+j b$ has characteristic polynomial with squarefree part of degree $r$. Then $j<=binom(r,2)$. The exponents in the characteristic polynomial give all local lengths.]
 
 Each pair excludes at most one integer. In powers of $z$ through $r-1$ the trace pairing is now invertible by the Vandermonde determinant with the lengths as weights. Pair $a,b$ with these powers and solve. The results express both coordinates as rational polynomials in $z$ on the reduced support. The original two matrices retain the local algebras.
 
 == Recovering the affine representative
-For four ordered real heights use the simple critical points. Under the condition $Q(h_i)!=0$ for every $i$, every critical point is simple by page 449, even at repeated values. The formula for $rho$ on page 450 still applies. In fact the idempotent calculation only requires distinct positions. In the coordinates on page 316 the last position is $x=-rho_2 slash rho_4,y=-rho_3 slash rho_4$. The two pure coefficients are $6(h_1-h_2)$ and $6(h_1-h_3)$. Recover the mixed coefficient $c$ from the fourth value by division by $x y(x+y-1)!=0$.
+For four ordered real heights use the simple critical points. Under the condition $Q(h_i)!=0$ for every $i$, every critical point is simple by page 462, even at repeated values. The formula for $rho$ on page 463 still applies. In fact the idempotent calculation only requires distinct positions. In the coordinates on page 329 the last position is $x=-rho_2 slash rho_4,y=-rho_3 slash rho_4$. The two pure coefficients are $6(h_1-h_2)$ and $6(h_1-h_3)$. Recover the mixed coefficient $c$ from the fourth value by division by $x y(x+y-1)!=0$.
 
 Even on a real fiber the quotient need not in general specify a real representative. Here the relation constructs one directly from real data. The coefficient $c$ alone separates these normalized cubics since it fixes the polynomial. The routine `solve_real` rewrites the residue field in powers of $c$ and isolates the real roots. With ordered values the assignments at ties are immaterial to the affine class. See pages~341–343 of the statistics chapter for an example.
 
 #pagebreak()
-#part[XXXIII   /   The inverse order for simple singularities][ALL SIMPLE TYPES   /   454]
+#part[XXXIV   /   The inverse order for simple singularities][ALL SIMPLE TYPES   /   467]
 = Two evaluation actions over the same heights <ade-fiber>
 Let $f$ be a complex simple singularity $A_n,D_n$ or $E_n$, with $n>=2$ the Milnor number. Remove the nondegenerate quadratic summands and keep their rank. Prescribe $n$ analytic critical values $h_i$ tending to zero, distinct off the center. Work after a common splitting of the disk. The critical action has $n$ sheets. The polynomial of heights is
 $ P(w)=product_i (w-h_i), quad Delta=product_(i<j)(h_i-h_j)^2. $
 
-#band[*Inverse order theorem.* There is a finite free algebra over the coefficients of $P$ whose sheets classify the marked integral actions of analytic unfoldings with these heights. For its pullback $R$ to the disk the number of sheets is $N$ and $2 delta(R)=r nu(Delta)$. The values of $N,r$ are on page 459. At complete collision its special algebra is Gorenstein exactly for $A_2,A_3$.]
+#band[*Inverse order theorem.* There is a finite free algebra over the coefficients of $P$ whose sheets classify the marked integral actions of analytic unfoldings with these heights. For its pullback $R$ to the disk the number of sheets is $N$ and $2 delta(R)=r nu(Delta)$. The values of $N,r$ are on page 472. At complete collision its special algebra is Gorenstein exactly for $A_2,A_3$.]
 
 Write $L_j$ for the original critical order belonging to class $j$. At a height label $i$ let $c_i (L_j)$ be the cost of deleting $i$ in $L_j$. The coefficient $C$ below is the top degree of the central critical algebra in units of the degree of the function.
 
@@ -8334,10 +8568,10 @@ Write $L_j$ for the original critical order belonging to class $j$. At a height 
 $ frac(1,N) sum_(j=1)^N c_i (L_j)=frac(C,n-1) sum_(l!=i) nu(h_i-h_l). $
 In particular the average of the $delta(L_j)$ is $C nu(Delta) slash (2(n-1))$. There is no assumption on the rates of separation.]
 
-The proof starts from the classical Lyashko–Looijenga map and uses traces of multiplication in the reverse direction. Over the reals its quotient also counts the possible real actions when the central form is unknown. At suitable rational heights all separate stationary scalar readings agree across these real classes, even though the marked integral actions distinguish them. See pages 464–466 for the arithmetic assertion and pages 467–468 for the real count.
+The proof starts from the classical Lyashko–Looijenga map and uses traces of multiplication in the reverse direction. Over the reals its quotient also counts the possible real actions when the central form is unknown. At suitable rational heights all separate stationary scalar readings agree across these real classes, even though the marked integral actions distinguish them. See pages 477–479 for the arithmetic assertion and pages 480–481 for the real count.
 
 #pagebreak()
-#tag[THE NORMALIZED PARAMETERS   /   455]
+#tag[THE NORMALIZED PARAMETERS   /   468]
 = Keeping the constant in the value map
 Give $f$ weighted degree $D$. Write $m_i$ for the monomials indicated below and $w_i$ for their weights. Consider
 $ F=f+sum_i s_i m_i, quad "weight"(s_i)=D-w_i. $
@@ -8352,14 +8586,14 @@ Every table of monomials includes one. An interval of powers includes its endpoi
  [$E_7$],[$x^3 slash 3+x y^3$],[$3,2$],[$1,dots,y^4,x,x y$],
  [$E_8$],[$x^3 slash 3+y^5 slash 5$],[$5,3$],[$1,dots,y^3,x,dots,x y^3$])
 
-The second $D$ row uses $n>=5$. In the last row the second list runs through $x y^j$ for $0<=j<=3$. The monomials form a basis of the gradient quotient by reduction with the central derivatives. For $E_7$ use $x^2=-y^3$, $x y^2=0$, $y^5=0$. The same bases work over the entire parameter space by highest weighted degree reduction. Independence follows by lifting the Koszul relations on the highest parts, as in the local calculation of page 303. In particular the map to $P$, the characteristic polynomial of multiplication by $F$, is polynomial. The coefficient of $w^(n-j)$ has weight $j D$.
+The second $D$ row uses $n>=5$. In the last row the second list runs through $x y^j$ for $0<=j<=3$. The monomials form a basis of the gradient quotient by reduction with the central derivatives. For $E_7$ use $x^2=-y^3$, $x y^2=0$, $y^5=0$. The same bases work over the entire parameter space by highest weighted degree reduction. Independence follows by lifting the Koszul relations on the highest parts, as in the local calculation of page 316. In particular the map to $P$, the characteristic polynomial of multiplication by $F$, is polynomial. The coefficient of $w^(n-j)$ has weight $j D$.
 
-#band[This is a miniversal family by page 320. All parameter weights are positive, and $C=max_i w_i slash D$ in the statement on page 454.]
+#band[This is a miniversal family by page 333. All parameter weights are positive, and $C=max_i w_i slash D$ in the statement on page 467.]
 
-The value map is finite with only the origin above $w^n$ by the classical simple singularity theorem cited on page 442. Alternatively in one state count zeros of $F$ at the roots of its derivative, and for $D_4$ use page 446. Direct zero-fiber proofs for the two remaining rows of types $D,E$ are on pages~194 and~221 of the statistics chapter. The grading then gives finiteness by reduction from the finite central quotient.
+The value map is finite with only the origin above $w^n$ by the classical simple singularity theorem cited on page 455. Alternatively in one state count zeros of $F$ at the roots of its derivative, and for $D_4$ use page 459. Direct zero-fiber proofs for the two remaining rows of types $D,E$ are on pages~194 and~221 of the statistics chapter. The grading then gives finiteness by reduction from the finite central quotient.
 
 #pagebreak()
-#tag[RIGIDITY ON THE SLICE   /   456]
+#tag[RIGIDITY ON THE SLICE   /   469]
 = Which parameters define the same action?
 The following groups $G$ act on the normalized polynomials by linear substitution. Each preserves $f$. List the multipliers on $x,y$ respectively and allow the stated permutation.
 
@@ -8371,23 +8605,23 @@ The following groups $G$ act on the normalized polynomials by linear substitutio
  [$D_n$, $n>=5$],[$zeta^(-2),zeta$],[$2n-2$],
  [$E_6,E_7,E_8$],[$zeta^("wt"(x)),zeta^("wt"(y))$],[$D$])
 
-Use a primitive root $zeta$ of the indicated order and all powers in cyclic rows. The group of the cubic in two variables was checked on page 445.
+Use a primitive root $zeta$ of the indicated order and all powers in cyclic rows. The group of the cubic in two variables was checked on page 458.
 
 #band[Two normalized arcs define the same marked action exactly when their parameters agree up to a single element of $G$. At a polynomial with distinct critical values the group acts freely.]
 
-To prove the first assertion use page 317 retaining the actual critical values. At the center a state change has no terms below the weights of its coordinates. For $D_n$, $n>=5$, the ordinary cubic forces diagonal linear part. A term in $y$ of lower weight would start with a pure power of $x$, giving too low a weight in $x y^2$. A power of equal weight is excluded by the cross term in the square. For $E$ the ordinary cubic forces the first linear coordinate to be a multiple of $x$ and $2 "wt"(y)>"wt"(x)$. Comparison in weight $D$ gives exactly the table in every case.
+To prove the first assertion use page 330 retaining the actual critical values. At the center a state change has no terms below the weights of its coordinates. For $D_n$, $n>=5$, the ordinary cubic forces diagonal linear part. A term in $y$ of lower weight would start with a pure power of $x$, giving too low a weight in $x y^2$. A power of equal weight is excluded by the cross term in the square. For $E$ the ordinary cubic forces the first linear coordinate to be a multiple of $x$ and $2 "wt"(y)>"wt"(x)$. Comparison in weight $D$ gives exactly the table in every case.
 
-Remove this initial symmetry. Repeat page 443 scaling each state by its own weight, the disk parameter by $s^(D+1)$ and the function by $s^D$. The change is the identity modulo $s$. At each step the discrepancy is in the span of the basis monomials and also in the gradient ideal of $f$, so is zero. Lift the entire syzygy as there. This proves equality to every order. For freeness a stabilizer would fix every critical point, hence every state coordinate in the reduced critical algebra. These coordinates are independent basis entries. This proves the claim.
+Remove this initial symmetry. Repeat page 456 scaling each state by its own weight, the disk parameter by $s^(D+1)$ and the function by $s^D$. The change is the identity modulo $s$. At each step the discrepancy is in the span of the basis monomials and also in the gradient ideal of $f$, so is zero. Lift the entire syzygy as there. This proves equality to every order. For freeness a stabilizer would fix every critical point, hence every state coordinate in the reduced critical algebra. These coordinates are independent basis entries. This proves the claim.
 
 #pagebreak()
-#tag[THE RESIDUAL CYCLIC GROUP   /   457]
+#tag[THE RESIDUAL CYCLIC GROUP   /   470]
 = A polynomial ring before the last quotient
-Take the parameter space of page 455 and first divide out the subgroup generated by elements fixing a hyperplane. The result is a polynomial space with coordinates $u_i$. Write $b_i$ for their weights and $a_i$ for the exponents of the residual action $u_i mapsto zeta^(a_i) u_i$, now of order $m$. The following rules specify $(m;(b_i,a_i)_i)$.
+Take the parameter space of page 468 and first divide out the subgroup generated by elements fixing a hyperplane. The result is a polynomial space with coordinates $u_i$. Write $b_i$ for their weights and $a_i$ for the exponents of the residual action $u_i mapsto zeta^(a_i) u_i$, now of order $m$. The following rules specify $(m;(b_i,a_i)_i)$.
 
 + *Type $A_2$.* Cube the coefficient of $x$. The pairs are $(3,0),(6,0)$ and $m=1$.
 + *Type $A_3$.* Square the coefficient of $x$. The pairs are $(4,0),(6,1),(2,1)$ and $m=2$.
 + *Type $A_n$, $n>=4$.* Use $m=n+1$ and $(D-j,j)$ for $0<=j<=n-1$.
-+ *Type $D_4$.* In the notation of page 445 use $k,u,v r,v^3+r^3$. The pairs are $(3,0),(1,1),(4,1),(6,0)$ and $m=3$.
++ *Type $D_4$.* In the notation of page 458 use $k,u,v r,v^3+r^3$. The pairs are $(3,0),(1,1),(4,1),(6,0)$ and $m=3$.
 + *Type $D_n$, $n>=5$.* Square the coefficient of $y$. Take $m=n-1$, with $(D-2j,-j)$ for $0<=j<=n-2$, together with $(2n,1)$.
 + *Type $E$.* Use $m=D$ and $(D-w_i,w_i)$ for each monomial.
 
@@ -8398,9 +8632,9 @@ Indeed in the original cyclic cases any such element has to act nontrivially on 
 For the displayed residual groups deleting any one exponent still leaves a set generating $ZZ slash m$. Equivalently no element moves only one coordinate. In types $A,D$ with consecutive indices this follows already from the two ends or the first three indices together with the extra character in type $D$. The shorter lists can be checked directly. We use this fact twice, for the trace and for the number of generators of its dual.
 
 #pagebreak()
-#tag[THE INVERSE AS A GRADED ALGEBRA   /   458]
+#tag[THE INVERSE AS A GRADED ALGEBRA   /   471]
 = A finite free model in every simple type
-Let $B$ be the polynomial ring of coefficients $p_1,dots,p_n$ of $P$ and $T=CC[u_1,dots,u_n]$ the polynomial ring on page 457. The inverse algebra is $R=T^(mu_m)$ over $B$. Use the same letter after specialization. Quotienting the finite value map gives a finite map, étale at distinct heights. Indeed as on page 446 the derivative of the ordered height map is evaluation of a basis, and the symmetry action is free there.
+Let $B$ be the polynomial ring of coefficients $p_1,dots,p_n$ of $P$ and $T=CC[u_1,dots,u_n]$ the polynomial ring on page 470. The inverse algebra is $R=T^(mu_m)$ over $B$. Use the same letter after specialization. Quotienting the finite value map gives a finite map, étale at distinct heights. Indeed as on page 459 the derivative of the ordered height map is evaluation of a basis, and the symmetry action is free there.
 
 #band[The weights of a homogeneous free basis of $R$ over $B$ have generating polynomial
 $ Phi(z)=frac(product_(j=1)^n (1-z^(j D)),m)
@@ -8411,20 +8645,20 @@ The coefficient functions $p_j$ are a homogeneous system of parameters in $T$ by
 Lift a homogeneous eigenbasis of $T_0$ by homogeneous eigenvectors. Graded induction gives spanning over $B$ and the Hilbert series gives independence. Keeping the invariant vectors gives a basis of $R$. Averaging the character gives the formula.
 
 == The action on the classes
-For a prescribed height disk take all lifts to the original parameter space on page 455. They exist after a common power substitution since the map is finite and the generic values are distinct. Their coefficients tend to zero by the central fiber assertion. Two lifts of the same inverse branch differ by a single fixed symmetry, since there are finitely many choices. Conversely every marked action of the type in question comes from such a lift by versality. Page 456 now proves the classification on page 454. In this argument $P$ includes the free additive parameter at all times.
+For a prescribed height disk take all lifts to the original parameter space on page 468. They exist after a common power substitution since the map is finite and the generic values are distinct. Their coefficients tend to zero by the central fiber assertion. Two lifts of the same inverse branch differ by a single fixed symmetry, since there are finitely many choices. Conversely every marked action of the type in question comes from such a lift by versality. Page 469 now proves the classification on page 467. In this argument $P$ includes the free additive parameter at all times.
 
 #pagebreak()
-#tag[THE TRACE OF THE INVERSE   /   459]
+#tag[THE TRACE OF THE INVERSE   /   472]
 = Rank and discriminant exponent
 Set
 $ L=sum_(j=1)^n j D - sum_(i=1)^n b_i. $
-Each nonidentity summand in $Phi$ on page 458 vanishes to order at least two at one, by page 457. Evaluating the identity summand and taking one derivative therefore gives
+Each nonidentity summand in $Phi$ on page 471 vanishes to order at least two at one, by page 470. Evaluating the identity summand and taking one derivative therefore gives
 $ N=Phi(1)=frac(n! D^n,m product_i b_i), quad 2 Phi'(1)=N L. $
 
 #band[The determinant of the trace pairing of $R$ is a nonzero constant times $Delta^r$ where
 $ r=frac(N L,D n(n-1)). $]
 
-Indeed it is homogeneous of weight $2 Phi'(1)$ and nonzero off the irreducible discriminant. Compare weights as on page 447. This proof includes the case of constant determinant. Taking orders on the splitting disk proves the claimed formula for $delta(R)$.
+Indeed it is homogeneous of weight $2 Phi'(1)$ and nonzero off the irreducible discriminant. Compare weights as on page 460. This proof includes the case of constant determinant. Taking orders on the splitting disk proves the claimed formula for $delta(R)$.
 
 #table(columns:(24%,24%,13%,39%),stroke:none,inset:4pt,
  fill:(x,y)=>if calc.even(y){rgb("#eaf5f2")},
@@ -8444,25 +8678,25 @@ For the two variable rows of the table $L=n(n-1)(n+2) slash 2$ and $n(n-2)(n+1)$
 If all height differences have order $s D$, subtract one height and divide by $t^(s D)$ after splitting. At these new distinct residues the inverse algebra is étale. Restoring the scale multiplies the rows of a homogeneous basis by $t^(s j)$ in weight $j$, and the subtracted translation acts integrally in both directions by the constant parameter. Thus the complete Smith list has entry $s j$ repeated $[z^j]Phi$ times.
 
 #pagebreak()
-#tag[CONSERVATION AT EACH LABEL   /   460]
+#tag[CONSERVATION AT EACH LABEL   /   473]
 = Summing the costs of one missing sheet
-Return to the original parameters on page 455, before any quotient. The degree of this normalized value map is $M=N abs(G)$. Pull it back along the map from $n$ labelled heights to the coefficients $p_j$. This gives a finite free algebra over $CC[h_1,dots,h_n]$ by the same regular sequence argument as on page 458.
+Return to the original parameters on page 468, before any quotient. The degree of this normalized value map is $M=N abs(G)$. Pull it back along the map from $n$ labelled heights to the coefficients $p_j$. This gives a finite free algebra over $CC[h_1,dots,h_n]$ by the same regular sequence argument as on page 471.
 
-On a normalized realization at distinct heights denote by $J_i$ the state Hessian determinant at the critical point of height $h_i$. It has weight $D C$, since the determinant of the matrix of second derivatives of a weighted homogeneous function has weight the top degree of its gradient algebra. This also follows by adding the weights in a determinant term and using page 455.
+On a normalized realization at distinct heights denote by $J_i$ the state Hessian determinant at the critical point of height $h_i$. It has weight $D C$, since the determinant of the matrix of second derivatives of a weighted homogeneous function has weight the top degree of its gradient algebra. This also follows by adding the weights in a determinant term and using page 468.
 
 #band[The product of $J_i$ over all $M$ normalized realizations is a nonzero constant times
 $ product_(l!=i) (h_i-h_l)^(M C slash (n-1)). $]
 
 To prove this take the norm over the labelled height base. The function $J_i$ is regular wherever $h_i$ differs from all other heights, even when *other* heights repeat. In the gradient algebra the factor of height $h_i$ has rank one, cut out by the idempotent $product_(l!=i)(F-h_l) slash (h_i-h_l)$. On it $J_i$ is a unit since a point of length one is simple. At all other places $J_i$ is integral on the generic branches by the finite gradient algebra. Thus the norm is polynomial by normality, and its only possible factors are the displayed differences. Symmetry of the remaining labels gives one exponent. Comparison of weights yields the formula.
 
-At each normalized realization $nu(J_i)$ is the cost of deleting label $i$ by page 149. All lifts of a quotient class have the same cost. Taking orders and dividing by $M$ proves the first conservation identity on page 454. The second follows from $2 delta(L_j)=sum_i c_i (L_j)$.
+At each normalized realization $nu(J_i)$ is the cost of deleting label $i$ by page 162. All lifts of a quotient class have the same cost. Taking orders and dividing by $M$ proves the first conservation identity on page 467. The second follows from $2 delta(L_j)=sum_i c_i (L_j)$.
 
 This equality is an average over the full complex inverse. It does not assume that the real solutions have the same contact pattern as the nonreal ones.
 
 #pagebreak()
-#tag[THE TRACE DUAL   /   461]
+#tag[THE TRACE DUAL   /   474]
 = Relating the two costs on a single branch
-Use the diagram of polynomial maps on pages 455–458, with original parameters $s$, reduced variables $u$ and coefficients $p$ of the height polynomial. Put
+Use the diagram of polynomial maps on pages 468–471, with original parameters $s$, reduced variables $u$ and coefficients $p$ of the height polynomial. Put
 $ H=det(partial u slash partial s), quad J=det(partial p slash partial u), quad
  chi=-sum_i a_i mod m. $
 Write $T_chi$ for the span of monomials $u^v$ of character $sum_i a_i v_i equiv chi mod m$. These include the constant when $chi=0$. Let $u_j$ denote the whole tuple on a lift of class $j$, and $s_j$ a choice above it. Define
@@ -8472,20 +8706,20 @@ $ beta_j=min_(u^v in T_chi) nu(u_j^v). $
 $ d_j=nu(J(u_j))-beta_j $
 $ =delta(L_j)+sum_(a<b) nu(h_a-h_b)-nu(H(s_j))-beta_j. $]
 
-Indeed the trace dual of $T$ over $B$ is generated by $1 slash J$ as a $T$-module by the complete intersection formula on pages 148–149 applied to the equations for $p$. The derivative determinant has character $chi$. On taking invariants one obtains the claimed dual. To see this directly, an invariant trace functional on $T$ is its restriction to $R$ composed with averaging. The two trace pairings on $R$ differ by the unit $m$. This argument and duality of finite free modules commute with passage to the disk.
+Indeed the trace dual of $T$ over $B$ is generated by $1 slash J$ as a $T$-module by the complete intersection formula on pages 161–162 applied to the equations for $p$. The derivative determinant has character $chi$. On taking invariants one obtains the claimed dual. To see this directly, an invariant trace functional on $T$ is its restriction to $R$ composed with averaging. The two trace pairings on $R$ differ by the unit $m$. This argument and duality of finite free modules commute with passage to the disk.
 
 The projected dual at label $j$ has least order $-d_j$, since the ideal of supported values there is $t^(d_j) O$. This proves the first equality. For the second take the determinant of the differential of the original value map. It factors as $H J$, and also as the evaluation determinant at the $n$ critical points times the Vandermonde of the heights, by differentiating the elementary symmetric functions. This proves the comparison.
 
 #pagebreak()
-#tag[THE SOCLE OF THE INVERSE   /   462]
+#tag[THE SOCLE OF THE INVERSE   /   475]
 = Counting generators of the dual
-In the notation of page 461, keep exactly those monomials of character $chi$ which have no nonconstant invariant divisor. Write $cal(M)$ for this list. At character zero the list contains just one, the constant.
+In the notation of page 474, keep exactly those monomials of character $chi$ which have no nonconstant invariant divisor. Write $cal(M)$ for this list. At character zero the list contains just one, the constant.
 
 #band[*Socle formula.* At $P=w^n$ the socle dimension of $R$ is $abs(cal(M))$. It equals one for $A_2,A_3$ and is greater than one in every other simple type under consideration.]
 
-Indeed the trace dual, viewed as the module dual over the height base, specializes to the linear dual of the special algebra. The number of generators of the latter module is the socle dimension by duality of finite vector spaces. The special algebra is local with only the origin in its support. The required quotient of the module on page 461 is therefore $T_chi slash (R_+ T_chi)$, where $R_+$ here denotes all positive-weight invariants before specialization. This quotient has precisely the displayed monomial basis since the cyclic action is diagonal.
+Indeed the trace dual, viewed as the module dual over the height base, specializes to the linear dual of the special algebra. The number of generators of the latter module is the socle dimension by duality of finite vector spaces. The special algebra is local with only the origin in its support. The required quotient of the module on page 474 is therefore $T_chi slash (R_+ T_chi)$, where $R_+$ here denotes all positive-weight invariants before specialization. This quotient has precisely the displayed monomial basis since the cyclic action is diagonal.
 
-When $chi!=0$ there must be at least two monomials on the list. For each coordinate the remaining characters generate the character group by page 457. They therefore give a monomial of character $chi$ avoiding that coordinate. Remove all possible invariant divisors. A unique monomial on the list would have to avoid every coordinate, which is impossible.
+When $chi!=0$ there must be at least two monomials on the list. For each coordinate the remaining characters generate the character group by page 470. They therefore give a monomial of character $chi$ avoiding that coordinate. Remove all possible invariant divisors. A unique monomial on the list would have to avoid every coordinate, which is impossible.
 
 == The character check
 The two small $A$ cases give zero. For $A_n$, $n>=4$, summing the exponents gives $chi=-n(n-1) slash 2$ modulo $n+1$. For $D_n$, $n>=5$, the answer is $(n-1)(n-2) slash 2-1$ modulo $n-1$. Neither vanishes in the indicated range. For $D_4,E_6,E_7,E_8$ respectively one obtains
@@ -8494,29 +8728,29 @@ $ chi=1,6,8,4 quad "modulo" quad 3,12,9,15. $
 The list is finite. In any product of at least $m$ variables two partial sums of the characters, starting with zero, coincide. The intervening factors give a nonconstant invariant divisor. Thus one only needs ordinary degrees less than $m$.
 
 #pagebreak()
-#tag[THE REMAINDER AFTER CENTERING   /   463]
+#tag[THE REMAINDER AFTER CENTERING   /   476]
 = A positive first variation after the half shift
-Let $b_*$ be the least weight in $cal(M)$. Put $s=min_(i<j) nu(h_i-h_j) slash D$. On the action of the inverse order lower the column of class $j$ by $d_j slash 2$, using its own deletion cost as in the prescription of page 149. Denote the reading by $Y$.
+Let $b_*$ be the least weight in $cal(M)$. Put $s=min_(i<j) nu(h_i-h_j) slash D$. On the action of the inverse order lower the column of class $j$ by $d_j slash 2$, using its own deletion cost as in the prescription of page 162. Denote the reading by $Y$.
 
-#band[For all the disks on page 454,
+#band[For all the disks on page 467,
 $ -2 Y'_0=2 delta(R)-sum_j d_j=sum_j beta_j >=N s b_*. $
 The lower bound is sharp, simultaneously on every class. In particular for every simple type of rank at least four this derivative distinguishes the inverse order from a complete intersection.]
 
-Indeed in the free algebra $T$ over the height base, the Jacobian exponents sum to twice its colength by page 148. The sum is $m sum_j nu(J(u_j))$ on the splitting disk. The colength of $T$ is $m delta(R)$ by the same discriminant calculation as on page 459, using the identity summand alone. Thus page 461 gives the equality. The derivative is the sum of the shifted Smith orders with reversed sign as in page 137.
+Indeed in the free algebra $T$ over the height base, the Jacobian exponents sum to twice its colength by page 161. The sum is $m sum_j nu(J(u_j))$ on the splitting disk. The colength of $T$ is $m delta(R)$ by the same discriminant calculation as on page 472, using the identity summand alone. Thus page 474 gives the equality. The derivative is the sum of the shifted Smith orders with reversed sign as in page 150.
 
 Translate the first height to zero. This only changes the constant parameter, which has character zero and is absent from $cal(M)$. After dividing all heights by $t^(s D)$, finiteness bounds the corresponding reduced variables. Thus on restoring the scale the coordinate of weight $b_i$ has order at least $s b_i$. This proves the inequality. For general constant distinct normalized heights every reduced variable on every lift is nonzero. The excluded images are proper by finiteness. Equality follows for these heights times $t^(s D)$.
 
 == The least weight
-For $A_n$, $n>=4$, it is $n+2$ for even $n$ and $(n+3) slash 2$ for odd $n$. Indeed weights are negatives of the characters modulo $n+1$, and weights two through $n$ are available. For $D_n$, $n>=5$, half the weight is the character modulo $n-1$. Thus $b_*=2(n-2)$ for even $n$ and $n-3$ for odd $n$. For $D_4,E_6,E_7,E_8$ the list is $1,6,1,11$ by the same calculation with page 457.
+For $A_n$, $n>=4$, it is $n+2$ for even $n$ and $(n+3) slash 2$ for odd $n$. Indeed weights are negatives of the characters modulo $n+1$, and weights two through $n$ are available. For $D_n$, $n>=5$, half the weight is the character modulo $n-1$. Thus $b_*=2(n-2)$ for even $n$ and $n-3$ for odd $n$. For $D_4,E_6,E_7,E_8$ the list is $1,6,1,11$ by the same calculation with page 470.
 
 #pagebreak()
-#tag[COMPARING THE CLASSES   /   464]
+#tag[COMPARING THE CLASSES   /   477]
 = Ordering the points gives one irreducible cover
-The following argument applies before the quotient, in the parameters on page 455. Avoid the discriminant of the height polynomial. Ordering all the critical points gives a finite étale cover of this open parameter space. Each point supplies its own height label.
+The following argument applies before the quotient, in the parameters on page 468. Avoid the discriminant of the height polynomial. Ordering all the critical points gives a finite étale cover of this open parameter space. Each point supplies its own height label.
 
 #band[The ordered cover is irreducible over the complex numbers. In particular, considered over the space of *ordered* heights, its degree is still the full degree $M$ of the normalized value map, with all the lifts in one conjugacy class over the generic field.]
 
-For a proof take the incidence of one critical point. It is an affine space since the gradient equations solve for the linear parameters. The monodromy on the $n$ points is therefore transitive off the branch locus. At a general point of each branch component there is just one double point and all others are simple. Indeed the versal calculation on page 342 applies at the center by submersion from the larger family. Positive weighted dilations take every component into that neighborhood. Locally the ramification at the double point is simple by the same calculation.
+For a proof take the incidence of one critical point. It is an affine space since the gradient equations solve for the linear parameters. The monodromy on the $n$ points is therefore transitive off the branch locus. At a general point of each branch component there is just one double point and all others are simple. Indeed the versal calculation on page 355 applies at the center by submersion from the larger family. Positive weighted dilations take every component into that neighborhood. Locally the ramification at the double point is simple by the same calculation.
 
 A loop in the complement is a product of conjugates of small circles around general smooth points of these components. To see this fill it by a disk in the affine parameter space, perturbing the interior to avoid the exceptional sets of complex codimension at least two and meet the smooth divisors transversally. Cut out small disks at the intersections. The corresponding permutations are transpositions. A transitive group generated by transpositions is symmetric by connecting the edges they move.
 
@@ -8526,35 +8760,35 @@ Consequently the cover ordering the points is connected off the branch locus, he
 Every square minor formed with any specified subset of the monomial basis rows and the same number of labelled points is nonzero generically. Some column choice works by independence, and all choices are transported by permutation on the irreducible cover. This is simultaneous for the finite set of minors.
 
 #pagebreak()
-#tag[THE ARITHMETIC AMBIGUITY   /   465]
+#tag[THE ARITHMETIC AMBIGUITY   /   478]
 = A common table for every realization
-Choose distinct real constants $H_i$ algebraically independent over a countable subfield $K$ of the reals. Use the heights $t^D H_i$. All realizations arise by weighting the normalized lifts for the constants, as on page 459. Each critical position acquires the factor $t^a$ in a state coordinate of weight $a$.
+Choose distinct real constants $H_i$ algebraically independent over a countable subfield $K$ of the reals. Use the heights $t^D H_i$. All realizations arise by weighting the normalized lifts for the constants, as on page 472. Each critical position acquires the factor $t^a$ in a state coordinate of weight $a$.
 
-#band[On these heights every one of the $N$ marked actions has the same ordinary and separate stationary scalar tables. For the ordinary action, every projected Smith list is the corresponding prefix of the sorted $w_i$ of page 455. One can also append arbitrary common labelled rows over $K(H_1,dots,H_n)[[t]]$ in each stationary order, including the ordinary order.]
+#band[On these heights every one of the $N$ marked actions has the same ordinary and separate stationary scalar tables. For the ordinary action, every projected Smith list is the corresponding prefix of the sorted $w_i$ of page 468. One can also append arbitrary common labelled rows over $K(H_1,dots,H_n)[[t]]$ in each stationary order, including the ordinary order.]
 
-For the prefix formula use page 464. In the normalized basis the rows acquire exactly these weight factors. For the stronger assertion the lifts with ordered points are conjugate over $K(H_1,dots,H_n)$ by the same page. The cover is defined over the rationals and geometrically irreducible. The coordinates of the labelled points are rational in the normalized parameters and ordered heights, by the idempotents on page 460. A field identification of the lifts therefore takes the labelled positions to each other.
+For the prefix formula use page 477. In the normalized basis the rows acquire exactly these weight factors. For the stronger assertion the lifts with ordered points are conjugate over $K(H_1,dots,H_n)$ by the same page. The cover is defined over the rationals and geometrically irreducible. The coordinates of the labelled points are rational in the normalized parameters and ordered heights, by the idempotents on page 473. A field identification of the lifts therefore takes the labelled positions to each other.
 
-Extend this identification coefficient by coefficient in the parameter. The stationary spaces of any given order are obtained by adjoining derivatives through that order and taking a kernel as on page 313. All operations may be carried out over the respective coefficient fields. For instance polynomial rows suffice by reduction with monic relations on the finite thickening. The Smith lists are unchanged by extending scalars, also from real to complex coefficients. Thus every valuation of minors needed for the comparisons agrees, even after adjoining the indicated rows.
+Extend this identification coefficient by coefficient in the parameter. The stationary spaces of any given order are obtained by adjoining derivatives through that order and taking a kernel as on page 326. All operations may be carried out over the respective coefficient fields. For instance polynomial rows suffice by reduction with monic relations on the finite thickening. The Smith lists are unchanged by extending scalars, also from real to complex coefficients. Thus every valuation of minors needed for the comparisons agrees, even after adjoining the indicated rows.
 
-The assertion is simultaneous in the stationary order and the rows. It concerns separate observations preserving vanishing of the derivatives. Test coefficients defined by a real existence condition, such as the signs on page 279, are a different source of information. The inverse comparison on page 456 still gives $N$ distinct marked actions on the same disk.
+The assertion is simultaneous in the stationary order and the rows. It concerns separate observations preserving vanishing of the derivatives. Test coefficients defined by a real existence condition, such as the signs on page 292, are a different source of information. The inverse comparison on page 469 still gives $N$ distinct marked actions on the same disk.
 
 #pagebreak()
-#tag[RATIONAL HEIGHTS   /   466]
+#tag[RATIONAL HEIGHTS   /   479]
 = No transcendental heights are necessary
-Fix a number field $K$ in the reals. The conclusion of page 465 also holds for a dense set of rational tuples in every open region of distinct real heights, with rows now allowed over $K[[t]]$.
+Fix a number field $K$ in the reals. The conclusion of page 478 also holds for a dense set of rational tuples in every open region of distinct real heights, with rows now allowed over $K[[t]]$.
 
 #band[One rational tuple suffices for all the classes, all the separate stationary orders and the entire specified field of extra rows.]
 
-Use the finite cover of the ordered height space on page 464. Over $K(H_1,dots,H_n)$ its function field has degree $M$. Over $QQ(H_1,dots,H_n)$ the combined extension including $K$ thus has degree $M [K:QQ]$. Choose one primitive element for this last extension. After inverting a nonzero polynomial of the heights its power basis presents the cover with the constants of $K$ adjoined. Indeed both sets of generators express one another over the rational function field, and denominators can be cleared. Exclude also the images of the zero sets of the finitely many minors on page 464.
+Use the finite cover of the ordered height space on page 477. Over $K(H_1,dots,H_n)$ its function field has degree $M$. Over $QQ(H_1,dots,H_n)$ the combined extension including $K$ thus has degree $M [K:QQ]$. Choose one primitive element for this last extension. After inverting a nonzero polynomial of the heights its power basis presents the cover with the constants of $K$ adjoined. Indeed both sets of generators express one another over the rational function field, and denominators can be cleared. Exclude also the images of the zero sets of the finitely many minors on page 477.
 
 By Hilbert irreducibility specialize the heights to rationals so this polynomial remains irreducible of full degree. For the density statement take rational centers $b_i$ in the prescribed region and first make the invertible rational change $H_i=b_i+1 slash z_i$. Clear denominators and take a primitive polynomial over the integer polynomial ring. Almost all integer specializations in growing boxes preserve irreducibility, by the quantitative Hilbert theorem, for example #link("https://arxiv.org/pdf/1602.00314#page=2")[Castillo and Dietmann, Theorem 1 and its consequence]. The polynomial exclusions and any fixed bounds on one or more $abs(z_i)$ discard a set of density zero. Thus the chosen tuple can lie arbitrarily close to the specified centers.
 
-The specialized field contains $K$ with the stipulated degree over it. All normalized lifts therefore remain conjugate over $K$. Apply the proof on page 465. In particular the assertion for infinitely many stationary orders uses just one irreducibility condition. It does not require avoiding infinitely many exceptional hypersurfaces.
+The specialized field contains $K$ with the stipulated degree over it. All normalized lifts therefore remain conjugate over $K$. Apply the proof on page 478. In particular the assertion for infinitely many stationary orders uses just one irreducibility condition. It does not require avoiding infinitely many exceptional hypersurfaces.
 
 This is an existence theorem for rational tuples. Page~341 of the statistics chapter and the following two pages give a small explicitly certified instance for the cubic example with opposite heights.
 
 #pagebreak()
-#tag[THE REAL TRACE   /   467]
+#tag[THE REAL TRACE   /   480]
 = Counting the real answers without choosing a form
 At distinct real heights the signature of the ordinary trace pairing on the real inverse algebra equals the number of its real points. We mean the signature as positive rank minus negative rank. A real factor contributes one, and a conjugate pair contributes zero.
 
@@ -8564,45 +8798,45 @@ Here is why descent gives precisely this count. Order the heights on the chosen 
 
 The same reasoning works on a split positive disk. The symmetry relating the conjugate arcs is constant by finiteness of the choices. The fixed basis can therefore be chosen once. Two real representatives of the same point are equivalent over the reals. Indeed normalize the central forms first, using real forms of the same slice. The unique element of $G$ between the normalized parameters intertwines the two conjugations by uniqueness. It gives a real change in the fixed bases.
 
-For clarity, any real central germ of the complex type can be treated this way. After splitting off its nondegenerate part, transport conjugation by a complex equivalence to $f$. Its leading weighted part is a graded antilinear symmetry by the central calculation on page 456. The higher terms can be removed by averaging a coordinate chart with its conjugate, followed by the equivariant elimination on page 468. This avoids any presupposition that a real quotient point has a lift in one particular real normalization.
+For clarity, any real central germ of the complex type can be treated this way. After splitting off its nondegenerate part, transport conjugation by a complex equivalence to $f$. Its leading weighted part is a graded antilinear symmetry by the central calculation on page 469. The higher terms can be removed by averaging a coordinate chart with its conjugate, followed by the equivariant elimination on page 481. This avoids any presupposition that a real quotient point has a lift in one particular real normalization.
 
-Finally the count is constant over ordered distinct real heights. The finite map there is a covering, and the chamber is convex. Along an analytic disk all branches are accounted for after splitting by page 458.
+Finally the count is constant over ordered distinct real heights. The finite map there is a covering, and the chamber is convex. Along an analytic disk all branches are accounted for after splitting by page 471.
 
 #pagebreak()
-#tag[REAL FORMS OF THE SLICE   /   468]
+#tag[REAL FORMS OF THE SLICE   /   481]
 = Making the descent explicit
 Let $kappa$ denote the transported analytic involution at the center and $kappa_0$ its leading graded part. It is antilinear in the graded coordinates and preserves the central function up to conjugation. Use the holomorphic map
 $ Psi=( "id"+kappa_0 kappa) slash 2. $
 It satisfies $Psi kappa=kappa_0 Psi$ and has graded leading part the identity. Its ordinary linear part is triangular unipotent in increasing order of weights. After the change the function is real for $kappa_0$ and has weighted initial form $f$.
 
-#band[All higher weighted terms can be removed over this real structure. The monomials on page 455 represent a stable space of parameters, so the same slice handles its real unfoldings.]
+#band[All higher weighted terms can be removed over this real structure. The monomials on page 468 represent a stable space of parameters, so the same slice handles its real unfoldings.]
 
-Indeed interpolate by $f+q R$ where $R$ has weights above $D$. Divide $R$ by the gradient of $f$ in each weight. There is no remainder at these weights by page 455. The coefficients have strictly higher weights than the corresponding states. Substituting the gradient of $f+q R$ raises the error weight and repeating gives formal divisibility with the same coefficient bounds. Analytic divisibility follows by faithful flatness of completion for the ideal generated by each partial times the monomial ideal of its allowed coefficients. This works near every fixed $q$ on the real unit interval. Average the vector field under $kappa_0$, and integrate over finitely many subintervals as on page 320. This proves the assertion at the center.
+Indeed interpolate by $f+q R$ where $R$ has weights above $D$. Divide $R$ by the gradient of $f$ in each weight. There is no remainder at these weights by page 468. The coefficients have strictly higher weights than the corresponding states. Substituting the gradient of $f+q R$ raises the error weight and repeating gives formal divisibility with the same coefficient bounds. Analytic divisibility follows by faithful flatness of completion for the ideal generated by each partial times the monomial ideal of its allowed coefficients. This works near every fixed $q$ on the real unit interval. Average the vector field under $kappa_0$, and integrate over finitely many subintervals as on page 333. This proves the assertion at the center.
 
-Conjugation in the normalized coordinates is ordinary conjugation composed with an element of $G$ by page 456. It preserves the span of the monomial basis. Choose a real basis there and apply page 320 over the reals to the deformed germ.
+Conjugation in the normalized coordinates is ordinary conjugation composed with an element of $G$ by page 469. It preserves the span of the monomial basis. Choose a real basis there and apply page 333 over the reals to the deformed germ.
 
 == The signature counts
 In type $A_n$ the total is the Euler zigzag number on $n$ letters by the alternating inverse on page~247 of the statistics chapter. In odd rank the two signs each give half by reversal, and in even rank there is just one sign. At $D_4$ it is three. For $D_n$, $n>=5$, sum the counts over cuts on page~196 there. At $E_6,E_7,E_8$ the totals are $82,768,4056$ respectively by pages~219–222 there, including both real forms at $E_6$.
 
 #pagebreak()
-#tag[COMPUTATION WITH LARGE RANKS   /   469]
+#tag[COMPUTATION WITH LARGE RANKS   /   482]
 = Computing the Smith orders without listing the sheets
-The dimensions on page 459 can be large even at low Milnor number. For example in type $E_8$ the normalized value map has degree 37968750. The quotient has rank 2531250. The following computations use just the weights and characters on page 457.
+The dimensions on page 472 can be large even at low Milnor number. For example in type $E_8$ the normalized value map has degree 37968750. The quotient has rank 2531250. The following computations use just the weights and characters on page 470.
 
-Start with a coefficient array indexed by weight and character modulo $m$, initially supported with value one at $(0,0)$. Include a variable of weight $b$ and character $a$ by replacing the current entry at $(j,l)$ by its sum with the entry at $(j-b,l-a)$, reading in increasing weight and using zero at negative weights. This multiplies the series by the geometric series in that variable. Multiply next by $1-z^(j D)$ for each $j=1,dots,n$ by subtraction in decreasing order. One can stop all operations after weight $L$. Indeed the complete intersection character on page 458 has top weight $L$ already before projection onto the invariants.
+Start with a coefficient array indexed by weight and character modulo $m$, initially supported with value one at $(0,0)$. Include a variable of weight $b$ and character $a$ by replacing the current entry at $(j,l)$ by its sum with the entry at $(j-b,l-a)$, reading in increasing weight and using zero at negative weights. This multiplies the series by the geometric series in that variable. Multiply next by $1-z^(j D)$ for each $j=1,dots,n$ by subtraction in decreasing order. One can stop all operations after weight $L$. Indeed the complete intersection character on page 471 has top weight $L$ already before projection onto the invariants.
 
-#band[The character-zero row gives the full polynomial $Phi$. With equal scaled depths its coefficients give the uncentered Smith multiplicities. The least nonzero position in character $chi$ gives $b_*$ on page 463.]
+#band[The character-zero row gives the full polynomial $Phi$. With equal scaled depths its coefficients give the uncentered Smith multiplicities. The least nonzero position in character $chi$ gives $b_*$ on page 476.]
 
-For the second statement, reducing by the positive invariant equations cannot remove the first occurrence of a character, since such a multiple would require it at a lower weight. The top weight in character zero is $L-b_*$ by the perfect product pairing in the complete intersection. The top character is $chi$ by the leading term of the character formula on page 458.
+For the second statement, reducing by the positive invariant equations cannot remove the first occurrence of a character, since such a multiple would require it at a lower weight. The top weight in character zero is $L-b_*$ by the perfect product pairing in the complete intersection. The top character is $chi$ by the leading term of the character formula on page 471.
 
-The file `simple_inverse.py` implements this rule and enumerates the minimal monomials of page 462 for small ranks. For $D_4,E_6,E_7,E_8$ the socle dimensions of the inverse at complete collision are respectively
+The file `simple_inverse.py` implements this rule and enumerates the minimal monomials of page 475 for small ranks. For $D_4,E_6,E_7,E_8$ the socle dimensions of the inverse at complete collision are respectively
 $ 2, quad 8, quad 11, quad 57. $
 Thus even in the cases admitting a short numerical description by rank and discriminant, the trace dual can require many generators.
 
 For the real search among the exceptional answers the chambers and the integral conditions matter. Page~352 of the statistics chapter counts each individual sign test in that search on certified sets of heights.
 
 #pagebreak()
-#part[XXXIV   /   Symmetric matrix inverses as evaluation rows][GENERATING THE ACTION   /   470]
+#part[XXXV   /   Symmetric matrix inverses as evaluation rows][GENERATING THE ACTION   /   483]
 = One source of rows for many finite algebras <resolvents>
 Let $x=(x_1,dots,x_k)$ and take a symmetric linear pencil $L=sum_i x_i A_i$ of size $n$. Put
 $ K(x)=(I+L)^(-1), quad K_alpha=[x^alpha]K(x). $
@@ -8612,13 +8846,13 @@ Consider the linear functions of a symmetric sample matrix $W$ given by the coef
 $ cal(H)_N={alpha: product_i (1+alpha_i)<=N} $
 the smallest size has order $N$ for every fixed $k$, $N>=2$.]
 
-Indeed the dimension of the symmetric matrices gives $binom(n+1,2)>=abs(Lambda)$. The powers in a single coordinate through degree $h$ require $n>=h+1$ by Cayley–Hamilton. Distinct diagonal entries suffice in one variable. Page 471 treats two variables. For higher dimensions pages 472–474 give explicit pencils. Page 475 also allows restriction to a fixed collection of diagonal variations on each small lower set.
+Indeed the dimension of the symmetric matrices gives $binom(n+1,2)>=abs(Lambda)$. The powers in a single coordinate through degree $h$ require $n>=h+1$ by Cayley–Hamilton. Distinct diagonal entries suffice in one variable. Page 484 treats two variables. For higher dimensions pages 485–487 give explicit pencils. Page 488 also allows restriction to a fixed collection of diagonal variations on each small lower set.
 
 == Connection to the integral action
-On a local finite algebra of length at most $N$, after a suitable dilation of the generators the entries of this one inverse span the algebra. On a finite flat family they give generating rows for the action on page 132. Page 476 explains the passage to nonmonomial relations. In the statistics chapter we impose a further constraint. The same matrices must allow a positive definite sample producing specified logarithmic coefficients. Pages~358–361 show this with the same growth rates, and the exact plane size is preserved as well.
+On a local finite algebra of length at most $N$, after a suitable dilation of the generators the entries of this one inverse span the algebra. On a finite flat family they give generating rows for the action on page 145. Page 489 explains the passage to nonmonomial relations. In the statistics chapter we impose a further constraint. The same matrices must allow a positive definite sample producing specified logarithmic coefficients. Pages~358–361 show this with the same growth rates, and the exact plane size is preserved as well.
 
 #pagebreak()
-#tag[THE PLANE CRITERION   /   471]
+#tag[THE PLANE CRITERION   /   484]
 = Full rank at exactly the dimension bound
 For two real symmetric $n$ by $n$ matrices write $M=x A+y B$. Call a complex matrix cyclic if its minimal polynomial has degree $n$, equivalently if all its eigenspaces have dimension one. Suppose $n>=2$.
 
@@ -8635,22 +8869,22 @@ The entries of $U$ are regular in the punctured plane by solving on invertible m
 The adjugate criterion is also a consequence of the classical symmetric submaximal minor resolution of Józefiak, stated for instance by #link("https://arxiv.org/pdf/2211.07020#page=6")[Deng and Kretschmer, Theorem 8]. The commutator proof uses just two pencil variables.
 
 #pagebreak()
-#tag[PATHS IN A TREE   /   472]
+#tag[PATHS IN A TREE   /   485]
 = Encoding a product by an entry of the inverse
 A word in $1,dots,k$ represents a monomial by multiplication of its letters. Use two rooted trees of words. The vertices are the desired words and all their prefixes. An edge carries the letter appended to its parent. Identify the two roots and mark the sides $+$ and $-$. Assume that each desired monomial can be written as the product of one word from each side. The empty word is permitted.
 
-Give each vertex a block of $q=2^k$ coordinates with a distinguished first coordinate. For an edge of side $sigma$ and letter $i$ put a linear block $a_e B_(sigma,i) (x)$ from parent row to child column, and its transpose in the reverse position. Use any nonzero rational $a_e$. All other blocks vanish. We specify $B$ on page 473. It satisfies
+Give each vertex a block of $q=2^k$ coordinates with a distinguished first coordinate. For an edge of side $sigma$ and letter $i$ put a linear block $a_e B_(sigma,i) (x)$ from parent row to child column, and its transpose in the reverse position. Use any nonzero rational $a_e$. All other blocks vanish. We specify $B$ on page 486. It satisfies
 $ B_(sigma,i)^("T") B_(sigma,i)=(sum_j x_j^2)I. $
 
 #band[For each desired monomial of degree $h>=1$ take the entry between the two first coordinates of its word vertices. Its series starts in degree at least $h$. For each degree the first homogeneous terms of these entries are independent on the desired monomials of that degree.]
 
-Indeed terms in $K$ are signed sums over walks. The distance between the vertices is $h$ and the shortest walk is unique. Its block is the product along the path with transposes for the reversed edges. Divide off $(-1)^h$ and all edge scalars. The block identities on page 473 prove the assertion. The chosen entries are distinct even up to symmetry since the endpoints recover the product. A diagonal entry gives the constant. Ordering by degree gives an invertible triangular array of square blocks. Thus the coefficient matrices are independent as claimed on page 470.
+Indeed terms in $K$ are signed sums over walks. The distance between the vertices is $h$ and the shortest walk is unique. Its block is the product along the path with transposes for the reversed edges. Divide off $(-1)^h$ and all edge scalars. The block identities on page 486 prove the assertion. The chosen entries are distinct even up to symmetry since the endpoints recover the product. A diagonal entry gives the constant. Ordering by degree gives an invertible triangular array of square blocks. Thus the coefficient matrices are independent as claimed on page 483.
 
 == A simultaneous simplification for fixed states
 For each real $x!=0$ change orthonormal bases separately at the vertices starting at the root. Since every $B$ is $norm(x)$ times an orthogonal matrix, one can make every edge block $a_e norm(x) I$. Each new vertex has just one parent, so there is no compatibility condition. In particular the determinant and each diagonal block of the inverse reduce to scalar calculations on the tree. This will be used to obtain a positive sample.
 
 #pagebreak()
-#tag[EXPLICIT RATIONAL BLOCKS   /   473]
+#tag[EXPLICIT RATIONAL BLOCKS   /   486]
 = A rank certificate modulo five
 On the exterior algebra of a real space of dimension $k-1$, take the standard orthonormal monomial basis and write $e$ for its unit. Use $Gamma_1=I$ and, for $2<=j<=k$, exterior multiplication by the $(j-1)$st vector minus contraction by that vector as $Gamma_j$. These are signed permutation matrices. The latter matrices are skew-symmetric, square to $-I$ and anticommute in distinct indices by the exterior algebra relations. Hence
 $ U=sum_j x_j Gamma_j, quad U^("T") U=norm(x)^2 I, quad e^("T") Gamma_i^("T") U e=x_i. $
@@ -8663,12 +8897,12 @@ Since $D_sigma^("T")D_sigma=25 I$ this has the required norm property after divi
 
 #band[Modulo five, $25 B_(sigma,i)$ reduces to $x_i P_sigma$ where $P_sigma$ is supported on the distinguished plane, is idempotent, and satisfies $P_+^("T")=P_-$ and $(P_-)_(11)=3$.]
 
-Indeed the two by two block of $D_sigma$ has determinant zero and trace one in the residue field. Use the last identity of the first display on its two copies. In a path from the plus side to the minus side all factors after transposition have the same projector $P_-$. Thus after the scalar divisions of page 472 and multiplication by $25^h$, the first entry of the shortest walk reduces to three times exactly the desired monomial. The coefficient matrix at degree $h$ reduces to three times the identity. This proves the independence over the rationals.
+Indeed the two by two block of $D_sigma$ has determinant zero and trace one in the residue field. Use the last identity of the first display on its two copies. In a path from the plus side to the minus side all factors after transposition have the same projector $P_-$. Thus after the scalar divisions of page 485 and multiplication by $25^h$, the first entry of the shortest walk reduces to three times exactly the desired monomial. The coefficient matrix at degree $h$ reduces to three times the identity. This proves the independence over the rationals.
 
 No generic choices of the blocks or cancellation estimates for longer walks are needed. The proof applies to any pair of word trees, including ones enlarged by new branches while the indicated paths remain shortest.
 
 #pagebreak()
-#tag[COUNTING THE VERTICES   /   474]
+#tag[COUNTING THE VERTICES   /   487]
 = A degree bound and a product bound
 For $k=2r$ take nondecreasing words on the first $r$ and the last $r$ letters separately, each of length at most $d$. All prefixes are included and each list has $binom(d+r,r)$ vertices. For $k=2r+1>=3$ use the same groups with the last letter reserved. Put $l=1+floor(sqrt(d))$ and split the exponent of that last letter as $a l+b$ with $0<=b<l$.
 
@@ -8676,13 +8910,13 @@ Start the first word with $a l$ copies of the reserved letter and the second wit
 
 #band[For the hyperbolic cross, split each exponent by taking its binary digits in even places on one side and odd places on the other. On each side write the letters in increasing order. Including all prefixes costs only $O_k (N)$ vertices.]
 
-Indeed each of the two sets of allowable exponents $E$ contains $O(sqrt(X))$ elements up to $X>=1$, by counting the available digit positions. Thus $sum_(a in E) 1 slash (1+a)$ converges by dyadic grouping. A nonempty prefix ending in letter $i$ has completed exponents $a_1,dots,a_(i-1)$ in $E$. The number of possible positive lengths of its last run is at most $N slash product_(j<i) (1+a_j)$. Sum over the preceding letters using the convergent series and then over $i$. This proves page 470.
+Indeed each of the two sets of allowable exponents $E$ contains $O(sqrt(X))$ elements up to $X>=1$, by counting the available digit positions. Thus $sum_(a in E) 1 slash (1+a)$ converges by dyadic grouping. A nonempty prefix ending in letter $i$ has completed exponents $a_1,dots,a_(i-1)$ in $E$. The number of possible positive lengths of its last run is at most $N slash product_(j<i) (1+a_j)$. Sum over the preceding letters using the convergent series and then over $i$. This proves page 483.
 
 == Earlier determinantal constructions
 #link("https://arxiv.org/pdf/1607.04873#page=12")[Boralevi, van Doornmalen, Draisma, Hochstenbach and Plestenjak, Theorem 1.3] obtain the degree growth rate for uniform determinantal representations. Their proof splits variables and also uses the even and odd digit sets, crediting the latter construction to Blokhuis. Here the coefficients are read from the inverse of a *fixed symmetric* pencil, and the product bound uses the prefix count above.
 
 #pagebreak()
-#tag[DIAGONAL VARIATIONS   /   475]
+#tag[DIAGONAL VARIATIONS   /   488]
 = One orthogonal basis for many measurements
 Let $V$ be a real linear space of symmetric $m$ by $m$ matrices containing $I$, of dimension $r<=m$. For an orthonormal basis $v_i$ consider the diagonal differences
 $ H mapsto v_i^("T") H v_i-v_m^("T")H v_m, quad i=1,dots,r-1. $
@@ -8698,9 +8932,9 @@ The kernel of evaluation at $v$ compresses injectively to a traceless space of d
 Change one column sign if necessary to give determinant one. The rank condition is open dense by analyticity on the connected special orthogonal group, so finitely many such conditions hold together. Rational rotations are dense by the Cayley parametrization near the identity and products. This proves the assertion including rationality.
 
 #pagebreak()
-#tag[FROM COEFFICIENTS TO ROWS   /   476]
+#tag[FROM COEFFICIENTS TO ROWS   /   489]
 = Generating a local algebra by dilation
-Let $A_0$ be a local real algebra of length at most $N$ with residue field $RR$ and chosen generators in its maximal ideal, denoted by $x_i$. Write the algebra as a quotient by $I$. Use a pencil of page 470 giving independence on the cross. Alternatively require only independence on each lower set of size at most $N$.
+Let $A_0$ be a local real algebra of length at most $N$ with residue field $RR$ and chosen generators in its maximal ideal, denoted by $x_i$. Write the algebra as a quotient by $I$. Use a pencil of page 483 giving independence on the cross. Alternatively require only independence on each lower set of size at most $N$.
 
 #band[After a suitable positive diagonal scaling of the state coordinates the entries of $K$ generate $A_0$ as a vector space. In a finite flat family with this special fiber the same entries on the lifted coordinates generate the evaluation rows over the base.]
 
@@ -8709,12 +8943,12 @@ Indeed all monomials of degree $N$ vanish in $A_0$. In this truncation choose po
 Replace $x_i$ in the relations by $epsilon^(b_i)x_i$. Divide each reduced row by the power of its pivot. The projection modulo these rows onto $Lambda$ extends analytically to $epsilon=0$, where it reads just the indicated coefficients. Thus for small positive $epsilon$ the entries of the inverse still span on the quotient by the scaled relations. Undoing the change uses the generators $epsilon^(-b_i)x_i$ in $A_0$. In the family the matrix remains invertible by reduction, and the claim follows by Nakayama.
 
 == A restricted choice of rows
-The same argument uses only the constant and the diagonal differences of page 475 if the coefficient matrices on each required lower set stay independent in a common principal block of size at least $N$. Apply that page simultaneously and use the first $N-1$ diagonal differences. The block of original vertices in the tree construction qualifies even after adjoining extra vertices as in page 473. It contains at least $N$ scalar coordinates by the path for a pure power of degree $N-1$.
+The same argument uses only the constant and the diagonal differences of page 488 if the coefficient matrices on each required lower set stay independent in a common principal block of size at least $N$. Apply that page simultaneously and use the first $N-1$ diagonal differences. The block of original vertices in the tree construction qualifies even after adjoining extra vertices as in page 486. It contains at least $N$ scalar coordinates by the path for a pure power of degree $N-1$.
 
-By page 132 these row generators give the original integral action with possible redundant inputs. The scaling need only be chosen after the particular quotient is known. The pencil and displayed measurements can be fixed before that choice.
+By page 145 these row generators give the original integral action with possible redundant inputs. The scaling need only be chosen after the particular quotient is known. The pencil and displayed measurements can be fixed before that choice.
 
 #pagebreak()
-#part[XXXV   /   Recovering more rows from fewer inputs][THE OPTIMAL DEGREE   /   477]
+#part[XXXVI   /   Recovering more rows from fewer inputs][THE OPTIMAL DEGREE   /   490]
 = How large a degree is necessary? <optimal-degree>
 Let $A$ be a local algebra of length $n$ with residue field $K$ of characteristic zero. Fix $k>=1$ generators in its maximal ideal, allowing redundancy. Equivalently take a quotient of the power series ring in $k$ variables. We allow an invertible change of these local coordinates. For the new generators $a$ let $V_j (a)$ be the span of all monomials in them of ordinary total degree at most $j$, including one.
 
@@ -8730,10 +8964,10 @@ $ W_k (d)=frac(d^k,2^(k-1) k!)+O_k ((1+d)^(k-1)). $
 Count by the sum in the last $k-1$ coordinates, or compare the unit cubes with the simplex enlarged by a strip of bounded width. Thus a degree of order $N^(1 slash k)$ always suffices.
 
 == The evaluation question
-On a finite flat disk one may generate all integral evaluation rows by the same monomials on lifts, by Nakayama. A second question asks how many initial rows suffice if only *pairwise* products may be taken. Page 481 gives a sharp result for large length. The degree theorem will determine the growth in the statistical realization problem on page~368 of the companion.
+On a finite flat disk one may generate all integral evaluation rows by the same monomials on lifts, by Nakayama. A second question asks how many initial rows suffice if only *pairwise* products may be taken. Page 494 gives a sharp result for large length. The degree theorem will determine the growth in the statistical realization problem on page~368 of the companion.
 
 #pagebreak()
-#tag[DIFFERENTIATING A RELATION   /   478]
+#tag[DIFFERENTIATING A RELATION   /   491]
 = Why a monomial of high degree needs company
 Choose coordinates simultaneously maximizing $dim V_j$ for all $j$. These are open conditions given by minors in the coefficients of the coordinate change. There are only finitely many relevant degrees since the $n$th power of the maximal ideal is zero. The intersection is nonempty by irreducibility of the open set of invertible jets and infinitude of $K$. Write $D$ for the first degree giving the whole algebra.
 
@@ -8746,15 +8980,15 @@ For a proof let $P$ of degree $j$ be any polynomial relation at the chosen coord
 Differentiation gives $a_p a_q partial_i P(a) in V_j$. If the leading monomial $M$ of $P$ contains $X_i$, the polynomial $X_p X_q partial_i P$ therefore gives, after subtracting a polynomial of degree at most $j$, a relation with leading monomial $X_p X_q M slash X_i$. The coefficient is nonzero and the term order is preserved on the terms differentiated. This proves the contrapositive of the displayed rule.
 
 #pagebreak()
-#tag[EQUALITY AND RANK PROFILES   /   479]
+#tag[EQUALITY AND RANK PROFILES   /   492]
 = The exact obstruction
-From $X_1^D$ take divisors and replace disjoint pairs of factors by arbitrary other variables. This produces every monomial of weighted degree at most $D$ for weights $1,2,dots,2$. Hence $W_k (D)<=n$ and gives the upper bound on page 477.
+From $X_1^D$ take divisors and replace disjoint pairs of factors by arbitrary other variables. This produces every monomial of weighted degree at most $D$ for weights $1,2,dots,2$. Hence $W_k (D)<=n$ and gives the upper bound on page 490.
 
 Conversely take the quotient killing all monomials of weighted degree greater than $D$. Every local change with identity linear part preserves this ideal in both directions. Indeed all added terms have weight at least two. Any linear change preserves the span through each ordinary degree, so factoring an arbitrary change into these two operations leaves the dimensions unchanged. The power $X_1^D$ still requires degree $D$. This proves sharpness. One may enlarge the lower set by further powers of $X_1$ to reach any intermediate length. The enlarged algebra surjects onto the extremal one. #h(1fr) □
 
-#band[*Rank profiles.* A sequence of maximal dimensions $dim V_j$ in $k$ generators occurs exactly when it counts, through each degree, the members of a finite nonempty lower set closed under replacing two letters by one as on page 478.]
+#band[*Rank profiles.* A sequence of maximal dimensions $dim V_j$ in $k$ generators occurs exactly when it counts, through each degree, the members of a finite nonempty lower set closed under replacing two letters by one as on page 491.]
 
-Necessity is page 478. For sufficiency use the monomial quotient defined by the complement. Every replacement of one variable in a forbidden monomial by a product of two variables still gives a forbidden monomial. Repeating the operation permits every higher-degree replacement. Thus changes tangent to the identity again preserve the ideal, and the argument of the first paragraph gives the entire sequence.
+Necessity is page 491. For sufficiency use the monomial quotient defined by the complement. Every replacement of one variable in a forbidden monomial by a product of two variables still gives a forbidden monomial. Repeating the operation permits every higher-degree replacement. Thus changes tangent to the identity again preserve the ideal, and the argument of the first paragraph gives the entire sequence.
 
 This last invariance is the monomial case of the derivation criterion in #link("https://www.math.purdue.edu/~wlodarcz/singularities/Seattle.pdf#page=46")[Kollár, Resolution of Singularities, Proposition 82], with the square of the maximal ideal. Here the rank argument applies it to the leading ideal reached by maximizing the dimensions in *any* given algebra.
 
@@ -8762,24 +8996,24 @@ This last invariance is the monomial case of the derivation criterion in #link("
 In two variables the standard list $1,x,y,x^2,x y,x^3$ has length six. It obeys the replacement rule. The six monomials of degree at most two therefore have rank only five in every invertible local chart, even though their number equals the length.
 
 #pagebreak()
-#tag[A FINITE COORDINATE ALGORITHM   /   480]
+#tag[A FINITE COORDINATE ALGORITHM   /   493]
 = Improving a given system of generators
 The proof gives a deterministic procedure over a field with exact linear algebra. Start with any generators and compute all ranks and an ordered basis by reduction of their values in the algebra. The evaluation matrix has one column per monomial, visited in increasing term order. Stop after the first degree $D$ at which the rank is $n$.
 
-If $D<=D_k (n)$ the requested bound already holds. Otherwise make $X_1^D$ standard as on page 478. One can try $X_1+sum_(i>1) b_i X_i$ with $b_i in {0,dots,D}$. A nonzero polynomial of degree at most $D$ cannot vanish on this grid, and the power test restricted to coefficient one on $X_1$ is nonzero by homogeneity. A linear change alters none of the ranks.
+If $D<=D_k (n)$ the requested bound already holds. Otherwise make $X_1^D$ standard as on page 491. One can try $X_1+sum_(i>1) b_i X_i$ with $b_i in {0,dots,D}$. A nonzero polynomial of degree at most $D$ cannot vanish on this grid, and the power test restricted to coefficient one on $X_1$ is nonzero by homogeneity. A linear change alters none of the ranks.
 
 #band[There must be a standard monomial whose contraction of two letters to one is nonstandard. The coordinate change determined by this violation strictly improves at least one rank, without decreasing any other rank.]
 
-Indeed otherwise the counting argument on page 479 contradicts the value of $D$. Take the relation for the nonstandard contraction, in degree $j$. Under the corresponding quadratic perturbation of page 478 the derivative of its evaluation is outside $V_j$. Its leading monomial is precisely the standard one of degree $j+1$, and the smaller terms cannot generate this monomial. Thus some augmented minor of order $dim V_j+1$ has nonzero first derivative, using the old basis columns and this relation as the last column.
+Indeed otherwise the counting argument on page 492 contradicts the value of $D$. Take the relation for the nonstandard contraction, in degree $j$. Under the corresponding quadratic perturbation of page 491 the derivative of its evaluation is outside $V_j$. Its leading monomial is precisely the standard one of degree $j+1$, and the smaller terms cannot generate this monomial. Thus some augmented minor of order $dim V_j+1$ has nonzero first derivative, using the old basis columns and this relation as the last column.
 
 For each old rank also retain a minor that is nonzero at zero. The product with the improved minor is a nonzero polynomial in the perturbation parameter. Each minor has at most $n$ columns of degrees at most $D$. Thus testing more than $(D+2)n D$ different integers suffices to find a simultaneous improvement.
 
 The sum of ranks through degree $n-1$ increases strictly and is bounded by $n^2$. This proves termination. If one continues to a list closed under the replacement rule, that condition alone need not certify simultaneous rank maximality for the starting algebra. The algorithm only needs the bound on the first degree of spanning.
 
 #pagebreak()
-#tag[PRODUCTS OF ACTION MATRICES   /   481]
+#tag[PRODUCTS OF ACTION MATRICES   /   494]
 = A dimension bound attained by two factors
-Return to the split integral action of page 132. Restrict its first input to a list of $q$ rows from the order $A$. Keep the resulting tensor, allowing invertible changes of bases on all three legs. We want the span of the pairwise products of the input functions, including their squares, to be the entire order. This is a specified recovery operation, with dimension lower bound $binom(q+1,2)>=n$ at rank $n$.
+Return to the split integral action of page 145. Restrict its first input to a list of $q$ rows from the order $A$. Keep the resulting tensor, allowing invertible changes of bases on all three legs. We want the span of the pairwise products of the input functions, including their squares, to be the entire order. This is a specified recovery operation, with dimension lower bound $binom(q+1,2)>=n$ at rank $n$.
 
 #band[*Two-factor theorem.* Suppose the special algebra over a field of characteristic zero is generated by $k$ elements. Write $q_0$ for the least integer with $binom(q_0+1,2)>=n$. If $q_0>=2^(k+2)-1$, a general list of exactly $q_0$ rows suffices. In every rank at most $min(n,max(q_0,2^(k+2)-1))$ suffice.]
 
@@ -8788,10 +9022,10 @@ In particular the dimension lower bound is attained eventually at any fixed numb
 == Recovery when the diagonal basis is hidden
 View the slices of the restricted tensor as maps between the input and output modules. Choose an invertible linear combination $B$ of the slices, meaning one with unit determinant. It exists since the rows do not all vanish at any one label on reduction. Avoid the finite set of corresponding hyperplanes over the infinite residue field. If the diagonal entries of the combination in the original basis are the values of $b$, then $b$ is a unit in $A$. Indeed the determinant of multiplication by $b$ is their product.
 
-For each slice $C_i$ take $B^(-1) C_i$. Compute the module spanned by all products of two of these endomorphisms. In the diagonal basis it represents precisely $b^(-2) A=A$. Changing the input and output bases merely conjugates this result on the input module. Thus a basis of the recovered module restores the original action, and page 133 recovers the order. This procedure uses the integral maps themselves.
+For each slice $C_i$ take $B^(-1) C_i$. Compute the module spanned by all products of two of these endomorphisms. In the diagonal basis it represents precisely $b^(-2) A=A$. Changing the input and output bases merely conjugates this result on the input module. Thus a basis of the recovered module restores the original action, and page 146 recovers the order. This procedure uses the integral maps themselves.
 
 #pagebreak()
-#tag[FUNCTIONALS OF SMALL RANK   /   482]
+#tag[FUNCTIONALS OF SMALL RANK   /   495]
 = Bounding the obstruction by its tangent space
 In this proof $A$ denotes the special algebra of dimension $n$, after extension to an algebraic closure. For a nonzero functional $lambda$ put
 $ B_lambda (x,y)=lambda(x y), quad r="rank" B_lambda, quad I=ker B_lambda. $
@@ -8808,9 +9042,9 @@ Write $A$ as a quotient of a polynomial ring in $k$ variables. Lift $I$ to an id
 A bad list $v_1,dots,v_q$ with products failing to span is totally isotropic for at least one $B_lambda$. At large $r$ the independent equations of isotropy suffice to exclude such lists generically. At small $r$ this need not hold just by counting the ambient functionals. The bound above pays for those exceptional ranks.
 
 #pagebreak()
-#tag[ISOTROPIC LISTS   /   483]
+#tag[ISOTROPIC LISTS   /   496]
 = Counting constraints on the rows
-Fix one functional of rank $r$ on page 482. In the nondegenerate quotient let the $q$ vectors span a space of dimension $s<=min(q,floor(r slash 2))$. Isotropy has codimension
+Fix one functional of rank $r$ on page 495. In the nondegenerate quotient let the $q$ vectors span a space of dimension $s<=min(q,floor(r slash 2))$. Isotropy has codimension
 $ (r-s)(q-s)+s(s+1) slash 2 $
 in the full space of lists, on this stratum. Indeed select $s$ independent columns, for which the $s(s+1) slash 2$ pairing equations have independent differentials by nondegeneracy. One can prescribe the pairings of each column variation against the chosen columns arbitrarily and then symmetrize. Each remaining vector must lie in their span. Lifting back through the radical is unrestricted.
 
@@ -8818,31 +9052,31 @@ in the full space of lists, on this stratum. Indeed select $s$ independent colum
 
 The displayed quadratic decreases to the last allowed $s$, as is seen by taking consecutive differences. For $r>=2q$ substitute $q$. For $r=2s$ or $2s+1$ at the smaller bound the values are $s q-s(s-1) slash 2$ and $(s+1)(q-s slash 2)$ respectively. Both satisfy the stated estimate.
 
-If $binom(q+1,2)>=n$ and $q+1>=2^(k+2)$, the codimension exceeds the dimension of the projective locus on page 482 in every rank. The union of bad lists is contained in a proper closed subset by the incidence dimension estimate. The failure of spanning itself is closed by minors, so a general list works over the original infinite field. A full basis always works if the bound exceeds $n$. This proves page 481. #h(1fr) □
+If $binom(q+1,2)>=n$ and $q+1>=2^(k+2)$, the codimension exceeds the dimension of the projective locus on page 495 in every rank. The union of bad lists is contained in a proper closed subset by the incidence dimension estimate. The failure of spanning itself is closed by minors, so a general list works over the original infinite field. A full basis always works if the bound exceeds $n$. This proves page 494. #h(1fr) □
 
 == A limitation without a generator bound
 For $A=K ⊕ M$ with $M^2=0$ and $dim M=n-1$, at least $n$ rows are needed. After dividing by a unit in their span, one may include one and take all other rows in $M$. Pairwise products give nothing beyond that span. Such a special fiber occurs for the split order $O bold(1)+t O^n$. Thus a bound just in terms of the dimension of the symmetric square could not hold for unrestricted embedding dimension.
 
 #pagebreak()
-#tag[FIXING THE POLYNOMIAL LIST   /   484]
+#tag[FIXING THE POLYNOMIAL LIST   /   497]
 = One list before the algebra is known
-The list on page 481 could be chosen using a particular multiplication table. In fact after allowing local coordinate changes there is a simultaneous version. Use $k,N$ as on page 477 and a number of rows $q$ sufficient by page 481 at rank $N$.
+The list on page 494 could be chosen using a particular multiplication table. In fact after allowing local coordinate changes there is a simultaneous version. Use $k,N$ as on page 490 and a number of rows $q$ sufficient by page 494 at rank $N$.
 
-#band[There are $q$ polynomials with rational coefficients of degree at most $D_k (N)$ such that in every local algebra of length at most $N$ as on page 477, some invertible local coordinate choice makes their pairwise products span the algebra.]
+#band[There are $q$ polynomials with rational coefficients of degree at most $D_k (N)$ such that in every local algebra of length at most $N$ as on page 490, some invertible local coordinate choice makes their pairwise products span the algebra.]
 
-If $q=N$ and the actual rank is smaller, a full basis and extra rows work there. In every other case the same upper bound on the number of rows applies at the smaller rank. Choose the standard monomials in the chart on page 478. There are only finitely many possible lists $Lambda$. On each corresponding monomial quotient all the elements can be represented in degree at most $D_k (N)$. Thus the spanning condition on $q$ polynomials of that degree is open nonempty by page 481. Take rational coefficients in the intersection, using the monomial presentations over the rationals.
+If $q=N$ and the actual rank is smaller, a full basis and extra rows work there. In every other case the same upper bound on the number of rows applies at the smaller rank. Choose the standard monomials in the chart on page 491. There are only finitely many possible lists $Lambda$. On each corresponding monomial quotient all the elements can be represented in degree at most $D_k (N)$. Thus the spanning condition on $q$ polynomials of that degree is open nonempty by page 494. Take rational coefficients in the intersection, using the monomial presentations over the rationals.
 
 == Lifting a choice
-Use a graded lexicographic order on page 478. In the truncation below degree $n$, choose positive integer weights realizing that order, with one common large part to enforce total degree. Replace each variable in the relations by $t^(-b_i) X_i$ for these weights $b_i$. Normalize every pivot by its highest weight. The nonleading tails approach zero, so the quotient projection onto the standard monomials extends to $t=0$ with the specified monomial quotient. Page 476 used the lowest weight. Here the pivots have highest weight.
+Use a graded lexicographic order on page 491. In the truncation below degree $n$, choose positive integer weights realizing that order, with one common large part to enforce total degree. Replace each variable in the relations by $t^(-b_i) X_i$ for these weights $b_i$. Normalize every pivot by its highest weight. The nonleading tails approach zero, so the quotient projection onto the standard monomials extends to $t=0$ with the specified monomial quotient. Page 489 used the lowest weight. Here the pivots have highest weight.
 
 The chosen products still span close to zero, or over an arbitrary field outside the finite set of zeros of a suitable nonzero minor in $t$. Pulling back at a nonzero such value gives the promised coordinates. The same list generates by products on a finite flat family by taking lifts as before.
 
 The degree theorem and the two-factor theorem thus limit different resources. One bounds the maximal polynomial degree in a chosen system of local coordinates. The other bounds how many input functions are needed when the endomorphisms may be composed once.
 
 #pagebreak()
-#tag[THE PLANE PROFILE   /   485]
+#tag[THE PLANE PROFILE   /   498]
 = The fewest available rows in every degree
-Take $k=2$. For a fixed length $n$ we can minimize the optimized ranks of page 479 in *all* degrees simultaneously. Let $D=D_2 (n)$, $r=n-W_2 (D)$, $c=ceil((D+1) slash 2)$. Put, for $0<=j<=D$,
+Take $k=2$. For a fixed length $n$ we can minimize the optimized ranks of page 492 in *all* degrees simultaneously. Let $D=D_2 (n)$, $r=n-W_2 (D)$, $c=ceil((D+1) slash 2)$. Put, for $0<=j<=D$,
 $ e_j=min(j+1,D+1-j)+bold(1)_(c<=j<c+r). $
 
 #band[For every plane algebra of length $n$ and general coordinates,
@@ -8852,19 +9086,19 @@ One monomial algebra gives equality at every degree in every invertible local ch
 Start with the monomials of weight at most $D$ for weights one and two. On the next weight add $r$ monomials in decreasing order of the second exponent. The added list stops before $X_1^(D+1)$. This lower set obeys the contraction rule since the only change preserving the weight replaces two copies of $X_1$ by $X_2$. Its counts are precisely $e_j$, proving attainability.
 
 == An inequality between two levels
-Let $h_j$ denote the exact degree counts in any nonempty list of page 479. If $h_j>0$ for $j>=2$, then
+Let $h_j$ denote the exact degree counts in any nonempty list of page 492. If $h_j>0$ for $j>=2$, then
 $ h_(j-1)>=min(j,h_j+1). $
 Indeed identify monomials by the exponent of $X_2$ in the path of vertices $0,dots,j$. Removing one letter corresponds to taking all incident edges, viewed as vertices of the shorter path. A nonempty set of $s$ vertices meets at least $min(s,j)$ edges, by counting the complementary runs. Remove two letters in this way and add either letter. The last operation increases cardinality by at least one. This proves the inequality.
 
-If $h_j<e_j$ at some degree, then $h_(j+l)<=max(0,h_j-l)$ for all $l>=0$ by the inequality. Yet $e_(j+l)>=e_j-l-1$ up to degree $D$. Thus no later count can exceed the displayed extremal count. All counts above $D$ vanish by page 477. Since the two totals are $n$, the original cumulative counts can never fall below the claimed bound.
+If $h_j<e_j$ at some degree, then $h_(j+l)<=max(0,h_j-l)$ for all $l>=0$ by the inequality. Yet $e_(j+l)>=e_j-l-1$ up to degree $D$. Thus no later count can exceed the displayed extremal count. All counts above $D$ vanish by page 490. Since the two totals are $n$, the original cumulative counts can never fall below the claimed bound.
 
 #pagebreak()
-#part[Guide   /   Theory and applications][TOPIC INDEX   /   486]
+#part[Guide   /   Theory and applications][TOPIC INDEX   /   499]
 = Theory and evaluation <routes>
 Follow the first column to the start of each section. The next index covers real critical points, singularities and inverse problems.
 
 #set text(size:11.4pt)
-#table(columns: (13%, 29%, 58%), stroke: none, inset: 2.25pt,
+#table(columns: (13%, 29%, 58%), stroke: none, inset: 1.9pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<axioms>)[2–5]], [Introduction], [Rules, theorem, relation to prior work and one example.],
  [#link(<three-sites>)[6–18]], [Three sites], [Uniqueness, tensor products and the weighted Hall test.],
@@ -8887,55 +9121,57 @@ Follow the first column to the start of each section. The next index covers real
  [#link(<tripod-product>)[116–120]], [Multiplication], [The discriminant and two tests for étaleness.],
  [#link(<characters>)[121–124]], [Characters], [Comparison with the split action and the mixed limit.],
  [#link(<mixed-dual>)[125–131]], [Colengths], [Exact inversion and two multiplicity distributions.],
- [#link(<action>)[132–139]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
- [#link(<scale>)[140–147]], [Scale variation], [Second variation and statistical examples.],
- [#link(<curves>)[148–156]], [Critical curves], [Hilbert functions and a real index bound.],
- [#link(<orientation>)[157–159]], [Real orientation], [Positive probes recover sign data at a sharp binary cost.],
- [#link(<branches>)[160–176]], [Whole branches], [Adaptive queries, tie resolution and precision.],
- [#link(<quotas>)[177–203]], [Counts and indices], [Optimal costs with optional or compulsory branches.],
- [#link(<block-test>)[204–220]], [Block observations], [Conditional flags, exact inverse and sharp separations.],
- [#link(<trace-degree>)[221–224]], [Trace degree], [Unit, trace, Hermite form and multiplication.],
- [#link(<pairs-test>)[225–231]], [One polynomial], [Pair orientations and a four-root obstruction.],
- [#link(<flag-tree>)[232–239]], [Hidden triples], [Orthogonal recovery of contacts and its first failure.],
- [#link(<coincidence>)[240–251]], [Coincidences], [Diagonal, common frame and a sharp arity gap.],
- [#link(<arity-gap>)[252–262]], [Number of copies], [Moment theorem and unbounded arity separation.],
- [#link(<local-linear>)[263–267]], [Linear combinations], [Distinct sheets, trace duality and a tied critical value.],
- [#link(<stable-refinement>)[268–272]], [Refinement], [Coarsest pricing partition and an anonymous simulation.])
+ [#link(<edge-inverse>)[132–137]], [Inversion], [The matrix cost, a supporting flag and an exact inverse.],
+ [#link(<matrix-tangent>)[138–144]], [Matrix families], [From valuations to semisimplification and orbit closures.],
+ [#link(<action>)[145–152]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
+ [#link(<scale>)[153–160]], [Scale variation], [Second variation and statistical examples.],
+ [#link(<curves>)[161–169]], [Critical curves], [Hilbert functions and a real index bound.],
+ [#link(<orientation>)[170–172]], [Real orientation], [Positive probes recover sign data at a sharp binary cost.],
+ [#link(<branches>)[173–189]], [Whole branches], [Adaptive queries, tie resolution and precision.],
+ [#link(<quotas>)[190–216]], [Counts and indices], [Optimal costs with optional or compulsory branches.],
+ [#link(<block-test>)[217–233]], [Block observations], [Conditional flags, exact inverse and sharp separations.],
+ [#link(<trace-degree>)[234–237]], [Trace degree], [Unit, trace, Hermite form and multiplication.],
+ [#link(<pairs-test>)[238–244]], [One polynomial], [Pair orientations and a four-root obstruction.],
+ [#link(<flag-tree>)[245–252]], [Hidden triples], [Orthogonal recovery of contacts and its first failure.],
+ [#link(<coincidence>)[253–264]], [Coincidences], [Diagonal, common frame and a sharp arity gap.],
+ [#link(<arity-gap>)[265–275]], [Number of copies], [Moment theorem and unbounded arity separation.],
+ [#link(<local-linear>)[276–280]], [Linear combinations], [Distinct sheets, trace duality and a tied critical value.],
+ [#link(<stable-refinement>)[281–285]], [Refinement], [Coarsest pricing partition and an anonymous simulation.])
 
-#band[*Next.* #link(<further>)[Real questions and inverse problems, 487]. The companion *Critical points of linear covariance models* specializes the evaluation action to likelihoods.]
+#band[*Next.* #link(<further>)[Real questions and inverse problems, 500]. The companion *Critical points of linear covariance models* specializes the evaluation action to likelihoods.]
 
 #pagebreak()
-#tag[TOPIC INDEX   /   487]
+#tag[TOPIC INDEX   /   500]
 = Real questions and inverse problems <further>
 The real and singularity theoretic arguments below use selected parts of the evaluation theory. The marked and signed results specify the additional data they require.
 
 #set text(size:11.4pt)
 #table(columns: (13%, 29%, 58%), stroke: none, inset: 4.95pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
- [#link(<signed>)[273–287]], [Signed tropicalization], [Generators, sparse probes and duality on small projections.],
- [#link(<recognition>)[288–301]], [Gradient orders], [One stationary reading and the signed inverse problem.],
- [#link(<ordinary>)[302–316]], [The marked inverse], [Affine configurations, height precision and sharpness.],
- [#link(<families>)[317–321]], [Analytic equivalence], [A joint comparison with given critical values.],
- [#link(<metric>)[322–326]], [A distance on orders], [Submodularity and the first order of disagreement.],
- [#link(<stationary>)[327–330]], [Stationary heights], [The relative differential kernel, interpolation by jets and conductor exponents.],
- [#link(<inertia>)[331–340]], [Real Morse indices], [Generation of a gradient ideal, precision, minimal data and product orders.],
- [#link(<caustic>)[341–345]], [Caustic], [A bound for the multiplicity in a versal deformation and its equality case.],
- [#link(<maxwell>)[346–349]], [Maxwell and Stokes], [Heights on generic lines, pair readings and linear relations.],
- [#link(<polar>)[350–354]], [The polar curve], [A sharp Maxwell minimum and a contact estimate on every subset.],
- [#link(<pham>)[355–359]], [Pham singularities], [All four multiplicities from a product of roots of unity.],
- [#link(<four>)[360–366]], [The Milnor algebra], [Four full readings on a generic line from the abstract special algebra.],
- [#link(<newton>)[367–370]], [Newton diagrams], [Symbolic ranks and a closed homogeneous formula.],
- [#link(<sampling>)[371–373]], [Measurement], [A positive scale and smaller parameter spaces.],
- [#link(<jets>)[374–380]], [Higher jets], [Colength, discriminants and real contact bounds.],
- [#link(<socle>)[381–385]], [The height class], [A real modulus in two infinite plane series.],
- [#link(<realforms>)[386–396]], [Real right classes], [A sharp sign bound for the central germ.],
- [#link(<plane>)[397–410]], [Plane contact classes], [Recovery in general directions and an exceptional family.],
- [#link(<contact>)[411–420]], [Principal ideals], [Contact uniqueness and three full readings.],
- [#link(<reciprocal>)[421–431]], [Reciprocal directions], [All stationary orders of a weighted $D_n$ family.],
- [#link(<radial>)[432–441]], [Polar fibers], [Scaling, cyclic covers, orbit readings and signs.],
- [#link(<inverse-ring>)[442–453]], [The inverse algebra], [Rigidity, the nine flexes, multiplicities and the trace.],
- [#link(<ade-fiber>)[454–469]], [Simple types], [The inverse order, conductors, socles and real classes.],
- [#link(<resolvents>)[470–476]], [Resolvents], [Plane pencils, trees, compression and finite quotients.],
- [#link(<optimal-degree>)[477–485]], [Degree and products], [Optimal local coordinates and shorter first legs.])
+ [#link(<signed>)[286–300]], [Signed tropicalization], [Generators, sparse probes and duality on small projections.],
+ [#link(<recognition>)[301–314]], [Gradient orders], [One stationary reading and the signed inverse problem.],
+ [#link(<ordinary>)[315–329]], [The marked inverse], [Affine configurations, height precision and sharpness.],
+ [#link(<families>)[330–334]], [Analytic equivalence], [A joint comparison with given critical values.],
+ [#link(<metric>)[335–339]], [A distance on orders], [Submodularity and the first order of disagreement.],
+ [#link(<stationary>)[340–343]], [Stationary heights], [The relative differential kernel, interpolation by jets and conductor exponents.],
+ [#link(<inertia>)[344–353]], [Real Morse indices], [Generation of a gradient ideal, precision, minimal data and product orders.],
+ [#link(<caustic>)[354–358]], [Caustic], [A bound for the multiplicity in a versal deformation and its equality case.],
+ [#link(<maxwell>)[359–362]], [Maxwell and Stokes], [Heights on generic lines, pair readings and linear relations.],
+ [#link(<polar>)[363–367]], [The polar curve], [A sharp Maxwell minimum and a contact estimate on every subset.],
+ [#link(<pham>)[368–372]], [Pham singularities], [All four multiplicities from a product of roots of unity.],
+ [#link(<four>)[373–379]], [The Milnor algebra], [Four full readings on a generic line from the abstract special algebra.],
+ [#link(<newton>)[380–383]], [Newton diagrams], [Symbolic ranks and a closed homogeneous formula.],
+ [#link(<sampling>)[384–386]], [Measurement], [A positive scale and smaller parameter spaces.],
+ [#link(<jets>)[387–393]], [Higher jets], [Colength, discriminants and real contact bounds.],
+ [#link(<socle>)[394–398]], [The height class], [A real modulus in two infinite plane series.],
+ [#link(<realforms>)[399–409]], [Real right classes], [A sharp sign bound for the central germ.],
+ [#link(<plane>)[410–423]], [Plane contact classes], [Recovery in general directions and an exceptional family.],
+ [#link(<contact>)[424–433]], [Principal ideals], [Contact uniqueness and three full readings.],
+ [#link(<reciprocal>)[434–444]], [Reciprocal directions], [All stationary orders of a weighted $D_n$ family.],
+ [#link(<radial>)[445–454]], [Polar fibers], [Scaling, cyclic covers, orbit readings and signs.],
+ [#link(<inverse-ring>)[455–466]], [The inverse algebra], [Rigidity, the nine flexes, multiplicities and the trace.],
+ [#link(<ade-fiber>)[467–482]], [Simple types], [The inverse order, conductors, socles and real classes.],
+ [#link(<resolvents>)[483–489]], [Resolvents], [Plane pencils, trees, compression and finite quotients.],
+ [#link(<optimal-degree>)[490–498]], [Degree and products], [Optimal local coordinates and shorter first legs.])
 
 #band[*Back to the theory.* #link(<routes>)[Line theorem, ideal geometry, evaluation and matrix comparisons]. For a short entry to the real applications see the reader’s guide.]

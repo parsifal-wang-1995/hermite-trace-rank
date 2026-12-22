@@ -25,7 +25,7 @@ def minors(v):
 
 
 def uniform_squared(v):
-    """Page 139 at a=1/2, exp(-2s)=1/2. Require the size symmetry first."""
+    """Page 152 at a=1/2, exp(-2s)=1/2. Require the size symmetry first."""
     table = minors(v)
     groups = [{val for subset, val in table.items() if len(subset) == j}
               for j in range(v.cols + 1)]
