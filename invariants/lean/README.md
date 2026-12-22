@@ -4,11 +4,11 @@ This is a standalone Lake project. It pins Lean and mathlib to **v4.37.0**. All 
 
 ## Comparing orders
 
-[JointMetric.lean](DegreeInvariants/JointMetric.lean) proves the joint submodularity of the finite-dimensional image size as both the input subspace and the kernel change. It covers modular lengths, finite weighted sums, passage to an infimum, monotonicity of unique minimizing prices, the comparison between two constant-price slices, the induced metric axioms and contraction under joining a common submodule. The [paper](../../foundation/evaluation.pdf#page=35) supplies the Smith integral, the price formula and boundary estimates required to apply these abstract results to evaluation actions.
+[JointMetric.lean](DegreeInvariants/JointMetric.lean) proves the joint submodularity of the finite-dimensional image size as both the input subspace and the kernel change. It covers modular lengths, finite weighted sums, passage to an infimum, monotonicity of unique minimizing prices, the comparison between two constant-price slices, the induced metric axioms and contraction under joining a common submodule. The [paper](../../foundation/evaluation.pdf#page=271) supplies the Smith integral, the price formula and boundary estimates required to apply these abstract results to evaluation actions.
 
 ## Positive probes and the ten-coordinate model
 
-[PositiveProbes.lean](DegreeInvariants/PositiveProbes.lean) proves the scalar relation test and reconstruction up to reversal from comparisons with one reference. The reduction of the conductor calculation to this relation is in [the foundation paper](../../foundation/evaluation.pdf#page=27).
+[PositiveProbes.lean](DegreeInvariants/PositiveProbes.lean) proves the scalar relation test and reconstruction up to reversal from comparisons with one reference. The reduction of the conductor calculation to this relation is in [the foundation paper](../../foundation/evaluation.pdf#page=106).
 
 [CovarianceJets.lean](DegreeInvariants/CovarianceJets.lean) checks positivity, mass, the three homogeneous moment identities for the logarithm, the four leading critical directions, the relation coefficients and the two determinant sign chambers of [the statistical application](../../applications/statistics/indices.pdf#page=22). Substitute `u = c(1-c)` and `v = c²(1-c)t`. The positivity proof covers a box containing the whole parameter range. These results do not formalize local analytic finiteness, versality or the entire application.
 

@@ -1,4 +1,4 @@
-"""Independent first jets, mixed partials and signed pole tests in Part XIV."""
+"""Independent first jets, mixed partials and signed pole tests in Part XVI."""
 
 from itertools import combinations, product
 from math import ceil, log2

@@ -1,4 +1,4 @@
-"""Direct checks of the reconstruction and first invisible changes in Part XV."""
+"""Direct checks of the reconstruction and first invisible changes in Part XVII."""
 
 from itertools import product
 from math import prod
@@ -114,7 +114,7 @@ def case(k, d, s):
 
 
 def coplanar():
-    # The four planar columns on page 182 and their two quartic supplements.
+    # The four planar columns on page 259 and their two quartic supplements.
     import sympy as sp
 
     x, y, r, u, h = sp.symbols("x y r u h")
@@ -130,7 +130,7 @@ def coplanar():
 
 
 def plane_pair():
-    """Check both cubic starting configurations and the rational chart on p. 188."""
+    """Check both cubic starting configurations and the rational chart on p. 265."""
     import sympy as sp
 
     x, y = sp.symbols("x y")

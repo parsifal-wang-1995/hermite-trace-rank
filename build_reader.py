@@ -18,7 +18,7 @@ URL = "https://reader.invalid/"
 FILES = {"G": "reader", "F": "foundation/evaluation", "S": "applications/statistics/indices"}
 TITLES = {
     "G": "Reader’s guide",
-    "F": "Evaluation actions on finite fibers",
+    "F": "Arithmetic tensor geometry on a line",
     "S": "Critical points of linear covariance models",
 }
 COUNTS = {key: (10 if key == "G" else PAPERS[stem]) for key, stem in FILES.items()}
@@ -158,7 +158,7 @@ def assemble(guide_only=False):
         book.set_page_labels(labels)
         book.set_metadata(
             {
-                "title": "Evaluation actions and statistical models",
+                "title": "From tensor geometry to finite algebras",
                 "subject": "Arithmetic tensor geometry and nonlinear algebra",
             }
         )

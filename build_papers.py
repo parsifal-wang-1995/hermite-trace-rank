@@ -8,17 +8,18 @@ import pymupdf
 import typst
 
 ROOT = Path(__file__).resolve().parent
-PAPERS = {"foundation/evaluation": 431, "applications/statistics/indices": 374}
+PAPERS = {"foundation/evaluation": 436, "applications/statistics/indices": 374}
 GUIDES = {
-    "foundation/evaluation": (372, 393, 396, 402, 404, 406, 410, 416, 426, 356, 369, 2, 7, 145, 287, 335, 431),
+    "foundation/evaluation": (2, 3, 4, 5, 6, 22, 46, 56, 66, 81, 435),
     "applications/statistics/indices": (2, 17, 368, 323, 96, 173, 47, 102, 233, 273, 280, 297, 329, 344, 352, 357, 374),
 }
 INDEXES = {
-    "foundation/evaluation": (2, 10, 18, 27, 30, 35, 40, 44, 54, 59, 63, 68, 73, 80, 84, 87, 94, 99, 110, 124, 134, 145, 160, 174, 189, 206, 233, 243, 255, 271, 278, 287, 304, 308, 315, 323, 335, 346, 351, 356, 369, 372, 381, 391, 396, 406, 410, 416, 422, 426),
+    "foundation/evaluation": (2, 6, 19, 22, 31, 41, 46, 56, 60, 66, 72, 76, 81, 89, 97, 106, 109, 126, 153, 170, 174, 181, 189, 201, 212, 217),
     "applications/statistics/indices": (2, 17, 28, 41, 47, 63, 90, 102, 110, 121, 126, 140, 146, 155, 173, 184, 192, 203, 211, 219, 230, 233, 250, 273, 280, 297, 323, 329, 344, 352, 357, 368),
 }
+FURTHER = {"foundation/evaluation": (222, 237, 251, 266, 271, 276, 280, 290, 295, 299, 304, 309, 316, 320, 323, 330, 335, 346, 360, 370, 381, 391, 403, 419, 426)}
 PARTS = {
-    "foundation/evaluation": (1, 2, 18, 30, 40, 54, 73, 87, 94, 99, 110, 124, 134, 145, 160, 174, 189, 206, 233, 243, 255, 271, 278, 287, 304, 315, 323, 335, 346, 356, 372, 396, 416, 431),
+    "foundation/evaluation": (1, 2, 6, 22, 46, 66, 81, 97, 109, 126, 153, 170, 181, 189, 201, 212, 222, 237, 251, 266, 276, 290, 309, 323, 330, 335, 346, 360, 370, 381, 391, 403, 419, 426, 435),
     "applications/statistics/indices": (1, 2, 17, 28, 41, 47, 63, 90, 102, 110, 126, 146, 155, 173, 184, 192, 203, 219, 233, 250, 273, 280, 297, 323, 329, 344, 352, 357, 368, 374),
 }
 
@@ -49,6 +50,13 @@ def build(stem, pages, check_only=False):
                       if link.get("page", -1) > 0)
         if index[:len(INDEXES[stem])] != INDEXES[stem]:
             raise ValueError(f"Check topic index destinations in {stem}: {index}")
+        if stem in FURTHER:
+            if pages not in index:
+                raise ValueError("Missing link to the second index")
+            targets = tuple(link["page"]+1 for link in doc[-1].get_links()
+                            if link.get("page", -1) > 0)
+            if targets != FURTHER[stem] + (guide[-1],):
+                raise ValueError(f"Check the second index in {stem}: {targets}")
         sections = src.read_text(encoding="utf-8").split("#pagebreak()")
         if len(sections) != pages:
             raise ValueError(f"Check manual page breaks in {stem}")

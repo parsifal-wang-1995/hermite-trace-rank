@@ -1,4 +1,4 @@
-"""Finite, exact tests for Evaluation actions on finite fibers (SymPy 1.14)."""
+"""Finite, exact tests for Arithmetic tensor geometry on a line (SymPy 1.14)."""
 
 from itertools import combinations, combinations_with_replacement, permutations, product
 from sympy import Matrix, Poly, QQ, Rational, Symbol, oo
@@ -25,7 +25,7 @@ def minors(v):
 
 
 def uniform_squared(v):
-    """Page 9 at a=1/2, exp(-2s)=1/2. Require the size symmetry first."""
+    """Page 88 at a=1/2, exp(-2s)=1/2. Require the size symmetry first."""
     table = minors(v)
     groups = [{val for subset, val in table.items() if len(subset) == j}
               for j in range(v.cols + 1)]

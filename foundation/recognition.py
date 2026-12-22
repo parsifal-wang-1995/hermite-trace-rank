@@ -1,4 +1,4 @@
-"""Recognition of gradient orders, Evaluation actions on finite fibers, Part XIV.
+"""Recognition of gradient orders, Arithmetic tensor geometry on a line, Part XVI.
 
 All exponents are integer orders on the splitting disk. The flag hypothesis
 can be checked independently from the ordinary scalar table. The direct
@@ -67,7 +67,7 @@ def _check_basis(coords, matrix, expected):
     """Check the strict-step minors and closure under each coordinate.
 
     The rows are expected to be independent after division by their
-    individual content. This suffices for the bases in Part XIV.
+    individual content. This suffices for the bases in Part XVI.
     """
     weighted = sorted(((min(map(order, row)), row) for row in matrix), key=lambda z: z[0])
     weights = tuple(w for w, _ in weighted)

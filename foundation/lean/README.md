@@ -1,6 +1,6 @@
 # Formal results for the line theorem
 
-[Weighted Hall theorem](ATG/TensorHall.lean) · [Axiom audit](Verify.lean) · [Written argument](../evaluation.pdf#page=362)
+[Weighted Hall theorem](ATG/TensorHall.lean) · [Axiom audit](Verify.lean) · [Written argument](../evaluation.pdf#page=12)
 
 ## What is checked
 
@@ -45,7 +45,7 @@ The complete line theorem, including the determinant argument and valuation boun
 
 ## A bound for a chain of intervals
 
-The [argument combining the lattice systems](../evaluation.pdf#page=385) has a second formulation. For a monotone modular function $v$ on a lattice define
+The [argument combining the lattice systems](../evaluation.pdf#page=35) has a second formulation. For a monotone modular function $v$ on a lattice define
 
 $$
 d(A,B)=v(A\vee B)-v(B).
@@ -60,7 +60,7 @@ For full lattices take $v$ equal to minus the determinant valuation. Then $d(A,B
 
 ## The diagonal projection inequality
 
-[Residues](ATG/Residues.lean) constructs reduction of the integral part of a submodule over a valuation subring and proves the coordinate detection and normalization lemmas. [Diagonal](ATG/Diagonal.lean) proves the projection inequality of [the manuscript](../evaluation.pdf#page=380). The theorem uses the multiplicative valuation convention of Mathlib. The coordinates in the prefix have diagonal absolute value at least one after shifting. All others have absolute value less than one.
+[Residues](ATG/Residues.lean) constructs reduction of the integral part of a submodule over a valuation subring and proves the coordinate detection and normalization lemmas. [Diagonal](ATG/Diagonal.lean) proves the projection inequality of [the manuscript](../evaluation.pdf#page=30). The theorem uses the multiplicative valuation convention of Mathlib. The coordinates in the prefix have diagonal absolute value at least one after shifting. All others have absolute value less than one.
 
 The proof kills fewer coordinates than the projected dimension by exact linear equations over the field. Normalizing the coefficients preserves a nonzero input projection. A second normalization after applying the diagonal gives a nonzero output residue supported on the desired prefix. [DiagonalBound](ATG/DiagonalBound.lean) supplies this comparison to the interval estimate by identifying the graded spaces with such reductions.
 
