@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry of finite algebras
 
-[**Paper** · 85 pages](paper.pdf)  ·  [**Application notes** · 29 pages](notes.pdf)
+[**Paper** · 90 pages](paper.pdf)  ·  [**Application notes** · 29 pages](notes.pdf)
 
 What can the multiplication tensor of a finite algebra tell us about the solutions of its defining equations? We start from the [local rules of arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238). Moving an index changes the cost of sharing a summand label. On a metric tree, we give three equivalent descriptions of the **largest local value**.
 
@@ -40,7 +40,7 @@ $$
 
 [Theorem 9.5](paper.pdf#page=50) and [Theorem 9.6](paper.pdf#page=53) relate these terms for Gorenstein orders to the discriminant and the distance to diagonal lattices. The first loss for the slice cost has the same leading term and a smaller error of order $\sqrt N$ by [Theorem 9.11](paper.pdf#page=57).
 
-**Analytic interpretation.** Over an algebraically closed field every local functional defines a continuous plurisubharmonic metric on each projective tensor space. [Theorem 2.7](paper.pdf#page=8) gives explicit polynomial approximations and an error bound valid over every valued extension.
+**Analytic interpretation.** Over an algebraically closed field every local functional defines a continuous plurisubharmonic metric on each projective tensor space. [Theorem 2.7](paper.pdf#page=8) gives explicit polynomial approximations and an error bound valid over every valued extension. [Theorem H](paper.pdf#page=85) computes the relative spectrum of the tree metrics in the limit. In every residue characteristic it is the law of a weighted sum of cut entropies of a single Haar-random complex tensor. Its mean gives the Monge–Ampère energy. [Corollary 13.2](paper.pdf#page=89) turns agreement with the largest functional into one energy test per format.
 
 **Uniqueness.** [Theorem 6.6](paper.pdf#page=29) characterizes all tree functionals by their restrictions to the leaves. In equal characteristic [Theorem 6.12](paper.pdf#page=37) reduces uniqueness on any fixed tree to uniqueness over the residue field with trivial valuation. Its proof uses [Theorem 2.6](paper.pdf#page=7) on specialization at a differentiable Gauss value. [Theorem 6.11](paper.pdf#page=35) reduces uniqueness on stars with trivial valuation, including contractions, to an identity between slice rank growth and asymptotic subrank with an auxiliary tensor. The general identity remains open here.
 

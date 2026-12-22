@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We give three descriptions of the largest local value in arithmetic tensor geometry on a tree. A minimum over lattices agrees with geodesic interpolation of the matrix metrics on the cuts. Tensor powers recover these minima from partition ranks with valuation-dependent costs, and conversely. In equal characteristic uniqueness reduces to the residue field. For finite algebras a mixed derivative detects semisimplification and labelled measurements recover the tropical entropy polynomial. For Gorenstein orders the discriminant and the distance to diagonal lattices control the first two terms of a maximum of Tor lengths in tensor powers. Regular multiplication detects the discriminant on a tripod but has constant planar value for monogenic orders with étale generic fiber.
+  *Abstract.* We give three descriptions of the largest local value in arithmetic tensor geometry on a tree. A minimum over lattices agrees with geodesic interpolation of the matrix metrics on the cuts. Tensor powers recover these minima from partition ranks with valuation-dependent costs, and conversely. The relative spectrum of the metrics converges to the law of a weighted sum of entropies of a single Haar-random complex tensor. The limit holds in all residue characteristics. For finite algebras a mixed derivative detects semisimplification and labelled measurements recover the tropical entropy polynomial. For Gorenstein orders the discriminant and the distance to diagonal lattices control the first two terms of a maximum of Tor lengths in tensor powers. Regular multiplication detects the discriminant on a tripod but has constant planar value for monogenic orders with étale generic fiber.
 ]
 
 = Introduction <intro>
@@ -96,7 +96,8 @@ The linear term is forced on the tree. In the plane #result("10.2") gives full v
   [#result("D")], [The discriminant and ideal products (#result("9.5"), #result("9.6")).],
   [#result("E")], [Character measurements, projected minors and tropical entropy.],
   [#result("F")], [Planar reconstruction and the angular discriminant formula.],
-  [#result("G")], [A height inequality at all places of a number field.])
+  [#result("G")], [A height inequality at all places of a number field.],
+  [#result("H")], [The relative spectrum, Monge–Ampère energy and a criterion for equality.])
 
 #pagebreak(weak: true)
 == The mixed derivative
@@ -118,7 +119,7 @@ For three collinear sites with trivial valuation the normalized exponential of t
 
 The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey("DM2") and are related to lattice optimization for the Dieudonné determinant #citekey("HI"). The trace discriminant and semisimplification are classical. For the tropical entropy polynomial of #citekey("EM1") and #citekey("EM2"), #result("9.4") gives an exact comparison with tensor measurements over all scales.
 
-Sections 2–6 prove the tree formula. Scalar extension preserves measurements (#result("2.4")). The largest extension from an algebraically closed field is given by a Fubini–Study limit (#result("2.7")). Specialization at differentiable Gauss values (#result("2.6")) reduces tree rigidity in equal characteristic to the residue field (#result("6.12")). Sections 7–9 study lattices and finite algebras, Sections 10–11 planar placements and Section 12 adelic bounds.
+Sections 2–6 prove the tree formula. Scalar extension preserves measurements (#result("2.4")). The largest extension from an algebraically closed field is given by a Fubini–Study limit (#result("2.7")). Specialization at differentiable Gauss values (#result("2.6")) reduces tree rigidity in equal characteristic to the residue field (#result("6.12")). Sections 7–9 treat finite algebras, 10–11 the plane, 12 heights and 13 the energy of the metrics.
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -2394,6 +2395,121 @@ Indeed the trace matrix pairs the multiplication matrices by $tr(X Y)$. Cauchy�
 
 At infinity undo the split matrices at the junction to get the diagonal tensor. The corrections sum to $log abs(sigma(disc B))\/(2n)$, giving equality after optimization by the product formula.
 
+= The energy of the tree metric <energy>
+
+For a fixed tree put $V=limits(⨂)_x H_x$, $d=dim V$ and $D_N=binom(N+d-1,d-1)$. Use the metrics $phi_w=Pi_(w,s)\/s$ of #result("3.5") over a complete nonarchimedean field $K$ with residue field $k$. The weights $w,u$ are arbitrary nonnegative length vectors on the same tree. Write $a_e<=b_e$ for the two physical dimensions of cut $e$, so $a_e b_e=d$.
+
+Consider the #link(<section-norm>)[sup norms] $norm(dot)_w,norm(dot)_u$ on the space of degree $N$ forms on $V$. In a common orthogonal basis $P_i$ take the relative weights
+$ r_(N i)=frac(1,N) log frac(norm(P_i)_u,norm(P_i)_w). $ <relative-list>
+Orthogonality here means that the norm of a sum in the basis is the largest norm of its terms. Such bases exist. For a maximum of finitely many weighted linear forms, take the dual basis to independent forms maximizing absolute determinant times product of weights. Cramer's rule gives orthogonality. For two such norms apply elimination to the transition matrix. Pivot at an entry maximizing absolute value times target basis norm divided by source basis norm. Row and column clearing then use isometries. Induct on the remaining matrix.
+
+The $j$th largest relative weight is the maximum over subspaces of dimension $j$ of the minimum log ratio divided by $N$. Use the first $j$ basis vectors for attainment and intersection with the span from $j$ onward for the converse. Thus the list is intrinsic.
+
+#theorem("H", [Relative spectrum and energy])[
+Take a Haar-uniform unit vector $Z$ in the *complex* tensor space of the same format. At each edge let $h_e (Z)$ be the entropy of the squared singular values of $M_e (Z)$. In every characteristic and every residue characteristic the uniform law on the $D_N$ relative weights converges weakly to the law of
+$ frac(1,s) sum_e (w_e-u_e) h_e (Z). $
+All moments converge. In particular the relative Monge–Ampère energy is
+$ E(phi_w,phi_u)=frac(1,s) sum_e (w_e-u_e) (sum_(j=b_e+1)^(a_e b_e) frac(1,j)-frac(a_e-1,2 b_e)). $
+]
+
+The same random vector is used at every cut. Thus the limiting mean absolute weight, the $d_1$ distance of #citekey("Reb"), is the mean of the absolute value of the displayed random sum. For three two-dimensional legs, $s=1$ and lengths of sum one, the energy relative to $phi_0$ is $107\/210$.
+
+== Joint constraints on the coefficients
+
+Over any field $F$ use the polynomial substitution in #result("3.5"), with no valuation. Fix finitely many length vectors $w^j$ and real thresholds $t_j$. Write $L_F (N,t)$ for the space of degree $N$ forms $P$ satisfying
+$ C_m (P)!=0 quad ==> quad cal(H)_(w^j)(m\/N)>=t_j quad "for every " j. $ <joint-tail>
+Here coefficient polynomials must vanish identically when required, even over finite fields.
+
+#lemma("13.1", [Joint dimensions])[
+At thresholds which are continuity points of the individual laws,
+$ frac(dim L_F (N,t),D_N) arrow.r bb(P) (frac(1,s)sum_e w^j_e h_e (Z)>=t_j quad "for every " j). $
+]
+
+*Characteristic zero.* The coefficient conditions are integer linear equations. Work over $CC$ and use the symmetric power of the tensor space, dual to the forms. At cut $e$ project the $N$ copies of the child side onto the isotypic component of shape $lambda_e$, a partition of $N$. Denote this operator by $R_(e,lambda_e)$ on the whole power, using the identity on the other side. These projections commute. For nested cuts, a permutation on the larger side conjugates the smaller projection to itself by centrality. They preserve the symmetric power by the same argument.
+
+We claim that $L_(CC)(N,t)$ is the direct sum of the dual joint components for the tuples $bold(lambda)$ satisfying #link(<joint-tail>)[the inequalities] with $m=bold(lambda)$. First consider a coefficient at counts $m_e$ across one edge. On the child side the contracted array is obtained by applying the same map in each slot to a word with these counts. This operation commutes with slot permutations. By the column alternation argument of Section 12, a contributing shape must dominate the decreasing rearrangement of $m_e$. Entropy can only increase on passing from the shape to the counts. This gives the inclusion for every allowed tuple.
+
+Conversely, if $C_(bold(lambda))(P)=0$ for a tuple of shapes, then $P$ annihilates its joint component. To see this, start with the representation by identifications in #result("3.2") with an arbitrary tensor at the root. At each edge insert
+$ G_e "diag"(z_e) B_e $
+using arbitrary matrices on the two incident vertex arrays. This applies the indicated maps to the corresponding grouped indices of the root tensor, starting with the edges nearest the root. At degree $N$ the coefficient of counts $lambda_e$ in the edge map is
+$ G_e^(⊗ N) U_(lambda_e) B_e^(⊗ N), $
+where $U_(lambda_e)$ projects onto the span of the words with those counts.
+
+The linear span of the matrices $G_e^(⊗ N)$ is the full commutant of the slot permutations. Indeed the coefficients in the entries of $G_e$ are the sums over the simultaneous permutation orbits of pairs of words, and interpolation gives all these sums. Thus the span of the displayed operators is the two-sided ideal of this commutant generated by $U_(lambda_e)$. It contains $R_(e,lambda_e)$. In fact the commutant is a direct sum of full matrix algebras on the multiplicity spaces, and the word space of counts $lambda_e$ contains the polytabloid of that shape. Apply this argument independently at every edge. Vanishing of $C_(bold(lambda))(P)$ therefore implies vanishing on the joint projection of every pure power. These powers span the symmetric power, proving the claim.
+
+Dividing joint dimensions by $D_N$ gives the outcome probabilities of these commuting projections on $Z^(⊗ N)$, averaged over $Z$. Indeed the mean orthogonal projector onto this unit vector is the identity on the symmetric power divided by $D_N$, by unitary invariance and irreducibility. For fixed $Z$ the marginal at each cut is the Schur–Weyl measurement on $N$ copies of the reduced density matrix. Its normalized rows converge in probability to the spectrum by the theorem of Keyl and Werner #citekey("KW"). A union bound gives joint convergence. Now average and use the continuity assumption.
+
+== Passage to positive characteristic
+
+The dimensions can increase on reduction. For a tripod with three two-dimensional factors require both counts to be equal on every edge in degree two. In characteristic two the form
+$ sum_(i,j in {0,1}) X_(0 i j) X_(1,1-i,1-j) $
+qualifies. Indeed under a shear on any leg the extra complementary products occur twice, and swaps preserve the form. A diagonal map contributes its determinant. These identities give the polynomial identity for arbitrary matrices by working over the algebraic closure. In characteristic zero the three required shapes are sign representations, whose product contains no invariant vector.
+
+*Proof of #result("13.1") in arbitrary characteristic.* The integer equations give $dim L_F (N,t)>=dim L_(QQ)(N,t)$. We prove that for every $epsilon>0$ there is a fixed $l>=0$ such that
+$ dim L_F (N,t)<=dim L_(QQ)(N+l,t-epsilon bold(1)) $ <shifted-tails>
+for every $N>=1$. This suffices by the characteristic-zero result at continuity thresholds approaching $t$ from below.
+
+Let $C_0$ be the closed convex set of tuples of probability vectors satisfying the entropy bounds in #link(<joint-tail>)[the coefficient condition], in the full edge dimensions $N_e$. We may assume a nonzero form qualifies in some positive degree. Take a rational polytope $C$ containing a neighborhood of $C_0$ relative to the product of simplices and contained in the bounds relaxed by $epsilon$. We can require invariance under separate coordinate permutations. Indeed take the convex hull of the vertices of all sufficiently fine rational grid cells meeting $C_0$, including their neighbors, and symmetrize. This stays close to $C_0$ by convexity.
+
+Take the nonzero polynomials $f_i$ of #result("3.2") over $F$, of degrees $d_i$ and shapes $p^i$ from #result("3.3"), including all coordinates. In the polynomial ring of the tensor entries take the algebra $B$ spanned by constants and the products
+$ product_i f_i^(n_i), quad frac(sum_i n_i d_i p^i,sum_i n_i d_i) in C. $
+This is a finitely generated graded algebra. The exponents are the lattice points of a rational polyhedral cone. After choosing finitely many integral ray generators, removing integer parts of the coefficients leaves lattice points in a bounded set.
+
+In the network expansion of $f_i$ each exterior power of size $h$ uses $h$ distinct letters on that edge. Thus each tuple of normalized counts is majorized on every edge by $p^i$. This holds already over the integers, by the multidegrees before substitution. It follows by convexity and symmetry that every displayed product, lifted over the integers, satisfies the relaxed bounds. In particular
+$ dim B_j<=dim L_(QQ)(j,t-epsilon bold(1)) $
+in every degree $j$, by comparing ranks of the spanning polynomials.
+
+*Integrality.* Let $T$ be the tensor of independent variables over $F$, and let $P!=0$ qualify in degree $N$. Give $F(T)$ a real valuation trivial on $F$. Put $c_i=v(f_i (T))\/d_i$. For any lists $alpha$ with $p^i dot alpha<=c_i$ for all $i$, #result("3.2") gives
+$ frac(v(P(T)),N)>=min_(q in C_0) q dot alpha. $
+Here dot products sum over all edges. Indeed sort the lists increasingly, which preserves the inequalities and the minimum. In a realizing network the actual Smith lists dominate the sorted lists in all prefix sums. In Smith coordinates every coefficient of the expansion of $P$ is integral at the vertices. The valuation of a monomial divided by $N$ is at least the pairing of its decreasingly rearranged normalized counts with the sorted trial lists, by summation by parts.
+
+For the trivial valuation, separation now shows that $conv{p^i}$ meets $C_0$. Otherwise a separating vector, translated by a constant on one edge, would violate the bound. Hence some product $b$ has an average shape inside $C$ with a whole relative neighborhood there, by rational approximation. For all large $m$, $b^m f_i in B$ for every $i$. Since these include the coordinate polynomials as factors, $B$ has fraction field $F(T)$.
+
+For a valuation nonnegative on $B$ replace $C_0$ by $C$ in the lower bound and maximize over the trial lists. Linear programming duality gives
+$ frac(v(P(T)),N)>= min_(u_i>=0,sum u_i=1,sum u_i p^i in C) sum_i u_i c_i>=0. $
+Indeed the constraints on the minimum use the finitely many vertices of $C$. Their dual multipliers sum to one, and the trial lists impose equality of the averaged vertices and averaged shapes. The last minimum has a rational minimizer. Clearing denominators of $u_i\/d_i$ gives a product in $B$.
+
+The normalization of $B$ is finite and is the intersection of its localizations at height-one primes, which are discrete valuation rings #citekey("Nor"). Thus it contains every such $P$. There is a single nonzero denominator in $B$ taking the normalization into $B$. Any nonzero homogeneous component of that denominator still takes all our homogeneous $P$ into $B$ by grading. Multiplication by it proves the #link(<shifted-tails>)[desired inequality] with $l$ its degree. #h(1fr)#box[$square.stroked$]
+
+== Two section norms at once
+
+#proof(of: [#result("H")])[
+*One norm.* Write $norm(dot)_0$ for the coefficient norm, which is the section norm at zero lengths by #result("3.5"). First take $u=0$. The number of weights at least $t$ equals the dimension of the reduction of
+$ {P:norm(P)_0<=1, norm(P)_w<=exp(-N t)} $
+inside the reduction of the coefficient unit ball. Indeed use a common orthogonal basis scaled to have unit coefficient norm.
+
+This reduction contains the reduction of the integral elements of $L_K (N,t)$, by the #link(<section-norm>)[norm formula]. The dimension is preserved since the integral elements form a direct summand by elimination. The reduction is contained in $L_k (N,t)$, since every coefficient with entropy below $t$ must have strictly positive valuation. Thus #result("13.1") proves the limit for one norm. All weights are uniformly bounded by the rank and entry estimates on $phi_w$. In particular the means converge.
+
+*Two norms.* Fix a finite grid for each of the two entropy variables, using continuity thresholds, starting below zero and ending above the possible values. Use meshes at most $eta$, with initial thresholds at least $-eta$. On the reduction of the coefficient unit ball take the two decreasing filtrations $A_i,B_j$ given by reducing the integral elements of $L_K$ for the single conditions at thresholds $t_i,r_j$ respectively.
+
+The intersection $A_i inter B_j$ contains the reduction of the integral elements satisfying both exact coefficient conditions over $K$, and is contained in the space satisfying both over $k$. By #result("13.1") its dimension divided by $D_N$ tends to the joint upper tail. The smaller subspace misses only $o(D_N)$ dimensions there.
+
+Use bases of the quotients
+$ (A_i inter B_j) \/ ((A_(i+1) inter B_j)+(A_i inter B_(j+1))). $
+Representatives together give a basis splitting both filtrations, by descending induction and the dimension formula. For the fixed grids we can take all but $o(D_N)$ representatives from the smaller subspaces above. Lift these to integral forms satisfying both exact conditions, and lift the exceptions arbitrarily to integral forms. This gives an orthogonal basis for the coefficient norm with every vector of norm one.
+
+Give such a basis element in cell $(i,j)$ the two norms $exp(-N t_i)$ and $exp(-N r_j)$, using one for both norms on the exceptions. Extend diagonally. The resulting norms dominate the respective original section norms. The cell proportions converge to the probabilities of the grid rectangles, by taking differences of joint tails. Thus the two lists relative to the coefficient norm have the joint limiting law rounded down to the grids, and their difference gives the corresponding rounded law for the pair.
+
+*Removing the grids.* The sum of the relative weights is $1\/N$ times the log ratio of the determinant norms in the same order as in #link(<relative-list>)[their definition]. This follows by multiplying the lengths of an orthogonal basis. The one-norm result shows that each dominating replacement changes this log determinant divided by $N D_N$ by at most $eta+o(1)$. Replacing either norm changes all the ordered relative weights in the same direction by the min–max formula. Thus their mean absolute change for the two replacements together is at most $2 eta+o(1)$. Test against Lipschitz functions and send $eta$ to zero. Uniform boundedness gives convergence of moments.
+
+Finally by Boucksom and Eriksson #citekey("BE"), Theorem A, relative energy is relative volume. In dimension $d-1$ its normalization $(d-1)!\/N^d$ on the log determinant ratio is asymptotic to $1\/(N D_N)$. Apply the mean formula of Page #citekey("Page"), proved by Sen #citekey("Sen"), to each cut. This proves the energy identity.
+]
+
+== An equality test for a local functional
+
+Let $K$ now be algebraically closed and complete. Fix the tree, positive lengths, the scale and the physical dimensions. If $f$ is any local functional, write $psi=f^"an"\/s$ on this format as in #result("2.7"). For each degree use the sup norms defined by these weights.
+
+#cor("13.2", [The energy deficit])[
+For the Haar vector of #result("H") one has
+$ frac(1,s) sum_e w_e bb(E) h_e (Z)- E(psi,phi_0) = d_1 (phi_w,psi)>=0. $
+Equality holds exactly when $f^"an"$ agrees with the largest tree functional on every array of this format over all valued extensions. For nontrivial valuation it suffices to compare their values on $K$ itself.
+]
+#proof[
+We have $psi<=phi_w$ by #result("A"). Thus in each degree the sup norm for $psi$ dominates that for $phi_w$. The relative spectrum has one sign. Its normalized mean absolute value therefore equals the normalized log determinant ratio. This holds also for nonsplit norms by approximation #citekey("BE"), Theorem 1.19. In the limit the distance is the difference of energies by the relative volume formula. Use #result("H") with $u=0$ and the separation property of $d_1$ on continuous plurisubharmonic metrics #citekey("Reb"), Proposition 5.1.3. For nontrivial valuation the approximation of extension points by ground field tuples in #result("2.7") applies to both continuous metrics.
+]
+
+The criterion uses a single real number per format. The value on the right can vanish only if all the measurements in that format agree. Determining whether the local rules force this equality on a branching tree remains a separate question.
+
 #heading(numbering: none)[References]
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
 #set text(size: 10.1pt)
@@ -2403,7 +2519,7 @@ At infinity undo the split matrices at the junction to get the diagonal tensor. 
 #bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ Preprint, 14 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L1208")[Local functionals and comparison, Sections A1–A4]. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[Angular additivity, Section D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[Mellin inversion, Section F6].]
 #bib("Ba")[S. Barez. _Tensor semistability and asymptotic slice rank over arbitrary fields._ #link("https://hexagonmath.org/pdf/2612.01299v1")[Hexagon 2612.01299v1], Theorems A and B.]
 #bib("BC")[J.-B. Bost and H. Chen. _Concerning the semistability of tensor products in Arakelov geometry._ #arxiv("1203.0216"), Proposition 4.2.]
-#bib("BE")[S. Boucksom and D. Eriksson. _Spaces of norms, determinant of cohomology and Fekete points in non-Archimedean geometry._ #arxiv("1805.01016"), Definitions 5.2 and 7.2.]
+#bib("BE")[S. Boucksom and D. Eriksson. _Spaces of norms, determinant of cohomology and Fekete points in non-Archimedean geometry._ #arxiv("1805.01016"), Definitions 5.2, 7.2 and 9.6, Theorem A.]
 #bib("Ch")[G. Chenevier. _The $p$-adic analytic space of pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings._ #arxiv("0809.0415"), Theorem 2.12.]
 #bib("Code")[OpenAI. _Arithmetic tensor geometry._ Preprint, 11 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7056")[The Gaussian cut formula, Appendix A].]
 #bib("Cro")[J. C. Álvarez Paiva and E. Fernandes. #link("https://ftp.gwdg.de/pub/misc/EMIS/journals/ERA-AMS/1998-01-013/1998-01-013.html")[_Crofton formulas in projective Finsler spaces._] Electronic Research Announcements of the AMS *4* (1998), 91–100.]
@@ -2419,12 +2535,16 @@ At infinity undo the split matrices at the junction to get the diagonal tensor. 
 #bib("Hir")[H. Hirai. _Convex analysis on Hadamard spaces and scaling problems._ #arxiv("2203.03193").]
 #bib("HI")[H. Hirai and M. Ikeda. _A cost-scaling algorithm for computing the degree of determinants._ #arxiv("2008.11388"), Section 4.]
 #bib("IQS")[G. Ivanyos, Y. Qiao and K. V. Subrahmanyam. _Constructive noncommutative rank computation is in deterministic polynomial time._ #arxiv("1512.03531"), Section 1.]
+#bib("KW")[M. Keyl and R. F. Werner. _Estimating the spectrum of a density operator._ #arxiv("quant-ph/0102027").]
 #bib("LM")[J. M. Landsberg and M. Michałek. _A $2 n^2-log(n)-1$ lower bound for the border rank of matrix multiplication._ #arxiv("1608.07486").]
 #bib("Mar")[D. Marker. #link("https://homepages.math.uic.edu/~marker/valued_fields.pdf#page=40")[_Model Theory of Valued Fields._] University of Illinois at Chicago, 2018, Theorem 4.4 and Corollary 4.11.]
 #bib("MM")[OpenAI. _The matrix multiplication exponent is nine fourths._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/prices.tex#L238-L270")[Geodesic determination, Lemma 5.2].]
+#bib("Nor")[The Stacks Project Authors. #link("https://stacks.math.columbia.edu/tag/0BXR")[Lemma 33.27.1, Tag 0BXR] and #link("https://stacks.math.columbia.edu/tag/031T")[Lemma 10.157.6, Tag 031T].]
+#bib("Page")[D. N. Page. _Average entropy of a subsystem._ #arxiv("gr-qc/9305007").]
 #bib("Reb")[R. Reboulet. _Plurisubharmonic geodesics in spaces of non-Archimedean metrics of finite energy._ #arxiv("2012.07972"), Definitions 4.1.1 and 4.1.3, Section 5.1.]
 #bib("SC")[S. Chen. _Tensor semistability from rectangular Specht lattices._ #link("https://hexagonmath.org/pdf/2611.00911v1")[Hexagon 2611.00911v1], Lemma 3.]
 #bib("SDW")[K. Sakabe, M. L. Doğan and M. Walter. _Strassen’s support functionals coincide with the quantum functionals._ #arxiv("2601.21553").]
+#bib("Sen")[S. Sen. _Average entropy of a subsystem._ #arxiv("hep-th/9601132").]
 #bib("Val")[The Stacks Project Authors. _Valuation rings._ #link("https://stacks.math.columbia.edu/tag/00IA")[Lemma 10.50.2, Tag 00IA].]
 #bib("VZ")[P. Vrana and J. Zuiddam. _The asymptotic spectrum of tensors is connected._ #arxiv("2611.34664"), Theorem 1.9.]
 #bib("YG")[R. Yan and T. Gan. _Approximate slice rank at finite and infinite places._ #arxiv("2612.27001"), Section 5.]
