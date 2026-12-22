@@ -42,3 +42,17 @@ bash foundation/lean/verify.sh --full
 The verification script compiles the sources in a temporary directory, treating warnings as errors. It checks the selected axiom lists. The full option also runs Lean kernel replay, paranoid replay and Nanoda on the selected exports. The audit permits only propositional extensionality, choice and the quotient soundness axiom.
 
 The complete line theorem, including the determinant argument and valuation bounds, remains a written proof. The [older formal library](../../invariants/lean/README.md) has its own audit.
+
+## A bound for a chain of intervals
+
+The [argument combining the lattice systems](../evaluation.pdf#page=385) has a second formulation. For a monotone modular function $v$ on a lattice define
+
+$$
+d(A,B)=v(A\vee B)-v(B).
+$$
+
+For full lattices take $v$ equal to minus the determinant valuation. Then $d(A,B)$ measures the part of $A$ missing from $B$. [LatticeSize](ATG/LatticeSize.lean) proves the triangle inequality, a bound under simultaneous joins, and a bound for the meet of finitely many targets.
+
+[Composition](ATG/Composition.lean) proves that the estimate for a finite set of possible orders composes along a chain. For an incoming object $x$ and candidate outputs $y_{ct}$ indexed by order $c$ and continuation $t$, it requires a common intermediate point below $\bigvee_c y_{ct}$ for every $t$. [Interval](ATG/Interval.lean) takes $\bigvee_c\bigwedge_t y_{ct}$ and pays for the missing parts by the one-sided differences. This gives a separate proof of the simultaneous choice argument.
+
+[Profiles](ATG/Profiles.lean) uses interval integrals of the two weighted dimensions. Its hypotheses include monotonicity of the graded spaces, the integral dimension bound from Smith reduction and the diagonal projection inequality. For an interior family it assumes the weighted Hall property and compatibility with the graded spaces. [PathBound](ATG/PathBound.lean) proves that the sum of all path costs is at least the prescribed length $b$ when the input is full and the output is zero throughout the open interval $(0,b)$. The theorem `ATG.one_path` gives a tuple whose infimum cost is at least $b$ divided by the number of tuples.

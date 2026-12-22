@@ -87,6 +87,20 @@ theorem sum_gap (p : I → ℝ) (hp : ∀ i, 0 ≤ p i) (i : I) :
   simp only [gap, dite_eq_left hp]
   exact (steps p hp).choose_spec.2 i
 
+theorem gap_le (p : I → ℝ) (hp : ∀ i, 0 ≤ p i) {t : ℝ} (ht : t ∈ levels p) :
+    gap p t ≤ t := by
+  obtain ⟨i, _, rfl⟩ := mem_image.mp ht
+  have h : p i ∈ levels p := mem_image_of_mem p (mem_univ i)
+  have hh : ∀ x ∈ levels p, 0 ≤ if x ≤ p i then gap p x else 0 := by
+    intro x hx
+    split
+    · exact gap_nonneg _ _ hx
+    · exact le_rfl
+  simpa only [ite_eq_left le_rfl, sum_gap p hp i] using single_le_sum hh h
+
+theorem levels_nonempty [Nonempty I] (p : I → ℝ) : (levels p).Nonempty :=
+  Finset.univ_nonempty.image p
+
 /-- A total order that only refines the comparison of coordinate weights. -/
 @[instance_reducible] def increasing (p : I → ℝ) : LinearOrder I :=
   LinearOrder.lift' (fun i ↦ toLex (p i, Fintype.equivFin I i))
