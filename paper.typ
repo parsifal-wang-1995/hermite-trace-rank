@@ -105,7 +105,7 @@ Give the two module sites distance $w=a+c$, with $a,c>0$. Let the algebra input 
 $ Pi_(a,0,c;s)(T)=w log n, $
 whereas for fixed $b>0$ and étale generic fiber,
 $ Pi_(a,b,c;s)(T)=(w+b) log n-frac(s,2n) v(disc B)+O(s^2) quad (s arrow.r 0^+). $
-On a tree #result("D") forces the linear term for every local functional. For monogenic orders with étale generic fiber #result("10.2") gives zero loss in the plane. For evaluation on the normalization, under the hypotheses of #result("F") or #result("11.1"), the planar coefficient is the tripod coefficient times $1-beta\/pi$, where $beta$ is the angle at the parameter.
+On a tree #result("D") forces the linear term for every local functional. For monogenic orders with étale generic fiber #result("10.2") gives zero loss in the plane. For evaluation on the normalization, the planar coefficient is the tripod coefficient times $1-beta\/pi$, where $beta$ is the angle at the parameter. This holds for split monogenic orders with arbitrary contacts (#result("11.8")) and under the group law hypothesis of #result("F").
 
 == What moving an index recovers
 A different answer emerges if the new arm shrinks with the valuation scale. For a representation $X$ of a unital algebra on an $n$-dimensional space, let $P$ be a full lattice in the algebra, viewed as a space of parameters. Our central measurement is
@@ -149,7 +149,7 @@ The descriptions of marginal spectra by highest weights and of the average entro
   inset: (x: 4pt, y: 4pt), align: (left, left),
   [Sections 2–6], [#result("A"), polynomials (#result("3.3")) and rigidity (#result("6.12")).],
   [Sections 7–9], [#result("B") through #result("E"), ideal products (#result("9.6")).],
-  [Sections 10–12], [Plane values (#result("F")) and heights (#result("G")).],
+  [Sections 10–12], [Plane values (#result("F"), #result("11.8")) and heights (#result("G")).],
   [Sections 13–14], [#result("H"), #result("I") and prescribed tensors (#result("14.1")).])
 
 #pagebreak(weak: true)
@@ -2251,27 +2251,57 @@ These changes are nonnegative, so this is the ordered Smith list. In its success
 
 == Arbitrary contacts
 
-For a noncollinear triangle write $D_s$ for the loss on the normalization, $d=v(disc B)\/2$ and $c=(pi-beta)\/pi$.
+Take any distinct integral roots $x_1,dots,x_n$, $n>=2$, and the monogenic order $B=O[(x_i)_i]$. Use the triangle of #result("11.1"), of width $W$, and put
+$ T(x)=sum_i e_i ⊗ (1,x_i,dots,x_i^(n-1)) ⊗ e_i, quad D_s (x)=W log n-f_s (T(x)). $
+Write $ell_q (u)$ for the planar loss of #result("11.1") with $q$ roots of common contact $h$ and $u=s h$. Set $V(X)=product_(i<j)(X_i-X_j)$ and $c=(pi-beta)\/pi$.
 
-#prop("11.8", [Bounds for the first loss])[
-For every split monogenic order,
-$ c d\/n <=liminf_(s arrow.r 0^+) D_s\/s <=limsup_(s arrow.r 0^+) D_s\/s <=d\/n. $
+#theorem("11.8", [The angular discriminant for arbitrary clusters])[
+With $d=v(V(x))=v(disc B)\/2$, at every scale and for every simultaneous plane functional,
+$ W log frac(n,n-2+2 exp(-ell_2 (s d)\/W)) <= D_s (x) <= frac(c s d,n). $ <all-contacts>
+The lower bound is attained if only one pair has positive contact. Consequently
+$ D_s (x)=frac(c s d,n)+O((s d)^2) quad (s d arrow.r 0), $
+with a constant depending only on $n$ and the triangle.
 ]
+
 #proof[
-The upper bound follows from #result("9.2"). We claim that for distinct integral letters $xi_i$ with arbitrary reductions the value on $t xi_i$ is bounded above by the common-contact formula of #result("11.1") at $h=v(t)>0$.
+Extend by #result("2.4") to an algebraically closed field with all real values. Put $k=binom(n,2)$, $a=c\/n$, and denote the left side of #link(<all-contacts>)[the bounds] with $d=h$ by $B_s (h)$. When one pair has contact $h>0$ and all other contacts vanish, the Chinese remainder theorem splits the order into that pair and $n-2$ singletons. The direct sum rule gives exactly $B_s (h)$. By #result("11.1"),
+$ lim_(s arrow.r 0^+) B_s (h)\/s=a h, quad ell_n (u)=k a u+o(u). $
+At $d=0$ the order is already split, so assume $d>0$.
 
-In Section 11.6 replace $xi_i$ by $xi_i+epsilon^(-1)b_i$ with $b_i$ of distinct residues. Form $Q,y_(xi w)$ as there, with $u=epsilon^N$ for a large integer $N$. Differences of deformed letters have unit leading coefficient in $epsilon$, of order $-1$ between clusters and $N+n-1$ within one cluster. Inverting these differences preserves integrality of Laurent coefficients. Thus the local maps have integral coefficients and poles of order $O(N)$ for fixed alphabet and cutoffs.
+*Polynomial tests.* Fix $s$. By #result("2.7") for every $N$ there is a finite family of polynomials $P$ in the roots, of degrees at most $(n-1)N$, such that for all integral $y$
+$ N D_s (y)\/s<=min_P v(P(y))<=N D_s (y)\/s+O_s (log(N+1)). $ <root-tests>
+Indeed substitute $T(y)$ in the degree-$N$ forms there, including their constants by scalar multiplication. A common rescaling accounts for $W log n$ and puts the uniform error on the indicated side. The polynomials have integral coefficients since $D_s>=0$ by restriction from the full diagonal and the residue field is infinite.
 
-Expanding $Q(y_(xi w))\/u$ gives $w$ up to terms of order at least $N-C$ for fixed $C$. The output therefore has the former constant term in $u$, a polynomial in $epsilon^(-1)$ of bounded degree, plus terms of order $N-O(1)$ or higher. For the $m$th power take $N$ a sufficiently large multiple of $m+1$. Its constant term in $epsilon$ is exactly the unperturbed tensor power. The grouped pole orders are $O(m^2)$, so the specialization rule still costs only logarithmically in $m$.
+Each homogeneous part still satisfies the lower inequality separately. Multiplying the roots by a common unit acts by an integral isomorphism at the parameter. Interpolate the parts using units with distinct reductions.
 
-Proceed by induction on $n$, starting with a singleton. Different residue classes split by the Chinese remainder theorem. Their losses are nonnegative by the generic bound of #result("10.1") and $O(s)$ by #result("9.2"), so the direct sum rule gives their average weighted by size up to $O(s^2)$. Colengths add.
+For $h>0$ write $nu_(i j,h)$ for the Gauss order after substituting $X_i=X_j+z^h Z$, with $Z$ and the remaining variables of order zero. For every test, including its homogeneous parts,
+$ nu_(i j,h)(P)>=N B_s (h)\/s, quad nu_(i j,h)(V)=h. $ <root-pair>
+Indeed at generic residues the leading coefficient polynomial survives and only this pair has positive contact.
 
-If all roots agree on reduction, let $h$ be the smallest contact. Write them as $a+t xi_i$ with $v(t)=h$. For the roots $t^j xi_i$ denote the loss by $D_s (j)$. Then
-$ D_s (1)>=(1-1\/N)D_s (0)+D_s (N)\/N quad (N>=1). $
-In the $m$th power group by total parameter degree. Each class value is affine in $j$, and the maximum differs from the full value by $O(log(m+1))$. Divide by $m$ and take limits.
+*Lower bound.* Suppose $nu_(i j,d)(P)>=M$ for all pairs. We claim $v(P(x))>=M$ for integral $P$. For $M>0$ every difference divides $P$ modulo $z^M$, by setting $X_i=X_j$. Their product divides it too. Modulo any one difference every other difference is a nonzerodivisor, since identifying two variables leaves a linear polynomial with a unit coefficient. The same holds modulo powers of the difference by successive division. This argument works over the quotient of $O$ even when it has zero divisors.
 
-Now $liminf D_s (N)\/s >= c N h(n-1)\/2$. At $j=0$ use induction on the residue classes with total colength $d-binom(n,2) h$ by Vandermonde. Send $N$ to infinity.
+Write $P=V Q+R$ with $Q$ integral of smaller degree and $nu(R)>=M$, using that $V$ is homogeneous with unit leading coefficient. The #link(<root-pair>)[pair orders] of $Q$ are at least $M-d$. Induct on degree, the claim being immediate for $M<=0$. Apply this to the #link(<root-tests>)[polynomial tests] with $M=N B_s (d)\/s$ and let $N$ tend to infinity.
+
+*Upper bound to first order.* For fixed $s$ take roots of common contact $tau=N^(-1\/2)$, all of orders at least $tau$. The upper inequality in #link(<root-tests>)[the tests] supplies a homogeneous part $P$ of degree $l$ and coefficient order $b$ with
+$ b+tau l<=(k a+o(1)) N tau. $
+Indeed each part evaluates to order at least its coefficient order plus $tau$ times its degree. Thus $l<=N(k a+o(1))$ and $b=o(N)$.
+
+Fix $L>d$, $M_0>L k a$ and $0<epsilon<a$. Choose $h>2M_0\/epsilon$. For all sufficiently small $s$ we have $B_s (h)\/s>=(a-epsilon\/2)h$, uniformly in the functional. In coordinates using $X_i-X_j$ in place of $X_i$, every coefficient of exponent below $r=floor(N(a-epsilon))$ in this variable has order at least $M_0 N$ by #link(<root-pair>)[the pair orders]. As above, $V^r$ divides $P$ modulo $z^(M_0 N)$. The quotient lifts to a homogeneous $Q$ of degree $l-r k$ with $nu(Q)=b$, since $b<M_0 N$ for large $N$ and $nu(V)=0$.
+
+Perturb the original roots to $x'=x+z^L u$ with generic integral $u$. The determinant order stays $d$ and $D_s (x')=D_s (x)$. Indeed the Vandermonde matrix changes by an integral isomorphism since its inverse loses at most $d$ in entry order. The highest homogeneous part in $u$ gives $v(Q(x'))<=b+L(l-r k)$. Thus for large $N$
+$ N D_s (x)\/s<=v(P(x'))<=r d+b+L(l-r k)<M_0 N. $
+The last strict bound follows from $d<L$ and the estimate on $l$, so the error modulo $z^(M_0 N)$ cannot intervene. Divide by $N$, let $N$ tend to infinity, then let $epsilon$ decrease to zero. This proves the uniform upper limit $a d$.
+
+*All scales.* For a fixed functional dilate the triangle by $R$. The loss is nonnegative and concave in $R$ by the convexity in #result("6.7"), hence nondecreasing. Dividing the resulting functional by $R$ gives one at scale $s\/R$ on the original plane. The uniform limit just proved together with the lower bound shows that the loss on the dilated triangle tends to $s a d$. This gives the upper bound at $R=1$.
+
+For the error estimate use #result("10.4") with orders $0,1$. There $L(t)+t L'(t)=1\/2+O(t^(-3))$ at infinity by Taylor expansion, and it is bounded. Splitting the integral at $sin phi=1\/t$ for $t>=1$ gives $J(t)=1\/(2 pi)+O((1+t)^(-2))$. On its positive arc the projection gap vanishes linearly at the two endpoints. Hence $ell_2 (u)=c u\/2+O(u^2)$. Expand the lower bound to conclude.
 ]
+
+*A boundary of the formula.* A general split order can have strictly larger first loss. In a unit equilateral triangle take $n=512$ and the order $O bold(1)+z O^n$ with $v(z)=1$. Its determinant order is $n-1$. Use the constant and $z$ times $n-1$ coordinate indicators as a basis. The first term of the action is a wire and the rest give a scaled shared label. At scale $s_0=(3\/2)log 2$, ordinary addition gives
+$ exp(f_(s_0)\/W)<= n^(2\/3)+(n-1)\/2 <5n\/8. $
+Thus the loss exceeds $(3\/2)log(8\/5)>log 2$. For $s<=s_0$ shrink the triangle by $s\/s_0$ and use the same rescaling argument as above. Monotonicity under dilation gives
+$ D_s\/s >= log(8\/5)\/log 2 > 2\/3 > c(n-1)\/n. $
+This example also has a transitive group of coordinate permutations.
 
 == A Smith list that admits two different readings
 

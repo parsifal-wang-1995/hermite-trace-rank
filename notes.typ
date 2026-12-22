@@ -34,7 +34,7 @@
   labeltext[#number #h(6pt) / #h(6pt) #area]
 }
 #let targets = (
-  "Theorem G": 81,
+  "Theorem G": 83,
   "Theorem F": 64,
   "Corollary 10.4": 68,
   "Theorem B": 40,
@@ -44,7 +44,8 @@
   "Proposition 3.3": 13,
   "Proposition 4.3": 18,
   "Corollary 11.6": 77,
-  "Theorem 11.9": 80,
+  "Theorem 11.9": 81,
+  "Theorem 11.8": 79,
   "Theorem 11.7": 78,
   "Theorem 11.1": 69,
   "Theorem 10.2": 62,
@@ -886,10 +887,8 @@ Put $p=1\/(1+exp(s x\/a))$, $q=1\/(1+exp(s y\/b))$. Then $r+p X+q Y<=p x+q y$. F
 #labeltext[VII   /   BOUNDARIES OF THE RESULTS]
 = Choosing the observation <boundaries>
 
-The same finite algebra can enter several inverse problems. Which map one can invert depends on what the experiment keeps.
-
 == A finite scheme with a projection
-The colength on each labelled subset is enough for the line calculations in Part II and the character formulas in Part IV. Keeping the actual evaluation maps instead also retains the linear relations that distinguished the two sample paths in Part VI. A finite family with a fixed choice of generating coordinates carries still more data. An abstract algebra isomorphism need not preserve those coordinates.
+Labelled colengths suffice for the line calculations of Part II and the character formulas of Part IV. The evaluation maps retain the extra linear relations that distinguished the sample paths in Part VI. An abstract isomorphism of algebras need not preserve chosen generating coordinates.
 
 == A function with its critical scheme
 The differential kernel in Part V tests stationary heights. To test generation of a chosen complete intersection ideal, write the gradient as a matrix times a minimal list of generators. Generation is equivalent to invertibility of this matrix at the closed point by Nakayama's lemma. Real inertia can depend on this matrix. Even identical lists of critical values must be interpreted with a labelling and the chosen real structure.
@@ -902,7 +901,7 @@ Let $epsilon^2=0$ and let $epsilon$ act by $z^h E_(2 1)$ on $O^2$ with $h>=0$ an
 Theorem 8.3 also uses just one placement and one scale. Vary both lattices, keeping the same module lattice at both ends. Individual matrices suffice for the same comparison. Equality for all choices gives integral conjugacy on any prescribed lattice. For general linear families the transpose in Proposition 8.4 explains the role of enlarging the parameter space.
 
 == More than one contact order
-For the roots $0,z^3,z,z+z^3$ the two pairs separate at order one, then both split at order three. The Smith list $0,1,4,5$ has successive differences $1,3,1$. By Theorem 11.7 one triangle over all scales recovers this tree. Uniform branching matters.
+For the roots $0,z^3,z,z+z^3$ the two pairs separate at order one, then both split at order three. The Smith list $0,1,4,5$ has successive differences $1,3,1$. Theorem 11.7 recovers this tree from one triangle over all scales. Even for uneven branching, Theorem 11.8 gives the first loss as the mean Smith order times the exterior angle at the parameter divided by $pi$.
 
 == Questions left open
 Is the largest tree functional unique on every tree? What determines the full planar value for uneven root clusters?
