@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry of finite algebras
 
-[**Paper** · 46 pages](paper.pdf)  ·  [**Application notes** · 22 pages](notes.pdf)
+[**Paper** · 48 pages](paper.pdf)  ·  [**Application notes** · 22 pages](notes.pdf)
 
 Which invariants of a finite algebra can we read by moving one tensor index? We start with the local rules of arithmetic tensor geometry. On a line they force a unique value, computed by optimizing over lattices. This connects changes of position to matrix semi-invariants, representations and finite schemes. In the plane a class of evaluation tensors can be reconstructed by integrating measurements on lines.
 
@@ -27,6 +27,8 @@ For evaluation on the normalization the coefficient is the mean Smith order time
 | What detects an extension? | [Theorem 6.3](paper.pdf#page=16) gives a decay rate at large scale. [Theorem 8.3](paper.pdf#page=22) combines two positions on one line and varies module lattices to recover integral conjugacy on a prescribed lattice. |
 | What survives on a finite scheme? | [Theorem D](paper.pdf#page=25) detects the trace discriminant on three positive arms. [Theorem E](paper.pdf#page=27) identifies labelled derivatives with projected colengths. |
 | What does one triangle determine? | For an order of functions on a finite group whose group law extends over the base, [Corollary 10.4](paper.pdf#page=35) recovers the complete Smith list of evaluation from the normalized action at all scales. |
+
+For roots that split into equally sized classes at each height, [Theorem 11.7](paper.pdf#page=45) recovers the whole contact tree up to relabelling from one triangle over all scales. For uneven clusters [a four-root example](paper.pdf#page=47) shows that a Smith list alone can give two different readings.
 
 The inverse over all lattices uses an algebraically closed extension with real value group. The labelled inverse requires a separate observation for each chosen subset. Uniqueness on branching trees remains open here.
 

@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. A second measurement over all module lattices recovers integral conjugacy. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant in the valuation scale. When a group law extends over the order we reconstruct planar evaluation tensors from line values. Their first loss weights the discriminant by the exterior angle. For roots with one common contact order the whole function is explicit.
+  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. A second measurement over all module lattices recovers integral conjugacy. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant in the valuation scale. When a group law extends over the order we reconstruct planar evaluation tensors from line values. Their first loss weights the discriminant by the exterior angle. For uniformly branching root clusters one triangle recovers the contact tree.
 ]
 
 = Introduction <intro>
@@ -119,7 +119,7 @@ The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey
 
 
 == Organization
-The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 prove the sum and product rules. Section 6 proves maximality, path rigidity and the decay formula. Sections 7–9 concern lattices, matrix families and orders. Sections 10 and 11 treat the plane.
+The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 prove the sum and product rules. Section 6 proves maximality, path rigidity and the decay formula. Sections 7–9 concern lattices, matrix families and orders. Sections 10 and 11 treat the plane, including the recovery of a contact tree in #result("11.7").
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -1264,44 +1264,109 @@ To see strictness at a fixed scale, write the increment for $h=1$ under spatial 
 
 == Several generators and four real points
 
-Return to a field with valuation ring $O$. Take $q$ points $P$ of $O^m$ with pairwise distinct reductions, and denote the coordinate functions on $P$ by $z_1,dots,z_m$. Write $Gamma=O[t z_1,dots,t z_m] subset O^P$ with $h=v(t)>0$ and $a=s h$. This is an order since the generators satisfy monic equations and separate the points.
+Take $q$ points $P$ in $O^m$ with pairwise distinct reductions and denote the coordinate functions on them by $z_i$. Write $Gamma=O[t_1 z_1,dots,t_m z_m] subset O^P$ where $a_i=s v(t_i)>0$ are finite. These generators are integral and separate the points. Give the variables positive integer degrees $r_i$, independent of the valuations. For vectors $u,v$ write $u v$ for coordinatewise multiplication and $t^alpha=product_i t_i^(alpha_i)$. Write $t^([d])=(t_i^(d_i))_i$.
 
 #prop("11.5", [Polynomial equations of prescribed degrees])[
-Suppose $Q_1,dots,Q_m$ over $O$ vanish on $P$, have positive degrees $d_1,dots,d_m$ of product $q$, and have unit Jacobian determinant at the points. With the parameter at zero and module sites $x,y$ forming a noncollinear triangle, the action of $Gamma$ on $O^P$ satisfies
-$ f_s (T)-D log q<= sum_(i=1)^m (g_a (x,y)-g_(d_i a)(x,y)). $
-There is equality if, possibly over a finite valued extension and in integral affine coordinates with invertible reduction, each $z_i^(d_i)$ agrees on $P$ with an integral combination of strictly smaller monomials in a common graded lexicographic order.
+Let $d_i$ be positive integers with $product_i d_i=q$. Suppose that polynomials $Q_i (Z)$ over $O$ vanish on $P$ with unit Jacobian determinant there, and that every term $c Z^alpha$ of $Q_i$ satisfies
+$ r dot alpha<=r_i d_i, quad c t_i^(d_i)\/t^alpha in O. $
+At noncollinear sites with the parameter at zero and module sites $x,y$, the action of $Gamma$ on $O^P$ satisfies
+$ f_s (T)-D log q<= sum_(i=1)^m (g_(a_i)(x,y)-g_(d_i a_i)(x,y)). $
+There is equality if each equation expresses $Z_i^(d_i)$ as an integral combination of strictly smaller monomials in a common order by $r$-degree with lexicographic tie breaking. One may use a different such presentation of $Gamma$ over a finite extension with the same degrees and valuations.
 ]
 #proof[
-*Truncation in several variables.* With $d=(d_1,dots,d_m)$ put $E_R (d)={alpha in NN^m : d dot alpha<R}$, including the zero multi-index. Consider
-$ Z_R (d)=sum_(alpha in E_R (d), gamma in NN^m)
- t^(d dot gamma) [alpha]_x [alpha+gamma]_y [gamma]_0. $
+*Truncation in several variables.* For positive integer weights $l_i$ put $E_R (l)={alpha in NN^m : l dot alpha<R}$, including the zero multi-index. Consider
+$ Z_R (l,t)=sum_(alpha in E_R (l), gamma in NN^m)
+ t^gamma [alpha]_x [alpha+gamma]_y [gamma]_0. $
 Then
-$ f_s (Z_R (d))=D log abs(E_R (d))+sum_i g_(d_i a)(x,y)+o(1) $
-as $R$ grows. To see this, tile the nonnegative orthant by boxes of side $L$ in the integer grid. Use all boxes inside $E_R (d)$. At fixed $L$ the omitted strip has $O_L (R^(m-1))$ elements, whereas $abs(E_R (d)) tilde.op R^m\/(m! product_i d_i)$ by the volume of the simplex. For a set of $l$ omitted indices the sum bound gives at most
-$ l^(D\/W) product_i (1-exp(-a d_i\/W))^(-1) $
-in exponential units, negligible compared with $abs(E_R (d))^(D\/W)$. The full boxes are supplied by a wire carrying the box index and a product of the one-variable arrays of cutoff $L$ with multipliers $t^(d_i)$. Add the box offset at the output. Conversely restrict to the interior ranges in #result("11.2") in each coordinate so there is no carry. The output then recovers the whole box index. Take $R$ and then $L$ to infinity. The same limit holds with the additional condition $alpha+gamma in E_R (d)$ by the same interior restriction.
+$ f_s (Z_R (l,t))=D log abs(E_R (l))+sum_i g_(a_i)(x,y)+o(1) $
+as $R$ grows. To see this, tile the nonnegative orthant by boxes of side $L$ in the integer grid. Use all boxes inside $E_R (l)$. At fixed $L$ the omitted strip has $O_L (R^(m-1))$ elements, whereas $abs(E_R (l)) tilde.op R^m\/(m! product_i l_i)$ by the volume of the simplex. For a set of $b$ omitted indices the sum bound gives at most
+$ b^(D\/W) product_i (1-exp(-a_i\/W))^(-1) $
+in exponential units, negligible compared with $abs(E_R (l))^(D\/W)$. The full boxes are supplied by a wire carrying the box index and a product of the one-variable arrays of cutoff $L$ with multipliers $t_i$. Add the box offset at the output. Conversely restrict to the interior ranges in #result("11.2") in each coordinate so there is no carry. The output then recovers the whole box index. Take $R$ and then $L$ to infinity. The same limit holds with $alpha+gamma in E_R (l)$. The interior lower bound is unchanged, and output projection gives the upper bound.
 
-*Interpolation.* For $alpha in E_R (d)$ take points $w_alpha$ on a product grid in a finite extension. In coordinate $i$ the value depends only on $alpha_i$ and distinct levels have distinct residues. Evaluation on this set of the monomials in $E_R (d)$ is invertible integrally. Indeed use the products of the one-variable Newton polynomials vanishing at all earlier levels in their coordinate. The set of exponents is closed under decreasing coordinates, so this is a triangular change of basis and the diagonal evaluations are units.
+*Interpolation.* Set $l=r d$. For $alpha in E_R (l)$ take points $w_alpha$ on a product grid in a finite extension. In coordinate $i$ the value depends only on $alpha_i$ and distinct levels have distinct residues. Evaluation on this set of the monomials in $E_R (l)$ is invertible integrally. Indeed use the products of the one-variable Newton polynomials vanishing at all earlier levels in their coordinate. The set of exponents is closed under decreasing coordinates, so this is a triangular change of basis and the diagonal evaluations are units.
 
 For each $p in P$ put
 $ Y_(p,alpha)=p+u (dif Q(p))^(-1) w_alpha, $
-where $dif Q(p)$ is the Jacobian matrix and $u$ the auxiliary variable of Section 11.6. Then $Q(Y_(p,alpha))\/u$ has constant term $w_alpha$. The evaluation matrix of all monomials of total degree less than $R+q$ on these letters admits a one-sided inverse over $O_L ((u))$. Indeed choose polynomials $l_p$ of degree at most $q-1$ separating $P$ by the coordinate indicators. They are products of normalized coordinate differences. Evaluate
-$ l_p (Z) product_i (Q_i (Z)\/u)^(beta_i), quad beta in E_R (d). $
-These polynomials are in the indicated span. Their evaluation matrix has constant term the direct sum of the invertible grid matrices.
+where $dif Q(p)$ is the Jacobian matrix and $u$ the auxiliary variable of Section 11.6. Then $Q(Y_(p,alpha))\/u$ has constant term $w_alpha$. The evaluation matrix of all monomials of $r$-degree less than $R+C$ for a fixed $C$ on these letters admits a one-sided inverse over $O_L ((u))$. Indeed choose polynomials $l_p$ of ordinary degree at most $q-1$ separating $P$ by the coordinate indicators. They are products of normalized coordinate differences. Evaluate
+$ l_p (Z) product_i (Q_i (Z)\/u)^(beta_i), quad beta in E_R (l). $
+These are in the indicated span when $C$ exceeds the $r$-degrees of the separating polynomials. Their evaluation matrix has constant term the direct sum of the invertible grid matrices.
 
-Start with $Z_(R+q)(bold(1))$. At its output index evaluate the monomials on the letters $Y_(p,alpha)$, and at its input use the one-sided inverse. The two remaining labels agree, and the parameter now supplies all powers of the coordinates of $t Y_(p,alpha)$. From them form a basis of the order evaluated on those letters and the required powers of $t^(d_i) Q_i (Y_(p,alpha))\/u$. These operations use integral Laurent series by the degree bounds. Only finitely many powers are needed for each fixed $R$.
+Start with $Z_(R+C)(r,t)$. At its output index evaluate the monomials on the letters $Y_(p,alpha)$, and at its input use the one-sided inverse. The two remaining labels agree, and the parameter now supplies all powers of the coordinates of $t Y_(p,alpha)$. From them form a basis of the order evaluated on those letters and the required powers of $t_i^(d_i) Q_i (Y_(p,alpha))\/u$. These operations use integral Laurent series by the coefficient condition. Only finitely many powers are needed for each fixed $R$.
 
-The constant term gives the desired action times the grid readings. Using grid interpolation in both endpoint bases as in #result("11.2") recovers $Z_R (d)$ with $alpha+gamma in E_R (d)$. More precisely, the coefficient vector interpolating the monomial of exponent $alpha+gamma$ agrees with its coordinate vector in that range. Outside this range each output exponent $eta$ satisfies $d dot eta<R<=d dot (alpha+gamma)$. Thus the local weight sum $d dot (alpha+gamma-eta)$ is nonnegative and picks out the required array at zero. First apply the specialization rule to the constant term, then extract weight zero by powering. This uses only finitely many $gamma$, since we can start with $d dot gamma<R$. Since $abs(E_(R+q)(bold(1)))\/abs(E_R (d)) arrow.r q$, subtraction gives the asserted bound.
+The constant term gives the desired action times the grid readings. Using grid interpolation in both endpoint bases as in #result("11.2") recovers $Z_R (l,t^([d]))$ with $alpha+gamma in E_R (l)$. More precisely, the coefficient vector interpolating the monomial of exponent $alpha+gamma$ agrees with its coordinate vector in that range. Outside this range each output exponent $eta$ satisfies $l dot eta<R<=l dot (alpha+gamma)$. Thus the local weight sum $l dot (alpha+gamma-eta)$ is nonnegative and picks out the required array at zero. First apply the specialization rule to the constant term, then extract weight zero by powering. This uses only finitely many $gamma$, since we can start with $l dot gamma<R$. Since $abs(E_(R+C)(r))\/abs(E_R (l)) arrow.r q$, subtraction gives the asserted bound.
 
-*Equality.* Under the additional hypothesis reduce monomials using the given relations. The box $0<=alpha_i<d_i$ spans all functions, by integral separation of the points. Its size is $q$, so it is a basis. The corresponding monomials times $t^(sum_i alpha_i)$ give a basis of the order, since reduction never increases degree. Use the top coefficient pairing as in #result("10.2"). Extracting the first nonzero total exponent in graded lexicographic order gives exactly the product of the weighted tensors in #result("11.4") with one weighted site. Over an extension the extraction descends by the same bounded basis expansion. This proves the reverse bound.
+*Equality.* Under the additional hypothesis reduce monomials using the given relations. The box $0<=alpha_i<d_i$ spans all functions, by integral separation of the points. Its size is $q$, so it is a basis. The corresponding monomials times $t^alpha$ give a basis of the order, since the coefficient condition makes every reduction in the scaled generators integral. Use the top coefficient pairing as in #result("10.2"). Extracting the first nonzero total exponent in the stated order gives exactly the product of the weighted tensors in #result("11.4") with one weighted site and multipliers $t_i$. Over an extension the extraction descends by the same bounded basis expansion. This proves the reverse bound.
 ]
 
 #cor("11.6", [Four points])[
-Let $m=2$ and $q=4$, with residue characteristic different from two. If no three reduced points are collinear, then the value equals twice that of the two-point action with contact $h$ at the same sites. Thus no planar placement or scale distinguishes two such quadrangles by this action.
+Let $m=2$, $q=4$ and $t_1=t_2$ of order $h$, with residue characteristic different from two. If no three reduced points are collinear, then the value equals twice that of the two-point action with contact $h$ at the same sites. Thus no planar placement or scale distinguishes two such quadrangles by this action.
 ]
 #proof[
-Use two quadrics, each a product of the lines through the two pairs in a different pairing. Their gradients are independent on reduction at each point. For equality let $U$ be the span of the constant and the two coordinates on the four points. Its annihilator has a generator $c$ with all entries units, by the condition on triples. On $U$ modulo constants the bilinear form $sum_i c_i x_i y_i$ is nonsingular on reduction. Indeed the orthogonal complement of $U$ for this diagonal pairing is exactly the constant line, also on reduction. After finite extension a binary nonsingular form has two independent isotropic directions, with integral representatives independent on reduction since the two roots are simple there. Use them as new coordinates. Their squares belong to $U$, so the hypothesis of #result("11.5") holds with degrees $2,2$. Apply #result("11.1") and extend to collinear sites by continuity.
+Use $r_1=r_2=1$ and two quadrics, each a product of the lines through the two pairs in a different pairing. Their gradients are independent on reduction at each point. For equality let $U$ be the span of the constant and the two coordinates on the four points. Its annihilator has a generator $c$ with all entries units, by the condition on triples. On $U$ modulo constants the bilinear form $sum_i c_i x_i y_i$ is nonsingular on reduction. Indeed the orthogonal complement of $U$ for this diagonal pairing is exactly the constant line, also on reduction. After finite extension a binary nonsingular form has two independent isotropic directions, with integral representatives independent on reduction since the two roots are simple there. Use them as new coordinates. Their squares belong to $U$, so the hypothesis of #result("11.5") holds with degrees $2,2$. Apply #result("11.1") and extend to collinear sites by continuity.
 ]
+
+== Recovering the tree of contacts
+
+For a set $E subset O$ of $n>=2$ distinct roots, write $B=O[(z)_(z in E)] subset O^E$ and let $h_1<dots<h_m$ be the distinct orders of pairwise differences. At level $i$ the classes are defined by $v(z-z')>h_i$. Level zero is the single class $E$. The nested classes, marked by their splitting heights, are the contact tree. The relation between orders of polynomial evaluations and rooted trees is classical in the theory of $P$-orderings and tree factorials #citekey("Ami").
+
+#theorem("11.7", [Uniform branching at each height])[
+Suppose that all classes at any one level have the same size. On a fixed noncollinear triangle the values of the action of $B$ on $O^E$ over all positive scales and the contact tree up to relabelling determine one another. The formula is the one in #result("10.4") using the actual Smith orders of evaluation. In particular the first loss is
+$ frac(pi-beta,pi) frac(s,2 n) v(disc B)+o(s), $
+where $beta$ is the parameter angle.
+]
+#proof[
+Write $r_i$ for the number of classes at level $i-1$, including $r_1=1$, and set $r_(m+1)=n$, $d_i=r_(i+1)\/r_i$. First let $h_1>0$. Define $w_i$ and choose $t_i$ by
+$ w_1=h_1, quad w_(i+1)=d_i w_i+h_(i+1)-h_i, quad v(t_i)=w_i. $
+Choose one representative from every level-$(i-1)$ class. Let $P_i (Z)$ be the monic product of $Z$ minus these representatives and put $z_i=P_i\/t_i$ as a function on $E$.
+
+On each such class the reductions of $z_i$ distinguish exactly the $d_i$ children. Indeed the sum of the orders of the factors from other classes plus $h_i$ equals
+$ h_i+sum_(j<i) (r_i\/r_j-r_i\/r_(j+1)) h_j=w_i $
+by counting the first split. The outside factors divided by scalars of their respective orders reduce to nonzero constants on the class. The remaining factor, divided by a scalar of order $h_i$, distinguishes the children. Successive Vandermonde inversion, starting with the last split, therefore makes the monomials $z^alpha$ with $0<=alpha_i<d_i$ a basis of $O^E$.
+
+In this box the products $product_i P_i^(alpha_i)$ are monic of the distinct degrees $r dot alpha=0,dots,n-1$. They give an integral basis of $B$, which is thus generated by the $t_i z_i$. To expand $P_i^(d_i)$ use this monic basis, reducing first by the root polynomial in degree $n$. Only degrees at most $r_i d_i$ occur. For $i<m$ the only possible term of equal degree is $P_(i+1)$. For $i=m$ all degrees are smaller. After division by $t_i^(d_i)$ the expansion has integral coefficients in the $z^alpha$, since they form a lattice basis. Its scaled coefficients satisfy #result("11.5") by the original monic expansion. Order by $r$-degree and break ties by comparing the earlier variables first. These equations reduce every power to the box and present $O^E$ since its box basis is independent. In particular their Jacobian is invertible on reduction. Indeed any tangent vector in its kernel would give a derivation of a product of fields at a point.
+
+Equality in #result("11.5") gives the sum of the one-variable increments with parameters $(d_i,s w_i)$. The Smith orders are the weights $w dot alpha$. Their exponential sum factors, so the linear integral operator of Section 10.6 gives exactly the same formula from this list. If $h_1=0$, first split the order over the residue classes by the Chinese remainder theorem. All the resulting trees have identical remaining data. Direct sum adds $W log d_1$ and repeats their Smith list $d_1$ times. This agrees with the same rule taking $w_1=0$.
+
+Finally read the box in increasing degree. Each increment of the degree adds one to some digit $i$ and resets the earlier digits to zero. The change in weight is
+$ w_i-sum_(j<i)(d_j-1) w_j=h_i. $
+These changes are nonnegative, so this is the ordered Smith list. In its successive differences $h_i$ occurs $n\/r_i-n\/r_(i+1)$ times. The inverse of #result("10.4") gives the list, and these counts recover all the branching numbers. This also proves the first loss formula by summing the orders.
+]
+
+== Arbitrary contacts
+
+Without the branching hypothesis the following estimates still detect a collision. Write $D_s$ for the loss on the normalization, $d=v(disc B)\/2$ and $c=(pi-beta)\/pi$.
+
+#prop("11.8", [Bounds for the first loss])[
+For any split monogenic order and any noncollinear triangle,
+$ c d\/n <=liminf_(s arrow.r 0^+) D_s\/s <=limsup_(s arrow.r 0^+) D_s\/s <=d\/n. $
+]
+#proof[
+Use #result("9.2") for the upper bound. We first verify that the upper bound on *value* in Section 11.6 remains true for $n$ integral letters with distinct field values but arbitrary reductions. Thus the value at contact scale $h>0$ never exceeds the formula of #result("11.1") for $n$ points with all contacts equal to $h$.
+
+Here are details to avoid any assumption on the residue field. In that specialization use another variable $epsilon$ and replace the letters $xi_i$ by $xi_i+epsilon^(-1)b_i$ with $b_i$ of distinct residues in a finite extension. With these new letters form $Q$ and $y_(xi w)$ as before. Use $u=epsilon^N$ for a large positive integer $N$. All differences of distinct letters now have unit leading coefficient in $epsilon$. The local maps have Laurent expansions integral coefficient by coefficient, with pole orders $O(N)$ for fixed alphabet and truncation sizes. Indeed differences between distinct clusters have order $-1$, within a cluster they have order $N+n-1$, and inversion of a series with unit leading coefficient preserves integrality of coefficients.
+
+The output agrees with the former constant term in $u$, using the perturbed letters, up to terms of order at least $N-C$ in $epsilon$ for a fixed $C$. This follows by expanding $Q(y_(xi w))\/u$, whose constant term in $u$ is $w$. The former constant term is polynomial in $epsilon^(-1)$ of bounded degree. In the $m$th power choose $N$ a sufficiently large constant times $m+1$. Its constant term in $epsilon$ is exactly the required unperturbed tensor power. The poles of the grouped maps are only $O(m^2)$, so the polynomial summand bound in the specialization rule still applies. This proves the comparison.
+
+Proceed by induction on $n$, starting with a singleton. Different residue classes split by the Chinese remainder theorem. Their losses are nonnegative by the generic bound of #result("10.1") and $O(s)$ by #result("9.2"), so the direct sum rule gives their average weighted by size up to $O(s^2)$. Colengths add.
+
+If all roots agree on reduction, let $h$ be the smallest contact. Write them as $a+t xi_i$ with $v(t)=h$. For the roots $t^j xi_i$ denote the loss by $D_s (j)$. Then
+$ D_s (1)>=(1-1\/N)D_s (0)+D_s (N)\/N quad (N>=1). $
+In powers group the parameter indices by total degree. On each class the log value is affine in $j$. The maximum over classes differs from the full log value by at most $W$ times the logarithm of the number of classes, which grows polynomially. Divide by the power and take the limit. This proves the required concavity inequality.
+
+The comparison gives $liminf D_s (N)\/s >= c N h(n-1)\/2$. At $j=0$ the roots split into smaller residue classes, and the new colength is $d-binom(n,2) h$ by Vandermonde. Use induction and send $N$ to infinity.
+]
+
+== A Smith list that admits two different readings
+
+Over $RR[[z]]$ compare the roots
+$ (0,z^2,z,z+z^4) quad "and" quad (0,z^2,z^2+z^3,z). $
+The smallest subset colengths by size are $0,0,1,4,10$ for both, counting the empty set. Thus both Smith lists are $0,1,3,6$. Put the parameter at zero, the module sites at one and two, and $s=log 2$. In #result("9.3") the two gaps are one. We show that the exponentials of the values are respectively $2940\/448$ and at most $2929\/448$.
+
+For the first configuration the minimizing prefixes in the minor formula take one member of each pair first, then complete the pair of contact two. Either pair may start. For any such ordering $sigma$ the first matrix cost at shifts $y$ is bounded below by its value at zero plus
+$ s sum_j p_j y_(sigma(j)), quad p=(64,32,8,1)\/105. $
+Indeed the ordered prefix sums after shifting are bounded above by the sums on these prefixes. Apply #result("2.2") and the tangent inequality for the log sum. Start with the pair of contact two with probability $25\/64$, and choose uniformly inside each pair. The averaged weights are $1\/4$ on every label. The second term has opposite tangent by Jensen, proving optimality at zero. Exponentiating gives $4(105\/64)$.
+
+In the second configuration put $exp(-s y_i)=8\/7$ on the isolated root $z$ and one elsewhere. All minimizing prefixes from size two on include this root. The shift has magnitude less than one, so none of these minima changes its label set. The trial gives $(73+32 dot 7\/8)(3+8\/7)\/64=2929\/448$. The strict separation persists if the parameter is moved perpendicularly by $1\/1024$ into the plane. Indeed the two log values change by at most $2 log(4)\/1024$ in total, less than $log(2940\/2929)$.
 
 #pagebreak(weak: true)
 #heading(numbering: none)[References]
@@ -1309,6 +1374,7 @@ Use two quadrics, each a product of the lines through the two pairs in a differe
 #set text(size: 10.55pt)
 #set par(justify: false, leading: 0.61em)
 #bib("ALP")[J. Alman, B. Li and K. Pratt. _The edge of the asymptotic spectrum of tensors._ #arxiv("2604.01386"), Theorems 1.5 and 1.6.]
+#bib("Ami")[O. Amini. _Logarithmic tree factorials._ #arxiv("1611.02142"), Section 1.]
 #bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ Preprint, 14 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238")[Local functionals and comparison, Sections A1–A3]. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[Angular additivity, Section D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[Mellin inversion, Section F6].]
 #bib("Ba")[S. Barez. _Tensor semistability and asymptotic slice rank over arbitrary fields._ #link("https://hexagonmath.org/pdf/2612.01299v1")[Hexagon 2612.01299v1], Sections 2–3.]
 #bib("Ch")[G. Chenevier. _The $p$-adic analytic space of pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings._ #arxiv("0809.0415"), Theorem 2.12.]

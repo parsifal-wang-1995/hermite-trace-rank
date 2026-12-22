@@ -43,6 +43,7 @@
   "Proposition 3.3": 7,
   "Proposition 4.3": 9,
   "Corollary 11.6": 45,
+  "Theorem 11.7": 45,
   "Theorem 11.1": 36,
   "Theorem 10.2": 29,
   "Theorem 6.3": 16,
@@ -691,5 +692,8 @@ Let $epsilon^2=0$ and let $epsilon$ act by $z^h E_(2 1)$ on $O^2$ with $h>=0$ an
 
 Theorem 8.3 combines these observations on all parameter and module lattices. Equality gives integral conjugacy on a prescribed lattice. For general linear families the transpose in Proposition 8.4 explains the role of enlarging the parameter space.
 
+== More than one contact order
+For the roots $0,z^3,z,z+z^3$ the two pairs separate at order one, then both split at order three. The Smith list $0,1,4,5$ has successive differences $1,3,1$. By Theorem 11.7 one triangle over all scales recovers this tree. Uniform branching matters.
+
 == Questions left open
-Does every local functional on a branched tree coincide with the largest one? Which finite collections of lattice tests separate prescribed classes of orders? Can one give effective small degree bounds for the uniform polynomial list in Proposition 3.3? Do unequal contact orders require more data in the plane?
+Is the largest tree functional unique on every tree? What determines the full planar value for uneven root clusters?
