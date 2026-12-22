@@ -1,0 +1,624 @@
+#set document(title: "Evaluation on finite fibers",
+  description: "Application notes for Arithmetic tensor geometry on trees.",
+  keywords: ("finite algebras", "real algebraic geometry", "likelihood equations"))
+#let ink = rgb("#192b39")
+#let teal = rgb("#006962")
+#let muted = rgb("#536271")
+#let warm = rgb("#884329")
+#let stroke = rgb("#c2d3d0")
+#let mist = rgb("#edf5f3")
+#let paper = "https://github.com/parsifal-wang-1995/hermite-trace-rank/blob/main/paper.pdf"
+#set page(paper: "a4", margin: (top: 24mm, bottom: 23mm, x: 24mm),
+  header: [
+    #set text(size: 9pt, fill: teal)
+    #smallcaps[Evaluation on finite fibers] #h(1fr) #smallcaps[Application notes]
+    #v(-4pt)
+    #line(length: 100%, stroke: 0.5pt + stroke)
+  ],
+  footer: context [
+    #set text(size: 9.5pt, fill: muted)
+    #link(<contents>)[Contents] #h(1fr) #counter(page).display()
+  ])
+#set text(font: "Libertinus Serif", size: 12.15pt, fill: ink, lang: "en", hyphenate: true)
+#set par(justify: true, leading: 0.79em, spacing: 1.22em)
+#show link: set text(fill: teal)
+#show heading.where(level: 1): set text(size: 19pt, fill: ink)
+#show heading.where(level: 2): set text(size: 13.5pt, fill: teal)
+#show heading.where(level: 2): set block(above: 14pt, below: 6pt)
+#show math.equation.where(block: true): set block(above: 0.65em, below: 0.65em)
+#let labeltext(body) = text(size: 9.3pt, tracking: 0.55pt, weight: "bold", fill: warm, body)
+#let panel(body) = block(width: 100%, stroke: (left: 1.55pt + teal),
+  fill: mist, inset: (x: 10pt, y: 8pt), breakable: false, body)
+#let topic(number, area) = {
+  pagebreak(weak: true)
+  labeltext[#number #h(6pt) / #h(6pt) #area]
+}
+#let targets = (
+  "Theorem B": 18,
+  "Theorem E": 25,
+  "Lemma 2.2": 4,
+  "Lemma 2.3": 4,
+  "Proposition 3.3": 7,
+  "Proposition 4.3": 9,
+  "Proposition 8.3": 22,
+  "Proposition 9.1": 23,
+  "Proposition 9.3": 24,
+)
+#show regex("(Theorem [A-E]|(Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
+  link(paper + "#page=" + str(targets.at(it.text)), it)
+}
+#let nav(dest) = context {
+  let where = query(dest)
+  if where.len() == 1 { link(dest, [#counter(page).at(dest).first()]) }
+  else { text(fill: red, [?]) }
+}
+#let disc = math.op("disc")
+#let tr = math.op("Tr")
+#let rank = math.op("rank")
+#let sig = math.op("sign")
+#let idx = math.op("ind")
+#let kerl = math.op("ker")
+#let point-mark(x, y, color: ink, radius: 3.1pt) = place(top+left, dx: x - radius, dy: y - radius,
+  circle(radius: radius, fill: color))
+#let edge(x1, y1, x2, y2, color: muted, width: 0.95pt, dashed: false) = place(
+  top+left, line(start: (x1,y1), end: (x2,y2),
+  stroke: (paint: color, thickness: width, dash: if dashed { "dashed" } else { "solid" })))
+#let mark(x, y, body, width: 38pt, color: ink, size: 10.5pt) = place(
+  top+left, dx: x - width/2, dy: y, box(width: width, align(center, text(size: size, fill: color, body))))
+#let three-actions = block(height: 99pt, above: 12pt, below: 8pt)[
+  #mark(72pt,2pt,[*Line*], width:120pt, color:teal)
+  #mark(224pt,2pt,[*Separate points*], width:144pt, color:teal)
+  #mark(378pt,2pt,[*Tripod*], width:120pt, color:teal)
+  #for x in (149pt,300pt) {edge(x,1pt,x,92pt,width:0.55pt,color:stroke)}
+  #for x in (18pt,170pt,324pt) {
+    edge(x,51pt,x+108pt,51pt)
+    let l = if x == 170pt {[ $N$ ]} else {[$B$]}
+    for a in (x,x+54pt,x+108pt) {
+      let action = (x==18pt and a==x+54pt) or (x==170pt and a==x)
+      if x==324pt and a==x+54pt {
+        edge(a,51pt,a,31pt,color:warm)
+        point-mark(a,31pt,color:warm)
+        mark(a,17pt,[$B$],color:warm)
+        mark(a+10pt,32pt,[$b$],color:warm)
+        point-mark(a,51pt,radius:1.9pt)
+      } else {
+        point-mark(a,51pt,color:if action {warm} else {ink})
+        mark(a,58pt,if action {[$B$]} else {l},color:if action { warm } else { ink })
+      }
+    }
+    mark(x+27pt,35pt,if x==170pt {[$b$]} else {[$a$]},color:muted)
+    mark(x+81pt,35pt,if x==170pt {[$w$]} else {[$c$]},color:muted)
+  }
+  #mark(72pt,79pt,[$B times B arrow.r B$],width:120pt)
+  #mark(224pt,79pt,[$B times N arrow.r N$],width:124pt)
+  #mark(378pt,79pt,[$B times B arrow.r B$],width:128pt)
+]
+#let costs = block(height: 132pt, above: 10pt, below: 3pt)[
+  #let ln2 = calc.ln(2)
+  #let x(t) = 52pt + 113pt * t
+  #let y(t) = 9pt + (3*ln2 - t)*136pt
+  #let regular(t) = {
+    let r = calc.min(ln2,t)
+    r + 3*calc.ln(1+calc.exp(-r))
+  }
+  #let evaluation(t) = 2*ln2 + calc.ln(1+calc.exp(-t))
+  #for (v,l) in ((3*ln2,[$3 log 2$]),(calc.ln(6.75),[$log(27\/4)$]),(2*ln2,[$2 log 2$])) {
+    edge(x(0),y(v),x(2.5),y(v),width:0.5pt,color:stroke)
+    mark(24pt,y(v)-4.5pt,l,width:50pt,size:9.4pt)
+  }
+  #edge(x(0),y(3*ln2),x(0),y(2*ln2),width:0.6pt)
+  #edge(x(ln2),y(regular(ln2)),x(ln2),y(2*ln2),width:0.7pt,color:muted,dashed:true)
+  #for (fn,col) in ((evaluation,warm),(regular,teal)) {
+    let seg = range(1,161).map(i=>curve.line((x(i/64),y(fn(i/64)))))
+    place(top+left, curve(curve.move((x(0),y(fn(0)))),..seg, stroke:1.65pt+col))
+  }
+  #point-mark(x(ln2),y(regular(ln2)),color:teal,radius:2.8pt)
+  #mark(397pt,y(regular(2.5))-4pt,[Regular action],width:118pt,color:teal)
+  #mark(397pt,y(evaluation(2.5))-4pt,[Evaluation],width:118pt,color:warm)
+  #for (v,l) in ((0,[$0$]),(ln2,[$log 2$]),(1.5,[$1.5$]),(2.5,[$2.5$])) {
+    mark(x(v),y(2*ln2)+5pt,l,width:42pt,size:9.5pt)
+  }
+  #mark(367pt,y(2*ln2)+5pt,[$s h$],color:muted)
+]
+#let relations = block(height: 119pt, above: 14pt, below: 7pt)[
+  #mark(102pt,0pt,[*Symmetric collision*],width:185pt,color:teal,size:11pt)
+  #mark(334pt,0pt,[*Product of folds*],width:185pt,color:teal,size:11pt)
+  #edge(102pt,35pt,43pt,98pt)
+  #edge(43pt,98pt,161pt,98pt)
+  #edge(161pt,98pt,102pt,35pt)
+  #for (x,y) in ((102pt,35pt),(43pt,98pt),(161pt,98pt)) {
+    edge(x,y,102pt,77pt,color:stroke,dashed:true)
+    point-mark(x,y,color:teal)
+  }
+  #point-mark(102pt,77pt,color:warm,radius:4.2pt)
+  #mark(102pt,19pt,[$+1$],color:teal)
+  #mark(25pt,94pt,[$+1$],color:teal)
+  #mark(179pt,94pt,[$+1$],color:teal)
+  #mark(116pt,70pt,[$-3$],color:warm)
+  #edge(220pt,0pt,220pt,107pt,width:0.5pt,color:stroke)
+  #edge(302pt,34pt,366pt,34pt)
+  #edge(302pt,98pt,366pt,98pt)
+  #edge(302pt,34pt,302pt,98pt)
+  #edge(366pt,34pt,366pt,98pt)
+  #edge(302pt,34pt,366pt,98pt,color:stroke,dashed:true)
+  #edge(366pt,34pt,302pt,98pt,color:stroke,dashed:true)
+  #for (x,y,d,s) in ((302pt,34pt,-18pt,1),(366pt,34pt,18pt,-1),
+                     (302pt,98pt,-18pt,-1),(366pt,98pt,18pt,1)) {
+    let col = if s == 1 {teal} else {warm}
+    point-mark(x,y,color:col)
+    mark(x+d,y - 4pt, if s==1 {[$+1$]} else {[$-1$]},color:col)
+  }
+]
+
+#labeltext[NONLINEAR ALGEBRA]
+#v(5pt)
+#heading(level: 1, text(size: 29pt, weight: "bold")[Evaluation on finite fibers]) <contents>
+#v(2pt)
+#text(size: 14pt, fill: teal)[Applications of #link(paper)[_Arithmetic tensor geometry on trees_]]
+#v(8pt)
+
+A finite system can have the same number of solutions on two arcs and very different collisions. Keep the integral functions on the solutions as the parameter varies. Their action on the solutions supplies a single tensor for the calculations in these notes.
+
+#panel[
+Let $O$ be a discrete valuation ring with fraction field $K$. Suppose the admissible fiber is finite flat and its generic algebra splits into distinct points $E$. Evaluation embeds its order $B$ in $N=O^E$. In a basis of $B$, write $v_i$ for evaluation at $i$. The action $B times N arrow.r N$ is
+$ C(B)=sum_(i in E) v_i ⊗ e_i^* ⊗ e_i. $
+The last two legs use the same point label. A projected order $B_S$ is the image in $O^S$. Write $d(S)$ for the determinant order of this image.
+]
+
+#v(5pt)
+#table(columns: (9%, 82%,9%), inset: (x:4pt,y:5pt), stroke:none,
+  fill: (x,y) => if calc.odd(y) {mist},
+  table.header([*Part*],[*Question*],[*Page*]),
+  [I],[#link(<two>)[How does moving an input reveal a collision?]],[#nav(<two>) ],
+  [II],[#link(<actions>)[Which observations recover the order or only its colengths?]],[#nav(<actions>) ],
+  [III],[#link(<stable>)[What changes under normalization?]],[#nav(<stable>) ],
+  [IV],[#link(<limits>)[Which multiplicities survive a degeneration?]],[#nav(<limits>) ],
+  [V],[#link(<real>)[What do real signs add to the tensor?]],[#nav(<real>) ],
+  [VI],[#link(<likelihood>)[Can a likelihood model have identical data and different indices?]],[#nav(<likelihood>) ],
+  [VII],[#link(<outlook>)[Which inverse problems need additional data?]],[#nav(<outlook>) ],
+)
+
+== Conventions
+Theorem numbers refer to the paper. A reading is the log value $Pi$ or its stated exponential. Use the unique functional on a line and the largest functional on a metric tree. For a matrix $M$, $L_(a,s)(M)$ denotes the log value across length $a$ at scale $s$. We write $v$ for valuation, normalized to one on the uniformizer unless indicated. All logarithms are natural.
+
+For rational equations clear denominators only on the admissible open set. If it is given by $h!=0$, one may use the equation $y h=1$. A computation on an entire affine closure can count inadmissible solutions. The real inequalities for a statistical model must also be checked.
+
+#topic("I", "THE RUNNING EXAMPLE")
+= Two roots, three experiments <two>
+
+Take the equation $X(X-z)=0$ with $h=v(z)>0$. Its integral functions give the order
+$ B=O(1,1)+O(0,z) subset N=O^2. $
+The generic algebra is $K^2$, the special algebra is the dual numbers, and the length of $N\/B$ is $h$. Only the third number sees how fast the roots meet.
+
+#three-actions
+
+The colored node is the algebra input. The other two nodes are the module and its output. In the first and third pictures $w=a+c$.
+
+== Keep the action in the middle
+Place $B times B arrow.r B$ on a line with the second input in the middle. If the total length is $w$, the answer is $w log 2$ for every $s>0$. The stable lattice in Proposition 9.1 of the paper can be taken to be $B$ itself.
+
+== Act on the separate points
+Put the algebra at one end, followed by the module and the output at successive distances $b,w$. The evaluation matrix has Smith orders $0,h$. Exchanging coordinates preserves $B$, so the unique optimal coordinate shifts agree modulo constants. Proposition 9.3 gives
+$ Pi(B times N arrow.r N)=w log 2+b log(1+exp(-s h\/b)). $
+Relative to independent points at the same sites, the loss is $s h\/2+O(s^2)$.
+
+== Give the algebra input a separate arm
+Keep the two module sites at distance $w=a+c$ and put the algebra on a third arm of length $b$. Use the regular module $B$ at both endpoints. At fixed $b>0$ the first-order term in $s$ is again $-s h\/2$, since the discriminant is $z^2$ up to a unit. At $b=0$ that term vanishes.
+
+#panel[
+Set $b=s t$ and subtract $w log 2$ before dividing by $s$. The limiting answer for *both* modules is
+$ R(t)=t log(1+exp(-h\/t)), quad h=-t log(exp(R(t)\/t)-1). $
+A single positive ratio determines the contact order. This is the simplest case of Theorem E.
+]
+
+#pagebreak()
+#labeltext[I   /   A COMPLETE CALCULATION]
+= The change of optimal order <transition>
+
+For the same equation one can follow the regular action on the tripod at every scale. For positive lengths $(w_1,w_2,w_3)=(a,b,c)$ define
+$ p_i (r)=frac(1,1+exp(-r\/w_i)), quad sum_(i=1)^3 p_i (r_*)=2. $
+The sum increases from $3\/2$ to $3$, so $r_*$ is uniquely determined.
+
+#panel[
+With $r=min(s h,r_*)$, the value of regular multiplication is
+$ r + sum_(i=1)^3 w_i log(1+exp(-r\/w_i)). $
+For equal unit arms the transition occurs at $s h=log 2$. The value thereafter is $log(27\/4)$, the value of the special multiplication at those lengths.
+]
+
+#costs
+
+== Why the formula stops changing
+Over an extension with all real orders take $u=h-r\/s$ and the candidate intermediate order $B_u$ with basis $1=(1,1)$ and $e=(0,z_u)$, $v(z_u)=u$. Use $B_u$ at all three incidences. The input orders are $0,r\/s$ on each arm and the output orders are $-r\/s,0$. Their matrix costs give the displayed value.
+
+For $r>0$ the more probable coordinate on each input is the unit and on the output it is $e$. In the multiplication table the entries $1 dot 1=1$, $1 dot e=e$, $e dot 1=e$ have exactly two of these more probable coordinates. Their leading coefficients persist in every basis adapted to the dual flags. Indeed each allowed lower triangular substitution can replace a more probable coordinate by a less probable one, and there is no term with three more probable coordinates.
+
+If $sum_i p_i=2$, give the entry missing coordinate $i$ mass $1-p_i$. These masses certify the local criterion of Proposition 4.3. If the sum is smaller, $u=0$ and the reduction is split. In that case uniform marginals are feasible in every basis because split multiplication is an integral diagonal in the residue field. The vector $(p_1,p_2,p_3)$ lies on the segment from $(1\/2,1\/2,1\/2)$ to a vector in $[1\/2,1]^3$ of sum two. To see this, normalize the three nonnegative excesses over $1\/2$ to sum to $1\/2$. Mixing the two laws completes the test. The leaves have full residue rank.
+
+#topic("II", "ORDERS AND THEIR MEASUREMENTS")
+= The action and the scalar table <actions>
+
+Keep the three legs distinct. For two split orders of equal rank, an integral restriction from $C(B)$ to $C(B')$ exists exactly when $B' subset.eq B$ after a permutation. Thus the integral action determines the order up to relabelling.
+
+To see the converse to the immediate inclusion construction, write a restriction as three integral maps $P,Q,R$. All are invertible over the field because the three flattenings have full rank. Contraction of the first leg gives the full diagonal matrix space. Each $(Q e_i)(R e_i)^"T"$ must therefore be rank-one diagonal. The two maps are scaled permutations with the same permutation. After relabelling, $B' subset.eq u B$ for an integral coordinate vector $u$. The unit of $B'$ forces $u^(-1) in B subset.eq O^E$, so all $u_i$ are units. The polynomial $product_i (X-u_i^(-1))$ has unit constant term and implies $u in B$. Hence $u B=B$. Inclusions in both directions force equality by colength.
+
+== What is retained by one line experiment?
+Use sites $0,a,1$ in function, module, output order. Put $b=1-a$, $0<a<1$ and $Z_s (S)=exp Pi(C(B_S))$. On a set $S$ of $m$ sheets let $p$ range over positive probability vectors. Define
+$ G_j=max_(U subset.eq S, abs(U)=j) exp(-s d(U)\/a)
+ product_(i in S without U) p_i^(b\/a). $
+In Proposition 9.3 normalize the coordinate shifts by $sum_i exp(-s y_i\/b)=1$ and put $p_i=exp(-s y_i\/b)$. The ratios of consecutive exponential minor maxima then give
+#panel[
+$ Z_s (S)^(1\/a)=min_p sum_(j=1)^m G_j\/G_(j-1). $
+The minimum exists because the shifts are unique modulo constants and the sum is coercive in their spread.
+]
+The only new colength at size $m$ occurs in $G_m$. If the smaller colengths are known, subtract the first $m-1$ terms from $Z_s (S)^(1\/a)$, multiply by $G_(m-1)$ and maximize over $p$. The result is $exp(-s d(S)\/a)$, since any minimizer gives equality.
+
+Thus at a fixed scale and placement the labelled line table, the mixed derivatives in Theorem E and the projected colengths carry the same information. They give every projected Smith list since its first $j$ entries sum to the smallest $d(U)$ on $j$-subsets. This last description belongs to the classical valuation theory of lattices. See #link("https://arxiv.org/abs/2101.00767")[El Maazouz on the Gaussian entropy map].
+
+#pagebreak()
+#labeltext[II   /   A LOSS OF INFORMATION]
+= Three sheets can hide a parameter <ambiguity>
+
+Work over $O=QQ[[z]]$. For a list $x=(x_1,dots,x_n)$ of distinct rational numbers take the order $B_x=O[z x] subset O^n$, with products taken coordinatewise. It is the coordinate ring of $product_i (X-z x_i)=0$. A basis is given by the rows $z^j x^j$ with $0<=j<n$.
+
+On any $m$ columns the top $m$ rows give a Vandermonde determinant of order $binom(m,2)$. Every other row choice has at least this order. Therefore
+$ d(S)=binom(abs(S),2), quad alpha(B_S,O^S)=(0,1,dots,m-1). $
+All the labelled readings of the previous page agree, simultaneously for every scale and interior site. In fact, whenever the subset colengths within $S$ depend only on size, the coordinate optimization is symmetric and convex. Averaging the shifts makes them constant. It follows that
+$ Z_s (S)=m^(1-a)(sum_(j=1)^m exp(-s alpha_j\/a))^a. $
+
+== An integral difference
+Modulo $z^2$ every element of $B_x$ is $c bold(1)+z(d bold(1)+e x)$ for rational $c,d,e$. Hence $B_x=B_y$ after relabelling forces $y=d bold(1)+e x$ with $e!=0$ for $n>=2$. This relation also suffices. The triples $(0,1,2)$ and $(0,1,3)$ differ because only the first contains a midpoint. No such ambiguity occurs for two sheets, where every order consists of pairs congruent modulo a single power of the uniformizer.
+
+#panel[
+Take $a=1\/2$ and $exp(-2s)=1\/2$. Both squared readings are $3(1+1\/2+1\/4)=21\/4$. Append the same evaluation row $z(0,1,2)$ to each set of generators. The first reading is unchanged. In the second case the three rows $bold(1),z(0,1,3),z(0,1,2)$ span $O bold(1)+z O^3$. The new squared reading is $3(1+1\/2+1\/2)=6$.
+]
+
+This last operation uses a specified vector in the common coordinate space. It tests more than the labelled subset data. The distinction also explains why taking more scales on the original subsets cannot resolve the ambiguity.
+
+#topic("III", "LATTICES AND NORMALIZATION")
+= Distance to stability <stable>
+
+Let $B$ act on a vector space of dimension $n$. Fix a lattice $L$, without requiring stability, and read $L times B arrow.r L$ at $0,a,1$. Write $b=1-a$ and $P_s$ for the log value. Fractional entries are allowed. Proposition 9.1 minimizes over stable lattices $J$, including shifts with real orders.
+
+For the relative Smith list $alpha=alpha(L,J)$ and its mean $bar(alpha)$ set
+$ d_2 (L,J)^2=sum_j (alpha_j-bar(alpha))^2, quad
+ d_infinity (L,J)=max alpha-min alpha. $
+These distances ignore homotheties. Write $cal(S)_B$ for the set of stable classes, and take the infimum over that set for distance to stability.
+
+#panel[
+$ P_s=log n quad &<==> quad B L subset.eq L, \
+ lim_(s arrow.r 0^+) frac(2 n a b,s^2)(P_s-log n) &= d_2 (L,cal(S)_B)^2, \
+ lim_(s arrow.r infinity) frac(P_s-log n,s) &= d_infinity (L,cal(S)_B). $
+]
+
+For each $J$ the costs in the two directions use opposite lists, so the mean cancels. Jensen gives the lower bound with equality precisely for a constant list. At small scale the two log sums give the displayed quadratic coefficient. This expansion is uniform along minimizers. A fixed stable comparison bounds the excess by $O(s^2)$. For the centered exponents $u_j=-s(alpha_j-bar(alpha))\/a$ this implies $sum_j (exp(u_j)-1-u_j)=O(s^2)$. Each term is nonnegative and quadratic near zero, so the centered orders stay bounded. At large scale the cost differs from $s d_infinity (L,J)$ by a quantity between zero and $log n$, uniformly in $J$.
+
+== The algebraic meaning
+For regular multiplication the equality test recovers the embedded order from the family of all tested lattices,
+$ B=⋂_(L:P_s (L)=log n){x:x L subset.eq L}. $
+The inclusion from left to right is the test. For the other direction $L=B$ is one of the lattices, and $1 in B$. For a monogenic order in the Laurent series setting the stable lattice condition is the one defining an affine Springer fiber. See #link("https://arxiv.org/pdf/1602.01451#page=24")[Yun’s lectures]. The metric minimization also permits nonintegral shifts.
+
+#pagebreak()
+#labeltext[III   /   CHANGING THE MODULE]
+= Which replacements lower every value?
+
+Let $B$ be an order and $C$ a full fractional $B$-ideal. Put $P_C (A)=Pi(A times C arrow.r C)$ with sites in the indicated order on a line. Write $d_U (V)=d(V)-d(U)$. Use a common algebraically closed extension with all real orders for the lattice tests below.
+
+#panel[
+For all full inputs $A$, positive gaps and scales, $P_C (A)<=P_B (A)$ holds exactly when every full fractional $B$-ideal $I$ satisfies
+$ d_C (C I)>=d_B (I). $
+For finite residue fields the analogous integral determinant inequality is the supermultiplicativity of the ideal norm with one factor fixed. See #link("https://arxiv.org/abs/1810.02238")[Marseglia].
+]
+
+For necessity, put $A=I$ and move the first site onto the second. The error is at most the shrinking length times the log of the first dimension by Theorem B. The resulting matrices have image lattices $I C$ and $I$. Compare their first-order terms at scale zero.
+
+For sufficiency take the minimizing stable lattice $I$ for $P_B (A)$. Apply the determinant condition also to $I+z^u B$ for every real $u$. Its product with $C$ is $C I+z^u C$. Thus the sums of Smith orders truncated above at $u$ are at least as large for $(C I,C)$ as for $(I,B)$. By the positive-part comparison in Lemma 2.2 the second matrix cost cannot increase. Use $I,C I$ before and after the middle input in the trial for $P_C (A)$.
+
+If $C$ is a proper overorder satisfying the condition, equality is impossible. An optimal trial would require $I=C I$ by stability. But then $d_C (I)=d_B (I)+d_C (B)>d_B (I)$, giving a strict cost improvement.
+
+== Full split normalization
+In a split algebra let $C=O^n$. Choose one $x in I$ attaining the least order on every coordinate by finite avoidance. Then $C I=x C$ and $x B subset.eq I$, which proves the determinant condition. Thus normalization strictly decreases every reading when it enlarges $B$. This conclusion concerns both module legs. It can fail for an intermediate order.
+
+#pagebreak()
+#labeltext[III   /   A REVERSAL]
+= Why intermediate orders are different
+
+Use the character basis $1,x,y,x y$ of functions on $(ZZ\/2)^2$ over a ring with residue characteristic different from two. Products of characters add their indices. The following rows give exponents of a diagonal lattice in this basis.
+#align(center)[
+  #table(columns: 5, inset: (x: 12pt, y: 6pt), stroke: none, align: center,
+    fill: (x,y) => if calc.even(y) {mist},
+    [*Order*],[$1$],[$x$],[$y$],[$x y$],
+    [$A$],[0],[1],[2],[2],
+    [$B$],[0],[1],[1],[1],
+    [$C$],[0],[1],[0],[1])
+]
+The exponents are subadditive, so these are orders with $A subset B subset C subset O^4$. Use gaps $a,b$ with $a+b=1$, and put $q=exp(-s\/a)$, $Z_D=exp P_D (A)$. Then
+#panel[
+$ Z_B &=1+3^b (1+2 q)^a, \
+ Z_C &=2^b ((1+q)^a+(1+q^2)^a). $
+]
+
+The translations of the four sheets preserve all three lattices. By uniqueness the optimal intermediate ideal is fixed up to homothety, hence fixed by finite order. Character projection makes it diagonal. For $D=B$ or $C$ put its exponents equal to $D_j+u_j$, with $u_0=0$. Stability requires $u_(i+j)<=u_i+D_i+D_j-D_(i+j)$. In $X_j=exp(-s u_j\/a)$ the objective becomes
+$ (sum_j q^(A_j-D_j)\/X_j)^a (sum_j X_j^(a\/b))^b. $
+For $B$, under the necessary bounds $X_j>=1$ its minimum has $X_x=(3\/(1+2q))^b$ and $X_y=X_(x y)=1$. The logarithmic derivatives have the required signs, and the full stability inequalities hold. For $C$ the unit $y$ forces $X_y=1$ and $X_x=X_(x y)$. The minimum uses $X_x=((1+q)\/(1+q^2))^b$.
+
+At $q=0$ the difference $Z_B-Z_C$ is strictly negative by strict concavity. At $q=1$ it is zero with negative derivative. Exactly one crossing lies in between. With $l=(1+2q)\/3$, $u=(1+q)\/2$ and $v'=(1+q^2)\/2$, the derivative divided by $a l^(-b)$ is $2-(l\/u)^b-2q(l\/v')^b$, strictly decreasing since $l\/u$ and $q l\/v'$ increase.
+
+#topic("IV", "MULTIPLICITY AND CONTACT")
+= Two limits of one derivative <limits>
+
+For the character lattice $Gamma$ of Theorem E let $mu_i$ be the relative multiplicities. Group the characters that become equal after reduction and let $tau$ be the list of total masses of these groups. These are the relative multiplicities in the special fiber of the module. Indeed an element separating the distinct residue characters has a characteristic polynomial whose corresponding roots coalesce with their full multiplicities on reduction.
+
+== A formula using only subsets
+Give each nonempty set $S$ a mass $lambda_S>=0$, requiring $sum_(S:i in S) lambda_S=mu_i$. Put $p_j=sum_(abs(S)>=j) lambda_S$. Then $p$ is a decreasing probability vector. With $H(p)=-sum_j p_j log p_j$,
+$ R_mu (t)=max_lambda (t H(p)-sum_S lambda_S d(S)). $
+To derive this, use the Gibbs formula on the Smith orders in Theorem E. The difference $p_j-p_(j+1)$ multiplies the smallest order of a $j$-minor. Distribute that difference over the $j$-subsets. At a minimum over shifts $y$ the coefficient vector of $y$ can be taken to be zero by the supporting hyperplane condition. This is exactly the set of marginal constraints above.
+
+#panel[
+Order the generic masses decreasingly, write $P_j={1,dots,j}$ and append a last zero to the list. Then
+$ lim_(t arrow.r 0^+) R_mu (t)\/t &= H(tau), \
+ lim_(t arrow.r infinity)(t H(mu)-R_mu (t)) &= sum_j (mu_j-mu_(j+1)) d(P_j). $
+]
+
+For the second assertion, the first $k$ entries of $p$ sum to $sum_S min(k,abs(S))lambda_S$, at least the mass on $P_k$. Thus $p$ majorizes $mu$. The entropy maximum forces $p=mu$, and equality in all prefix inequalities forces the nested choice $lambda_(P_j)=mu_j-mu_(j+1)$. Compactness gives the limiting deficit.
+
+At the other end only zero-cost subsets matter. They contain at most one character in each reduction group by the Chinese remainder theorem. The same majorization now applies to the group masses. Lift the nested group subsets by choosing representatives in proportion to their within-group frequencies. This attains the stated entropy.
+
+#pagebreak()
+#labeltext[IV   /   CURVE SINGULARITIES]
+= Normalization, ramification and the critical locus
+
+Let $A$ be the complete local ring of a reduced complex curve, finite flat of rank $n$ over $CC[[z]]$. Write its normalization as $N=limits(⊕)_i CC[[u_i]]$, with $z=u_i^(e_i)$ on each of $r$ branches. Let $Delta=dim_CC (N\/A)$. After a common splitting extension keep $v(z)=1$. Form the action of $A$ on all $n$ geometric sheets and write $Z_s=exp Pi$ for the unit-length line reading, function input first.
+
+#panel[
+$ -2 Z'_0=v(disc A)=2 Delta+n-r=mu_"curve"+n-1. $
+Here the Milnor number is that of the total curve. For a curve of critical points it must be distinguished from the length $n$ of the central critical algebra.
+]
+
+The determinant of the split evaluation matrix has order $v(disc A)\/2$. The initial derivative follows from Proposition 9.3 by Jensen and the trial of equal shifts. The change of basis from $A$ to $N$ contributes twice the quotient length to the discriminant. Each normalized branch contributes $e_i-1$ by differentiation of $u_i^(e_i)-z$. The last equality uses the #link("https://arxiv.org/pdf/1903.03661#page=52")[Buchweitz–Greuel formula] $mu_"curve"=2 Delta-r+1$.
+
+== When the points are critical points
+Suppose the family is a finite flat local complete intersection cut out in smooth relative coordinates by as many equations as variables, and its generic points are simple. Let $J$ be its relative Jacobian determinant. In a gradient system it is the determinant of the Hessian. The trace dual satisfies
+$ A^∨={f:"Tr"(f A) subset.eq O}=J^(-1) A. $
+See the Stacks Project on #link("https://stacks.math.columbia.edu/tag/0BWB")[the complete intersection different] and #link("https://stacks.math.columbia.edu/tag/0BW0")[the Dedekind different]. Taking determinant orders after splitting gives $v(disc A)=sum_i v(J_i)$.
+
+More can be read from the labelled colengths. The determinant order lost on deleting sheet $i$ is the least order of a function supported there. Equivalently its negative is the smallest projected order of the trace dual at $i$. Hence $v(J_i)=d(E)-d(E without {i})$. This individual order is available without knowing the leading sign of $J_i$.
+
+#pagebreak()
+#labeltext[IV   /   CENTERING BY THE JACOBIAN]
+= A second variation and a Hilbert function <center>
+
+In the complete intersection situation, lower the order of each evaluation coordinate by $v(J_i)\/2$, allowing a finite ramified extension. Write $P$ for the resulting lattice, $beta$ for its Smith list in the coordinate lattice, and $Y_s$ for its exponential line reading with gaps $a,1-a$.
+
+The duality formula on the previous page gives $P^∨=u P$ for a diagonal vector of units $u$. Hence $beta_j=-beta_(n+1-j)$. The second variation has a short metric proof.
+#panel[
+$ Y_s=n+frac(s^2,2 a) sum_j beta_j^2+O(s^3). $
+]
+Indeed, in the coordinate minimum of Proposition 9.3 normalize the shifts $y$ to have sum zero. The linear terms cancel. At second order one minimizes
+$ frac(d_2 (P,D(y))^2,a)+frac(sum_i y_i^2,1-a). $
+The first term is convex in $y$ by comparing the quadratic terms in Lemma 2.3. Duality makes it even. Thus zero minimizes both terms. As in the distance calculation, the comparison with zero bounds the shifts of optimizers and justifies the uniform expansion.
+
+== Counting in the original branch coordinates
+Write $c_i$ for the exponent of the conductor on branch $i$. The branch shift is $w_i=(c_i+e_i-1)\/(2e_i)$ since $A:N=J N^∨$. For real $x>=0$ let $H_x$ be the complex dimension of the image of $A$ on the branches truncated modulo
+$ u_i^(max(0,ceil(e_i (w_i-x)))). $
+Then
+$ abs({j:beta_j < -x})=H_x-H_(x+1), quad
+ sum_j beta_j^2=4 integral_0^infinity min(x,1) H_x dif x. $
+To check the first identity use $z=pi^L$ with $L$ divisible by all $e_i$ and all shift denominators. At a grid point $x$ the image length of $P$ modulo $pi^(-L x)$ is $sum_j max(0,-L(x+beta_j))$. Decompose the base change into $pi^h A$ for $0<=h<L$. The surviving coefficients on a branch have degree less than $e_i (w_i-x-h\/L)$, and coincident powers separate by the characters of the roots of unity. The length is $sum_(h=0)^(L-1) H_(x+h\/L)$. Subtract the next grid value. Both counts are constant between grid points with their left endpoints included. Symmetry and integration give the second identity.
+
+#topic("V", "REAL ALGEBRAIC GEOMETRY")
+= Real roots and real stationary points <real>
+
+For a finite-dimensional real commutative algebra $A$ let $M_a$ denote multiplication by $a$. Form
+$ B(a,b)=tr(M_(a b)), quad T(a,b,c)=tr(M_(a b c)). $
+The signature of $B$ counts the distinct real points. If $R_K$ denotes ordinary tensor rank over $K$, the same integer is $3 R_CC (T)-2 R_RR (T)$, where the first rank uses complexification.
+
+#align(center)[
+  #table(columns:4, align:center, inset:(x:13pt,y:6pt), stroke:none,
+    fill:(x,y)=> if calc.even(y) {mist},
+    [*Component*],[$sig(B)$],[$R_CC (T)$],[$R_RR (T)$],
+    [One real point],[1],[1],[1],
+    [One conjugate pair],[0],[2],[3])
+]
+
+Nilpotents are killed by trace. The quotient is $RR^r times CC^q$, with positive multiplicity weights in the trace. The nondegenerate trace pairing on this quotient identifies the cubic with the multiplication tensor up to invertible changes. Real rank is at most $r+3q$ by the three-product formula for complex multiplication. The #link("https://epubs.siam.org/doi/10.1137/S0097539703438277")[Alder–Strassen bound] gives at least $2(r+2q)-(r+q)$. Complex rank is the dimension $r+2q$ by the diagonal decomposition and a flattening. This calculation needs only classical trace and rank theory.
+
+== The index is an extra question
+For a simple real critical point in local coordinates let $idx(x)$ be the number of negative Hessian eigenvalues. For the real points of a nearby fiber put $M(u)=sum_x u^(idx(x))$. In the finite flat complete intersection setting of Part IV the form
+$ (f,g) mapsto tr(M_(f g\/J)) $
+is perfect on the order. Its signature is constant through the collision. A real sheet contributes the sign of $J$ and a conjugate pair contributes zero. Hence $M(-1)$ is conserved between the two real sides, for points in this germ. The polynomial $M(u)$ can change.
+
+For an unramified real section the change of parity of $idx(x)$ is the order of its Hessian determinant modulo two. The deletion formula in Part IV supplies that order. Absolute signs still require orientation information.
+
+#pagebreak()
+#labeltext[V   /   SIGNATURE AND HEIGHT]
+= What the centered lattice controls
+
+Let $m_0$ be the number of zero orders among the centered Smith orders $beta$ in Part IV. These are determined by the labelled colengths with the prescribed half-Jacobian shifts. For a real analytic critical germ on a smooth relative chart, take all complex sheets in the splitting and assume the nearby critical points are simple.
+
+#panel[
+$ abs(M(-1))<=m_0, quad M(-1) ≡ m_0 space ("mod "2). $
+]
+
+On a chosen real side, split using a positive parameter and keep conjugation on the sheet coordinates. After the half-order shifts the diagonal pairing with coefficients $1\/J_i$ has unit coefficients in the new ambient coordinates. The real residue pairing has signature $M(-1)$. Leading vectors at level minus one uniformizer step of the centered lattice form a totally isotropic space, because before rescaling their pairings are integral. The dimension is the number of negative Smith orders. Conjugation preserves this space. Its real form has dimension $(n-m_0)\/2$ by symmetry, so each inertia count is at least that large. This proves both claims.
+
+== The limitation of valuations
+Consider
+$ F_±(x,y)=x^3\/3-z^2 x plus.minus (y^3\/3-z^2 y). $
+The stationary schemes and all Hessian determinant orders agree. On the section $(z,z)$, the plus sign changes index two to zero through $z=0$. The minus sign keeps index one. Knowing the entire valuation table does not determine an integer index.
+
+== A way to retain the critical values
+For a local finite flat presentation $A=O\{x_1,dots,x_k\}\/I$ in characteristic zero by a generically simple complete intersection, the possible stationary heights form the subalgebra
+$ P=kerl(d\:A arrow.r Omega^1_(A\/O)). $
+Indeed a representative can be made stationary by subtracting a combination of the equations exactly when its relative differential vanishes in $A$. The conormal map $I\/I^2 arrow.r A^k$ is injective by generic invertibility and flatness. Thus the stationary lift is unique modulo $I^2$. A separate test is needed to see if the derivatives generate the whole ideal.
+
+For a split local real order, a generator of the trace dual determines every determinant sign up to a common reversal. Two choices differ by an order unit whose coordinates have the same nonzero constant term.
+
+#topic("VI", "LINEAR COVARIANCE MODELS")
+= A collision at positive data <likelihood>
+
+Take diagonal covariances with positive entries $y_i$, constrained by one linear equation. Divide the coordinates into groups $I,J$ of sizes $p,q$ with odd $p>=3$ and $q>=1$. Up to the usual positive factor the Gaussian negative log likelihood with diagonal data $a_i$ is
+$ F(y)=sum_i (log y_i+a_i\/y_i), quad
+ sum_(i in I) y_i=sum_(j in J) y_j. $
+Use $a_i=1$ on $I$ and $a_j=T\/q$ on $J$. We study just the germ at
+$ T_0=2 p+p^2\/q, quad y_I=2, quad y_J=2 p\/q. $
+Set $tau=T-T_0$ and $n=p+q$. The multiplier equations are $a_i=y_i-lambda d_i y_i^2$ with $d_i=1$ on $I$ and $-1$ on $J$. Put $t=4 lambda$ and $z_i=1-2 lambda d_i y_i$. Then
+$ z_i^2=1-t quad (i in I), quad sum_(i in I)z_i+q sqrt(1+T t\/q)=n. $
+At the center $t=1$ and the positive square root on $J$ is forced.
+
+== A finite algebra in sign coordinates
+Eliminate $t=1-z_1^2$, taking $1 in I$, and solve
+$ T=frac((n-sum_(i in I)z_i)^2-q^2,q(1-z_1^2)). $
+The remaining equations $z_i^2=z_1^2$ describe the union of lines $z_I=h sigma$ with $sigma in {plus.minus 1}^p$ modulo simultaneous reversal. Over the power series ring in $z_1$ the quotient is free with a squarefree basis in the other variables. It splits after inverting $z_1$, so this description misses no embedded part.
+
+Write $M=sum_i sigma_i$ over $I$. Along a line,
+$ tau=-2 n M h\/q+O(h^2). $
+For odd $p$, $M$ never vanishes. All $2^(p-1)$ lines give real analytic sheets on both sides. The all-positive class $o$ marks the symmetric sheet. Finite flatness follows from the finite normalization and the absence of parameter torsion.
+
+For a set $S$ of lines let $H_S (j)$ be the rank of degree-$j$ homogeneous evaluation on their directions. Truncation in $tau$ agrees with truncation in $h$ on each branch. Thus $sum_(j=0)^(l-1) H_S (j)=sum_i (l-alpha_i)_+$, and $H_S (j)$ counts the projected Smith orders at most $j$.
+
+#pagebreak()
+#labeltext[VI   /   A LABELLED INVERSE]
+= Four sheets determine an index
+
+Choose representatives with last sign positive. The directions form the affine bit cube of dimension $p-1$. Homogeneous degree $j$ restricts to degree at most $j$ in the bits. No three distinct vertices are collinear.
+
+Four affinely dependent vertices form a rectangle. To check this, flip bits to put one vertex at zero and call two others $x,y$. If all three nonzero patterns $(1,0),(0,1),(1,1)$ occur along their coordinates, the only bit vectors in their real span are $0,x,y$. Otherwise the two independent bit coordinates allow exactly four vertices, forming a rectangle with disjoint varying blocks. The product of the two bits completes interpolation in degree two.
+
+#panel[
+At $a=1\/2$ and $exp(-2s)=1\/2$ the line reading of Part II gives
+#align(center)[
+#table(columns:3, stroke:none, inset:(x:10pt,y:5pt),
+  [*Four labels*], [*Smith orders*], [*$Z_s (S)^2$*],
+  [Rectangle],[$0,1,1,2$],[$9$],
+  [Independent],[$0,1,1,1$],[$10$])
+]
+Every smaller set of a given size has the same list. The difference of one is a direct test of the affine dependence.
+]
+
+For two vertices at Hamming distance $l$, count the rectangles containing them. They may be opposite corners, by splitting their differing positions into two nonempty blocks. Or they may be adjacent corners, with a second varying block outside those positions. The total is
+$ 2^(l-1)+2^(p-1-l)-2. $
+This determines $d=min(l,p-l)$ by symmetry and strict monotonicity on the first half. Counting rectangles through the marked $o$ and the given label therefore gives its distance from symmetry.
+
+Choose the representative with $d$ minus signs, so $M>0$. The ambient diagonal Hessian entries are $z_i\/y_i^2$. Those on $J$ are positive. On $I$ their signs are the signs of $h sigma_i$. Restriction removes one negative direction precisely when the squared value of the normal for this form, $sum_i y_i^2\/z_i=4M\/h+O(1)$, is negative. The two Morse indices are consequently
+$ (idx_(tau<0),idx_(tau>0))=(d,p-1-d). $
+The same argument starts directly from the affine dependence table. The placement theorem explains why these dependencies can be read from the scalars.
+
+#pagebreak()
+#labeltext[VI   /   THE LIMIT OF THE INVERSE]
+= Equal readings with different Morse counts <two-folds>
+
+Consider two copies of the four-variance model $y_1+y_2+y_3=y_4$. Write $s(T)=(1,1,1,T)$ for a sample block, using $s(T)$ only on this page. The product objective is the sum of the two block objectives.
+
+== A symmetric collision
+Use samples $s(15+tau)$ and $s(14)$. Keep the four local sheets of the symmetric collision in the first block. In the second keep the symmetric minimum with $y_I=23\/12$ and $y_4=23\/4$. The index formula gives the Morse polynomials $1+3u$ below and $3u+u^2$ above. Both have value $-2$ at $u=-1$.
+
+== Two simultaneous folds
+For $x>1$ a nonsymmetric stationary branch has
+$ y=(1+x,1+1\/x,1+1\/x,3+x+2\/x), quad T(x)=7+2x+6\/x. $
+Substitution gives $lambda=x\/(1+x)^2$. Since $T(x)-T(sqrt(3))=2(x-sqrt(3))^2\/x$, use $x=sqrt(3)+tau$ and samples $s(T(x))$, $(1+tau)s(T(x))$. The second scaling just rescales the variances and adds a constant to the objective. In each block use the fold with first coordinate large. The two local ratios $x,3\/x$ separate to order one.
+
+In coordinates eliminating $y_4$ the unscaled Hessian determinant is
+$ frac(2 x^4 (x-1)^2 (x^2-3),(x+1)^8 (x+2)^2). $
+Only one ambient entry can be negative. Each fold gives one minimum and one index-one point, so the product has Morse polynomial $(1+u)^2$ on both sides. Its value at $-1$ is zero.
+
+#panel[
+The two experiments have the same unweighted and centered readings on every labelled subset, at every interior line placement and positive scale. The absolute alternating counts are *two* and *zero*.
+]
+Indeed each fold order is the order of two points of contact one. Their product has basis $1,tau x_1,tau x_2,tau^2 x_1 x_2$ in bit coordinates, with Smith list $0,1,1,2$ and its initial segments on smaller sets. The symmetric collision has the same lists. On every sheet both full Hessian determinants have order two. Thus the half-order shifts agree as well.
+
+#pagebreak()
+#labeltext[VI   /   WHAT THE ACTION RETAINS]
+= The missing information is a relation
+
+Take the two families on the previous page. Their orders sit inside the four coordinate series over $RR[[tau]]$. In each case the space of possible coefficients of $tau$ in an evaluation vector has dimension three. The coefficients of its unique relation are shown at the four points in each diagram, up to a common scaling and permutation.
+#relations
+
+In the first family these coefficients are affine evaluations on the four vectors $sigma\/M$. Indeed $h=-q tau\/(2n M)+O(tau^2)$, and varying a common function of $tau$ supplies the constant term. The symmetric vector $(1,1,1)\/3$ is the centroid of the other three vectors, which have one negative sign. In the second family the points are a square, so its two diagonal sums are equal.
+
+No permutation and common rescaling identify the two relations. Hence the orders are inequivalent by Part II. The integral action detects a difference which the entire hierarchy of scalar readings loses.
+
+== How the signs enter
+Write the Hessian determinants as $J_i=j_i tau^2+O(tau^3)$. Subtract the common constant term from any evaluation vector. By the trace duality of Part IV its trace after division by $J$ has no coefficient of $tau^(-1)$. The vector $(1\/j_i)_i$ is therefore the relation just calculated, up to a common factor. The imbalance of its signs gives the absolute alternating count.
+
+The symmetric family realizes equality in the bound of Part V. The product family has the same two centered zero orders and a strict inequality. These statements concern local stationary points at positive samples. They do not count all stationary points of the global objective.
+
+== Statistical context
+For likelihood equations of linear covariance models see #link("https://arxiv.org/abs/1909.00566")[Sturmfels, Timme and Zwiernik]. For reciprocal maximum likelihood degree in diagonal models see #link("https://arxiv.org/abs/2011.14182")[Eur, Fife, Samper and Seynnaeve]. The local quantity studied here records real indices across a specified collision.
+
+#pagebreak()
+#labeltext[VI   /   FROM A GERM TO A MODEL]
+= How general are these likelihood collisions? <realization>
+
+#panel[
+Fix $k,M>=1$. A single rational linear space of diagonal covariance matrices, of dimension $k+1$ and containing the identity, realizes every real analytic germ $f(x,u)$ in $k$ state variables with an isolated critical point of complex Milnor number at most $M$ at $(x,u)=(0,0)$. The realization is local at the identity by positive diagonal samples varying analytically in $u$. It permits an additive function of $u$, a positive constant factor and one extra positive square.
+]
+
+Here is a derivation of the existence statement. It uses classical moments, finite determinacy and analytic deformation theory. The tensor comparison enters after realization, through the critical algebra over the parameter ring.
+
+== Remove the scale
+Take a fine rational grid of $n$ points $v_i$ in $[-1,1]^k$. Write $l_i=v_i dot x$ and $y_i=r(1+l_i)$. This is a linear covariance model in the coordinates $r,r x$. With samples $n w_i$, $w_i>0$ and $sum_i w_i=1$, define
+$ S_w (x)=sum_i frac(w_i,1+l_i), quad B(x)=product_i (1+l_i)^(-1\/n). $
+The normalized objective is $log r-log B+S_w\/r$. Its optimum over the scale is at $r=S_w$. The remaining term is $log h+1\/h-1$ with $h=r\/S_w$, which is a positive square in a local analytic coordinate since it has a double zero at one. The profile, up to a constant, is $F_w=log(S_w\/B)$.
+
+== Match moments with positive data
+For Dirichlet weights $W$ with parameters $1\/n$ let $X=sum_i W_i v_i$. The Dirichlet integral and multinomial expansion give $B(x)=bb(E)(1+X dot x)^(-1)$. Indeed the moment of a product $product_i W_i^(a_i)$ of total degree $j$ is $product_i (1\/n)_(a_i) \/ j!$ with rising factorials.
+
+For each fixed degree $d$, these moments through degree $d$ lie in the relative interior of the convex hull of the grid evaluations for all sufficiently fine grids. To see why, fix an open ball meeting the cube in its interior. The law of $X$ gives it a mass bounded below as the grid is refined. Choose a label with probabilities $W_i$ conditionally on $W$. It is uniform marginally. Given label $i$, $W_i$ has the increasing beta density with parameters $1+1\/n,1-1\/n$. Thus with uniformly positive probability the grid point lies in a smaller ball and its weight is sufficiently close to one.
+
+#pagebreak()
+#labeltext[VI   /   PRESERVING THE PARAMETERS]
+= From jets to equivalence
+
+If the interior assertion failed along a sequence of finer grids, separation would give degree-at-most-$d$ polynomials nonnegative on the grids, with nonpositive expected value at $X$. Normalize their sup norms on the cube to one. By finite dimensionality a subsequence converges uniformly to a nonnegative polynomial of sup norm one. It is positive on some ball, contradicting the uniform mass estimate. For fine grids the monomial evaluation matrix has full row rank by interpolation in each variable.
+
+Consequently there are strictly positive weights matching $B$ through degree $d$. A relative interior point admits a representation with all weights positive by subtracting a small fraction of the uniform barycenter before representing the remainder. Varying the weights at mass one now gives all small jets of $F_w$ with zero constant term, since the logarithm is invertible on these truncated series.
+
+== Central fiber
+Take $d=M+1$. Match the jet of $g=lambda(f(x,0)-f(0,0))$ for small $lambda>0$. With $J(g)$ the gradient ideal and $frak(m)$ the maximal ideal, length at most $M$ gives $frak(m)^M subset.eq J(g)$. The remainder $R=F_w-g$ belongs to $frak(m)^(M+2)$. Hence $R=b dot nabla g$ and $nabla R=C nabla g$, with $b$ vanishing to order two and $C$ to order one. Along $g+v R$, $0<=v<=1$, the analytic vector field $-(I+v C)^(-"T") b$ cancels the derivative in $v$. Its flow removes the remainder exactly.
+
+== Varying the sample
+After that coordinate change write $G(x,p)$ for the profile at nearby weights, with $G(x,0)=g(x)$. The sample derivatives and one span the gradient quotient of $g$. Write $lambda(f(x,u)-f(x,0))=sum_i u_i h_i (x,u)$ and put $H=G+sum_i v_i h_i$. By #link("https://webhomes.maths.ed.ac.uk/~v1ranick/papers/greuel.pdf#page=82")[local analytic finiteness] and Nakayama's lemma,
+$ h_i=c_i+sum_j b_(i j) partial_(p_j)G + X_i dot nabla_x H, $
+where $c_i,b_(i j)$ depend on parameters alone. Use $v=(1-r)u$, $p'_j=sum_i u_i b_(i j)$, $x'=sum_i u_i X_i$ from $r=0$ to one. The derivative of $H$ is $-sum_i u_i c_i$. These flows preserve $u$ and stay near the positive sample after shrinking the germ. This proves the local statement. The extra square preserves the index, and the analytic coordinate changes preserve the critical algebra and multiply the Hessian determinant by a unit.
+
+#topic("VII", "INVERSE PROBLEMS")
+= Two-dimensional endpoints <outlook>
+
+How much of the polynomial list in Proposition 3.3 is needed in a given format? Suppose the two endpoints on a line have dimension and flattening rank two. The middle slices are matrices $T_j$. Divide the tensor by an entry of least valuation $A$, and in the normalized tensor let $L,R$ be the second endpoint Smith orders. Write $D$ for the least coefficient valuation of $det(sum_j X_j T_j)$ with independent variables. The two flattenings are named in row, column order.
+
+#panel[
+With gaps $a,b>0$, $a+b=1$, put
+$ x=min(L,max(D-R,a D)), quad y=D-x. $
+The original value is
+$ -s A+a log(1+exp(-s x\/a))+b log(1+exp(-s y\/b)). $
+]
+
+To see the role of $D$, put the slice containing the unit into diagonal form $(1,c)$ and clear the first entries of the other slices. They now have the form
+$ mat(0,v_j;u_j,d_j). $
+Write $U,V$ for the least orders of the $u_j,v_j$ and $H$ for the least order among $c$ and the $d_j$. Then
+$ L=min(U,H), quad R=min(V,H), quad D=min(H,U+V). $
+The determinant uses the product of two linear forms whose coefficient valuations add. No cancellation with the terms involving the distinguished variable is possible. In particular $max(L,R)<=D<=L+R$. Row orders $(0,x)$ and column orders $(0,y)$ leave an integral tensor after division, proving the upper bound.
+
+For the converse take any integral representation in Smith coordinates. Write $r$ for the sum of the two minimum orders, and $X,Y$ for the spreads. By testing entries, endpoint minors and the determinant polynomial,
+$ r<=0, quad 2r+X<=L, quad 2r+Y<=R, quad 2r+X+Y<=D. $
+Put $p=1\/(1+exp(s x\/a))$, $q=1\/(1+exp(s y\/b))$. Then $r+p X+q Y<=p x+q y$. For $p=q$ use the last constraint. For $p>q$ we have $x=L$, so combine the first, second and fourth with coefficients $1-2p,p-q,q$. The remaining case is symmetric. The Gibbs inequality at these probabilities gives the claimed lower bound.
+
+#pagebreak()
+#labeltext[VII   /   BOUNDARIES OF THE RESULTS]
+= Choosing the observation <boundaries>
+
+The same finite algebra can enter several inverse problems. Which map one can invert depends on what the experiment keeps.
+
+== A finite scheme with a projection
+The colength on each labelled subset is enough for the line calculations in Part II and the character formulas in Part IV. Keeping the actual evaluation maps instead also retains the linear relations that distinguished the two sample paths in Part VI. A finite family with a fixed choice of generating coordinates carries still more data. An abstract algebra isomorphism need not preserve those coordinates.
+
+== A function with its critical scheme
+The differential kernel in Part V tests stationary heights. To test generation of a chosen complete intersection ideal, write the gradient as a matrix times a minimal list of generators. Generation is equivalent to invertibility of this matrix at the closed point by Nakayama's lemma. Real inertia can depend on this matrix. Even identical lists of critical values must be interpreted with a labelling and the chosen real structure.
+
+For example, with separated equations $G_i (x_i)=product_j (x_i-r_(i j))$ having distinct real roots on one side of an arc, take a sum of signed primitives. At a product root, the $i$th Hessian sign is the sign of the primitive times $(-1)^(n_i-j)$ for the $j$th of $n_i$ ordered roots. A comparison of adjacent critical values in that factor fixes this extra sign. The valuations of the root differences do not do so.
+
+== An algebra or a family of matrices
+For actions of one given algebra the mixed derivative on all parameter lattices recovers the semisimplification. For a general matrix family it measures the normalized determinant valuation. The transpose example of Proposition 8.3 explains why arbitrary changes after adjoining a matrix space supply stronger data. The three questions of changing a basis, varying an integral lattice and enlarging the parameter space are distinct.
+
+== Questions left open
+Does every local functional on a branched tree coincide with the largest one? Which finite collections of lattice tests separate prescribed classes of orders? Can one give effective small degree bounds for the uniform polynomial list in Proposition 3.3? The comparison on a fixed tripod also leaves open the compatibility of such prescriptions across configurations with crossing cuts.

@@ -1,8 +1,0 @@
-parabola (0, 1) complex, real, real multiplication rank (6, 6, 6)
-parabola (1, 2) complex, real, real multiplication rank (17, 1, 25)
-parabola (2, 3) complex, real, real multiplication rank (34, 6, 48)
-triple (0, 1) complex, real, real multiplication rank (5, 5, 5)
-triple (1, 2) complex, real, real multiplication rank (13, 1, 19)
-triple (2, 3) complex, real, real multiplication rank (25, 5, 35)
-Of 32 labelled restriction values, only the first triple changes.
-Six exact multiplication matrices over Q reproduced the stored polynomials.

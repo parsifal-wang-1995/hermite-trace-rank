@@ -1,0 +1,76 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["typst==0.15.2", "PyMuPDF==2.3"]
+# ///
+"""Build the two manuscripts or verify their exact reproduction with --check."""
+
+import argparse
+import re
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import pymupdf
+import typst
+
+ROOT = Path(__file__).resolve().parent
+EPOCH = 1797897600  # 2026-12-22 00:00 UTC
+
+
+def render(stem: str) -> tuple[bytes, list[str]]:
+    path = ROOT / f"{stem}.typ"
+    data, warnings = typst.compile_with_warnings(
+        str(path), root=str(ROOT), timestamp=EPOCH, ignore_system_fonts=True
+    )
+    if warnings:
+        raise ValueError("\n".join(w.diagnostic for w in warnings))
+
+    with pymupdf.open(stream=data, filetype="pdf") as doc:
+        toc = doc.get_toc()
+        if not toc or not all(1 <= dest <= len(doc) for _, _, dest in toc):
+            raise ValueError(f"{stem}: invalid bookmarks")
+        texts = []
+        count = 0
+        for page in doc:
+            where = f"{stem}, page {page.number + 1}"
+            body = " ".join(page.get_text().split())
+            if len(body) < 300 or "\ufffd" in body:
+                raise ValueError(f"{where}: check typesetting")
+            texts.append(body)
+            for block in page.get_text("blocks"):
+                if block[0] < 40 or block[2] > page.rect.width - 40:
+                    raise ValueError(f"{where}: check margins")
+            for link in page.get_links():
+                count += 1
+                if link["kind"] == pymupdf.LINK_URI:
+                    url = urlsplit(link["uri"])
+                    if url.scheme != "https" or not url.netloc:
+                        raise ValueError(f"{where}: malformed URL")
+                elif not 0 <= link.get("page", -1) < len(doc):
+                    raise ValueError(f"{where}: broken link")
+        print(f"{stem}: {len(doc)} pages, {len(toc)} bookmarks, {count} links")
+    return data, texts
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="compare without writing")
+    args = parser.parse_args()
+
+    paper, pages = render("paper")
+    notes, _ = render("notes")
+    source = (ROOT / "notes.typ").read_text(encoding="utf-8")
+    for name, number in re.findall(r'^\s*"([^"]+)": (\d+),$', source, re.MULTILINE):
+        if f"{name} (" not in pages[int(number) - 1]:
+            raise ValueError(f"notes: {name} is no longer on paper page {number}")
+    for stem, data in (("paper", paper), ("notes", notes)):
+        path = ROOT / f"{stem}.pdf"
+        if args.check:
+            if not path.is_file() or path.read_bytes() != data:
+                raise SystemExit(f"Rebuild {path.name} with python build.py")
+        else:
+            path.write_bytes(data)
+    print("Both PDFs match the sources." if args.check else "Wrote paper.pdf and notes.pdf.")
+
+
+if __name__ == "__main__":
+    main()
