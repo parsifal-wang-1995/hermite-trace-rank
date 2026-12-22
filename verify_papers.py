@@ -22,7 +22,7 @@ TOPICS = {
         "foundation/check_simple_inverse", "foundation/check_degree_coordinates",
         "foundation/check_block_actions", "foundation/check_block_inverse",
         "foundation/check_block_contacts", "foundation/check_flag_contacts",
-        "foundation/check_coincidence",
+        "foundation/check_coincidence", "foundation/check_cluster_moments",
         "check_adaptive_filtration", "check_branch_counts", "check_retained_branch",
         "second_variation", "centered_orders", "centered_collision",
     ),

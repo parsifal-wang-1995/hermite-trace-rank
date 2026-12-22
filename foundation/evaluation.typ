@@ -20,8 +20,8 @@ $ C(A)=sum_(i in E) "ev"_i ⊗ e_i^* ⊗ e_i. $
 
 #band[*The dictionary.* The full action determines the order up to relabelling. At a fixed interior placement the scalar table of all restrictions is equivalent to the projected colengths. Over the real disk this is exactly the set of unsigned valuation vectors. Positive tests add the signs. Recording the successful coefficient itself can also recover ratios of leading determinants.]
 
-== What if labels come in blocks?
-Give a matrix observer all Smith lists after shifting each block of columns independently. Give an action observer repeated copies of whole blocks. The two descriptions agree for symmetry orbits at suitable parameters. Otherwise the action can detect failure of torus semistability. Comparing equality of sheets across all powers makes even one matrix scalar as informative as the action. For the midpoint in the three-sheet example the action needs three positions and the matrix four.
+== Where is the difference?
+Allow a separate valuation shift of each block of columns in a matrix, or repeat whole blocks in an action. Symmetry can make the two experiments equivalent. The exact rank test is a torus semistability condition. If both observers may compare equality of labels across all powers, one fixed scalar of either kind determines the same information. Yet *one action reading can require arbitrarily high matrix powers*, even at conductor exponent two.
 
 #table(columns: (12%, 88%), stroke: none, inset: 3pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
@@ -29,6 +29,7 @@ Give a matrix observer all Smith lists after shifting each block of columns inde
  [#link(<comparison>)[7]], [Invert the placed scalar by ordinary determinantal ideals.],
  [#link(<block-test>)[287]], [Test when shifted block Smith lists suffice and classify all partitions.],
  [#link(<coincidence>)[323]], [Compare sheets across powers and recover all affine relations.],
+ [#link(<arity-gap>)[335]], [Prove that simulating one action can require unbounded matrix arity.],
  [#link(<trace-degree>)[304]], [Find the least trace degree, even with the full inclusion of modules.],
  [#link(<pairs-test>)[308]], [Recover the contact tree of roots from hidden pairs.],
  [#link(<flag-tree>)[315]], [Recover hidden triples from one flag with the Hermite form.],
@@ -45,7 +46,7 @@ Give a matrix observer all Smith lists after shifting each block of columns inde
  [#link(<ade-fiber>)[255]], [Compare all the inverse classes in a simple singularity.],
  [#link(<resolvents>)[271]], [Generate evaluation rows using symmetric matrix inverses.],
  [#link(<optimal-degree>)[278]], [Find the sharp degree after changing local coordinates.],
- [#link(<routes>)[335]], [Index of all topics, including contact classes and jet orders.])
+ [#link(<routes>)[346]], [Index of all topics, including contact classes and jet orders.])
 
 The placement calculation assumes the local functional rules on pages 4–6. The corresponding determinant calculations work over the valuation ring directly.
 
@@ -6139,7 +6140,217 @@ At arity two, forcing the diagonal to vanish leaves on the conic just $Y-U$ time
 The nine words on page 330 alone have colength $14 b+min(b,v(p))$. First take the permutations. On equal words the remaining generators are $3 U$ and $3 U^2+p$. Through degree two these give $U,U^2,p$. Degree three adds $U^3=-p U-r$, and either $p$ or $r$ is a unit. This proves the formula. The checks in #raw("check_coincidence.py") compare both colengths with direct truncated evaluations in characteristic 37 and compute all 35 smaller nonempty pattern unions over $QQ$.
 
 #pagebreak()
-#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   335]
+#part[XXVII   /   The cost of replacing an action by matrices][UNBOUNDED ARITY   /   335]
+= One reading against all short products <arity-gap>
+Consider the strongest matrix experiment on page 330. All sheets belong to one observed block. In each Cartesian power one may retain any union of equality patterns, shift each pattern by any valuation and read the entire Smith list. Call the number of positions in the power its arity. On the action side take just the full scalar on the original fiber, with one copy of every sheet.
+
+#band[*Unbounded arity theorem.* Fix any $0<q_0<1$. For every $k>=2$ there are two local split orders of the same rank $n$, with the following properties.
++ They have the same generic algebra, isomorphic special algebras and conductor $t^2 O^n$.
++ Every matrix experiment of arity at most $k$ gives identical answers.
++ One action reading separates them at every interior placement $a$ and every discount $q_0<=q<1$, with $s=-a log q$.
+
+One can take $n=O_(q_0)(k^4 log^2(k+1))$. In a simpler explicit family the first distinguishing matrix experiment has arity exactly $k+1$.]
+
+Thus the equivalence with arbitrarily many positions on page 324 has no absolute cutoff, even at fixed conductor exponent. The comparison charges arity only. It allows the matrix observer arbitrarily many experiments of each permitted arity and exact values. It does not compare the cost of evaluating the tensor functional from a presentation.
+
+== A family with a hidden partition
+Work over $O=QQ[[t]]$. Partition $E$ into $r$ nonempty clusters of sizes $m=(m_1,dots,m_r)$ summing to $n$. Use the lattice
+$ A(m)=O bold(1)+ t W +t^2 O^E, $
+where $W$ consists of the rows constant on each cluster. The observer is *not* given these clusters. This is a local order and the square of its special maximal ideal vanishes since $W$ is closed under multiplication. For cluster sizes at least two the conductor is as claimed. All witnesses have sizes at least two.
+
+The exact matrix information through a prescribed arity is a short list of power sums of the cluster sizes. The action can evaluate a function of the sizes outside the span of these moments. This gives the comparison its quantitative form.
+
+#pagebreak()
+#tag[THE MATRIX INFORMATION   /   336]
+= Exactly which moments are visible? <cluster-moments>
+For $j>=0$ put $p_j=sum_i m_i^j$, so $p_0=r$ and $p_1=n$.
+#band[*Moment theorem.* Let $k>=2$ and every $m_i>=2k-1$. The complete matrix data of page 335 through arity $k$ are equivalent to
+$ p_0,p_1,dots,p_(k-1). $
+For each $d=2,dots,k-1$ one further multiplicity suffices to read $p_d$ after the preceding moments are known. At arity $d+1$ retain all words with exactly $d$ distinct letters. Read the multiplicity of Smith order $2(d+1)$.]
+
+== From shifts to ranks
+On $h$ positions, $h<=k$, a row function may ignore a position at cost zero, use the cluster there at cost one, or use the full letter at cost two. More precisely take all choices of these three operations, and for each take the indicator rows of all possible outputs. Write $r_j(Omega)$ for their rank on the permitted words $Omega$ using total cost at most $j$.
+
+These ranks count the Smith orders through $j$. Indeed at each coefficient of $t$ we can choose all the functions of cost at most its degree independently, by expanding the products of the generators of $A(m)$. As on page 332 the same ranks on all unions give every shifted list. Conversely unshifted lists give the ranks. In particular arity one gives $r,n$.
+
+== Why polynomiality matters
+For $j<2h$ we claim that $r_j(Omega)$ is a symmetric polynomial in the $r$ sizes of total degree at most $h-1$ throughout the stated range. For $j>=2h$ it is just the number of words in $Omega$, determined by $n$. The claim implies the upper bound by the symmetric polynomial theorem and Newton identities.
+
+The point is a stable range *uniform over all unions*. This is an application of the ideas of representation stability. Compare #link("https://arxiv.org/pdf/1204.4533#page=24")[Church, Ellenberg and Farb, Theorem 3.3.4] and #link("https://arxiv.org/abs/1608.02664")[Gadish on products of categories of injections]. The following proof gives the range and total degree directly. It uses only permutations, ranks and traces.
+
+#pagebreak()
+#tag[THE STABLE RANGE   /   337]
+= Characters of the image
+Use a rational vector space with basis the permitted words. Map each basis word to the list of its outputs in the direct sum of the free spaces on the outputs of each choice of cost at most $j$. In each summand send the word to the basis element of its output. Image dimension is precisely the rank on page 336.
+
+The product of the symmetric groups within the hidden clusters acts on this map. More generally injections within clusters preserve the map, since they preserve equality and the hidden cluster of each letter. The source uses at most $h$ letter positions per basis element. The target uses at most $l=h-1$ full letters if $j<2h$. Cluster names cost no letter positions in this last count.
+
+#band[For fixed sizes let $X_(i,d)$ be the number of $d$-cycles in the permutation of cluster $i$. The character of the image is a polynomial of weighted degree at most $l$ in these variables, with weight $d$ on $X_(i,d)$. Its coefficients might initially depend on the sizes.]
+
+Indeed take the orthogonal projector onto the image in the output basis. It commutes with every group element. The character at a permutation $sigma$ is the trace of its product with that projector. In any one output summand this sums projector entries on pairs $u,sigma u$ of tuples of length at most $l$, with cluster labels recorded. Each entry is constant on the simultaneous orbit of the pair, determined by clusters and equalities.
+
+To count occurrences of a given orbit, use inclusion and exclusion to replace all inequalities between letters by equalities. One is left with systems
+$ u_i=u_j quad "or" quad sigma u_i=u_j $
+inside each cluster. Incompatible clusters contribute zero. In a connected component all variables are powers of the permutation applied to one starting letter, by a spanning tree. If all circuit exponents vanish there are $m_i$ choices in cluster $i$. Otherwise take the positive gcd $b$ of those exponents. It is at most the number of variables in the component since a fundamental circuit uses at most that many edges, including a possible loop. The count is
+$ sum_(d divides b) d X_(i,d). $
+Multiplication over components gives the degree bound. In this argument the constant $m_i$ could still enter the coefficients. We next eliminate that dependence.
+
+#pagebreak()
+#tag[REMOVING THE SIZE PARAMETERS   /   338]
+= Mark a few letters and average over the rest
+For each cluster mark $s_i$ letters with $sum s_i<=l$. Take coinvariants by the permutations of the unmarked letters, identifying all basis vectors in the same orbit. Since $m_i-s_i>=h$ there is room for every possible pattern of unmarked letters. Thus the source and target orbit bases and the matrix between them are independent of the sizes. The permutations of the marked letters still act. Taking coinvariants preserves images over $QQ$, by averaging. Therefore the image character averaged over all permutations of the unmarked letters has values independent of $m$ at every marked permutation.
+
+== A triangular change of coordinates
+Write the character polynomial on page 337 in the basis of products
+$ B_lambda(X)=product_(i,d) binom(X_(i,d),lambda_(i,d)), quad
+ sum_(i,d) d lambda_(i,d)<=l. $
+The cycle variables split into the sum of marked and unmarked counts, denoted by $Y$ and $Z$. When the unmarked permutation is uniform,
+$ 𝔼 B_lambda(Z)=product_(i,d) 1 slash (d^(lambda_(i,d)) lambda_(i,d)!). $
+Indeed count ways of selecting disjoint cycles of those types and the fraction of permutations containing any such selection. The unused letters cancel. The available sizes exceed the weight under consideration.
+
+#band[By the binomial addition formula the average of $B_lambda(Y+Z)$ is $B_lambda(Y)$ plus a fixed combination of lower weights. The change of basis is invertible and independent of all the cluster sizes.]
+
+The averaged values determine the averaged polynomial. Every nonnegative integral array $Y$ of weight at most $l$ occurs by marking exactly the letters of those cycles. Evaluation on those arrays is triangular with unit diagonal in the displayed binomial basis, by coordinatewise comparison. This proves that the coefficients of the original character polynomial are independent of the sizes too.
+
+Finally evaluate at the identity. Only the one-cycle counts survive, so the dimension is polynomial of total degree at most $l$. It is symmetric since renaming the hidden clusters preserves the calculation. This proves the upper bound on page 336. The proof also gives a finite calculation at fixed $r,h$ by compressing the matrix to the orbit bases. If both source and target use at most $l$ full letters, the same proof only needs $m_i>=2l$.
+
+#pagebreak()
+#tag[THE NEW MOMENT   /   339]
+= One duplicated letter
+Take $h=d+1$ positions, $d>=2$, and retain exactly the words using $d$ distinct letters. We now compute the coefficient of $p_d$ in the last Smith multiplicity $K_d$. It suffices here to have $m_i>=2d$ since both the retained words and the lower-cost outputs use at most $d$ distinct letters.
+
+The missing rank at cost $2h-1$ is the dimension of the space of arrays on those words subject to the following equations. Hold all but one position fixed, prescribe the cluster in that position, and sum over all its possible letters. Require each such sum to be zero. These rows occur at cost $2h-1$, and span the entire lower-cost space by summing over outputs. We call these the line sums.
+
+== First use the equations with all remaining letters distinct
+Fix their set $S$ of size $d$. Fix the cluster $i$ in which the duplicate occurs and let $p$ of the $d$ letters belong to that cluster. We need only $p>=1$. For each placement of the other $d-p$ distinct letters the free positions number $p+1$.
+
+#band[There are $(p+1)!$ line sums for these free positions, indexed by permutations of the $p$ letters and one blank. Each retained word is an edge. Its two incident permutations are obtained by leaving either occurrence of the duplicate blank.]
+
+Thus the graph is generated by swapping the blank with any one letter. It is connected because these transpositions generate the symmetric group and bipartite by parity. Its unsigned incidence matrix has rank $(p+1)!-1$ over $QQ$, since a row dependency must alternate on every edge. The nullity is
+$ (p+1)! (p slash 2-1)+1. $
+This formula also gives zero at $p=0$, where no word is available.
+
+There are $h! slash (p+1)!$ ways to place the outside letters. All these systems are independent as they involve disjoint words. The equations left over, with fewer than $d$ distinct remaining letters, number at most $O_(h,r)(n^(d-1))$. They cannot affect the highest homogeneous part of the missing rank polynomial, as we verify next.
+
+#pagebreak()
+#tag[THE TRIANGULAR INVERSE   /   340]
+= No moment is skipped
+Sum the calculation on page 339 over sets, clusters and placements. Before imposing the remaining equations the missing rank equals
+$ L_d=h! sum_(i=1)^r sum_(p=0)^d binom(m_i,p) binom(n-m_i,d-p)
+  (p slash 2-1+1 slash (p+1)!). $
+Both $L_d$ and $K_d$ are symmetric polynomials in the cluster sizes of total degree at most $d$ on the stable range. For $K_d$ subtract the rank on page 338 from the number of words, which is also polynomial there. Since $0<=L_d-K_d=O_(d,r)(n^(d-1))$, the difference has degree at most $d-1$. Indeed scale any positive integer size vector by a common growing integer. The top part of the difference vanishes on all such vectors and therefore identically.
+
+#band[For a polynomial $F$ depending also on $r$,
+$ K_d=frac(gamma_d,d!) p_d + F(p_1,dots,p_(d-1)), $
+$ gamma_d=sum_(p=0)^d (-1)^(d-p) binom(d,p) frac((d+1)!,(p+1)!) equiv 1 mod (d+1). $]
+
+To isolate the new term in $L_d$, retain $m_i^p(n-m_i)^(d-p)$ in the top part with the corresponding factorials, and substitute $n=p_1$. Any term with a positive power of $n$ involves only lower moments. The coefficient of $m_i^d$ from the linear expression $p slash 2-1$ vanishes by the $d$th difference. The factorial term gives $gamma_d slash d!$. Its last summand before division by $d!$ is one and all the others are divisible by $d+1$. This proves the formula even if the moments themselves satisfy relations for small $r$.
+
+Consequently the first differing moment $p_d$ forces a difference in the indicated multiplicity. Conversely the formula recovers successive moments. For an explicit finite procedure, enumerate all size lists of the given total and number of parts satisfying the lower size bound, keeping the ones with the observed multiplicities. All survivors have the same required moments. This proves page 336. #h(1fr) □
+
+For $h=3$ this is already the familiar dimension of alternating matrices with zero row sums within each cluster, giving $K_2=sum_i binom(m_i-1,2)$. The next case appears on page 342.
+
+#pagebreak()
+#tag[THE SINGLE ACTION READING   /   341]
+= A nonlinear function of the cluster sizes
+For $A(m)$ on page 335, a permutation has increment zero on its first sheet, one at the first occurrence of each other cluster and two at every subsequent occurrence. This follows by projecting the two coefficient spaces of the order, the constants and the cluster indicators. In the variational formula on page 10 average within each cluster, which can only increase the objective. If $u_i$ is the probability of starting in cluster $i$, the common entry there is
+$ x_i=q^2+frac(q-q^2+(1-q)u_i,m_i). $
+All probability vectors occur by choosing the first cluster and then symmetrizing. The reading is the maximum of $sum_i m_i x_i^a$ on that simplex.
+
+#band[Suppose the last cluster has size $M$ satisfying
+$ M >= frac(1+q,q) max_(i<r)m_i. $
+Then putting all the first choices in this cluster is optimal. The reading equals
+$ M(q^2+(1-q^2) slash M)^a+q^(2a) sum_(i<r) f(m_i), $
+$ f(x)=x^(1-a)(x+c)^a, quad c=(1-q) slash q. $]
+
+Indeed at these probabilities the last entry is at most all the others. The derivative with respect to $u_i$ is $a(1-q)x_i^(a-1)$ and is therefore largest at the last cluster. Concavity yields the result.
+
+== A useful sign rule
+Let integral coefficients $w_j$ at positive arguments $j$ satisfy $sum_j w_j=sum_j j w_j=0$. Suppose
+$ sum_j frac(w_j,j+y)>0 quad "for all " 0<y<c. $
+Then $sum_j w_j f(j)<0$ for every $0<a<1$. To see this, write $u^a$ as a positive constant times
+$ integral_0^infinity frac(u,u+t) t^(a-1) thin d t $
+by substitution. For $u=1+c slash j$ multiply the rational factor by $j$ and decompose it as
+$ frac(j,1+t)+frac(c t,(1+t)^2)(1-frac(y,j+y)), quad y=c slash (1+t). $
+The first two sums cancel, leaving a strictly negative integrand. In particular the hypothesis holds if $sum w_j z^j$ is nonnegative and nonzero on $(0,1)$, by integrating against $z^(y-1)$.
+
+#pagebreak()
+#tag[EXPLICIT EXAMPLES   /   342]
+= Fifty-four sheets and two answers
+For a compact example take the following lists of hidden cluster sizes.
+$ A:(6,9,9,30), quad B:(7,7,10,30). $
+The two lists have the same number of parts, sum and sum of squares. All sizes are at least six. Thus the matrix data through arity three agree. At arity four use exactly three distinct letters. The third power sums differ by $-12$ in the given order, and $gamma_3=1$. Hence the last Smith multiplicities differ by $-2$.
+
+#band[One action reading gives $Z(A)<Z(B)$ for every $q>=1 slash 2$ with $q<1$ and every interior placement. At $a=q=1 slash 2$ the values are approximately $28.459336$ and $28.459492$.]
+
+Indeed the largest cluster meets the bound on page 341. For the smaller parts the signed polynomial is $z^6 (1-z)^3 (1+z)$, proving strict separation. The numerical values are sums of square roots divided by two, with radicands $m_i(m_i+1)$ on the small parts and $30 dot 33$ on the last.
+
+== Independent checks of the first mismatch
+The program #raw("check_cluster_moments.py") evaluates all ranks on the 35 nonempty unions through arity three by the character calculation of page 338. It checks 44 compressed ranks directly on smaller word sets.
+
+For the last multiplicity at arity four, let $J_d(m)$ denote the line-sum nullity on $d$ letters used in $d+1$ positions within one cluster of size $m$. Direct rational elimination at $m=6,7,8,9$ gives $J_3=104,228,417,684$. Interpolate by page 338. A word can also have the duplicate in a cluster occupying three positions and a singleton elsewhere. Its nullity contribution factors into $J_2(m_i)$ and the dimension $m_j-1$ of a zero-sum vector in the other cluster. A cluster occupying only the duplicate pair cannot contribute because its line sum fixes that entry alone. Summing over placements gives
+$ sum_i (J_3(m_i)+4 J_2(m_i) sum_(j!=i) (m_j-1)). $
+The values are $94 116$ and $94 118$ respectively. These are counts of the final order eight. They verify the sign and size of the discrepancy by a separate calculation.
+
+#pagebreak()
+#tag[ARBITRARILY MANY POSITIONS   /   343]
+= Two constructions of indistinguishable lists
+Fix $k>=2$, $0<q_0<1$ and put $c_0=(1-q_0) slash q_0$.
+
+== Explicit separation first visible at the next position
+Use the positive and negative coefficients of $z^(2k)(1-z)^k$ as multiplicities of the exponents in two lists. Append to both one further common part at least $3k (1+q_0) slash q_0$. The counts and first $k-1$ power sums agree because the first $k$ operators $(z partial_z)^i$, $0<=i<k$, give zero at one. The $k$th sums differ. The minimum part is $2k$, so pages 336 and 340 give agreement through arity $k$ and a difference at $k+1$ on the single-duplicate set. By page 341 the action readings differ for every stated $q,a$. For $q_0=1 slash 2$ the script #raw("cluster_moments.py") uses $9k$ for the common part.
+
+== Polynomial size
+Choose $R=ceil(C k^2 log(k+1))$ with a sufficiently large absolute $C$. Two distinct subsets of $1,dots,R$ have matching power sums of orders $0$ through $k-1$. Indeed there are $2^R$ subsets and at most $product_(j=0)^(k-1)(1+R^(j+1))$ possible moment vectors. Taking logarithms proves the assertion, increasing $C$ for small $k$. This is the elementary pigeonhole construction for equal sums of like powers. For context see #link("https://www.cecm.sfu.ca/~pborwein/PAPERS/P127.pdf")[Borwein and Erdélyi on polynomials with restricted coefficients].
+
+Let $w_j$ be the difference of the two indicator vectors. Translating the indices preserves moment agreement. The nonzero rational function
+$ g(x)=sum_(j=1)^R frac(w_j,j+x) $
+has fewer than $R$ positive zeros by clearing denominators. It is nonzero by its residues. Take $R$ disjoint closed intervals $[h,h+c_0]$ with integer starts $h>=2k$ and spacing $floor(c_0)+1$. Choose one with no zero, reversing the two lists if needed to make $g$ positive there.
+
+#band[Use the shifted sizes $j+h$ and one common part at least $(R+h)(1+q_0) slash q_0$, rounded up. Their total is $O_(q_0)(R^2)$. The matrix agreement persists and the single action readings are strictly ordered by page 341.]
+
+This proves page 335. The polynomial-size family need not first separate at exactly $k+1$.
+
+#pagebreak()
+#tag[PRECISION AND INTERPRETATION   /   344]
+= How small can the observed gap be?
+On any compact subintervals of $0<a<1$ and $q_0<=q<1$, the polynomial-size examples on page 343 have an absolute gap of at least
+$ exp(-O(R)), quad R=ceil(C k^2 log(k+1)). $
+The constants may depend on these intervals. Thus the lower bound for matrix arity can be witnessed with $O(R)$ bits per action answer including the integer part.
+
+Choose a fixed positive rational $y_0$ strictly below the least $(1-q) slash q$ in the chosen range. The positive value $g(h+y_0)$ on page 343 has denominator dividing the least common multiple of integers up to $O(R)$, after writing out the fixed denominator of $y_0$. Its magnitude is at least $exp(-O(R))$. For the elementary bound let $L(m)$ be the least common multiple through $m$. The quotient $L(2m) slash L(m)$ divides $binom(2m,m)$. Indeed it takes one prime factor for each prime power in $(m,2m]$, and the factorial valuations supply that factor. Iteration at powers of two gives $log L(m)=O(m)$.
+
+For positive arguments $abs(g')<=sum_(j>=1)1 slash j^2$. Hence $g(h+y)$ is at least half the stated lower bound on an interval of length $exp(-O(R))$ around $y_0$. In the integral on page 341 the corresponding $t$ stays in a fixed compact interval inside the positive line. The change of variable has derivative bounded away from zero in magnitude there. All prefactors are bounded below by positive constants, including the normalization of the integral. There is no cancellation. This proves the claim.
+
+== How to read the comparison
+The special algebra in every example is a square-zero extension by a vector space of dimension $n-1$. All unshifted Smith orders are zero once, one $r-1$ times and two $n-r$ times. At every prescribed arity the matrix can use an entire list, any pattern shifts and any number of queries. The claim concerns the geometry of allowed subsets. Arbitrary changes exposing the hidden cluster labels are beyond this observation model.
+
+Taken with page 324, the result specifies two distinct senses in which an action and a matrix can be compared. They determine the same information on allowing every Cartesian power with equality tests. Already at conductor exponent two a single action can require arbitrarily high powers to distinguish by these matrix tests.
+
+#pagebreak()
+#tag[ROBUST SEPARATION   /   345]
+= A gap at fixed absolute precision
+We can instead make the difference larger than one while retaining polynomial rank. Fix compact subintervals of $0<a<1$ and $0<q<1$. Choose $q_0$ no larger than the least allowed $q$.
+
+#band[*Robust form of page 335.* At rank $O(k^5 log^2(k+1))$ one can obtain a gap at least $c_1 slash k$ on the whole rectangle, for some $c_1>0$. At rank $O(k^6 log^2(k+1))$ one can obtain a gap larger than one. All matrix answers through arity $k$ still agree exactly.]
+
+Take the moment collision on page 343. Remove common parts, translate the smallest remaining index to zero and if necessary exchange the lists. Thus
+$ P(z)=sum_(j=0)^(R-1) w_j z^j, quad w_0=1, quad w_j in {-1,0,1}. $
+Write $g(v)=sum w_j slash (j+v)$. One of $v=2,3,4,5$ satisfies $abs(g(v))>=1 slash 480$. Indeed
+$ sum_(i=0)^3 (-1)^i binom(3,i)g(2+i)
+=integral_0^1 z(1-z)^3 P(z) thin d z
+>= integral_0^1 z(1-z)^3 (1-z slash (1-z)) thin d z=1 slash 60. $
+Here $P(z)>=1-z slash (1-z)$ by the coefficient bound. The absolute coefficients on the left sum to eight.
+
+Choose such a $v$, reversing the signs if needed. Let $L$ be the larger of $k$ and a fixed integer exceeding $960 c_0$, with $c_0=(1-q_0) slash q_0$. Since $abs(g'(x))<=sum_(j>=0) (j+2)^(-2)<1$ for $x>=2$, the new sizes $L(j+v)$ satisfy
+$ sum_j frac(w_j,L(j+v)+y) = frac(1,L) g(v+y slash L) >= frac(1,960 L)
+quad (0<y<=c_0). $
+They preserve moment equality through order $k-1$. Adjoin a common large part as on page 341. Their total is $O(L R^2)$. In the integral of page 341 keep just $1<=t<=2$. All positive factors apart from the displayed sum are bounded below on this range by constants on the fixed rectangle. The action gap is therefore at least a constant times $1 slash L$.
+
+Finally repeat the *list of small cluster sizes* a common $O(k)$ number of times, keeping a single large part. This changes the orders themselves, and the experiment is still one scalar with no sheet repetitions. The gap multiplies by the same number and can be made larger than one. #h(1fr) □
+
+#pagebreak()
+#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   346]
 = Topics and dependencies <routes>
 Begin with the integral action, then choose an observation. Direct determinant calculations use no placement assumption. The first column links to the start of each topic.
 
@@ -6181,8 +6392,9 @@ Begin with the integral action, then choose an observation. Direct determinant c
  [#link(<trace-degree>)[304–307]], [Trace degree], [Unit, trace, Hermite form and multiplication.],
  [#link(<pairs-test>)[308–314]], [One polynomial], [Pair orientations and a four-root obstruction.],
  [#link(<flag-tree>)[315–322]], [Hidden triples], [Orthogonal recovery of contacts and its first failure.],
- [#link(<coincidence>)[323–334]], [Coincidences], [Diagonal, common frame and a sharp arity gap.])
+ [#link(<coincidence>)[323–334]], [Coincidences], [Diagonal, common frame and a sharp arity gap.],
+ [#link(<arity-gap>)[335–345]], [Number of copies], [Moment theorem and unbounded arity separation.])
 
-#band[*The main comparison.* Read pages 2–10, then pages 287–294. For the trace degree see page 304. The comparison across powers starts on page 323.]
+#band[*The main comparison.* Read pages 2–10, then pages 287–294. For the trace degree see page 304. For powers see pages 323–326 and the sharp distinction on pages 335–345.]
 
 The companion *Critical points of linear covariance models* transfers the local theory to positive samples. Its inverses use the small projections studied on pages 145–151 and 174–188.

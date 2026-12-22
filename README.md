@@ -47,6 +47,8 @@ On a Cartesian power, allow the question “Do these two positions contain the s
 
 The number of positions can differ. Return to $(0,t,2t)$ and $(0,t,3t)$. With repetitions of whole equality patterns, the action distinguishes them at [three positions](foundation/evaluation.pdf#page=330). Even with independent valuation shifts on every pattern the matrix needs [four positions](foundation/evaluation.pdf#page=333).
 
+**The gap in the number of positions is unbounded.** For every $k$ there are [two local orders of conductor exponent two](foundation/evaluation.pdf#page=335) with identical shifted Smith data on every union of equality patterns through arity $k$. One action reading on the original sheets separates them. In this family the matrix data are exactly [a finite list of moments](foundation/evaluation.pdf#page=336) of the hidden cluster sizes in the stated range. See the [54-sheet example](foundation/evaluation.pdf#page=342) or the [version with a fixed absolute error](foundation/evaluation.pdf#page=345).
+
 ## From the action to a statistical model
 
 1. **Recover a configuration.** For a leading form of degree $d\ge 3$ smooth in projective space in $k\ge2$ residual variables, suppose all critical points are real and simple on one side with a common pair contact. With the marked heights, scalar and numerical tests on [at most $k+2$ labels](foundation/evaluation.pdf#page=174) suffice and the cutoff is sharp. Include the ranks of the split squares for Morse indices. With unequal rates see [simple types](applications/statistics/indices.pdf#page=273), [plane quartics](applications/statistics/indices.pdf#page=280) and [ternary cubics](applications/statistics/indices.pdf#page=297).
