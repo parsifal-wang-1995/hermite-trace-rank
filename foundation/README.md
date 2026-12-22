@@ -1,6 +1,6 @@
 # Evaluation actions on finite fibers
 
-**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=346) · [Exact examples](check_orders.py)
+**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=356) · [Exact examples](check_orders.py)
 
 The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. The [comparison for blocks](#18-which-observations-distinguish-an-action-from-a-matrix) allows a separate valuation shift on each block of columns. It identifies the exact obstruction to obtaining the action reading by minimizing over block prices.
 
@@ -23,6 +23,7 @@ For a first application follow the [numerical coefficient](evaluation.pdf#page=1
 | [One flag, pp. 315–322](evaluation.pdf#page=315) | Leading coefficient spaces with the unit and a quadratic form in each block | The full contact tree for a polynomial order with at most three sheets per block. Sharp for this observation. |
 | [Equality, pp. 323–334](evaluation.pdf#page=323) | Compare coincidences within Cartesian powers | Matrix and action give the same full theory. The minimum arity can differ even on three roots. |
 | [Arity, pp. 335–345](evaluation.pdf#page=335) | All equality patterns and all shifts through arity $k$ | Precisely the first moments of hidden cluster sizes in the stable range. One action reading can require unbounded arity to replace. |
+| [Trace dual, pp. 346–355](evaluation.pdf#page=346) | Linear combinations of evaluations on bounded sets of sheets | The arity gap persists, while adding the trace dual permits recovery by projector diagonals. |
 | [C, p. 8](evaluation.pdf#page=8) | A full reading before and after a specified row is appended | Membership of that row in the evaluation lattice |
 | [D, p. 9](evaluation.pdf#page=9) | All subset readings including repeated sheets | These still miss affine moduli in a three-sheet family |
 | [E, pp. 10–13](evaluation.pdf#page=10) | A single full reading as the scale varies near zero | Colength at first order and a quadratic optimization over permutations at second order |
@@ -402,3 +403,15 @@ The [midpoint test](evaluation.pdf#page=330) returns to the first counterexample
 In the examples the constant coefficient is shared, the first coefficient is constant on each hidden cluster, and the coefficients from degree two onward are free. The special algebra is always a square-zero extension of the residue field. When all cluster sizes are at least $2k-1$, the [moment theorem](evaluation.pdf#page=336) identifies exactly the information through arity $k$. It consists of the cluster count, the sheet count and the power sums of cluster sizes through degree $k-1$. Polynomiality follows by marking a few letters and averaging over the remaining permutations. To read each successive moment, use all words with exactly one duplicated letter. The [nonzero leading coefficient](evaluation.pdf#page=340) comes from the incidence matrix of a connected bipartite graph.
 
 For a quick example use [54 sheets](evaluation.pdf#page=342), with cluster sizes $(6,9,9,30)$ or $(7,7,10,30)$. All shifted lists agree through three positions, while the last multiplicity in one four-position test is 94,116 or 94,118. The action distinguishes the orders directly at the midpoint with discount one half. The [robust separation](evaluation.pdf#page=345) handles any prescribed arity and a fixed absolute error with polynomial rank. The [example generator](cluster_moments.py) gives an explicit family with first matrix distinction exactly at the next arity. The [rational checks](check_cluster_moments.py) verify the 54-sheet ranks, compare 44 smaller ranks directly and certify a gap greater than one at 168,030 sheets.
+
+## 24. Which classical operations remove the gap?
+
+The [linear observation theorem](evaluation.pdf#page=346) lets the matrix observer combine arbitrarily many tensor inputs and evaluate them by arbitrary linear combinations using only the letters of an output tuple. With at most $k$ distinct letters in any tuple the data are precisely the power sums through degree $k$ when all hidden sizes are at least $2k$. The same hidden-cluster examples therefore apply. The [critical level construction](evaluation.pdf#page=350) realizes these orders on all sheets sharing one critical value of an explicit polynomial, with the same Morse index on that level.
+
+Give the observer independent rows from the scaled trace dual. Now a [two-letter test](evaluation.pdf#page=348) recovers all cluster sizes. It measures rank defects at reciprocal integers. The [verification](check_cluster_dual.py) constructs the dual by matrix inversion and recovers both 54-sheet examples. It also checks all sign choices on five small critical levels. This is an exact limitation of the separation theorem. No cluster names are given to the matrix procedure.
+
+## 25. A canonical partition for price minimization
+
+The [coarsest refinement theorem](evaluation.pdf#page=351) finds the largest possible blocks, starting from a given partition, on which averaging prices always preserves the optimum. It works at one discount or simultaneously at every discount. The [algorithm](price_refinement.py) splits along minimum-norm points of exposed faces. Every such split is forced. The [leverage procedure](evaluation.pdf#page=352) is an alternative that can use more blocks. Its projector diagonals come from the trace dual. On general rational lattices the [linear simulation](evaluation.pdf#page=353) allows independent parameter substitutions on matched copies and uses at most one more position per pass. For lattices with independent coefficient spaces no substitutions are needed.
+
+The [small checks](check_price_refinement.py) exhaust all competing partitions on 33 inputs with their discount choices. They compare 783 pairs of primal and dual leading spaces. They compute with the actual generators, and do not expand the full anonymous linear systems in the simulation theorem.

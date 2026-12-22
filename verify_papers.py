@@ -23,6 +23,7 @@ TOPICS = {
         "foundation/check_block_actions", "foundation/check_block_inverse",
         "foundation/check_block_contacts", "foundation/check_flag_contacts",
         "foundation/check_coincidence", "foundation/check_cluster_moments",
+        "foundation/check_cluster_dual", "foundation/check_price_refinement",
         "check_adaptive_filtration", "check_branch_counts", "check_retained_branch",
         "second_variation", "centered_orders", "centered_collision",
     ),

@@ -21,34 +21,29 @@ $ C(A)=sum_(i in E) "ev"_i ⊗ e_i^* ⊗ e_i. $
 #band[*The dictionary.* The full action determines the order up to relabelling. At a fixed interior placement the scalar table of all restrictions is equivalent to the projected colengths. Over the real disk this is exactly the set of unsigned valuation vectors. Positive tests add the signs. Recording the successful coefficient itself can also recover ratios of leading determinants.]
 
 == Where is the difference?
-Allow a separate valuation shift of each block of columns in a matrix, or repeat whole blocks in an action. Symmetry can make the two experiments equivalent. The exact rank test is a torus semistability condition. If both observers may compare equality of labels across all powers, one fixed scalar of either kind determines the same information. Yet *one action reading can require arbitrarily high matrix powers*, even at conductor exponent two.
+Allow a separate valuation shift of each block of columns in a matrix, or repeat whole blocks in an action. Symmetry can make the two experiments equivalent. The exact rank test is a torus semistability condition. If both observers may compare equality of labels across all powers, one fixed scalar of either kind determines the same information. Yet *one action reading can require arbitrarily high matrix powers*, even at conductor exponent two. Adding the trace dual changes the comparison.
 
-#table(columns: (12%, 88%), stroke: none, inset: 3pt,
+#table(columns: (12%, 88%), stroke: none, inset: 4.5pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2]], [Construct the action and prove integral recovery.],
  [#link(<comparison>)[7]], [Invert the placed scalar by ordinary determinantal ideals.],
  [#link(<block-test>)[287]], [Test when shifted block Smith lists suffice and classify all partitions.],
  [#link(<coincidence>)[323]], [Compare sheets across powers and recover all affine relations.],
  [#link(<arity-gap>)[335]], [Prove that simulating one action can require unbounded matrix arity.],
+ [#link(<local-linear>)[346]], [See how the trace dual changes the result.],
  [#link(<trace-degree>)[304]], [Find the least trace degree, even with the full inclusion of modules.],
  [#link(<pairs-test>)[308]], [Recover the contact tree of roots from hidden pairs.],
  [#link(<flag-tree>)[315]], [Recover hidden triples from one flag with the Hermite form.],
  [#link(<signed>)[145]], [Pass from colengths to real tropical data.],
- [#link(<coefftest>)[151]], [Separate a binary sign test from a numerical measurement.],
- [#link(<families>)[30]], [Match the order and critical heights under analytic equivalence.],
  [#link(<stationary>)[40]], [Test which heights can be stationary on a fixed scheme.],
  [#link(<four>)[73]], [Extract discriminant multiplicities from the special algebra.],
- [#link(<recognition>)[160]], [Recognize the gradient orders in a prescribed Smith family.],
  [#link(<ordinary>)[174]], [Reconstruct the marked action and prove the two sharp bounds.],
  [#link(<branches>)[189]], [Recover a curve filtration when only whole branches are accessible.],
- [#link(<radial>)[233]], [Reduce a homogeneous perturbation to a projective fiber.],
  [#link(<inverse-ring>)[243]], [Recover the nine marked solutions of a cubic inverse problem.],
- [#link(<ade-fiber>)[255]], [Compare all the inverse classes in a simple singularity.],
- [#link(<resolvents>)[271]], [Generate evaluation rows using symmetric matrix inverses.],
  [#link(<optimal-degree>)[278]], [Find the sharp degree after changing local coordinates.],
- [#link(<routes>)[346]], [Index of all topics, including contact classes and jet orders.])
+ [#link(<routes>)[356]], [Index of all topics, including contact classes and jet orders.])
 
-The placement calculation assumes the local functional rules on pages 4–6. The corresponding determinant calculations work over the valuation ring directly.
+The placement calculation assumes the local functional rules on pages 4–6. The determinant calculations are classical. Read the first two entries and the three starting on pages 287, 323 and 335 for the central comparison.
 
 #pagebreak()
 #set heading(offset: 1)
@@ -6350,7 +6345,196 @@ They preserve moment equality through order $k-1$. Adjoin a common large part as
 Finally repeat the *list of small cluster sizes* a common $O(k)$ number of times, keeping a single large part. This changes the orders themselves, and the experiment is still one scalar with no sheet repetitions. The gap multiplies by the same number and can be made larger than one. #h(1fr) □
 
 #pagebreak()
-#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   346]
+#part[XXVIII   /   The classical operations that change the answer][LINEAR OPERATIONS   /   346]
+= Counting distinct sheets <local-linear>
+The separation on page 335 allows a matrix observer to read every shifted list. Is it fragile under linear combinations of the columns? We enlarge that observer in two steps. The first permits arbitrary linear combinations using a bounded number of sheets at a time. The second also makes the trace dual available. The two steps have very different consequences.
+
+Use the one-block order $A=A(m)$ of page 335, with normalization $B=O^E$. Take any finite list of independent input rows $f_i$, each ranging over an arbitrary tensor product of copies of $A$ and $B$. A tensor with $d_i$ factors is a function on $E^(d_i)$. The empty tensor product is allowed.
+
+== Specify a linear map
+Choose finitely many output lists, each indexed by all tuples $u$ of one prescribed equality pattern with at most $k$ distinct letters. At $u$ take any finite sum of terms
+$ c f_i (u_(j_1),dots,u_(j_(d_i))), quad c in O. $
+The same formula applies to every tuple of the given pattern. Indices may repeat, and the same input row may occur in many equations and output lists. Coefficients may include valuation shifts after clearing a common denominator. Read the Smith list of the joint image. The formula uses only the letters displayed at $u$. Summation over a new hidden letter, or dualizing an input, is an additional operation.
+
+#band[*Linear measurements with at most $k$ distinct letters.* For $k>=1$ and cluster sizes $m_i>=2k$, this whole observation family is equivalent to
+$ p_0,p_1,dots,p_k. $
+The number of tensor factors and number of linear combinations may be arbitrarily large. Thus even in this larger family, the cost of reproducing the single action reading is unbounded in the number of distinct letters.]
+
+For comparison the earlier arity-$k$ model allows every pattern with at most $k$ *positions*, including an all-distinct tuple. It stops at order $k-1$ of the moments when $k>=2$. Both measures of cost have a sharp interpretation in this family.
+
+#pagebreak()
+#tag[THE LINEAR BOUND   /   347]
+= Why many terms cannot bypass the bound
+The lower bound on information follows by taking all the experiments with one duplicate on page 339, through $d=k$. These require at most $k$ distinct letters. At the last step the source consists of $k+1$ positions but uses only $k$ letters. The range $m_i>=2k$ suffices by page 340. The empty and first moments come from a single unshifted list.
+
+== The upper bound at any precision
+Fix a precision $N$ and compute the length of the joint image modulo $t^N$ as a rational rank. For each input row take all tensor products of the following generating lists.
++ For $A$ use one, $t$ times all cluster indicators, and $t^2$ times the individual sheet indicators.
++ For $B$ use all individual sheet indicators.
+
+Include their multiples by $1,t,dots,t^(N-1)$ and take the outputs coefficient by coefficient. This suffices over $QQ$, independently of any relations in the generating lists.
+
+#band[In the transposed map from output positions to the generating indices, each basis vector goes to a combination involving only the letters in its own tuple. Thus both the source and the necessary target use at most $k$ distinct letters.]
+
+Indeed a nonzero contribution from a sheet indicator requires that sheet to appear in the tuple. Discard all remaining target indices with more than $k$ distinct sheet names as they never occur. Cluster indices, powers of $t$, repeated references to the same letter and the finite list tags do not increase the number of letters. This map commutes with injections within clusters. Neither the substitution rule nor the coefficient of any specified output uses the sizes. When comparing two inputs use the very same experiment.
+
+Apply pages 337–338 with bound $k$ on both sides. In the projector count use one variable per distinct letter of an output type. The length is a symmetric polynomial of total degree at most $k$ on the stated range. This holds at every precision and for every prescribed experiment, proving the theorem on page 346 by successive differences of lengths. In particular adaptively selecting later formulas cannot distinguish inputs agreeing on these moments.
+
+== Robustness
+Use the construction on page 345 with $k+1$ in place of $k$. All these larger matrix data agree and the action gap can still exceed one. The argument includes arbitrary integral coefficients fixed for each pattern. It uses no bound on their precision.
+
+#pagebreak()
+#tag[ADDING THE TRACE DUAL   /   348]
+= A two-letter classical reconstruction <dual-bound>
+Now also permit an independent input from $t^2 A^(sharp)$, where
+$ A^(sharp)= {x in K^E: sum_i x_i f_i in O " for every " f in A}. $
+This is the ordinary trace dual of the split order. Use $V=QQ^E$ and let $W subset.eq V$ be the cluster-constant space from page 335. With perpendiculars for the dot product, direct comparison of coefficients gives
+$ t^2 A^(sharp)= W^perp + t bold(1)^perp+t^2 B. $
+The first term imposes zero sums separately within each cluster. These formulas use the displayed generating lattice on page 347.
+
+#band[*Two letters suffice.* With the trace dual the observations on page 346 recover the multiset of all cluster sizes, at every size and with $k=2$. Hence they determine every action reading in the family. The only orders of the new matrix that are needed are zero and one.]
+
+Use the independent rows $x in B$, $U in A ⊗ B$ and $V' in t^2 A^(sharp) ⊗ B$, writing two-coordinate rows as matrices with their second index the column. For a rational parameter $lambda$ read the image of
+$ (t "diag"(x)-U-t V', quad (U_(i i)-lambda t x_i)_i). $
+This is permitted. The first output has separate formulas on equal and unequal pairs, the second uses one letter.
+
+At order zero only the constant coefficient of $U$ occurs. The image has dimension $n$. At order one, with the order-zero terms killed, the unknown coefficients range independently over $x in V$, $U in W ⊗ V$, $V' in W^perp ⊗ V$. The first output is onto the space of all matrices. On its kernel $U$ is uniquely obtained by projecting each column of $"diag"(x)$ orthogonally onto $W$.
+
+Projection to $W$ takes the average within each cluster. Thus $U_(i i)=x_i slash m_g$ for $i$ in cluster $g$. It follows that
+#band[$ n^2+n - #text[multiplicity of order one]
+= sum_(g:1 slash m_g=lambda) m_g. $]
+Test $lambda=1 slash j$ for $1<=j<=n$ and divide the answers by $j$. The result counts the clusters of each size, without a supplied partition into clusters.
+
+#pagebreak()
+#tag[THE BOUNDARY OF THE COMPARISON   /   349]
+= Why the extra operation works
+In the previous experiment the dual supplies the missing complement. It converts a question about a dimension into a question about individual diagonal entries of a projector. For a general rational subspace $W$ of $V$ the same construction with $W$ and $W^perp$ recovers the distribution of the diagonal of the orthogonal projector. These are the leverage scores of a matrix with row space $W$. In the cluster family their reciprocals are exactly the cluster sizes.
+
+== One letter still cannot suffice in general
+Suppose all $m_i>=3$ and at least two clusters occur. For one distinct letter every nonempty tuple is constant. A tensor input can be observed only by restricting to that diagonal, so it gives the span of coordinatewise products of its factors, shared among all uses. This span at each coefficient is determined by the following five spaces,
+$ 0, quad QQ bold(1), quad W, quad W^perp, quad V, $
+together with $bold(1)^perp$.
+
+#band[For fixed $r,n$ the resulting arrangements of coefficient spaces are linearly isomorphic, even with the trace dual present. Thus the one-letter matrix observations depend only on $r,n$.]
+
+Indeed constants act as a unit, $W W=W$, $W W^perp=W^perp$ and $W^perp W^perp=V$, where products denote spans. For the last assertion take three distinct letters $i,j,l$ in one cluster. The product of $e_i-e_j$ with $e_i-e_l$ is $e_i$. Also $W bold(1)^perp=V$ since this span contains $bold(1)^perp$ and a vector of nonzero sum. To get the latter multiply a nonconstant cluster indicator by its centered version. All other products follow by inclusion or the unit. Coefficients in the input lattices are independent across degrees, so the coefficient spaces of diagonal products are sums of these spaces, obtained by adding degrees.
+
+Choose a single linear isomorphism fixing the constant and matching
+$ V=QQ bold(1) ⊕ (W ∩ bold(1)^perp) ⊕ W^perp $
+as an orthogonal direct sum. The dimensions are $1,r-1,n-r$. Apply it coefficientwise to every diagonal output. It respects the allowed linear combinations including repeated uses of the same input. Scalar inputs with no letters give constants and are fixed. Hence all lists agree. Page 342 now witnesses strict insufficiency with one letter. This proves sharpness for recovery in this family.
+
+#pagebreak()
+#tag[GEOMETRIC ORIGIN   /   350]
+= The same orders on a marked critical level
+Are the orders on page 335 compatible with a geometric observation that selects a whole group of sheets? There is a direct realization by one tied critical value of a polynomial. This also describes a boundary of the assertion. The full critical algebra generally has many other sheets.
+
+Use a map $g:E arrow.r {1,dots,r}$ with the desired fiber sizes and distinct rational numbers $1<c_j<2$. Write $P_d(x)=x^3 slash 3-t^(2d)x$. Consider the real polynomial in $r+n$ state variables
+$ F=sum_(j=1)^r (1-c_j t^3) P_1(X_j)
+       +sum_(i in E) c_(g(i)) P_2(Y_i). $
+The critical points independently choose $X_j=plus.minus t$ and $Y_i=plus.minus t^2$. They all collide at the origin and are real and simple for small positive $t$. Denote the value on the all-positive section by $h_0$.
+
+#band[Keep the entire critical level of height $h_0+4t^3 slash 3$. It contains exactly $n$ sheets, all of Morse index two. Its evaluation order is $A(m)$.]
+
+Indeed if $J$ and $I$ are the sets of negative choices in the two groups of variables, the change in height divided by $4t^3 slash 3$ is
+$ abs(J)+t^3 (sum_(i in I) c_(g(i))- sum_(j in J)c_j). $
+For equality to one, $J$ must be a singleton, say $j$. The sum over $I$ must equal $c_j$. This requires exactly one label $i$ with $g(i)=j$, because all summands lie strictly between one and two. This reasoning applies as germs and on a sufficiently small side since the set of choices is finite. The Hessian is diagonal and exactly the two chosen signs give negative entries.
+
+On these $n$ sheets the rows $(t-X_j) slash 2$ are $t$ times the hidden cluster indicators. The rows $(t^2-Y_i) slash 2$ are $t^2$ times the individual indicators. Together with one these generate exactly the stated order since it is closed under products. Thus the projection is selected by a single value of the function itself. No projection choosing particular branches inside that level is needed.
+
+== What is compared
+The examples can have the same $n,r$ and the same critical height polynomial on the retained level after subtracting $h_0$. The comparison concerns the integral image on that level. It gives no lower bound when marked coordinates, the defining polynomial or observations on the other critical levels are supplied as additional data.
+
+#pagebreak()
+#tag[THE SMALLEST REFINEMENT   /   351]
+= A canonical partition of an arbitrary fiber <stable-refinement>
+Return to an arbitrary full lattice $L subset.eq O^E$ and a supplied partition $cal(P)$. Call a partition sufficient for the *price minimization* if at the given discount restricting prices to be constant on its blocks always gives the true action, for every count vector constant on its blocks. This is the equality in the comparison theorem on page 287. The condition is independent of the interior placement.
+
+#band[*Canonical refinement.* Among the refinements of $cal(P)$ sufficient for price minimization there is a unique coarsest one. This holds for a given discount and also if sufficiency is required simultaneously at every discount. It can be obtained by successive forced splits.]
+
+At any stage take a regular price $z$ on the current blocks as on page 295. In the face of the permutation polytope exposed by $z$ compute the minimum-norm point $x^*$ of page 296. If it varies within a block, split that block by the distinct coordinates. For a uniform-in-discount result any discount revealing such a split may be used. Stop when no split is possible.
+
+== Every split is forced
+Suppose $cal(R)$ refines the current partition and is sufficient at the tested discount. Write $T$ for averaging in its blocks. Then $M(T y)<=M(y)$ for all positive $y$ by page 290. For a point $x$ in the exposed face,
+$ (T x) dot y=x dot T y<=M(T y)<=M(y). $
+At $y=z$ both inequalities are equalities since $T z=z$. Thus $T x$ lies in the same exposed face. Indeed it is a subgradient of the finite maximum of linear forms at the interior point $z$. Orthogonal averaging strictly reduces norm unless it fixes the point. Consequently $T x^*=x^*$. This proves that every sufficient refinement respects the proposed split.
+
+If a rank inequality fails, the corresponding regular face has a nonconstant minimum-norm point by page 292. Thus termination implies sufficiency. Each step strictly increases the number of blocks. Starting from any choices, the final partition is sufficient and coarser than every sufficient refinement, as asserted. The all-discount test is finite too. Check each polynomial on page 288 for negativity on $(0,1)$ by real root isolation, choosing a rational witness on any negative interval. This procedure assumes the original labelled lattice data.
+
+#pagebreak()
+#tag[AN ALTERNATIVE TO MINIMUM-NORM BASES   /   352]
+= Refinement by leverage scores
+Now take a real residue field, with its ordinary positive definite dot product. For a subspace $W$ in a block $G$ let $P_W$ be orthogonal projection. Write $d_i=(P_W)_(i i)$ for the leverage scores. For a subset $S$ the principal submatrix on $S$ is a positive contraction of rank equal to the dimension of the restriction of $W$ to $S$. Thus
+$ sum_(i in S)d_i<=dim W|_S, quad sum_(i in G)d_i=dim W. $
+Here $dim W|_S$ means the dimension of the projected space.
+
+#band[Starting with any partition, for each block refine by the joint list of leverage scores of its conditional spaces on page 288. Recompute the spaces after each refinement. At the first stage with no change, block pricing gives the true action for all counts on the final blocks, at all discounts and all interior placements.]
+
+At termination every indicated projector has constant diagonal inside its block. The inequalities above, summed with the positive weights on page 288, give the rank criterion. This also computes readings for the original blocks by giving all their pieces the same counts. This refinement may be finer than the canonical one. For example a subspace can have nonconstant leverage scores even if its matroid is uniform. The flag test depends only on ranks.
+
+== Finding a conditional space and its complement
+Let $O=QQ[[t]]$ for exact computation. For any integral precision vector $p$ set
+$ D_p="diag"(t^(-p_i)), quad
+ R_p="red"(D_p L ∩ B), quad B=O^E. $
+Here reduction is modulo $t$ in $B$. The trace dual gives
+$ R_p^perp="red"(t D_p^(-1) L^sharp ∩ B). $
+To see this, pair the two lattices to get orthogonality. Their dimensions are complementary since the Smith orders before intersection change by $h mapsto 1-h$. The orders at most zero are precisely the ones counted on reduction.
+
+At $p_i=j+ell_h$ on $B_h$, projecting $R_p$ to $B_g$ gives $W_j$ on page 288. Its perpendicular inside that block is obtained by taking the rows of $R_p^perp$ supported there. Thus the two subspaces needed for the projector experiment are both accessible to linear systems if the current blocks can be selected.
+
+#pagebreak()
+#tag[SIMULATING THE ACTION   /   353]
+= A classical algorithm without sheet names <leverage-simulation>
+We make the access hypothesis on page 352 explicit. Supply a full rational lattice $L subset.eq B=QQ[[t]]^E$ with $t^C B subset.eq L$, the integer $C$, and $r$ initial blocks. Use linear measurements as on page 346. The formulas may depend on the initial block of each letter. Allow inputs from $B,L,t^C L^sharp$, including tensoring any one of them with free $B$ factors. Allow simultaneous use of substitutions $t mapsto t^d$ at chosen positive integers $d$ on the separate inputs. A substitution takes the span over $O$ of the substituted rows, keeping the sheet labels matched. The sign of a coefficient and any valuation shift may be chosen by the observer.
+
+#band[*Simulation theorem.* These Smith observations determine every action value with counts constant on the given blocks. If the leverage procedure makes $h$ passes including its last test, it suffices to use at most $h+1$ positions in any input or output tuple, where $h<=n-r$. Stop immediately if all blocks are singletons. For lattices given by independent coefficient spaces no substitutions of the parameter are needed.]
+
+Here $n=abs(E)$. The observer never asks for a coordinate belonging to a named new block. The intermediate diagonal projectors in the proof are linear relations implemented in further queries. Only dimensions are read. The number of equations or size of the substitutions is not bounded by the number of positions.
+
+== How to query a linear relation
+Take any system of the permitted linear expressions in independent lattice rows, with equations requiring vanishing modulo specified powers of $t$. The length of the possible values of further expressions at given precisions on solutions is the joint image length minus the image length of the constraint list. Indeed project the joint image to the constraints and take the kernel. Each length is a Smith calculation. Shift the outputs so all requested precisions coincide, then sum the positive parts of the common precision minus the Smith orders. This works also for unequal numbers of positions in different expressions.
+
+We can therefore use a system whose projection onto input and output variables gives the graph of a linear map modulo a chosen precision. Graphs compose by identifying variables. Their sums use the same input with separate auxiliary variables. All intermediate values can be kept as variables in one system. In these constructions a free variable on $d$ positions ranges over $B^(⊗ d)$.
+
+#pagebreak()
+#tag[FROM A TEST TO A DIAGONAL OPERATOR   /   354]
+= How a new block becomes selectable
+A diagonal selector acts on a vector on the sheets by retaining entries in a set and setting the rest to zero. Initially the given blocks have selectors using one position. Suppose the current selectors have graphs modulo $t$ using at most $w$ positions.
+
+== Lifting a graph
+To operate modulo $t^D$, replace $t$ by $t^D$ in the entire system for the graph, including its lattice inputs, and multiply all precisions by $D$. This uses no more positions. The decomposition
+$ QQ[[t]]=limits(⊕)_(j=0)^(D-1) t^j QQ[[t^D]] $
+splits the substituted system into $D$ independent copies of the old one, one for each residue of the exponent. Thus the lifted output applies the rational selector coefficient by coefficient, exactly to the stated precision. Substitution in the lattice generators is essential in this argument.
+
+== Computing one projection
+For a precision vector $p$ constant on the current blocks, membership of a residue $v$ in $R_p$ of page 352 is expressed on each block of precision $p_i>=0$ by
+$ f_i equiv t^(p_i) v_i mod t^(p_i+1), quad f in L, $
+using the lifted selectors and arbitrary representatives of $v$. For $p_i<0$ impose just $v_i=0$ modulo $t$ there. One common row $f$ is used across all blocks. The same construction with $t^C L^sharp$ and precisions $C-1-p_i$ gives $R_p^perp$. Thus membership in $W_j$ and its perpendicular is expressible, with the latter extended by all coordinates outside the chosen block. Split a free residue vector as a sum from these two spaces. The component in $W_j$ is unique by positivity. This gives the graph of its projector.
+
+#band[Add one independent column label to every variable and every equation of this graph, tensoring each input by $B$. Apply the graph to the columns of $"diag"(x)$ and retain the diagonal of the output. This realizes $x_i mapsto (P_(W_j))_(i i) x_i$ using at most $w+1$ positions.]
+
+All input columns in this simultaneous application are independent before the constraints because $B$ is free with its sheet basis. The diagonal insertion requires only equality. The diagonal extraction repeats the same letter in the two positions. Neither operation sums over any new unobserved letter.
+
+#pagebreak()
+#tag[TERMINATION   /   355]
+= Converting diagonal values into selectors
+Each diagonal map constructed on page 354 has rational entries. Test the rank of its difference from $lambda I$ for rational $lambda$ by the graph rule on page 353. The nullity is the multiplicity. Enumerate the rationals without repetitions until these multiplicities sum to $n$. The finitely many entries are now known as a set.
+
+#band[For each distinct value $lambda$ of a diagonal map $D$, the polynomial
+$ product_(mu!=lambda) frac(D-mu I,lambda-mu) $
+over the other distinct values gives the selector of that level set. Composition and addition of graphs implement it at the same number of positions.]
+
+Intersect the selectors by multiplication, taking all the conditional flags of the pass and all previous block selectors. A rank test gives the size of each resulting block. Thus even the joint refinement can be computed without identifying one of its members by name. A strict pass increases the number of blocks. If it reaches $n$, no final test is needed. Otherwise one final unsuccessful pass gives the bound $h<=n-r$.
+
+== Returning to the scalar
+With the final selectors, read the lengths $H_B$ of page 303 for all precision choices in the conductor box by lifting the selectors once more and applying them to an input from $L$. These lengths give all block-shifted Smith lists. By page 352 the price calculation on these blocks is exact for every requested discount. This proves the general simulation. Computing the scalar from the resulting data uses the same finite-dimensional optimization on page 289.
+
+== When no substitution is needed
+Suppose that each coefficient of degree $j$ can be chosen independently from a subspace $F_j$, increasing in $j$. A conditional space in block $g$ at level $j$ is obtained by imposing zeros on $F_j$ in precisely the blocks of positive offset and projecting to $g$. For the perpendicular use $F_j^perp$, impose zeros off the union of block $g$ with the positive-offset blocks and project to $g$. This follows by taking the annihilator of the intersection. The two spaces $F_j,F_j^perp$ themselves come from page 352 at common precision $j$, without selectors. Thus all graph operations after these tests use only residues. To get $H_B$ sum the projected ranks at successive levels as on page 332. This completes page 353. #h(1fr) □
+
+The substitution option by itself does not weaken the lower bound on page 346. In its proof only the degrees of the generating rows change. It is the availability of the complementary rows that distinguishes the simulation.
+
+#pagebreak()
+#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   356]
 = Topics and dependencies <routes>
 Begin with the integral action, then choose an observation. Direct determinant calculations use no placement assumption. The first column links to the start of each topic.
 
@@ -6393,8 +6577,10 @@ Begin with the integral action, then choose an observation. Direct determinant c
  [#link(<pairs-test>)[308–314]], [One polynomial], [Pair orientations and a four-root obstruction.],
  [#link(<flag-tree>)[315–322]], [Hidden triples], [Orthogonal recovery of contacts and its first failure.],
  [#link(<coincidence>)[323–334]], [Coincidences], [Diagonal, common frame and a sharp arity gap.],
- [#link(<arity-gap>)[335–345]], [Number of copies], [Moment theorem and unbounded arity separation.])
+ [#link(<arity-gap>)[335–345]], [Number of copies], [Moment theorem and unbounded arity separation.],
+ [#link(<local-linear>)[346–350]], [Linear combinations], [Distinct sheets, trace duality and a tied critical value.],
+ [#link(<stable-refinement>)[351–355]], [Refinement], [Coarsest pricing partition and an anonymous simulation.])
 
-#band[*The main comparison.* Read pages 2–10, then pages 287–294. For the trace degree see page 304. For powers see pages 323–326 and the sharp distinction on pages 335–345.]
+#band[*The main comparison.* Read pages 2–10, then pages 287–294. For the trace degree see page 304. For powers read pages 323–326, then pages 335–345. For the trace dual see pages 348–355.]
 
 The companion *Critical points of linear covariance models* transfers the local theory to positive samples. Its inverses use the small projections studied on pages 145–151 and 174–188.
