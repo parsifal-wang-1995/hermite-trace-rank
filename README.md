@@ -37,7 +37,7 @@ Suppose the labels can be accessed only in blocks. A matrix observer may shift e
 
 **Why degree three matters.** Even an integral change of basis preserving the unit, all block traces and every Hermite pairing can change the reading. The [least trace degree](foundation/evaluation.pdf#page=304) needed to determine every reading with two or more blocks is zero for named sheets, two for maximum block size two, and three for larger blocks. The cubic trace recovers multiplication by polarization.
 
-**What changes for one polynomial?** For blocks of one or two roots the [reconstruction theorem](foundation/evaluation.pdf#page=308) obtains the whole contact tree from the shifted Smith lists alone. A [four-root example](foundation/evaluation.pdf#page=311) shows why a block of three can be different.
+**What changes for one polynomial?** For blocks of one or two roots the [reconstruction theorem](foundation/evaluation.pdf#page=308) obtains the whole contact tree from the shifted Smith lists alone. With the unit and the Hermite form, a [single flag of leading coefficients](foundation/evaluation.pdf#page=315) suffices even for triples. [Four hidden roots](foundation/evaluation.pdf#page=320) can defeat that stronger observation.
 
 [Proof from first principles](foundation/evaluation.pdf#page=287) · [Conditional distributions and the inverse](foundation/evaluation.pdf#page=296) · [Exact certificates](foundation/block_actions.py)
 

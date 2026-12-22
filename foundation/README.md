@@ -1,6 +1,6 @@
 # Evaluation actions on finite fibers
 
-**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=315) · [Exact examples](check_orders.py)
+**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=323) · [Exact examples](check_orders.py)
 
 The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. The [comparison for blocks](#18-which-observations-distinguish-an-action-from-a-matrix) allows a separate valuation shift on each block of columns. It identifies the exact obstruction to obtaining the action reading by minimizing over block prices.
 
@@ -20,6 +20,7 @@ For a first application follow the [numerical coefficient](evaluation.pdf#page=1
 | [Blocks, pp. 287–302](evaluation.pdf#page=287) | All shifted block Smith lists compared with repeated actions | A [rank criterion](evaluation.pdf#page=288), [inverse at one placement](evaluation.pdf#page=297) and [classification of sufficient partitions](evaluation.pdf#page=299) |
 | [Trace degree, pp. 304–307](evaluation.pdf#page=304) | The inclusion of modules with invariant polynomial probes | The minimum degree is zero, two or three, depending on the partition. |
 | [One polynomial, pp. 308–314](evaluation.pdf#page=308) | Shifted Smith lists on blocks of one or two roots | The full contact tree up to within-block swaps. Four blocks per quota query are sufficient and sometimes necessary. |
+| [One flag, pp. 315–322](evaluation.pdf#page=315) | Leading coefficient spaces with the unit and a quadratic form in each block | The full contact tree for a polynomial order with at most three sheets per block. Sharp for this observation. |
 | [C, p. 8](evaluation.pdf#page=8) | A full reading before and after a specified row is appended | Membership of that row in the evaluation lattice |
 | [D, p. 9](evaluation.pdf#page=9) | All subset readings including repeated sheets | These still miss affine moduli in a three-sheet family |
 | [E, pp. 10–13](evaluation.pdf#page=10) | A single full reading as the scale varies near zero | Colength at first order and a quadratic optimization over permutations at second order |
@@ -364,4 +365,20 @@ Give the matrix observer the whole inclusion up to an integral change within eac
 
 For a [monogenic order](evaluation.pdf#page=308) every subset colength is a sum of pair contacts. With at least two blocks, shifted Smith lists determine all repeated action readings over this class exactly when every block has size at most two. For these sizes, the [reconstruction algorithm](block_contacts.py) actually recovers every contact up to exchanging the two roots of any pair. It uses quadratically many quota minima in the number of blocks and each quota has support at most four. The [eight-root example](evaluation.pdf#page=310) proves that three blocks per query can be insufficient. The [exact checks](check_block_contacts.py) exhaust 11,169 instances through six roots and verify the explicit changes of basis.
 
-In the opposite direction, [four roots](evaluation.pdf#page=311) already separate two monogenic orders with the same matrix up to an integral change within a block of three. The [padding argument](evaluation.pdf#page=312) works at every fixed discount and interior placement. These statements concern arbitrary prescribed groups of roots. Requiring groups to be full orbits of a symmetry preserving the contact matrix changes the problem.
+In the opposite direction, [four roots](evaluation.pdf#page=311) already separate two monogenic orders with the same matrix up to an integral change within a block of three preserving even the linear trace. The [padding argument](evaluation.pdf#page=312) works at every fixed discount and interior placement. These statements concern arbitrary prescribed groups of roots. Requiring groups to be full orbits of a symmetry preserving the contact matrix changes the problem.
+
+## 21. Recovering the tree from one initial flag
+
+For roots of one polynomial let $F_j$ be the space of coefficients at order $j$ of rows vanishing to order at least $j$ on every sheet. The [splitting formula](evaluation.pdf#page=316) recovers the first contact and reads all child flags from this single nested list. The [reconstruction theorem](evaluation.pdf#page=315) works after an unknown orthogonal change within every block fixing the constant vector, provided each block contains at most three sheets. The key is to end at the last member of each residual Smith tie. The resulting projections detect the proportions of each block in the children.
+
+This sharpens the general trace comparison in the monogenic case. For several blocks the least degree of invariant polynomial probes needed with the unital inclusion is as follows.
+
+| Maximum block size | Degree to recover all action readings |
+| --- | ---: |
+| One or two | 0 |
+| Three | 2 |
+| Four or more | 3 |
+
+The lower bound at three uses a [simultaneous integral change preserving linear traces](evaluation.pdf#page=313). The [group of four](evaluation.pdf#page=320) can be hidden even from the block Hermite forms. Over all monogenic orders these degrees hold at every fixed discount and placement. The degrees also hold on local monogenic orders when all discounts must be covered. For the last row the attached local examples use discounts sufficiently close to one.
+
+The [rational decoder](flag_contacts.py) uses the block projectors and the input row spaces. Its [independent tests](check_flag_contacts.py) first reduce the actual polynomial evaluations and then hide the coordinates by rational orthogonal maps. The reference tree comes directly from root coefficients. The same checks verify the leading Gram determinants of the four-root obstruction.

@@ -30,6 +30,7 @@ Give a matrix observer all Smith lists after shifting each block of columns inde
  [#link(<block-test>)[287]], [Test when shifted block Smith lists suffice and classify all partitions.],
  [#link(<trace-degree>)[304]], [Find the least trace degree, even with the full inclusion of modules.],
  [#link(<pairs-test>)[308]], [Recover the contact tree of roots from hidden pairs.],
+ [#link(<flag-tree>)[315]], [Recover hidden triples from one flag with the Hermite form.],
  [#link(<signed>)[145]], [Pass from colengths to real tropical data.],
  [#link(<coefftest>)[151]], [Separate a binary sign test from a numerical measurement.],
  [#link(<families>)[30]], [Match the order and critical heights under analytic equivalence.],
@@ -43,7 +44,7 @@ Give a matrix observer all Smith lists after shifting each block of columns inde
  [#link(<ade-fiber>)[255]], [Compare all the inverse classes in a simple singularity.],
  [#link(<resolvents>)[271]], [Generate evaluation rows using symmetric matrix inverses.],
  [#link(<optimal-degree>)[278]], [Find the sharp degree after changing local coordinates.],
- [#link(<routes>)[315]], [Index of all topics, including contact classes and jet orders.])
+ [#link(<routes>)[323]], [Index of all topics, including contact classes and jet orders.])
 
 The placement calculation assumes the local functional rules on pages 4–6. The corresponding determinant calculations work over the valuation ring directly.
 
@@ -5722,22 +5723,25 @@ The contributions of the $l$ new roots within $G$ are independent of $b$. Their 
 Apply the compactness rule with $T=q^(-a(m-1+b+l))$. Thus first choose $b$ sufficiently large, then an integer $N$ sufficiently large. This gives strict separation at the prescribed parameters, including when $l=0$.
 
 #pagebreak()
-#tag[THE INCLUSION OF MODULES   /   313]
-= A common integral matrix
-The separation of pages 311–312 persists even when the entire matrix is given up to a change of basis within each block fixing its unit, as at degree zero on page 304. Here is a simultaneous equivalence, with the identity map on every sheet outside the chosen triple.
+#tag[THE INCLUSION WITH TRACE   /   313]
+= A simultaneous integral equivalence
+Even the whole inclusion with its unit and linear block traces fails on pages 311–312. Write $e=t^h$, $s=t^b$ and place root 4 at zero. Take $l$ further roots at distinct nonzero constant multiples of $t$, with $b>l$ and $h>=l$. For the chosen triples use
+$ X=s (1,1+e,e^2), quad Y=s (e,e slash 2,2-e slash 2+e^2). $
+They have equal sums and give trees $A,B$. Write $P_X,P_Y$ for the monic cubics and $P_0$ for the monic polynomial on the remaining nodes including zero. For a vector $v$ denote its coordinate sum by $S(v)$ and take powers componentwise.
 
-Write $e=t^h$, $s=t^b$ and place root 4 at zero. For the first three labels choose
-$ X=s (1,1+e,e^2), quad Y=s (2e,e(1+e) slash 2,1). $
-These give exactly trees $A,B$. Take the other roots to be distinct nonzero constant multiples of $t$. If these are present assume $b$ exceeds the number of roots outside the triple.
+#band[Fix every outside coordinate. Inside the triple send
+$ bold(1) mapsto bold(1), quad X mapsto Y, quad X^2 mapsto Y^2+lambda P_0(Y), quad
+lambda=frac(S(X^2)-S(Y^2),S(P_0(Y))). $
+This preserves the linear trace on every input.]
 
-#band[Send the values of any quadratic polynomial on $X$ to its values on $Y$. This defines an integral invertible linear map on the three coordinates fixing the constant vector. Extended by the identity it takes the first evaluation lattice onto the second.]
+The denominator has order $b+l$ since $Y_3$ has order $b$ and the others have higher order. Thus $v(lambda)>=b-l>0$. The rows $bold(1),X slash s,(X-X_1)(X-X_3) slash (s^2 e)$ form an integral basis of the whole three-coordinate space. Their images are integral. For the third row, the first two numerator entries have order at least $2b+h$ because $Y_1,Y_2$ have order $b+h$. The third then has that order or higher by trace preservation. The determinant is a unit by equality of Vandermonde orders. Indeed reducing $P_0$ modulo $P_Y$ changes the leading coefficient of the corrected quadratic from one by a multiple of $lambda$.
 
-For integrality divide the nodes by $s$ in the Lagrange interpolation matrix. The only nonunit denominators have order $h$, at the first two nodes of $X slash s$. In either corresponding numerator one factor vanishes modulo $t^h$ at every new node, since they all reduce to zero or one modulo $t^h$. The determinant is a unit by equality of the two Vandermonde orders.
+== The remaining evaluations
+At zero $P_X slash P_Y=1+O(t^h)$. At the $l$ other outside nodes the ratio is $1+O(t^(b-1))$. Interpolate it by an integral polynomial $U$ there and at zero. This is possible since the Lagrange denominators have order $l$ and we interpolate the differences from one.
 
-== Preserving all the higher rows
-Let $P_X,P_Y$ be the monic cubics of these triples and $P_0$ the monic polynomial of the remaining nodes, including zero. At zero $P_X slash P_Y=1$ by equality of the products. At each remaining nonzero node its value is $1+O(t^(b-1))$. Interpolate these values by $U$ on the nodes of $P_0$. This gives an integral polynomial, since Lagrange denominators have order $deg P_0-1$ and we interpolate the differences from one. Thus $P_X-U P_Y$ is integrally divisible by $P_0$.
-
-For any integral polynomial $f=R+P_X Q$ with $deg R<=2$, the mapped row is the evaluation of $R+U P_Y Q$ on the new configuration. It agrees at every outside node and uses $R$ on the new triple. This proves inclusion. Equality follows from equal full colengths and the unit determinant. The map uses no multiplication in the observed module. Marking even the trace can impose an additional restriction.
+For an integral polynomial $f=R+P_X Q$ with $deg R<=2$, the mapped row on the new configuration is the evaluation of
+$ R+U P_Y Q+([X^2]R) lambda P_0. $
+This proves inclusion. The unit determinant and equal full colengths give equality. Padding on page 312 permits the imposed bounds on $b,h$, since these can be arbitrarily large.
 
 #pagebreak()
 #tag[ONE POLYNOMIAL AND ONE BLOCK   /   314]
@@ -5760,7 +5764,150 @@ The algorithm #raw("block_contacts.py") uses only quota minima. The program #raw
 For one block the real isometry of page 307 applies to the two trees just constructed. Thus even quadratic trace data can fail on the monogenic class.
 
 #pagebreak()
-#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   315]
+#part[XXV   /   A single flag of a polynomial order][HIDDEN TRIPLES   /   315]
+= How much of the Hermite form survives? <flag-tree>
+For a monogenic order $A$ as on page 308 consider just the increasing sequence of subspaces over the residue field
+$ F_j(A)= t^(-j)(A ∩ t^j O^E) " mod " t, quad j>=0. $
+Give the levels and subspaces, the constant vector, the decomposition into labelled blocks and the ordinary dot product on each block. Inside each block allow a common unknown orthogonal change of basis fixing the constant vector. In the complex case use the bilinear form. No multiplication table or generator is given.
+
+#band[*Reconstruction from one flag.* If every block has at most three roots, these data determine the entire contact tree up to permutations within blocks. In particular they determine all the repeated action readings at all placements and discounts.]
+
+Recall that an integral orthogonal change on the normalization reduces to one such transformation on the flag. Thus for at least two blocks with maximum size three, the least trace degree of page 304 for *monogenic* orders with the inclusion supplied is two. This is sharp even locally by page 313. Up through pairs the answer was already zero by page 308.
+
+Over $RR[[t]]$ the abstract integral module with unit and the block quadratic traces gives the same upper bound without the inclusion. Indeed an isometry extends over the fraction field. The radicals of the individual block forms identify their complementary blocks, so the extension is block orthogonal. Every column of a real orthogonal matrix over $RR((t))$ is integral by the sum of squares. This last argument is specific to the real field.
+
+== What the proof has to distinguish
+For known labels the flag at one price will suffice by the splitting formula on page 316. With hidden labels, simultaneous eigenspaces identify sets of children with equal proportions of the blocks. The issue is that the corresponding subspaces can be rotated into one another. With at most three occurrences of each block there are only two possibilities for a repeated proportion. Both can be resolved without choosing the individual sheets.
+
+The method recovers contacts. It need not recover the order itself. Even the one-block example on page 9 has the same Smith list and hence an isometry by page 307, over the real disk. Its two orders differ.
+
+#pagebreak()
+#tag[THE SPLITTING FORMULA   /   316]
+= How to read a contact tree from one flag
+Let $alpha_1<=dots<=alpha_n$ be the Smith orders. The dimension of $F_j$ counts them through $j$. Assume $n>=2$. Put $b=alpha_2$, the smallest pair contact, and take the children $C$ to be the classes of contact strictly above $b$, including singletons. Subtract one common root and divide the roots by $t^b$. On each child let $A_C$ be the monogenic evaluation order of these new roots.
+
+#band[The numbers $rho_i=alpha_i-(i-1)b$ form the sorted union of the Smith lists of the $A_C$. For $u>=0$ set $s(u)=#text[cardinality of ]{i:rho_i<=u}$. Then
+$ F_(alpha_(s(u)))(A)= limits(⊕)_C F_u(A_C). $
+In particular at $u=0$ the space is exactly the span of the child indicators. With named sheets this determines all children. Project the other displayed spaces to each child and recurse, adding $b$ back to contacts there.]
+
+*Proof.* Order the roots successively, at each step minimizing the sum of contacts with the preceding ones. If $i$ is the step number and $h_i$ the cost, take the polynomial $f_i$ which is the product of $X-x_l$ over its predecessors. The evaluations divided by $t^(h_i)$ are integral, zero on earlier labels and a unit at the newly chosen one. Hence the divided rows are an integral basis of the full ambient space. The original monic polynomials give a basis of the order. The costs are nondecreasing, so $h_i=alpha_i$ and the reductions of the divided rows at costs through $j$ span $F_j$. This is the #link("https://doi.org/10.1515/crll.1997.490.101")[ordering of Bhargava]. Compare also #link("https://arxiv.org/abs/1909.01965")[Grinberg and Petrov] on greedy selection in ultrametric spaces.
+
+Exactly $(i-1)b$ of the cost is common to all remaining choices. The residual choice merges the child orderings, as all contacts across children are now zero. This proves the multiset assertion.
+
+On any child with roots remaining, the divided row reduces to zero if the child's next residual cost is larger than $rho_i$. At equality it reduces to a unit scalar times the corresponding divided child row, because all outside factors have constant nonzero residue on that child. On an exhausted child it vanishes. This proves containment in the displayed sum. The dimensions agree by the multiset assertion and *ending at the last member of a tie*. #h(1fr) □
+
+#pagebreak()
+#tag[THE FIRST SPLIT   /   317]
+= Proportions visible to the quadratic form
+Let $D$ be the space for $u=0$ on page 316, $P$ the orthogonal projection onto $D$, and $P_g$ the coordinate projection to block $g$. The space $D$ has an orthogonal basis of child indicators, with squared lengths $abs(C)$. These lengths are nonzero even over the complex numbers. Thus $P$ exists. On $D$ the operators $P P_g P$ are simultaneously diagonal, with joint eigenvalues
+$ p(C)=(abs(C ∩ B_g) slash abs(C))_g. $
+We call this vector the proportions of the child. A block isometry carrying the flags to each other must match all the simultaneous eigenspaces and the projection of the constant vector to each of them.
+
+#band[In one such eigenspace we know the number of children by dimension, and their total size by the squared length of the projected constant. Thus we know the multiplicities of every block among them. If there is more than one child, their individual count vectors must occur in one of two patterns.
++ Each child contains one sheet of each block present.
++ There are two children. One contains one of each block present and the other contains two of each.]
+
+Indeed the count vectors are positive integer multiples of one primitive vector. Each nonzero coordinate of that vector times the sum of the multipliers is at most three. With two or more multipliers this forces every positive entry to be one and the stated lists of multipliers.
+
+== The remaining directions inside each block
+Project $D$ to $B_g$. Its image is spanned by the indicators of the nonempty intersections of that block with children. Their orthogonal complement in the block consists of the zero-sum directions on those intersections. At most one child contains more than one sheet of a given block. Its identity among the child sizes is known from the preceding count. Therefore this whole complement, if present, must go to the corresponding complement on the other side.
+
+For a proportion occurring just once the child indicator is the projection of the constant vector onto its eigenspace. Its block projections and the assigned zero-sum complements give its entire coordinate space. The isometry on that child thus preserves the block decomposition, the constant vector and the flags on page 316. We can apply induction there. It remains to prove that the two repeated patterns also allow induction.
+
+#pagebreak()
+#tag[REPEATED PROPORTIONS   /   318]
+= Resolving the hidden rotations
+Let $T$ be a block isometry matching the two flags. At every residual level $u$ it matches the direct sums in the splitting formula. Thus each component $T_(D C)$ from a child $C$ to a child $D$ on the other side maps the level on $C$ into the level on $D$. Its transpose maps the levels in the reverse direction. This uses just the direct sums and $T^(-1)=T^t$. No orthogonal projection onto a possibly isotropic level is needed.
+
+== One occurrence of each block
+On the repeated indicator space the change is an invertible matrix $R$. Project the indicators to each block. Since there is only one sheet per block per child, the component from one child to another is the corresponding entry of $R$ times the identity in block coordinates. Select a permutation of nonzero entries using the determinant. For every matched pair the scalar and its transpose carry the levels into each other, so the child flags agree exactly in those coordinates.
+
+== One small and one large child
+In indicator coordinates the form is proportional to $"diag"(1,2)$, and the sum of indicators is fixed. There are just two possibilities, the identity and reflection in the constant line. The reflection has matrix
+$ mat(-1 slash 3,4 slash 3; 2 slash 3,1 slash 3). $
+In particular the small-to-small component is a nonzero scalar on the block coordinates. On the large child the component $S$ to the other large child is multiplication by $c=1$ or $1 slash 3$ on the means inside the pairs. On each of their zero-sum lines it acts by a sign, by page 317. It is invertible, and carries each level onto its partner by the two inclusions above.
+
+#band[If $c=1 slash 3$, then $S^t S$ preserves each level and acts by $1 slash 9$ on the means and one on the zero-sum lines. Thus the projection onto the means preserves every level. Replacing $c$ by one still matches the levels.]
+
+This gives an actual block isometry fixing the constant vector on that child, just independent swaps within the pairs. We can now apply induction on the number of leaves to every matched child. Single leaves give the initial case. Restoring the common contact at each step completes the proof of page 315. #h(1fr) □
+
+#pagebreak()
+#tag[RECOVERY OVER THE REALS   /   319]
+= Constructing the tree without the roots
+Over $RR$ all subspaces have orthogonal projections. The following procedure uses only the given flag, the blocks and the constant vector. At each node compute the coarser list of spaces on page 316, ending at the last occurrence of each residual level. Split the first space into the joint eigenspaces of page 317. A unique proportion already gives its whole child subspace by the rule there.
+
+== Identical multiplicities
+Consider a repeated space $W$ with one occurrence per child of every block present. Let $P_W$ be its projector. For each coarser level with projector $Q$ and for any two present blocks $g,h$, restrict to $W$ the operator
+$ P_W P_g Q P_h P_W. $
+In the orthonormal basis of normalized child indicators this is diagonal. Indeed $Q$ is a direct sum by children, and its entry in positions $g,h$ in a child is divided by the common child size. Thus all these compressions are self-adjoint and commute. Their joint eigenspaces group precisely the children with identical sequences of flag projectors in block coordinates.
+
+For one of those eigenspaces project the constant vector to it. The projections of that vector onto the separate blocks span a diagonal copy of a representative child. The inner product there is multiplied by the multiplicity. Read the restricted flag, recurse once, and return as many copies as the dimension of the eigenspace.
+
+== Unequal multiplicities
+In the other pattern there are two possible decompositions of the projected constant vector into orthogonal indicators with the required squared lengths. Try both. Adjoin the zero-sum lines to the large child. Keep a choice for which the resulting child projectors commute with all the coarser level projectors. At least the true splitting works. If both work, the component proof on page 318 shows that the two restricted flags on the large child are isometric after correcting the scalar on the means. The small child flags agree as well. This justifies either choice before recursion.
+
+The implementation #raw("flag_contacts.py") uses rational input and assumes a rational orthogonal change. The independent #raw("check_flag_contacts.py") computes leading spaces by row reduction of the actual power evaluations. It changes their block coordinates by undisclosed rational orthogonal maps. The recovered trees are checked against direct comparison of the coefficients of the roots, including repeated equal and unequal child sizes.
+
+#pagebreak()
+#tag[THE FOURTH OCCURRENCE   /   320]
+= A hidden group of four
+For monogenic orders, four is the first block size at which even quadratic traces with the full inclusion can miss an action reading. Here and below we use the stronger convention of page 304.
+
+#band[*Sharpness.* With at least two blocks and maximum block size at least four, degree three is necessary on the full monogenic class at each fixed $a,q$. Even among local monogenic orders it is necessary if all measurement parameters are to be covered. In the local assertion one may fix $a$ and take $q$ sufficiently close to one.]
+
+The nonlocal assertion follows by putting the two four-root orders of page 314 with contact $b=0$ inside one block. Use distinct new residues for all other labels. This gives direct sums as orders by the Chinese remainder theorem. On the four coordinates use the orthogonal equivalence of page 307, extending by the identity. Additivity of readings proves the assertion already with one copy. It remains to keep every sheet at the same center.
+
+== Four roots and the remaining sheets
+Let $l$ denote the number of remaining sheets. Choose $b>=l+4$ and $K>=b$. Write $s=t^b$, $e=t^K$. Use the roots
+$ X=s(0,1,1+e,1-e), quad
+ Y=s(0,beta e^2,gamma,gamma+eta e), $
+$ gamma=sqrt(3) slash 2, quad eta=4 slash sqrt(3), quad beta=8 sqrt(3) slash 9. $
+These have exactly the two contact trees of page 314 at size four. On both sides take the other $l$ roots to be the same distinct nonzero real multiples of $t$. The special four may lie in a larger block. We shall fix every additional coordinate separately.
+
+#band[There is an integral orthogonal matrix on the four coordinates fixing the constant vector which, extended by the identity, carries one full evaluation lattice to the other.]
+
+An arbitrary orthogonal match of the four unital lattices need not respect the attached roots. The choice of constants above makes the first terms of the Gram determinants agree. This will give an orthogonal change compatible with all the outside evaluations simultaneously. The construction uses real constants and so applies also over the complex numbers.
+
+#pagebreak()
+#tag[AN ORTHOGONAL CHANGE WITH ATTACHMENTS   /   321]
+= Matching the Gram determinants
+For a tuple $X$ of four roots write $G_j(X)$ for the Gram determinant of the first $j$ powers beginning with one. Let $Delta(S)$ denote the Vandermonde on a subset. Thus $G_0=1$ and $G_j=sum_(abs(S)=j) Delta(S)^2$. The monic orthogonal polynomial $P_j^X$ of degree $j$ for the counting measure on the roots, $0<=j<=3$, is
+$ P_j^X(Z)= frac(1,G_j(X)) sum_(abs(S)=j) Delta(S)^2 product_(i in S)(Z-X_i). $
+Indeed the bordered moment determinant with final row $1,Z,dots,Z^j$ has leading coefficient $G_j$ and vanishes on pairing with every lower power by row repetition. Expand its first $j$ rows by Cauchy–Binet to get the numerator. The squared norm is $G_(j+1) slash G_j$ by triangular change of basis. The coefficients below the leading one are divisible by $s$. Each term in the weighted average is, and no leading squares cancel.
+
+#band[After removing $s^(j(j-1))$ and then the lowest power of $e$, the Gram determinants have the following leading coefficients.
+#table(columns:(15%,24%,22%,39%),stroke:none,inset:4pt,
+ [$j$],[Power of $e$],[$X$],[$Y$],
+ [1],[0],[4],[4],
+ [2],[0],[3],[$4gamma^2=3$],
+ [3],[2],[6],[$2 gamma^4 eta^2=6$],
+ [4],[6],[4],[$gamma^8 eta^2 beta^2=4$])]
+
+This follows by retaining the subsets with least contact sum. Hence the ratio $r_j$ of the norm on $X$ to the norm on $Y$ is $1+O(t^K)$ by taking the unit square root. Send $P_j^X(X)$ to $r_j P_j^Y(Y)$. These vectors are orthogonal bases over the fraction field and $r_0=1$. The matrix is integral by the real sum of squares as on page 315.
+
+Extend by the identity on the other roots. For a row $P_j^X$ the target polynomial $r_j P_j^Y$ needs corrections at those roots of order at least $b$. Divide each correction by the monic root polynomial of $Y$ evaluated there, of order four. Interpolation on the $l$ outside roots costs at most $l-1$ further orders. Multiply the interpolant back by that root polynomial. This gives an integral correction vanishing on $Y$. The four rows extend. For the other rows, multiples of the monic root polynomial of $X$, use the ratio of the two monic polynomials at the outside roots as on page 322.
+
+#pagebreak()
+#tag[THE LOCAL LOWER BOUND   /   322]
+= Checking that the observations differ
+At every remaining root the ratio of the monic root polynomial of $X$ to that of $Y$ is $1+O(t^(b-1))$. Interpolating its difference from one gives an integral polynomial as on page 313. Hence a multiple of the first polynomial extends as a multiple of the second. Such rows and the four rows of page 321 generate the whole lattice by monic division. The construction is reversible, so the extended orthogonal map gives the asserted equivalence.
+
+== A single reading
+Use one copy per sheet throughout. Fix $a$ in $(0,1)$. Take the limit as $K$ tends to infinity first, keeping $b$ and $q$ fixed. In the permutation formula only the first root from each of the two special clusters can contribute a nonzero pivot power in the limit. A later root from the same cluster has incremental contact at least $K$. All other increments are bounded independently of $K$, including those of the additional roots. Now let $q$ increase to one. The surviving powers all tend to one. Both limits pass through the maximum over probability laws by uniform convergence on the simplex of a finite list.
+
+Each additional root therefore contributes one. Within a cluster of size $h$, the coordinates in the limiting mean are the probabilities of coming first in that cluster. Any two prescribed probability vectors on the two clusters can be realized together. By strict concavity the maximum sum of $a$th powers on a cluster is $h^(1-a)$.
+
+#band[The two successive limits of the readings are
+$ l+1+3^(1-a) quad "and" quad l+2 dot 2^(1-a). $
+They are different. Thus first choose $q$ close enough to one, then choose a sufficiently large finite $K$. This proves the local assertion of page 320.]
+
+The order of limits matters. With fixed roots the limit as $q$ tends to one counts only the sheets. This proof concerns the same discount on both examples. It makes no claim for every fixed discount on local monogenic orders with several blocks of which one contains at least four sheets.
+
+== What the two thresholds mean
+For arbitrary partitions of roots, hidden pairs allow recovery from shifted Smith lists. Hidden triples can require a quadratic trace, but their Hermite data still recover the whole contact tree from the single unshifted flag. At a hidden group of four, an orthogonal change can preserve even the integral inclusion while altering the tree and an action reading.
+
+#pagebreak()
+#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   323]
 = Topics and dependencies <routes>
 Begin with the integral action, then choose an observation. Direct determinant calculations use no placement assumption. The first column links to the start of each topic.
 
@@ -5800,8 +5947,9 @@ Begin with the integral action, then choose an observation. Direct determinant c
  [#link(<optimal-degree>)[278–286]], [Degree and products], [Optimal local coordinates and shorter first legs.],
  [#link(<block-test>)[287–303]], [Block observations], [Conditional flags, exact inverse and sharp separations.],
  [#link(<trace-degree>)[304–307]], [Trace degree], [Unit, trace, Hermite form and multiplication.],
- [#link(<pairs-test>)[308–314]], [One polynomial], [Pair orientations and a four-root obstruction.])
+ [#link(<pairs-test>)[308–314]], [One polynomial], [Pair orientations and a four-root obstruction.],
+ [#link(<flag-tree>)[315–322]], [Hidden triples], [Orthogonal recovery of contacts and its first failure.])
 
-#band[*The main comparison.* Read pages 2–10, then pages 287–294. For the degree threshold and one polynomial see pages 304–314.]
+#band[*The main comparison.* Read pages 2–10, then pages 287–294. For the degree threshold and one polynomial see pages 304–322.]
 
 The companion *Critical points of linear covariance models* transfers the local theory to positive samples. Its inverses use the small projections studied on pages 145–151 and 174–188.

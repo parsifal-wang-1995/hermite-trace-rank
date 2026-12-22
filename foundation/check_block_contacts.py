@@ -97,7 +97,7 @@ def random_tree(n, rng):
 def matrices():
     """Check the rank-one trace examples and the integral coordinate change."""
     from check_orders import order
-    from sympy import Matrix, Symbol, cancel, diag, eye, ones, zeros
+    from sympy import Matrix, Symbol, cancel, diag, eye, ones, prod, zeros
 
     for v in (Matrix([2, -1]), Matrix([2, 2, -1]) / 3):
         m = len(v)
@@ -121,17 +121,20 @@ def matrices():
                 num, den = cancel(y).as_numer_denom()
                 assert order(num) >= order(den)
 
-    for b, h, pad in [(1, 1, 0), (2, 3, 0), (4, 2, 2)]:
+    for b, h, pad in [(1, 1, 0), (2, 3, 0), (3, 1, 1)]:
         s, f = t**b, t**h
         X = [s, s * (1 + f), s * f * f]
-        Y = [2 * s * f, s * f * (1 + f) / 2, s]
-        U = (powers(X, 3).inv() * powers(Y, 3)).applyfunc(cancel)
-        assert ones(1, 3) * U == ones(1, 3) or (ones(1, 3) * U - ones(1, 3)).applyfunc(
-            cancel
-        ) == zeros(1, 3)
+        extra = [i * t for i in range(1 + pad)]
+        Y = [s * f, s * f / 2, s * (2 - f / 2 + f * f)]
+        corrected = powers(Y, 3)
+        extra_values = Matrix([[prod(y - z for z in extra) for y in Y]])
+        correction = cancel((sum(x**2 for x in X) - sum(y**2 for y in Y)) / sum(extra_values))
+        corrected[2, :] += correction * extra_values
+        U = (powers(X, 3).inv() * corrected).applyfunc(cancel)
+        assert (ones(1, 3) * U - ones(1, 3)).applyfunc(cancel) == zeros(1, 3)
+        assert (U * ones(3, 1) - ones(3, 1)).applyfunc(cancel) == zeros(3, 1)
         integral(U)
         integral(U.inv())
-        extra = [i * t for i in range(1 + pad)]
         n = len(extra) + 3
         # Interpolate after moving the three evaluations. Working in Q(t)
         # checks the actual two-sided change over the discrete valuation ring.
