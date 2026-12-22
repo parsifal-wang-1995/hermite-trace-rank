@@ -147,7 +147,7 @@ The descriptions of marginal spectra by highest weights and of the average entro
 
 #table(columns: (23%, 77%), stroke: (x: none, y: 0.45pt + rgb("#cdd9d9")),
   inset: (x: 4pt, y: 4pt), align: (left, left),
-  [Sections 2–6], [#result("A"), polynomials (#result("3.3")) and rigidity (#result("6.12")).],
+  [Sections 2–6], [#result("A"), polynomials (#result("3.3")) and rigidity (#result("6.13")).],
   [Sections 7–9], [#result("B") through #result("E"), ideal products (#result("9.6")).],
   [Sections 10–12], [Plane values (#result("F"), #result("11.8")) and heights (#result("G")).],
   [Sections 13–14], [#result("H"), #result("I") and prescribed tensors (#result("14.1")).])
@@ -561,7 +561,7 @@ This gives the reverse bound. Zero summands are immaterial by restriction in bot
 
 == Filtrations at a vertex
 
-Diagonalize each edge pairing by integral bases and order its Smith entries increasingly. At either end let $p$ be its vector in #result("3.3"). Denote by $F_h$ the span of the first $h$ dual coordinates whenever $Delta p_h=p_h-p_(h+1)>0$, putting the next probability after the last equal to zero. These are flags in the duals of the incidence spaces over the algebraic closure of the residue field.
+Diagonalize each edge pairing by integral bases and order its Smith entries increasingly. Use the #link(<gibbs>)[Gibbs vector] $p$ of this pairing at both ends. Denote by $F_h$ the span of the first $h$ dual coordinates whenever $Delta p_h=p_h-p_(h+1)>0$, putting the next probability after the last equal to zero. These are flags in the duals of the incidence spaces over the algebraic closure of the residue field.
 
 Consider a vertex reduction $z in H ⊗ limits(⨂)_i V_i$. The factor $H$ is passive and each $V_i$ has the data just defined. Choose arbitrary bases of the $V_i$ and assign real weights $q_(i j)$ to their vectors. Let $nu_q (z)$ be the smallest sum of active weights over the nonzero coefficients of $z$. On one leg put
 $ m_h (q)=max_J sum_(j in J) q_j, quad M_p (q)=sum_h Delta p_h m_h (q), $
@@ -1161,6 +1161,89 @@ where the displayed variables are the edge orders. By #result("2.6") applied to 
 ]
 
 In mixed characteristic $(0,p)$ the same lifts generate a Gauss extension of $QQ$ with variable orders zero and the prescribed $v(p)$. Indeed, divide a polynomial over $QQ$ by a coefficient of least order before reduction. This reduces the uniqueness question to that valued subfield. For stars #result("6.8") also gives a quantitative comparison across fields.
+
+== A single family of tests for a star
+
+Use $k>=3$ leaves. Over an algebraically closed field call an array on the leaves *semistable* if the uniform probabilities satisfy the test in #result("4.3") with one block on each leg. This is the usual semistability under the product of the special linear groups by the weight criterion. We also use this definition with a passive space at the center.
+
+#theorem("6.13", [Equal dimensions and equal lengths])[
+For an ordinary functional on a star over an algebraically closed field, equality with $Pi$ everywhere is equivalent to the following test on one fixed substar of equal positive arm lengths $b$, centered at the junction,
+$ f(T)=k b log n quad "for every semistable " T in (K^n)^(⊗ k), quad n>=1. $
+It suffices even to test powers of two for $n$.
+
+Consequently uniqueness on all $k$-leaf stars over all valued fields of a given residue characteristic is equivalent to $Phi(T)=n$ in this test for every spectral point over algebraically closed fields of that characteristic satisfying
+$ Phi(X)<= (product_i n_i (X))^(1\/k). $
+In characteristic zero it suffices to take $K=CC$.
+]
+
+The reduction uses repetition as in Barez #citekey("Ba"), Lemma 4.1. We need nested prefixes and a way to eliminate the passive space. We give the two constructions first.
+
+*Symmetries.* If a tensor fails the uniform test, choose weights with minimum support sum at least zero and sum of normalized traces at most $-1$, minimizing the sum of normalized squared norms. Here a normalized trace is the average of the weights on one leg, and the squared norm uses their squares. Such a witness exists by shifting and scaling a violating test, then using finitely many support patterns. It is unique as a tuple of filtrations. Indeed split two such filtrations simultaneously. The midpoint is feasible since the minimum support sum depends only on the filtrations, and strict convexity forces agreement. Thus any symmetry, including one acting invertibly on the passive space, preserves these filtrations.
+
+*Prefixes.* Let $U$ have positive rational probabilities $p_i$ and pass the flag test in #result("4.3"). For a common denominator $D$ use
+$ m_(i h)=D Delta p_(i h), quad M_(i h)=K^(m_(i h)), quad
+ A_i=limits(⊕)_h K^h ⊗ M_(i h). $
+Omit zero multiplicities. The full prefix occurs. Each $A_i$ has dimension $D$. Write $P_(i h)$ for projection onto the first $h$ coordinates in flag order. For each tuple of heights place
+$ (limits(⨂)_i P_(i h_i)) U ⊠ limits(⊠)_i I_(M_(i h_i)) $
+in the corresponding blocks, with the dual multiplicity factors at the center. Give the center a separate summand for every tuple. The resulting sum $X$ is semistable.
+
+Indeed a minimizing witness would be invariant under the independent $GL(M_(i h))$, acting dually at the center. Thus it consists of filtrations $r_(i h)$ on $K^h$, repeated on the multiplicity spaces. This follows by applying scalars on the summands and the span of the matrix group on each. On the original $i$th space pull these filtrations back simultaneously by the $P_(i h)$, taking intersections at each level. Denote the resulting filtration by $q_i$. The map into the direct sum of the targets preserves filtration orders, also in tensor products by passing to associated graded spaces where the maps are injective. Hence the minimum support sum on $X$ is $nu_q (U)$. The quotient filtration induced by $q_i$ under $P_(i h)$ has total weight $m_h (q_i)$ in the notation of Section 4, by the greedy basis rule. At each level it is contained in the target filtration. Consequently
+$ nu_q (U)<=sum_i M_(p_i)(q_i)<=sum_(i,h) frac(m_(i h),D) "tr"(r_(i h)), $
+contradicting the witness.
+
+*Removing a passive space.* Let $X$ be semistable with passive dimension $l$. Choose a prime $q$ larger than $k,l$ and different from the characteristic. On $K^q$ use the cyclic shift on indices modulo $q$ and the diagonal map $e_j mapsto zeta^j e_j$ for a primitive $q$th root $zeta$. On the $k$ new factors act by the simultaneous shift and by simultaneous diagonal powers with exponents $1,dots,1,1-k$. There are $q^(k-2)$ independent fixed tensors. Use the orbit sums for translation on tuples with weighted index sum zero modulo $q$. Map the passive space injectively into their span, and group one new factor with each leaf to get $Y$. For every ordinary functional,
+$ f(Y)<= f(X)+W log q, $
+by supplying wires to the center.
+
+The tensor $Y$ is semistable. A minimizing witness would be invariant under both simultaneous operations. On each leg the shift and the indicated diagonal power generate the full matrix algebra, since the eigenvalues are distinct. The filtrations therefore come from the old active spaces, repeated $q$ times. Their minimum support sum is unchanged by the passive injection, contradicting semistability of $X$.
+
+#proof(of: [#result("6.13")])[
+By #result("4.3") the largest functional passes the test. If a semistable tensor of equal dimensions $n$ has smaller value, take its direct sum with a diagonal of size $2^a-n>=0$. This is again semistable, since the largest functional takes the full value by the sum rule and #result("4.3") applied to identity pairings. The strict gap persists. Thus testing powers of two suffices.
+
+Suppose the test holds. For semistable tensors of equal dimensions it holds also on the full star of lengths $w_i$. Indeed shortening arms from $b$ costs at most the total shortening times $log n$ by wires. This forces equality at lengths $t w_i$ for sufficiently small positive $t$. Convexity under radial scaling as in #result("6.7") then forces equality at $t=1$. By the passive construction we get $f(X)=W log D$ also for semistable tensors with active dimensions $D$ and any passive index.
+
+Take an arbitrary nonzero leaf array $T$. Extend to an algebraically closed valued field with all real values and unchanged residue field $K$ as in #result("6.12"), extending $f$ by #result("2.4") and denoting the extension by $g$. For an integral array $X$ with semistable reduction of equal active dimensions $D$, we have
+$ g(X)>= W log D. $
+Indeed the ordinary functional of #result("6.7") agrees on this reduction with the limit of $f$ on its constant lift under radial scaling. The preceding equality holds throughout the scaling interval by the wire bound.
+
+As in #result("6.8") write the optimum for $T$ as a primitive central tensor $U$ with diagonal matrices of Smith orders $alpha_(i j)$, removing the leaf isometries. Put
+$ c_i=w_i log sum_j exp(-s alpha_(i j)\/w_i), quad
+ p_(i j)=exp((-s alpha_(i j)-c_i)\/w_i). $
+The reduction of $U$ passes the test with these probabilities. Choose positive rational feasible lists $r_i$ with the same ties and $r_(i j)<=exp(epsilon)p_(i j)$ as in #result("5.1"). Use common denominator $D$.
+
+At power $N$ sort each leg by decreasing product probabilities $r_i^(⊗ N)$. These lists pass the flag test on the reduced power by #result("5.1"). Apply the prefix construction with denominator $D^N$ directly to $U^(⊠ N)$ over the valuation ring. The reduction is semistable, so the sum has value at least $N W log D$. There are only polynomially many tuples of heights because equal letter counts give equal products.
+
+Fix one tuple, and let $a_i$ be the largest total Smith order among the words retained on leg $i$. Projection and diagonal inversion after clearing denominators bound the value of the projected central power by $N f(T)+s sum_i a_i$. In fact the diagonal map canceling the retained entries up to a common scalar of order $a_i$ is integral. Each multiplicity is at most $D^N$ times the smallest retained product of the $r_i$. Applying the comparison to the word attaining $a_i$ gives
+$ w_i log m_(i h_i)<=N w_i log D+N w_i epsilon-s a_i-N c_i. $
+Adding the wires, then summing over the polynomially many tuples at logarithmic cost, yields
+$ N W log D<=N(f(T)+W log D+W epsilon-Pi(T))+O(log(N+1)). $
+Let $N$ tend to infinity and $epsilon$ to zero. This proves equality on all leaf arrays and hence everywhere by #result("6.6").
+
+Finally use #result("6.6") on the equal-arm star, #result("2.4") for algebraic closure and #result("6.8") for passage to valued fields. The converse uses ordinary fields themselves.
+]
+
+For three leaves we can bound any possible discrepancy directly by the optimizing probabilities. The following estimate applies also at nontrivial valuations.
+
+#prop("6.14", [A bound for a tripod])[
+Let $T$ be nonzero on the three leaves of a tripod of arm lengths $w_i>0$. Write $h_i=H(p_i)$ for the entropies in #result("3.3"). For every local functional,
+$ 0<=Pi(T)-f(T)<=min_({i,j,k}={1,2,3}) w_i (h_i-abs(h_j-h_k)). $
+In particular, if one entropy is the sum of the other two, every functional takes the largest value. In general the loss is at most one third of $sum_i w_i h_i$.
+]
+#proof[
+As in #result("6.8") extend and use Smith coordinates $T=D U$. Normalize by a scalar to have $Pi(T)=0$, rescaling the three edge matrices by scalars of product one so that $abs(D_(i j))=p_(i j)^(w_i\/s)$ for their diagonal entries. The center $U$ is integral.
+
+In the $N$th power partition the words on each leg by letter counts. In one tuple of classes with frequency lists $r_i$, let $V$ be the corresponding projection of $U^(⊠ N)$ and $d_i$ the class sizes. The log value of this piece of the original power is that of $V$ plus
+$ a=N sum_i w_i r_i dot log p_i. $
+There are polynomially many tuples. Thus one has
+$ -O(log(N+1))<=Pi(V)+a<=sum_i w_i log d_i+a<=-N sum_i w_i D(r_i||p_i)<=0, $
+by the ordinary sum bound, the rank bound and the multinomial estimate. Here $D(r||p)=sum_j r_j log(r_j\/p_j)$ denotes relative entropy. Hence $r_i arrow.r p_i$ and $log d_i=N h_i+o(N)$.
+
+For this $V$, the optimizer in #result("3.3") has cost $o(N)$ and entropies $log d_i-o(N)$, since its cost and each individual entropy deficit are nonnegative. Use the same trial with arm $i$ collapsed. The resulting line value, forced for $f$ by #result("A"), is at least
+$ w_j log d_j+w_k log d_k-o(N). $
+With leg $i$ moved all the way to $j$ the value is at most $(w_j+w_k)log d_k$ by integrality. Convexity along the path from $j$ through the center to $i$ by #result("6.2") gives
+$ f(V)>=w_j log d_j+w_k log d_k+w_i (log d_j-log d_k)-o(N). $
+Interchange $j,k$ and use $N f(T)>=f(V)+a$ by projection. Divide by $N$ to get the claim. For the last bound use $min_i w_i h_i<=sum_i w_i h_i\/3$.
+]
 
 = Moving one input along an edge <inverse>
 
