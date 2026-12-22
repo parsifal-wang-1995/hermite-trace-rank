@@ -1,8 +1,8 @@
-#let title = [Arithmetic tensor geometry on trees]
-#let subtitle = [Lattices, finite algebras and matrix invariants]
+#let title = [Arithmetic tensor geometry of finite algebras]
+#let subtitle = [Lattice formulas on trees and in the plane]
 #set document(
-  title: "Arithmetic tensor geometry on trees",
-  description: "Lattices, finite algebras and matrix invariants.",
+  title: "Arithmetic tensor geometry of finite algebras",
+  description: "Lattice formulas on trees and in the plane.",
   keywords: ("arithmetic tensor geometry", "nonlinear algebra", "finite algebras",
              "matrix semi-invariants", "nonarchimedean valuations"))
 #let ink = rgb("#182331")
@@ -63,7 +63,7 @@
 
 #align(center)[
   #v(5pt)
-  #text(size: 24pt, weight: "bold", title)
+  #text(size: 21.8pt, weight: "bold", title)
   #v(3pt)
   #text(size: 15pt, fill: accent, subtitle)
   #v(6pt)
@@ -71,30 +71,31 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. A second measurement over all module lattices recovers integral conjugacy. The labelled derivatives recover projected colengths. For an order acting on itself, three positive arms detect the discriminant. We show that the plane can miss this invariant entirely. A large-scale decay rate measures the distance to a segment.
+  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. A second measurement over all module lattices recovers integral conjugacy. Regular multiplication detects the discriminant on a tripod and can lose it in the plane. When a group law extends over the order we reconstruct planar evaluation tensors from line values. Their first loss weights the discriminant by the exterior angle.
 ]
 
 = Introduction <intro>
 
 Let $B$ be a commutative order of rank $n$ over a discrete valuation ring. One can study a finite system of polynomial equations through the multiplication map of its coordinate algebra. Two closely related tensors arise when the generic points are distinct and split. Multiplication acts on $B$ itself, and it also acts on the normalization, where each point contributes a separate character. What operation on the first tensor gives the information in the second?
 
-The position of a tensor index matters in arithmetic tensor geometry. Positions determine the cost of a shared summand label. The cost for two sites is their distance, and for three sites in the plane it is half the perimeter, in units of the logarithm of the number of labels #citekey("ATG"). A tripod realizes all seven nonempty subset widths of any fixed triple. This suggests studying a change of position that leaves the two module sites fixed.
+In arithmetic tensor geometry the positions of the indices determine the cost of a shared summand label. The cost for two sites is their distance, and for three sites in the plane it is half the perimeter, in units of the logarithm of the number of labels #citekey("ATG"). A tripod realizes all subset widths of any planar triple.
 
 Give the two module sites distance $w=a+c$, with $a,c>0$. Let the algebra input initially act at the point between them at distances $a,c$. Move this input a distance $b$ along a third arm. Write $Pi_(a,b,c;s)$ for the largest tree value at valuation scale $s>0$. For $T:B times B arrow.r B$ we prove
 $ Pi_(a,0,c;s)(T)=w log n, $
 whereas for fixed $b>0$ and étale generic fiber,
 $ Pi_(a,b,c;s)(T)=(w+b) log n-frac(s,2n) v(disc B)+O(s^2) quad (s arrow.r 0^+). $
-The linear term is forced by the local rules, even if one chooses a different functional on the tree. For a planar triangle #result("10.2") gives orders with arbitrarily large discriminant valuation whose regular multiplication has full value at every scale.
+The linear term is forced on the tree. In the plane #result("10.2") gives orders with full value at every scale and arbitrarily large discriminant valuation. For an order with a group law extending over the base, #result("F") gives the first loss for evaluation at its separate points. Multiply the tripod coefficient by $1-beta\/pi$, where $beta$ is the angle at the parameter.
 
 == Main results <roadmap>
 
 #table(columns: (20%, 80%), stroke: (x: none, y: 0.45pt + rgb("#cdd9d9")),
-  inset: (x: 4pt, y: 6pt), align: (left, left),
+  inset: (x: 4pt, y: 4.6pt), align: (left, left),
   [#result("A")], [The largest value on a tree and uniqueness on paths.],
   [#result("B")], [An inverse for the operation of moving one input.],
   [#result("C")], [The mixed derivative and a determinant with matrix variables.],
   [#result("D")], [The discriminant as the first loss on a tripod.],
-  [#result("E")], [The character formula and recovery of projected colengths.])
+  [#result("E")], [The character formula and recovery of projected colengths.],
+  [#result("F")], [Planar reconstruction and the angular discriminant formula.])
 
 #pagebreak(weak: true)
 == The mixed derivative
@@ -118,7 +119,7 @@ The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey
 
 
 == Organization
-The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 prove the sum and product rules. Section 6 proves maximality, path rigidity and the decay formula. Sections 7–9 concern lattices, matrix families and orders. Section 10 tests the results in the plane.
+The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 prove the sum and product rules. Section 6 proves maximality, path rigidity and the decay formula. Sections 7–9 concern lattices, matrix families and orders. Section 10 treats the plane.
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -888,12 +889,124 @@ For instance take a prime $p$, $O=ZZ_((p))$, $v(p)=1$ and
 $ B=O[X] \/ (product_(j=0)^(p-1)(X-j p^h)), quad h in ZZ_(>0). $
 The reduction is $k[X]\/(X^p)$, the group algebra of a cyclic group of order $p$ via $X mapsto g-1$ for a generator $g$. The Vandermonde determinant gives $v(disc B)=p(p-1)h$. The loss on the tripod is $s(p-1)h\/2+O(s^2)$, while in the plane it vanishes. Such plane functionals over $QQ$ exist by restriction from the simultaneous comparison theorem of #citekey("ATG"), Section A3, adjusting the scale for the normalization of $v$.
 
+== A plane formula from line values
+
+We now use the action on the separate points. Suppose these points form a finite group $G$ of size $q$. At each site $x_j$ take an order $B_j subset.eq O^G$ satisfying
+$ b in B_j quad => quad ((g,h) mapsto b(g h)) in B_j ⊗_O B_j. $ <group-order>
+This says that the group law extends to the integral model. Write $gamma_j (g)$ for the column of values at $g$ of a basis of $B_j$. A copy of $e_g$ will be called a tap, as in #citekey("ATG"). This corresponds to $B_j=O^G$.
+
+Keep a tap at the origin and let $X=(x_1,dots,x_m)$. Consider the tensor and its loss
+$ T_X=sum_(g in G) e_g ⊗ gamma_1 (g) ⊗ dots ⊗ gamma_m (g),
+ quad D_s (X)=W({0,x_1,dots,x_m}) log q-f_s (T_X). $
+Taking one more tap gives the two module indices of the normalized action. At coincident sites multiply the orders, meaning the span of products of their elements. This changes no value, since the products of basis elements generate this lattice and the two lists are related by integral maps in both directions. This product order still satisfies the condition by multiplying the expansions for its factors. At zero the resulting order is $O^G$.
+
+For any nonnegative vector $y$ use $D_s (r y)$ for the loss with positions $r y_j$ on one ray, computed by #result("A"). Let $u=(cos theta,sin theta)$, $y(u)=((u dot x_j)_+)_j$, and $c_alpha=integral_(-pi\/2)^(pi\/2) (cos theta)^alpha dif theta$. Define
+$ M_alpha (X)=integral_0^infinity D_s (r X) r^(-1-alpha) dif r, quad 0<alpha<1. $
+
+#theorem("F", [Reconstruction in the plane])[
+Every simultaneous plane functional gives the same value on these tensors. It is determined by the line values via
+$ M_alpha (X)=frac(1,c_alpha) integral_0^(2 pi) M_alpha (y(u)) dif theta. $ <angular>
+For each vertex $x$ of the convex hull let $theta_x$ be the angular measure of the directions for which $x$ is the unique maximizing point. Let $d_x$ be the determinant order of the order at $x$ in evaluation coordinates, with $d_0=0$. Then
+$ lim_(s arrow.r 0^+) frac(D_s (X),s)=frac(1,pi q) sum_x theta_x d_x. $ <angular-disc>
+]
+
+In particular a normalized action on a noncollinear triangle with the parameter at angle $beta$ has first loss
+$ frac(pi-beta,pi) frac(s,2 q) v(disc B)+o(s) $
+under the group law hypothesis. For the pairs congruent modulo $z^h$ on the group of size two, that hypothesis is $h<=v(2)$. Indeed with $b(g)=z^h g$, $g=0,1$, the addition law in this coordinate is $b+b'-2 z^(-h) b b'$.
+
+The proof adapts the mixing, angular additivity and Mellin arguments of #citekey("ATG"), Sections B2, D2 and F6. Here the data to be inverted are arbitrary line losses for a list of orders. We include the finite argument to specify where the group law and the tap enter.
+
+== Separating directions
+
+Let $F$ be any finite list of the above evaluations including a tap, with associated value $l(F)$. A tap may be anywhere in this notation. Write $K$ for the set of tap sites, $P$ for the set of all sites and $D(F)=W(P)log q-l(F)$. One can discard any evaluation by the unit and duplicate it by multiplication in its order. With an additional copy movable, convexity shows it is free throughout the convex hull of sites already carrying that evaluation. Also
+$ 0<=D(F)<=min((W(P)-W(K))log q,s sum_j a_j), $
+where $a_j>=0$ clears the inverse of the $j$th evaluation matrix, meaning that multiplication by $z^(a_j)$ makes it integral. The tensor with all taps gives the lower bound on the loss. Discarding all other evaluations or recovering all taps with these denominators gives the upper bounds.
+
+Write $F ∨ H$ for combining two lists on the same $g$. Increments of $l$ decrease when the base list is enlarged. To see this, let $F'$ enlarge $F$ and let $H$ be one evaluation at $b$. Use independent arguments $g,h$ in $F',F$ and add $H(g h)$. The increase is $l(F ∨ H)-l(F)$. Indeed one can change $F(g) F(h)$ into $F(g) F(g h)$ locally, using duplication and the group law. The shear is reversible by iteration, since $(g,h) mapsto (g,g h)$ permutes a finite set. Reindexing the second variable separates the product.
+
+This increase is at least $l(F' ∨ H)-l(F')$. To prove it, augment the second list with a tap a distance $epsilon$ from one of its taps. Translate the enlarged second list along the line through that tap and $b$, choosing the extra tap on that line. The increase is convex in the translation parameter by joint convexity and translation invariance. On an interval of length $epsilon$ the two taps straddle $b$, so tapping $h$ there is free. This converts $H(g h)$ reversibly to $H(g)$ by the group law. The increase thus equals the proposed lower bound on that interval and is at least as large everywhere. Return to zero translation and let $epsilon$ decrease to zero. The general assertion follows by telescoping.
+
+Consequently $d(F,H)=l(F ∨ H)-l(F)$ satisfies the triangle inequality. Write $F+v$ for translation. Then
+$ d(F,F+v)=norm(v)log q. $ <translates>
+Indeed the left side is convex, vanishes at zero and is subadditive by translation invariance. Hence it scales exactly on positive integer multiples. Replacing $F$ by a tap changes it by a bounded amount independent of $v$, by the triangle inequality in both directions. Divide by the multiple and use the wire value.
+
+Appending taps decreases $D$ by at most the increase in tap width times $log q$. For the lower bound on the decrease, compare the increment of $l$ with the increment after supplying taps everywhere on $P$. For the upper bound compare with the increment from the taps on $K$ alone.
+
+For a closed arc $I$ of length at most $pi$ let
+$ h_P (u)=max_(p in P) u dot p, quad W_I (P)=frac(1,2)integral_I h_P (u) dif theta. $
+On the full circle this is $W(P)$ #citekey("ATG"). On an arc it can be negative. For arcs of positive length choose nonzero vectors $v_j$ cutting out $I$ by $u dot v_j<=0$. Use defining half circles, with strict inequalities in the interior. Add taps on $K+sum_j [0,R v_j]$, using the vertices of the segment sum. The loss decreases to a limit $D_I (F)$, independent of the choice of vectors. In fact, whenever a finite set $V$ of taps is added, the change in loss is bounded by the added tap width times $log q$. Compare two enlargements by their union, sending one radius to infinity first. For each fixed enlargement the extra width it requires over the growing one tends to zero. In the width integral its support lies below the growing support eventually outside $I$, and both tap supports equal $h_K$ inside. Dominated convergence applies since the fixed enlargement costs a bounded support increment over $K$.
+
+We have $0<=D_I (F)<=(W_I (P)-W_I (K))log q$ by the same limit. Null arcs contribute zero. Define $l_I (F)=W_I (P)log q-D_I (F)$. Equivalently, with $J_R$ the taps at $R v_j$ only,
+$ l_I (F)=lim_(R arrow.r infinity)(l(F ∨ J_R)- W({0}union {R v_j}_j)log q). $ <sector-limit>
+Indeed these remote taps give the same limiting loss. Compare them with the previous enlargements by the union bound just proved. For the fixed remote taps over a growing enlargement the surviving excess width on $I$ tends to zero as their own radius tends to infinity, since their supports tend to minus infinity in the interior of $I$. For a fixed enlargement over growing remote taps the excess tends to zero directly. The width difference in the last display converges to $W_I (P)$.
+
+#lemma("10.3", [Angular additivity])[
+Losses $D_I$ and values $l_I$ add under cutting the circle or any arc into subarcs. With $d_I$ defined as for $d$,
+$ d_I (F,F+v)=frac(log q,2) integral_I (u dot v)_+ dif theta. $
+]
+#proof[
+First cut the full circle by $u dot v=0$. Put $K'=K+t v$ and put taps on $K union K'$. Add the remaining evaluations of $F$ and of $F+t v$ in two groups. Their joint increment is $l(F)-W(K)log q$ by the translation identity for $F$ and for its taps. The sum of their individual increments exceeds this by a nonnegative amount, increasing under enlarging either group by the decreasing increment property. Supply full taps to both groups. The excess then equals
+$ frac(log q,2) integral_0^(2 pi) (h_P (u)-h_K (u)-t abs(u dot v))_+ dif theta, $
+by the width formula, and tends to zero. Subtract the formula for the two groups from the one for full taps. The difference between the sum of the two individual losses and $D(F)$ lies between zero and the displayed excess. The two individual losses limit to those on the two half circles, after translating the second configuration back. Apply this identity also with the earlier enlargements of $K$. Taking their limits restricts both halves to $I$, since the added segment directions are combined and the decreasing limits commute. This gives subdivision.
+
+The remote tap formula passes decreasing increments, joint convexity and free copying on segments to $l_I$. Translation by $v$ adds $(log q)\/2 integral_I u dot v dif theta$ to $l_I$, since $D_I$ is invariant under common translation. Hence the earlier proof by integer multiples applies to $d_I$. For a single tap the asserted value follows from $W_I$.
+]
+
+== From rays to a configuration
+
+#proof(of: [#result("F")])[
+First fix $y_j>=0$ and place the evaluations at $y_j v$, keeping the tap at zero. Write $D_I (y v)$ for the loss on $I$. If $u dot v<=u dot v'$ throughout $I$, then
+$ D_I (y v)<=D_I (y v'). $
+Indeed split at the zeros of the two projections. Where the first is nonpositive the first loss vanishes. Where both are positive put $b=max y_j$. All new sites lie between their old locations and their translates by $b(v'-v)$. The old list and its translate thus supply the new list, by free copying on segments. By #result("10.3") the cost is at most $(b log q)\/2 integral_I u dot (v'-v) dif theta$, exactly the increase in the full tap value.
+
+Fix $0<alpha<1$ and put
+$ m_I (v)=integral_0^infinity D_I (r y v) r^(-1-alpha) dif r. $
+By additivity each loss is bounded by the full loss. The latter is $O(r)$ at zero and bounded at infinity, so the integrals converge. They are additive over arcs, monotone in the above sense and homogeneous of degree $alpha$. Their total is $M_alpha (y) norm(v)^alpha$ by line uniqueness. We claim
+$ m_I (v)=frac(M_alpha (y),c_alpha)integral_I (u dot v)_+^alpha dif theta. $ <arc-moment>
+
+For a partition of mesh $epsilon<1$ let $u_J$ be the central direction of each piece $J$ and put $w_J=m_J (u_J)$. For unit $v$, compare on $J$ with the minimum and maximum of $(u dot v)\/(u dot u_J)$ times $u_J$. Negative multiples have zero loss on $J$. These two ratios are within $O(epsilon)$ of $u_J dot v$. Monotonicity gives
+$ m_J (v)=w_J ((u_J dot v)_+^alpha+O(epsilon^alpha)). $
+Integrating the sum in the direction of $v$ gives bounded total weight, tending to $2 pi M_alpha (y)\/c_alpha$. Every nonconstant Fourier coefficient of the measure with atoms $w_J$ at $u_J$ tends to zero. Indeed convolution with $(cos theta)_+^alpha$ tends uniformly to the constant $M_alpha (y)$, and all Fourier multipliers of this kernel are nonzero. For
+$ a_j=integral_(-pi\/2)^(pi\/2) (cos theta)^alpha cos(j theta) dif theta $
+one has $a_0,a_1>0$ and $(alpha+j+2)a_(j+2)=(alpha-j)a_j$ by integrating the derivative of $(cos theta)^(alpha+1) sin((j+1)theta)$. Since $0<alpha<1$ none vanish. Density of trigonometric polynomials gives weak convergence to $(M_alpha (y)\/c_alpha)dif theta$. Using partitions respecting $I$ and summing the estimates over its subarcs proves the claim, since the endpoints have zero limiting mass.
+
+For arbitrary $X$ take a partition also cutting at changes of projection sign. In each $J$ replace $x_j$ by $(u_J dot x_j)_+ u_J$. A site projecting nonpositively throughout $J$ is free from the tap at zero by #result("10.3"). Moving one other site by $w$ changes $l_J$ by at most $(log q)\/2 integral_J abs(u dot w)dif theta$, by supplying a translated copy of the list in either direction. The same bound holds for the full tap value. Hence for $r X$ the sum of absolute errors in losses is $O(r epsilon)$, since the discarded transverse components have projections of order $epsilon$ on their respective arcs.
+
+Integrate first up to any fixed radius $R$. The tails for the substituted lists are uniformly $O(R^(-alpha\/2))$ in total by the arc formula with exponent $alpha\/2$. Indeed $r^(-alpha)<=R^(-alpha\/2) r^(-alpha\/2)$ in the tail and $M_(alpha\/2)(y)$ is bounded for bounded $y$. The original tail is $O(R^(-alpha))$. Thus the errors tend to zero in the Mellin integral. The arc formula with $v=u_J$ now gives the asserted integral identity, by continuity of $M_alpha (y)$ from dominated convergence. Uniqueness follows since the Mellin integrals extend holomorphically to $0<"Re" alpha<1$ and on a vertical line are Fourier transforms after $r=exp(t)$. Losses are continuous, so equality holds at every radius.
+
+Finally $D_s (r X)$ is nonnegative and concave in $r>=0$, hence nondecreasing and bounded. Its limit at infinity is $lim_(alpha arrow.r 0^+) alpha M_alpha (X)$ by splitting the integral at one. On a ray with positive last site, combine coincident sites. Keep just the origin and last evaluation for a lower bound on value. For an upper bound replace all earlier evaluations by taps and use the last evaluation matrix on the final gap. Both bounds have limiting loss $s d_x\/q$ by the matrix expansion in #result("C"), where $x$ is the last site. A ray of zero length has zero loss. Thus the integral identity and $c_alpha arrow.r pi$ give the angular sum times $s$, by dominated convergence using the same two loss bounds. Except in finitely many directions the last site is a unique vertex. Rescaling $f_s (T;s X)\/s$ gives a scale-one functional, whose value here is unique. Consequently $D_s (X)=s D_1 (X\/s)$ and the first loss follows.
+]
+
+== The inverse on a single triangle
+
+#cor("10.4", [The complete list of Smith orders])[
+Fix a noncollinear triangle with parameter site $B$ and module sites $A,C$. Let $Gamma subset.eq O^G$ be an order satisfying the group law condition of #result("F"). For its action on $O^G$, the values at these sites over all $s>0$ and the Smith orders $lambda_j$ of the inclusion $Gamma subset.eq O^G$ determine one another, with $q$ known.
+]
+#proof[
+Use scale one and put
+$ p(u)&=(u dot B-max(u dot A,u dot C))_+, \
+ L(t)&=t log q-t log sum_j exp(-lambda_j\/t), quad L(0)=0. $
+Translate $A$ to zero. On the projected ray the loss is $L(r p(u))$. Indeed a parameter short of the last tap is free. Otherwise the final gap is $r p(u)$. Right translations of the group preserve $Gamma$ by evaluating one argument of the group law. Thus in #result("9.3") the objective with equal multiplicities is invariant under a transitive permutation group. Averaging the shifts gives a constant minimizer by convexity. If the two taps coincide use the matrix rule.
+
+The Mellin integral of the plane loss is therefore the Mellin integral of $L$ times
+$ frac(1,c_alpha) integral_0^(2 pi) p(u)^alpha dif theta, $
+which is strictly positive because $B$ is outside the segment. By #result("F") dilation at scale one is equivalent to varying the scale at fixed positions. Mellin uniqueness gives equivalence with $L$, and the exponential sum determines the list by successively recovering the smallest rate and its multiplicity as $1\/t arrow.r infinity$.
+]
+
+For a direct evaluation set
+$ J(t)=frac(1,pi)integral_0^(pi\/2) sin phi (L(a)+a L'(a)) dif phi, quad a=t sin phi, $
+with $J(0)=0$. The loss at scale $s$ is
+$ s integral_0^(2 pi) J(p(u)\/s) dif theta. $
+Indeed $L$ is nondecreasing, bounded and concave with $L(0)=0$, so $0<=a L'(a)<=L(a)$. Integration by parts shows that the Mellin integral of $J$ equals that of $L$ times $(1+alpha) c_(alpha+1)\/(2 pi)=1\/c_alpha$, using the beta integral. This gives precisely the multiplier in the proof.
+
+For example let $Gamma=O[H]$ for a finite abelian group $H$ of order $q$ in characteristic zero, over a field containing its character values. Here $G$ is the character group. Evaluation identifies the order with the span of the characters of $G$, which satisfy the group law condition. The trace matrix is $q$ times the permutation for inversion, so $v(disc Gamma)=q v(q)$. Regular multiplication has zero loss by #result("10.2"). On the normalization the first loss at parameter angle $beta$ is $s (pi-beta) v(q)\/(2 pi)$. When $v(q)>0$ the loss is strictly positive at every scale, by concavity and monotonicity in dilation of the scale-one loss.
+
 #heading(numbering: none)[References]
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
 #set text(size: 10.55pt)
 #set par(justify: false, leading: 0.61em)
 #bib("ALP")[J. Alman, B. Li and K. Pratt. _The edge of the asymptotic spectrum of tensors._ #arxiv("2604.01386"), Theorems 1.5 and 1.6.]
-#bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ Preprint, 14 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238")[Local functionals and comparison, Sections A1–A3].]
+#bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ Preprint, 14 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238")[Local functionals and comparison, Sections A1–A3]. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[Angular additivity, Section D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[Mellin inversion, Section F6].]
 #bib("Ba")[S. Barez. _Tensor semistability and asymptotic slice rank over arbitrary fields._ #link("https://hexagonmath.org/pdf/2612.01299v1")[Hexagon 2612.01299v1], Sections 2–3.]
 #bib("Ch")[G. Chenevier. _The $p$-adic analytic space of pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings._ #arxiv("0809.0415"), Theorem 2.12.]
 #bib("Code")[OpenAI. _Arithmetic tensor geometry._ Preprint, 11 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7056")[The Gaussian cut formula, Appendix A].]

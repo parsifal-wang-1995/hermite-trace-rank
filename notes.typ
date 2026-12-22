@@ -1,5 +1,5 @@
 #set document(title: "Evaluation on finite fibers",
-  description: "Application notes for Arithmetic tensor geometry on trees.",
+  description: "Application notes for Arithmetic tensor geometry of finite algebras.",
   keywords: ("finite algebras", "real algebraic geometry", "likelihood equations"))
 #let ink = rgb("#192b39")
 #let teal = rgb("#006962")
@@ -34,6 +34,8 @@
   labeltext[#number #h(6pt) / #h(6pt) #area]
 }
 #let targets = (
+  "Theorem F": 29,
+  "Corollary 10.4": 33,
   "Theorem B": 18,
   "Theorem E": 27,
   "Lemma 2.2": 4,
@@ -47,7 +49,7 @@
   "Proposition 9.1": 24,
   "Proposition 9.3": 26,
 )
-#show regex("(Theorem [A-E]|(Theorem|Corollary|Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
+#show regex("(Theorem [A-F]|(Theorem|Corollary|Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
   link(paper + "#page=" + str(targets.at(it.text)), it)
 }
 #let nav(dest) = context {
@@ -157,7 +159,7 @@
 #v(5pt)
 #heading(level: 1, text(size: 29pt, weight: "bold")[Evaluation on finite fibers]) <contents>
 #v(2pt)
-#text(size: 14pt, fill: teal)[Applications of #link(paper)[_Arithmetic tensor geometry on trees_]]
+#text(size: 14pt, fill: teal)[Applications of #link(paper)[_Arithmetic tensor geometry of finite algebras_]]
 #v(8pt)
 
 A finite system can have the same number of solutions on two arcs and very different collisions. Keep the integral functions on the solutions as the parameter varies. Their action on the solutions supplies a single tensor for the calculations in these notes.
@@ -172,7 +174,7 @@ The last two legs use the same point label. A projected order $B_S$ is the image
 #table(columns: (9%, 82%,9%), inset: (x:4pt,y:5pt), stroke:none,
   fill: (x,y) => if calc.odd(y) {mist},
   table.header([*Part*],[*Question*],[*Page*]),
-  [I],[#link(<two>)[How does moving an input reveal a collision?]],[#nav(<two>) ],
+  [I],[#link(<two>)[What changes when the same three sites lie on a tripod or in the plane?]],[#nav(<two>) ],
   [II],[#link(<actions>)[Which observations recover the order or only its colengths?]],[#nav(<actions>) ],
   [III],[#link(<stable>)[What changes under normalization?]],[#nav(<stable>) ],
   [IV],[#link(<limits>)[Which multiplicities survive a degeneration?]],[#nav(<limits>) ],
@@ -239,6 +241,56 @@ Over an extension with all real orders take $u=h-r\/s$ and the candidate interme
 For $r>0$ the more probable coordinate on each input is the unit and on the output it is $e$. In the multiplication table the entries $1 dot 1=1$, $1 dot e=e$, $e dot 1=e$ have exactly two of these more probable coordinates. Their leading coefficients persist in every basis adapted to the dual flags. Indeed each allowed lower triangular substitution can replace a more probable coordinate by a less probable one, and there is no term with three more probable coordinates.
 
 If $sum_i p_i=2$, give the entry missing coordinate $i$ mass $1-p_i$. These masses certify the local criterion of Proposition 4.3. If the sum is smaller, $u=0$ and the reduction is split. In that case uniform marginals are feasible in every basis because split multiplication is an integral diagonal in the residue field. The vector $(p_1,p_2,p_3)$ lies on the segment from $(1\/2,1\/2,1\/2)$ to a vector in $[1\/2,1]^3$ of sum two. To see this, normalize the three nonnegative excesses over $1\/2$ to sum to $1\/2$. Mixing the two laws completes the test. The leaves have full residue rank.
+
+#pagebreak()
+#labeltext[I   /   WHAT THE AMBIENT GEOMETRY CHANGES]
+= The same three distances <angle>
+
+Take $X(X-2)=0$ over $ZZ_((2))$ with $v(2)=1$. Use the two modules of the running example. The regular module is the order $B$ itself and the normalization is $N=O^2$. All three pairwise distances are one. In both pictures $W=3\/2$.
+
+#block(height:114pt,above:8pt,below:7pt)[
+  #mark(106pt,2pt,[*Tripod*],width:114pt,color:teal)
+  #mark(339pt,2pt,[*Plane*],width:114pt,color:teal)
+  #edge(221pt,3pt,221pt,109pt,width:0.5pt,color:stroke)
+  #for (x,y) in ((70pt,73pt),(142pt,73pt),(106pt,37pt)) {
+    edge(x,y,106pt,73pt,color:if y==37pt {warm} else {ink})
+    point-mark(x,y,color:if y==37pt {warm} else {ink})
+  }
+  #point-mark(106pt,73pt,radius:2pt)
+  #mark(86pt,50pt,[$1\/2$],color:warm)
+  #mark(106pt,95pt,[Distance to the segment $=1\/2$],width:205pt,size:10pt)
+  #edge(303pt,85pt,375pt,85pt,color:ink)
+  #for x in (303pt,375pt){
+    edge(x,85pt,339pt,22.646pt,color:ink)
+    point-mark(x,85pt)
+  }
+  #edge(339pt,22.646pt,339pt,85pt,color:warm,dashed:true)
+  #point-mark(339pt,22.646pt,color:warm)
+  #edge(339pt,54pt,361pt,45pt,color:warm,width:0.5pt)
+  #mark(380pt,40pt,[$sqrt(3)\/2$],color:warm,width:43pt)
+  #mark(339pt,95pt,[Distance to the segment $=sqrt(3)\/2$],width:218pt,size:10pt)
+]
+
+The colored site carries the parameter. Define the loss as $W log 2$ less the log value. The four limits of the loss divided by $s$ as $s arrow.r 0^+$ are exact.
+
+#table(columns:(41%,29%,30%), stroke:(x:none,y:0.5pt+stroke), inset:6pt,
+  align:(left,center,center),fill:(x,y)=>if y==0{mist},
+  [*Action*],[*Tripod*],[*Plane*],
+  [Regular],[$1\/2$],[$0$],
+  [On the normalization],[$1\/2$],[$1\/3$])
+
+== Why the two entries on the right differ
+The regular action reduces to multiplication in the group algebra of the group of order two. Corollary 10.2 gives zero loss for every scale in the plane.
+
+On the normalization, the order is generated by the constant and the sign character. Its evaluation matrix has Smith orders $0,1$. Theorem F weights their mean by the fraction of a half circle occupied by the exterior angle. This gives $(1\/2)(2 pi\/3)\/pi=1\/3$.
+
+== A check at finite scale
+At $s=1$ the tripod losses for the largest functional are approximately $0.08495$ and $0.28311$ in table order. The planar loss on the normalization is approximately $0.22513$. To reproduce the last number use Corollary 10.4 with
+$ L(t)=t log 2-t log(1+exp(-1\/t)), quad
+ D_1=2 integral_0^(pi\/3) J(sin theta) dif theta. $
+Here $theta$ runs through half the exterior angle starting at its edge. The function $J$ is
+$ J(r)=frac(1,pi) integral_0^(pi\/2) sin phi (2 L(t)-frac(1,1+exp(1\/t))) dif phi, quad t=r sin phi. $
+The endpoints use continuous limits. Over all scales the normalized action on this one triangle determines the two Smith orders.
 
 #topic("II", "ORDERS AND THEIR MEASUREMENTS")
 = The action and the scalar table <actions>
@@ -628,8 +680,8 @@ Let $epsilon^2=0$ and let $epsilon$ act by $z^h E_(2 1)$ on $O^2$ with $h>=0$ an
 
 Theorem 8.3 combines these observations on all parameter and module lattices. Equality gives integral conjugacy on a prescribed lattice. For general linear families the transpose in Proposition 8.4 explains the role of enlarging the parameter space.
 
-== Dependence on the sites
-For $X(X-2)=0$ over $ZZ_((2))$ the regular action has value $W log 2$ on every planar triangle. Indeed the special fiber is the group algebra of the group of order two. On the matching tripod the loss is $s\/2+O(s^2)$. See Corollary 10.2.
+== The same data in a different geometry
+On a noncollinear triangle the scale dependence of the action on the normalization determines the entire Smith list under the group law condition in Theorem F. The #link(<angle>)[two-root calculation] shows how this differs from regular multiplication.
 
 == Questions left open
 Does every local functional on a branched tree coincide with the largest one? Which finite collections of lattice tests separate prescribed classes of orders? Can one give effective small degree bounds for the uniform polynomial list in Proposition 3.3? Which special fibers force full planar value for regular multiplication?

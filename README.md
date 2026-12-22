@@ -1,33 +1,36 @@
-# Arithmetic tensor geometry on trees
+# Arithmetic tensor geometry of finite algebras
 
-[**Paper** · 29 pages](paper.pdf)  ·  [**Application notes** · 21 pages](notes.pdf)
+[**Paper** · 34 pages](paper.pdf)  ·  [**Application notes** · 22 pages](notes.pdf)
 
-What does the position of a tensor index tell us about a finite algebra? Start with the multiplication tensor of an order $B$ of rank $n$ with étale generic fiber. On a line with one input between the other two sites, the log value is the span times $\log n$. Move that input out along a third arm. For fixed positive arm lengths of total length $W$, every functional satisfying the local rules on the tree obeys
+Which invariants of a finite algebra can we read by moving one tensor index? We start with the local rules of arithmetic tensor geometry. On a line they force a unique value, computed by optimizing over lattices. This connects changes of position to matrix semi-invariants, representations and finite schemes. In the plane a class of evaluation tensors can be reconstructed by integrating measurements on lines.
 
-$$
-\lim_{s\downarrow 0}\frac{W\log n-\Pi_s(B\times B\to B)}{s}
-=\frac{v(\operatorname{disc} B)}{2n}.
-$$
+## Two roots, two geometries
 
-If the new arm shrinks proportionally to $s$, a different limit gives the evaluation data on the generic points. [Two colliding roots](notes.pdf#page=2) illustrate both calculations.
+Take $X(X-2)=0$ over the integers localized at $2$, with $v(2)=1$. The order acts on itself and on its normalization. Put the three tensor indices at pairwise distance one, either on a tripod or on a planar equilateral triangle. For each action the table gives the first loss, $\lim_{s\downarrow 0} ((3/2)\log 2-f_s)/s$.
 
-The junction matters. Over the integers localized at $2$, the equation $X(X-2)=0$ has discriminant $4$. With $v(2)=1$, the first loss is $s/2$ on a tripod. On a planar triangle with the same pairwise distances the loss is exactly zero for every scale. [Corollary 10.2](paper.pdf#page=28) gives a family for every prime.
+| Action | Tripod | Plane |
+| --- | ---: | ---: |
+| Regular multiplication | 1/2 | 0 |
+| Evaluation on the two points | 1/2 | 1/3 |
+
+The [worked example](notes.pdf#page=4) explains all four entries. For regular multiplication in the plane the loss vanishes at **every** scale. [Corollary 10.2](paper.pdf#page=28) gives a family for every prime. For evaluation, the parameter site's exterior angle determines the coefficient under the group law hypothesis of [Theorem F](paper.pdf#page=29).
 
 ## The argument
 
 | Question | Main result |
 | --- | --- |
-| Which value do the local rules determine? | [Theorem A](paper.pdf#page=4) gives a largest functional on a metric tree and uniqueness on a line. Its matrix factorization selects canonical lattices. [Koszul flattenings](paper.pdf#page=15) recover three-site line values from explicit matrices. |
-| Can a change of position be reversed? | [Theorem B](paper.pdf#page=18) recovers the original function of an input lattice from the new one at a single positive edge length. |
-| Which classical invariant does the derivative recover? | [Theorem C](paper.pdf#page=20) gives the coefficient valuation of a determinant with matrix variables. For representations of a fixed algebra, varying the parameter lattice determines exactly the semisimplification. |
-| What detects a nonsplit action? | [Theorem 8.3](paper.pdf#page=22) combines two positions on one line. Varying the module lattice as well recovers the action up to integral conjugacy on any prescribed lattice. [A square-zero operator](notes.pdf#page=21) illustrates the difference. |
-| How does this apply to a finite scheme? | [Theorem D](paper.pdf#page=25) gives the discriminant formula. [Theorem E](paper.pdf#page=27) identifies the derivatives on labelled subsets with the projected colengths of the order. |
+| What do the local rules determine? | [Theorem A](paper.pdf#page=4) constructs a largest functional on each metric tree and proves uniqueness on a line. Its optimal lattices are canonical up to homothety. [Koszul flattenings](paper.pdf#page=15) recover three-site line values. |
+| Can moving an index be reversed? | [Theorem B](paper.pdf#page=18) recovers the original function of an input lattice using one positive edge length. |
+| What does a derivative measure? | [Theorem C](paper.pdf#page=20) gives the coefficient valuation of a determinant with matrix variables. For representations of a fixed algebra the measurements determine exactly the semisimplification. |
+| What detects an extension? | [Theorem 6.3](paper.pdf#page=16) gives a decay rate at large scale. [Theorem 8.3](paper.pdf#page=22) combines two positions on one line and varies module lattices to recover integral conjugacy on a prescribed lattice. |
+| What survives on a finite scheme? | [Theorem D](paper.pdf#page=25) detects the trace discriminant on three positive arms. [Theorem E](paper.pdf#page=27) identifies labelled derivatives with projected colengths. |
+| What does one triangle determine? | For an order of functions on a finite group whose group law extends over the base, [Corollary 10.4](paper.pdf#page=33) recovers the complete Smith list of evaluation from the normalized action at all scales. |
 
-The inverse over all lattices uses an algebraically closed extension with real value group. The labelled inverse requires separate observations on the chosen subsets. Uniqueness on a branching tree is open here. A triangle and its matching tripod agree on all subset widths. [Theorem 6.3](paper.pdf#page=16) distinguishes them on the action of an order on just two points. At large valuation scale the exponential decay rate is their contact order divided by the distance from the parameter site to the opposite segment. This distance is different in the two geometries.
+The inverse over all lattices uses an algebraically closed extension with real value group. The labelled inverse requires a separate observation for each chosen subset. Uniqueness on branching trees remains open here.
 
 ## Applications
 
-The notes develop [integral actions and their scalar readings](notes.pdf#page=4), [normalization](notes.pdf#page=6), [curve singularities](notes.pdf#page=10) and [real critical points](notes.pdf#page=12). The [covariance model](notes.pdf#page=14) shows both recovery and a limitation. Two positive sample paths give equal scalar readings on every labelled subset, but their absolute alternating Morse counts are 2 and 0.
+The notes cover [integral actions](notes.pdf#page=5), [normalization](notes.pdf#page=7), [curve singularities](notes.pdf#page=11) and [real critical points](notes.pdf#page=13). The [covariance model](notes.pdf#page=15) shows a limit of the scalar data. Two positive sample paths give equal readings on every labelled subset, yet their absolute alternating Morse counts are 2 and 0.
 
 ## Sources and reproduction
 
