@@ -69,7 +69,7 @@ $ delta(S) = "length"_O (O^S slash M_S) = min_(abs(I)=abs(S)) v(det V_(I,S)). $
 The second equality follows by Smith reduction. These are the lattice entropy coordinates of El Maazouz, equation (5), up to transposition. Changing generators or the uniformizer preserves them. Replacing the order by its normalization can erase all of them.
 
 == The placement and its inverse
-Put $C_S = sum_(i in S) v_i ⊗ e_i ⊗ e_i$ at sites $0, 1/2, 1$. Write $Z(S)$ for its exponential placed value at scale $s>0$, using the local collinear rules of the comparison preprint cited on page 16. We use the forward formula of *Arithmetic tensor geometry on a line*, pages~83–86, as the tensor input. For $m=abs(S)>0$, $r=exp(-2s)$ and a positive probability vector $b$ on $S$, set
+Put $C_S = sum_(i in S) v_i ⊗ e_i ⊗ e_i$ at sites $0, 1/2, 1$. Write $Z(S)$ for its exponential placed value at scale $s>0$, using the local collinear rules of the comparison preprint cited on page 16. We use the forward formula of *Arithmetic tensor geometry on a line*, pages~99–102, as the tensor input. For $m=abs(S)>0$, $r=exp(-2s)$ and a positive probability vector $b$ on $S$, set
 $ G_j = max_(A subset.eq S, abs(A)=j) r^(delta(A)) product_(i in S without A) b_i,
 quad Z(S)^2 = inf_b sum_(j=1)^m G_j/G_(j-1). $
 Here $delta(emptyset)=0$. All denominators are positive in this full rank case. Once the proper subsets are known, set $U=sum_(j=1)^(m-1) G_j/G_(j-1)$ and $B=G_(m-1)$. Then
@@ -251,7 +251,7 @@ Write $Y_s$ for the action after lowering each sheet's valuation by half its Hes
 
 #band[*Centered list.* For $0<=j<=D$, take $j-D/2$ with multiplicity $binom(D,j)$, then add $B$ further zeros. This is the entire centered Smith list for either parity.]
 
-In the odd case this follows immediately by the common shift in the binomial list. Suppose $p=2k$. For $x>=0$, page~99 of the foundation paper asks for the multibranch Hilbert function with branch precisions
+In the odd case this follows immediately by the common shift in the binomial list. Suppose $p=2k$. For $x>=0$, page~115 of the foundation paper asks for the multibranch Hilbert function with branch precisions
 $ l_U=ceil(k-1/2-x), quad l_B=ceil(k-2x). $
 Negative precisions are zero. We have $l_U>=l_B$ after truncation and $l_U<=k$. This follows by comparing the arguments when $x>=1/2$, and checking the ceilings below $1/2$.
 
@@ -260,7 +260,7 @@ In the chart with last sign positive, the balanced directions are the $k$-subset
 
 Let $P$ be the degree at most $k-1$ space on the full sign cube. Its orthogonal complement for ordinary summation is $chi P$ where $chi$ is the product of all signs. This follows by complementing character supports. A vector in $P$ supported only on the balanced layer is orthogonal to $chi P$, whose projection there is onto. It must vanish. Thus restriction to the unramified directions is injective on $P$.
 
-At every radial degree below $l_U$, unramified outputs already give the full rank of that degree. The Hilbert function at these precisions is therefore exactly the one with $l_U$ on every line. The counting identity on page~99 gives the same strictly negative orders as in the unramified binomial calculation. Self-duality supplies the positives. The remaining $B$ entries are zero. #h(1fr) □
+At every radial degree below $l_U$, unramified outputs already give the full rank of that degree. The Hilbert function at these precisions is therefore exactly the one with $l_U$ on every line. The counting identity on page~115 gives the same strictly negative orders as in the unramified binomial calculation. Self-duality supplies the positives. The remaining $B$ entries are zero. #h(1fr) □
 
 #pagebreak()
 #tag[13   /   FROM VARIATION TO INERTIA]
@@ -348,7 +348,7 @@ Let $f(x,u)$ be any real analytic germ, with $x in RR^k$ and any finite number o
 $ C(u)+lambda f(x,u)+z^2, quad lambda>0. $
 The coordinate change is real analytic, preserves $u$, and sends the central origin to the identity covariance. The extra variable is the scale of the covariance.]
 
-Here equivalence allows an additive function of the parameters and a positive constant factor. We may take the sample sum equal to the number of diagonal entries. The model is chosen before knowing $f$. No rationality of the analytic coordinate change is required. Page 368 gives optimal growth for the matrix size, using the coordinate theorem on page~426 of the foundation.
+Here equivalence allows an additive function of the parameters and a positive constant factor. We may take the sample sum equal to the number of diagonal entries. The model is chosen before knowing $f$. No rationality of the analytic coordinate change is required. Page 368 gives optimal growth for the matrix size, using the coordinate theorem on page~442 of the foundation.
 
 == Consequences for finite fibers
 The critical equations in the extra variable set $z=0$. By the chain rule the other equations generate the same ideal after the coordinate change and complexification. In particular every one-parameter finite critical algebra in this class is realized over the same base parameter. Splitting and evaluation give the same integral action up to relabelling and basis choices. Hessian determinants on the critical locus change by a unit, and real Morse indices at simple solutions are preserved.
@@ -481,7 +481,7 @@ One could try to distinguish the two chambers by selecting more elaborate evalua
 
 #band[*Obstruction.* No such procedure terminating on every allowed real $c$ can recover the absolute alternating count on page 23. This remains true with any fixed countable collection of such observations supplied first.]
 
-*Proof.* For each nonzero formal Laurent series with coefficients rational in $c$, the leading coefficient has only finitely many zeros and poles. Exclude these, and also the poles of all higher coefficients, a countable set. Then the order is constant. Apply this to all minors of a query. Identically zero series remain zero. The formulas on pages~85–86 of the foundation paper determine the entire answer from these valuations.
+*Proof.* For each nonzero formal Laurent series with coefficients rational in $c$, the leading coefficient has only finitely many zeros and poles. Exclude these, and also the poles of all higher coefficients, a countable set. Then the order is constant. Apply this to all minors of a query. Identically zero series remain zero. The formulas on pages~101–102 of the foundation paper determine the entire answer from these valuations.
 
 Follow the path of generic answers. Each stage discards at most countably many real numbers. If the procedure never halts on that path, every input outside their countable union follows it forever, a contradiction. At termination both open parameter intervals still contain inputs with that transcript. Their correct answers differ. #h(1fr) □
 
@@ -928,10 +928,10 @@ Let $O=RR\{t\}$ denote convergent series, and use the common height labels. With
 $ L_c= "span"_O {bold(1), t X,t Y,t^2 Y^2}. $
 Indeed its generators differ from the lifted functions by terms absorbed in $t^2 O^4$, as seen on page 23. Modulo $t^2$ the linear terms fill the hyperplane orthogonal to $(-2(1-c),-2c,1,1)$. The two hyperplanes are different. Their sum fills the full first-order space. Hence
 #band[$ delta(L_-)=delta(L_+)=4, quad delta(L_-+L_+)=3. $
-The distance on page~268 of the foundation paper is two. One joint reading distinguishes the orders even though every separate restriction agrees.]
+The distance on page~284 of the foundation paper is two. One joint reading distinguishes the orders even though every separate restriction agrees.]
 
 == A second failure of separate comparisons
-Use the moment differential on page~270 of the foundation paper, with centered heights $h_i$. Write $z_i=h_i/t^3$ and label its four columns by the powers $j=0,1,2,3$ of $h$. For a nonempty column set $J$ the projected colength of either trace lattice is
+Use the moment differential on page~286 of the foundation paper, with centered heights $h_i$. Write $z_i=h_i/t^3$ and label its four columns by the powers $j=0,1,2,3$ of $h$. For a nonempty column set $J$ the projected colength of either trace lattice is
 $ 3 sum_(j in J) j + cases(1 & quad J={1}, 0 & quad abs(J)=1 " otherwise", 1 & quad abs(J)=2, 3 & quad abs(J)=3, 5 & quad abs(J)=4.) $
 
 Here is a direct check. Remove $t^(3j)$ from column $j$. At zero the $z_i$ equal $(alpha,beta,gamma,gamma)$ obtained by subtracting the mean from $epsilon(0,-1/6,b,b)$. The first row is $U_j=alpha^j+beta^j+2gamma^j$ at zero. Only $U_1$ vanishes. The second row divided by $t$ gives $V_j=beta^j+2c gamma^j$. Substitution gives $V_1 != 0$ and $U_i V_j-U_j V_i != 0$ for every $i<j$ and both $c$. The third row has order at least two since the last two limiting heights coincide. The first, second and fourth rows attain order three on every triple, since every three powers give an invertible evaluation matrix on $alpha,beta,gamma$ by substitution.
@@ -939,7 +939,7 @@ Here is a direct check. Remove $t^(3j)$ from column $j$. At zero the $z_i$ equal
 The full Vandermonde adds one order after column scaling. Before scaling its order is $19$. Thus each trace lattice has colength $23$ and their sum has colength $22$. The exact script #text(font: "DejaVu Sans Mono", size: 9pt)[marked_critical.py] checks the minors and the sample lift through degree eleven.
 
 == Choosing a scale
-At the midpoint put $r=exp(-2s)$. The ordinary orders and their sum have colengths depending only on subset size. The sum has Smith list $(0,1,1,1)$. Thus the distance on page~271 of the foundation paper equals $4(sqrt(1+3r)-1-r)$ by the uniform optimizer. It reaches $1/3$ at $r=5/12$ by differentiation. A threshold of $1/6$ distinguishes this pair from equality if each of the three readings has absolute error below $1/24$.
+At the midpoint put $r=exp(-2s)$. The ordinary orders and their sum have colengths depending only on subset size. The sum has Smith list $(0,1,1,1)$. Thus the distance on page~287 of the foundation paper equals $4(sqrt(1+3r)-1-r)$ by the uniform optimizer. It reaches $1/3$ at $r=5/12$ by differentiation. A threshold of $1/6$ distinguishes this pair from equality if each of the three readings has absolute error below $1/24$.
 
 #pagebreak()
 #tag[50   /   THE FOUR-VALUE INVERSE]
@@ -969,7 +969,7 @@ $ (x^3+y^3)/3 quad "or" quad x^3/3-x y^2, $
 according to whether it has one or three real roots. Indeed a projective map matching the triples compatibly with conjugation is real, and real scalars have cube roots. One may remove all higher central terms by the flow argument of page 20. Explicitly, if they form $R$, then $R in (x,y)^2 (nabla D)$ since the quadratics generate all cubics. Also $nabla R$ is a matrix vanishing at zero times $nabla D$. The segment $D+s R$ therefore admits a trivializing vector field vanishing to second order.
 
 == Keeping the parameters
-A basis of the central critical algebra is $1,x,y,Q$, with $Q=x y$ in the first normal form and $Q=x^2+y^2$ in the second. Apply the finite-generation and flow argument on page~269 of the foundation paper. Every family is equivalent over the base to
+A basis of the central critical algebra is $1,x,y,Q$, with $Q=x y$ in the first normal form and $Q=x^2+y^2$ in the second. Apply the finite-generation and flow argument on page~285 of the foundation paper. Every family is equivalent over the base to
 $ D+a(t)Q+b(t)x+c(t)y+d(t), $
 with $a,b,c$ zero at the origin. On complexification both cases have coordinates in which the cubic part is $(X^3+Y^3)/3$ and the quadratic part a multiple of $X Y$. In the second case use constant multiples of $x plus.minus i y$.
 
@@ -1085,7 +1085,7 @@ The Hessian cannot have rank zero. The Taylor expansion would then be a homogene
 $ lambda y^2/2 + a x^2 y+b x y^2+c y^3. $
 Here $a != 0$, since otherwise the line would be critical. On the line the $y$-partial is $a x^2$. It cannot vanish at a second point. This proves that the entire group meets at $p$.
 
-A proper collision is therefore of size two or three and has Hessian corank one. Remove the nonsingular square and use the univariate normal form with derivative monic up to sign, of degree equal to the local length, with the next-to-leading coefficient zero. This follows by rescaling the leading univariate term by an analytic root of a unit and applying the flow argument on page~269 of the foundation paper to the classes $1,x,dots,x^(m-1)$ at length $m$. On a real split fiber the critical points in a triple alternate in index, with the extremum in the middle. The two outer points are the two saddles.
+A proper collision is therefore of size two or three and has Hessian corank one. Remove the nonsingular square and use the univariate normal form with derivative monic up to sign, of degree equal to the local length, with the next-to-leading coefficient zero. This follows by rescaling the leading univariate term by an analytic root of a unit and applying the flow argument on page~285 of the foundation paper to the classes $1,x,dots,x^(m-1)$ at length $m$. On a real split fiber the critical points in a triple alternate in index, with the extremum in the middle. The two outer points are the two saddles.
 
 #pagebreak()
 #tag[58   /   PROOF OF DESCENT]
@@ -1111,7 +1111,7 @@ Two solutions of the same class are analytically equivalent over any common base
 $ delta(S)=b_m d+sum_(i<j, i comma j in S) c_(i j). $
 The Hessian order at $i$ is $2d+sum_(j!=i)c_(i j)$. Thus every ordinary and centered restriction reading follows from the descent rule.]
 
-*Proof.* In scaled coordinates split the limiting groups into local factors. The local orders of the colliding factors are univariate, so the Vandermonde formula gives the sum of extra contacts, and differentiation gives the incident sum at a point. Undoing the scaling multiplies the four evaluation rows of the basis on page 51 by powers with exponents $0,d,d,2d$. It adds $4d$ to the full colength and $2d$ to each Hessian determinant order. Pairs use the order of the coordinate difference. Triples follow by deleting the complementary point and subtracting its Hessian order, by the conductor formula on page~98 of the foundation paper. #h(1fr) □
+*Proof.* In scaled coordinates split the limiting groups into local factors. The local orders of the colliding factors are univariate, so the Vandermonde formula gives the sum of extra contacts, and differentiation gives the incident sum at a point. Undoing the scaling multiplies the four evaluation rows of the basis on page 51 by powers with exponents $0,d,d,2d$. It adds $4d$ to the full colength and $2d$ to each Hessian determinant order. Pairs use the order of the coordinate difference. Triples follow by deleting the complementary point and subtracting its Hessian order, by the conductor formula on page~114 of the foundation paper. #h(1fr) □
 
 For distinct germs, after a common splitting the number of different scalar tables is one plus the number of outer gap orders strictly greater than $r$. Indeed an extra contact at an end occurs exactly when that end is an extremum and its gap has higher order. If only one end has higher order, only that choice is detected. If both do, the two groups are disjoint and the three possibilities separate.
 
@@ -1146,9 +1146,9 @@ Their absolute alternating counts are two, two and zero. Thus even the entire al
 
 *Proof.* After scaling, the limiting points are all distinct. Page 53 gives three nonparallel configurations whose relations $rho$ are different even up to scaling. In each case write $H=rho^⊥$. The original order is exactly $O bold(1)+t H+t^2 O^4$ as on page 23, using $H$ over the residue field. It is therefore the same order as the one obtained by keeping the directions fixed. The stationary order is intrinsic, so compute it on these four straight lines.
 
-Take Taylor terms in total degree in the two state variables and $t$. On inserting the four fixed directions multiplied by $t$, each homogeneous term gives a polynomial on the directions stationary at all four, of degree at most that total degree. Up through degree two such a polynomial is constant, since its affine derivatives vanish at four points spanning the plane. In degree three the only possibilities modulo constants are multiples of the cubic on page 52. Conversely that cubic lifts by homogenization. All orders at least four are available by the bound on page~279 of the foundation paper, since the ordinary conductors are two and the largest Jacobian Smith exponent is one. This proves the claim. #h(1fr) □
+Take Taylor terms in total degree in the two state variables and $t$. On inserting the four fixed directions multiplied by $t$, each homogeneous term gives a polynomial on the directions stationary at all four, of degree at most that total degree. Up through degree two such a polynomial is constant, since its affine derivatives vanish at four points spanning the plane. In degree three the only possibilities modulo constants are multiples of the cubic on page 52. Conversely that cubic lifts by homogenization. All orders at least four are available by the bound on page~295 of the foundation paper, since the ordinary conductors are two and the largest Jacobian Smith exponent is one. This proves the claim. #h(1fr) □
 
-In fact the higher orders $P_s$ for $s>=2$ also agree, by page~378 of the foundation paper. To apply its proof directly here, the three affine Hessian entries are independent for either cubic normal form on page 51 when the mixed parameter $a$ is nonzero. It is nonzero outside the parallelogram. The three pairwise distances are equal at every placement and scale, since any two distinct hyperplanes span the entire first-order space. The midpoint formula and the noise tolerance on page 49 apply to every pair.
+In fact the higher orders $P_s$ for $s>=2$ also agree, by page~394 of the foundation paper. To apply its proof directly here, the three affine Hessian entries are independent for either cubic normal form on page 51 when the mixed parameter $a$ is nonzero. It is nonzero outside the parallelogram. The three pairwise distances are equal at every placement and scale, since any two distinct hyperplanes span the entire first-order space. The midpoint formula and the noise tolerance on page 49 apply to every pair.
 
 #pagebreak()
 #tag[62   /   READING THE INVERSE]
@@ -1932,7 +1932,7 @@ Choose the chart and parameter on page 97. The command #raw("python3 -B invarian
 #pagebreak()
 #part[VIII   /   Ambiguity of the separate scalar tables][102   /   UNBOUNDED AMBIGUITY]
 = What all separate readings can miss <product>
-The one-model theorem at nine lets us return to the inverse problem of the opening pages. Fix the exact critical values, including their labels. Keep the ordinary and centered scalar hierarchies and all the analogous hierarchies of stationary values of any jet order, as defined on page~277 of the foundation paper. Can we at least count the local minima?
+The one-model theorem at nine lets us return to the inverse problem of the opening pages. Fix the exact critical values, including their labels. Keep the ordinary and centered scalar hierarchies and all the analogous hierarchies of stationary values of any jet order, as defined on page~293 of the foundation paper. Can we at least count the local minima?
 
 #band[*Product theorem.* For each $r>=1$, one fixed rational model of $9r$ diagonal entries has positive analytic sample paths with $9^r$ simple real critical points near their respective centers. The following data can be made identical along all these paths.
 + The entire list of labelled analytic critical heights, pairwise distinct for small positive parameter.
@@ -2275,7 +2275,7 @@ Their difference gives the claim. #h(1fr) □
 #pagebreak()
 #tag[121   /   BIFURCATIONS IN SAMPLE SPACE]
 = The four multiplicities at fixed slopes <bifurcations>
-Keep the pencil fixed as on page 110. Complexify the sample germ at the positive center. Consider the four reduced loci from pages~290, 296 and 298 of the foundation paper for the local critical points alone. They record degeneracy, equal values of two Morse points, one value midway between two others, and equality of two disjoint pair sums. The last three loci are closed from the simple locus. Write $C,M,U,W$ for their ordinary complex multiplicities.
+Keep the pencil fixed as on page 110. Complexify the sample germ at the positive center. Consider the four reduced loci from pages~306, 312 and 314 of the foundation paper for the local critical points alone. They record degeneracy, equal values of two Morse points, one value midway between two others, and equality of two disjoint pair sums. The last three loci are closed from the simple locus. Write $C,M,U,W$ for their ordinary complex multiplicities.
 
 #band[*Fixed pencil multiplicities.* At every local collision of multiplicity $mu>=2$, the normalized sample space has the four versal multiplicities of $A_mu$. Explicitly
 $ C=mu-1, quad M=binom(mu-1,2), quad
@@ -2299,25 +2299,25 @@ In the coordinates on page 18 consider any diagonal model with an isolated compl
 
 *Proof.* Before normalization the profile derivatives in the sample coordinates are proportional to
 $ 1/((1+v_i dot x) S_w (x)). $
-The common factor $1/S_w$ is a unit. The geometric series of the remaining functions span all jets through degree $q-1$ by the evaluation rank. The scaling variation is constant, so normalization and adjoining one give the same space. These jets therefore span every algebra quotient of the critical algebra of length at most $q$. Apply the small quotient criterion on pages~321–322 of the foundation paper. The omitted scale square changes none of the loci. #h(1fr) □
+The common factor $1/S_w$ is a unit. The geometric series of the remaining functions span all jets through degree $q-1$ by the evaluation rank. The scaling variation is constant, so normalization and adjoining one give the same space. These jets therefore span every algebra quotient of the critical algebra of length at most $q$. Apply the small quotient criterion on pages~337–338 of the foundation paper. The omitted scale square changes none of the loci. #h(1fr) □
 
 == Specialization to one shape variable
 For the fixed pencil, page 111 supplies all jets through degree $m-1$. Thus $m>=8$ suffices. If $mu<=m$ the family is already versal up to constants because the univariate critical quotient has basis through degree $mu-1$. This leaves $4<=m<=7$ and
 $ m<mu<=2m-3. $
 Consequently $5<=mu<=11$ and the sample directions independently control at least the first $r=floor((mu+2)/2)$ nonconstant jets.
 
-The actual multiplicities for this list come from the same four measurements on page~309 of the foundation paper as in a versal family. We verify that restriction adds no repetition of the defining divisors, then check their orders on a generic sample line.
+The actual multiplicities for this list come from the same four measurements on page~325 of the foundation paper as in a versal family. We verify that restriction adds no repetition of the defining divisors, then check their orders on a generic sample line.
 
 #pagebreak()
 #tag[123   /   WEIGHTED INITIAL EQUATIONS]
 = Reducing the small cases to seven lines
 Work over $CC$ and change the central state coordinate so the function is $X^(mu+1)/(mu+1)$ up to a constant. Take the versal family
 $ F=X^(mu+1)/(mu+1)+sum_(j=1)^(mu-1) u_j X^j. $
-Use weight one on $X$ and $mu+1-j$ on $u_j$. The map from the actual sample family to this unfolding exists by the flow on page~269 of the foundation paper. Its first $r$ coefficients are submersive by page 111 and reduction in the central algebra. Use these as coordinates on a transverse sample slice. The remaining coefficients vanish at the origin, so their substituted weights are strictly higher than their assigned weights.
+Use weight one on $X$ and $mu+1-j$ on $u_j$. The map from the actual sample family to this unfolding exists by the flow on page~285 of the foundation paper. Its first $r$ coefficients are submersive by page 111 and reduction in the central algebra. Use these as coordinates on a transverse sample slice. The remaining coefficients vanish at the origin, so their substituted weights are strictly higher than their assigned weights.
 
 The four reduced versal equations can be taken as weighted homogeneous polynomials. The caustic equation is the discriminant of $F'$. For the Maxwell equation multiply
 $ (F(X_i)-F(X_j))/(X_i-X_j)^3 $
-over unordered pairs of critical points. Each quotient is polynomial in the labelled roots by integrating the monic derivative between them. The product is symmetric and its square is the value discriminant divided by the cube of the caustic equation. For the other two products use page~298 of the foundation paper. Thus the weights of the four equations are
+over unordered pairs of critical points. Each quotient is polynomial in the labelled roots by integrating the monic derivative between them. The product is symmetric and its square is the value discriminant divided by the cube of the caustic equation. For the other two products use page~314 of the foundation paper. Thus the weights of the four equations are
 $ mu(mu-1), quad mu(mu-1)(mu-2)/2, quad
 3(mu+1)binom(mu,3), quad 3(mu+1)binom(mu,4). $
 
@@ -2333,7 +2333,7 @@ Keep $u_1,dots,u_r$ and let $Q$ be monic with roots all sums of two critical val
 where $U,W$ here denote the mixed and pure equations.]
 Overlapping pairs account for $mu-2$ copies of the ordinary discriminant. Two doubled labels contribute one, and comparisons of a double and a pair sharing that label contribute two more.
 
-Vary $u_1$ for odd $mu$, $u_2$ for even $mu$. Fix the remaining coordinates to the entries in their own positions in $(2,3,5,7,11,13)$, truncated to length $r$. Write $w$ for the weight of the varied coordinate. Its axis has a simple configuration away from zero with all pair sums distinct. Indeed the heights up to scaling are either the $mu$-th roots of unity or zero together with the $(mu-1)$-st roots. In both cases the group has odd order. Use the chord argument on page~305 of the foundation paper. An equality $0+z_i=z_j+z_k$ among distinct unit roots would also require a primitive sixth root as a ratio.
+Vary $u_1$ for odd $mu$, $u_2$ for even $mu$. Fix the remaining coordinates to the entries in their own positions in $(2,3,5,7,11,13)$, truncated to length $r$. Write $w$ for the weight of the varied coordinate. Its axis has a simple configuration away from zero with all pair sums distinct. Indeed the heights up to scaling are either the $mu$-th roots of unity or zero together with the $(mu-1)$-st roots. In both cases the group has odd order. Use the chord argument on page~321 of the foundation paper. An equality $0+z_i=z_j+z_k$ among distinct unit roots would also require a primitive sixth root as a ratio.
 
 Thus every weighted equation has its entire degree in the varying coordinate, with constant leading coefficient. For $R=binom(mu+1,2)$ the discriminant degree is $R(R-1)(mu+1)/w$. The maximum possible number of distinct zeros is the sum of the four weights on page 123 divided by $w$.
 
@@ -2349,7 +2349,7 @@ All seven attain the maximum already modulo 10009. This gives squarefreeness of 
 #pagebreak()
 #tag[125   /   MULTIPLICITY IN THE ORIGINAL SAMPLE]
 = From the certificate to a generic perturbation
-The program #raw("invariants/lab/pencil_divisors.py") checks page 124 with integer arithmetic. It evaluates the resultant of $Q$ and $Q'$ at consecutive residues starting at zero, using one more point than its degree. Newton sums of the derivative roots, multiplication by the scaled height modulo $F'$ and the symmetric-square trace identity on page~314 of the foundation paper supply $Q$. The program interpolates the resultant by forward differences. Its nonzero leading coefficient and the degree of its greatest common divisor with its derivative give the two rows of the table.
+The program #raw("invariants/lab/pencil_divisors.py") checks page 124 with integer arithmetic. It evaluates the resultant of $Q$ and $Q'$ at consecutive residues starting at zero, using one more point than its degree. Newton sums of the derivative roots, multiplication by the scaled height modulo $F'$ and the symmetric-square trace identity on page~330 of the foundation paper supply $Q$. The program interpolates the resultant by forward differences. Its nonzero leading coefficient and the degree of its greatest common divisor with its derivative give the two rows of the table.
 
 All degrees are below the prime. The number of distinct zeros cannot increase on this reduction with degree preserved, by the rank of the Sylvester matrix with the derivative. Equality with the characteristic-zero upper bound follows. This finishes the reducedness test.
 
@@ -2765,7 +2765,7 @@ and zero in the remaining cases with $b>0$.]
 Indeed $F$ vanishes on every corank at least two. At corank one its nonvanishing is exactly $b=0$. On invertible matrices the hyperplane in inverse coordinates is smooth before restriction and meets a general linear section transversely. At $(1,1)$ the kernel condition is transverse. The remaining strata have codimension at least three. Thus the projective hypersurface is reduced. A general point section with $s=0$ is immediate. The Euler characteristic of the smooth complement is the first term by adjunction. Apply the projective smoothing formula [P] to a Whitney refinement and subtract $chi(Z_(1,0))$. Pages 148–149 justify the local values, which are constant across the refinement.
 
 == A scalar implementation
-Over $CC[[t]]$ take the row lattice of the vertical stack of $X+t^n S$ and $t^(n+1) I$. Its Smith orders are zero $n-j$ times, $n$ repeated $j-b$ times, and $n+1$ repeated $b$ times by elimination of the invertible block. Thus the colength $n j+b$ encodes both ranks. As on page~320 of the foundation paper, with interior site $a$ and scale $sigma=a/(4n(n+1)^2)$ round $(n-Z_sigma)/sigma$ to the nearest integer. This supplies the local input before Euler integration.
+Over $CC[[t]]$ take the row lattice of the vertical stack of $X+t^n S$ and $t^(n+1) I$. Its Smith orders are zero $n-j$ times, $n$ repeated $j-b$ times, and $n+1$ repeated $b$ times by elimination of the invertible block. Thus the colength $n j+b$ encodes both ranks. As on page~336 of the foundation paper, with interior site $a$ and scale $sigma=a/(4n(n+1)^2)$ round $(n-Z_sigma)/sigma$ to the nearest integer. This supplies the local input before Euler integration.
 
 [P] L. Maxim, #link("https://people.math.wisc.edu/~lmaxim/vanishing.pdf#page=23")[*Notes on vanishing cycles and applications*], Theorem 5.4.
 
@@ -2910,7 +2910,7 @@ $ (-620,plus.minus 566), (469,plus.minus 784), (1000,plus.minus 1000). $]
 
 The proof with eleven entries uses only univariate sign tests and four isolated boxes. The last saving of one entry requires the additional argument on pages 164–170. Both constructions cover all three continuous families, including the following new pair at length ten.
 
-+ *One double line in the quartic.* The normalized forms $c y^4+b x^2 y^2+d x^5$ have two independent signs $b,c$ and $d>0$. In the notation of [J] these are $X_10$. By pages~330–334 of the foundation, the class of the function on the canonical socle generator has coefficient $b/(4 (5/2)^5 d^4)$. Our model realizes the entire punctured real line, for either $c$.
++ *One double line in the quartic.* The normalized forms $c y^4+b x^2 y^2+d x^5$ have two independent signs $b,c$ and $d>0$. In the notation of [J] these are $X_10$. By pages~346–350 of the foundation, the class of the function on the canonical socle generator has coefficient $b/(4 (5/2)^5 d^4)$. Our model realizes the entire punctured real line, for either $c$.
 + *One triple line in the cubic.* The $J_10$ forms are ordinary binary cubics in $x,y^2$ with nonzero first coefficient and distinct complex roots. We cover all real types near one configuration, without a list of parameter intervals.
 
 The remaining continuous family consists of the $X_9$ quartics of page 97. All calculations below use the same eleven rows, including the simple types. The scope of the theorem is local, as on page 17.
@@ -2992,7 +2992,7 @@ The exact implementation is #raw("length_ten.py"). Use the determinant conventio
 #pagebreak()
 #tag[160   /   RANK ALONG THE TWO ARCS]
 = From coefficients to unfoldings
-By the multiplication table on page~331 of the foundation, the even part of the critical algebra of $X_10$ has dimension seven, and the odd part dimension three. The changes of variables used on page 156 can be made equivariant for $y mapsto -y$ by projecting each correcting vector field to its invariant part. Alternatively the associated graded quotient gives the same parity counts.
+By the multiplication table on page~347 of the foundation, the even part of the critical algebra of $X_10$ has dimension seven, and the odd part dimension three. The changes of variables used on page 156 can be made equivariant for $y mapsto -y$ by projecting each correcting vector field to its invariant part. Alternatively the associated graded quotient gives the same parity counts.
 
 Through degree three the even samples span all six even monomials before taking the quotient, by the invertible system with row $X^4$. After the even gradient relation there are five classes through this degree. In the odd part the reciprocal differences give the four columns from the pairs on page 100. They span all odd monomials through degree three by page 158, hence the entire odd quotient.
 
@@ -3632,7 +3632,7 @@ Take $t>0$ small. The word “maxima” refers to maxima after removing the posi
 For $n=6$, $sigma=-1$, there are *89* analytic right classes in this inverse problem, with *ten* different labelled index lists. They include zero, one and two minima. In the stated family, one additional kind of test on triples recovers the full class. The same tests on pairs cannot even count minima.
 
 == The route from the foundation
-The classical real inverse uses a Laurent polynomial with one simple pole. Pages 193–196 give the precise ordered version and equivalence conventions. Page 197 transfers it to statistics. The reciprocal directions of *Arithmetic tensor geometry on a line*, pages~370–380, give the scalar ambiguity and the binary test on pages 198–199. Pages 200–202 count the index lists and give certified roots.
+The classical real inverse uses a Laurent polynomial with one simple pole. Pages 193–196 give the precise ordered version and equivalence conventions. Page 197 transfers it to statistics. The reciprocal directions of *Arithmetic tensor geometry on a line*, pages~386–396, give the scalar ambiguity and the binary test on pages 198–199. Pages 200–202 count the index lists and give certified roots.
 
 #pagebreak()
 #tag[193   /   THE LAURENT POLYNOMIAL]
@@ -3678,12 +3678,12 @@ Fix the parameter, the actual values and the nonsingular quadratic data. Right e
 
 #band[For $n>=5$ two normal form arcs are real right equivalent exactly when their $P$ agree and their $b$ agree up to a common sign. This also holds after any common ramification.]
 
-It suffices to work in the two residual variables. Cancellation of a common nondegenerate square follows by the parameter splitting lemma, or by Theorem L on page~266 of the foundation paper for generically simple arcs. We give the proof for the residual arcs.
+It suffices to work in the two residual variables. Cancellation of a common nondegenerate square follows by the parameter splitting lemma, or by Theorem L on page~282 of the foundation paper for generically simple arcs. We give the proof for the residual arcs.
 
 == Extending a given equivalence
 Let $U(x,c)$ be the displayed family on page 193, with the state pair denoted by $x$ and the parameters by $c$. Suppose
 $ U(phi_t (x),c(t))=U(x,d(t)). $
-Introduce independent small $z$ in $c(t)+z$. By the transverse construction on page~269 of the foundation paper the left side with this change is right equivalent to $U(x,G(t,z))$ with $G(t,0)=d(t)$. The new state change is the identity at $z=0$. Indeed one starts at $U(x,d(t))$, uses the full basis including the constant, and flows away the terms divisible by $z$.
+Introduce independent small $z$ in $c(t)+z$. By the transverse construction on page~285 of the foundation paper the left side with this change is right equivalent to $U(x,G(t,z))$ with $G(t,0)=d(t)$. The new state change is the identity at $z=0$. Indeed one starts at $U(x,d(t))$, uses the full basis including the constant, and flows away the terms divisible by $z$.
 
 Consequently $L(G(t,c-c(t)))=L(c)$ for independent $c,t$. Finiteness on page 194 forces $G(t,c-c(t))=g(c)$ independent of $t$. The derivative of $g$ is the action of $phi_0$ on the central algebra in the chosen basis, by differentiation modulo the state gradient. It is invertible, and the germ $g$ has finite order by permutation of the finite fibers of $L$. More explicitly the generic fiber cardinality is bounded, so its factorial iterate is the identity on a dense open set as germs.
 
@@ -3727,7 +3727,7 @@ Take $alpha=2^(1/n)$ and $h_j=exp(alpha^(j-1))$. The $n$ exponents are linearly 
 
 On each cell of page 193 all the $h_j$ are rational functions over $QQ$ of $u_1,...,u_n$ and $P(0)$. Indeed the roots give $H$ with leading coefficient $sigma$, then $beta$ and $P'$ by coefficient comparison. Since $sum_i 1/u_i=0$, the first $n-1$ reciprocal coordinates must be algebraically independent. Otherwise the transcendence degree of the heights would be less than $n$. This holds for *each* possible assignment of the heights.
 
-#band[Every cell therefore has the generic projected Smith lists of the foundation paper, page~380, for the critical order and for all its stationary orders $P_s$ at once.]
+#band[Every cell therefore has the generic projected Smith lists of the foundation paper, page~396, for the critical order and for all its stationary orders $P_s$ at once.]
 
 Normalize $H$ by $beta$ and rescale $Y$ by $b$ to apply that statement. The actual sheets of the scaled family are $(t^2 u_i,t^(n-2) b/u_i)$. The constant $b$ is nonzero, so this rescaling preserves the conditions on jets. Analytic changes of state preserve vanishing through each jet order by substitution. Removing a nondegenerate square preserves the value spaces as well, by restriction to its zero coordinate and extension by independence of that coordinate.
 
@@ -3740,11 +3740,11 @@ Only individual scalar tables have been kept. The integral actions in the common
 = Three labels recover the full inverse
 Assume the scaled family of page 196, with $n>=5$ and distinct given heights. On a triple $i,j,k$ ask whether the ordinary reading at one fixed scale and interior placement stays unchanged on adjoining
 $ t^2 (e_i+z e_j) quad "for some real" z>0. $
-This is the same open cone test as on page~107 of the foundation paper, now at the first nonconstant layer.
+This is the same open cone test as on page~123 of the foundation paper, now at the first nonconstant layer.
 
 #band[The answer is yes if and only if $k$ does *not* lie between $i$ and $j$ in position order. These binary answers and the heights recover the sign, every labelled index, and the real right class. Three labels are necessary for these extra tests, even given the entire separate scalar data of page 192.]
 
-The equivalence follows on page~379 of the foundation paper. The first two labels set an arbitrary orientation. For each new label test if it precedes the current first label using that label and the second. Otherwise binary search using the first label as an endpoint. This determines the order up to reversal.
+The equivalence follows on page~395 of the foundation paper. The first two labels set an arbitrary orientation. For each new label test if it precedes the current first label using that label and the second. Otherwise binary search using the first label as an endpoint. This determines the order up to reversal.
 
 == Finding the pole from the heights
 In the correct orientation there are consecutive descents and no consecutive ascents. Reversal interchanges these properties. The unique longer descending run consists of the pole edge and its immediate neighbors where present. For three descending edges take the middle one. For two take the edge at the end of the whole list. Page 193 then gives the indices and page 194 gives the coefficients. On a pair the projected order always consists of the two entries congruent modulo $t^2$, so even arbitrary extra membership tests confined to ordinary pairs cannot separate the examples on page 198.
@@ -3883,7 +3883,7 @@ Collapse the two equal entries at the pole into the marked position zero, with i
 #pagebreak()
 #tag[206   /   A DETERMINANT FOR THE LIFT]
 = The derivative of the gap map
-Let $d_i=u_(i+1)-u_i$, $G_i=abs(h_(i+1)-h_i)$ and $V$ be the absolute Vandermonde product on the positions. First consider the open cell $b!=0$. The position gaps determine a unique translation putting the pole at zero by the strict increase used on page~379 of the foundation paper. The additive constant of $P$ has no effect.
+Let $d_i=u_(i+1)-u_i$, $G_i=abs(h_(i+1)-h_i)$ and $V$ be the absolute Vandermonde product on the positions. First consider the open cell $b!=0$. The position gaps determine a unique translation putting the pole at zero by the strict increase used on page~395 of the foundation paper. The additive constant of $P$ has no effect.
 
 #band[The absolute determinant of the gap map is
 $ abs(det frac(partial G,partial d))=
@@ -3972,13 +3972,13 @@ The independent script #raw("check_d_contacts.py") checks the inverse and gap de
 #pagebreak()
 #tag[211   /   THE SHARP NUMBER OF LABELS]
 = A real inverse by signed tropicalization <fourtest>
-Give the labelled heights but hide the positions, the cut and all normal form coefficients in the real inverse of page 203. Work on a common splitting disk, without permuting the height labels. Use the signed valuation sets of the ordinary critical order on small subsets, in the sense of *Arithmetic tensor geometry on a line*, page~222.
+Give the labelled heights but hide the positions, the cut and all normal form coefficients in the real inverse of page 203. Work on a common splitting disk, without permuting the height labels. Use the signed valuation sets of the ordinary critical order on small subsets, in the sense of *Arithmetic tensor geometry on a line*, page~238.
 
 #band[*Recovery theorem for $n>=5$.* Signed valuations on at most four labels and the heights determine the labelled indices and the real right class. The two vertical labels can be interchanged. Given the central sign $sigma$, three labels suffice for even $n$. For odd $n$ at most *one further binary answer* on four labels is needed after the triple observations. Both cutoffs are sharp.]
 
 In fact the rank information used by the algorithm comes from the ordinary scalar table on pairs and triples. For two edges $i k,j k$ sharing $k$, test
 $ delta({i,j,k})>delta({i,k})+delta({j,k}). $
-By page~228 of the foundation paper this detects proportionality of their leading differences. Each edge has a nonzero leading difference vector in the plane. Orient it temporarily from $k$ to the other endpoint. When proportional we can tell by one positive test whether these two vectors point the same way.
+By page~244 of the foundation paper this detects proportionality of their leading differences. Each edge has a nonzero leading difference vector in the plane. Orient it temporarily from $k$ to the other endpoint. When proportional we can tell by one positive test whether these two vectors point the same way.
 
 == The binary query
 On a set $S$ write $d_i=delta(S)-delta(S without {i})$. Order is now measured in integer units on the splitting disk with parameter $s$. Ask if for some real $z>0$
@@ -4056,7 +4056,7 @@ The adjacency conditions hold since the two exterior neighbors are both below al
 == Contacts and signs
 Keep the labelled position contacts. They are still obtained by taking minima of consecutive contacts, since the three positions form a strictly closer cluster. Each distance from outside to any member of $B$ has the same order. The valuations of the adjacent height gaps under this reordering satisfy the same formula with the transported contacts. Indeed the exterior edges are simply read in reverse, and for the two edges meeting $B$ the internal differences have higher order. In the sum on page 204 each outside position has the same distance order to every inner edge. The same argument applies to the shorter list in the vertical case. Uniqueness of the recursion gives the claimed contacts, and page 209 gives the same scalar tables.
 
-On triples meeting $B$ in at most one point all first-coordinate comparisons reverse together. With two inner points only the two edges to the exterior can be parallel. Their relative signs are unchanged. Within $B$ all leading differences have nonzero vertical components. Their relative vertical signs are determined by the unchanged internal order and cut, using $Y=b/X$ or the two vertical signs. Parallelism itself is read by the scalar inequality. This covers all conditional bits on triples by pages~223 and 228 of the foundation paper. On pairs the unit row fixes the initial sign relation. For a tie at the pole the vertical labels can be matched by sign.
+On triples meeting $B$ in at most one point all first-coordinate comparisons reverse together. With two inner points only the two edges to the exterior can be parallel. Their relative signs are unchanged. Within $B$ all leading differences have nonzero vertical components. Their relative vertical signs are determined by the unchanged internal order and cut, using $Y=b/X$ or the two vertical signs. Parallelism itself is read by the scalar inequality. This covers all conditional bits on triples by pages~239 and 244 of the foundation paper. On pairs the unit row fixes the initial sign relation. For a tie at the pole the vertical labels can be matched by sign.
 
 #pagebreak()
 #tag[216   /   SHARPNESS ON ONE PATH]
@@ -4107,14 +4107,14 @@ $ delta(S)+delta(S without {i,j})>delta(S without {i})+delta(S without {j}), $
 $ delta(S without {i}) equiv.not delta(S without {j}) mod 2. $
 The family is real right equivalent over the disk to its parameter reversal if and only if *no* pair passes both tests. If $n$ is even, checking through triples suffices.]
 
-If a pair passes, page~233 of the foundation paper detects a changed signed valuation set on that projection. Right equivalence would preserve the complete labelled order because the heights are unchanged and distinct. Conversely, if no pair passes, all required signed projections agree by the same reversal criterion. The recovery theorem on page 211 now gives the same normal form up to reflection. The height germs themselves agree, so the uniqueness proved on page 195 gives equivalence on the original disk. When the rank is even the sign is the same for the family and its reversal.
+If a pair passes, page~249 of the foundation paper detects a changed signed valuation set on that projection. Right equivalence would preserve the complete labelled order because the heights are unchanged and distinct. Conversely, if no pair passes, all required signed projections agree by the same reversal criterion. The recovery theorem on page 211 now gives the same normal form up to reflection. The height germs themselves agree, so the uniqueness proved on page 195 gives equivalence on the original disk. When the rank is even the sign is the same for the family and its reversal.
 
 Thus a question comparing two real problems can have a purely unsigned answer even when the individual labelled indices require additional real observations. On page 217 the first obstruction has size four.
 
 == Verification and scope
 The decoder #raw("invariants/lab/d_orientation.py") uses only comparisons of the heights, projected colengths and the indicated binary answers. It chooses the fourth-label test only in the three-point case and skips it for known sign in even rank. The script #raw("check_d_orientation.py") checks the inverse on 7884 contact patterns, including the vertical case, and checks the exterior reversal whenever the block has size three. On seven rational arcs it computes probe answers directly by elimination and augmentation of minors. It also checks the sharp examples through fifteen sheets.
 
-The binary observations are existence tests over positive real coefficients as on page~107 of the foundation paper. This cost counts answers, with no assumption that finite numerical sampling detects the successful coefficient.
+The binary observations are existence tests over positive real coefficients as on page~123 of the foundation paper. This cost counts answers, with no assumption that finite numerical sampling detects the successful coefficient.
 
 #pagebreak()
 #part[XVII   /   The exceptional real inverses][219   /   AN INVERSE FOR THE THREE EXCEPTIONAL TYPES]
@@ -4214,7 +4214,7 @@ Order the monomial columns on page 220 by increasing weight. The first three are
 To see the implication, the displayed monomials in the original state variables lift a basis of the local critical algebra. Their evaluation rows are $t$ to their respective weights times the corresponding rows of an analytic matrix with constant term $M^t$. The least minor orders therefore use the successive first rows. Each sheet determinant of the Hessian has order $c=2(D-u-v)$, the last weight, with leading coefficient the nonzero determinant at the unscaled point. This gives the centered lists as well.
 
 == Which minors need checking
-The weights $d_i$ satisfy $d_i+d_(n+1-i)=c$ and strictly increase. The residue pairing on page~235 of the foundation paper makes the first $n-j$ columns orthogonal to the first $j$ with respect to the diagonal of inverse Hessian determinants. Consequently it suffices to check initial minors through size $floor(n/2)$, along with the full evaluation rank and the Hessian signs. This argument does not assume the initial minor assertion to obtain the duality.
+The weights $d_i$ satisfy $d_i+d_(n+1-i)=c$ and strictly increase. The residue pairing on page~251 of the foundation paper makes the first $n-j$ columns orthogonal to the first $j$ with respect to the diagonal of inverse Hessian determinants. Consequently it suffices to check initial minors through size $floor(n/2)$, along with the full evaluation rank and the Hessian signs. This argument does not assume the initial minor assertion to obtain the duality.
 
 The full rank follows already from distinct critical values. Page 224 gives simultaneous interval tests for all the smaller minors. The resulting order signs and triangle signs will distinguish the classes.
 
@@ -4256,7 +4256,7 @@ Record every triangle sign up to a common reversal, which can be done by such co
 
 Entries count groups. The last column counts groups with at least two different minimum counts. Each size-two group needs one separating bit for its class. The size-three group needs two in the worst case, and only one for its index list. The script checks the decision on every representative. The lower bounds follow from the group sizes and the count changes.
 
-Here the *entire* signed table on triples is equivalent to that order. All scalar data on these subsets are fixed by page 223. The only conditional signs on triples are comparisons of the two differences at a common label. On pairs the unit fixes the sign. Apply the signed comparison on pages~222–226 of the foundation paper.
+Here the *entire* signed table on triples is equivalent to that order. All scalar data on these subsets are fixed by page 223. The only conditional signs on triples are comparisons of the two differences at a common label. On pairs the unit fixes the sign. Apply the signed comparison on pages~238–242 of the foundation paper.
 
 #pagebreak()
 #tag[226   /   A WORKED INVERSE]
@@ -4284,7 +4284,7 @@ The numerical proposals came from continuation of real simple points, including 
 #pagebreak()
 #tag[227   /   NO CONDITION ON LEADING COEFFICIENTS]
 = What the conductor alone decides
-Consider the relative signs of the Hessian determinants on all the real sheets. The full conductor tests on page~107 of the foundation paper give these signs up to simultaneous reversal. They can be measured on any common splitting disk using the positive real side. In order of increasing critical height, an index word determines the signs by $(-1)^("index")$.
+Consider the relative signs of the Hessian determinants on all the real sheets. The full conductor tests on page~123 of the foundation paper give these signs up to simultaneous reversal. They can be measured on any common splitting disk using the positive real side. In order of increasing critical height, an index word determines the signs by $(-1)^("index")$.
 
 The certificate on page 224 groups the index words by relative signs. The following entries count relative sign patterns with the indicated number of distinct index words.
 #table(columns:(1.2fr,1fr,1fr,1fr,1fr,1.2fr),stroke:none,inset:5pt,
@@ -4348,12 +4348,12 @@ Assume a central $E_6^+$ point with six simple real sheets on the specified side
 
 #band[*Sharp recovery theorem.* The ordinary scalar table through size four and at most six positive binary tests on four labels recover all the labelled Morse indices. Even the entire signed projections through three labels need not determine the number of minima. The rule for $E_6^-$ is on page 219.]
 
-In fact the graph on page~235 of the foundation paper is *complete* at size four. Its edge test works over either the real or the complex disk. We prove this first, with the decoder on page 232. We use the ordinary order and the gradient equations. A general complete intersection with the same special algebra can fail the edge test.
+In fact the graph on page~251 of the foundation paper is *complete* at size four. Its edge test works over either the real or the complex disk. We prove this first, with the decoder on page 232. We use the ordinary order and the gradient equations. A general complete intersection with the same special algebra can fail the edge test.
 
 == Triple quotients
 In the coordinates of page 220 write
 $ A(Y)=a Y^2+b Y+c, quad P'(Y)=sigma Y^3+d Y+e $
-with $sigma=plus.minus 1$, all five parameters zero at the center. The special algebra is $R=k[X,Y] slash (X^2,Y^3)$ over the residue field $k$. A triple $T$ has a projected special algebra $R slash I_T$ of length three, as on page~236 of the foundation paper.
+with $sigma=plus.minus 1$, all five parameters zero at the center. The special algebra is $R=k[X,Y] slash (X^2,Y^3)$ over the residue field $k$. A triple $T$ has a projected special algebra $R slash I_T$ of length three, as on page~252 of the foundation paper.
 
 If its embedding dimension is two, then $I_T$ is the square of the maximal ideal of $R$. Otherwise it is curvilinear, isomorphic to $k[z] slash (z^3)$. Since $X^2=0$, the image of $X$ is in the square of the maximal ideal, so $Y$ generates this quotient. Hence $1,Y,Y^2$ are an integral basis on that triple by reduction. In particular
 $ X=B_0+B_1Y+B_2Y^2, quad B_0,B_1 in t O, quad B_2 in O $
@@ -4362,7 +4362,7 @@ there. The $Y$ positions are pairwise distinct on the generic fiber. Every slope
 Thus $gamma_J=0$ for two labels $i,j$ and a disjoint pair $J$ requires at least one of $J i,J j$ to be curvilinear. Indeed the two kernels must differ by the special algebra test.
 
 == Why a gradient hypothesis matters
-Take $u_i=plus.minus 1,plus.minus 2,plus.minus 3$, $Y_i=t u_i$, $X_i=t^2 u_i^3$. The monomials $1,Y,Y^2,X,X Y,X Y^2$ are an integral basis. Indeed $Y^3=t X$ and $X^2=14t X Y-49t^2 Y^2+36t^4$ by the polynomial of the six nodes. The two relations give the same special algebra. By Vandermonde minors every projected list is a prefix of $0,1,2,2,3,4$. Thus $gamma_J=0$ for *every* two-element $J$ and outside pair. Pages~237–246 of the foundation paper exclude even a gradient of a different central type by a signed test on five labels.
+Take $u_i=plus.minus 1,plus.minus 2,plus.minus 3$, $Y_i=t u_i$, $X_i=t^2 u_i^3$. The monomials $1,Y,Y^2,X,X Y,X Y^2$ are an integral basis. Indeed $Y^3=t X$ and $X^2=14t X Y-49t^2 Y^2+36t^4$ by the polynomial of the six nodes. The two relations give the same special algebra. By Vandermonde minors every projected list is a prefix of $0,1,2,2,3,4$. Thus $gamma_J=0$ for *every* two-element $J$ and outside pair. Pages~253–262 of the foundation paper exclude even a gradient of a different central type by a signed test on five labels.
 
 #pagebreak()
 #tag[231   /   A DIVIDED DIFFERENCE OBSTRUCTION]
@@ -4395,7 +4395,7 @@ Label the sheets 1 through 6 by increasing height. To compare any two labels $i,
 $ gamma_J=delta(J i j)+delta(J)-delta(J i)-delta(J j)>0. $
 This succeeds by page 231 and uses only the ordinary scalar table through four labels.
 
-For $T=J,K$ use the positive binary test on page 211 with $S=T i j$, and let $b_T=1$ for yes and $-1$ for no. The complementary identity on page~234 of the foundation paper gives the relative sign of the two Hessian determinants as $-b_J b_K$. Thus equal answers mean different parity of the two indices. A nonsingular square contributes a common sign which cancels.
+For $T=J,K$ use the positive binary test on page 211 with $S=T i j$, and let $b_T=1$ for yes and $-1$ for no. The complementary identity on page~250 of the foundation paper gives the relative sign of the two Hessian determinants as $-b_J b_K$. Thus equal answers mean different parity of the two indices. A nonsingular square contributes a common sign which cancels.
 
 #band[Compare the pairs $12,34,35$ in that order. Record a one for different parity and a zero for the same parity. For $E_6^+$ use the following lookup.]
 #table(columns: (1fr,1fr,1fr,1fr), stroke:none, inset:5pt,
@@ -4409,7 +4409,7 @@ For $T=J,K$ use the positive binary test on page 211 with $S=T i j$, and let $b_
 This is exactly the seven-word list on page 227, so the decoder also works for ties. Three comparisons of relative parity are optimal if these comparisons and height order are the only information. All seven words occur at any fixed distinct height germs after finite ramification. We claim no six-bit lower bound for the individual positive tests. The sharp *label* lower bound follows from pages 225 and 229.
 
 == More than the indices
-The signed projections through four labels recover the signed valuation set on all six by pages~235–236 of the foundation paper. For these conclusions it is enough to work with minors and signs in the classical critical algebra. The placed scalar interpretation supplies a measurement of each required colength and positive feasibility test. The assertion about the right class on page 219 still uses the specified boxes.
+The signed projections through four labels recover the signed valuation set on all six by pages~251–252 of the foundation paper. For these conclusions it is enough to work with minors and signs in the classical critical algebra. The placed scalar interpretation supplies a measurement of each required colength and positive feasibility test. The assertion about the right class on page 219 still uses the specified boxes.
 
 #raw("invariants/lab/e6_orientation.py") implements this rule with arbitrary input labels. The chart calculation tests all 41 representatives. The independent #raw("check_e6_orientation.py") uses minors over the rational polynomial ring on 71 arcs, including 50 with ties. For both signs it compares the recovered indices to the Hessians. It also reconstructs the full signed generators from the smaller projections.
 
@@ -4422,7 +4422,7 @@ Take the ordinary scalar table and the labelled height germs. In a test on page 
 
 #band[*Exceptional recovery theorem.* At the first weighted rescaling that separates any heights, suppose each limiting critical point has Hessian corank at most one. Then the coefficients on projections through *four labels* determine the real right class and all labelled indices. The hypothesis itself is decided by the unaugmented observations on page 234.]
 
-In particular this holds for every set of distinct first heights, with no box, general position or separation condition. It also holds whenever each first height occurs at most three times. In the case of distinct limiting positions only $2n-5$ coefficients are needed, including any required to fix the orientation. The scalar table can be truncated through four labels in ranks six and seven and five labels in rank eight by page~236 of the foundation paper.
+In particular this holds for every set of distinct first heights, with no box, general position or separation condition. It also holds whenever each first height occurs at most three times. In the case of distinct limiting positions only $2n-5$ coefficients are needed, including any required to fix the orientation. The scalar table can be truncated through four labels in ranks six and seven and five labels in rank eight by page~252 of the foundation paper.
 
 == The proof
 The first three rows of the evaluation action recover the affine coordinates of the limiting points up to a triangular change. When points coincide, determinants recover tangent directions and in some cases a quadratic coefficient as well. Rigidity of the critical equations then fixes the first polynomial. The local height inverses at its critical points determine the entire arc.
@@ -4478,7 +4478,7 @@ Let $S=J i,T=J k$ give equality with $abs(J)=j-1$. Use the same order on $J$ in 
 $ gamma_J>=s(w_(j+1)-w_j)+c_(i k)>0. $
 Here $j<n$. The coefficient in the test on $J i k$ with $i$ first and $k$ second is
 $ r_j (T) slash r_j (S). $
-To see this take the first $j$ original rows and expand their determinant on $J$ and a variable last label along that column. Divide by $t^(delta(J))$. This is an integral combination of rows, zero on $J$, attaining both coordinate minima of page~223 of the foundation paper. Their normalized ratio is the stated one, hence also the coefficient by page~228 there.
+To see this take the first $j$ original rows and expand their determinant on $J$ and a variable last label along that column. Divide by $t^(delta(J))$. This is an integral combination of rows, zero on $J$, attaining both coordinate minima of page~239 of the foundation paper. Their normalized ratio is the stated one, hence also the coefficient by page~244 there.
 
 #pagebreak()
 #tag[237   /   RECONSTRUCTION IN THE PLANE]
@@ -4659,7 +4659,7 @@ Consequently at the leftmost point the sign of the second derivative is the sign
 == Five and two in rank seven
 The two-point order is fixed as above. At the large center the limiting graph is $X=w-Y^3 slash (2w)+dots$. Take four labels there, then exchange the fourth for a label at the other center. Use $r_4$ on page 236 with rows $1,Y,X,Y^2$. The first determinant is a fixed nonzero multiple of the six leading pair differences, by the cubic coefficient. The second is a fixed nonzero multiple of the three differences of the retained triple, by the gap to $-w$. Reversing the five-point order changes just the second sign.
 
-The needed ratio sign would use five labels directly. Its complementary test uses four. All index parities were already determined above, so the identity on page~234 of the foundation paper gives the required sign from the smaller test. This fixes the last orientation.
+The needed ratio sign would use five labels directly. Its complementary test uses four. All index parities were already determined above, so the identity on page~250 of the foundation paper gives the required sign from the smaller test. This fixes the last orientation.
 
 #pagebreak()
 #tag[247   /   FROM FIRST POSITIONS TO ENTIRE ARCS]
@@ -4929,7 +4929,7 @@ The constants are identical for the two arcs, whereas $W$ changes sign. If $nu(W
 == The other determinant
 For $j=3$ use a label $q$ at a center off the repeated line. For $j=4$ take the unique exterior label on page 259. On $I q$ the first $j$ rows attain $D_j+p(I)$ with the same leading coefficient for both arcs. Divide just by the Vandermonde on $I$. The remaining condition at $j=3$ is the off-line condition. At $j=4$ the quadratic graph of $V=0$ is the one on page 259. Indeed along this axis the central gradient has order five, so $F_Z$ on page 258 forces the same quadratic coefficient. The exterior point misses that graph.
 
-On $S q$ expansion at $q$ gives a lower bound $D_(j+1)+d(S)$, using the next available weight in defining $D_5$. Thus $gamma_I>0$ by the strict weight increase, using $delta(I)>=D_(j-1)+p(I)$. The cofactor ratio distinguishes the arcs. This needs just a sign on five labels if $j=4$. Its exponents can use colengths through size four by the test with preliminary rows on page~223 of the foundation paper, since positivity of the conditional difference is already proved.
+On $S q$ expansion at $q$ gives a lower bound $D_(j+1)+d(S)$, using the next available weight in defining $D_5$. Thus $gamma_I>0$ by the strict weight increase, using $delta(I)>=D_(j-1)+p(I)$. The cofactor ratio distinguishes the arcs. This needs just a sign on five labels if $j=4$. Its exponents can use colengths through size four by the test with preliminary rows on page~239 of the foundation paper, since positivity of the conditional difference is already proved.
 
 #pagebreak()
 #tag[263   /   AN EXCEPTIONAL POINT INSIDE ANOTHER]
@@ -4997,7 +4997,7 @@ For instance the internal triple uses the nonzero quadratic coefficient times a 
 
 #band[All colengths through size three are even. Therefore every coefficient test through four labels gives exactly the same real number on the two sides.]
 
-Indeed on $J i k$ the leading coefficient ratio changes by $(-1)^(delta(J i)-delta(J k))$, as on page~233 of the foundation paper. This proves the claimed lower bound even with numerical coefficients, all scalar tables and the height germs.
+Indeed on $J i k$ the leading coefficient ratio changes by $(-1)^(delta(J i)-delta(J k))$, as on page~249 of the foundation paper. This proves the claimed lower bound even with numerical coefficients, all scalar tables and the height germs.
 
 In contrast, fix three internal labels $J$, a fourth internal $i$ and the exterior $k$. The five-label comparison is available by page 262 and changes sign since $39-34=5$. More explicitly the full conductor orders are $28+10$ on the internal labels and $28$ at $Q$, by the two Hessian scalings. The full colength is $147$. Complementation gives $delta(J i k)=22-147+4 dot 38+28=55$, so $gamma_J=55+22-39-34=4$.
 
@@ -5241,7 +5241,7 @@ Use zero on the inner labels in the row $v$. For the first row of the table take
 Normalize the long coordinate to point in the direction of $c X$. The central sign on page 193 is $C "sign"(c)^(n-1)$. On the positive choice two positions are negative. On the other choice all the exterior positions become negative in this orientation, leaving just one positive position. Thus the numbers of minima are $floor((N+1)/2)$ and zero. In odd rank the central sign is unchanged. In even rank the two signs differ. This proves the remaining lower bound of page 273.
 
 == Scope of the arithmetic obstruction
-Even an arbitrary choice of a countable coefficient field in advance permits this example. The height germs can be included in the common coefficient data since their coefficients lie in $k$. On the other hand, a positive real test can decide the missing sign by page 214. It allows a coefficient chosen by feasibility, which may be outside the common field. The lower bound is about fixed rows and their scalar readings. The integral action together with the mark has the stronger equivalence property on page~266 of the foundation paper.
+Even an arbitrary choice of a countable coefficient field in advance permits this example. The height germs can be included in the common coefficient data since their coefficients lie in $k$. On the other hand, a positive real test can decide the missing sign by page 214. It allows a coefficient chosen by feasibility, which may be outside the common field. The lower bound is about fixed rows and their scalar readings. The integral action together with the mark has the stronger equivalence property on page~282 of the foundation paper.
 
 == A rational check
 For computation set $z_i=c w_i$, $r=c^2 h$ and use $T=c tau$. Divide the inner equations by $c^2$. Then the whole system on page 278 is rational in $T$. In particular in the scaled exterior polynomial the inner factors are $W-T w_i$. The script #raw("invariants/lab/check_simple.py") lifts this system modulo $T^6$ for ranks five through thirteen, verifies both position orders and tests the leading minors on every triple. It also checks the univariate alternating examples through rank one hundred.
@@ -5529,7 +5529,7 @@ Consider an analytic potential whose residual germ starts with a homogeneous cub
 
 For the indices use only the initial terms of the height differences and the record of exact ties. For the class use the entire marked height germs.]
 
-The lower bounds already hold at equal pair orders by the reconstruction theorem on page~251 of the foundation. We prove the upper bounds. First we reconstruct a cubic polynomial from a possibly nonreduced critical scheme. When a singular point has two residual variables we use one exterior label in the measurements on that cluster. Finally the local inverses must agree in the same affine coordinates.
+The lower bounds already hold at equal pair orders by the reconstruction theorem on page~267 of the foundation. We prove the upper bounds. First we reconstruct a cubic polynomial from a possibly nonreduced critical scheme. When a singular point has two residual variables we use one exterior label in the measurements on that cluster. Finally the local inverses must agree in the same affine coordinates.
 
 == Recognizing the family
 In corank $k$ the quotient by the central derivatives has length at least $1+binom(k+1,2)$ by retaining degrees through two. For $k=3$ there are twenty monomials through degree three and at most twelve relations. Equality at length eight requires three independent quadratic derivatives without linear syzygy. There can be no common projective zero. Indeed the fourth power of the maximal ideal then vanishes by the length count. Every quartic must therefore be in the ideal of those three quadrics, since no lower cancellations are possible.
@@ -5545,7 +5545,7 @@ Discard a common constant. For the coefficients of the lower basis elements of d
 
 #band[All points are bounded after rescaling. There are at least two distinct limiting positions, called centers, and their heights are not all equal. In particular $s$ is the least pair order and $3s$ is the first height order.]
 
-An unbounded sequence would give a nonzero common zero of the leading derivatives. The critical algebra of $F$ has length eight by reduction in highest degree, as on page~253 of the foundation. Each local length equals the number of sheets there. By page 299 every such length is at most six and every local germ is simple.
+An unbounded sequence would give a nonzero common zero of the leading derivatives. The critical algebra of $F$ has length eight by reduction in highest degree, as on page~269 of the foundation. Each local length equals the number of sheets there. By page 299 every such length is at most six and every local germ is simple.
 
 Suppose the common height were $h$. At each center the weighted Euler identity in local normal form puts $F-h$ in the local maximal ideal times the gradient ideal. Global reduction in degree three gives $F-h=V dot nabla F$ with an affine field $V$ vanishing at each center, by page 239 in three variables. Its linear part is one third of the identity by the absence of linear syzygies of the top derivatives. This contradicts the two centers.
 
@@ -5709,7 +5709,7 @@ These arguments do not assume that the observer is given the scaled order. We wi
 #pagebreak()
 #tag[308   /   A CUBIC WITH DISTINCT LINES]
 = Calibrating the exterior plane at $D_4$
-In this case every triple at $P$ is a basis triple on page 307. The projection kills a one-dimensional ideal in the special local algebra, necessarily the socle, which is exactly the square of the maximal ideal. Thus the exterior $x$ coordinates are determined. Also the local triple determinant ratios give relative signs of the local Hessian determinants on the four labels, by the complementary test on page~234 of the foundation. Indeed the complementary test on two labels uses the unit row. Pages 50 and 257 then give the local plane indices, using only height comparisons. Add the negative rank of the square of sign $h$.
+In this case every triple at $P$ is a basis triple on page 307. The projection kills a one-dimensional ideal in the special local algebra, necessarily the socle, which is exactly the square of the maximal ideal. Thus the exterior $x$ coordinates are determined. Also the local triple determinant ratios give relative signs of the local Hessian determinants on the four labels, by the complementary test on page~250 of the foundation. Indeed the complementary test on two labels uses the unit row. Pages 50 and 257 then give the local plane indices, using only height comparisons. Add the negative rank of the square of sign $h$.
 
 #band[Choose two incident edges at $P$ with independent leading vectors $v_1,v_2$. Use these as the basis of the kernel plane. Then every exterior position and every leading vector internal to any exterior center are known in the same three-dimensional frame.]
 
@@ -5755,7 +5755,7 @@ All parallelism and orientation comparisons on incident edges in pages 211–213
 = Three exterior positions counted with length
 For $D_5$ a triple is a basis triple on page 307 exactly when its complementary pair within the cluster points along the long direction. Indeed the special local algebra in normal form has
 $ U V=0, quad V^2=c U^3, quad U^4=0, quad c!=0. $
-The kernel of the long pair projection is generated by $V,U^2$. Its annihilator is the square of the maximal ideal. Use complementary ideals on page~236 of the foundation. Conversely any other pair kernel has a linear term involving $U$, which does not annihilate $U^2$.
+The kernel of the long pair projection is generated by $V,U^2$. Its annihilator is the square of the maximal ideal. Use complementary ideals on page~252 of the foundation. Conversely any other pair kernel has a linear term involving $U$, which does not annihilate $U^2$.
 
 Nonexceptional pairs are exactly the long pairs and they are detected by page 212. Thus we have the exterior $x$ coordinates. For the last test on page 214, each triple obtained by omitting one of the two compared labels has a complementary pair containing the unused exterior member of the *local* five labels. It is a long pair. Hence page 307 gives that sign also. This determines the local indices and, given full heights, all parameters up to reflection of $V$.
 
@@ -5822,9 +5822,9 @@ Thus the longer position is $D_5$. Its leading directions at minimum contact fol
 == Comparing a label at $P$ to one at $Q$
 Let $S$ be the detected basis triple and $I$ its complementary triple among the six. In the local special algebra
 $ R=RR[U,V] slash (U^3,V^2) $
-with $U$ long, the square of the maximal ideal is its own annihilator. Thus $I$ is also a basis by page~236 of the foundation. Keep a long pair from $S$ and write $i$ for its remaining label. The special algebra on $I i$ is the quotient by the annihilator of the kernel of that pair, namely the quotient by $(U V)$. Indeed the pair kernel is $(V,U^2)$.
+with $U$ long, the square of the maximal ideal is its own annihilator. Thus $I$ is also a basis by page~252 of the foundation. Keep a long pair from $S$ and write $i$ for its remaining label. The special algebra on $I i$ is the quotient by the annihilator of the kernel of that pair, namely the quotient by $(U V)$. Indeed the pair kernel is $(V,U^2)$.
 
-On that quotient the rows $1,y,z,x$ are independent. The linear part of $y$ is a multiple of $V$, $z$ has nonzero $U$ component, and the graph of $x$ contains $-c z^2 slash (6h)$ modulo $y^2$ and cubic terms. Thus the colength on $I i$ is $3s+delta_P (I i)$. On $I q$ it is $3s+delta_P (I)$ for $q$ at $Q$. The union bound of page 307 and $delta(I)>=2s+delta_P (I)$ give conditional difference at least $s$. The complementary test on page~234 of the foundation uses five labels too. Together they give the relative Hessian sign at $i,q$.
+On that quotient the rows $1,y,z,x$ are independent. The linear part of $y$ is a multiple of $V$, $z$ has nonzero $U$ component, and the graph of $x$ contains $-c z^2 slash (6h)$ modulo $y^2$ and cubic terms. Thus the colength on $I i$ is $3s+delta_P (I i)$. On $I q$ it is $3s+delta_P (I)$ for $q$ at $Q$. The union bound of page 307 and $delta(I)>=2s+delta_P (I)$ give conditional difference at least $s$. The complementary test on page~250 of the foundation uses five labels too. Together they give the relative Hessian sign at $i,q$.
 
 #pagebreak()
 #tag[316   /   FINISHING THE TRIPLE LINE]
@@ -6116,14 +6116,14 @@ For nonzero parameter, zero itself cannot be a simple critical point of an odd f
 Indeed some limiting height is nonzero by page 298. Equivalently, at most two of the four limiting projective directions counted with length lie on $L_*=0$, by page 332. An opposite pair has contact $s$. For descent both $2s$ and $3s$ must be integers.
 
 == The four directions at nonzero parameter
-If $h_1>0$, put $L=1$ as an affine chart at each sufficiently small positive parameter. The polar comparison on pages~382–383 of the foundation paper identifies the problem with a plane cubic of critical values
+If $h_1>0$, put $L=1$ as an affine chart at each sufficiently small positive parameter. The polar comparison on pages~398–399 of the foundation paper identifies the problem with a plane cubic of critical values
 $ g_i=-4 slash (9 h_i^2). $
 This transformation is strictly increasing. Conversely homogenizing that plane cubic gives exactly the odd potential with the prescribed heights. The radial sign adds one negative direction at each positive height. Pages 52–53 therefore give the table on page 329. With ties retain a lower extremum only if $h_1<h_2$, an upper one only if $h_3<h_4$. There must be at least one extremum.
 
 #pagebreak()
 #tag[331   /   THE ZERO LEVEL]
 = When an opposite pair is tied at zero
-At a fixed parameter take $z=L$. The cubic $C(x,y,0)$ has a repeated projective root precisely when a critical direction lies on $z=0$, by page~383 of the foundation. It cannot vanish identically by smoothness. Thus only one direction can occur. A simple critical point there requires a double root, as the triple-root computation on page 332 shows.
+At a fixed parameter take $z=L$. The cubic $C(x,y,0)$ has a repeated projective root precisely when a critical direction lies on $z=0$, by page~399 of the foundation. It cannot vanish identically by smoothness. Thus only one direction can occur. A simple critical point there requires a double root, as the triple-root computation on page 332 shows.
 
 Use $x^2 y$ for the restriction. On $z=1$ the cubic has nonzero $y^2$ coefficient by smoothness at the repeated root. By translations remove the $x^2,x y$ terms to get
 $ g=x^2 y+c y^2+d x+e y+g_0. $
@@ -6148,7 +6148,7 @@ The pair at infinity again has $c y^2=-3$ and hyperbolic $y,z$ block. The kernel
 
 #band[The number of $h_i$ of order greater than $r$ is at most two. Here an identically zero height has order infinity. Indeed each such pair contributes one to the length at the unique zero direction.]
 
-The count uses flatness of the scaled algebra or of its polar quotient on page~384 of the foundation. For a real splitting the limiting direction has real lifts. This also shows directly why three vanishing normalized magnitudes cannot be prescribed, even though the four-value problem on a punctured disk may have three different solutions at each parameter.
+The count uses flatness of the scaled algebra or of its polar quotient on page~400 of the foundation. For a real splitting the limiting direction has real lifts. This also shows directly why three vanishing normalized magnitudes cannot be prescribed, even though the four-value problem on a punctured disk may have three different solutions at each parameter.
 
 == Local choices at a double point
 When two directions are small, focus on one end of the limiting zero pair. The two nearby heights there must be distinct. Up to simultaneous negation and exchange of ends, the choices are
@@ -6170,7 +6170,7 @@ All strict comparisons are between germs, so that an arbitrarily late separation
 == No small magnitude
 The rescaled heights $H_i=t^(-r) h_i$ are units. Apply the plane inverse to the four negative functions $b_i=-4 slash (9 H_i^2)$. The cubic may now have several limiting critical points. One way to justify the construction directly is to use pages 50–58 on the heights $t^3 b_i$, then substitute $t$ times the plane coordinates and divide by $t^3$. This division is analytic. The scale on page 56 is at least one, so by page 55 the quadratic and linear parameters have orders at least one and two. The constant has order at least three by evaluation at a critical point.
 
-The resulting plane cubic has smooth top at zero and no zero critical value. Homogenize by page~382 of the foundation, take the odd potential on page 330, and restore the scale $t^s$. Conversely any solution in this case gives just such a plane cubic since the limiting directions avoid the zero hyperplane.
+The resulting plane cubic has smooth top at zero and no zero critical value. Homogenize by page~398 of the foundation, take the odd potential on page 330, and restore the scale $t^s$. Conversely any solution in this case gives just such a plane cubic since the limiting directions avoid the zero hyperplane.
 
 For $m=1,2$, the limiting exterior positions may coalesce. We show next that their possible local deformations and those at the zero direction are independent.
 
@@ -6186,7 +6186,7 @@ Choose four such variations giving a basis. Use the same local flow and inverse 
 == One small direction
 Use the limiting plane construction on page 331 with the three exterior negative heights obtained from the nonzero limits of $H_i$. The univariate quartic may have a multiple critical point. If the two larger values agree in the limit above the smallest, take a simple minimum and a double critical point above it, for example a primitive with derivative proportional to $(x+2)(x-1)^2$. If all three agree, take a fourth power and a constant. The other cases use the ordinary quartic inverse, allowing two equal minima.
 
-The local exterior height change from $g$ to the positive height has strictly positive derivative at each limiting value by page~383 of the foundation. Hence the positive fourth-power sign at a triple, and the ordered maximum and minimum at a double, persist in the residual variables. Any admissible nearby triple occurs by pages 247 and 58. At the simple zero pair choose $H_1$ or $-H_1$ at one end. If $H_1!=0$ these choices give the two different lists in the theorem.
+The local exterior height change from $g$ to the positive height has strictly positive derivative at each limiting value by page~399 of the foundation. Hence the positive fourth-power sign at a triple, and the ordered maximum and minimum at a double, persist in the residual variables. Any admissible nearby triple occurs by pages 247 and 58. At the simple zero pair choose $H_1$ or $-H_1$ at one end. If $H_1!=0$ these choices give the two different lists in the theorem.
 
 Conversely the exterior residual quartic has a strictly highest middle value when its three positions are simple. At a double it splits into a higher maximum and a minimum, and at a triple it splits as a positive fourth power. In each case the highest exterior value is unique. This proves the necessity of $h_3<h_4$ and the last index three for $m=1$.
 
@@ -6207,20 +6207,20 @@ The derivative of linear comparison at the limiting matrix has rank nine by the 
 #pagebreak()
 #tag[336   /   THE BINARY DECODER]
 = Two bits on five labels
-At each nonzero parameter choose the positive representative from each opposite pair, with one arbitrary representative at an exact zero. Denote the labels by $1,2,3,4$ as on page 329. Let $c_i$ be their linear relation coefficients. The signs of their ratios are the relative signs of the three-state Hessian determinants by page~388 of the foundation.
+At each nonzero parameter choose the positive representative from each opposite pair, with one arbitrary representative at an exact zero. Denote the labels by $1,2,3,4$ as on page 329. Let $c_i$ be their linear relation coefficients. The signs of their ratios are the relative signs of the three-state Hessian determinants by page~404 of the foundation.
 
 #band[The index at label 3 is always two. Compare 1 to 3 and 4 to 3. For positive representatives the first comparison distinguishes one from two and the second distinguishes two from three. At the zero pair the first comparison assigns its two different indices.]
 
 The opposite index is three minus the given one. At nonzero height ties the index within each tied group is constant. Thus the tests give the entire labelled list and distinguish all choices on page 333. At a nonpositive result for the binary feasibility query the successful coefficient is negative. With columns $k,-k,l$ held at zero, the coefficient comparing $i$ to 3 has the sign of $-c_i slash c_3$. Hence a positive answer indicates *different* parity.
 
 == Choosing the other two labels
-In each test $k,l$ are the remaining two indices. Retain both ends of $k$ and the positive representative of $l$. These five labels must permit the alignment on page~387 of the foundation. Any two positive representatives with nonzero normalized limiting heights already agree in orientation whenever they approach the same direction, by their heights.
+In each test $k,l$ are the remaining two indices. Retain both ends of $k$ and the positive representative of $l$. These five labels must permit the alignment on page~403 of the foundation. Any two positive representatives with nonzero normalized limiting heights already agree in orientation whenever they approach the same direction, by their heights.
 
 If two magnitudes are small take $k=2$ in the first test and $k=1$ in the second. Any alignment of the two small directions is possible by reversing the complete pair, which does not change the answer. With at most one small direction any remaining pair works. The original order in the odd normal form gives the same observations by analytic coordinate change.
 
 If the pairing was not supplied, distinct nonzero magnitudes identify the pairs, and two exact zeros identify one pair. With a tie at an outer end the table already gives a unique answer. At just a middle tie take $k=4$ in the first test and $k=1$ in the second. The middle magnitudes cannot both be small since that would give at least three small directions.
 
-Thus the ordinary scalar table through five gives the required exponents by page 211. With the pairing given use the alternative on pages~389–390 of the foundation. No numerical coefficient has to be read.
+Thus the ordinary scalar table through five gives the required exponents by page 211. With the pairing given use the alternative on pages~405–406 of the foundation. No numerical coefficient has to be read.
 
 #pagebreak()
 #tag[337   /   BOTH LOWER BOUNDS]
@@ -6235,14 +6235,14 @@ There is no parallelogram on page 52 since the $g_i$ satisfy no additive relatio
 Indeed over $K(a,b,C)$ the $g_i$ are distinct monic linear polynomials in $c$. Thus the square classes of $-1 slash g_i$ are independent by their orders at these four linear factors. Adjoining the four square roots therefore has degree sixteen. The identifications can use the chosen positive roots, whether or not they preserve other signs.
 
 == Four labels
-Write $p_i$ for the affine positions with initial coordinate one. The scaled representatives are $a_i p_i$. Their linear relation has entries $rho_i slash a_i$ from page 52. No signed sum of these entries vanishes, by linear independence of the four square roots over the smaller field. Hence one label per direction gives four affinely independent positions. The same is true with exactly one opposite pair and two other directions by the determinants on page~387 of the foundation. Such projections give all values congruent modulo $t$.
+Write $p_i$ for the affine positions with initial coordinate one. The scaled representatives are $a_i p_i$. Their linear relation has entries $rho_i slash a_i$ from page 52. No signed sum of these entries vanishes, by linear independence of the four square roots over the smaller field. Hence one label per direction gives four affinely independent positions. The same is true with exactly one opposite pair and two other directions by the determinants on page~403 of the foundation. Such projections give all values congruent modulo $t$.
 
 For two opposite pairs the order consists of constants, $t$ times all rows odd on the pairs and $t^2$ times the normalization. Indeed the two directions are independent, and a quadratic can distinguish the even values. This description too is common. Smaller sets follow by projection.
 
 #pagebreak()
 #tag[338   /   WHAT THE SCALARS MISS]
 = Even complete stationary tables agree
-The field identifications on page 337 carry the normal forms and all labelled positions to each other. They preserve the order of every minor on the disk. Thus the original scalar tables agree on every labelled subset. For stationary lifts through any finite order adjoin the derivative columns and take their kernel as on page~262 of the foundation. The same argument applies with any additional common rows over $K(a_1,dots,a_4)[[t]]$. The real Smith lists are unchanged by extension of the coefficient field.
+The field identifications on page 337 carry the normal forms and all labelled positions to each other. They preserve the order of every minor on the disk. Thus the original scalar tables agree on every labelled subset. For stationary lifts through any finite order adjoin the derivative columns and take their kernel as on page~278 of the foundation. The same argument applies with any additional common rows over $K(a_1,dots,a_4)[[t]]$. The real Smith lists are unchanged by extension of the coefficient field.
 
 #band[Four labels cannot suffice even with the complete height germs and all these separate scalar data. At least two binary answers are needed when the input before asking questions is identical for all three classes.]
 
@@ -6252,7 +6252,7 @@ Indeed the integral projection itself determines the answer to any membership te
 With fixed ordered positive heights normalized at the largest scale one may instead see different polar colengths before asking any sign questions. To make this precise use the notation on page 333. For $m=0$ use the three consecutive gaps of the four values $t^3 b_i$ and apply page 56. Denote the plane base depth by $d$ and the extra contacts by $c_(i j)$. On $j$ directions the polar colength is
 $ b'_j (d-1)+sum_({a,b} subset.eq J) c_(a b), quad
  (b'_0,dots,b'_4)=(0,0,1,2,4). $
-Indeed page 59 gives the colength before dividing plane coordinates by $t$. The cost of that scaling is $b'_j$ by the conic basis on page~386 of the foundation. This formula also covers coincidences at a nonzero normalized value.
+Indeed page 59 gives the colength before dividing plane coordinates by $t$. The cost of that scaling is $b'_j$ by the conic basis on page~402 of the foundation. This formula also covers coincidences at a nonzero normalized value.
 
 For $m=1,2$ the polar clusters are all curvilinear or simple. Their polar colengths on any restriction are the sums of pair contacts of the directions retained. This follows by the local Vandermonde and the product decomposition at distinct centers. Pages 339–340 give those contacts and the exact descent rules.
 
@@ -6287,7 +6287,7 @@ Indeed each limiting cluster here has length at most two. For the exterior pair 
 == An example distinguishing the two scales
 Take the four nonnegative functions
 $ t^6, quad t^6+t^7, quad t^3, quad 2t^3. $
-Then $r=3$, $m=2$, $a=0$. At Upper the two small representatives of the same sign are near opposite ends of the zero direction. The signed gap at one end has order six before scaling, so $b=1$. At Both they are near the same end, and $b=4 slash 3$. Thus one class exists on the original disk and the other needs a cubic ramification. Their polar pair colengths are different. The ordinary scalar readings on full pairs already detect the change by page~389 of the foundation.
+Then $r=3$, $m=2$, $a=0$. At Upper the two small representatives of the same sign are near opposite ends of the zero direction. The signed gap at one end has order six before scaling, so $b=1$. At Both they are near the same end, and $b=4 slash 3$. Thus one class exists on the original disk and the other needs a cubic ramification. Their polar pair colengths are different. The ordinary scalar readings on full pairs already detect the change by page~405 of the foundation.
 
 By contrast three magnitudes of order higher than $r$ preclude any odd solution with smooth central cubic. This is an obstruction at the closed point of the parameter disk even when the prescribed eight values are distinct at each small nonzero parameter.
 
@@ -6365,9 +6365,9 @@ The file `check_odd_cubic.py` verifies the polynomial identities, modular certif
 #pagebreak()
 #part[XXV   /   The real flex and the central form][344   /   REAL INVARIANTS]
 = Which flex gives the observed family? <given-form>
-The four-value inverse on page 50 has a geometric meaning. With distinct values it chooses a flex tangent of the plane cubic on page~397 of the foundation. The full marked action makes the choice. We now ask whether a supplied central form in the odd inverse of page 329 can do the same. We will also remove the scalar table from that theorem.
+The four-value inverse on page 50 has a geometric meaning. With distinct values it chooses a flex tangent of the plane cubic on page~413 of the foundation. The full marked action makes the choice. We now ask whether a supplied central form in the odd inverse of page 329 can do the same. We will also remove the scalar table from that theorem.
 
-Take a real plane cubic $g$ realizing four distinct real heights $b_1<dots<b_4$. Write $P(w)=product_i (w-b_i)$ and let $F_w$ be the ternary homogenization of $g-w$. Use the invariants $S,T,D_0$ of page~398 of the foundation, and define
+Take a real plane cubic $g$ realizing four distinct real heights $b_1<dots<b_4$. Write $P(w)=product_i (w-b_i)$ and let $F_w$ be the ternary homogenization of $g-w$. Use the invariants $S,T,D_0$ of page~414 of the foundation, and define
 $ U(w)=T(F_w) slash (72 abs(D_0)), quad
  V(w)=S(F_w) slash (72 abs(D_0))^(2 slash 3). $
 Thus $U^2-P=V^3$. The quadratic $U$ is the flex polynomial $Q$ times the sign of $D_0$. The polynomial $V$ is affine.
@@ -6385,7 +6385,7 @@ For the odd inverse with nonzero scaled heights $H_i$, take $b_i=-4 slash (9 H_i
 #pagebreak()
 #tag[345   /   ORDERING THE REAL FLEXES]
 = A strict inequality outside the heights
-The signs of $U$ at the four heights are the negatives of the plane Hessian determinant signs, by page~398 of the foundation. The leading sign is that of $D_0$. It is the negative of the product of the four Hessian signs. Indeed in the coordinates of page 341 with arbitrary coefficients the same calculation gives $D_0=J K+J M+K M$ and fourth determinant $-J K M slash D_0$.
+The signs of $U$ at the four heights are the negatives of the plane Hessian determinant signs, by page~414 of the foundation. The leading sign is that of $D_0$. It is the negative of the product of the four Hessian signs. Indeed in the coordinates of page 341 with arbitrary coefficients the same calculation gives $D_0=J K+J M+K M$ and fourth determinant $-J K M slash D_0$.
 
 #table(columns:(30%,15%,12%,12%,12%,19%),stroke:none,inset:4pt,
  fill:(x,y)=>if calc.even(y){rgb("#eaf5f6")},
@@ -6409,7 +6409,7 @@ Use the notation $r,s,m,H_i$ of pages 330–333. For $m=0$ all the $H_i$ are uni
 
 #band[*Central form theorem.* For $m=0$ with at least two different $b_i$, the central cubic and the heights alone determine the answer. Match $cal(T)$ with $U(0) slash sqrt(P(0))$. If all four $b_i$ coincide, Lower and Upper have the same central form whenever both occur, and Both has a different one. For $m=1,2$ all admissible answers have the same central form.]
 
-The limits are unambiguous. The three choices are continuous on the open ordered chamber by local inversion on page~395 of the foundation and constancy of the signs. The finite map on page~393 there gives bounded coefficients near a finite height tuple, with only finitely many limit candidates. Intersect the open chamber with shrinking balls about the tuple. The intersection of the nested compact closures of the images is connected and finite, hence a singleton. The coefficients of $V$ also converge by taking real cube roots at two points. For exact ties among simple critical points, perturb the heights slightly by the same invertible differential. The limiting choice still applies to that polynomial.
+The limits are unambiguous. The three choices are continuous on the open ordered chamber by local inversion on page~411 of the foundation and constancy of the signs. The finite map on page~409 there gives bounded coefficients near a finite height tuple, with only finitely many limit candidates. Intersect the open chamber with shrinking balls about the tuple. The intersection of the nested compact closures of the images is connected and finite, hence a singleton. The coefficients of $V$ also converge by taking real cube roots at two points. For exact ties among simple critical points, perturb the heights slightly by the same invertible differential. The limiting choice still applies to that polynomial.
 
 == Separating Lower from Upper
 Suppose $b_1<b_4$. In the Lower case the determinant at the fourth point remains nonzero in the scaled limit. Indeed its group contains only saddles. By page 56 applied to the auxiliary heights on page 333 there is no extra contact in this group. The base depth there is one, so the fourth point is simple after division of the plane coordinates by the parameter. The analogous statement holds at the first point for Upper.
@@ -6419,7 +6419,7 @@ Thus the first difference on page 345 still has strict opposite signs at the end
 #pagebreak()
 #tag[347   /   THE CASES OF AMBIGUITY]
 = At most one bit with a known central form
-If all four $b_i$ agree, write their common value as $b$. The only monic $Q$ in the inverse algebra is $(w-b)^2$ by page~393 of the foundation. The leading signs on page 345 give $cal(T)=1$ for Lower and Upper, and $-1$ for Both. The limiting plane cubic is a translated homogeneous binary cubic plus the constant $b$. Indeed the base depth on page 346 now exceeds one. All positions coalesce and the normalized quadratic and linear terms vanish by page 55. The two binary tops at Lower and Upper have positive discriminant, so both have three real projective roots. They are linearly equivalent by matching these three roots and absorbing the real scalar. Homogenization gives the same real ternary central class.
+If all four $b_i$ agree, write their common value as $b$. The only monic $Q$ in the inverse algebra is $(w-b)^2$ by page~409 of the foundation. The leading signs on page 345 give $cal(T)=1$ for Lower and Upper, and $-1$ for Both. The limiting plane cubic is a translated homogeneous binary cubic plus the constant $b$. Indeed the base depth on page 346 now exceeds one. All positions coalesce and the normalized quadratic and linear terms vanish by page 55. The two binary tops at Lower and Upper have positive discriminant, so both have three real projective roots. They are linearly equivalent by matching these three roots and absorbing the real scalar. Homogenization gives the same real ternary central class.
 
 For $m=1,2$ the construction on pages 334–335 starts from the very same limiting polynomial for all answers. The choices enter only in the deformation. Uniqueness for a given answer proves that its central form must be this one up to real linear equivalence.
 
@@ -6447,7 +6447,7 @@ To check the four-label projections, any three representative vectors at the lim
 $ 1, sqrt(77 slash 3), sqrt(61) slash 2, sqrt(15). $
 These are independent by the distinct square classes. Thus the same descriptions as on page 337 hold for all four-label projections. The two opposite pairs case uses only independence of their limiting directions and separation by a quadratic.
 
-The Hessian orders are three at all eight points and the total colength is twelve. The complement formula on page~234 of the foundation gives every remaining colength from the smaller ones. The full ordinary scalar tables therefore agree. This proves sharpness on page 347.
+The Hessian orders are three at all eight points and the total colength is twelve. The complement formula on page~250 of the foundation gives every remaining colength from the smaller ones. The full ordinary scalar tables therefore agree. This proves sharpness on page 347.
 
 #pagebreak()
 #tag[349   /   PREPARING THE QUERIES]
@@ -6460,12 +6460,12 @@ Use a common splitting disk and express depths as integers on it. Only the order
 
 For a candidate $P$ use its polar colengths $delta_P$ from pages 338–340. Write $E$ for the four directions, and compute
 $ d_i (P)=2s+delta_P (E)-delta_P (E without {i}). $
-Compare $i,j$ on the five labels of page 336, using the exponents $d_i (P)-1,d_j (P)-1$. A true candidate gives a positive answer just for different parity by pages~387–390 of the foundation.
+Compare $i,j$ on the five labels of page 336, using the exponents $d_i (P)-1,d_j (P)-1$. A true candidate gives a positive answer just for different parity by pages~403–406 of the foundation.
 
 == Certifying a negative answer
 Suppose instead the actual candidate is $R$. If the two differences
 $ d_i (P)-d_i (R), quad d_j (P)-d_j (R) $
-are unequal with at least one nonpositive, the answer must be negative. To see this, impose zeros at the three common labels. The normalized two-coordinate order is the congruence of page~228 of the foundation with exponent $gamma>0$ and unit multiplier. The normalized orders of the two proposed entries equal $gamma-1$ plus the displayed differences. A negative order precludes membership. For nonnegative orders, if the smaller is below $gamma$, the two orders must be equal. This proves the test for rejection.
+are unequal with at least one nonpositive, the answer must be negative. To see this, impose zeros at the three common labels. The normalized two-coordinate order is the congruence of page~244 of the foundation with exponent $gamma>0$ and unit multiplier. The normalized orders of the two proposed entries equal $gamma-1$ plus the displayed differences. A negative order precludes membership. For nonnegative orders, if the smaller is below $gamma$, the two orders must be equal. This proves the test for rejection.
 
 This argument allows us to choose a query which works only in a specified case, even when the deletion costs used by the query have yet to be determined.
 
@@ -6489,14 +6489,14 @@ When the central form is supplied, at most two candidates remain including label
 #pagebreak()
 #tag[351   /   COMPUTING THE LIMITS]
 = A direct calculation at repeated values
-For $m=0$ the selection rule on page 346 can be used without an auxiliary path of distinct values. Use the affine inverse of page~402 of the foundation for every class allowed by the *limiting* outer comparisons. In those cases there is a realization with four simple points. For the remaining candidates use the following formulas.
+For $m=0$ the selection rule on page 346 can be used without an auxiliary path of distinct values. Use the affine inverse of page~418 of the foundation for every class allowed by the *limiting* outer comparisons. In those cases there is a realization with four simple points. For the remaining candidates use the following formulas.
 
 #band[If $b_1=b_2$, set $z=w-b_1$, $e=sqrt((b_3-b_1)(b_4-b_1))$. Then
 $ U_"Lower"=z(z+e), quad U_"Both"=-z(z-e). $
 If $b_3=b_4$, set $z=w-b_4$, $e=sqrt((b_4-b_1)(b_4-b_2))$. Then
 $ U_"Upper"=z(z-e), quad U_"Both"=-z(z+e). $]
 
-For the lower equality, both indicated candidates have a zero at $b_1$ by the sign change on page 345. Put $Q=z(z+c)$ after translation, choosing the monic sign. The minors on page~400 of the foundation at zero constant term force $c^2=e^2$. For $b_1<b_3<b_4$ the signs at $b_3$ determine which root to use. Continuity gives the formula for all remaining ties. The upper equality follows by reflection. The two prescriptions for Both agree where they overlap.
+For the lower equality, both indicated candidates have a zero at $b_1$ by the sign change on page 345. Put $Q=z(z+c)$ after translation, choosing the monic sign. The minors on page~416 of the foundation at zero constant term force $c^2=e^2$. For $b_1<b_3<b_4$ the signs at $b_3$ determine which root to use. Continuity gives the formula for all remaining ties. The upper equality follows by reflection. The two prescriptions for Both agree where they overlap.
 
 == Reproducing the decisions
 The function `limiting_quadratics` in the foundation's `inverse_algebra.py` returns all three polynomials for ordered rational plane values. For a simple solution its algebraic numbers are expressed in the real root specified by the solver. The function `ternary_invariants` computes the two Hessian coefficients of page 344.
@@ -6522,14 +6522,14 @@ in the projected ordinary order. Use the same parameter as in the boxes. The nex
 
 At three labels identification is impossible in every row by page 225. For $E_6^-$ use the reversed and negated box of page 219. The same costs apply. At $E_8$ the last saving in worst depth is possible with just two tests above four labels. On the other hand allowing a fifth label alone strictly improves mean depth.
 
-The group counts use the classical real component numbers on page 222. The decision calculation below uses the individual signs certified on pages 224–225. A trace description of the full space of inverse classes appears on page~416 of the foundation paper.
+The group counts use the classical real component numbers on page 222. The decision calculation below uses the individual signs certified on pages 224–225. A trace description of the full space of inverse classes appears on page~432 of the foundation paper.
 
 #pagebreak()
 #tag[353   /   THE AVAILABLE BITS]
 = Exhausting the possible first answers
 For $k=abs(S)$ the bit is the comparison of two cofactors of the first $k-1$ columns in the weight order of page 223. Their zero-based row positions in the increasing list $S$ give the two alternating signs on page 225. All minors in question are nonzero throughout the boxes. At $E_8$ the certificate retains also the minors of size four, on the columns $1,Y,X,Y^2$.
 
-For larger sets use the complementary identity on page~234 of the foundation. The comparison on $S$ for $i,j$ and the comparison on $(E without S) union {i,j}$ agree exactly when the two Hessian determinants have different signs. On a pair the bit is always positive. Thus the signs through size four and the index list of each proposed chart give its answer to every possible test.
+For larger sets use the complementary identity on page~250 of the foundation. The comparison on $S$ for $i,j$ and the comparison on $(E without S) union {i,j}$ agree exactly when the two Hessian determinants have different signs. On a pair the bit is always positive. Thus the signs through size four and the index list of each proposed chart give its answer to every possible test.
 
 #band[At $E_8$ there are 1764 questions on sets of three or more labels. For each allowed size bound, minimize the larger child over all possible first questions. The results for $k=4,5,6$ are respectively
 $ 2332, quad 2077, quad 2030. $]
@@ -6538,7 +6538,7 @@ The counts follow by enumeration. A direct way to reproduce it is to put one bit
 
 A depth-twelve search can accommodate at most $2^11=2048$ classes after its first question. This proves the lower bound of thirteen at both four and five labels. At six labels the information bound from $4056>2^11$ is attained, as the construction on page 354 shows.
 
-The ordinary scalar readings cannot improve these costs since their values are independent of the chart by page 223. Even arbitrary monomial exponents on the two entries cannot improve the worst case. On constant normalized heights the congruence on page~228 of the foundation has constant unit representative. Indeed the minimizing cofactors are powers times constants. Thus an exponent choice gives either a constant answer or this same bit.
+The ordinary scalar readings cannot improve these costs since their values are independent of the chart by page 223. Even arbitrary monomial exponents on the two entries cannot improve the worst case. On constant normalized heights the congruence on page~244 of the foundation has constant unit representative. Indeed the minimizing cofactors are powers times constants. Thus an exponent choice gives either a constant answer or this same bit.
 
 #pagebreak()
 #tag[354   /   MATCHING THE LOWER BOUNDS]
@@ -6602,7 +6602,7 @@ For each central type the export stores the target heights and the base-two expo
 == Scope of the count
 The costs are for the analytic class, with the central real form as specified. Recovering only the index list can take fewer answers. The individual queries in the count ask for positive feasibility of the displayed two-entry rows. A numerical coefficient, a test with several independently variable entries or an unrestricted measurement on the full order can have a different cost.
 
-Even if separate stationary scalar tables with common number field rows are free, the same worst-case lower bounds hold within these boxes. Choose rational normalized heights as on page~415 of the foundation. The transitivity there gives identical separate data simultaneously on every candidate. The sign patterns remain the certified ones. This rational choice is an existence argument, independent of the specific center used for numerical verification.
+Even if separate stationary scalar tables with common number field rows are free, the same worst-case lower bounds hold within these boxes. Choose rational normalized heights as on page~431 of the foundation. The transitivity there gives identical separate data simultaneously on every candidate. The sign patterns remain the certified ones. This rational choice is an existence argument, independent of the specific center used for numerical verification.
 
 #pagebreak()
 #part[XXVII   /   Positive samples on symmetric matrices][357   /   A FOUR BY FOUR MODEL]
@@ -6636,7 +6636,7 @@ There is a second result for exact jet control. Here use all symmetric positive 
 These are different resource counts. With diagonal samples there are $n-1$ independent normalized entries. With general samples there are $binom(n+1,2)-1$. For the linear realization theorem we charge only the former. The fixed diagonal *covariance* spaces of page 173 obey the stronger commutativity constraint. Page 368 settles the growth question in both classes by changing the coordinates used for interpolation.
 
 == Proof
-The starting point is the symmetric inverse on pages~419–425 of the foundation. A tree of matrix blocks supplies independent coefficient functionals and an orthogonal basis makes selected diagonal measurements sufficient. To turn this into a statistical realization we must solve an additional positive moment problem for the determinant of the same matrices. We do this on pages 359–361. For the exact planar minimum we will replace the tree by a path or cycle with a reflection symmetry.
+The starting point is the symmetric inverse on pages~435–441 of the foundation. A tree of matrix blocks supplies independent coefficient functionals and an orthogonal basis makes selected diagonal measurements sufficient. To turn this into a statistical realization we must solve an additional positive moment problem for the determinant of the same matrices. We do this on pages 359–361. For the exact planar minimum we will replace the tree by a path or cycle with a reflection symmetry.
 
 #pagebreak()
 #tag[359   /   A POSITIVE MOMENT RULE]
@@ -6661,9 +6661,9 @@ $ F_W=log(S_W slash B), quad
  S_W="Tr"(W(I+L)^(-1)), quad B=det(I+L)^(-1 slash n). $
 In any finite local quotient, matching a target $f$ is again the linear problem $S_W=B exp(f)$. Independence of the coefficient matrices on a lower set gives an open neighborhood of zero in those coefficients of the profile, once we have $S_(W_0)=B$ at a positive sample. This uses the triangular jet logarithm, exactly as on page 18.
 
-#band[For either tree of page~423 of the foundation, let $d$ be the largest degree required. One can choose rational nonzero edge strengths and a positive rational sample scalar on each vertex block such that $S_(W_0)=B$ through *all* degrees at most $d$.]
+#band[For either tree of page~439 of the foundation, let $d$ be the largest degree required. One can choose rational nonzero edge strengths and a positive rational sample scalar on each vertex block such that $S_(W_0)=B$ through *all* degrees at most $d$.]
 
-Write $v$ for the number of vertices, $q=2^k$ for the block size, $t=sum_j x_j^2$. By page~421 of the foundation the determinant is the $q$th power of the scalar tree determinant with edge strengths multiplied by $sqrt(t)$. In particular $B$ uses exponent $-1 slash v$ there. A vertex block of total sample mass $m_i$ contributes $m_i$ times the corresponding scalar diagonal inverse. These are series in $t$, by the absence of odd closed walks.
+Write $v$ for the number of vertices, $q=2^k$ for the block size, $t=sum_j x_j^2$. By page~437 of the foundation the determinant is the $q$th power of the scalar tree determinant with edge strengths multiplied by $sqrt(t)$. In particular $B$ uses exponent $-1 slash v$ there. A vertex block of total sample mass $m_i$ contributes $m_i$ times the corresponding scalar diagonal inverse. These are series in $t$, by the absence of odd closed walks.
 
 Put $h=floor(d slash 2)$. First keep only $h$ disjoint edges on the path of length $d$ for a pure power. At least one vertex is left isolated. Give edge $i$ strength $sqrt(a_i)$. The determinant uses $1-a_i t$ and each of its endpoints supplies $1 slash (1-a_i t)$. All isolated vertices supply one. Use page 359 with $r=h$, $p_i=1 slash v$ and positive zero mass. Divide each mass equally within its group. For $h=0$ use any positive masses.
 
@@ -6672,13 +6672,13 @@ The first $h+1$ rows in these grouped masses are an invertible Vandermonde. Thus
 #pagebreak()
 #tag[361   /   THE LOCAL MODEL]
 = Linear size for a Milnor bound
-For the jet assertion of page 358 with general samples, the coefficient rank on page~419 of the foundation and the positive rule on page 360 give the required upper bounds. The rank condition is necessary. An open set after the jet logarithm and multiplication by $B$ requires the full coefficient rank of the linear map in $W$. Thus the dimension and single-coordinate lower bounds there apply as well. Page 27 treats one variable. The sharper plane construction begins on page 362.
+For the jet assertion of page 358 with general samples, the coefficient rank on page~435 of the foundation and the positive rule on page 360 give the required upper bounds. The rank condition is necessary. An open set after the jet logarithm and multiplication by $B$ requires the full coefficient rank of the linear map in $W$. Thus the dimension and single-coordinate lower bounds there apply as well. Page 27 treats one variable. The sharper plane construction begins on page 362.
 
 For the Milnor assertion take $N=(k+1)M+binom(k+1,2)$ and use the cross through product $N$, with $d=N-1$. The one-variable case already follows from page 27. In higher dimension use the following modification with $h=floor(d slash 2)$.
 
 #band[Append a path of $2h$ new vertices to the common root. At the initial step of page 360 pair the new vertices consecutively. All original vertices are then isolated. In the positive solution after perturbation keep the masses of the original vertices equal.]
 
-This is the same Vandermonde system. The original principal block of $W_0$ is scalar, so any orthogonal change within that block preserves the diagonal sample. In the inverse the coefficient matrices compressed to this block are still independent on the cross by the shortest paths on page~421 of the foundation. This block has size at least $N$. By page~424 there one rational orthogonal choice makes the first $N-1$ diagonal differences relative to the last coordinate of the block span the nonconstant coefficients on every lower set of size at most $N$. Conjugate the model once by that choice.
+This is the same Vandermonde system. The original principal block of $W_0$ is scalar, so any orthogonal change within that block preserves the diagonal sample. In the inverse the coefficient matrices compressed to this block are still independent on the cross by the shortest paths on page~437 of the foundation. This block has size at least $N$. By page~440 there one rational orthogonal choice makes the first $N-1$ diagonal differences relative to the last coordinate of the block span the nonconstant coefficients on every lower set of size at most $N$. Conjugate the model once by that choice.
 
 Now vary only these diagonal sample entries and the compensating entry. For $I=frak(m) J^2$ on page 127 use the projection and scaling on page 128. At scale zero the right side of $S_W=B exp(f_epsilon)$ is attained by $W_0$. The matrix of the stated variations has full rank on the nonconstant rows. This persists at small positive scale and produces a positive solution. The same variations with the constant span the gradient quotient there. Undoing the scaling and applying pages 20–21 proves the analytic result.
 
@@ -6698,7 +6698,7 @@ Indeed the reflection followed by conjugation is an antilinear involution commut
 
 Any closed walk of length below $n$ has equally many forward and backward steps. This follows on the cycle because a nonzero winding takes at least $n$ steps. Thus the diagonal of every power below $n$ depends only on $t$. Expand the inverse as a geometric series and the logarithm of the determinant by traces of powers. This proves the assertion. In particular the strengths and masses enter the first $h$ equations analytically, even when some strengths are zero.
 
-To control general jets, all real symmetric variations are used in this fixed basis. Their rank will follow from the two-variable criterion on page~420 of the foundation.
+To control general jets, all real symmetric variations are used in this fixed basis. Their rank will follow from the two-variable criterion on page~436 of the foundation.
 
 #pagebreak()
 #tag[363   /   RANK FOR EVERY COMPLEX DIRECTION]
@@ -6752,7 +6752,7 @@ The independent variables at the limit are the free positive squared eigenvalues
 == Choosing the order of perturbations
 On a path there is no further condition. On the odd cycle temporarily keep zero the two bonds separating the component containing vertex zero from the rest. First turn on every other missing strength, equal on reflected edges. The rest is now an even path with nonzero strengths. It has simple spectrum by the recurrence and no zero eigenvalue by the determinant at zero. The component at zero is either a single vertex or a three-vertex path. Its spectrum is simple and disjoint from the other component by the original distinct node choices and continuity. Now turn on the last two bonds small enough to preserve simple spectrum.
 
-Apply page 363 and the basis criterion on page~420 of the foundation. We have full coefficient rank and a positive sample at the desired size. Both hold on an open set of real symmetric shape pairs by solving the square moment system in the sample. Choose a nearby rational pair. The solution is rational since the truncated determinant power is rational. This completes the exact plane assertion on page 358.
+Apply page 363 and the basis criterion on page~436 of the foundation. We have full coefficient rank and a positive sample at the desired size. Both hold on an open set of real symmetric shape pairs by solving the square moment system in the sample. Choose a nearby rational pair. The solution is rational since the truncated determinant power is rational. This completes the exact plane assertion on page 358.
 
 #pagebreak()
 #tag[366   /   SMALL INTEGER STRENGTHS]
@@ -6782,7 +6782,7 @@ For larger sizes the code proposes strengths numerically and checks each returne
 #pagebreak()
 #tag[367   /   A FIXED CHOICE OF DIAGONAL ENTRIES]
 = Checking the compression on finite examples
-The diagonal theorem of page 361 can be checked without forming a generic orthogonal matrix symbolically. Within the original vertices it suffices to mix only their distinguished coordinates. Indeed the independence proof on page~422 of the foundation uses just this principal block. It still has size at least $N$.
+The diagonal theorem of page 361 can be checked without forming a generic orthogonal matrix symbolically. Within the original vertices it suffices to mix only their distinguished coordinates. Indeed the independence proof on page~438 of the foundation uses just this principal block. It still has size at least $N$.
 
 The file `tree_jets.py` constructs both families of trees. Its positive sample is certified by a scalar calculation. In the scalar tree put $a_e$ for the strength of edge $e$ and $t$ for the sum of squares of the states. On the component at vertex $v$ after deleting its edge to $u$, write $G_(v,u)$ for the diagonal inverse at $v$. By Schur complementation it is
 $ G_(v,u)=(1-t sum_(w tilde.op v,w!=u) a_(v w)^2 G_(w,v))^(-1). $
@@ -6798,7 +6798,7 @@ Leaves start at one. Two passes give all such series and hence the full diagonal
 
 Use a product of Householder reflections on the indicated block. For its first $N$ resulting columns evaluate the quadratic forms of the matrix coefficients of the actual inverse. Difference the first $N-1$ values against the last. The script checks that every required square determinant is nonzero by reduction modulo $1000000007$. It enumerates lower sets by adding one monomial at a time when every predecessor is present.
 
-These examples check the simultaneous choice and positivity. Their constants are not optimized. The asymptotic order uses the count on page~423 of the foundation and the parameter lower bound on page 361.
+These examples check the simultaneous choice and positivity. Their constants are not optimized. The asymptotic order uses the count on page~439 of the foundation and the parameter lower bound on page 361.
 
 #pagebreak()
 #part[XXVIII   /   Optimal growth for the Milnor bound][368   /   BOTH MODEL CLASSES]
@@ -6817,14 +6817,14 @@ For the lower bounds a single length-$M$ germ with a versal unfolding already ne
 == The upper bounds in one formula
 Set
 $ N=(k+1)M+binom(k+1,2), quad d=D_k (N) $
-with $D_k$ from page~426 of the foundation. *Any* open jet design through degree $d$ as on page 18 or page 360 suffices. We prove this transfer on pages 369–370. Since $d=O_k (N^(1 slash k))$, pages 41 and 358 then give all upper bounds. In particular for general symmetric matrices with two shape variables it suffices to take
+with $D_k$ from page~442 of the foundation. *Any* open jet design through degree $d$ as on page 18 or page 360 suffices. We prove this transfer on pages 369–370. Since $d=O_k (N^(1 slash k))$, pages 41 and 358 then give all upper bounds. In particular for general symmetric matrices with two shape variables it suffices to take
 $ n=ceil(2 sqrt(3M+4))-2. $
 The proof uses nonlinear local coordinates before a uniform dilation. It imposes no simultaneous sampling condition on all lower sets in the original coordinates.
 
 #pagebreak()
 #tag[369   /   TRANSFERRING A JET DESIGN]
 = Matching in a quotient of small length
-Write $f$ for the prescribed central germ with its constant removed. Its gradient ideal is $J$ and $I=frak(m) J^2$ as on page 127. The algebra $A=R slash I$ has length at most $N$. By page~426 of the foundation choose analytic local coordinates $y_1 (x),dots,y_k (x)$, zero at the origin, in which monomials through degree $d$ span $A$. We can take a polynomial change with invertible derivative. The degree of this change itself is unrestricted.
+Write $f$ for the prescribed central germ with its constant removed. Its gradient ideal is $J$ and $I=frak(m) J^2$ as on page 127. The algebra $A=R slash I$ has length at most $N$. By page~442 of the foundation choose analytic local coordinates $y_1 (x),dots,y_k (x)$, zero at the origin, in which monomials through degree $d$ span $A$. We can take a polynomial change with invertible derivative. The degree of this change itself is unrestricted.
 
 For either kind of open jet design use $S_W,B$ from page 360, with diagonal matrices in the diagonal setting. Take a positive normalized baseline $W_0$ with $S_(W_0)=B$ through degree $d$. For each exponent $alpha$ of positive degree at most $d$ one can choose an allowed trace-zero variation $U_alpha$ satisfying
 $ S_(U_alpha) (z)=z^alpha+O(norm(z)^(d+1)). $

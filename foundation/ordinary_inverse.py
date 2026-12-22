@@ -1,4 +1,4 @@
-"""Small projections to the full labelled evaluation order, Part XVII.
+"""Small projections to the full labelled evaluation order, Part XVIII.
 
 Use rational height polynomials in the splitting parameter (known modulo
 t^T, T=(k(d-2)+d-1)s). Inputs to the two-entry oracle are J,i,j as in

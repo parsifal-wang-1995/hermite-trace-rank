@@ -4,7 +4,7 @@
 
 **What connects a placed tensor to a system of polynomial equations?** The [local rules of arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L171) determine a unique functional on collinear sites. It selects canonical lattices in the spaces of partial contractions. When the tensor represents multiplication, the selected lattice is a fractional ideal.
 
-Start with the [main theorem](foundation/evaluation.pdf#page=3), its [relation to existing work](foundation/evaluation.pdf#page=4) and [two colliding roots](foundation/evaluation.pdf#page=5). The first 80 pages develop the theory. The rest of the manuscript derives consequences for finite fibers. [Critical points of linear covariance models](applications/statistics/indices.pdf) applies this framework to likelihoods.
+Start with the [main theorem](foundation/evaluation.pdf#page=3), its [relation to existing work](foundation/evaluation.pdf#page=4) and [two colliding roots](foundation/evaluation.pdf#page=5). The first 96 pages develop the theory. The rest of the manuscript derives consequences for finite fibers. [Critical points of linear covariance models](applications/statistics/indices.pdf) applies this framework to likelihoods.
 
 ## The central formula
 
@@ -29,23 +29,24 @@ With the same lattice at both endpoints, the minimum is $\log n$ exactly when th
 | [Canonical lattices, pp. 46–55](foundation/evaluation.pdf#page=46) | Uniqueness up to rescaling, the entropy derivative of each gap and the exact criterion for equality with the flattening bound. |
 | [Orders and ideals, pp. 56–65](foundation/evaluation.pdf#page=56) | Stable lattice constraints, metric projection and detection of the acting order. |
 | [Normalization, pp. 66–80](foundation/evaluation.pdf#page=66) | A comparison at all scales is equivalent to a classical ideal norm inequality. Full normalization gives strict loss whenever it enlarges the acting order. An intermediate order can reverse the comparison in rank four. |
+| [Polynomial data, pp. 81–96](foundation/evaluation.pdf#page=81) | One finite list of integer polynomials per format determines all the values. With endpoint dimensions two the extra invariant is the determinant of the middle pencil. |
 
 For complex tensors with the trivial valuation, [Vrana and Zuiddam, Theorem 1.9](https://arxiv.org/pdf/2611.34664#page=12) give the largest spectral point below the weighted geometric mean of the cut ranks for a noncrossing family. For successive cuts the [rigidity theorem](foundation/evaluation.pdf#page=43) gives uniqueness under that bound and identifies the answer with the upper quantum functional. The line theorem makes no claim of simultaneous extension to the plane.
 
 ## Consequences for nonlinear algebra
 
-For a finite flat system with split generic sheets $E$, the normalization is $O^E$. Its idempotents force $J$ to be diagonal. This yields the column prices in the [evaluation action](foundation/evaluation.pdf#page=81)
+For a finite flat system with split generic sheets $E$, the normalization is $O^E$. Its idempotents force $J$ to be diagonal. This yields the column prices in the [evaluation action](foundation/evaluation.pdf#page=97)
 
 $$
 C(A)=\sum_{i\in E}\operatorname{ev}_i\otimes e_i^*\otimes e_i.
 $$
 
-The full action recovers the order up to relabelling. Its scalar readings on all labelled subsets are equivalent to [ordinary projected colengths](foundation/evaluation.pdf#page=86). The distinction is visible on [three sheets](reading-guide.pdf#page=3).
+The full action recovers the order up to relabelling. Its scalar readings on all labelled subsets are equivalent to [ordinary projected colengths](foundation/evaluation.pdf#page=102). The distinction is visible on [three sheets](reading-guide.pdf#page=3).
 
 * **Curves.** [Normalization after ramified base change](foundation/evaluation.pdf#page=71) detects failure of normality. [Branch shifts](foundation/evaluation.pdf#page=79) recover the multibranch Hilbert function.
-* **Real geometry.** The full table recovers [unsigned valuation vectors](foundation/evaluation.pdf#page=222). Positive row tests add signs. Keeping the successful coefficient can distinguish [a minimum from a saddle](reading-guide.pdf#page=4).
+* **Real geometry.** The full table recovers [unsigned valuation vectors](foundation/evaluation.pdf#page=238). Positive row tests add signs. Keeping the successful coefficient can distinguish [a minimum from a saddle](reading-guide.pdf#page=4).
 * **Statistics.** The [score algebra](applications/statistics/indices.pdf#page=2) supplies $A$. Marking critical values leads to inverse questions about positions and Hessians.
-* **Limits of classical observations.** For groups of sheets an [exact rank criterion](foundation/evaluation.pdf#page=154) decides when block shifts suffice. Simulating a single action by comparisons across Cartesian powers can require [arbitrarily many positions](foundation/evaluation.pdf#page=201).
+* **Limits of classical observations.** For groups of sheets an [exact rank criterion](foundation/evaluation.pdf#page=170) decides when block shifts suffice. Simulating a single action by comparisons across Cartesian powers can require [arbitrarily many positions](foundation/evaluation.pdf#page=217).
 
 The [foundation index](foundation/README.md) and [application index](applications/README.md) give the remaining results, hypotheses and computational checks. Earlier papers and proofs are retained in the [technical archive](invariants/RESEARCH.md).
 

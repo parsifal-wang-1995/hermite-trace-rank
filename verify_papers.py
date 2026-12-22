@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 # A group is a reading route. Unqualified names live in the shared lab.
 TOPICS = {
     "action": (
-        "foundation/check_weighted_hall", "foundation/check_line_flags",
+        "foundation/check_weighted_hall", "foundation/check_line_flags", "foundation/check_pencil_value",
         "foundation/check_ideal_norms", "foundation/check_branch_lattice",
         "foundation/check_orders", "foundation/check_metric", "foundation/check_signed",
         "foundation/check_sparse_probes", "foundation/check_recognition",
