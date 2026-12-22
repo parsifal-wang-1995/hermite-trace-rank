@@ -34,20 +34,20 @@
   labeltext[#number #h(6pt) / #h(6pt) #area]
 }
 #let targets = (
-  "Theorem G": 66,
-  "Theorem F": 49,
-  "Corollary 10.4": 53,
+  "Theorem G": 69,
+  "Theorem F": 53,
+  "Corollary 10.4": 56,
   "Theorem B": 33,
   "Theorem E": 42,
   "Lemma 2.2": 4,
   "Lemma 2.3": 4,
   "Proposition 3.3": 9,
   "Proposition 4.3": 12,
-  "Corollary 11.6": 62,
-  "Theorem 11.9": 65,
-  "Theorem 11.7": 63,
-  "Theorem 11.1": 54,
-  "Theorem 10.2": 47,
+  "Corollary 11.6": 65,
+  "Theorem 11.9": 68,
+  "Theorem 11.7": 66,
+  "Theorem 11.1": 57,
+  "Theorem 10.2": 50,
   "Theorem 6.3": 19,
   "Corollary 3.4": 10,
   "Theorem 6.5": 23,
@@ -55,6 +55,7 @@
   "Theorem 6.4": 21,
   "Theorem 8.3": 37,
   "Proposition 8.4": 38,
+  "Theorem 9.6": 47,
   "Theorem 9.5": 44,
   "Proposition 9.1": 39,
   "Proposition 9.4": 43,
@@ -534,6 +535,8 @@ $ Y_s=n+frac(s^2,2 a) sum_j beta_j^2+O(s^3). $
 Indeed, in the coordinate minimum of Proposition 9.3 normalize the shifts $y$ to have sum zero. The linear terms cancel. At second order one minimizes
 $ frac(d_2 (P,D(y))^2,a)+frac(sum_i y_i^2,1-a). $
 The first term is convex in $y$ by comparing the quadratic terms in Lemma 2.3. Duality makes it even. Thus zero minimizes both terms. As in the distance calculation, the comparison with zero bounds the shifts of optimizers and justifies the uniform expansion.
+
+In particular the distance in Theorem 9.6 is attained at this shift and $sigma^2=sum_j beta_j^2\/n$. In residue characteristic zero this gives the correction to the maximum Tor length. For two roots of contact $h$ it gives $sigma=h\/2$.
 
 == Counting in the original branch coordinates
 Write $c_i$ for the exponent of the conductor on branch $i$. The branch shift is $w_i=(c_i+e_i-1)\/(2e_i)$ since $A:N=J N^∨$. For real $x>=0$ let $H_x$ be the complex dimension of the image of $A$ on the branches truncated modulo
