@@ -42,6 +42,7 @@
   "Lemma 2.3": 4,
   "Proposition 3.3": 7,
   "Proposition 4.3": 9,
+  "Corollary 11.6": 45,
   "Theorem 11.1": 36,
   "Theorem 10.2": 29,
   "Theorem 6.3": 16,
@@ -334,7 +335,7 @@ Take $a=1\/2$ and $exp(-2s)=1\/2$. Both squared readings are $3(1+1\/2+1\/4)=21\
 This last operation uses a specified vector in the common coordinate space. It tests more than the labelled subset data. The distinction also explains why taking more scales on the original subsets cannot resolve the ambiguity.
 
 == What a triangle detects
-For a split monogenic order with roots $z_i$, each pair has contact $h_(i j)=v(z_i-z_j)$. The first planar loss of its normalized action at parameter angle $beta$ gives $(pi-beta)h_(i j)\/(2 pi)$ on that pair by Theorem 11.1. Thus the pairs recover all $d(S)=sum_(i<j, i,j in S)h_(i j)$ by the Vandermonde determinant. In the two triples above, the first planar losses still agree. The exact formula at every scale in that theorem uses an extra symmetry of the points.
+For a split monogenic order with roots $z_i$, each pair has contact $h_(i j)=v(z_i-z_j)$. The first planar loss of its normalized action at parameter angle $beta$ gives $(pi-beta)h_(i j)\/(2 pi)$ on that pair by Theorem 11.1. Thus the pairs recover all $d(S)=sum_(i<j, i,j in S)h_(i j)$ by the Vandermonde determinant. In fact one scale suffices on the pairs. For the two triples above, Theorem 11.1 gives identical normalized values on every triangle at every scale. The affine parameter is still missing.
 
 #topic("III", "LATTICES AND NORMALIZATION")
 = Distance to stability <stable>
@@ -584,11 +585,11 @@ $ frac(2 x^4 (x-1)^2 (x^2-3),(x+1)^8 (x+2)^2). $
 Only one ambient entry can be negative. Each fold gives one minimum and one index-one point, so the product has Morse polynomial $(1+u)^2$ on both sides. Its value at $-1$ is zero.
 
 #panel[
-The two experiments have the same unweighted and centered readings on every labelled subset, at every interior line placement and positive scale. The absolute alternating counts are *two* and *zero*.
+The two experiments give the same unweighted and centered evaluation readings on every labelled subset at every positive scale, on a line or in the plane. The absolute alternating counts are *two* and *zero*.
 ]
 Indeed each fold order is the order of two points of contact one. Their product has basis $1,tau x_1,tau x_2,tau^2 x_1 x_2$ in bit coordinates, with Smith list $0,1,1,2$ and its initial segments on smaller sets. The symmetric collision has the same lists. On every sheet both full Hessian determinants have order two. Thus the half-order shifts agree as well.
 
-== What if we test regular multiplication in the plane?
+== Regular multiplication in the plane
 The two experiments still agree on all subsets. On at most three sheets both orders equal $O bold(1)+tau O^S$ by inclusion and colength. On four sheets both special fibers over $CC$ are $CC[X,Y]\/(X^2,Y^2)$. For the product this is immediate. At the symmetric collision the tangent dimension is two and the length four, so the maximal ideal has cube zero. Eliminating $z_3$ to first order gives $z_1^2=z_2^2=-2 z_1 z_2$. The resulting quadratic form is nonsingular. Its two isotropic lines give the generators $X,Y$. Apply Theorem 10.2 to the full orders.
 
 #pagebreak()
@@ -600,12 +601,15 @@ Take the two families on the previous page. Their orders sit inside the four coo
 
 In the first family these coefficients are affine evaluations on the four vectors $sigma\/M$. Indeed $h=-q tau\/(2n M)+O(tau^2)$, and varying a common function of $tau$ supplies the constant term. The symmetric vector $(1,1,1)\/3$ is the centroid of the other three vectors, which have one negative sign. In the second family the points are a square, so its two diagonal sums are equal.
 
-No permutation and common rescaling identify the two relations. Hence the orders are inequivalent by Part II. The integral action detects a difference which the entire hierarchy of scalar readings loses.
+== Why all planar evaluations agree
+Both orders contain $tau^2 O^4$ by the Smith list. Use $x=sigma_1\/M$, $y=sigma_2\/M$ for the symmetric collision and the two bit coordinates for the folds. Matching the constant and linear terms gives the order $O[tau x,tau y]$, since quadratics complete interpolation. No three points in either picture are collinear. By Corollary 11.6 both full normalized values are twice the same two-point value. The proper projected orders coincide, and centering shifts all sheets equally.
+
+No permutation and common rescaling match the two relations. Thus the integral actions are inequivalent by Part II.
 
 == How the signs enter
 Write the Hessian determinants as $J_i=j_i tau^2+O(tau^3)$. Subtract the common constant term from any evaluation vector. By the trace duality of Part IV its trace after division by $J$ has no coefficient of $tau^(-1)$. The vector $(1\/j_i)_i$ is therefore the relation just calculated, up to a common factor. The imbalance of its signs gives the absolute alternating count.
 
-The symmetric family realizes equality in the bound of Part V. The product family has the same two centered zero orders and a strict inequality. These statements concern local stationary points at positive samples. They do not count all stationary points of the global objective.
+The symmetric family realizes equality in the bound of Part V. The product family has the same two centered zero orders and a strict inequality. All counts here refer to the local stationary points.
 
 == Statistical context
 For likelihood equations of linear covariance models see #link("https://arxiv.org/abs/1909.00566")[Sturmfels, Timme and Zwiernik]. For reciprocal maximum likelihood degree in diagonal models see #link("https://arxiv.org/abs/2011.14182")[Eur, Fife, Samper and Seynnaeve]. The local quantity studied here records real indices across a specified collision.
@@ -688,4 +692,4 @@ Let $epsilon^2=0$ and let $epsilon$ act by $z^h E_(2 1)$ on $O^2$ with $h>=0$ an
 Theorem 8.3 combines these observations on all parameter and module lattices. Equality gives integral conjugacy on a prescribed lattice. For general linear families the transpose in Proposition 8.4 explains the role of enlarging the parameter space.
 
 == Questions left open
-Does every local functional on a branched tree coincide with the largest one? Which finite collections of lattice tests separate prescribed classes of orders? Can one give effective small degree bounds for the uniform polynomial list in Proposition 3.3? Which special fibers force full planar value for regular multiplication?
+Does every local functional on a branched tree coincide with the largest one? Which finite collections of lattice tests separate prescribed classes of orders? Can one give effective small degree bounds for the uniform polynomial list in Proposition 3.3? Do unequal contact orders require more data in the plane?

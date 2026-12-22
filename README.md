@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry of finite algebras
 
-[**Paper** · 44 pages](paper.pdf)  ·  [**Application notes** · 22 pages](notes.pdf)
+[**Paper** · 46 pages](paper.pdf)  ·  [**Application notes** · 22 pages](notes.pdf)
 
 Which invariants of a finite algebra can we read by moving one tensor index? We start with the local rules of arithmetic tensor geometry. On a line they force a unique value, computed by optimizing over lattices. This connects changes of position to matrix semi-invariants, representations and finite schemes. In the plane a class of evaluation tensors can be reconstructed by integrating measurements on lines.
 
@@ -13,7 +13,9 @@ Take $X(X-2)=0$ over the integers localized at $2$, with $v(2)=1$. The order act
 | Regular multiplication | 1/2 | 0 |
 | Evaluation on the two points | 1/2 | 1/3 |
 
-The [worked example](notes.pdf#page=4) explains all four entries. For regular multiplication in the plane the loss vanishes at **every** scale. [Theorem 10.2](paper.pdf#page=29) proves the same phenomenon for every monogenic order with étale generic fiber, including collisions over $\mathbb R[[t]]$. For evaluation on the normalization the coefficient is the mean Smith order times the exterior angle at the parameter site divided by $\pi$. This holds under the group law hypothesis of [Theorem F](paper.pdf#page=32). [Theorem 11.1](paper.pdf#page=36) gives the same first-order formula for monogenic orders with equal root contacts, and an exact formula at every scale for split pairs of points, including real ones.
+The [worked example](notes.pdf#page=4) explains all four entries. The same numbers hold for the roots $0,t$ over $\mathbb R[[t]]$ with $v(t)=1$. [Theorem 10.2](paper.pdf#page=29) gives zero planar loss for regular multiplication at **every** scale for monogenic orders with étale generic fiber.
+
+For evaluation on the normalization the coefficient is the mean Smith order times the exterior angle at the parameter site divided by $\pi$. This holds under the group law hypothesis of [Theorem F](paper.pdf#page=32) and for a common root contact by [Theorem 11.1](paper.pdf#page=36). In the latter case one measurement at any positive scale on a fixed noncollinear triangle determines the contact order.
 
 ## The argument
 
@@ -30,7 +32,9 @@ The inverse over all lattices uses an algebraically closed extension with real v
 
 ## Applications
 
-The notes cover [integral actions](notes.pdf#page=5), [normalization](notes.pdf#page=7), [curve singularities](notes.pdf#page=11) and [real critical points](notes.pdf#page=13). The [covariance model](notes.pdf#page=15) shows a limit of the scalar data. Two positive sample paths give equal line readings on every labelled subset, yet their absolute alternating Morse counts are 2 and 0. [Regular multiplication in the plane](notes.pdf#page=17) also agrees on every subset.
+The notes cover [integral actions](notes.pdf#page=5), [normalization](notes.pdf#page=7), [curve singularities](notes.pdf#page=11) and [real critical points](notes.pdf#page=13).
+
+In a [covariance model](notes.pdf#page=15) two positive sample paths have absolute alternating Morse counts **2 and 0**. [Regular multiplication](notes.pdf#page=17) and [evaluation on the normalization](notes.pdf#page=18) give identical scalar values on every labelled subset, for every planar placement and scale. [Corollary 11.6](paper.pdf#page=45) explains the four-point calculation. A linear relation retained by the integral action distinguishes the two cases.
 
 ## Sources and reproduction
 
