@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* For a tensor on a metric tree, we identify the largest local value in arithmetic tensor geometry with a minimum over lattices. We recover these minima from asymptotic partition ranks with matrix costs on the tree cuts and prove the converse. A rank bound on the leaves characterizes all local functionals. In equal characteristic their uniqueness is equivalent to uniqueness over the residue field. For finite algebras a mixed derivative recovers the semisimplification of a representation, and labelled measurements recover the tropical entropy polynomial. For Gorenstein orders the discriminant gives the leading term in the maximum length of certain Tor groups in tensor powers. The second term measures distance to the diagonal lattices in every residue characteristic. Regular multiplication detects the discriminant on a tripod but has constant planar value for monogenic orders with étale generic fiber. Over number fields we prove a height inequality with an entropy correction.
+  *Abstract.* For a tensor on a metric tree, we identify the largest local value in arithmetic tensor geometry with a minimum over lattices. We recover these minima from asymptotic partition ranks with matrix costs on the tree cuts and prove the converse. A rank bound on the leaves characterizes all local functionals. Over an algebraically closed field each one defines a continuous plurisubharmonic metric on each projective tensor space. In equal characteristic their uniqueness is equivalent to uniqueness over the residue field. For finite algebras a mixed derivative recovers the semisimplification of a representation, and labelled measurements recover the tropical entropy polynomial. For Gorenstein orders the discriminant gives the leading term in the maximum length of certain Tor groups in tensor powers. The second term measures distance to the diagonal lattices in every residue characteristic. Regular multiplication detects the discriminant on a tripod but has constant planar value for monogenic orders with étale generic fiber. Over number fields we prove a height inequality with an entropy correction.
 ]
 
 = Introduction <intro>
@@ -118,7 +118,7 @@ For three collinear sites with trivial valuation the normalized exponential of t
 
 The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey("DM2") and are related to lattice optimization for the Dieudonné determinant #citekey("HI"). The trace discriminant and semisimplification are classical. For the tropical entropy polynomial of #citekey("EM1") and #citekey("EM2"), #result("9.4") gives an exact comparison with tensor measurements over all scales.
 
-Sections 2–6 prove the tree formula. By #result("2.4") measurements persist over splitting fields. Specialization at differentiable Gauss values (#result("2.6")) reduces tree rigidity in equal characteristic to the residue field (#result("6.12")). Sections 7–9 study lattices and finite algebras, Sections 10–11 planar placements and Section 12 adelic bounds.
+Sections 2–6 prove the tree formula. Scalar extension preserves measurements (#result("2.4")). The largest extension from an algebraically closed field is given by a Fubini–Study limit (#result("2.7")). Specialization at differentiable Gauss values (#result("2.6")) reduces tree rigidity in equal characteristic to the residue field (#result("6.12")). Sections 7–9 study lattices and finite algebras, Sections 10–11 planar placements and Section 12 adelic bounds.
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -265,6 +265,70 @@ Each has determinant one by subtracting successive columns from right to left an
 ]
 
 For the scalar polynomial $1+U$ the Gauss value has a corner at $b=0$, where $x=-1$ gives strict inequality. In #result("6.12") a smooth upper bound from a minimizing network will ensure differentiability.
+
+== Polynomial approximation of local functionals
+
+Set $abs(c)=exp(-v(c))$. A homogeneous weight $h$ satisfies $h(c X)=h(X)+log abs(c)$ for nonzero $c$. We use the convention that the section $P$ of degree $r$ has norm $abs(P(X))exp(-r h(X))$ at $[X]$. A Fubini–Study weight on projective space has the form
+$ frac(1,r) log max_i a_i abs(P_i (X)), $
+with $a_i>0$ and no common projective zero of the forms. Uniform limits give continuous plurisubharmonic metrics on $cal(O)(1)$ in the sense of #citekey("BE"). Indeed one can pass to a subsequence with summable errors and add decreasing constants tending to zero to make it decreasing. A projective analytic point can be evaluated using homogeneous coordinates over a valued extension, for example its completed residue field.
+
+#theorem("2.7", [Analytic extension])[
+Let $K$ be algebraically closed, possibly trivially valued. Every local functional $f$ over $K$ has a pointwise largest extension $f^"an"$ to every valued extension. Its values are compatible under further extension of the field.
+
+On a fixed space of tensors of dimension $d$ and placement of width $W$, there are Fubini–Study weights $h_N$ of degree $N$ over $K$ such that, on nonzero tensors over *all* these extensions,
+$ abs(f^"an"(X)\/s-h_N (X))<=frac(log 2+(W\/s) log binom(N+d-1,d-1),N). $
+Thus $f^"an"\/s$ gives a continuous plurisubharmonic metric on the projective tensor space over the completion of $K$.
+]
+#proof[
+*Choice of polynomials.* Put $Q(Y)=exp(f(Y)\/s)$. Inside the grouped power space take the subspace invariant under simultaneous slot permutations. Its basis of orbit sums has size $m=binom(N+d-1,d-1)$. The coordinates of $X^(⊠ N)$ in it are all monomials of degree $N$ with coefficient one, also in positive characteristic.
+
+Take a basis $B_1,dots,B_m$ over $K$ for which $abs(det B)\/product_j Q(B_j)$ exceeds half the supremum. The supremum is finite since $Q$ dominates every entry in absolute value. Replacing a single column gives
+$ Y=sum_j y_j B_j quad ==> quad max_j abs(y_j) Q(B_j)<=2 Q(Y) $
+over $K$. Write $X^(⊠ N)=sum_j P_j (X) B_j$ and put
+$ h_N (X)=frac(1,N)log max_j abs(P_j (X)) Q(B_j). $
+Over $K$ this is at most $f(X)\/s+(log 2)\/N$. Over any extension and for *any* extension $f'$ of the functional the sum bound gives
+$ f'(X)\/s<=h_N (X)+frac(W log m,s N). $ <fs-upper>
+
+*One variable over a trivially valued field.* We need both bounds for the Gauss extension to $K(z)$ with $v(z)>0$. Clear denominators, write $X=X(z)$ polynomial and expand
+$ X(z)^(⊠ N)=sum_e z^e C_e. $
+Use the powers of $X(a z)$ at sufficiently many distinct $a in K^times$. Their Gauss values are all $N f^G (X)$ by #result("2.5"). Each $z^e C_e$ belongs to their integral span by Vandermonde interpolation. At most $m$ of these arrays generate the same integral span. Indeed choose independent columns using a full-rank minor of greatest absolute value and apply Cramer's rule. Therefore
+$ f(C_e)-s e v(z)<=N f^G (X)+W log m. $
+Applying the basis bound to each $C_e$ and using the Gauss rule for $P_j (X(z))$ proves the stated estimate on $K(z)$, independently of the degrees in $z$.
+
+*Approximation of extension points.* For a finite tuple over any extension, approximate the absolute values of any finite list of polynomials over $K$ on the tuple. We may keep specified integral entries integral. If $K$ has nontrivial valuation, tuples over $K$ suffice by quantifier elimination #citekey("Mar") and density of its value group in $RR$.
+
+Otherwise adjoin a Gauss parameter $t$ of order one. Compare with rational orders using powers of $t$. Quantifier elimination transfers the finite conditions to an algebraic closure of $K((t))$. The resulting tuple lies in a finite extension with residue field $K$ and discrete value group, since the residue degree and value group index are bounded by the extension degree. For a uniformizer $z$ successive subtraction of leading terms approximates the tuple to arbitrary precision by Laurent polynomials over $K$ in $z$. These need only approximate a zero polynomial value by one of small absolute value. Integral entries stay integral.
+
+Consequently on every extension the $h_N$ are uniformly Cauchy, by transferring their pairwise bounds on the approximating tuples. The estimate for their limit transfers too, by comparison with arbitrarily late terms. Assign value $-infinity$ at zero. The limit times $s$ satisfies the local rules. Indeed each rule involves finitely many arrays, polynomial expressions for their products, sums or images, and possibly integral entries of linear maps. Approximate these data together. The approximating functionals obey the rule and their values converge to the prescribed limits by the uniform estimates. At zero use the entry bounds in fixed format. On $K$ the limit times $s$ is $f$, and #link(<fs-upper>)[the sum bound] gives maximality everywhere.
+]
+
+Thus extension from an algebraically closed base is given by evaluation of one metric for each format. The estimate uses only the local rules and involves no choice of a network.
+
+== Extensions over an algebraic closure
+
+#prop("2.8", [Conjugacy])[
+On a fixed valued algebraic closure of $K$, two local functionals $f,h$ extending the same functional over $K$ differ by a single valuation-preserving automorphism over $K$.
+]
+#proof[
+For a tensor $T!=0$ over a finite Galois extension $E\/K$ of group $G$ put $X=limits(⊠)_(g in G) g T$. In $X^(⊠ N)$ each local coordinate basis is permuted by $G$, permuting the conjugate factors in each copy. The tensor is fixed under the resulting semilinear action.
+
+On a basis orbit $G\/H$ use the invariant vectors
+$ sum_(g H in G\/H) g(u) e_(g H) $
+for $u$ in a $K$-basis of the fixed field $E^H$. They form an $E$-basis on this orbit by separability, as is seen using powers of a primitive element. Use one fixed choice for each subgroup. The changes of basis and their inverses have entry orders bounded below independently of $N$, since there are only finitely many orbit types. In these bases the tensor is over $K$. Thus $f$ and $h$ agree there, and changing back costs $O(1)$ in each value by clearing denominators at each of the fixed sites. Dividing by $N$ gives $f(X)=h(X)$.
+
+Take any finite list $T_i$ over $E$, taking a common set of sites of width $W>0$ for a direct sum. Apply the equality just obtained to the sum of a unit and $n_i$ copies of each $T_i$. With $F=exp(f\/W)$ the polynomial
+$ product_(g in G) (1+sum_i n_i F(g T_i)) $
+is unchanged on replacing $f$ by $h$, since it agrees at all nonnegative integer tuples. Omit zero arrays. Unique factorization and constant terms one give a $g$ with $f(g T_i)=h(T_i)$ simultaneously for the list. We may include arbitrary nonzero scalars. With only one site there is nothing to prove.
+
+Compactness of the absolute Galois group gives a single automorphism working throughout the separable closure, since each finite list imposes a closed condition. It preserves the valuation by the scalar rule. Its unique extension to the purely inseparable part still preserves the valuation, by taking powers. Compose with this automorphism so that the two functions agree on the separable closure.
+
+For a finite purely inseparable extension $P\/E$ of that closure we show uniqueness. Take $T!=0$ over $P$ and write $T^(⊠ N)=sum_j u_j C_(j N)$ in a fixed $E$-basis of $P$. In $P ⊗_E P$ the kernel $I$ of multiplication is nilpotent. Indeed it is generated by the finitely many differences $1 ⊗ u_j-u_j ⊗ 1$, and each such difference has a $p^a$-th power equal to zero in characteristic $p$. Take the $N$th power of $1 ⊗ T=T ⊗ 1+R$, where all entries of $R$ lie in $I$.
+Only a bounded number of slots can use $R$. Apply the coefficient map for $u_j$ on the second factor. This writes $C_(j N)$ over $P$ as a sum of polynomially many terms. Each has intact copies of $T$ except for boundedly many slots carrying a tensor from a fixed finite list. Hence
+$ f(C_(j N))<=N f(T)+O(log(N+1)). $
+Sum with the coefficients $u_j$, using $h(C_(j N))=f(C_(j N))$, to get $N h(T)<=N f(T)+O(log(N+1))$. Divide by $N$ and interchange the functions.
+]
+
+If a valued extension contains a fixed algebraic closure, its pointwise maximal extensions of a given functional are exactly the analytic extensions of the conjugate choices there. Indeed every extension is dominated by the analytic extension of its restriction. Comparable conjugate choices coincide since every individual array has a finite orbit.
 
 = Polynomial measurements and attainment <polynomials>
 
@@ -980,16 +1044,7 @@ In equal characteristic, uniqueness on the tree over a valued field is equivalen
 #proof[
 Write $f$ for an extension of the largest functional and $Pi$ for the largest functional over any current field. We have $f<=Pi$ and may extend $f$ further by #result("2.4"). All values of $Pi$ are preserved by #result("A").
 
-*Algebraic extensions.* Work first in an algebraic closure of $K$. For a tensor $T!=0$ over a finite Galois extension $E\/K$ of group $G$ put $X=limits(⊠)_(g in G) g T$. In $X^(⊠ N)$ each local coordinate basis is permuted by $G$, permuting the conjugate factors in each copy. The tensor is fixed under the resulting semilinear action.
-
-On a basis orbit $G\/H$ use the invariant vectors
-$ sum_(g H in G\/H) g(u) e_(g H) $
-for $u$ in a $K$-basis of the fixed field $E^H$. They form an $E$-basis on this orbit by separability, as is seen using powers of a primitive element. Use one fixed choice for each subgroup. The changes of basis and their inverses have entry orders bounded below independently of $N$, since there are only finitely many orbit types. In these bases the tensor is over $K$. Thus $f$ and $Pi$ agree there, and changing back costs $O(1)$ in each value by clearing denominators at each of the fixed sites. Dividing by $N$ gives $f(X)=Pi(X)$. Additivity on products and domination give $f(T)=Pi(T)$ on every factor, regardless of whether $G$ preserves the valuation.
-
-For a finite purely inseparable extension $P\/E$ suppose equality holds over $E$. Take $T$ over $P$ and write $T^(⊠ N)=sum_j u_j C_(j N)$ in a fixed $E$-basis of $P$. In $P ⊗_E P$ the kernel $I$ of multiplication is nilpotent. Indeed it is generated by the finitely many differences $1 ⊗ u_j-u_j ⊗ 1$, and each such difference has a $p^a$-th power equal to zero in characteristic $p$. Take the $N$th power of $1 ⊗ T=T ⊗ 1+R$, where all entries of $R$ lie in $I$.
-Only a bounded number of slots can use $R$. Apply the coefficient map for $u_j$ on the second factor. This writes $C_(j N)$ over $P$ as a sum of polynomially many terms. Each has intact copies of $T$ except for boundedly many slots carrying a tensor from a fixed finite list. Hence
-$ f(C_(j N))<=N f(T)+O(log(N+1)). $
-The left side equals $Pi(C_(j N))$. Sum with the coefficients $u_j$ and divide by $N$ to conclude. These two cases suffice by taking a Galois closure of the separable part and then adjoining purely inseparable elements.
+On the algebraic closure of $K$ the restrictions of $f$ and $Pi$ agree by #result("2.8"). Indeed #result("3.3") is invariant under every valuation-preserving automorphism.
 
 *Arbitrary value groups.* Enlarge $L$ to an algebraically closed field with value group $RR$ without introducing transcendental residues. First pass to an algebraic closure. The value group is now divisible. Adjoin Gauss variables of orders representing a $QQ$-basis of $RR$ modulo this group and take an algebraic closure again. Each nonzero polynomial in the variables has a unique term of least order. In a quotient of order zero the two least monomials have the same exponent vector, so this step adds no residues. Algebraic extensions add only algebraic residues. Thus the valuation ring of the algebraic closure of $K$ inside the resulting field already maps onto the entire residue field.
 
@@ -2296,7 +2351,6 @@ Indeed the trace matrix pairs the multiplication matrices by $tr(X Y)$. Cauchy�
 
 At infinity undo the split matrices at the junction to get the diagonal tensor. The corrections sum to $log abs(sigma(disc B))\/(2n)$, giving equality after optimization by the product formula.
 
-#pagebreak(weak: true)
 #heading(numbering: none)[References]
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
 #set text(size: 10.25pt)
@@ -2306,6 +2360,7 @@ At infinity undo the split matrices at the junction to get the diagonal tensor. 
 #bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ Preprint, 14 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L1208")[Local functionals and comparison, Sections A1–A4]. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[Angular additivity, Section D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[Mellin inversion, Section F6].]
 #bib("Ba")[S. Barez. _Tensor semistability and asymptotic slice rank over arbitrary fields._ #link("https://hexagonmath.org/pdf/2612.01299v1")[Hexagon 2612.01299v1], Theorems A and B.]
 #bib("BC")[J.-B. Bost and H. Chen. _Concerning the semistability of tensor products in Arakelov geometry._ #arxiv("1203.0216"), Proposition 4.2.]
+#bib("BE")[S. Boucksom and D. Eriksson. _Spaces of norms, determinant of cohomology and Fekete points in non-Archimedean geometry._ #arxiv("1805.01016"), Definitions 5.2 and 7.2.]
 #bib("Ch")[G. Chenevier. _The $p$-adic analytic space of pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings._ #arxiv("0809.0415"), Theorem 2.12.]
 #bib("Code")[OpenAI. _Arithmetic tensor geometry._ Preprint, 11 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7056")[The Gaussian cut formula, Appendix A].]
 #bib("Cro")[J. C. Álvarez Paiva and E. Fernandes. #link("https://ftp.gwdg.de/pub/misc/EMIS/journals/ERA-AMS/1998-01-013/1998-01-013.html")[_Crofton formulas in projective Finsler spaces._] Electronic Research Announcements of the AMS *4* (1998), 91–100.]
