@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry on trees
 
-[**Paper** · 27 pages](paper.pdf)  ·  [**Application notes** · 21 pages](notes.pdf)
+[**Paper** · 28 pages](paper.pdf)  ·  [**Application notes** · 21 pages](notes.pdf)
 
 What does the position of a tensor index tell us about a finite algebra? Start with the multiplication tensor of an order $B$ of rank $n$ with étale generic fiber. On a line with one input between the other two sites, the log value is the span times $\log n$. Move that input out along a third arm. For fixed positive arm lengths of total length $W$, every functional satisfying the local rules on the tree obeys
 
@@ -18,7 +18,8 @@ If the new arm shrinks proportionally to $s$, a different limit gives the evalua
 | Which value do the local rules determine? | [Theorem A](paper.pdf#page=4) gives a largest functional on a metric tree and uniqueness on a line. Its matrix factorization selects canonical lattices. [Koszul flattenings](paper.pdf#page=15) recover three-site line values from explicit matrices. |
 | Can a change of position be reversed? | [Theorem B](paper.pdf#page=18) recovers the original function of an input lattice from the new one at a single positive edge length. |
 | Which classical invariant does the derivative recover? | [Theorem C](paper.pdf#page=20) gives the coefficient valuation of a determinant with matrix variables. For representations of a fixed algebra, varying the parameter lattice determines exactly the semisimplification. |
-| How does this apply to a finite scheme? | [Theorem D](paper.pdf#page=24) gives the discriminant formula. [Theorem E](paper.pdf#page=25) identifies the derivatives on labelled subsets with the projected colengths of the order. |
+| What detects a nonsplit action? | [Theorem 8.3](paper.pdf#page=22) combines two positions on one line. Varying the module lattice as well recovers the action up to integral conjugacy on any prescribed lattice. [A square-zero operator](notes.pdf#page=21) illustrates the difference. |
+| How does this apply to a finite scheme? | [Theorem D](paper.pdf#page=25) gives the discriminant formula. [Theorem E](paper.pdf#page=27) identifies the derivatives on labelled subsets with the projected colengths of the order. |
 
 The inverse over all lattices uses an algebraically closed extension with real value group. The labelled inverse requires separate observations on the chosen subsets. Uniqueness on a branching tree is open here. A triangle and its matching tripod agree on all subset widths. [Theorem 6.3](paper.pdf#page=16) distinguishes them on the action of an order on just two points. At large valuation scale the exponential decay rate is their contact order divided by the distance from the parameter site to the opposite segment. This distance is different in the two geometries.
 

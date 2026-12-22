@@ -35,15 +35,16 @@
 }
 #let targets = (
   "Theorem B": 18,
-  "Theorem E": 25,
+  "Theorem E": 27,
   "Lemma 2.2": 4,
   "Lemma 2.3": 4,
   "Proposition 3.3": 7,
   "Proposition 4.3": 9,
   "Theorem 6.3": 16,
-  "Proposition 8.3": 22,
-  "Proposition 9.1": 23,
-  "Proposition 9.3": 24,
+  "Theorem 8.3": 22,
+  "Proposition 8.4": 23,
+  "Proposition 9.1": 24,
+  "Proposition 9.3": 26,
 )
 #show regex("(Theorem [A-E]|(Theorem|Corollary|Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
   link(paper + "#page=" + str(targets.at(it.text)), it)
@@ -622,7 +623,9 @@ The differential kernel in Part V tests stationary heights. To test generation o
 For example, with separated equations $G_i (x_i)=product_j (x_i-r_(i j))$ having distinct real roots on one side of an arc, take a sum of signed primitives. At a product root, the $i$th Hessian sign is the sign of the primitive times $(-1)^(n_i-j)$ for the $j$th of $n_i$ ordered roots. A comparison of adjacent critical values in that factor fixes this extra sign. The valuations of the root differences do not do so.
 
 == An algebra or a family of matrices
-For actions of one given algebra the mixed derivative on all parameter lattices recovers the semisimplification. For a general matrix family it measures the normalized determinant valuation. The transpose example of Proposition 8.3 explains why arbitrary changes after adjoining a matrix space supply stronger data. The three questions of changing a basis, varying an integral lattice and enlarging the parameter space are distinct.
+Let $epsilon^2=0$ and let $epsilon$ act by $z^h E_(2 1)$ on $O^2$ with $h>=0$ and $v(z)=1$. The semisimplification is two trivial characters for every $h$. Every mixed derivative agrees, even if $epsilon$ acts by zero. Place the parameter beyond one module site at unit distance. On this lattice the decay rate is exactly $h$ by Theorem 6.3. For the zero action of $epsilon$ the gap vanishes identically.
+
+Theorem 8.3 combines these observations on all parameter and module lattices. Equality gives integral conjugacy on a prescribed lattice. For general linear families the transpose in Proposition 8.4 explains the role of enlarging the parameter space.
 
 == Questions left open
 Does every local functional on a branched tree coincide with the largest one? Which finite collections of lattice tests separate prescribed classes of orders? Can one give effective small degree bounds for the uniform polynomial list in Proposition 3.3? Theorem 6.3 distinguishes a planar triangle from its matching tripod at large scale. Does the discriminant formula for regular multiplication extend to a noncollinear planar triple at small scale?

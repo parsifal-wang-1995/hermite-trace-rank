@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For representations of a fixed algebra the resulting measurements determine exactly the semisimplification. For a commutative order acting on itself, three positive arms detect the discriminant even though the line value is constant in the valuation scale. The labelled derivatives recover projected colengths. At large scale the rate of decay for an integral action measures the distance to a segment, distinguishing a triangle from its matching tripod.
+  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. A second measurement over all module lattices recovers integral conjugacy. For a commutative order acting on itself, three positive arms detect the discriminant even though the line value is constant in the valuation scale. The labelled derivatives recover projected colengths. At large scale the rate of decay for an integral action measures the distance to a segment, distinguishing a triangle from its matching tripod.
 ]
 
 = Introduction <intro>
@@ -107,7 +107,7 @@ For a commutative action let $chi_i$ be the distinct characters over a splitting
 $ R_X (P;t)= min_y ( t log sum_j exp(-frac(alpha_j (Gamma,D(y)),t))-sum_i mu_i y_i ). $
 Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders. The formula in #result("E") passes directly from the original action to evaluations. It also specifies what is lost. The derivative depends on the multiplicities and the character lattice. The original finite-scale value can detect the failure of an integral splitting.
 
-For a general square linear family a determinant with matrix variables takes the place of the characters. The inverse in #result("B") shows that all measurements at *one* ratio $t$, with the input lattice allowed to vary, are equivalent to the normalized valuation of that determinant on lattices. For representations of a fixed associative algebra this identifies the semisimplification (#result("8.2")). For arbitrary linear families an enlargement of the parameter space gives a criterion for left-right orbit closure intersection up to a unit scalar (#result("8.3")).
+For a general square linear family a determinant with matrix variables takes the place of the characters. The inverse in #result("B") shows that all measurements at *one* ratio $t$, with the input lattice allowed to vary, are equivalent to the normalized valuation of that determinant on lattices. For algebra representations this identifies the semisimplification (#result("8.2")). Moving the input past a module site and varying module lattices adds enough information for integral conjugacy (#result("8.3")). For arbitrary linear families an enlargement of the parameter space gives a criterion for left-right orbit closure intersection up to a unit scalar (#result("8.4")).
 
 == Relation to previous work
 We use the local rules in #citekey("ATG"). Our width agrees with those rules on a line and on each fixed planar triple. A general metric tree is a separate geometry. For the action of an order on its two generic points, #result("6.3") distinguishes these geometries by the large-scale decay of one tensor. No comparison across places of a number field is asserted.
@@ -118,7 +118,7 @@ The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey
 
 
 == Organization
-The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 prove the sum and product rules. Section 6 proves maximality, reconstruction along a segment and the decay formula. The remaining sections apply this result to a variable input lattice, then to a family of matrices and finally to orders in finite algebras.
+The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 prove the sum and product rules. Section 6 proves maximality, path rigidity and the decay formula. Sections 7–9 apply these results to lattices, matrix families and orders.
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -617,7 +617,7 @@ Complete $P_*$ by including the remaining basis directions at order $M$, obtaini
 
 Successive moves add lengths. Indeed $K_(u+t)(P,Q)=min_J (K_u (P,J)+K_t (J,Q))$ by #result("2.2"), with equality obtained by dividing the relative orders in the ratio $u:t$ in common bases. Thus $(f_t)_u=f_(u+t)$. In particular the inverse needs only one positive length, provided the source lattice may vary.
 
-= Matrix families and semisimplification <matrices>
+= Matrix families and representations <matrices>
 
 Let $X:V arrow.r Mat_n (K)$ be linear, with $r=dim V>0$. For a lattice $P$ in $V$, the array $X(P)$ represents $(x,u) mapsto X(u)x$ on $A times P$ in output coordinates $C$, with $A,C$ any fixed full lattices. Use a tripod in the order input, parameter, output. As in Section 7 the field is algebraically closed with all real values.
 
@@ -681,13 +681,50 @@ The action of $V$ on a list of representatives of the distinct simple factors of
 
 The classical passage from a determinant to a semisimple representation is treated in greater generality in #citekey("Ch"), Theorem 2.12. Here the determinant orders are obtained from one variation of a placed tensor. In particular this inference requires a family of parameter lattices.
 
+== Recovering an integral action
+
+There is a second observation on a line. For a module lattice $A$ write $nu_A$ for minimum entry order in any basis of $A$, and put
+$ eta_X (A,u)=max_(lambda in K) nu_A (X(u)-lambda I). $
+Taking $lambda$ equal to any diagonal entry attains the maximum. A scalar operator has value $+infinity$. To observe this number for $u in V$, put the parameter *outside* the segment joining the two module sites, at distance $delta>0$ from it. Use the pencil $I,z^l X(u)$ in the basis of $A$ for $l$ large enough to make it integral. By #result("6.3") the decay rate multiplied by $delta$, less $l$, gives $eta_X (A,u)$. A zero gap at every scale denotes infinity. The same construction works off the segment in the plane.
+
+For $S in GL_n (K)$ put $sigma_A (S)=alpha_n (S)-alpha_1 (S)$ using Smith orders in $A$. This is the spread of the relative orders of $A$ and $S A$. It vanishes exactly when a scalar multiple of $S$ preserves $A$.
+
+#theorem("8.3", [Two positions on one line])[
+For two unital representations on the same labelled space,
+$ max( sup_P abs(kappa_X (P)-kappa_Y (P)), sup_(A,u) abs(eta_X (A,u)-eta_Y (A,u)) )
+= sup_A inf_(S X S^(-1)=Y) sigma_A (S). $
+Here two infinite orders have difference zero and the empty infimum is infinite. If the common value is finite, for *every* $A$ the inner infimum is attained and equals this value. In particular equal observations give conjugacy by an automorphism of any prescribed lattice. The conjugating matrix may depend on that lattice.
+]
+#proof[
+Every conjugacy gives identical $kappa$. Conjugating $X(u)-lambda I$ by $S$ decreases minimum order by at most $sigma_A (S)$ since $nu_A (S)+nu_A (S^(-1))=-sigma_A (S)$. Reverse the conjugacy and maximize over $lambda$ to get the lower bound on the right.
+
+Suppose the left side is finite. Then the semisimplifications agree by #result("8.2") and #result("C"). Scalar actions are then equal, which also settles $n=1$. We show that for some $c in K^times$ and linear $ell$,
+$ Y(u)=c X(u)+ell(u)I. $ <affine-representation>
+For a nonzero vector $x$ and a nonzero covector $phi$ killing it, take a basis beginning with $x$ whose last dual vector is $phi$. Let $A_t$ scale the first basis vector by $z^(-t)$ and the last by $z^t$. Then
+$ lim_(t arrow.r infinity) (eta_X (A_t,u)+2t)=v(phi X(u)x). $
+Only the bottom left entry loses $2t$ in order, and every other entry loses at most $t$. The formula includes the case of a vanishing entry.
+
+Parametrize $x=(w,1)$, $phi=(p,-p w)$ in fixed coordinates. The polynomials $phi X(u)x$ and $phi Y(u)x$ in $w,p,u$ therefore have the same zeros and bounded valuation difference elsewhere. Unless both vanish identically they are proportional. Indeed restrict to a line through two points where they are nonzero. Approaching each root over the algebraically closed field forces equal multiplicities, so the ratio is constant on the line. This gives one constant $c$ everywhere. Thus $Y(u)-c X(u)$ preserves every line in a dense chart, hence is scalar. If both polynomials vanish identically, both actions are scalar.
+
+For nonscalar $X$, all finite orders $eta_X$ shift by $v(c)$ and $kappa$ is unchanged. Thus the left side is $abs(v(c))$. Work modulo scalar matrices, denoting classes by bars. Multiplicativity gives
+$ (1-c) overline(X(u v))=ell(u) overline(X(v))+ell(v) overline(X(u)). $
+If $c=1$ then either $X=Y$ or $dim X(V)<=2$, by fixing $u$ with $ell(u)!=0$. If $c!=1$, put $U(u)=X(u)-ell(u)I\/(1-c)$. Each product $U(u)U(v)$ is scalar. If any product is nonzero, some $U(u)$ is invertible, forcing all $U(v)$ to be multiples of its inverse. Again $dim X(V)<=2$.
+
+When all these products vanish we have $X(u)=chi(u) I+U(u)$, $Y(u)=chi(u) I+c U(u)$ for the same $chi$. This description also applies if the common image algebra has dimension two and a nonscalar generator has only one eigenvalue. Indeed its minimal polynomial is quadratic, the nilpotent parts are multiples of a single square-zero matrix and the scalar parts agree by semisimplification. In either situation the sum of images of the $U(u)$ lies in their common kernel. Use a basis of $A$ adapted to this subspace by Smith reduction. Scaling the subspace by $c$ and leaving the complement fixed gives the required conjugacy of spread $abs(v(c))$.
+
+It remains to consider a two-dimensional image generated by an operator with distinct eigenvalues. Both actions are scalar on the same two summands. Equal semisimplifications allow only equality or exchange of the two characters, the latter with equal multiplicities and $c=-1$. In the exchange case let $P$ be projection onto the first summand along the second. In a basis of $A$ adapted to its image, $P$ has matrix $mat(I,H;0,0)$. Diagonalize $H$ by independent integral basis changes on the two blocks. Each resulting matrix $P_t=mat(1,t;0,0)$ is conjugate to $I-P_t$ by an integral involution, namely
+$ mat(-t,1-t^2;1,t) quad "if " v(t)>=0, quad
+  mat(-1,0;1\/t,1) quad "if " v(t)<0. $
+Taking their direct sum exchanges the characters with spread zero.
+]
+
 == General linear families
 
 For general $V$ write $X^([d])$ for the linear family on $V ⊗ Mat_d (K)$ defined by
 $ X^([d])(sum_j u_j ⊗ Z_j)=sum_j X(u_j) ⊗ Z_j. $
 Allow arbitrary lattices on this enlarged space, so all $r d^2$ directions can mix. Keep fixed the parameter labels in comparing two families. Write $X ∼ Y$ when the Zariski orbit closures for the action $(P,Q) X=P X Q^(-1)$ of $SL_n times SL_n$ intersect.
 
-#prop("8.3", [Left-right quotient])[
+#prop("8.4", [Left-right quotient])[
 Let $d>=max(r n^3,3g)+g$. At any one $t>0$, the difference $R_(Y^([d]))(P;t)-R_(X^([d]))(P;t)$ is constantly $-v(a)$ if $Y ∼ a X$ for some $a in K^times$. Otherwise it is unbounded above and below. Thus equality is equivalent to intersection after rescaling by a unit.
 ]
 #proof[
@@ -695,7 +732,7 @@ By #citekey("DM2"), Theorems 2.5–2.7, the invariants for this action are spann
 
 Suppose the derivative difference is bounded above. The one-vector limit of #result("8.2") for the enlarged parameters gives
 $ v(D_d (Y;Z))>=v(D_d (X;Z))-C $
-for some constant $C$ whenever both are nonzero. The polynomials are proportional. Indeed approach a smooth point of an irreducible factor of the second avoiding all other distinct factors of the two polynomials, along a transverse line with parameter valuation tending to infinity. The inequality forces multiplicity in the first at least that in the second. The field is algebraically closed and the degrees agree. A lower bound gives the same conclusion by exchange.
+for some constant $C$ whenever both are nonzero. The polynomials are proportional. Indeed for any $Z_0,Z_1$ where both survive, restrict to $Z_0+x Z_1$. The polynomials in $x$ have the same degree $n d$ by homogeneity. At each root of the second the first must have at least the same multiplicity, by approaching that root. Thus the ratio is constant and the leading and constant coefficients give equal ratios at $Z_1,Z_0$. A lower bound gives the same conclusion by exchange.
 
 Use block diagonal variables of sizes $j,d-j$ for $1<=j<=d-g$. The determinant factors in independent variables. The second factor survives on both sides, so the size-$j$ polynomials vanish together or satisfy $D_j (Y)=c_j D_j (X)$ for a nonzero scalar $c_j$. The same factorization gives $c_(i+j)=c_i c_j$ for surviving indices with sum in range. Set $lambda=c_(g+1)\/c_g$. Comparing $c_(j+1)c_g$ and $c_j c_(g+1)$ for $g<=j<2g$ gives $c_(2g)=lambda^g c_g=c_g^2$. Thus $c_j=lambda^j$ for $g<=j<=2g$. Adding $g$ gives the same assertion at all other surviving sizes in range, downwards for smaller indices and upwards by induction for larger ones.
 
@@ -815,7 +852,6 @@ For fixed $p$, minimizing the total in $y$ gives the proposed expression. Missin
 
 This last formula relates two placements with different meanings. The family of derivatives over all parameter lattices recovers the characters with their multiplicities. Maximizing over the frequencies recovers the value for the action on separate character spaces. The finite-scale comparison in #result("9.3") gives the exact obstruction to replacing the original action by this one.
 
-#pagebreak(weak: true)
 #heading(numbering: none)[References]
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
 #set text(size: 10.9pt)
