@@ -35,24 +35,25 @@
 }
 #let targets = (
   "Theorem A": 5,
+  "Theorem 9.15": 71,
   "Theorem 9.14": 68,
   "Theorem 9.13": 67,
   "Lemma 6.7": 33,
-  "Theorem G": 92,
-  "Theorem F": 74,
-  "Corollary 10.4": 77,
+  "Theorem G": 94,
+  "Theorem F": 76,
+  "Corollary 10.4": 79,
   "Theorem B": 45,
   "Theorem E": 54,
   "Lemma 2.2": 5,
   "Lemma 2.3": 5,
   "Proposition 3.3": 13,
   "Proposition 4.3": 18,
-  "Corollary 11.6": 87,
-  "Theorem 11.9": 91,
-  "Theorem 11.8": 88,
-  "Theorem 11.7": 87,
-  "Theorem 11.1": 78,
-  "Theorem 10.2": 72,
+  "Corollary 11.6": 89,
+  "Theorem 11.9": 93,
+  "Theorem 11.8": 90,
+  "Theorem 11.7": 89,
+  "Theorem 11.1": 80,
+  "Theorem 10.2": 74,
   "Theorem 6.3": 26,
   "Corollary 3.4": 14,
   "Theorem 6.5": 30,
@@ -602,7 +603,8 @@ For a local finite flat presentation $A=O\{x_1,dots,x_k\}\/I$ in characteristic 
 $ P=kerl(d\:A arrow.r Omega^1_(A\/O)). $
 Indeed a representative can be made stationary by subtracting a combination of the equations exactly when its relative differential vanishes in $A$. The conormal map $I\/I^2 arrow.r A^k$ is injective by generic invertibility and flatness. Thus the stationary lift is unique modulo $I^2$. A separate test is needed to see if the derivatives generate the whole ideal.
 
-For a split local real order, a generator of the trace dual determines every determinant sign up to a common reversal. Two choices differ by an order unit whose coordinates have the same nonzero constant term.
+== One signed test per pair
+In the split local real case take the test on page 15 supported only on $i,j$. A vector of orders $h_i-1,h_j-1$ there and zero elsewhere belongs to the order for some leading coefficients $a_i,a_j$ of the same sign exactly when $j_i,j_j$ have opposite signs. Indeed $a_i\/j_i+a_j\/j_j=0$. Thus signed valuation vectors of one copy determine all relative Hessian determinant signs and $abs(M(-1))$. Changing the trace-dual generator can only reverse every sign together, since a unit has the same nonzero constant on all sheets.
 
 #topic("VI", "LINEAR COVARIANCE MODELS")
 = A collision at positive data <likelihood>
@@ -924,12 +926,14 @@ For the orders on page 29, the tensor square gives projected colengths nine and 
 
 Now take $t=plus.minus a$ on page 22 for any transcendental $0<a<1\/2$. The absolute alternating counts are two and zero. All projected colengths agree in *every* tensor power. The sheet coefficients are rational functions of $t$ over $QQ$, so each minor has the same order at both parameters.
 
-By Theorem 9.14 two isometric embeddings can identify the labelled orders in a common valued field. Its residue field cannot be ordered. To see this, take elements with entries of order at least one, divide by an element of order one and reduce. The resulting hyperplane has normal vector $(2t,2,-1-t,-1-t)$, up to a common factor. Equality of hyperplanes identifies the two residues of $t$ by the first two components. One is a nonzero square. The other is the negative of a nonzero square.
+Theorem 9.14 identifies the two labelled orders over a common valued extension. Its residue field cannot be ordered. Divide elements of order at least one by a scalar of order one and reduce. The hyperplane normal $(2t,2,-1-t,-1-t)$ recovers the residue of $t$ by its first two entries. The residue on one path is a nonzero square and on the other a negative square.
+
+With signs retained, a vector supported on the first two labels with both orders one and both signs positive exists exactly for $t<0$. On *all* powers the signed data recover $t$ itself. By Theorem 9.15 the common embeddings then preserve order, so the two residues of $t$ have the same rational cut.
 
 == A function with its critical scheme
 Write the gradient as a matrix times generators of a complete intersection ideal. For a minimal list of the same size, generation is equivalent to invertibility of the matrix at the closed point by Nakayama’s lemma. Real inertia can depend on this matrix.
 
-For separated equations $G_i (x_i)=product_j (x_i-r_(i j))$ having distinct real roots on one side of an arc, take a sum of signed primitives. At a product root, the $i$th Hessian sign is the sign of the primitive times $(-1)^(n_i-j)$ for the $j$th of $n_i$ ordered roots. Comparing adjacent critical values in that factor fixes this extra sign.
+For a sum of signed primitives of $G_i (x_i)=product_j (x_i-r_(i j))$ with distinct real roots, the $i$th Hessian sign at the $j$th of $n_i$ ordered roots is the chosen sign times $(-1)^(n_i-j)$.
 
 == An algebra or a family of matrices
 Let $epsilon$ with $epsilon^2=0$ act by $z^h E_(2 1)$ on $O^2$, with $h>=0$. The semisimplification and mixed derivatives agree with the zero action of $epsilon$. Place the parameter one unit beyond a module site. Theorem 6.3 recovers $h$ from the decay rate.

@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 112 pages](paper.pdf)  ·  [**Application notes** · 30 pages](notes.pdf)
+[**Paper** · 114 pages](paper.pdf)  ·  [**Application notes** · 30 pages](notes.pdf)
 
 The minors of a matrix determine its Smith orders. What can we recover by extending this measurement to tensors?
 
@@ -26,7 +26,7 @@ How much information survives evaluation on the individual points?
 
 * **One copy.** [Theorem E](paper.pdf#page=54) and [Proposition 9.4](paper.pdf#page=55) identify the labelled readings at one placement and scale with projected minor orders, the tropical entropy polynomial and the set of valuation vectors. [Theorem 9.13](paper.pdf#page=67) gives identical data with an arbitrarily large gap in regular multiplication values.
 * **Tensor powers.** [Theorem 9.14](paper.pdf#page=68) recovers the largest regular value at every scale from one finite power depending on rank and tree shape. Two orders agree on all powers exactly when isometric field embeddings identify them over a common extension. Over $\mathbb Q_p$ all powers recover the labelled order itself. In the [four-point example](notes.pdf#page=29) the square already separates the orders.
-* **Real signs.** In [one covariance model](notes.pdf#page=21), positive sample paths with absolute alternating Morse counts **2 and 0** have identical data on [every tensor power](notes.pdf#page=30). The common extension cannot have an ordered residue field. A [marked linear relation](notes.pdf#page=22) distinguishes the paths. [Another family](notes.pdf#page=26) attains every count allowed by a [Smith order bound](notes.pdf#page=16) and parity.
+* **Real signs.** In [one covariance model](notes.pdf#page=21), positive sample paths with absolute alternating Morse counts **2 and 0** have identical data on [every tensor power](notes.pdf#page=30). [Theorem 9.15](paper.pdf#page=71) identifies precisely what changes if we keep the signs. In this model one signed test distinguishes the paths, and the signed data on all powers determine the parameter.
 
 ## Two roots, two geometries
 
@@ -37,13 +37,13 @@ Take $X(X-2)=0$ over the integers localized at $2$, with $v(2)=1$. Put the three
 | Multiplication on the order | 1/2 | 0 |
 | Evaluation on the normalization | 1/2 | 1/3 |
 
-[Theorem D](paper.pdf#page=52) recovers the trace discriminant on a tripod. For a monogenic order with étale generic fiber, [Theorem 10.2](paper.pdf#page=72) gives zero planar loss for regular multiplication at every scale. On the normalization of a split monogenic order, [Theorem 11.8](paper.pdf#page=88) multiplies the mean Smith order by the exterior angle divided by $\pi$, even for uneven clusters. It also gives a sharp lower bound on the loss at every scale.
+[Theorem D](paper.pdf#page=52) recovers the trace discriminant on a tripod. For a monogenic order with étale generic fiber, [Theorem 10.2](paper.pdf#page=74) gives zero planar loss for regular multiplication at every scale. On the normalization of a split monogenic order, [Theorem 11.8](paper.pdf#page=90) multiplies the mean Smith order by the exterior angle divided by $\pi$, even for uneven clusters. It also gives a sharp lower bound on the loss at every scale.
 
 ## Other consequences of the same formula
 
 * [Theorem C](paper.pdf#page=47) expresses the derivative from moving an input in terms of a determinant with matrix variables. The resulting function of the input lattice determines the semisimplification.
 * [Theorem 9.6](paper.pdf#page=59) relates the first two terms of a maximum of Tor lengths for Gorenstein orders to the discriminant and distance to diagonal lattices.
-* [Theorem I](paper.pdf#page=101) identifies the support of the Monge–Ampère measure with the feasible joint marginal spectra of a complex pure state. A Gauss evaluation gives the minimum weighted relative entropy to feasibility. On orbit closures over trivially valued $\mathbb C$, [Theorem 14.4](paper.pdf#page=109) gives the distribution of spectra. [Corollary 14.5](paper.pdf#page=110) gives two orbit closures with the same moment polytope and different normalized energies.
+* [Theorem I](paper.pdf#page=103) identifies the support of the Monge–Ampère measure with the feasible joint marginal spectra of a complex pure state. A Gauss evaluation gives the minimum weighted relative entropy to feasibility. On orbit closures over trivially valued $\mathbb C$, [Theorem 14.4](paper.pdf#page=111) gives the distribution of spectra. [Corollary 14.5](paper.pdf#page=112) gives two orbit closures with the same moment polytope and different normalized energies.
 
 ## Reproduction and history
 
