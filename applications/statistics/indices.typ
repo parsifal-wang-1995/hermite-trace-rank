@@ -38,7 +38,8 @@ For fixed residual dimension and a bound on the Milnor number a single rational 
  [#link(<quartic-inverse>)[280]], [Recover a continuous modulus at arbitrary collision rates.],
  [#link(<cubic-inverse>)[297]], [Recover the cubic family in three variables at arbitrary rates.],
  [#link(<odd-cubic>)[329]], [Use only two sign tests for the odd cubic inverse.],
- [#link(<routes>)[344]], [Index of all topics and the symmetric recovery theorem.])
+ [#link(<given-form>)[344]], [Distinguish the three real flexes using the central form.],
+ [#link(<routes>)[352]], [Index of all topics and the symmetric recovery theorem.])
 
 The likelihood convention throughout is minimization of the negative log likelihood. The assertions about germs and Morse indices are local.
 
@@ -6083,9 +6084,9 @@ Keep the setting of page 297. Assume the residual family after subtraction of a 
 $ F=L+C slash 3 $
 with a linear term vanishing at the central parameter and a varying homogeneous cubic smooth in projective space. We justify this normal form on page 330. Use the specified real side and eight real simple sheets.
 
-#band[*Odd inverse theorem.* The labelled heights, ordinary scalar table through five labels and at most two positive binary tests on five labels determine every Morse index and the analytic right class over the original disk. Arbitrary contact orders and ties are allowed. Both five labels and two bits are sharp in the worst case.]
+#band[*Odd inverse theorem.* The labelled heights and at most two positive binary tests on five labels determine every Morse index and the analytic right class over the original disk. Arbitrary contact orders and ties are allowed. Both five labels and two bits are sharp in the worst case.]
 
-There is a second access rule if the opposite pairing is given. For the scalar part it suffices to read the fifteen nonempty unions of opposite pairs at a single midpoint discount. The two sign tests still use at most five individual labels. In both rules a sign test is a positive real feasibility query as on page 211.
+A test is a positive real feasibility query as on page 211. We first prepare the tests from the ordinary scalar table through five labels, or from fifteen scalar readings on unions of opposite pairs if the pairing is given. Pages 349–350 use the heights to remove these preliminary measurements. Page 346 treats a supplied central form.
 
 == The real answers
 Center the heights by subtracting their mean. They come in opposite pairs. Write the nonnegative representatives in order
@@ -6359,7 +6360,148 @@ Thus the three embeddings already give different invariants of the leading forms
 The file `check_odd_cubic.py` verifies the polynomial identities, modular certificates and real signs by exact arithmetic. It also checks the two-test rule directly on families with nonconstant contacts.
 
 #pagebreak()
-#part[Guide   /   Topics and the variance example][344   /   TOPIC INDEX]
+#part[XXV   /   The real flex and the central form][344   /   REAL INVARIANTS]
+= Which flex gives the observed family? <given-form>
+The four-value inverse on page 50 has a geometric meaning. With distinct values it chooses a flex tangent of the plane cubic on page~249 of the foundation. The full marked action makes the choice. We now ask whether a supplied central form in the odd inverse of page 329 can do the same. We will also remove the scalar table from that theorem.
+
+Take a real plane cubic $g$ realizing four distinct real heights $b_1<dots<b_4$. Write $P(w)=product_i(w-b_i)$ and let $F_w$ be the ternary homogenization of $g-w$. Use the invariants $S,T,D_0$ of page~250 of the foundation, and define
+$ U(w)=T(F_w) slash (72 abs(D_0)), quad
+ V(w)=S(F_w) slash (72 abs(D_0))^(2 slash 3). $
+Thus $U^2-P=V^3$. The quadratic $U$ is the flex polynomial $Q$ times the sign of $D_0$. The polynomial $V$ is affine.
+
+#band[For any $w>b_4$ the three real solutions satisfy
+$ U_"Lower"(w)>U_"Upper"(w)>U_"Both"(w). $
+Consequently the three ternary forms $F_w$ are pairwise inequivalent under real invertible linear changes.]
+
+Indeed
+$ cal(T)(F)=T(F) slash sqrt(T(F)^2-S(F)^3) $
+is invariant under these changes whenever the denominator is real and positive. The determinant enters to the sixth power. At $F_w$ the ratio is $U(w) slash sqrt(P(w))$, so the inequality suffices.
+
+For the odd inverse with nonzero scaled heights $H_i$, take $b_i=-4 slash (9 H_i^2)$ as on page 333 and $w=0$. Homogenizing gives the scaled homogeneous form $C$. An overall real scalar on a ternary cubic is absorbed by a scalar change of coordinates. The invariant thus reads directly on the degree-three term of the residual function. The points at which we take the limit in this statement will be important.
+
+#pagebreak()
+#tag[345   /   ORDERING THE REAL FLEXES]
+= A strict inequality outside the heights
+The signs of $U$ at the four heights are the negatives of the plane Hessian determinant signs, by page~250 of the foundation. The leading sign is that of $D_0$. It is the negative of the product of the four Hessian signs. Indeed in the coordinates of page 341 with arbitrary coefficients the same calculation gives $D_0=J K+J M+K M$ and fourth determinant $-J K M slash D_0$.
+
+#table(columns:(30%,15%,12%,12%,12%,19%),stroke:none,inset:4pt,
+ fill:(x,y)=>if calc.even(y){rgb("#eaf5f6")},
+ [Class], [$b_1$], [$b_2$], [$b_3$], [$b_4$], [Leading],
+ [Lower], [$-$], [$+$], [$+$], [$+$], [$+1$],
+ [Upper], [$+$], [$+$], [$+$], [$-$], [$+1$],
+ [Both], [$-$], [$+$], [$+$], [$-$], [$-1$])
+
+The difference of the first two quadratics is affine, negative at $b_1$ and positive at $b_4$. It is strictly positive to the right of $b_4$.
+
+#band[Compare Upper and Both by taking the *sum* first. It vanishes between $b_3$ and $b_4$. At this point their two affine functions $V$ agree, since cubing is injective on the reals.]
+
+If their quadratics were equal somewhere to the right of $b_4$, these same affine functions would agree at a second point. They would then be identical, so the two quadratics would have identical squares. By their leading signs they would be negatives of one another. Equality would require a zero of the last quadratic to the right of $b_4$. This is impossible since its two zeros lie between $b_1,b_2$ and between $b_3,b_4$. The difference Upper minus Both has positive leading coefficient, proving the strict inequality.
+
+In fact this second comparison is strict even in the limit at arbitrary height ties for every $w$ strictly beyond the limiting interval. Pass to the limit of a zero of the sum in the closed interval and of the two zeros of the last quadratic. The same proof applies. We justify the limits next.
+
+#pagebreak()
+#tag[346   /   THE CENTRAL LIMIT]
+= The selection rule on a disk
+Use the notation $r,s,m,H_i$ of pages 330–333. For $m=0$ all the $H_i$ are units. Put $b_i=-4 slash (9H_i(0)^2)$. For each admissible answer use the limit of its polynomial $U$ as the four distinct ordered values approach these $b_i$.
+
+#band[*Central form theorem.* For $m=0$ with at least two different $b_i$, the central cubic and the heights alone determine the answer. Match $cal(T)$ with $U(0) slash sqrt(P(0))$. If all four $b_i$ coincide, Lower and Upper have the same central form whenever both occur, and Both has a different one. For $m=1,2$ all admissible answers have the same central form.]
+
+The limits are unambiguous. The three choices are continuous on the open ordered chamber by local inversion on page~247 of the foundation and constancy of the signs. The finite map on page~245 there gives bounded coefficients near a finite height tuple, with only finitely many limit candidates. Intersect the open chamber with shrinking balls about the tuple. The intersection of the nested compact closures of the images is connected and finite, hence a singleton. The coefficients of $V$ also converge by taking real cube roots at two points. For exact ties among simple critical points, perturb the heights slightly by the same invertible differential. The limiting choice still applies to that polynomial.
+
+== Separating Lower from Upper
+Suppose $b_1<b_4$. In the Lower case the determinant at the fourth point remains nonzero in the scaled limit. Indeed its group contains only saddles. By page 56 applied to the auxiliary heights on page 333 there is no extra contact in this group. The base depth there is one, so the fourth point is simple after division of the plane coordinates by the parameter. The analogous statement holds at the first point for Upper.
+
+Thus the first difference on page 345 still has strict opposite signs at the ends of the interval. The second inequality holds by the limit argument there. This proves selection even if some of the scaled critical points coincide or some heights agree identically.
+
+#pagebreak()
+#tag[347   /   THE CASES OF AMBIGUITY]
+= At most one bit with a known central form
+If all four $b_i$ agree, write their common value as $b$. The only monic $Q$ in the inverse algebra is $(w-b)^2$ by page~245 of the foundation. The leading signs on page 345 give $cal(T)=1$ for Lower and Upper, and $-1$ for Both. The limiting plane cubic is a translated homogeneous binary cubic plus the constant $b$. Indeed the base depth on page 346 now exceeds one. All positions coalesce and the normalized quadratic and linear terms vanish by page 55. The two binary tops at Lower and Upper have positive discriminant, so both have three real projective roots. They are linearly equivalent by matching these three roots and absorbing the real scalar. Homogenization gives the same real ternary central class.
+
+For $m=1,2$ the construction on pages 334–335 starts from the very same limiting polynomial for all answers. The choices enter only in the deformation. Uniqueness for a given answer proves that its central form must be this one up to real linear equivalence.
+
+#band[With the central form given there are at most two possible lists, including the two assignments at a zero pair. Whenever a further test is needed, it can be taken on five labels. Even with all the ordinary scalar data available, five labels and one bit are sharp.]
+
+For the upper bound compare labels 1 and 3 on page 336. It separates Lower from Upper, or Both from Upper, and also distinguishes the assignments at zero. The central invariant and the height comparisons tell which rule applies. Add the given negative quadratic rank at the end as on page 329.
+
+== Why knowing the central form can fail
+On the next page we keep the entire scaled limit fixed and choose a small positive height at one or the other end of its zero pair. The resulting central forms are identical. The ambiguity persists for eight distinct height germs and for the right class itself. It can occur in a single covariance model by page 328, since the construction there realizes all analytic unfoldings of a given central cubic.
+
+#pagebreak()
+#tag[348   /   A FIXED CENTRAL CUBIC]
+= A lower bound with eight distinct heights
+Use the scaled polynomial $Z+C slash 3$, with
+$ C=X^2 Y-3 Y^2 Z+2 X Z^2-7Y Z^2-20Z^3. $
+On $Z=1$ split the negative square as on page 331. The derivative of the remaining quartic is $(X+3)(X-1)(X-2) slash 3$. Its values at $-3,2,1$ respectively are $-77 slash 3,-61 slash 4,-15$. Thus $C$ is smooth, and the four representatives can be taken as
+$ (0,1,0), quad
+ l_X (X,(X^2-7) slash 6,1), quad X=-3,2,1, $
+$ (l_(-3),l_2,l_1)=(sqrt(3 slash 77),2 slash sqrt(61),1 slash sqrt(15)). $
+All points are simple. The first point has index one and height zero. Its opposite has index two.
+
+#band[Keep the exterior heights $2 l_X slash 3$ fixed. Prescribe either $t$ or $-t$ at the first point in scaled units. Page 334 realizes both choices analytically with the same limit. Restore the scale $t$. The heights now agree, with smallest magnitude $t^4$, but the answers are Both and Upper.]
+
+To check the four-label projections, any three representative vectors at the limit are independent by the two conics. For one label in each direction, affine independence follows as well. The four unscaled rational directions have a unique rational linear relation with nonzero coefficients. For affine dependence after choosing signs and multiplying by the indicated factors, there would have to be a nonzero rational relation among
+$ 1, sqrt(77 slash 3), sqrt(61) slash 2, sqrt(15). $
+These are independent by the distinct square classes. Thus the same descriptions as on page 337 hold for all four-label projections. The two opposite pairs case uses only independence of their limiting directions and separation by a quadratic.
+
+The Hessian orders are three at all eight points and the total colength is twelve. The complement formula on page~157 of the foundation gives every remaining colength from the smaller ones. The full ordinary scalar tables therefore agree. This proves sharpness on page 347.
+
+#pagebreak()
+#tag[349   /   PREPARING THE QUERIES]
+= The heights suffice to set both tests
+The first version of the odd inverse used ordinary scalar data to choose exponents. The predictions for each *candidate* give a stronger measurement rule.
+
+#band[*Height and bit theorem.* Given the labelled heights, choose in advance at most two positive two-entry membership tests on five labels. Their answers alone suffice to select the class and assign the indices. No separate scalar table or opposite pairing is required. With the central cubic given one such bit always suffices. Both counts are sharp.]
+
+Use a common splitting disk and express depths as integers on it. Only the ordering, ties and orders of the heights and gaps are needed to set the tests when the central class is hidden. As on page 211 the oracle answers membership for some positive real coefficient. The full analytic heights are retained to specify the right class.
+
+For a candidate $P$ use its polar colengths $delta_P$ from pages 338–340. Write $E$ for the four directions, and compute
+$ d_i(P)=2s+delta_P(E)-delta_P(E without {i}). $
+Compare $i,j$ on the five labels of page 336, using the exponents $d_i(P)-1,d_j(P)-1$. A true candidate gives a positive answer just for different parity by pages~239–242 of the foundation.
+
+== Certifying a negative answer
+Suppose instead the actual candidate is $R$. If the two differences
+$ d_i(P)-d_i(R), quad d_j(P)-d_j(R) $
+are unequal with at least one nonpositive, the answer must be negative. To see this, impose zeros at the three common labels. The normalized two-coordinate order is the congruence of page~151 of the foundation with exponent $gamma>0$ and unit multiplier. The normalized orders of the two proposed entries equal $gamma-1$ plus the displayed differences. A negative order precludes membership. For nonnegative orders, if the smaller is below $gamma$, the two orders must be equal. This proves the test for rejection.
+
+This argument allows us to choose a query which works only in a specified case, even when the deletion costs used by the query have yet to be determined.
+
+#pagebreak()
+#tag[350   /   THE TWO QUERIES]
+= Separating all candidates before measuring
+For $m=1,2$ use the first comparison on page 336, between 1 and 3. For an ambiguous nonzero pair choose the exponents of Both. They agree with those of Upper except possibly at direction 1 of this comparison, by pages 339–340. At equality the signs distinguish. Otherwise rejection for Upper follows by page 349. At an exact zero the exponents do not depend on the assignment. This handles all small magnitudes, including a middle tie.
+
+Suppose $m=0$. An outer tie leaves at most one answer, so assume both outer gaps are positive. Use the plane rule on page 56. There is a common base contribution $D$ to every deletion cost, by page 338. The extras are the sums of extra contacts with the chosen direction. They come from the lower group containing label 1 for Lower, from the upper group containing 4 for Upper, and from both for Both. These two groups are disjoint.
+
+#band[If every extra is zero, use the ordinary two comparisons to 3. Otherwise write $l,u$ for the extra contributions at the lower and upper extrema when present. For the pair $1,4$ the three cost pairs after subtraction of $D$ are
+$ "Lower" : (l,0), quad "Upper" : (0,u), quad "Both" : (l,u). $]
+
+Here at least one of $l,u$ is positive. If the middle magnitudes are distinct, the pairing is known. Compare 1 and 4 twice, using first the costs for Lower and then those for Upper. The first accepts exactly Lower and the second exactly Upper. Indeed they each have opposite parities on these two labels. For the other singleton class apply rejection on page 349. For Both either rejection applies or the costs agree and the parities are equal.
+
+== A tie between the middle heights
+If there is any extra it comes from just one triple containing both middle labels. Let $i$ be the opposite extremity, outside the triple. Compare $i$ with 3 using the other extremity as the complete pair. At $i$ all costs agree. At 3 they take two values according as the triple contributes or not. Use each value once. The two classes with an extremum at $i$ have opposite parities on $i,3$ and take different costs. The third gives two negative answers. This proves the rule.
+
+When the central form is supplied, at most two candidates remain including label assignments. If two remain, retain just one of the comparisons on which their predicted answers differ. This gives the one-bit rule. Pages 338 and 348 give the lower bounds in the two settings.
+
+#pagebreak()
+#tag[351   /   COMPUTING THE LIMITS]
+= A direct calculation at repeated values
+For $m=0$ the selection rule on page 346 can be used without an auxiliary path of distinct values. Use the affine inverse of page~254 of the foundation for every class allowed by the *limiting* outer comparisons. In those cases there is a realization with four simple points. For the remaining candidates use the following formulas.
+
+#band[If $b_1=b_2$, set $z=w-b_1$, $e=sqrt((b_3-b_1)(b_4-b_1))$. Then
+$ U_"Lower"=z(z+e), quad U_"Both"=-z(z-e). $
+If $b_3=b_4$, set $z=w-b_4$, $e=sqrt((b_4-b_1)(b_4-b_2))$. Then
+$ U_"Upper"=z(z-e), quad U_"Both"=-z(z+e). $]
+
+For the lower equality, both indicated candidates have a zero at $b_1$ by the sign change on page 345. Put $Q=z(z+c)$ after translation, choosing the monic sign. The minors on page~252 of the foundation at zero constant term force $c^2=e^2$. For $b_1<b_3<b_4$ the signs at $b_3$ determine which root to use. Continuity gives the formula for all remaining ties. The upper equality follows by reflection. The two prescriptions for Both agree where they overlap.
+
+== Reproducing the decisions
+The function `limiting_quadratics` in the foundation's `inverse_algebra.py` returns all three polynomials for ordered rational plane values. For a simple solution its algebraic numbers are expressed in the real root specified by the solver. The function `ternary_invariants` computes the two Hessian coefficients of page 344.
+
+The separate `plan` function in `odd_cubic.py` takes the four ordered nonnegative magnitude polynomials on the original disk. Its output lists the common ramification, the five labels and the two integer row exponents for each comparison. One can restrict the possible class names before choosing the queries. For the example on page 340 the only query on the cubic splitting disk compares labels 1 and 3 at exponents nine and five. A positive answer selects Both.
+
+#pagebreak()
+#part[Guide   /   Topics and the variance example][352   /   TOPIC INDEX]
 = Topics and the variance example <routes>
 #table(columns: (16%, 84%), stroke: none, inset: 1.75pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
@@ -6390,7 +6532,8 @@ The file `check_odd_cubic.py` verifies the polynomial identities, modular certif
  [#link(<quartic-inverse>)[280–296]], [The first continuous quartic family and its sharp inverse.],
  [#link(<cubic-inverse>)[297–322]], [Cubics in three variables and the sharp five-label inverse.],
  [#link(<cubic-model>)[323–328]], [Eight variances for the entire real ternary cubic family.],
- [#link(<odd-cubic>)[329–343]], [The odd cubic inverse from two binary tests.])
+ [#link(<odd-cubic>)[329–343]], [The odd cubic inverse from two binary tests.],
+ [#link(<given-form>)[344–351]], [When the central form selects the real flex.])
 
 When real critical points meet, how much of their Morse theory can we read from the lattice of functions on the solutions? We study a variance hyperplane with $p$ equal sample entries on one side and $q$ on the other. The sample sum on the second side crosses a critical value. We ask for the indices of the individual solutions, with their labels retained but their coordinates hidden.
 

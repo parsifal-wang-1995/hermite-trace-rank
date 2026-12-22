@@ -4,7 +4,7 @@
 
 ## 1. Real critical points and statistical models
 
-**[Critical points of linear covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ) · [Topic index](statistics/indices.pdf#page=344)
+**[Critical points of linear covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ) · [Topic index](statistics/indices.pdf#page=352)
 
 The score equations supply a finite algebra. The first variation of its evaluation action gives projected colengths. For a symmetric variance hyperplane collision these detect rectangles among sign directions. Folded Hamming distance then determines the inertia on each real side.
 
@@ -71,6 +71,23 @@ For a simple central singularity, the [table of sharp label cutoffs](statistics/
 | [An optimal ternary cubic model, pp. 323–328](statistics/indices.pdf#page=323) | A rational space of eight variances realizes every real $P_8$ class. Analytic sample changes span the full deformation space. The [center solver](../invariants/lab/ternary_cubic.py) also verifies the sign and jet certificates. |
 | [Odd ternary cubics, pp. 329–340](statistics/indices.pdf#page=329) | Three possible index lists, exact conditions for analytic extension and two binary tests on five labels. The [solver](../invariants/lab/odd_cubic.py) accepts ordered nonnegative heights or just their orders and gap orders. |
 | [Eight rational heights, pp. 341–343](statistics/indices.pdf#page=341) | Three real embeddings of one degree-nine field. Even the central cubic forms differ over the complex numbers. [Exact certificates](../invariants/lab/check_odd_cubic.py). |
+| [A given central form, pp. 344–348](statistics/indices.pdf#page=344) | A signed Hessian invariant orders the three real flexes. It selects the class when all normalized magnitudes stay nonzero and at least two have different limits. A fixed central cubic can still require one five-label bit. |
+| [Heights and bits, pp. 349–351](statistics/indices.pdf#page=349) | Prepare the two tests without any preliminary scalar readings. The [decision procedure](../invariants/lab/odd_cubic.py) allows a list of candidate names restricted by prior knowledge. |
+
+For the odd inverse the input to `plan` is the list of four ordered nonnegative magnitudes. For example, run the following from the repository root.
+
+```sh
+PYTHONPATH=invariants/lab python3 -B - <<'PY'
+from odd_cubic import plan, t
+decision = plan([t**6, t**6+t**7, t**3, 2*t**3])
+print(decision.ramification, decision.queries())
+for answer in (False, True):
+    family, indices = decision.select([answer])
+    print(answer, family.name, indices)
+PY
+```
+
+This case uses one test on labels $(2,-2,4,1,3)$ after cubic ramification. The row has two nonzero entries on the final two labels, with exponents nine and five. A positive coefficient selects Both. The [foundation solver](../foundation/README.md#14-an-action-on-the-solutions-of-an-inverse-problem) gives the corresponding algebraic construction for fixed values.
 
 To reproduce the two statistical centers in the five-label example, run from the repository root
 

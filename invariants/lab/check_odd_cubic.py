@@ -11,7 +11,15 @@ from math import prod
 
 import sympy as sp
 from flint import fmpq, fmpq_poly
-from odd_cubic import classify, classify_orders, decode, from_orbits, t
+from odd_cubic import (
+    classify,
+    classify_orders,
+    decode,
+    from_orbits,
+    plan,
+    plan_orders,
+    t,
+)
 
 N = 88
 T = fmpq_poly([0, 1])
@@ -68,6 +76,31 @@ def costs(table, S, shifts):
     return [b - a for a, b in pairwise(m)]
 
 
+def augmented(det, table, labels, exponents):
+    """Expand every maximal minor containing the proposed two-entry row."""
+
+    def label(i):
+        return i - 1 if i > 0 else 3 - i
+
+    k, K, l, i, j = map(label, labels)
+    S = (k, K, l, i, j)
+    D = table[frozenset(S)]
+    h, u = exponents
+    value = None
+    for R in ROWS:
+        lhs = (det(R, (k, K, l, j)) * T**h).truncate(D)
+        rhs = (det(R, (k, K, l, i)) * T**u).truncate(D)
+        if not lhs and not rhs:
+            continue
+        if not lhs or order(lhs) != order(rhs):
+            return False
+        v = lhs[order(lhs)] / rhs[order(rhs)]
+        if v <= 0 or lhs != rhs * v or (value is not None and value != v):
+            return False
+        value = v
+    return True
+
+
 def check(exponents, positive):
     positive.sort(key=cmp_to_key(lambda p, q: sign(p[0] - q[0])))
     h = [as_expression(p[0]) for p in positive]
@@ -122,6 +155,21 @@ def check(exponents, positive):
         )
         bits.append(sign(det(r, I + (i,))) == sign(det(r, I + (j,))))
     assert decode(*bits) == expected
+    rule = plan(h)
+
+    # Work on the common splitting disk. An entry not in the original
+    # powers of t has a different fractional part from every original minor.
+    def extend(p):
+        r = rule.ramification
+        return fmpq_poly([p[i // r] if i % r == 0 else 0 for i in range(r * len(p))])
+
+    def lift(R, C):
+        return extend(det(R, C))
+
+    shifted = {S: v * rule.ramification for S, v in table.items()}
+    results = [augmented(lift, shifted, *q) for q in rule.queries()]
+    picked, indices = rule.select(results)
+    assert picked.name == case.name and indices[:4] == expected
     det.cache_clear()
     return case.name
 
@@ -220,6 +268,14 @@ def tied_orders():
         else:
             names = {"Upper", "Both"} if lower else {"Upper"}
         assert {p.name for p in cases} == names
+        if names:
+            scheme = plan_orders(heights, gaps[1:])
+            assert len(scheme.tests) <= 2
+            assert len(scheme.outcomes) == (2 if "Zero" in names else len(names))
+            if gaps[2] is None:
+                assert all(x[0][0] in (1, 4) for x in scheme.queries())
+            for two in combinations(names, 2):
+                assert len(plan_orders(heights, gaps[1:], two).tests) == 1
         numbers[len(names)] = numbers.get(len(names), 0) + 1
         for p in cases:
             assert p.sheet_ramification % p.potential_ramification == 12 % p.sheet_ramification == 0

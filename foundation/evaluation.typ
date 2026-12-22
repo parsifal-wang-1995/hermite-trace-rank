@@ -36,7 +36,8 @@ Take an analytic potential in $k>=2$ residual variables. Suppose its central lea
  [#link(<ordinary>)[174]], [Reconstruct the marked action and prove the two sharp bounds.],
  [#link(<branches>)[189]], [Recover a curve filtration when only whole branches are accessible.],
  [#link(<radial>)[233]], [Reduce a homogeneous perturbation to a projective fiber.],
- [#link(<routes>)[243]], [Index of all topics, including contact classes and jet orders.])
+ [#link(<inverse-ring>)[243]], [Recover the nine marked solutions of a cubic inverse problem.],
+ [#link(<routes>)[255]], [Index of all topics, including contact classes and jet orders.])
 
 The placement calculation assumes the local functional rules on pages 4–6. The corresponding determinant calculations work over the valuation ring directly.
 
@@ -4469,7 +4470,220 @@ where $v_l^*$ denotes the row of the $l$th state coordinate. The three linear ro
 The cost of deleting $i$ on the five-set is therefore $2s+b_i$ by page 239, proving the claim. If the only change needed for alignment is to reverse the order of $k,bar(k)$, the actual query and answer are unchanged. No decision about which end is first is needed in this case.
 
 #pagebreak()
-#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   243]
+#part[XIX   /   The algebra of the inverse problem][FOUR GIVEN HEIGHTS   /   243]
+= A finite fiber of marked actions <inverse-ring>
+Start with the heights. Let $P(w)$ be a monic quartic. Seek plane cubics with squarefree binary top for which multiplication by the potential in the critical algebra has characteristic polynomial $P$. We include the constant term. The state variables may undergo an invertible affine change.
+
+#band[*Inverse algebra theorem.* Over the complex numbers take a monic quadratic $Q=w^2+a w+b$. Require $Q^2-P$ to be the cube of a polynomial of degree at most one, allowing zero. The three minor equations on page 245 define a finite free algebra of rank nine over the coefficients of $P$. It is the affine quotient of the cubic inverse problem, including over repeated heights.]
+
+For distinct heights the nine solutions are the flex tangents of a smooth plane cubic determined by $P$. They also distinguish the nine possible marked integral actions after a simultaneous collision. More generally take a complex analytic disk of heights tending to zero, pairwise distinct off the center. After a common ramification these same nine branches classify the marked actions of cubic families with homogeneous central term. Their own evaluation action has colength twice the order of the quartic discriminant.
+
+== Where the count comes from
+The Lyashko–Looijenga map for the simple singularity $D_4$ has degree 162. See #link("https://arxiv.org/pdf/1806.00996#page=38")[Hertling and Roucairol, Theorem 6.1] and their #link("https://arxiv.org/pdf/1806.00996#page=46")[Corollary 7.3] for the related count of nine Stokes matrices modulo signs. We give an explicit quotient by the eighteen symmetries of a fixed binary top and a direct proof of its degree. No choice of vanishing paths is required for the equations here.
+
+The classical Hessian construction identifies the algebra. The integral action enters twice. It distinguishes realizations with the same critical heights, and it measures the collision among the realizations themselves. The real comparison with a prescribed ternary cubic starts on page~344 of the statistics chapter.
+
+#pagebreak()
+#tag[AFFINE RIGIDITY   /   244]
+= An analytic change can be taken affine
+Let two analytic families be polynomials of degree $d>=3$ in the states. Suppose that at the central parameter each is homogeneous with smooth projective zero set. If they are analytically right equivalent they are equivalent by a parameter-dependent affine change of states. Use the same additive parameter function on both comparisons.
+
+#band[Consequently with simple generic critical points, the marked integral action with descent on page 30 distinguishes exactly the affine classes over the disk, with constants centered. If the absolute heights agree, the added function is zero by the trace.]
+
+Absorb the given additive term first. The derivative of the state change identifies the two central forms. Apply it to make them the same $f$ and the derivative the identity. For both families replace $x$ by $s x$, parameters $t$ by $s^(d+1)t$, and divide the function by $s^d$. Divide the similarly substituted state change by $s$. Everything is analytic at $s=0$. The functions reduce to $f$ and the change to the identity there.
+
+== Removing one order
+Work formally. Suppose $P=R compose phi$ in the scaled variables with $phi=x+s^j V+O(s^(j+1))$, $j>=1$. The discrepancy at order $j$ is $V dot nabla f$ and has degree at most $d$ in $x$. Thus the terms in $V$ of degree at least two give a syzygy on the derivatives of $f$. These form a regular sequence, so write that part as $M nabla f$ with $M$ skew, allowing formal coefficients. The flow of $M nabla R$ for time $-s^j$ preserves $R$. Compose it on the left of $phi$ to cancel this part.
+
+Absorb the remaining affine change at order $j$ into $R$ and continue. This gives a formal affine comparison. The derivative of the affine coefficient equations is injective at the identity, since the Koszul generators have degree $d-1$. Choose a square invertible subsystem. Its analytic solution equals the formal one by uniqueness and satisfies the remaining equations by convergence. Fixing any sufficiently small nonzero $s$ and undoing the scaling proves the claim. The proof works over both real and complex bases.
+
+#pagebreak()
+#tag[THREE MINORS   /   245]
+= A free basis over the space of heights
+Write $P=w^4+p_1 w^3+p_2 w^2+p_3 w+p_4$, $Q=w^2+a w+b$. Define $A,B,C,D$ by
+$ Q^2-P=A w^3+3B w^2+3C w+D. $
+Take the algebra $R$ over $K[p_1,dots,p_4]$ generated by $a,b$ with relations
+$ A C=B^2, quad A D=B C, quad B D=C^2. $
+Use characteristic zero. The relations define the affine cone of pure binary cubes, including the vertex. Indeed eliminating the $p_i$ leaves the independent variables $a,b$ and the ring generated by $l^3,l^2 m,l m^2,m^3$. The three relations reduce every product of $B,C$ to the span of $1,B,C$ over $K[A,D]$. Their images in the two variables $l,m$ prove independence.
+
+#band[*Free basis of $R$.* Take the nine monomials
+$ 1,a,a^2,a^3, quad b,a b,a^2 b, quad b^2,a b^2. $]
+
+Give $p_i$ weight $i$, $a,b$ weights one and two. Then $A,B,C,D$ have weights one through four. At $P=w^4$ substitution in the minors gives the relations
+$ a^4=8 a^2 b-4 b^2, quad a^3 b=7 a b^2, quad a^2 b^2=0, quad b^3=0. $
+For the last two, the third minor gives $a^2 b^2=6 b^3$, while multiplying the first two displayed reductions by $b,a$ and comparing gives $a^2 b^2=4b^3$. These reductions give spanning, first on the zero fiber and then by induction on weight over the parameter ring.
+
+Divide the Hilbert series of the total algebra by that of the parameter ring. Using the three-element basis of the cone above gives
+$ frac((1+z^2+z^3)(1-z^3),1-z)=(1+z^2+z^3)(1+z+z^2). $
+These are exactly the nine weights counted with multiplicity. The spanning map from the free module is therefore an isomorphism. This argument gives the scheme structure even when the whole fiber is supported at one point.
+
+#pagebreak()
+#tag[THE AFFINE QUOTIENT   /   246]
+= Eliminating a binary cubic and its symmetries
+Over the complex numbers normalize the squarefree top and translate away the two pure squares. This gives
+$ g=(x^3+y^3) slash 3+u x y+v x+r y+k. $
+The normalization is unique up to exchanging the states and multiplying each by a cube root of unity. Indeed the top has three projective roots, so its linear stabilizer has at most eighteen elements, all displayed. No translation remains.
+
+Set $d=w-k$, $n=v r$, and define
+$ Q=d^2+5u^3 d slash 6+u^2 n-u^6 slash 72+4(v^3+r^3) slash 9, $
+$ S=24 u d+16n+u^4. $
+
+#band[The characteristic polynomial of multiplication by $g$ in its critical algebra is
+$ P=Q^2-S^3 slash 72^2. $
+The coefficients of $P,Q$ generate the full invariant ring of the normalized family, with exactly the relations on page 245.]
+
+For the determinant use the basis $1,x,y,x y$. Reduce by $x^2=-u y-v$, $y^2=-u x-r$. In this basis $3(g-k)=u x y+2 v x+2 r y$. Taking the determinant of $w-g$ gives the formula. These degree reductions hold even at a multiple critical point.
+
+After the two cube-root actions the monomials $u^i v^j r^h$ require $j,h$ congruent to $-i$ modulo three. Taking the interchange invariants leaves $k$, $v^3+r^3$ and the four degree-three monomials in $u,n$. Indeed the symmetric product $v^3 r^3=n^3$ is already included. Equivalently use $u$ and $m=16n+u^4-24u k$ in place of $u,n$. The change is triangular and both new variables transform by the same character. Their four monomials are recovered from $Q^2-P$ by the formula for $S$. The coefficient $a$ of $Q$ recovers $k$ and then $b$ recovers $v^3+r^3$. This identifies the two polynomial variables and the cone on page 245. It proves the quotient assertion.
+
+#pagebreak()
+#tag[THE NINE CHOICES   /   247]
+= Classifying marked actions over a disk
+For $P$ with distinct roots all critical points on page 246 are simple, since a multiple point repeats a root. The differential of the ordered heights in the parameters $k,v,r,u$ is evaluation of $1,x,y,x y$. This is an isomorphism by the basis calculation. Passage to unordered heights also has invertible differential, by the ordinary Vandermonde determinant.
+
+#band[There are nine reduced points of $R$ and exactly eighteen normalized polynomials above each. There are nine different marked actions on a common splitting disk for any arc of distinct generic heights tending to zero.]
+
+Indeed the stabilizer of a normalized polynomial must fix every critical point since the heights are distinct. Any three of the points are affinely independent by the conic argument on page 238. Thus the stabilizer is trivial. A free orbit of a finite group has disjoint isomorphic neighborhoods in the analytic quotient. This proves reducedness and the count by page 245. The quotient is finite since each parameter satisfies the monic polynomial obtained from its orbit.
+
+== Extension to the central parameter
+Take analytic $P$ with $P_0=w^4$. After finite ramification all nine choices and all the lifts on page 246 are analytic by finiteness and convergent Puiseux expansion. Above the central point $a=b=0$, the only normalized parameters are zero by the invariant description. Every lift thus gives a cubic family with central homogeneous form. Conversely any such polynomial family can be normalized analytically. The three simple projective roots of its top vary analytically, as do the scalar normalization and the translation removing the squares.
+
+Two lifts of the same branch agree by a *constant* symmetry on the disk. One of the eighteen choices works identically by analyticity. If the marked actions agree with the absolute heights, pages 30 and 244 force affine equivalence and hence equality of $Q$. This proves the assertion. We always use a common base splitting the critical sheets as well. Over the original base there may be descent conditions on the lifts.
+
+Multiplication on the nine solutions now gives a second action of the form on page 2, associated with the inverse problem itself.
+
+#pagebreak()
+#tag[THE DISCRIMINANT OF THE INVERSE   /   248]
+= Measuring all nine branches at once
+Use the trace over the coefficient ring of the monic quartic. Write $e_i$ for the ordered basis on page 245 and $Delta(P)=product_(i<j)(h_i-h_j)^2$ with $h_i$ the four heights.
+
+#band[*Trace determinant.*
+$ det("Tr"_R(e_i e_j))=-2^4 3^21 Delta(P)^4. $
+On a common splitting disk with distinct generic heights the inverse order $R$ has colength
+$ delta(R)=2 nu(Delta(P))=4 sum_(i<j) nu(h_i-h_j). $]
+
+By page 247 the determinant can vanish only on the discriminant of $P$. This hypersurface is irreducible, as the closure of the image of a quartic with one prescribed double root and two simple ones, all three varying. The discriminant cuts it out with multiplicity one. For instance a quadratic factor $w^2-t$ splitting at zero gives a simple discriminant zero when the two other roots are fixed and distinct away from zero. The matrix determinant is homogeneous of weight twice the sum of the basis weights, or 48. The discriminant has weight 12. This gives the exponent.
+
+== Checking the constant
+For $P=w^4-1$ the four reductions in the given basis are
+$ a^4=8a^2 b-4b^2, quad a^3 b=7a b^2+9a, $
+$ a^2 b^2=21 a^2-12 b, quad b^3=3a^2-3b. $
+These follow from the minors as on page 245. Form the two multiplication matrices by reducing $a e_i,b e_i$ and substitute in the nine monomials. Taking the traces of their pairwise products gives determinant $-2^36 3^21$. Since $Delta=-256$ this is the stated constant.
+
+Over a splitting disk the trace matrix is the evaluation matrix times its transpose. This proves the colength and hence gives the first variation on page 7 in its colength normalization. For example if the four heights are $t^s$ times constants with distinct residues, the nine Smith orders are exactly the nine weights times $s$, by scaling $a,b$ by $t^s,t^(2s)$ in the basis. The sum is $24s$.
+
+#pagebreak()
+#tag[THE FLEX TANGENTS   /   249]
+= A plane curve constructed from the heights
+For $P$ with distinct roots take the projective closure of the plane curve
+$ z^2-2 w^2 z-p_1 w^3-p_2 w^2-p_3 w-p_4=0. $
+Writing $y=z-w^2$ identifies its affine part with $y^2=P(w)$. The projective curve is a smooth cubic. Indeed the affine assertion follows from the distinct roots. At infinity the two points in coordinates $[w:z:t]$ are $U=[0:1:0]$ and $V=[1:-p_1 slash 2:0]$, simple by the $t$ and $z$ derivatives respectively.
+
+#band[The quadratic $Q=w^2+a w+b$ in the inverse corresponds to the line
+$ z+a w+b t=0. $
+This gives exactly the nine flex tangents. In particular for four distinct real heights exactly three of the choices are real.]
+
+The tangent at $U$ is the line at infinity, meeting the cubic with multiplicity two there and once at $V$. Thus no flex tangent passes through $U$. Every other line has the displayed form. Its intersection polynomial is the degree-three homogenization of $Q^2-P$. Hence it meets at a single triple point exactly under the minor equations. The pure constant case gives the flex at $V$ when it occurs. The identically zero polynomial is impossible here. This proves the assertion, including the tangent at infinity case. For the real count see also #link("https://content.ems.press/assets/public/full-texts/serials/lem/63/1/15340/online/10.4171-lem-63-1-2-2.pdf#page=34")[Bonifant and Milnor, Corollary 6.5].
+
+A real choice with four distinct real heights does give a real affine cubic class. To see this, choose a complex representative on page 246 and take three critical points to $(0,0),(1,0),(0,1)$ in the prescribed order. Complex conjugation preserves the quotient point and fixes the labels. The normalized polynomial and its conjugate must coincide since an affine map fixing the three points is the identity. This also gives uniqueness over the reals. The central real form after collision will matter in the application.
+
+#pagebreak()
+#tag[HESSIAN COEFFICIENTS   /   250]
+= A formula independent of the binary chart
+Let $H(F)$ be the Hessian determinant of a ternary cubic $F$. Use the following normalization of its classical invariants $S,T$, of weights four and six. See #link("https://www.dpmms.cam.ac.uk/~taf1000/papers/g1hessians.pdf#page=4")[Fisher, The Hessian of a genus one curve] for the general covariant setting. Here the formulas can be checked directly.
+$ H(F+q H(F))=H(F)+12 q S F $
+$ +q^2 (48 T F-12 S H(F))+q^3 (48 S^2 F-16 T H(F)). $
+The first two coefficients after the constant give $S,T$ uniquely when $F!=0$. Under an invertible substitution of determinant $d$ the invariants acquire factors $d^4,d^6$ by the chain rule.
+
+#band[Homogenize $g-w$ with a third variable $Z$ to get $F_w$. Write $D_0$ for three times the ordinary discriminant of the top binary cubic of $g$. Then
+$ Q(w)=T(F_w) slash (72 D_0), quad
+ T(F_w)^2-S(F_w)^3=(72D_0)^2 P(w). $
+Here $S(F_w)$ has degree at most one. At each critical point of height $h_i$ with binary Hessian determinant $J_i$,
+$ S(F_(h_i))=J_i^2, quad T(F_(h_i))=-J_i^3. $]
+
+On page 246 the binary top has $D_0=-1$. Direct differentiation gives exactly the displayed expansion with $S$ as on that page and $T=-72 Q$. For the last two identities at a critical point $(x,y)$ substitute
+$ v=-x^2-u y, quad r=-y^2-u x, quad
+ w-k=-2(x^3+y^3) slash 3-u x y. $
+This gives $S=(4x y-u^2)^2$ and $T=-(4x y-u^2)^3$.
+
+An affine change of the binary variables has the same determinant in homogeneous coordinates. The binary discriminant has weight six. This proves the formulas in any chart. The expansion itself extends to arbitrary nonzero cubics by density, using any nonzero coefficient of $F$ to recover the two invariants locally.
+
+#pagebreak()
+#tag[THE RELATION AT FOUR POINTS   /   251]
+= Reading the flex from the original action
+Take four distinct constant heights $h_i$ and a cubic realization $g$ with critical positions $p_i$. Form the collision with positions $t p_i$, using the polynomial $t^3 g(x slash t,y slash t)$ and heights $t^3 h_i$. Write $L$ for the resulting order. Its first rows modulo $t^2$ after removing constants give
+$ ((L ∩ t O^4) slash t) mod t= "span"(bold(1),x(p),y(p)). $
+Indeed every term of degree at least two vanishes at this precision. There is a unique relation $rho$ on these three rows, up to a common factor.
+
+#band[*Equivalence for the collision.* With the distinct heights marked, the integral action is equivalent to the flex tangent. To obtain $Q$, interpolate the four values $rho_i^(-3)$ by a quadratic and make it monic. Conversely
+$ rho_i prop W(h_i) slash Q(h_i), $
+where $W$ is any nonzero constant multiple of the linear or constant polynomial whose cube is proportional to $Q^2-P$.]
+
+For the proof, $rho_i$ is proportional to $1 slash J_i$. In the coordinates of page 246 the residue functional which extracts the coefficient of $x y$ kills all affine rows. Its values on the four idempotents are $1 slash J_i$. Explicitly at a point $(l,m)$ use the polynomial
+$ ((x+l)(y+m)-u^2) slash (4l m-u^2). $
+It evaluates to one there and zero at every other solution, by subtracting the two gradient equations and taking the determinant. Page 250 now proves both formulas. The quadratic has nonzero leading coefficient. All the denominators on the four labels are nonzero.
+
+The relation determines the labelled affine configuration. There is no further integral datum in this collision, since affine changes of the original positions extend by multiplying their translation by $t$. In contrast every projected colength is independent of which flex we chose. The full basis has degrees $0,1,1,2$ and the affine rows span on any triple. Thus the scalar table forgets the entire nine-way choice.
+
+#pagebreak()
+#tag[REPEATED HEIGHTS   /   252]
+= The local lengths on the discriminant
+The flex description of page 249 used a smooth curve. The minor equations still give the full inverse scheme for arbitrary repetitions. The following list is over the complex numbers. Multiplicities in the first column concern the critical *values*. In particular two equal values need not come from a multiple critical point.
+
+#table(columns:(25%,34%,41%),stroke:none,inset:4pt,
+ fill:(x,y)=>if calc.even(y){rgb("#eaf5f2")},
+ [Heights],[Local lengths],[Extra description],
+ [$1+1+1+1$], [Nine ones], [All reduced],
+ [$2+1+1$], [$3,3,1,1,1$], [Both triples curvilinear],
+ [$2+2$], [$3,3,3$], [One triple has square-zero maximal ideal],
+ [$3+1$], [$8,1$], [The length eight has embedding dimension two],
+ [$4$], [$9$], [Page 245])
+
+Translate a repeated height to zero, so $P=w^2(w-r)(w-s)$. The variable change on $Q$ is an invertible affine one. Now
+$ A=2a+r+s, quad 3B=a^2+2b-r s, quad 3C=2a b, quad D=b^2. $
+
+#band[On $b!=0$ the equations reduce, as scheme equations, to
+$ b=(a^2+3r s) slash 6, $
+$ 2a^3+9(r+s)a^2+54 r s a+27(r+s)r s=0. $]
+
+Indeed solve for $B=C^2 slash D$ and $A=C^3 slash D^2$. This gives the two equations by clearing units. The cubic discriminant is $-78732 r s(r-s)^4$. If $r s!=0$, a root with $a^2+3r s=0$ would also satisfy $a^3=0$ by the equation for $A$, impossible. Thus these give three simple points for distinct nonzero $r,s$, a triple at $a=-3r$ when $s=r!=0$, and one simple point when exactly one of $r,s$ vanishes.
+
+It remains to describe the local algebras at $b=0$. Two different kinds of length-three collision will occur, with different consequences for the evaluation action.
+
+#pagebreak()
+#tag[THE SPECIAL LOCAL ALGEBRAS   /   253]
+= Two ways a triple can occur
+When $b=0$, the minor equations force $a^2=r s$. First suppose $r s!=0$. At either root for which $A!=0$ the variables $B,b$ are local parameters. One can solve the minors by
+$ 2 a b slash 3=B^2 slash A, quad b^2=B^3 slash A^2. $
+The first equation eliminates $b$ as $B^2$ times a unit. The second then gives $B^3=0$. This proves the curvilinear triple assertions, including the root $a=r$ when $s=r$.
+
+If $A=0$ here then $r=s$ and $a=-r$. We have $Q^2=P$, the vertex of the cone on page 245. All three equations have zero differential, and the remaining length is three by the free basis and page 252. The local algebra therefore has a square-zero maximal ideal of dimension two.
+
+For $r=0$ and $s!=0$ the only root at $b=0$ has $a=0$. The two equations above with $A$ a unit have no linear part. The local length is eight by subtraction. For $r=s=0$ the basis calculation on page 245 applies. This proves the table. #h(1fr) □
+
+== Distinguishing the triples
+Take a splitting disk approaching a quartic with two double roots. The inverse order is a product of three orders on triples by the distinct centers just computed. Their numbers of generators as algebras over the disk are one, one and two respectively. Indeed these numbers on the special fiber follow from the embedding dimensions. Lift generators and apply Nakayama to the finite module quotient by the subalgebra that they generate.
+
+In particular a single coordinate cannot describe the entire integral inverse near this collision. The rank-nine action still distinguishes all three local factors including the one at the vertex. At the complete collision $P=w^4$ two algebra generators are again necessary. Two always suffice, namely $a,b$ themselves.
+
+The file `check_inverse_algebra.py` verifies the universal identities and computes the trace and local lengths in examples of every row of the table.
+
+#pagebreak()
+#tag[FROM A QUARTIC TO CUBICS   /   254]
+= Exact coordinates for the inverse
+The routine `InverseAlgebra` in `inverse_algebra.py` takes a rational monic quartic. It uses multiplication by $a,b$ in the basis on page 245. Let $r$ be the rank of the trace pairing. This is the number of geometric points. Indeed the trace of multiplication in a local factor over the algebraic closure is its length times the residue, by the filtration by powers of the maximal ideal.
+
+#band[Take the first integer $j>=0$ such that multiplication by $z=a+j b$ has characteristic polynomial with squarefree part of degree $r$. Then $j<=binom(r,2)$. The exponents in the characteristic polynomial give all local lengths.]
+
+Each pair excludes at most one integer. In powers of $z$ through $r-1$ the trace pairing is now invertible by the Vandermonde determinant with the lengths as weights. Pair $a,b$ with these powers and solve. The results express both coordinates as rational polynomials in $z$ on the reduced support. The original two matrices retain the local algebras.
+
+== Recovering the affine representative
+For four ordered real heights use the simple critical points. Under the condition $Q(h_i)!=0$ for every $i$, every critical point is simple by page 250, even at repeated values. The formula for $rho$ on page 251 still applies. In fact the idempotent calculation only requires distinct positions. In the coordinates on page 188 the last position is $x=-rho_2 slash rho_4,y=-rho_3 slash rho_4$. The two pure coefficients are $6(h_1-h_2)$ and $6(h_1-h_3)$. Recover the mixed coefficient $c$ from the fourth value by division by $x y(x+y-1)!=0$.
+
+Even on a real fiber the quotient need not in general specify a real representative. Here the relation constructs one directly from real data. The coefficient $c$ alone separates these normalized cubics since it fixes the polynomial. The routine `solve_real` rewrites the residue field in powers of $c$ and isolates the real roots. With ordered values the assignments at ties are immaterial to the affine class. See pages~341–343 of the statistics chapter for an example.
+
+#pagebreak()
+#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   255]
 = Topics and dependencies <routes>
 Begin with the integral action, then choose an observation. Direct determinant calculations use no placement assumption. The first column links to the start of each topic.
 
@@ -4501,7 +4715,8 @@ Begin with the integral action, then choose an observation. Direct determinant c
  [#link(<ordinary>)[174–188]], [The marked inverse], [Affine configurations, height precision and sharpness.],
  [#link(<branches>)[189–205]], [Whole branches], [Adaptive queries, tie resolution and precision.],
  [#link(<quotas>)[206–232]], [Counts and indices], [Optimal costs with optional or compulsory branches.],
- [#link(<radial>)[233–242]], [Polar fibers], [Scaling, cyclic covers, orbit readings and signs.])
+ [#link(<radial>)[233–242]], [Polar fibers], [Scaling, cyclic covers, orbit readings and signs.],
+ [#link(<inverse-ring>)[243–254]], [The inverse algebra], [Rigidity, the nine flexes, multiplicities and the trace.])
 
 #band[*Two ways to continue.* For the real inverse problem follow pages 30–53, then pages 145–151 and 174–188. For deformation invariants follow pages 18–26, then pages 54–93. The statistical examples are applications of these constructions.]
 

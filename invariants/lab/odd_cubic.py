@@ -56,8 +56,11 @@ class OddClass:
         """The cost d_i on a five-set as in the polar conductor formula."""
         if i not in range(1, 5):
             raise ValueError("Direction labels run from 1 to 4.")
-        E = {1, 2, 3, 4}
-        return 2 * self.scale + self.polar(E) - self.polar(E - {i})
+        return (
+            2 * self.scale
+            + 2 * self.plane_depth
+            + sum(d for pair, d in self.extra.items() if i in pair)
+        )
 
 
 def decode(first_test, last_test):
@@ -135,6 +138,115 @@ def classify(heights):
     return classify_orders([order(x) for x in heights], [order(x) for x in gaps])
 
 
+@dataclass(frozen=True)
+class Test:
+    """Positive two-entry membership on (k,-k,l,i,j) over a splitting disk."""
+
+    i: int
+    j: int
+    k: int
+    l: int
+    di: Q
+    dj: Q
+
+    def query(self, ramification):
+        """Return the five labels and the last two row exponents in integer units."""
+        if not isinstance(ramification, int) or ramification <= 0:
+            raise ValueError("A positive integral ramification is required.")
+        orders = [ramification * d for d in (self.di, self.dj)]
+        if any(n.denominator != 1 for n in orders):
+            raise ValueError("Use a common splitting disk.")
+        return (self.k, -self.k, self.l, self.i, self.j), tuple(int(n) - 1 for n in orders)
+
+
+@dataclass(frozen=True)
+class Plan:
+    ramification: int
+    tests: tuple
+    outcomes: dict
+
+    def queries(self):
+        return [probe.query(self.ramification) for probe in self.tests]
+
+    def select(self, answers):
+        """Return (OddClass, eight indices) for the given boolean answers."""
+        bits = tuple(answers)
+        if bits not in self.outcomes:
+            raise ValueError("Inconsistent answers for these heights.")
+        return self.outcomes[bits]
+
+
+def plan_orders(heights, gaps, possible=None):
+    """Choose zero, one or two tests using just orders, including exact ties.
+
+    'possible' may restrict class names, for example using the central cubic.
+    A zero pair always has both label assignments. Labels are the four
+    nonnegative representatives in order, and -k denotes the opposite of k.
+    A complete pair is always identifiable without knowing ambiguous pairings.
+    """
+    return _prepare(classify_orders(heights, gaps), gaps[1] is None or gaps[1] == inf, possible)
+
+
+def plan(heights, possible=None):
+    """Prepare from ordered rational polynomials, after centering and taking magnitudes."""
+    return _prepare(classify(heights), sp.expand(heights[2] - heights[1]) == 0, possible)
+
+
+def _prepare(all_cases, middle_tie, possible):
+    by_name = {p.name: p for p in all_cases}
+    names = set(by_name) if possible is None else set(possible)
+    if not names or not names <= by_name.keys():
+        raise ValueError("No such compatible class for these heights.")
+    choices = [
+        (p, p.indices(i))
+        for p in all_cases
+        if p.name in names
+        for i in ([1, 2] if p.name == "Zero" else [1])
+    ]
+    base = lcm(*(p.sheet_ramification for p, _ in choices))
+    if len(choices) == 1:
+        return Plan(base, (), {(): choices[0]})
+
+    costs = {p.name: tuple([Q(0)] + [p.deletion(i) for i in range(1, 5)]) for p in all_cases}
+
+    def probe(name, i, j, k):
+        (l,) = {1, 2, 3, 4} - {i, j, k}
+        return Test(i, j, k, l, costs[name][i], costs[name][j])
+
+    if "Lower" not in by_name:
+        tests = (probe("Zero" if "Zero" in names else "Both", 1, 3, 4 if middle_tie else 2),)
+    elif costs["Lower"] == costs["Upper"]:
+        tests = (probe("Lower", 1, 3, 4), probe("Upper", 4, 3, 1))
+    elif middle_tie:
+        i, k = (4, 1) if costs["Lower"][1] > costs["Upper"][1] else (1, 4)
+        tests = tuple(probe(p, i, 3, k) for p in ("Lower", "Upper"))
+    else:
+        tests = tuple(probe(p, 1, 4, 2) for p in ("Lower", "Upper"))
+
+    def predicted(test, p, indices):
+        d = costs[p.name]
+        u, v = test.di - d[test.i], test.dj - d[test.j]
+        if u == v == 0:
+            return indices[test.i - 1] % 2 != indices[test.j - 1] % 2
+        if u != v and min(u, v) <= 0:
+            return False
+        raise ArithmeticError("The unequal exponents do not force rejection.")
+
+    results = {tuple(predicted(q, *answer) for q in tests): answer for answer in choices}
+    if len(results) != len(choices):
+        raise ArithmeticError("Tests did not separate the candidates.")
+    if len(choices) == 2 and len(tests) == 2:
+        first, last = results
+        j = min(
+            (j for j in range(2) if first[j] != last[j]),
+            key=lambda j: lcm(base, tests[j].di.denominator, tests[j].dj.denominator),
+        )
+        tests = (tests[j],)
+        results = {(bits[j],): answer for bits, answer in results.items()}
+    base = lcm(base, *(d.denominator for q in tests for d in (q.di, q.dj)))
+    return Plan(base, tests, results)
+
+
 def from_orbits(delta):
     """Convert union colengths to polar colengths and deletion costs."""
     E = frozenset(range(1, 5))
@@ -151,6 +263,9 @@ def from_orbits(delta):
 
 if __name__ == "__main__":
     for heights in ([t**3, 2 * t**3, 3 * t**3, 4 * t**3], [t**6, t**6 + t**7, t**3, 2 * t**3]):
+        prepared = plan(heights)
+        print("Tests at ramification", prepared.ramification, prepared.queries())
+        print("Answers", {bits: pair[0].name for bits, pair in prepared.outcomes.items()})
         for case in classify(heights):
             print(
                 heights,
