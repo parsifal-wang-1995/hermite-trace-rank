@@ -1,6 +1,6 @@
 # Evaluation actions on finite fibers
 
-**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=233) · [Exact examples](check_orders.py)
+**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=243) · [Exact examples](check_orders.py)
 
 The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. For a first application follow the [numerical coefficient](evaluation.pdf#page=151) to the [marked reconstruction theorem](evaluation.pdf#page=174). With one common contact order, the sharp label cutoff is two more than the residual dimension. The [statistics chapter](../applications/statistics/indices.pdf#page=273) also treats unequal rates in the simple, plane quartic and [ternary cubic families](../applications/statistics/indices.pdf#page=297). Four other uses of the same action follow.
 
@@ -73,6 +73,8 @@ The summary below specializes the comparison to the midpoint. The paper gives th
 | [Lower bounds, pp. 201–205](evaluation.pdf#page=201) | Fixed indices at least two with some index at least three | Sharp preselected list length and, from three branches on, sharp copy growth. [Example](evaluation.pdf#page=205) and [direct checks](../invariants/lab/check_adaptive_filtration.py). |
 | [All index tuples, pp. 206–222](evaluation.pdf#page=206) | Branch indices, with omission allowed for the optimal copy bounds | The exact asymptotic orders of the optimal list and repetition costs. [Checks of the small-index cases](../invariants/lab/check_branch_counts.py). |
 | [Positive counts, pp. 223–232](evaluation.pdf#page=223) | Every branch must occur in each reading | A divisibility condition for bounded counts under varying discounts. [Explicit obstructions and price tests](../invariants/lab/check_retained_branch.py). |
+| [Scaling and the polar fiber, pp. 233–237](evaluation.pdf#page=233) | An integral action with a common pair depth and a cyclic symmetry | The scaled order by an affine blowup, its projective quotient and the full lattice before scaling. |
+| [Opposite pairs, pp. 238–242](evaluation.pdf#page=238) | Fifteen midpoint readings on pair unions at a single discount | Exactly the common scale and the polar colengths. A [binary test on five labels](evaluation.pdf#page=239) compares two Hessian signs at any contact orders. |
 
 The [plane cubic calculation](evaluation.pdf#page=188) completes the sharpness proof for two variables. It gives two local inverses of the same ordered heights. The full [ordinary inverse checks](check_ordinary_inverse.py) include the initial configurations and their rational coordinates.
 
@@ -267,3 +269,9 @@ If every branch must occur, only the varying-discount rule at $(1,e,f)$ with $2\
 The constants can be large and the general decoder has classical cost polynomial in the numerical bound for fixed indices. [Pages 193–195](evaluation.pdf#page=193) explain how a single answer encodes multiple groups at an optimizer tie. [Pages 196–197](evaluation.pdf#page=196) recover the full piecewise linear function. For two branches the [earlier analysis](../invariants/repetition-bounds.pdf#page=25) gives sharper copy counts, including the effects of varying the discount.
 
 The [exact decoder](../invariants/lab/adaptive_filtration.py) takes a minimal polynomial. A separate two-branch variant takes a fixed-point integer and rejects ambiguous answers. The [verification](../invariants/lab/check_adaptive_filtration.py) compares with truncation of the actual curves, including the three-branch example where every unpriced Smith list agrees. The supported algebraic oracle and the grid existence argument for logarithmic precision have different scopes.
+
+## 13. From a homogeneous potential to a polar fiber
+
+For a smooth homogeneous form $C$ of degree $d$ in projective space, solve the gradient equations of $L+C/d$ with $L$ linear. Dividing a position by its $L$ coordinate reduces the problem to the critical scheme of $C$ on $L=1$. The [projective version](evaluation.pdf#page=236) remains valid at zero heights. This is an ordinary change of coordinates followed by a cyclic cover. Over a disk one must also account for the powers of the parameter by which the positions were scaled.
+
+For a ternary cubic the four polar directions each have two opposite lifts. On complete pairs the [one-discount theorem](evaluation.pdf#page=241) identifies the action measurements with the scale and the four-direction scalar table. It uses equality of the two optimal prices in each pair. The [five-label test](evaluation.pdf#page=242) reads a sign in the unique linear relation among representatives. Its exponents depend only on the orbit data once the representatives are aligned. See the [odd inverse](../applications/statistics/indices.pdf#page=329) for what the signs determine in a statistical model.

@@ -4,7 +4,7 @@
 
 ## 1. Real critical points and statistical models
 
-**[Critical points of linear covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ) · [Topic index](statistics/indices.pdf#page=329)
+**[Critical points of linear covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ) · [Topic index](statistics/indices.pdf#page=344)
 
 The score equations supply a finite algebra. The first variation of its evaluation action gives projected colengths. For a symmetric variance hyperplane collision these detect rectangles among sign directions. Folded Hamming distance then determines the inertia on each real side.
 
@@ -69,6 +69,8 @@ For a simple central singularity, the [table of sharp label cutoffs](statistics/
 | [The ternary cubic inverse, pp. 297–317](statistics/indices.pdf#page=297) | At $P_8$ the exact cutoff is five for indices and analytic right equivalence, allowing arbitrary contact orders and a hidden real form. An exterior label gives measurements in the kernel plane at $D_4,D_5,E_6$. [Complementary tests](statistics/indices.pdf#page=315) recover the last Hessian sign. |
 | [A nested obstruction, pp. 318–322](statistics/indices.pdf#page=318) | Two arcs with identical height germs and integral orders on every four-set, with an $E_6$ and an $A_2$ cluster at first separation. All separate stationary scalar tables agree. [Exact lifting and tests](../invariants/lab/check_cubic_inverse.py) with optional CSV output. |
 | [An optimal ternary cubic model, pp. 323–328](statistics/indices.pdf#page=323) | A rational space of eight variances realizes every real $P_8$ class. Analytic sample changes span the full deformation space. The [center solver](../invariants/lab/ternary_cubic.py) also verifies the sign and jet certificates. |
+| [Odd ternary cubics, pp. 329–340](statistics/indices.pdf#page=329) | Three possible index lists, exact conditions for analytic extension and two binary tests on five labels. The [solver](../invariants/lab/odd_cubic.py) accepts ordered nonnegative heights or just their orders and gap orders. |
+| [Eight rational heights, pp. 341–343](statistics/indices.pdf#page=341) | Three real embeddings of one degree-nine field. Even the central cubic forms differ over the complex numbers. [Exact certificates](../invariants/lab/check_odd_cubic.py). |
 
 To reproduce the two statistical centers in the five-label example, run from the repository root
 

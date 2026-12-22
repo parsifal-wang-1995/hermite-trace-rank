@@ -40,6 +40,7 @@ TOPICS = {
         "check_d_contacts", "check_d_orientation", "exceptional_heights",
         "check_e6_orientation", "check_exceptional_coefficients", "check_exceptional_clusters",
         "check_exceptional_triples", "check_simple", "check_quartic_inverse", "check_cubic_inverse",
+        "check_odd_cubic",
     ),
     "jets": (
         "covariance_jets", "optimal_jets", "quartic_design", "quintic_design",

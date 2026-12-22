@@ -4,7 +4,7 @@
 #set page(paper: "a4", margin: (x: 22mm, top: 23mm, bottom: 22mm),
  header: [#text(font: "Libertinus Serif", size: 9pt, fill: teal)[FINITE FIBERS   /   ARITHMETIC TENSOR GEOMETRY #h(1fr) RESEARCH DRAFT]],
  footer: context [#line(length: 100%, stroke: 0.45pt + rgb("#c7d9d6"))
- #text(font: "Libertinus Serif", size: 9pt)[21 December 2026 #h(1fr) #link(<contents>)[Contents]    /    Evaluation and recovery   /   #counter(page).display()]])
+ #text(font: "Libertinus Serif", size: 9pt)[22 December 2026 #h(1fr) #link(<contents>)[Contents]    /    Evaluation and recovery   /   #counter(page).display()]])
 #set text(font: "Libertinus Serif", size: 11.6pt, fill: ink)
 #set par(leading: 0.64em, justify: true)
 #show heading: set text(font: "Libertinus Serif", fill: teal)
@@ -37,7 +37,8 @@ For fixed residual dimension and a bound on the Milnor number a single rational 
  [#link(<simple>)[273]], [Find the exact cutoffs by simple type and real form.],
  [#link(<quartic-inverse>)[280]], [Recover a continuous modulus at arbitrary collision rates.],
  [#link(<cubic-inverse>)[297]], [Recover the cubic family in three variables at arbitrary rates.],
- [#link(<routes>)[329]], [Index of all topics and the symmetric recovery theorem.])
+ [#link(<odd-cubic>)[329]], [Use only two sign tests for the odd cubic inverse.],
+ [#link(<routes>)[344]], [Index of all topics and the symmetric recovery theorem.])
 
 The likelihood convention throughout is minimization of the negative log likelihood. The assertions about germs and Morse indices are local.
 
@@ -6076,7 +6077,289 @@ The top cubic of page 318 is $-2x^3+6 epsilon x z^2+y^3$. At $epsilon=1$ it has 
 #raw("invariants/lab/ternary_cubic.py") verifies the sign certificate and two direct jet rank calculations. With #raw("--hesse") and a rational $k$ it returns a polynomial and an isolating interval for the center. The optional #raw("--csv") exports its nodes and approximate positive central samples. The sample deformations follow by analytic versality.
 
 #pagebreak()
-#part[Guide   /   Topics and the variance example][329   /   TOPIC INDEX]
+#part[XXIV   /   The odd cubic inverse][329   /   TWO SIGN TESTS]
+= A four-value problem inside $P_8$ <odd-cubic>
+Keep the setting of page 297. Assume the residual family after subtraction of a parameter function is odd under simultaneous negation of the three states. Equivalently it admits a presentation
+$ F=L+C slash 3 $
+with a linear term vanishing at the central parameter and a varying homogeneous cubic smooth in projective space. We justify this normal form on page 330. Use the specified real side and eight real simple sheets.
+
+#band[*Odd inverse theorem.* The labelled heights, ordinary scalar table through five labels and at most two positive binary tests on five labels determine every Morse index and the analytic right class over the original disk. Arbitrary contact orders and ties are allowed. Both five labels and two bits are sharp in the worst case.]
+
+There is a second access rule if the opposite pairing is given. For the scalar part it suffices to read the fifteen nonempty unions of opposite pairs at a single midpoint discount. The two sign tests still use at most five individual labels. In both rules a sign test is a positive real feasibility query as on page 211.
+
+== The real answers
+Center the heights by subtracting their mean. They come in opposite pairs. Write the nonnegative representatives in order
+$ 0<=h_1<=h_2<=h_3<=h_4. $
+For all four positive and distinct, the three possible index lists on the positive representatives are
+#table(columns:(25%,35%,40%),stroke:none,inset:4pt,
+ fill:(x,y)=>if calc.even(y){rgb("#eaf5f6")},
+ [Class],[Three-state indices],[Plane indices],
+ [Lower], [1, 2, 2, 2], [0, 1, 1, 1],
+ [Upper], [2, 2, 2, 3], [1, 1, 1, 2],
+ [Both], [1, 2, 2, 3], [0, 1, 1, 2])
+
+An opposite label gets the complementary index in three variables. Add the fixed negative rank after this operation. The last column is the classification on page 50, now applied to transformed heights. All three occur at any four prescribed distinct positive real numbers in the polynomial problem. For analytic height germs some answers can fail to extend through the collision. Page 333 gives the complete list after ramification.
+
+#pagebreak()
+#tag[330   /   THE ODD NORMAL FORM]
+= Scaling without losing the symmetry
+At the central point choose the odd vector field in the higher-degree elimination on page 298. This is possible by averaging the equation under negation of the states with negation of the function. The field then has an odd flow. The homogeneous critical algebra has Hilbert series $(1+z)^3$. Its odd part has dimension four, represented by the three linear terms and one cubic. Apply the parameter argument of page 21 in this part. Indeed divide an odd parameter variation into basis and derivative terms there, and take the odd part. State derivatives are even and the vector field can be taken odd. This proves the asserted presentation.
+
+For nonzero parameter, zero itself cannot be a simple critical point of an odd family. Thus $L$ is nonzero there. Set $s$ equal to half the least order of its coefficients. After splitting, write $L=t^(2s) L_*$ with $L_*$ nonzero at the center. Scaling $x=t^s v$ and dividing by $t^(3s)$ gives $L_*+C slash 3$. The positions are bounded by smoothness at infinity. Their limits occur in nonzero opposite pairs.
+
+#band[The largest common pair depth is $s$ and $r=nu(h_4)=3s$. On the original base, if all the given heights are analytic there, $s$ must be integral for any analytic solution.]
+
+Indeed some limiting height is nonzero by page 298. Equivalently, at most two of the four limiting projective directions counted with length lie on $L_*=0$, by page 332. An opposite pair has contact $s$. For descent both $2s$ and $3s$ must be integers.
+
+== The four directions at nonzero parameter
+If $h_1>0$, put $L=1$ as an affine chart at each sufficiently small positive parameter. The polar comparison on pages~234–235 of the foundation paper identifies the problem with a plane cubic of critical values
+$ g_i=-4 slash (9 h_i^2). $
+This transformation is strictly increasing. Conversely homogenizing that plane cubic gives exactly the odd potential with the prescribed heights. The radial sign adds one negative direction at each positive height. Pages 52–53 therefore give the table on page 329. With ties retain a lower extremum only if $h_1<h_2$, an upper one only if $h_3<h_4$. There must be at least one extremum.
+
+#pagebreak()
+#tag[331   /   THE ZERO LEVEL]
+= When an opposite pair is tied at zero
+At a fixed parameter take $z=L$. The cubic $C(x,y,0)$ has a repeated projective root precisely when a critical direction lies on $z=0$, by page~235 of the foundation. It cannot vanish identically by smoothness. Thus only one direction can occur. A simple critical point there requires a double root, as the triple-root computation on page 332 shows.
+
+Use $x^2 y$ for the restriction. On $z=1$ the cubic has nonzero $y^2$ coefficient by smoothness at the repeated root. By translations remove the $x^2,x y$ terms to get
+$ g=x^2 y+c y^2+d x+e y+g_0. $
+At the zero pair the positions are $(0,y,0)$, with $c y^2=-3$. Hence $c<0$. The Hessian has an indefinite $y,z$ block and remaining entry $2 y slash 3$. The indices are one and two.
+
+#band[The exterior three values give a univariate quartic with positive leading coefficient. Existence is equivalent to $0<h_2<=h_3<h_4$. There is one class. The indices at these positive heights are $2,2,3$.]
+
+Indeed splitting the negative square leaves
+$ W(x)=d x+g_0-(x^2+e)^2 slash (4c). $
+Its values are $-4 slash (9h_i^2)$ for $i=2,3,4$. The two outer positions are minima and the middle one is a maximum. Normalize $c=-1$ by inverse scalings of $x^2,y$. With the derivative monic and depressed, the ordered values of this quartic determine it by page 247, up to reflection exchanging the two outer assignments. Every such depressed quartic is obtained by choosing $e,d,g_0$. Reflection is an affine change of the plane. The two added negative directions are the split square and the radial direction.
+
+Conversely the homogenized cubic is smooth. At infinity check the double direction by $c!=0$ and the simple root by the tangential derivative. Away from infinity all critical values of $g$ are strictly negative. This proves existence and uniqueness, with the two zero labels still to be distinguished if their individual indices are requested.
+
+#pagebreak()
+#tag[332   /   THE FIRST SCALE]
+= At most two directions can be small
+At the limiting scaled polynomial on page 330 take $z=L_*$. A zero-height direction corresponds to a repeated root of the restriction of $C$ to $z=0$. For a double root the computation on page 331 gives one opposite pair of simple points. A triple root gives a pair of length two at each end.
+
+To see the latter assertion take $C(x,y,0)=x^3$. Complete the square in the affine cubic on $z=1$. The coefficient of $y^2$ is nonzero by smoothness. Shear $y$ by an affine function of $x$ and translate $x$ to write
+$ g=x^3+a x+b+c y^2. $
+The pair at infinity again has $c y^2=-3$ and hyperbolic $y,z$ block. The kernel is the $x$ direction and the cubic on it is nonzero. This gives $A_2$. In the affine plane the remaining function is univariate cubic plus a negative square. The two exterior positive representatives have indices two and three if simple. Their heights must then be strictly ordered.
+
+#band[The number of $h_i$ of order greater than $r$ is at most two. Here an identically zero height has order infinity. Indeed each such pair contributes one to the length at the unique zero direction.]
+
+The count uses flatness of the scaled algebra or of its polar quotient on page~236 of the foundation. For a real splitting the limiting direction has real lifts. This also shows directly why three vanishing normalized magnitudes cannot be prescribed, even though the four-value problem on a punctured disk may have three different solutions at each parameter.
+
+== Local choices at a double point
+When two directions are small, focus on one end of the limiting zero pair. The two nearby heights there must be distinct. Up to simultaneous negation and exchange of ends, the choices are
+$ (h_1,h_2) quad "or" quad (-h_1,h_2). $
+The first requires $h_1<h_2$. The lower value has index one and the higher has index two by the transverse hyperbolic block. Thus for $0<h_1<h_2$ the first choice gives positive indices one and two and the second gives two and two. For $h_1=0$ the choices agree. For $h_1=h_2>0$ only the second is possible.
+
+#pagebreak()
+#tag[333   /   PRESCRIBED HEIGHT GERMS]
+= Which of the three answers extend?
+Prescribe analytic heights on the positive side tending to zero in four opposite pairs. Work first after any necessary ramification. Require $h_2>0$ and let $m$ count the magnitudes of order greater than $r=nu(h_4)$. Use the names on page 329.
+
+#band[*Existence and count.* Start with the three classes and apply the following rules.
++ For $m=0$, keep exactly the choices allowed by the two strict outer comparisons on page 330.
++ For $m=1,2$, require $h_3<h_4$. With $h_1>0$ keep Upper, and keep Both as well if $h_1<h_2$. With $h_1=0$ use the single answer of page 331.
++ For $m>=3$ there is no solution.]
+
+All strict comparisons are between germs, so that an arbitrarily late separation counts. In particular the number of distinct classes after ramification can be zero, one, two or three.
+
+== No small magnitude
+The rescaled heights $H_i=t^(-r) h_i$ are units. Apply the plane inverse to the four negative functions $b_i=-4 slash (9 H_i^2)$. The cubic may now have several limiting critical points. One way to justify the construction directly is to use pages 50–58 on the heights $t^3 b_i$, then substitute $t$ times the plane coordinates and divide by $t^3$. This division is analytic. The scale on page 56 is at least one, so by page 55 the quadratic and linear parameters have orders at least one and two. The constant has order at least three by evaluation at a critical point.
+
+The resulting plane cubic has smooth top at zero and no zero critical value. Homogenize by page~234 of the foundation, take the odd potential on page 330, and restore the scale $t^s$. Conversely any solution in this case gives just such a plane cubic since the limiting directions avoid the zero hyperplane.
+
+For $m=1,2$, the limiting exterior positions may coalesce. We show next that their possible local deformations and those at the zero direction are independent.
+
+#pagebreak()
+#tag[334   /   INDEPENDENT LOCAL PARAMETERS]
+= One end of each opposite pair
+At any limiting scaled polynomial the critical algebra has a homogeneous monomial basis of degrees $0,1,2,3$ with multiplicities $1,3,3,1$. This follows by highest degree reduction from the central cubic. The inversion of the three coordinates acts by the parity of the degree. The local factors are exchanged in opposite pairs.
+
+#band[Specifying arbitrary classes on one local factor of each pair specifies an odd class uniquely. Thus variations by linear and cubic terms map onto the product of the critical algebras at the chosen ends.]
+
+Choose four such variations giving a basis. Use the same local flow and inverse function argument as on page 247, with constants at the chosen ends included. We may choose the local miniversal parameters independently. The opposite parameters are then obtained by negation and the state involution. All operations are analytic over any base on which the prescribed local parameter germs are analytic.
+
+== One small direction
+Use the limiting plane construction on page 331 with the three exterior negative heights obtained from the nonzero limits of $H_i$. The univariate quartic may have a multiple critical point. If the two larger values agree in the limit above the smallest, take a simple minimum and a double critical point above it, for example a primitive with derivative proportional to $(x+2)(x-1)^2$. If all three agree, take a fourth power and a constant. The other cases use the ordinary quartic inverse, allowing two equal minima.
+
+The local exterior height change from $g$ to the positive height has strictly positive derivative at each limiting value by page~235 of the foundation. Hence the positive fourth-power sign at a triple, and the ordered maximum and minimum at a double, persist in the residual variables. Any admissible nearby triple occurs by pages 247 and 58. At the simple zero pair choose $H_1$ or $-H_1$ at one end. If $H_1!=0$ these choices give the two different lists in the theorem.
+
+Conversely the exterior residual quartic has a strictly highest middle value when its three positions are simple. At a double it splits into a higher maximum and a minimum, and at a triple it splits as a positive fourth power. In each case the highest exterior value is unique. This proves the necessity of $h_3<h_4$ and the last index three for $m=1$.
+
+#pagebreak()
+#tag[335   /   FITTING THE CUBIC]
+= Two small directions and uniqueness
+For two small magnitudes take the limiting polynomial on page 332. The two negative exterior values of $g$ can always be realized by the depressed monic cubic there, with a double point if they coincide. All exterior lifts with $h_3<h_4$ follow from the local univariate inverse. At the selected end of the zero direction prescribe either available pair of page 332, in scaled units. A double point realizes each strict pair by the same inverse. Apply page 334, then restore the original scale. Necessity follows from the local index calculation on page 332, including the case where the exterior points also split from a double point.
+
+#band[*Uniqueness on a common base.* For each answer on page 333 all its realizations are analytically right equivalent on any common base of existence, even if the eight sheets require a further splitting.]
+
+Use the odd polynomial normal form. At any small positive parameter pages 330–331 give a linear identification of the two potentials. In the nonzero case this is the extension of the affine identification of the two plane cubics. With a zero pair use the affine quartic calculation of page 331. A linear identification over the splitting field can be found from three independent directions with their actual representatives. There are finitely many label permutations. One works at infinitely many parameter values tending to zero and hence identically, by the Laurent expansion of the resulting matrix. The comparison is real on the positive side.
+
+== Extending a linear map
+Take a Smith factorization of this meromorphic matrix into two integral isomorphisms and diagonal orders $a<=b<=c$. Both homogeneous cubics have smooth reductions. If $a<0$, the first coordinate point of the source must have a nonzero partial of its cubic there. At least one term involving the square of that coordinate has a unit coefficient. Substitution therefore requires $2a+c>=0$. Applying the same argument to the inverse when $c>0$ gives $2c+a<=0$. These inequalities exclude either strict sign, so the matrix extends invertibly.
+
+The derivative of linear comparison at the limiting matrix has rank nine by the absence of linear syzygies on the three partials. Select nine coefficient equations and descend by the inverse function theorem as on page 317. This completes page 333.
+
+#pagebreak()
+#tag[336   /   THE BINARY DECODER]
+= Two bits on five labels
+At each nonzero parameter choose the positive representative from each opposite pair, with one arbitrary representative at an exact zero. Denote the labels by $1,2,3,4$ as on page 329. Let $c_i$ be their linear relation coefficients. The signs of their ratios are the relative signs of the three-state Hessian determinants by page~240 of the foundation.
+
+#band[The index at label 3 is always two. Compare 1 to 3 and 4 to 3. For positive representatives the first comparison distinguishes one from two and the second distinguishes two from three. At the zero pair the first comparison assigns its two different indices.]
+
+The opposite index is three minus the given one. At nonzero height ties the index within each tied group is constant. Thus the tests give the entire labelled list and distinguish all choices on page 333. At a nonpositive result for the binary feasibility query the successful coefficient is negative. With columns $k,-k,l$ held at zero, the coefficient comparing $i$ to 3 has the sign of $-c_i slash c_3$. Hence a positive answer indicates *different* parity.
+
+== Choosing the other two labels
+In each test $k,l$ are the remaining two indices. Retain both ends of $k$ and the positive representative of $l$. These five labels must permit the alignment on page~239 of the foundation. Any two positive representatives with nonzero normalized limiting heights already agree in orientation whenever they approach the same direction, by their heights.
+
+If two magnitudes are small take $k=2$ in the first test and $k=1$ in the second. Any alignment of the two small directions is possible by reversing the complete pair, which does not change the answer. With at most one small direction any remaining pair works. The original order in the odd normal form gives the same observations by analytic coordinate change.
+
+If the pairing was not supplied, distinct nonzero magnitudes identify the pairs, and two exact zeros identify one pair. With a tie at an outer end the table already gives a unique answer. At just a middle tie take $k=4$ in the first test and $k=1$ in the second. The middle magnitudes cannot both be small since that would give at least three small directions.
+
+Thus the ordinary scalar table through five gives the required exponents by page 211. With the pairing given use the alternative on pages~241–242 of the foundation. No numerical coefficient has to be read.
+
+#pagebreak()
+#tag[337   /   BOTH LOWER BOUNDS]
+= Three indistinguishable collections of projections
+Take four positive constants $a_1<dots<a_4$ algebraically independent over a chosen countable subfield $K$ of the reals. Use heights $h_i=2 t^3 a_i slash 3$ and their negatives. All three answers exist over the base itself by taking the three constant plane cubics for $g_i=-1 slash a_i^2$ and restoring the scale $t$. We claim that all three have identical integral projections through four labels.
+
+== A common field of description
+There is no parallelogram on page 52 since the $g_i$ satisfy no additive relation. Normalize the first three critical positions in each plane and write the fourth as $(a,b)$. The four values are rational functions of $a,b$, the nonzero multiplying coefficient and the additive constant, say $C,c$. Since the four values are algebraically independent, the four parameters are algebraically independent too. Matching parameters therefore identifies the three generated fields over $K$ with the labelled $g_i$ fixed.
+
+#band[These isomorphisms extend with the positive $a_i$ themselves fixed.]
+
+Indeed over $K(a,b,C)$ the $g_i$ are distinct monic linear polynomials in $c$. Thus the square classes of $-1 slash g_i$ are independent by their orders at these four linear factors. Adjoining the four square roots therefore has degree sixteen. The identifications can use the chosen positive roots, whether or not they preserve other signs.
+
+== Four labels
+Write $p_i$ for the affine positions with initial coordinate one. The scaled representatives are $a_i p_i$. Their linear relation has entries $rho_i slash a_i$ from page 52. No signed sum of these entries vanishes, by linear independence of the four square roots over the smaller field. Hence one label per direction gives four affinely independent positions. The same is true with exactly one opposite pair and two other directions by the determinants on page~239 of the foundation. Such projections give all values congruent modulo $t$.
+
+For two opposite pairs the order consists of constants, $t$ times all rows odd on the pairs and $t^2$ times the normalization. Indeed the two directions are independent, and a quadratic can distinguish the even values. This description too is common. Smaller sets follow by projection.
+
+#pagebreak()
+#tag[338   /   WHAT THE SCALARS MISS]
+= Even complete stationary tables agree
+The field identifications on page 337 carry the normal forms and all labelled positions to each other. They preserve the order of every minor on the disk. Thus the original scalar tables agree on every labelled subset. For stationary lifts through any finite order adjoin the derivative columns and take their kernel as on page~185 of the foundation. The same argument applies with any additional common rows over $K(a_1,dots,a_4)[[t]]$. The real Smith lists are unchanged by extension of the coefficient field.
+
+#band[Four labels cannot suffice even with the complete height germs and all these separate scalar data. At least two binary answers are needed when the input before asking questions is identical for all three classes.]
+
+Indeed the integral projection itself determines the answer to any membership test on that projection, and on the four-sets those orders are identical. The three classes give three different labelled index lists. A binary decision tree distinguishing them has depth at least two. Page 336 attains both bounds. This proves page 329.
+
+== What changes at higher contacts?
+With fixed ordered positive heights normalized at the largest scale one may instead see different polar colengths before asking any sign questions. To make this precise use the notation on page 333. For $m=0$ use the three consecutive gaps of the four values $t^3 b_i$ and apply page 56. Denote the plane base depth by $d$ and the extra contacts by $c_(i j)$. On $j$ directions the polar colength is
+$ b'_j (d-1)+sum_({a,b} subset.eq J) c_(a b), quad
+ (b'_0,dots,b'_4)=(0,0,1,2,4). $
+Indeed page 59 gives the colength before dividing plane coordinates by $t$. The cost of that scaling is $b'_j$ by the conic basis on page~238 of the foundation. This formula also covers coincidences at a nonzero normalized value.
+
+For $m=1,2$ the polar clusters are all curvilinear or simple. Their polar colengths on any restriction are the sums of pair contacts of the directions retained. This follows by the local Vandermonde and the product decomposition at distinct centers. Pages 339–340 give those contacts and the exact descent rules.
+
+#pagebreak()
+#tag[339   /   ANALYTIC OR SPLIT]
+= The original disk and one small direction
+Assume the given $h_i$ are analytic in the original parameter. For any admissible class on page 333 we give the least ramification for an analytic potential and separately for analytic sheets. All orders below are in units of the original parameter. The answer in each case is the least common multiple of the denominators of the required exponents. Always require $r slash 3$ by page 330.
+
+For $m=0$ add the requirements of page 56 on $t^3 b_i$ as on page 338. Necessity follows by the affine chart and multiplying the plane coordinates by $t$, multiplying its heights by $t^3$. Sufficiency is page 333. The roots of the required radial units are analytic near the positive choices. Thus no further quadratic extension is needed.
+
+#band[For $m=1$ put
+$ A=nu(h_4-h_2)-r, quad B=nu(h_4-h_3)-r, quad a=A slash 4, quad b=a+(B-A) slash 3. $
+The only possible nonzero polar contacts are $c_(23)=c_(24)=a$ and $c_(34)=b$. Require $a,b$ for the sheets and the potential, except that if $h_2=h_3$ require only $2a$ for the potential.]
+
+If $A=0$ the only collision possible is between labels 3 and 4. It occurs for $B>0$ by the univariate quartic on page 334. The double point has contact $B slash 3$. If $A>0$ all three coalesce. Indeed a positive quartic with all three critical values equal must be a fourth power up to translation and constant, by counting zeros with multiplicity. The triple calculation on page 58 now applies. The two outer positions have heights $h_2,h_3$, the central one $h_4$. The larger adjacent gap gives the order $a$ for the longer position interval. The smaller gap gives the shorter interval order $b$, including equality. For tied minima the only changing quadratic coefficient is proportional to the squared separation in the centered quartic.
+
+These contacts are also those on the projective directions since each chosen end is locally an analytic section of the cover. Page 334 realizes all the necessary local lifts together. This proves the rule.
+
+#pagebreak()
+#tag[340   /   TWO SMALL DIRECTIONS]
+= Cube roots of the two gaps
+In the case $m=2$ define
+$ a=(nu(h_4-h_3)-r) slash 3. $
+For the small pair put
+$ b=cases((nu(h_2-h_1)-r) slash 3 &"for Both", (nu(h_2+h_1)-r) slash 3 &"otherwise"). $
+The first choice is used only for $0<h_1<h_2$. For a zero height the two expressions coincide.
+
+#band[The only possible nonzero contacts on the polar scheme are $c_(34)=a,c_(12)=b$. Require $a,b$ in addition to $r slash 3$ for both the potential and the sheets. Thus in the full odd problem both ramification degrees divide twelve.]
+
+Indeed each limiting cluster here has length at most two. For the exterior pair use the ordinary cubic gap in the positive heights, or two separate positions when $a=0$. At one end of the zero direction take the difference of the signed pair assigned on page 332. After scaling these are precisely the displayed gaps before division of their orders by three. Use page 58 at each double point. The two local functions are realized together by page 334. This proves the rules and the bound, with page 56 covering the case of no small directions.
+
+== An example distinguishing the two scales
+Take the four nonnegative functions
+$ t^6, quad t^6+t^7, quad t^3, quad 2t^3. $
+Then $r=3$, $m=2$, $a=0$. At Upper the two small representatives of the same sign are near opposite ends of the zero direction. The signed gap at one end has order six before scaling, so $b=1$. At Both they are near the same end, and $b=4 slash 3$. Thus one class exists on the original disk and the other needs a cubic ramification. Their polar pair colengths are different. The ordinary scalar readings on full pairs already detect the change by page~241 of the foundation.
+
+By contrast three magnitudes of order higher than $r$ preclude any odd solution with smooth central cubic. This is an obstruction at the closed point of the parameter disk even when the prescribed eight values are distinct at each small nonzero parameter.
+
+#pagebreak()
+#tag[341   /   AN EXPLICIT INVERSE]
+= Three solutions over a single number field
+For a rational example take the eight heights
+$ plus.minus 2 t^3 a_i slash 3, quad (a_1,a_2,a_3,a_4)=(1,2,3,5). $
+We give all three odd classes and show that even the central cubics are inequivalent over the complex numbers. Take $L=t^2 Z$. For $C$ homogenize the polynomial
+$ g(X,Y)=-1+A(X^3 slash 3-X^2 slash 2)+B(Y^3 slash 3-Y^2 slash 2)+c X Y(X+Y-1) $
+with $A=-9 slash 2$, $B=-16 slash 3$. The first three critical points of page 52 give values $-1,-1 slash 4,-1 slash 9$. Their Hessian determinants are
+$ J=24-c^2, quad K=A(2c-B)-c^2, quad M=B(2c-A)-c^2. $
+Put $D=J K+J M+K M=(c+6)(9c^3+64c^2+48c-288) slash 3$. Substitution gives the fourth point $(x,y)=(J M,J K) slash D$, with determinant $-J K M slash D$. The top binary cubic has discriminant $D slash 3$.
+
+#band[The last height equation is $P(c)=0$, where
+$ P=300 D^2(g(x,y)+1 slash 25). $
+This polynomial has degree nine. Its leading coefficient is $-100$ and its constant term is $67571712$.]
+
+The signs at the endpoints below and those of $J,-J K M slash D$ throughout the respective intervals follow by substitution and the displayed factors.
+#table(columns:(24%,20%,26%,30%),stroke:none,inset:4pt,
+ fill:(x,y)=>if calc.even(y){rgb("#eaf5f6")},
+ [Interval], [Ends of $P$], [Determinants], [Class],
+ [$(-12,-11)$], [$+,-$], [$-,+$], [Upper],
+ [$(-2,-1)$], [$-,+$], [$+,+$], [Both],
+ [$(2,3)$], [$+,-$], [$+,-$], [Lower])
+
+Each interval thus gives one solution. Every root away from $J K M D=0$ gives the required simple fiber. The homogenization is smooth by the negative nonzero critical values. A normalized plane cubic for these four labelled values has no remaining affine freedom, so page 53 proves uniqueness in each interval. Page 342 excludes any exceptional roots.
+
+#pagebreak()
+#tag[342   /   THREE REAL EMBEDDINGS]
+= All scalar readings agree
+For reproducibility the coefficients of $P$, from degree nine down to the constant, are
+$ -100, -4067, -67968, -600000, -2916864, -6675840, $
+$ 1990656, 47775744, 99532800, 67571712. $
+The following small computations in the polynomial ring over the indicated prime field certify irreducibility. Use monic greatest common divisors.
+#table(columns:(22%,48%,30%),stroke:none,inset:4pt,
+ fill:(x,y)=>if calc.even(y){rgb("#eaf5f6")},
+ [Prime $p$], [Second argument after $P$], [Result],
+ [11], [$P'$], [1],
+ [11], [$c^(p^j)-c$, $j=1,2,3,4$], [$c+1$ each],
+ [17], [$c^p-c$], [1])
+
+Thus at 11 the degrees are one and eight. After removing the simple linear factor no factor of degree at most four is possible. Any factorization over the rationals would therefore have a linear factor. The reduction at 17 excludes this, since both reductions preserve the full degree. In particular $J K M D$ cannot vanish at a root of $P$.
+
+#band[The three real embeddings of $QQ[c] slash (P)$ identify all the labelled heights and the separate stationary scalar data of page 338, with any additional common rational rows.]
+
+The positions are the signed vectors $t a_i p_i$ of page 337. The four relation coefficients on the affine plane are proportional to
+$ (-K M,-J M,-J K,D). $
+Dividing by $a_i$ and taking any signed sum gives a polynomial of degree four. Its leading coefficient is a signed sum of $1,1 slash 2,1 slash 3,3 slash 5$, which is nonzero by the denominator five. Irreducibility therefore gives the four-label independence needed on page 337. Consequently the three examples have identical integral projections through size four as well.
+
+All labels and stationary comparisons here are fixed before evaluating a real embedding. The signs of the two answers on page 336 can change with the embedding. The next page shows just how different the three central singularities are.
+
+#pagebreak()
+#tag[343   /   THE CENTRAL TERNARY FORM]
+= Even the central cubics differ
+Let $H(C)$ be the determinant of the matrix of second derivatives of the homogeneous cubic $C$ on page 341. For this family direct differentiation gives
+$ H(H(C))=alpha C+beta H(C), $
+$ alpha=48 ((c+2)(c+4)(c+6)(c+12))^2, $
+$ beta=-16(c^6+36c^5+498c^4+3408c^3 $
+$ +12096c^2+20736c+12672). $
+The two forms on the right are independent. The minor of the coefficients at $X^3,Z^3$ is $-18c^2-81c slash 2+216$, nonzero by page 342. Also $alpha!=0$.
+
+#band[The ratio $R=beta^4 slash alpha^3$ is invariant under invertible linear changes of coordinates. It generates the entire degree-nine field of page 342.]
+
+Indeed a substitution with determinant $d$ multiplies the substituted Hessian determinant by $d^2$ and its iterate by $d^8$. The coefficients $alpha,beta$ therefore acquire factors $d^8,d^6$. This proves invariance, including over the complex numbers.
+
+For generation reduce modulo 17 and work modulo $P$. In the increasing power basis of $c$ the row for $R$ is
+$ (15,3,5,7,9,12,11,15,8). $
+One can check the division by multiplying this row by $alpha^3$ modulo $P$. The denominator is invertible since $P$ has no linear root there. The matrix with successive rows for $1,R,dots,R^8$ has determinant 13 modulo 17. These powers are therefore independent over the rationals, as claimed.
+
+Thus the three embeddings already give different invariants of the leading forms. An analytic right equivalence at the center would identify these forms by its linear part. This proves inequivalence before taking any perturbation. The calculation also explains why prescribing the central cubic is a significant extra hypothesis for this inverse. The central form alone distinguishes these examples if it is supplied.
+
+The file `check_odd_cubic.py` verifies the polynomial identities, modular certificates and real signs by exact arithmetic. It also checks the two-test rule directly on families with nonconstant contacts.
+
+#pagebreak()
+#part[Guide   /   Topics and the variance example][344   /   TOPIC INDEX]
 = Topics and the variance example <routes>
 #table(columns: (16%, 84%), stroke: none, inset: 1.75pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
@@ -6106,7 +6389,8 @@ The top cubic of page 318 is $-2x^3+6 epsilon x z^2+y^3$. At $epsilon=1$ it has 
  [#link(<simple>)[273–279]], [Sharp cutoffs for all real simple types with and without the real form.],
  [#link(<quartic-inverse>)[280–296]], [The first continuous quartic family and its sharp inverse.],
  [#link(<cubic-inverse>)[297–322]], [Cubics in three variables and the sharp five-label inverse.],
- [#link(<cubic-model>)[323–328]], [Eight variances for the entire real ternary cubic family.])
+ [#link(<cubic-model>)[323–328]], [Eight variances for the entire real ternary cubic family.],
+ [#link(<odd-cubic>)[329–343]], [The odd cubic inverse from two binary tests.])
 
 When real critical points meet, how much of their Morse theory can we read from the lattice of functions on the solutions? We study a variance hyperplane with $p$ equal sample entries on one side and $q$ on the other. The sample sum on the second side crosses a critical value. We ask for the indices of the individual solutions, with their labels retained but their coordinates hidden.
 
