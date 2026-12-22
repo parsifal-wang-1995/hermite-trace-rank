@@ -28,6 +28,12 @@ Here $L_w$ is a log sum of exponentials of the relative Smith orders. The formul
 
 Use the same lattice at both ends. The value is $\log n$ exactly for stable lattices. As the scale varies, the same tensor measures [two distances to the stable locus](foundation/evaluation.pdf#page=411). The quadratic term gives the squared Euclidean distance up to a known factor. The large-scale slope gives the least shift that makes the action integral.
 
+## When does a change of integral model matter?
+
+[Full normalization](foundation/evaluation.pdf#page=420) strictly lowers the value of multiplication whenever it enlarges the acting order and its output lattice. [Extending coefficients](foundation/evaluation.pdf#page=421) alone preserves the value. The first loss between these two operations is the normalization index in base units.
+
+For a specified replacement module $C$, comparison for every input and placement is equivalent to [super-multiplicativity of the ideal norm with one factor fixed](foundation/evaluation.pdf#page=416). A [four-dimensional example](foundation/evaluation.pdf#page=424) shows how an intermediate order can reverse the comparison exactly once as the scale varies. This cannot happen in smaller rank.
+
 ## The specialization to nonlinear algebra
 
 Take a finite flat algebra $A$ on a splitting disk with parameter ring $O$ and distinct generic sheets $E$. A function $f$ acts by multiplication on the normalization $O^E$. Record which function acts, which sheet is read and which sheet receives the result.

@@ -1,6 +1,6 @@
 # Evaluation actions on finite fibers
 
-**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=416) · [Exact examples](check_orders.py)
+**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=431) · [Exact examples](check_orders.py)
 
 **Start with the [line theorem](evaluation.pdf#page=372).** On any ordered list of sites the log value is the infimum of the total cost of a [tensor train](evaluation.pdf#page=373) with real potentials on its intermediate coordinates. The interval lengths weight the terms of the [entropy formula](evaluation.pdf#page=391). An independently defined contraction to two endpoints on $k$ copies comes within
 
@@ -24,6 +24,10 @@ $$
 $$
 
 The optimal projective ideal converges to the [unique nearest stable lattice](evaluation.pdf#page=413) in the Euclidean metric. The [three-sheet calculation](evaluation.pdf#page=414) shows that the finite-scale optimum can move. The [general endpoint formula](evaluation.pdf#page=415) detects a strict excess already in the quadratic term.
+
+**[Module comparison](evaluation.pdf#page=416)** asks whether replacing the last two legs $B,B$ by $C,C$ decreases every action reading for every full input lattice. Here $B$ is an order and $C$ a fractional $B$-ideal. This is equivalent to the signed determinant inequality $d_C(CI)\ge d_B(I)$ for all fractional $B$-ideals $I$. The test reduces to [ideal lengths on an Artinian quotient](evaluation.pdf#page=419) for finite normalization in a product of separable fields. It holds for the full normalization, with a [strict loss](evaluation.pdf#page=420) for every proper enlargement to normality. For an intermediate order it can fail. The [rank threshold](evaluation.pdf#page=422) is four, with [one exact crossing](evaluation.pdf#page=425) in the sharp example. The [finite tests](check_ideal_norms.py) include all 193 full support binary subspaces through dimension five.
+
+**[Before splitting](evaluation.pdf#page=426)** the normal action has a formula in ordered branch prices. The multibranch Hilbert function supplies all shifted readings. With an upper bound on the conductor, the [inverse](evaluation.pdf#page=429) uses one placement and scale and allows specified shifts of the input. The [midpoint solver](branch_lattice.py) takes the ordinary minor orders in the branch basis and a rational discount per splitting unit. The [comparison checks](check_branch_lattice.py) use actual sheet minors for the split result, feasible directions for the original prices and independent row truncation for the Hilbert function.
 
 **For just three sites use the [three-site theorem](evaluation.pdf#page=356).** Put the legs of an arbitrary tensor $T$ at $0,a,1$ with $0<a<1$ and write $b=1-a$. Over any field with a real nonarchimedean valuation $v$, the local ATG rules determine exactly one log value at scale $s>0$. In the endpoint bases $U,V$ varying over integral invertible matrices, choose real potentials with $d_i+e_h\le v((U T_j V^{\mathsf T})_{ih})$ for every middle slice $T_j$. The value is
 
@@ -53,6 +57,9 @@ For a first application follow the [numerical coefficient](evaluation.pdf#page=1
 | [Lattices, pp. 396–405](evaluation.pdf#page=396) | The successive maps on the cut spaces | Canonical lattices, response to placement and the test for equality in the cut bound |
 | [Ideals, pp. 406–409](evaluation.pdf#page=406) | Ordered module actions | A minimum over stable lattices and the criterion for a redundant acting order |
 | [Distances, pp. 410–415](evaluation.pdf#page=410) | An action between fixed endpoint lattices | The stable locus, its metric projection and the quadratic excess over the direct matrix |
+| [Norms, pp. 416–421](evaluation.pdf#page=416) | A replacement for the last two legs | A determinant criterion and the exact test for normalization after base change |
+| [Reversal, pp. 422–425](evaluation.pdf#page=422) | Intermediate orders | A sharp rank threshold and one sign change at every interior placement |
+| [Branch ideals, pp. 426–430](evaluation.pdf#page=426) | Shifted inputs before splitting | The Hilbert function, its inverse and the two midpoint optimizations |
 | [Three sites, pp. 356–368](evaluation.pdf#page=356) | All tensors on the given three sites | Existence and uniqueness from the local rules with error bounds for each power |
 | [Factorization, pp. 369–371](evaluation.pdf#page=369) | The integral module of middle slices | One factorization after base change and the reduction to minors for evaluation |
 | [A, p. 3](evaluation.pdf#page=3) | Integral restriction between equal-rank actions | Inclusion of split orders up to a permutation |

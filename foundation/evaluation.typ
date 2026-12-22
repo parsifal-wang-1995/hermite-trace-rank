@@ -33,6 +33,8 @@ For a finite flat family with split generic fiber $E$, take $A$ to be its order 
  [#link(<cut-equality>)[404]], [Decide when the flattenings attain the upper bound.],
  [#link(<ideal-theorem>)[406]], [Pass to ideals and the affine Springer fiber.],
  [#link(<order-distance>)[410]], [Measure the distance to stable lattices and recover the acting order.],
+ [#link(<norm-criterion>)[416]], [Compare two acting modules by classical ideal norms.],
+ [#link(<raw-branch>)[426]], [Recover the branch filtration before splitting.],
  [#link(<three-sites>)[356]], [Read the elementary proof for just three sites.],
  [#link(<one-factor>)[369]], [Derive the lattice formula and specialize it to evaluation.],
  [#link(<action>)[2]], [Construct the evaluation action and prove integral recovery.],
@@ -40,7 +42,7 @@ For a finite flat family with split generic fiber $E$, take $A$ to be its order 
  [#link(<signed>)[145]], [Pass from colengths to real tropical data.],
  [#link(<block-test>)[287]], [Test when independent valuation shifts of whole blocks suffice.],
  [#link(<arity-gap>)[335]], [See why simulating one action can require unbounded matrix arity.],
- [#link(<routes>)[416]], [Index of all topics, including stationary heights and real critical indices.])
+ [#link(<routes>)[431]], [Index of all topics, including stationary heights and real critical indices.])
 
 For a first reading follow the line theorem, the canonical lattices and the ideal theorem. The arguments on pages 2–10 also give a shorter route for split evaluation alone.
 
@@ -64,7 +66,7 @@ For a first reading follow the line theorem, the canonical lattices and the idea
 = Why the same label appears twice <action>
 Let $O$ be a discrete valuation ring with fraction field $K$, uniformizer $t$ and $v(t)=1$. Let $A$ be a finite flat commutative unital $O$-algebra of rank $n>0$ with $A ⊗_O K ≃ K^E$, where $E$ has size $n$. The primitive factors label the geometric sheets. Each element of $A$ is integral over $O$ and each of its coordinates belongs to $O$. Flatness gives an injection. The integral closure is $B=O^E$, since its elements are integral over $O$ and it is integrally closed in $K^E$.
 
-For polynomial equations, choose the admissible locus and the finite flat model first. When a splitting extension is needed, take the base change of that model before normalizing. The object under study is the resulting order $A subset.eq B$. Normalizing first can change it.
+For polynomial equations, choose the admissible locus and the finite flat model first. When a splitting extension is needed, take the base change of that model before normalizing. The object under study is the resulting order $A subset.eq B$. Pages 420–421 prove exactly when changing the order of operations changes the scalar.
 
 == Restrict the regular representation
 Multiplication on the split generic algebra restricts to $A times B arrow.r B$. With a basis $f_1,dots,f_n$ of $A$, let $V_(j i)=f_j (i)$ and let $v_i$ be its $i$th column in the dual basis. Then
@@ -7626,12 +7628,293 @@ If the right side vanishes, stable lattices converge to $G$ in projective distan
 The right side is a lower bound. Equality with that distance for coincident endpoints was proved separately on page 411. No simultaneous diagonalization of three lattices is assumed.
 
 #pagebreak()
-#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   416]
-= Topics and dependencies <routes>
-For the central theory read the last eight entries. The first column links to each topic.
+#part[XXXII   /   Normalization and ideal norms][CHANGING THE MODULE   /   416]
+= Does normalization lower the value? <norm-criterion>
+Fix a discrete valuation ring $O$ with uniformizer $t$ and $v(t)=1$. Let $E$ be a finite-dimensional commutative algebra over the fraction field, $B$ an order in $E$, and $C$ a fractional $B$-ideal. All lattices here have full rank $n$. For any input lattice $A$ write
+$ P_C (A)=Pi(A times C arrow.r C), quad Z_C (A)=exp P_C (A) $
+for multiplication at $0,a,1$, with $0<a<1$, $b=1-a$ and $s>0$. The codomain specifies coordinates and fractional entries are allowed. Products of lattices denote the spans of products. Write $d_U (V)$ for the signed determinant order of $V$ in $U$. This is the colength for $V subset.eq U$.
 
-#set text(size:10.9pt)
-#table(columns: (13%, 29%, 58%), stroke: none, inset: 1.3pt,
+#band[*Comparison theorem.* The following are equivalent.
++ $P_C (A)<=P_B (A)$ for every input lattice $A$, every interior placement and every positive scale.
++ For every fractional $B$-ideal $I$,
+$ d_C (C I)>=d_B (I), quad "or equivalently" quad
+d_B (C I)>=d_B (C)+d_B (I). $
+If $C$ is a proper overorder of $B$ satisfying this condition, then the action inequality is strict for every such $A,a,s$.]
+
+This gives a classical criterion for the entire comparison. With finite residue field, exponentiating the determinant order to the residue cardinality gives the ideal norm. The second condition is super-multiplicativity with one factor fixed. See #link("https://arxiv.org/abs/1810.02238")[Marseglia] for the number-ring theory. The proof below allows products of fields and tests a specified module.
+
+== Necessity
+Take $A=I$ and let $a$ decrease to zero. The two input legs coalesce by page 392. Their multiplication matrices now have images $I C$ in $C$ and $I$ in $B$, respectively. Thus $L_1 (I C,C)<=L_1 (I,B)$ at every positive scale. The first derivative at zero on page 410 gives the stated determinant inequality.
+
+It suffices for this implication to test integral ideals by common rescaling. Proper intermediate orders can fail the condition. Full finite normalization always satisfies it in the setting of page 420.
+
+#pagebreak()
+#tag[ROUNDING REAL ORDERS   /   417]
+= How to pass from lengths to every scale
+Use the extension of page 376 with valuation ring $R$. Let $J$ be a $B_R$-stable lattice, diagonal with real orders $r_i$ in an original integral basis $f_i$ of $B$. For $0<=u<1$ define
+$ I_u={x in E:z^u x in J}=limits(⊕)_i t^(ceil(r_i-u)) O f_i . $
+Each is an original fractional $B$-ideal. Put $H=C_R J$ and write $h_j$ for its Smith orders relative to $C_R$.
+
+#band[*Rounding identity.*
+$ sum_i r_i = integral_0^1 d_B (I_u) dif u, quad
+ sum_j h_j = integral_0^1 d_C (C I_u) dif u. $]
+
+The first assertion is integration of $ceil(r_i-u)$. For the second take the columns $f_i c_j$ in a basis $c_j$ of $C$, giving each column the additional order $r_i$. This is a generating matrix of $H$. Replacing each additional order by $ceil(r_i-u)$ gives generators of $C I_u$.
+
+Choose a least adjusted entry as pivot, clear its column by integral row operations over $O$ and continue on the remaining rectangle. The column shift cancels down that column. Clearing the pivot row over $R$ has no effect on the remaining rectangle. All residual entries before their column shifts are still in the original field. Their adjusted valuations $v(x)+r_i$ become exactly $ceil(v(x)+r_i-u)$ under rounding. Each pivot therefore remains a least entry, allowing ties, and the same row operations work throughout. The rounded Smith list is $ceil(h_j-u)$, proving the formula. This is the weighted pivot argument of page 190 for arbitrary real input shifts.
+
+== All thresholds at once
+For real $y$ replace $J$ by $J+z^y B_R$, with $v(z^y)=y$. Then $H$ is replaced by $H+z^y C_R$ because $B C=C$. The respective Smith orders become $min(r_i,y)$ and $min(h_j,y)$. The new lattice is still stable and diagonal in the same basis, so both rounding identities apply at every threshold.
+
+#pagebreak()
+#tag[IDEAL NORMS AND SMITH LISTS   /   418]
+= A proof of the full comparison
+Assume the ideal norm inequality on page 416. Integrate it using the truncated lattices on page 417. At every real $z$ this gives
+$ sum_j min(h_j,z)>=sum_i min(r_i,z), quad
+sum_j (z-h_j)_+ <= sum_i (z-r_i)_+. $
+Thus the partial sums of the increasing $h$ list dominate those of $r$. Indeed the sum of the first $k$ entries of a list $x$ is $max_z (k z-sum_i (z-x_i)_+)$. Integration as on page 358 yields
+#band[$ L_b (C_R J,C_R)<=L_b (J,B_R). $]
+If the determinant sums differ, the positive part comparison is strict on a half-line and so is this last bound.
+
+Choose $J$ optimal for $P_B (A)$ by the ideal theorem. We can use a trial on page 356 over the original discrete valuation ring. Then $J$ is the last incoming lattice in the two-interval model, so is diagonal with real orders in an original integral basis of $B$. This is the reason the rounding argument applies even though stability alone would not specify such a basis.
+
+For multiplication $A times C arrow.r C$, the two intermediate lattices $J$ and $H=C_R J$ are feasible. Both cut ranks equal $n$, since the middle arguments span the whole algebra over the fraction field and include the unit in that span. Therefore
+$ P_C (A)&<=L_a (A_R,J)+L_b (H,C_R) \
+ &<=L_a (A_R,J)+L_b (J,B_R)=P_B (A). $
+
+== Strictness for an overorder
+Suppose $B subset.neq C$ and equality holds. The trial $J,H$ is then optimal for the action through the order $C$. The two lattices must agree by page 406. But $d_(C_R) (J)=d_(B_R) (J)+d_C (B)$, strictly greater than $d_(B_R) (J)$. The strict determinant comparison just proved contradicts equality of the second terms. This proves the theorem. #h(1fr) □
+
+One conclusion is that a family of ordinary length inequalities controls a nonlinear optimization at every positive scale. Taking the scale derivative only in the necessity argument would not by itself prove this converse.
+
+#pagebreak()
+#tag[A FINITE LENGTH TEST   /   419]
+= The criterion on an Artinian quotient <norm-test>
+Suppose $E$ is a product of finite separable fields with finite normalization $N$ of $O$. Choose $h>=1$ with $t^h N subset.eq B$. We may take $O$ complete, so $N$ is a product of discrete valuation rings. The same argument works for a finite semilocal Dedekind normalization. For these facts see #link("https://stacks.math.columbia.edu/tag/0EXQ")[The Stacks Project, §15.113].
+
+#band[*Finite length criterion.* Put $m=2h$, $B_m=B/t^m B$ and $C_m=C/t^m C$. The condition on page 416 holds if and only if
+$ "length"_O (S C_m)<="length"_O (S) $
+for every ideal $S$ of $B_m$. With infinite residue field $m=h$ suffices.]
+
+*Proof.* Multiplying $I$ by a unit of the generic algebra changes the two determinant orders by the same amount. Since every full ideal of $N$ is principal, normalize $I N=N$. Then $I subset.eq N$ and $t^h N=t^h N I subset.eq I$. Hence
+$ t^(2h) B subset.eq t^h I subset.eq B. $
+When the residue field is infinite one can arrange $1 in I$ as well. In the normalized ideal, for each residue field of $N$ some generator has nonzero image. A linear combination avoiding all their kernels gives a unit of $N$. Divide by it. Then $B subset.eq I$ and the smaller precision suffices.
+
+For an ideal $I'$ between $t^m B$ and $B$, put $S=I'/t^m B$. Since $B C=C$, the image of $C I'$ in $C_m$ is $S C_m$ with kernel $t^m C$. The two ambient lengths are $m n$. Subtraction proves both implications. #h(1fr) □
+
+== What the test says
+All positive scales, placements and full input lattices have been replaced by the expansion of ideals under one module action in a finite length algebra. Over an infinite residue field the family of ideals itself may be infinite. No enumeration bound is asserted.
+
+#pagebreak()
+#tag[FULL NORMALIZATION   /   420]
+= A strict comparison under normalization <normal-change>
+Let $B$ be as on page 419 and $N$ its full normalization. For any fractional $B$-ideal $I$, choose $x in I$ with $x N=I N$ when the residue field is infinite. This is the same finite avoidance argument after rescaling $I N$. Then $x$ is generically invertible and
+$ d_N (I N)=v(det m_x)=d_B (x B)>=d_B (I). $
+Here $m_x$ denotes multiplication. In fact the difference equals $"length"_O (I/x B)$.
+
+For any residue field the inequality still holds. One can take the original generators of $I$ and form a linear combination with independent indeterminates. Give the rational function field the valuation of the least coefficient on polynomials and extend to fractions. In a basis of $I N$ the columns obtained by multiplying a basis of $N$ by this combination have integral entries. Their determinant is a unit. Indeed in each residue field factor of the semilocal normalization, after dividing by a generator of $I N$, the generic combination is nonzero modulo the maximal ideal. Equivalently, the determinant polynomial has nonzero reduction after passage to an infinite residue field. The inclusion $x B subset.eq I$ still holds and the original determinant orders do not change.
+
+#band[*Normalization theorem.* For every full input lattice $A$, all positive scales and all interior placements,
+$ Z_N (A)<= Z_B (A), $
+with equality if and only if $B=N$.]
+
+This follows from pages 416–418. No tameness or monogenic presentation is required. In particular when $A$ is a proper order the action on the normalization has value strictly less than $log n$, obtained on $A$ itself. Page 408 bounds it strictly above the ordinary matrix value of $A$ in $N$.
+
+== What changes in the tensor?
+The acting module and output are both changed. The matrix of the inclusion $B subset.eq N$ on one factor and the inverse on the other generally do not give an integral restriction. The proof uses the whole family of determinant inequalities on ideals. The strict comparison for this pair of modules does not extend automatically to intermediate orders.
+
+#pagebreak()
+#tag[RAMIFIED BASE CHANGE   /   421]
+= A numerical test for failure of normality
+Let $A$ be a finite flat order over a complete discrete valuation ring $O$ with separable generic algebra, $N$ its normalization. Extend to a finite discrete valuation ring $O'$ of ramification index $d$. Keep the valuation in original units, so a new uniformizer has order $1/d$. Put
+$ A'=A ⊗_O O', quad B=N ⊗_O O', quad C="normalization"(A'). $
+The generic algebra after base change is again separable. Both $A'$ and $B$ have normalization $C$.
+
+#band[*Order of operations.* Extending coefficients of the action on $N$ preserves its value. Normalizing after extension gives
+$ Z_C (A') <= Z_B (A')=Z_N (A). $
+Equality at any one positive scale and interior placement is equivalent to $B=C$. The limiting loss is
+$ lim_(s arrow.r 0^+) frac(Z_N (A)-Z_C (A'),s)=frac("length"_(O') (C slash B),d). $]
+
+*Proof.* The equality is scalar extension on page 369. The inequality and its equality case are page 420 in the new units. For any inclusion $A subset.eq B$ of orders the matrix contraction by the unit and the trial $J=B$ give
+$ L_1 (A,B)<=P_B (A)<= L_a (A,B)+b log n. $
+The two exponentials have value $n$ and derivative $-d_B (A)$ at zero. Apply this in both models and use additivity of determinant orders. #h(1fr) □
+
+== At full splitting
+If the new field splits the generic algebra, $C$ is the product ring on the sheets. The trace discriminant of $C$ is a unit, so the determinant change is half the valuation of the discriminant of $N$. For the complex curve of page 18 this is $(n-r)/2$, with $r$ branches. The action before splitting has first loss $Delta$ and the one on the normalized sheet model has first loss $Delta+(n-r)/2$.
+
+The values are nonincreasing in any tower of such extensions with normalization at each stage. A step is strict precisely when the extended normalization of the preceding stage ceases to be normal.
+
+#pagebreak()
+#tag[THE FIRST POSSIBLE FAILURE   /   422]
+= Why the rank threshold is four <norm-rank>
+In rank at most three every pair of fractional $B$-ideals $I,C$ satisfies the comparison criterion of page 416. We give the argument over a discrete valuation ring, including generic algebras with several factors. The proof adapts #link("https://arxiv.org/pdf/1810.02238#page=10")[Marseglia, Lemmas 4.8–4.9 and Proposition 4.10].
+
+== The rank-three argument
+In the residue field the multiplication map from $I/t I$ and $C/t C$ spans $I C/t I C$, of dimension $n$. If $n>=2$, some fixed argument has image dimension at least two. Otherwise take two independent products. Both crossed products must vanish, since each lies in both of the two independent lines. Adding the two first arguments now gives an image containing both products. For $n=1$ a nonzero product suffices.
+
+By symmetry suppose the fixed argument is a residue of $x in I$. Choose the lift invertible in the generic algebra. Indeed $I$ contains a scalar multiple of one, and adding arbitrarily high powers of $t$ times that element avoids the finitely many roots of the multiplication determinant. The quotient $I C/x C$ has residue dimension at most one, so it is generated over $O$ by a single product $i c$ if nonzero, by Nakayama. Multiplication by $c$ therefore maps $I/x B$ onto $I C/x C$. The length comparison gives
+$ d_C (I C)=v(det m_x)-"length"(I C/x C)
+ >=v(det m_x)-"length"(I/x B)=d_B (I). $
+
+== Scope of the argument
+This proves the condition for every full input test in the comparison theorem. In particular any proper overorder decreases the value strictly throughout the interior when $n<=3$. The proof used the dimension of the product modulo $t$. More generally the same quotient argument works over a local order if the product ideal is generated there by at most three elements, using the residue field of that order for the dimension count.
+
+The next page studies a rank-independent family. In that family the first failure can be seen on just two coordinate directions of a residue subspace.
+
+#pagebreak()
+#tag[ONE COLLISION   /   423]
+= Which modules work in every rank?
+Take $B=O bold(1)+t O^n$. A full fractional $B$-ideal may be scaled coordinatewise so that its projection to each coordinate is $O$. Such scaling does not change the comparison criterion, since both occurrences of the scaled ideal acquire the same determinant shift. Then the ideal lies between $t O^n$ and $O^n$. Its reduction is a subspace with full support and every such subspace occurs.
+
+Write $S$ for the reduction of the chosen module $C$. For the varying ideal $I$ write $U$ for its reduction. Their coordinatewise product span $S U$ is the reduction of the normalized product. Subtracting the colengths in $O^n$, the condition on page 416 becomes
+$ dim(S U)<=dim S+dim U-1 quad "for every full support" U. $
+
+#band[*Classification.* This holds exactly when $S$ has codimension at most one, or, after deleting the coordinates whose unit vectors belong to $S$, the remaining projection of $S$ has dimension at most one.]
+
+*Proof.* Codimension at most one suffices by counting dimensions for $dim U>=2$, and a full support line is invertible coordinatewise. Each deleted coordinate contributes at most one to the product dimension. The remaining line contributes at most $dim U$, proving the other sufficient condition.
+
+Conversely test $U="span"(bold(1),x)$. Multiplication by $x$ from $S$ to the quotient by $S$ must have rank at most one. As $x$ varies these maps are spanned by the tensors $bar(e)_i ⊗ "ev"_i$ where $bar(e)_i$ is the image of the $i$th coordinate vector in the quotient. If two nonzero tensors have independent factors on both sides, their sum has rank two. Thus all nonzero tensors share one factor line on one side. Indeed if two first factors are independent, their second factors are proportional and comparison with each further tensor forces that same second line. The first factors together span the quotient, and the surviving second factors span the dual of the remaining projection. This proves necessity. #h(1fr) □
+
+For an overorder given by constant residues on each block of a partition, the criterion is exactly that at most one block has size greater than one.
+
+#pagebreak()
+#tag[A SHARP REVERSAL   /   424]
+= Four sheets and one sign change
+Take $O=k[[t]]$ with $k$ of characteristic different from two. Use the four characters $1,x,y,x y$ on the four-element group $(ZZ/2)^2$. Their table is integral invertible. Products add character indices. In this basis specify lattices by their four exponents, in that order.
+#band[$ A=(0,1,2,2), quad B=(0,1,1,1), quad C=(0,1,0,1). $]
+They are orders with $A subset B subset C subset O^4$. Indeed the exponents are subadditive on the character group. The order $C$ keeps two blocks of size two. For $q=exp(-s/a)$ the exact values are
+$ Z_B (A)&=1+3^b (1+2q)^a, \
+ Z_C (A)&=2^b ((1+q)^a+(1+q^2)^a). $
+
+== Derivation from stable ideals
+Translations of the four sheets preserve all three lattices. The unique optimizing ideal is invariant, since a homothety of finite order has scalar order zero. Averaging with the characters shows it is diagonal in this basis. For the acting order $D=B$ or $C$ give the ideal exponents $D_j+u_j$ and take $u_0=0$. Stability is exactly
+$ u_(i+j)<=u_i+D_i+D_j-D_(i+j). $
+Put $X_j=exp(-s u_j/a)$ and $y_j=q^(A_j-D_j)$. The exponential objective is
+$ (sum_j y_j/X_j)^a (sum_j X_j^(a/b))^b. $
+
+For $B$, the constraints imply $X_j>=1$. Under these lower bounds alone the minimum has $X_x=(3/(1+2q))^b$, $X_y=X_(x y)=1$. Indeed the log objective is convex in the log variables. The derivative on $x$ vanishes and those on the two lower bounds are nonnegative since $q<=(1+2q)/3$. As $X_x<=1/q$ the omitted stability inequalities hold as well.
+
+For $C$, multiplication by $y$ is invertible, so $X_y=1$ and $X_x=X_(x y)$. Differentiation gives $X_x=((1+q)/(1+q^2))^b$. It lies in $[1,1/q]$, hence is feasible. Substitution gives the displays.
+
+#pagebreak()
+#tag[THE CROSSING   /   425]
+= A change of scale reverses the comparison
+Fix any $0<a<1$ in the example on page 424. For $0<=q<=1$ write $F=Z_B (A)-Z_C (A)$ as a function of the discount, and put
+$ w=(1+2q)/3, quad u=(1+q)/2, quad v=(1+q^2)/2. $
+Then
+$ F=1+3 w^a-2u^a-2v^a, quad
+ frac(F'(q),a w^(-b))=2-(w/u)^b-2q(w/v)^b. $
+The last expression decreases strictly. Indeed $w/u$ increases and
+$ q(w/v)^b=q^(1-b)(q w/v)^b $
+increases because the derivative of $(q+2q^2)/(1+q^2)$ has positive numerator $1+4q-q^2$. The derivative changes from positive to negative. Moreover $F(1)=0$ and $F(0)=1+3^b-2 dot 2^b<0$ by strict concavity of the power $b$.
+
+#band[*Sharp reversal.* In rank four a proper intermediate order can decrease the action value at small positive scale and increase it at large scale. In this example there is exactly one crossing at positive scale for every interior placement. Page 422 rules out any reversal in smaller rank.]
+
+At the midpoint the crossing discount is approximately $0.10945843$. It is the unique root in $(0,1)$ of
+$ q^7-15q^6+49q^5+29q^4+79q^3+47q^2+3q-1=0. $
+Twice squaring the equality in the midpoint formulas gives this factor times $q-1$. The polynomial is strictly increasing on the interval since $49q^5-15q^6$ is increasing there and all the other nonconstant terms increase. Thus no extraneous interior root was introduced.
+
+== What full normalization still guarantees
+The inclusion of modules alone cannot explain the comparison above. Both intermediate models are strictly above the full normalization at every interior placement. The signed determinant test concerns *all* fractional ideals of the smaller order. Its failure is possible even though $A,B,C$ have the same split generic algebra and the two experiments use exactly the same input functions.
+
+#pagebreak()
+#tag[THE NORMAL ACTION BEFORE SPLITTING   /   426]
+= The ideal constraint in branch coordinates <raw-branch>
+Return to a full lattice $A$ in a product of finite separable extensions of a complete discrete valuation field. Write the normalization as $N=limits(⊕)_g N_g$. On each branch let $u_g$ be a uniformizer, $e_g$ the ramification index and $f_g$ the residue degree. A basis of $N_g$ over $O$ consists of
+$ u_g^j theta_(g l), quad 0<=j<e_g, quad 1<=l<= f_g, $
+where the $theta$ lift a residue field basis. Indeed these elements give bases of the consecutive layers of $N_g/t N_g$, so the assertion follows by Nakayama and the rank formula.
+
+After extending coefficients as on page 376, shift all vectors of the same $(g,j)$ by a common order $w_(g j)$, calling the resulting lattice $J(w)$. Impose for each branch
+$ w_(g 0)>=w_(g 1)>=dots>=w_(g,e_g-1)>= w_(g 0)-1. $
+#band[*Branch formula.* For the multiplication tensor on the original normalization,
+$ P_N (A)=min_w ( L_a (A_R,J(w)) + b log sum_(g,j) f_g exp(-s w_(g j)/b) ). $]
+The first cost is ordinary Smith reduction of the matrix of $A$ in the branch basis with output coordinate orders shifted by $-w_(g j)$.
+
+*Proof.* The optimal ideal on page 406 can be written as a sum of shifted original vectors $z^(r_i) v_i R$. Since it is stable under $N_R$, it equals the sum of $z^(r_i) v_i N_R$. Before extension each $v_i N$ is a product of powers of branch ideals, allowing zero components. On a branch the ideal $u^(e m+h)N_g$, $0<=h<e$, has orders $m+1$ for $j<h$ and $m$ otherwise. This follows from the basis and $u^e N_g=t N_g$. Taking coordinatewise minima after shifts preserves the displayed inequalities.
+
+Conversely those inequalities imply stability. An integral branch multiplier sends the $j$th layer into layers of index at least $j$ modulo $t$, and all lower coefficients are divisible by $t$. This proves feasibility and the formula. #h(1fr) □
+
+#pagebreak()
+#tag[HILBERT DATA   /   427]
+= One function controls both normalizations
+Assume $A subset.eq N$ and set
+$ H(ell)="length"_O(A/(A ∩ limits(⊕)_g u_g^(ell_g) N_g)), $
+allowing arbitrary integer vectors $ell$. Negative entries impose no condition on $A$. For a real threshold $x$ and the prices of page 426 set
+$ ell_g (x)=max_(0<=j<e_g) (j+1+e_g (ceil(x+w_(g j))-1)). $
+Let $alpha$ be the relative orders in the first cost of the branch formula. Write $e=(e_g)_g$.
+
+#band[*Counting formula.*
+$ abs({i: alpha_i>=x})=n-H(ell(x))+H(ell(x)-e). $]
+Thus the entire original action value is a function of $H$ and the branch degrees. In the complex case the split action with common branch observations also factors through $H$, as on pages 190–191.
+
+*Proof.* The input vectors of order at least $x$ in $J(w)$ must have their $(g,j)$ coefficients divisible by $t^(ceil(x+w_(g j)))$. For each branch the required exponents are nonincreasing and differ by at most one. Such a pattern is exactly the condition of belonging to $u_g^(ell_g (x)) N_g$, since the last forbidden degree in class $j$ is $j+e_g (ceil(x+w_(g j))-1)$. Denote the resulting submodule of $A$ by $A_x$.
+
+The dimension of its image in $A/t A$ is the count in the display. Indeed choose a basis of $A$ by pivoting at a least adjusted entry and clearing the other input columns in its output row. These operations are integral over $O$ since the row shift cancels. The pivot orders are the relative Smith orders. In a linear combination the order is the minimum of the individual adjusted column orders plus the coefficient valuations. The earliest column attaining the minimum has a pivot row on which all later columns vanish and all earlier terms have strictly larger adjusted order. Reduction modulo $t A$ now gives the claimed count.
+
+Finally $A/(A_x+t A)$ has length $H(ell(x))-H(ell(x)-e)$, since multiplication by $t$ identifies the contribution of $t A$ in the quotient by $A_x$ with the image at the shifted threshold. Subtract from $n$. #h(1fr) □
+
+#pagebreak()
+#tag[WHICH SHIFTS SURVIVE SPLITTING?   /   428]
+= The centered point of each price region
+For a complex curve $N_g=CC[[u_g]]$ with $t=u_g^(e_g)$ compare page 426 to the fully split calculation. The latter has one price $y_g$ per branch by the symmetry of the geometric sheets. The Fourier change in each branch on page 190 is integral invertible. Consequently the two formulas use the same first cost if we take
+$ w_(g j)=y_g-j/e_g . $
+These are the prices where the $e_g$ successive differences, including the last difference to $w_(g 0)-1$, are all $1/e_g$. The second costs are different. In the split formula that cost is
+$ b log sum_g e_g exp(-s y_g/b). $
+This identifies explicitly where normalization changes the arithmetic optimization.
+
+== A sharp check with one smooth branch
+For $A=N=CC[[u]]$ with $t=u^e$ the original value is $log e$ by the unit. After splitting, in units of the original valuation, the exponential value becomes
+#band[$ Z_"split"=e^b (sum_(j=0)^(e-1) exp(-s j/(e a)))^a . $]
+Here $e$ denotes the branch degree. This follows by the symmetric formula on page 4 or the single price above. For $e>1$ the loss is strictly positive at every scale and has linear coefficient $(e-1)/2$ in the exponential reading. The generic algebra and the chosen functions have only undergone scalar extension. The changed lattice is on the other two legs.
+
+== A consequence for the source of the invariant
+In the real or complex split setting, the original column prices arise from the idempotents. In the unsplit normalization the allowed shifts instead form the ordered region of page 426. The same multibranch filtration supplies the Smith orders by page 427. Thus splitting is a geometric choice of integral model with a measurable effect. The loss at an arbitrary finite extension is governed to first order by the normalization index on page 421, even in residue characteristics where the Fourier calculation is unavailable.
+
+#pagebreak()
+#tag[THE CONVERSE FOR BRANCH SHIFTS   /   429]
+= Recovering the Hilbert function before splitting
+Suppose $t^D N subset.eq A subset.eq N$ with $D>=0$ known. Permit the input to be multiplied separately on each branch by a power of its uniformizer. This comparison requires no individual geometric sheet. In particular it applies in the setting of page 426.
+
+#band[*Equivalence.* All original action values with these input shifts are determined by $H$. Conversely one fixed scale and one fixed interior placement, depending only on $n,D$, suffice to recover $H$ from finitely many such shifts.]
+
+*Proof.* For the shift by $u_g^(-ell_g)$ on branch $g$, use page 427 with the filtration of the original input evaluated at the indicated thresholds plus $ell$. The counting proof also applies to fractional inputs, since it uses the quotient by $t$ of that input itself. This proves the forward direction.
+
+It suffices to recover $H(ell)$ in the box $0<=ell_g<=D e_g$. Negative thresholds can be replaced by zero. Beyond the box add $f_g$ per extra degree on branch $g$ by the inclusion of $t^D N$. Take $m=n+1$, $s=log m$ and $b=1-a>0$ sufficiently small that
+$ (n^b -1)n m^D < 1/(3m). $
+Let $beta_i$ be the ordinary integral Smith orders of the shifted input in $N$. Put $M=sum_i m^(-beta_i)$ and let $Z$ be the exponential action answer. Unit contraction, the trial $J=N$ and the inequality of sequence norms give
+$ M<=Z<=n^b (sum_i m^(-beta_i/a))^a<=n^b M. $
+As all orders are at least $-D$, the total excess is less than $1/(3m)$.
+
+The integer part of $M$ has base $m$ digits giving the multiplicities of $beta_i<=0$, since each multiplicity is at most $n$. Its fractional part is at most $n/m$. Thus $floor(Z)=floor(M)$. Even with absolute error below $1/(6m)$, adding $1/(6m)$ to the approximate answer before taking the floor gives that same integer. Finally $H(ell)=sum_i max(0,-beta_i)$ by the image length of the shifted input modulo $N$. This proves recovery. #h(1fr) □
+
+This uses branch shifts of the input. The smaller query counts for the complex split model on page 189 concern a different operation, repetition of all the sheets of a branch.
+
+#pagebreak()
+#tag[EXACT OPTIMIZATION   /   430]
+= Computing both values at the midpoint
+Here is a finite way to find the canonical prices in the complex setting of page 426. Use $l="lcm"_g e_g$, take $q=exp(-2s/l)$ rational, and write $delta(S)$ for the least order in base units of a minor of the power matrix on precisely the columns in $S$, before the Fourier shifts. Use a full input lattice and index the powers $j$ from zero within each branch.
+
++ Before splitting put $y_(g j)=exp(2s w_(g j))$. Require these variables to decrease weakly along the branch, with the last at least $q^l$ times the first.
++ After splitting add $l j/e_g$ in splitting units to the order of column $(g,j)$. Use equal $y$ within each branch, given by the common sheet price.
+
+In either case let $M(y)$ be the sum of the discounted Smith terms after pricing these columns. Homogeneity frees the common scale as on page 191, giving the value
+$ Z=1/2 min_y ( M(y)+sum_i 1/y_i ). $
+Here $i$ ranges over the power coordinates. The minimum is attained with the two terms equal.
+
+== Finite algorithm
+For each pivot order impose the inequalities saying that the next pivot has greatest adjusted discounted term among the remaining columns. For a prefix $S$ this compares $q^(h_j) y_j$ with $h_j=l(delta(S union {j})-delta(S))$ plus any splitting shift. The calculation on page 192 proves these inequalities suffice. On this closed region $M(y)$ is linear, using the actual increments in the chosen order. All bounds have form $y_i>=q^d y_j$.
+
+On the affine span of any face, equalities group variables in fixed ratios $y_i=q^(k_i) x$ with integer offsets. Each component contributes $(A x+B/x)/2$ with positive rational $A,B$, so its optimum has $x^2=B/A$. The relative interior of the minimizing face must be stationary along it. It suffices to visit feasible candidates of this form.
+
+#band[The solver #raw("branch_lattice.py") starts with no equalities. If the stationary point violates bounds, at least one violated bound is tight at the constrained optimum. Otherwise a short move towards the stationary point improves it. Branch on those equalities, discarding inconsistent ratios. All feasibility tests use squares and values are compared as sums of square roots.]
+
+#pagebreak()
+#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   431]
+= Topics and dependencies <routes>
+For the central theory read the last eleven entries. The first column links to each topic.
+
+#set text(size:10.7pt)
+#table(columns: (13%, 29%, 58%), stroke: none, inset: 1.08pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2–9]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
  [#link(<scale>)[10–17]], [Scale variation], [Second variation and statistical examples.],
@@ -7679,6 +7962,9 @@ For the central theory read the last eight entries. The first column links to ea
  [#link(<line-support>)[391–395]], [Rigidity], [Entropy, the cut bound and the upper quantum functional.],
  [#link(<canonical>)[396–405]], [Canonical lattices], [Uniqueness, entropy derivatives and the cut equality test.],
  [#link(<ideal-theorem>)[406–409]], [Stable lattices], [Fractional ideals and action through several orders.],
- [#link(<order-distance>)[410–415]], [Metric projection], [Two limits and the distance to the stable locus.])
+ [#link(<order-distance>)[410–415]], [Metric projection], [Two limits and the distance to the stable locus.],
+ [#link(<norm-criterion>)[416–421]], [Ideal norms], [Module comparison and strict loss under normalization.],
+ [#link(<norm-rank>)[422–425]], [Partial normalization], [A sharp reversal in rank four and its exact crossing.],
+ [#link(<raw-branch>)[426–430]], [Branch ideals], [Ordered prices, Hilbert recovery and exact optimization.])
 
 #band[*Core.* Begin with pages 372–375, 396–399 and 406–412. For evaluation read pages 2–10. For real likelihoods see the companion *Critical points of linear covariance models*.]
