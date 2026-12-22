@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry on trees
 
-[**Paper** · 27 pages](paper.pdf)  ·  [**Application notes** · 21 pages](notes.pdf)
+[**Paper** · 26 pages](paper.pdf)  ·  [**Application notes** · 21 pages](notes.pdf)
 
 What does the position of a tensor index tell us about a finite algebra? Start with the multiplication tensor of an order $B$ of rank $n$ with étale generic fiber. On a line with one input between the other two sites, the log value is the span times $\log n$. Move that input out along a third arm. For fixed positive arm lengths of total length $W$, every functional satisfying the local rules on the tree obeys
 
@@ -15,12 +15,12 @@ If the new arm shrinks proportionally to $s$, a different limit gives the evalua
 
 | Question | Main result |
 | --- | --- |
-| Which value do the local rules determine? | [Theorem A](paper.pdf#page=4) gives a largest functional on a metric tree and uniqueness on a line. Its matrix factorization selects canonical lattices. |
-| Can a change of position be reversed? | [Theorem B](paper.pdf#page=18) recovers the original function of an input lattice from the new one at a single positive edge length. |
-| Which classical invariant does the derivative recover? | [Theorem C](paper.pdf#page=20) gives the coefficient valuation of a determinant with matrix variables. For representations of a fixed algebra, varying the parameter lattice determines exactly the semisimplification. |
-| How does this apply to a finite scheme? | [Theorem D](paper.pdf#page=24) gives the discriminant formula. [Theorem E](paper.pdf#page=25) identifies the derivatives on labelled subsets with the projected colengths of the order. |
+| Which value do the local rules determine? | [Theorem A](paper.pdf#page=4) gives a largest functional on a metric tree and uniqueness on a line. Its matrix factorization selects canonical lattices. [Koszul flattenings](paper.pdf#page=15) recover three-site line values from explicit matrices. |
+| Can a change of position be reversed? | [Theorem B](paper.pdf#page=17) recovers the original function of an input lattice from the new one at a single positive edge length. |
+| Which classical invariant does the derivative recover? | [Theorem C](paper.pdf#page=19) gives the coefficient valuation of a determinant with matrix variables. For representations of a fixed algebra, varying the parameter lattice determines exactly the semisimplification. |
+| How does this apply to a finite scheme? | [Theorem D](paper.pdf#page=23) gives the discriminant formula. [Theorem E](paper.pdf#page=24) identifies the derivatives on labelled subsets with the projected colengths of the order. |
 
-The inverse over all lattices uses an algebraically closed extension with real value group. The labelled inverse requires separate observations on the chosen subsets. The paper leaves uniqueness on branching trees and simultaneous extension to the Euclidean plane open.
+The inverse over all lattices uses an algebraically closed extension with real value group. The labelled inverse requires separate observations on the chosen subsets. Uniqueness on a branching tree is open here. Although a tripod and a planar triangle have the same subset widths, [explicit exterior tensors](paper.pdf#page=16) rule out extending all tripod values to one simultaneous plane functional.
 
 ## Applications
 

@@ -34,17 +34,18 @@
   labeltext[#number #h(6pt) / #h(6pt) #area]
 }
 #let targets = (
-  "Theorem B": 18,
-  "Theorem E": 25,
+  "Theorem B": 17,
+  "Theorem E": 24,
   "Lemma 2.2": 4,
   "Lemma 2.3": 4,
   "Proposition 3.3": 7,
   "Proposition 4.3": 9,
-  "Proposition 8.3": 22,
-  "Proposition 9.1": 23,
-  "Proposition 9.3": 24,
+  "Corollary 6.3": 16,
+  "Proposition 8.3": 21,
+  "Proposition 9.1": 22,
+  "Proposition 9.3": 23,
 )
-#show regex("(Theorem [A-E]|(Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
+#show regex("(Theorem [A-E]|(Corollary|Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
   link(paper + "#page=" + str(targets.at(it.text)), it)
 }
 #let nav(dest) = context {
@@ -621,4 +622,4 @@ For example, with separated equations $G_i (x_i)=product_j (x_i-r_(i j))$ having
 For actions of one given algebra the mixed derivative on all parameter lattices recovers the semisimplification. For a general matrix family it measures the normalized determinant valuation. The transpose example of Proposition 8.3 explains why arbitrary changes after adjoining a matrix space supply stronger data. The three questions of changing a basis, varying an integral lattice and enlarging the parameter space are distinct.
 
 == Questions left open
-Does every local functional on a branched tree coincide with the largest one? Which finite collections of lattice tests separate prescribed classes of orders? Can one give effective small degree bounds for the uniform polynomial list in Proposition 3.3? The comparison on a fixed tripod also leaves open the compatibility of such prescriptions across configurations with crossing cuts.
+Does every local functional on a branched tree coincide with the largest one? Which finite collections of lattice tests separate prescribed classes of orders? Can one give effective small degree bounds for the uniform polynomial list in Proposition 3.3? For a single triangle the tripod realizes all subset widths. Corollary 6.3 gives explicit exterior tensors separating it from any simultaneous plane functional.

@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For representations of a fixed algebra the resulting measurements determine exactly the semisimplification. For a commutative order acting on itself, three positive arms detect the discriminant even though the line value is constant in the valuation scale. On labelled generic points the derivatives are equivalent to the colengths of projected orders.
+  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For representations of a fixed algebra the resulting measurements determine exactly the semisimplification. For a commutative order acting on itself, three positive arms detect the discriminant even though the line value is constant in the valuation scale. On labelled generic points the derivatives are equivalent to the colengths of projected orders.
 ]
 
 = Introduction <intro>
@@ -110,15 +110,15 @@ Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders
 For a general square linear family a determinant with matrix variables takes the place of the characters. The inverse in #result("B") shows that all measurements at *one* ratio $t$, with the input lattice allowed to vary, are equivalent to the normalized valuation of that determinant on lattices. For representations of a fixed associative algebra this identifies the semisimplification (#result("8.2")). For arbitrary linear families an enlargement of the parameter space gives a criterion for left-right orbit closure intersection up to a unit scalar (#result("8.3")).
 
 == Relation to previous work
-We use the local rules in #citekey("ATG"). Our width agrees with those rules on a line and on each fixed planar triple. A general metric tree is a separate geometry. We do not deduce a simultaneous extension to the Euclidean plane or a comparison across places of a number field.
+We use the local rules in #citekey("ATG"). Our width agrees with those rules on a line and on each fixed planar triple. A general metric tree is a separate geometry. The exterior tensors in #result("6.3") rule out a simultaneous plane extension of the tripod values. No comparison across places of a number field is asserted.
 
-For three collinear sites with trivial valuation the normalized exponential of the value is an edge case of Strassen's upper support functional. Alman, Li and Pratt prove the corresponding extraction and rigidity results #citekey("ALP"). For complex tensors the quantum functionals of #citekey("CVZ") agree with the support functionals for singleton weights #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for non-crossing cuts with the upper quantum functional #citekey("VZ"). The tree formula specializes to their characterization. Our arguments include valuation costs, allow arbitrary characteristic, and establish uniqueness on the whole line. The proof of the product rule extends a determinant and permutation argument of Barez #citekey("Ba") to prescribed flags. We give a proof of the coefficient step in positive characteristic.
+For three collinear sites with trivial valuation the normalized exponential of the value is an edge case of Strassen's upper support functional. Alman, Li and Pratt prove the corresponding extraction and rigidity results #citekey("ALP"). For complex tensors the quantum functionals of #citekey("CVZ") agree with the support functionals for singleton weights #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for non-crossing cuts with the upper quantum functional #citekey("VZ"). The tree formula specializes to their characterization. Using exterior interpolation #citekey("EG"), #result("6.2") gives a quantitative reconstruction from Koszul flattenings. The proof of the product rule extends a determinant and permutation argument of Barez #citekey("Ba") to prescribed flags. We give a proof of the coefficient step in positive characteristic.
 
 The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey("DM2") and are related to lattice optimization for the Dieudonné determinant #citekey("HI"). The trace discriminant and semisimplification are classical. Our comparison identifies the position and scale experiments that recover them, including the hypotheses on the lattices that may be varied.
 
 
 == Organization
-The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 identify the minimizers and prove their compatibility with direct sums and tensor products. Section 6 works over the original field to prove maximality and the stronger conclusion for paths. The remaining sections apply this result to a variable input lattice, then to a family of matrices and finally to orders in finite algebras.
+The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 prove the sum and product rules. Section 6 proves maximality over the original field and reconstructs values along a segment from its endpoints. The remaining sections apply this result to a variable input lattice, then to a family of matrices and finally to orders in finite algebras.
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -454,99 +454,75 @@ Let $N$ tend to infinity and then $epsilon$ to zero.
 
 In particular over $CC$ at trivial valuation $exp(F\/W)$ is the upper quantum functional of the weighted tree cuts by #citekey("VZ"), Theorem 1.9. Any pairwise non-crossing family of cuts can be used. Orient the far sides away from one fixed party. They are nested or disjoint. Adjoin the full set as root, attach each far side to its smallest strict superset and place each party at the smallest set containing it. Parties never separated may be grouped. The decomposition bound above uses only ordinary sums and therefore applies also to separate-party spectral points under the rank bound.
 
-== Extraction at the ends of a path
+== Reconstruction along a segment
 
-For a path with $r>=2$ edges of lengths $w_i$ and $W=sum_i w_i$, remove redundant endpoint dimensions by integral equivalences using Smith reduction. Over an optimizing extension the slices of a nonzero tensor can be written
-$ T_(j_1 dots j_(r-1))=D_r M_(r-1)(j_(r-1)) D_(r-1) dots M_1 (j_1) D_1 $
-up to integral invertible endpoint changes. This follows from #result("4.1") at the leaves. The $D_i$ are diagonal of size $n_i$, and the $M_i (j)$ are integral matrices from size $n_i$ to $n_(i+1)$. Use the original endpoint coordinates in the following definition over $K$.
-$ cal(D)(T)=sup_(u,X) ( L_W (Y)-sum_i w_i log u_i ), $
-$ Y=sum_(j_1,dots,j_(r-1)) T_(j_1 dots j_(r-1)) ⊗
- X_(r-1)(j_(r-1)) dots X_1 (j_1). $
-Here $u_i$ are positive integers and $X_i (j)$ are integral $u_(i+1) times u_i$ matrices. This is the contraction obtained by supplying wires of sizes $u_i$ along the path. Hence every local functional is at least $cal(D)(T)$.
+We use the exterior algebra interpolation of #citekey("EG"), Section 3.2, and its integral version in #citekey("ATG"). We retain the individual exterior contractions as measurements. This gives a quantitative reconstruction using only tensors at the original sites. Compare the geodesic determination statement for ordinary prices in #citekey("MM"), Lemma 5.2.
 
-Write $C_i$ for the set of distinct orders of $D_i$, and $p_i (c)$ for the individual probability at order $c$. On the residue space let $E_(i c)$ be the span of coordinates of orders at most $c$. For a subspace $S$ let
-$ p_i^+ (S)=sum_c Delta p_i (c) dim "pr"_(E_(i c)) S, quad
- p_i^- (S)=sum_c Delta p_i (c) dim(S ∩ E_(i c)), $
-with gaps to the next probability, ending at zero. If $R$ is the span of the images of $S$ under all $bar(M)_i (j)$, then
-$ p_i^- (S)<=p_(i+1)^+ (R). $ <path-hall>
-Indeed test #result("4.3") at this vertex with weight one on the annihilator of $S$ in the incoming dual and on $R$ in the outgoing space, zero on complements. The support minimum is at least one, and the incoming contribution is $1-p_i^- (S)$ by the rank of restriction of the prefix to the annihilator.
+Let $A,C$ be the ends of a segment of length $D>0$, parametrized by distance $x$ from $A$. Fix all but one leg of a nonzero tensor. Let the remaining leg of dimension $q>=2$ move on this segment and denote the resulting array by $T_x$. Set $h(x)=f(T_x)$ for any local functional. Let $W$ be the width of the fixed sites together with $A,C$. The proof uses only the rules on this configuration and the segment, with width unchanged on inserting points of the segment. It applies also to a plane functional with half-perimeter width.
 
-We prove $cal(D)(T)>=F(T)-W log product_i abs(C_i)$. The proof uses two estimates. The first converts a lattice problem into a matrix minor. The second controls all choices of diagonal orders simultaneously.
+Fix $m>=1$, set $N=q^m$, $d_k=binom(N,k)$, and write $T^(⊠ m)=sum_(i=1)^N T_i ⊗ e_i$ with the moving leg last. On the exterior algebra of $K^N$ write $L_j$ for multiplication on the left by $e_j$ and $D_i$ for contraction by $e_i^*$. The subscript distinguishes this operator from the length $D$. Define
+$ cal(K)_(m,k)(T)=sum_i T_i ⊗ (D_i\: Λ^(k+1) K^N arrow.r Λ^k K^N), quad 0<=k<N, $
+putting the input index at $A$ and the output index at $C$. For a three-site tensor with the other sites $A,C$ these are ordinary Koszul flattenings of powers, up to exterior duality #citekey("LM").
 
-== A determinant estimate
-
-Make two nodes $L_i,R_i$ of size $n_i$ per edge. Give them weights $u_i>0$, initially real. Use arrows $D_i:L_i arrow.r R_i$, every $M_i (j):R_i arrow.r L_(i+1)$, a loop equal to the identity at each node, and all matrix units times $z^(-lambda)$ from $R_r$ to $L_1$. Work over the optimizing extension with all real values and algebraically closed residue field. At node $v$ take lattices $H_v^+ subset.eq H_v^-$, subject to $A H_v^+ subset.eq H_w^-$ for each arrow $A:v arrow.r w$. Put
-$ delta(u,lambda)=inf_H sum_v u_(i(v)) ell(H_v^- \/ H_v^+), quad
- ell(B\/A)=d(A)-d(B) quad (A subset.eq B). $
-This is finite, nonnegative, homogeneous and increasing in the weights in the weak sense.
-
-#lemma("6.2", [Extraction estimate])[
-When $delta=delta(u,lambda)>0$,
-$ cal(D)(T)>=W(1+log(s delta\/W))-s lambda-sum_i w_i log u_i. $
+#theorem("6.2", [Endpoint reconstruction])[
+Set $Q=log q$ and
+$ H_m (x)=max_(0<=k<N) frac(f(cal(K)_(m,k)(T))-x log d_(k+1)-(D-x)log d_k,m). $
+Then $H_m$ is a uniform lower approximation with
+$ 0<=h(x)-H_m (x)<=(16 D^2 Q^2 W log(2)\/m)^(1\/3). $
 ]
 #proof[
-First take integer $u_i$. For each arrow $A:v arrow.r w$ put $A ⊗ Z_A$ in its block of a square matrix $P_d$, summing parallel arrows. The independent matrix variables have dimensions $d u_(i(w)) times d u_(i(v))$. We claim $nu(det P_d)=-d delta$ for some positive integer $d$. Normalizing the arrows by a feasible pair of bases at every node makes them integral and changes determinant order by $d$ times the objective. This proves one bound.
+Supplying wires of dimensions $d_(k+1),d_k$ from the endpoints to the moving site realizes each contraction by an integral map. Hence $H_m<=h$. At $x=0,D$ equality holds from $k=0,N-1$ respectively, since these maps merely relocate the marked index up to signed permutation. Both functions are $Q$-Lipschitz. For $h$ move the leg by a wire of size $q$. For $H_m$ the slopes are $-r_k$ where
+$ r_k=frac(1,m)log frac(d_(k+1),d_k)=frac(1,m)log frac(N-k,k+1), $
+decreasing from $Q$ to $-Q$.
 
-Take a minimizing sequence and pass to residues of the normalized arrows in the sequence field of #result("3.1"). At $d=1$ the resulting matrix space has no shrunk subspace, meaning no subspace whose total image span has smaller dimension. Otherwise at each input node take $S_v$ spanned by the components along all auxiliary coordinates of such a subspace. Replacing it by the direct sum of the $S_v ⊗ k^(u_(i(v)))$ leaves the image span unchanged by the independent matrix units. This image is the direct sum of $Y_w ⊗ k^(u_(i(w)))$, with $Y_w=sum_(A:v arrow.r w) bar(A) S_v$, where $k$ denotes the new residue field. Thus $sum_v u_(i(v))(dim S_v-dim Y_v)>0$.
+For $1<=k<N$ introduce two tensors $Y_+ (x),Y_- (x)$ with coefficients on the new index $j$ at $x$ given by
+$ sum_i T_i ⊗ D_i L_j, quad sum_i T_i ⊗ L_j D_i, $
+acting on degree $k$ from $A$ to $C$. Write $U_±(x)=(f(Y_±(x))-D log d_k)\/m$ and $epsilon=W log(2)\/m$. In the ordered subset basis
+$ D_i L_j+L_j D_i=delta_(i j) I $
+over the integers. The sum of the two tensors is therefore $T_x^(⊠ m)$ times a wire. By subadditivity,
+$ h(x)<=max(U_+ (x),U_- (x))+epsilon. $ <two-terms>
+The two arrays are nonzero, as one sees on diagonal entries indexed by a subset containing or omitting an index with $T_i!=0$. Both $U_±(x)<=h(x)$ since the two operators may be applied together at $x$, with degree-$k$ wires from both ends. More generally for $y>=x$ and $z<=x$,
+$ U_+ (x)&<=h(y)+(y-x) r_k, \
+ U_- (x)&<=h(z)-(x-z) r_(k-1). $ <move-bounds>
+Indeed place the old input $i$ at $y$ and apply $L_j$ at $x$, $D_i$ at $y$. The edge from $x$ to $y$ uses degree $k+1$ instead of $k$. In the second case apply $D_i$ at $z$ first and use degree $k-1$ from $z$ to $x$.
 
-Lift adapted bases. All blocks taking $S_v$ to the complement of $Y_w$ have strictly positive limiting order. Enlarge the source lattices along $S_v$ and target lattices along $Y_v$ by the same sufficiently small fixed positive order. The inclusions still hold on a set in the ultrafilter. The strict dimension inequality decreases the objective by a fixed amount, a contradiction.
+This proves convexity of $h$. Choose $k$ so that $r_k<=(h(0)-h(D))\/D<=r_(k-1)$. Taking $y=D,z=0$ bounds $h(x)$ by its chord plus $epsilon$. Let $m$ tend to infinity and repeat on every subsegment. Since the proof applies to every moving leg, the functions $U_±$ at any fixed $m,k$ are themselves convex.
 
-By the noncommutative rank criterion #citekey("IQS"), Section 1, a tensor blow-up of this square space contains a nonsingular matrix. Thus for some $d$ a normalized determinant coefficient has limiting order zero. Undoing the changes proves the claim.
+Put $e=h-H_m$. For $0<l<=min(x,D-x)$ let $s_-$ and $s_+$ be the slopes of $h$ on $[x-l,x]$ and $[x,x+l]$. Grouping the new index at $A$ in the first order of operators and at $C$ in the second gives
+$ U_+ (0)<=H_m (x)+x r_k, quad
+ U_- (D)<=H_m (x)-(D-x) r_(k-1). $
+These follow directly by composing $cal(K)_(m,k)$ or $cal(K)_(m,k-1)$ with exterior multiplication at the grouped endpoint. Interpolate $U_+$ on $[0,x+l]$ and $U_-$ on $[x-l,D]$, using $U_±<=h$ at the other ends. The resulting bounds are
+$ h(x)-U_+ (x)&>=frac(l,x+l)(e(x)-x(r_k+s_+)), \
+ h(x)-U_- (x)&>=frac(l,D-x+l)(e(x)+(D-x)(r_(k-1)+s_-)). $
+Choose $k$ with $r_k<=-(x s_+ +(D-x)s_-)\/D<=r_(k-1)$. At least one left side is at most $epsilon$. Thus
+$ e(x)<=frac(D epsilon,l)+frac(x(D-x),D)(s_+-s_-). $ <slope-error>
 
-Use the coefficient valuation on the rational function field of the variables. Divide each block row by its loop, a matrix integral invertible for this valuation. This replaces the incoming auxiliary matrices by integral ones. Eliminating successive identity blocks gives the determinant of $I plus.minus z^(-lambda) C Y'$, with $C$ integral and $Y'$ the product of the forward blocks. Each auxiliary matrix on a diagonal arrow commutes past its diagonal and may be absorbed into a neighboring auxiliary matrix. Thus $Y'$ is obtained by integral endpoint changes or restrictions from an actual contraction $Y$ with auxiliary sizes $d u_i$ over this field.
-
-By expansion of the last determinant and Cauchy–Binet, for some $h>=1$ an $h$-minor of $Y$ has order at most $h lambda-d delta$. Therefore the corresponding minor polynomial of the contraction in the original coordinates with independent auxiliary variables has a coefficient of at most that valuation, since integral specialization cannot decrease the least coefficient order.
-
-If the residue field of $K$ is infinite, attain that minimum by integral specialization over $K$. Otherwise choose a nonvanishing specialization of the normalized reduction over a finite residue extension of degree $l$. Lift the defining monic irreducible polynomial to $O$ and work in the resulting finite free algebra. Replace the auxiliary entries there by their $l times l$ multiplication matrices. This gives a contraction over $K$ with sizes $l d u_i$. The expanded minor of size $l h$ has determinant order $l$ times the former minimum. Indeed after removing a scalar of that minimum from the determinant, multiplication by its normalized unit has unit determinant. The determinant of the expanded block matrix is the determinant of multiplication by the original determinant, by triangularizing the commuting multiplication matrices over an algebraic closure. Take $l=1$ in the infinite case.
-
-It follows for the resulting contraction that
-$ sum_j (lambda-alpha_j (Y))_+ >= l d delta. $
-Apply $exp(-s x\/W)>=exp(1-s lambda\/W)(s\/W)(lambda-x)_+$ and subtract the wire costs. This gives the estimate for integers. Rounding the weights $N u_i$ upwards and using monotonicity and homogeneity proves it for real weights.
-]
-
-== A simultaneous bound for the order choices
-
-#lemma("6.3", [Path estimate])[
-For $b>0$ and $gamma=(c_1,dots,c_r) in product_i C_i$ put $u_i (gamma)=p_i (c_i)$ and $lambda(gamma)=b+sum_i c_i$. Then
-$ sum_gamma delta(u(gamma),lambda(gamma))>=b. $
-]
-#proof[
-For a lattice $P$ in a coordinate space write $P[x]="red"(z^(-x) P ∩ O^n)$. Smith reduction gives
-$ ell(B\/A)=integral_RR (dim B[x]-dim A[x]) dif x quad (A subset.eq B). $
-For two lattices the sum of their determinant orders equals that of their intersection and sum, by simultaneous diagonalization. Consequently the length of a sum of inclusions, or their intersection, is at most the sum of the individual lengths.
-
-For the diagonal $D_i$ and $E=E_(i c)$ one has
-$ dim "pr"_E P[x]<=dim ((z^(-c)D_i P)[x] ∩ E). $ <diagonal-projection>
-Choose lifts with independent projected residues at level $x$. If the right space had smaller dimension, select that many coordinates detecting it injectively. Set these coordinates to zero as exact linear equations on a combination of the lifts. A nontrivial solution can be scaled to integral coefficients with a unit among them. It has a coordinate of order $x$ in $E$. After applying $z^(-c) D_i$ its least order is at most $x$, while all entries outside $E$ have order strictly above $x$. Multiply by an integral scalar to bring the minimum to $x$. The resulting nonzero residue contradicts detection.
-
-Choose an arbitrary feasible system of lattices for each $gamma$. Within one system let $m$ be the least coordinate order in $H_(R_r)^+$. The return arrows give $H_(L_1)^- supset.eq z^(m-lambda) O^(n_1)$. Scale both lattices at $L_i$ by order $lambda-m-sum_(j<i)c_j$, and those at $R_i$ by this order minus $c_i$. Denoting the results by $H_(gamma,v)^±$, we have
-$ H_(gamma,L_1)^- &supset.eq O^(n_1), quad H_(gamma,R_r)^+ subset.eq z^b O^(n_r), \
- z^(-c_i) D_i H_(gamma,L_i)^+ &subset.eq H_(gamma,R_i)^-, quad
- M_i (j) H_(gamma,R_i)^+ subset.eq H_(gamma,L_(i+1))^-. $
-All the lengths at the individual nodes are unchanged.
-
-At step $i$ write $gamma=(sigma,c,tau)$ for past choices, the current order and future choices. Put $P_(v,c,tau)^±=sum_sigma H_((sigma,c,tau),v)^±$ for $v=L_i,R_i$. Start with $A_1=O^(n_1)$. Maintain $A_i subset.eq P_(L_i,c,tau)^-$ for every continuation. Define
-$ B_(i c)&=A_i ∩ (⋂_tau P_(L_i,c,tau)^+), quad U_(i c)=z^(-c)D_i B_(i c), \
- V_(i c)&=U_(i c) ∩ (⋂_tau P_(R_i,c,tau)^+), quad Y_i=sum_c V_(i c). $
-For $i<r$ take $A_(i+1)=sum_j M_i (j)Y_i$, a full lattice by minimality. The diagonal inclusions give $U_(i c) subset.eq P_(R_i,c,tau)^-$ for every $tau$. The next arrows and the sum over $c$ prove the maintained inclusion at the next step. At the last step $Y_r subset.eq z^b O^(n_r)$. By the length inequalities above,
-$ e_(i c)&:=ell(A_i\/B_(i c))+ell(U_(i c)\/V_(i c)) \
- &<=sum_(gamma:c_i=c) sum_(v in {L_i,R_i}) ell(H_(gamma,v)^- \/ H_(gamma,v)^+). $
-In fact for each suffix we first take a sum of inclusions, restrict it to a lattice inside the larger member, then intersect these conditions over the suffixes.
-
-At level $x$ let $g_(i c)(x)$ be the sum of the corresponding dimension losses for $B_(i c) subset.eq A_i$ and $V_(i c) subset.eq U_(i c)$. Its integral is $e_(i c)$. The diagonal projection estimate gives
-$ dim(Y_i [x] ∩ E_(i c))>=dim "pr"_(E_(i c)) A_i [x]-g_(i c)(x). $
-Indeed projection loses at most the first dimension difference and intersection at most the second. Multiply by $Delta p_i (c)$ and sum, using $Delta p_i (c)<=p_i (c)$. This yields
-$ p_i^- (Y_i [x]) >= p_i^+ (A_i [x])-sum_c p_i (c)g_(i c)(x). $
-The weighted inequality from Section 6.2 gives $p_(i+1)^+ (A_(i+1)[x])>=p_i^- (Y_i [x])$ by the integral arrows. For $0<=x<b$ the initial space is full and the last is zero. Summing along the path, integrating, and using nonnegativity outside this range gives $b<=sum_(i,c) p_i (c)e_(i c)$. Apply the length estimate and take the separate infima over the finitely many systems.
+If $e$ vanishes identically we are done. Otherwise let $E=max e$. Since $e$ vanishes at both ends and is $2Q$-Lipschitz, $E<=D Q$. On the interval of radius $rho=E\/(4 Q)$ centered at a maximizer, $e>=E\/2$ and each endpoint of the segment is at least $rho$ away. For $l<=rho$ the integral of $s_+-s_-$ over this interval is at most $2 Q l$. Indeed $s_+-s_-$ is the average for $0<=u<=l$ of $h'(x+u)-h'(x-u)$, whose integral is bounded by $4 Q u$ by cancellation and Lipschitz continuity. Average the last displayed estimate with $l=rho E\/(D Q)$. This gives $E\/2<=4 D^2 Q^2 epsilon\/E^2+E\/4$, proving the bound.
 ]
 
 #proof(of: [the path assertion of #result("A")])[
-Take $b=W\/s$ in #result("6.3"). Some tuple has $delta>=b\/N$ where $N=product_i abs(C_i)$. Using $-w_i log p_i (c_i)=s c_i+L_(w_i)(D_i)$ in #result("6.2") gives
-$ cal(D)(T)>=F(T)-W log N. $
-For the $k$th tensor power use the product of the optimizing representations, which is optimal by Section 5. The number of distinct orders at edge $i$ is at most $binom(k+n_i-1,n_i-1)$. Thus for every local functional $f$,
-$ k F(T)-W sum_i log binom(k+n_i-1,n_i-1)
- <=cal(D)(T^(⊠ k))<=k f(T)<=k F(T). $
-Divide by $k$ and pass to the limit. A single interval and a single site were already forced in Section 2.
+The values at the two extreme sites alone are forced by Smith reduction. For any other site use #result("6.2") to eliminate one grouped interior leg. All tensors in the lower approximations have fewer sites. Induction determines the value. In particular for three sites $f(cal(K)_(m,k)(T))=L_(D,s)(cal(K)_(m,k)(T))$, so the computation involves only Smith orders of explicit matrices.
+]
+
+== A tensor distinguishing a planar triangle from its tripod
+
+Equality of all subset widths on a triple does not identify the two geometries. For ordinary spectral points this distinction is reflected in the format capacities of Zhou #citekey("Zho"), Theorem 3.24 and the equilateral example following it. Here an explicit sequence of exterior tensors works over any of the valued fields considered in this paper.
+
+#cor("6.3", [Distance to a segment])[
+Let $A,B,C$ be a noncollinear planar triple. For odd $N=2k+1>=3$ take the tensor
+$ Z_N=sum_(i=1)^N e_i ⊗ (D_i\: Λ^(k+1) K^N arrow.r Λ^k K^N), $
+with $e_i$ at $B$ and the input and output at $A,C$. Put $D=abs(A-C)$, $d_k=binom(N,k)$ and $b=(abs(A-B)+abs(B-C)-D)\/2$. For any local functional $f$ on the plane with the prescribed half-perimeter widths,
+$ lim_(N arrow.r infinity, N " odd") frac(f(Z_N)-D log d_k,log N)="dist"(B,[A,C])>b. $
+On the tripod with the same leaf distances every local functional has $f(Z_N)<=D log d_k+b log N$. Thus no functional on that tree agrees on all three-site tensors with a simultaneous plane functional.
+]
+#proof[
+Parametrize $[A,C]$ by $P_x$ at distance $x$ from $A$. Write $d(x)=abs(B-P_x)$ and $x_0$ for its unique minimizer. We may arrange $x_0<D$. Indeed the exterior pairing in top degree identifies the two endpoint spaces as duals up to signed permutations. Swapping them transposes the form up to sign, by applying $D_i$ to the zero product of two degree-$(k+1)$ elements.
+
+Apply the proof of #result("6.2") with $m=1$ to a wire of size $N$ between $B$ and $P_x$. Then $h(x)=d(x)log N$, $cal(K)_(1,k)=Z_N$, $d_(k+1)=d_k$ and $r_k=0$. Denote the normalized quotient in the corollary by $G_N$. The wire construction gives $G_N<=d(x_0)$ and $U_+ (0)\/log N<=G_N$.
+
+For fixed $x>x_0$ the bound on $U_-$ with $z=x_0$ gives $U_- (x)<=d(x_0) log N$ since $r_(k-1)>0$. The two-term estimate forces $U_+ (x)\/log N arrow.r d(x)$. Interpolating $U_+$ between zero and $y>x$ therefore yields
+$ liminf_N G_N>=d(x)-x frac(d(y)-d(x),y-x). $
+Let $x,y$ approach $x_0$ from above. Either $x_0=0$ or $d'(x_0)=0$, giving the required lower bound. The strict triangle inequality gives $abs(A-B)+abs(B-C)<D+2d(x_0)$, also when the nearest point is an endpoint. On the tree use identity wires from the junction of dimensions $d_k,N,d_k$ and the integral exterior array at the junction.
 ]
 
 = Moving one input along an edge <inverse>
@@ -646,6 +622,10 @@ $ L_(w,s)(I,L)=w log n-frac(s,n)(d(I)-d(L))+O(s^2). $
 Jensen's inequality bounds it from below by the first two terms for every $s>0$. Thus after division by $s$ the two endpoint costs, less their constant terms, are at least $(d(C)-d(A)-d(L)+d(I))\/n$, and converge to that bound for the fixed pair. This gives the lower bound by #result("8.1"). For the upper bound first fix $Q,I,L$, take the upper limit and then the infimum. Finally $-kappa_X$ has the three properties in #result("B"). Inclusion and scaling follow directly from #result("8.1"). Interpolating $Q,I,L$ simultaneously preserves the inclusion entrywise and makes determinant orders affine, proving concavity of $kappa_X$. This gives the inverse.
 ]
 
+In particular the line itself recovers the determinant. With standard endpoint lattices, the same fixed-trial argument at the junction gives
+$ kappa_X (P)=lim_(s arrow.r 0^+) frac((a+c)log n-Pi_(a,0,c;s)(X(P)),s). $
+This identity holds on every line in a simultaneous plane functional by #result("6.2"). On a tree the derivative with a moving parameter is the transform of its negative by #result("B").
+
 In what follows use the centered derivative, or take $A=C=O^n$. For a fixed ratio the theorem gives
 $ sup_P (R_X (P;t)-R_Y (P;t))=sup_Q (kappa_Y (Q)-kappa_X (Q)). $ <difference>
 
@@ -737,7 +717,7 @@ The error is uniform in the choice of functional at each scale.
 Over a splitting field let $M$ have as columns the split coordinates of the chosen basis elements. Multiplication gives the decomposition of #result("9.2") with matrices $M^"T",M^"T",M^(-1)$. The sum of their determinant orders is $v(det M)$. The trace pairing has matrix $M^"T" M$, so twice this sum is $v(disc B)$. For the upper bound use #result("A") and the trial with these three matrices on the arms, the diagonal at the center and integral identities at the leaves. The expansion in the proof of #result("C") agrees with the lower bound to first order.
 ]
 
-This result concerns all functionals defined on the tree, including its junction. For an arbitrary planar triple the tree gives one solution with the given subset widths. The lower bound uses only the triple itself. The upper bound uses the tree or the rank bound of #result("6.1").
+This result concerns all functionals defined on the tree, including its junction. The lower bound uses only the triple. The upper bound uses the tree or the rank bound of #result("6.1"). By #result("6.3") that rank bound fails on some tensors for every simultaneous plane functional at noncollinear sites.
 
 == Evaluation on the separate characters
 
@@ -810,11 +790,15 @@ This last formula relates two placements with different meanings. The family of 
 #bib("CVZ")[M. Christandl, P. Vrana and J. Zuiddam. _Universal points in the asymptotic spectrum of tensors._ #arxiv("1709.07851").]
 #bib("DM1")[H. Derksen and V. Makam. _Polynomial degree bounds for matrix semi-invariants._ #arxiv("1512.03393"), Theorem 1.8.]
 #bib("DM2")[H. Derksen and V. Makam. _Algorithms for orbit closure separation for invariants and semi-invariants of matrices._ #arxiv("1801.02043"), Section 2.2.]
+#bib("EG")[OpenAI. _Euclidean geometry in the asymptotic spectrum of tensors._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L407-L493")[Relocating one tensor index, Section 3.2].]
 #bib("FK")[V. Franjou and W. van der Kallen. _Power reductivity over an arbitrary base._ #arxiv("0806.0787"), Proposition 6 and Theorem 12.]
 #bib("GNW")[C. Greene, A. Nijenhuis and H. S. Wilf. #link("https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/greene.nijenhuis.wilf.pdf")[_A probabilistic proof of a formula for the number of Young tableaux of a given shape._] Advances in Mathematics *31* (1979), 104–109.]
 #bib("Hir")[H. Hirai. _Convex analysis on Hadamard spaces and scaling problems._ #arxiv("2203.03193").]
 #bib("HI")[H. Hirai and M. Ikeda. _A cost-scaling algorithm for computing the degree of determinants._ #arxiv("2008.11388"), Section 4.]
 #bib("IQS")[G. Ivanyos, Y. Qiao and K. V. Subrahmanyam. _Constructive noncommutative rank computation is in deterministic polynomial time._ #arxiv("1512.03531"), Section 1.]
+#bib("LM")[J. M. Landsberg and M. Michałek. _A $2 n^2-log(n)-1$ lower bound for the border rank of matrix multiplication._ #arxiv("1608.07486").]
+#bib("MM")[OpenAI. _The matrix multiplication exponent is nine fourths._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/prices.tex#L238-L270")[Geodesic determination, Lemma 5.2].]
 #bib("SDW")[K. Sakabe, M. L. Doğan and M. Walter. _Strassen’s support functionals coincide with the quantum functionals._ #arxiv("2601.21553").]
 #bib("Val")[The Stacks Project Authors. _Valuation rings._ #link("https://stacks.math.columbia.edu/tag/00IA")[Lemma 10.50.2, Tag 00IA].]
 #bib("VZ")[P. Vrana and J. Zuiddam. _The asymptotic spectrum of tensors is connected._ #arxiv("2611.34664"), Theorem 1.9.]
+#bib("Zho")[H. Zhou. _Asymptotic spectral geometry and the complexity of tensors._ #arxiv("2611.38525"), Theorem 3.24.]
