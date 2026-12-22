@@ -120,7 +120,7 @@ The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey
 
 
 == Organization
-Sections 2–6 prove the tree formula and rigidity results. Sections 7–9 treat the inverse problem for lattices, matrix families and orders. Sections 10–11 treat the plane. Section 12 combines the local tree inequalities over a number field.
+Sections 2–6 prove the tree formula and rigidity results. The scalar extension theorem (#result("2.4")) allows one to pass to a splitting field while preserving all the original measurements, even on the plane. Sections 7–9 treat the inverse problem for lattices, matrix families and orders. Sections 10–11 treat the plane. Section 12 combines the local tree inequalities over a number field.
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -185,6 +185,59 @@ In bases diagonalizing the two endpoint lattices of each space, integrality of a
 Each minor order is affine under row and column shifts. Its minimum at fixed size is concave. Thus the intermediate Smith prefixes dominate the linear interpolation of the endpoint prefixes. Apply #result("2.2") and then Hölder. Equality forces all prefixes to be affine and the two Smith lists to differ by a constant.
 
 After removing scalar shifts assume that one lattice is fixed. At the interior point perform Smith elimination using successive least-order pivots. The resulting nested minors of the original matrix have valuations equal to the successive prefix sums, since their determinants are products of the pivots. Each affine minor order majorizes its affine prefix and touches it at the interior point, so they coincide on the segment. Successive differences of the slopes are the individual shifts on the moving side, in pivot order. These are therefore all equal.
+]
+
+== Change of valued field
+
+#theorem("2.4", [Scalar extension])[
+For every valued extension $L\/K$, each local functional over $K$ extends to one over $L$ at the same scale, simultaneously on all sites. This holds also when the valuation on $K$ is trivial and that on $L$ is nontrivial. The assertion uses only the rules of #result("2.1"), with arbitrary prescribed positive widths on sets of two or more sites.
+]
+
+For the ordinary scalar extension argument in the asymptotic spectrum see #citekey("EG"), Lemma 2.3. To incorporate a valuation we first impose the restriction order on integral tensors having at least one unit entry. A second step prescribes the values of arbitrarily small scalars.
+
+#proof[
+*The semiring.* Fix a finite set $J$ of at least two sites, of width $W$, and insert trivial legs. Use the direct sum on $J$ throughout. Over $L$ take zero and the integral arrays with a unit entry, modulo mutual restriction by integral maps. These form a commutative semiring with a Strassen preorder. Indeed addition and multiplication preserve restriction. On the natural numbers, represented by diagonals, the order is the usual one by a flattening rank. Every nonzero element dominates one by entry selection and is dominated by a natural number by entry expansion.
+
+The subsemiring theorem #citekey("Zui"), Corollary 2.18, extends a monotone unital homomorphism into $RR_(>=0)$ from any subsemiring equipped with the *induced* order. We prescribe $phi=exp(f_s\/W)$ on the image from $K$. We must prove monotonicity for restrictions available over $L$.
+
+*Nontrivially valued base.* Suppose $X$ is obtained from $Y$ over $L$ by integral maps. The same equations and valuation inequalities with coefficients in $K$ hold in an algebraic closure of the completion of $K$ by quantifier elimination for nontrivially valued algebraically closed fields #citekey("Mar"), Theorem 4.4. Indeed they hold in an algebraic closure of $L$, and the quantifier-free conditions agree on $K$.
+
+The functional extends to the completion by continuity. In fixed format $exp(f_s\/W)$ is subadditive and lies between $exp(-s nu\/W)$ and this bound times the number of entries. Approximation therefore preserves all the rules. The new maps use a finite extension of the complete field. In a fixed basis containing one, coordinates of integral elements have orders bounded below uniformly by finite-dimensional norm equivalence. Take the $N$th power of the restriction and expand each grouped map in that basis. Project to the coefficient of one. This expresses $X^(⊠ N)$ as a bounded number of restrictions of $Y^(⊠ N)$ over the completion with bounded denominators, since $J$ is fixed. Clearing them and adding costs only $O(1)$ in log value. Division by $N$ proves monotonicity. For two trivial valuations the same proof uses a finite extension by specialization at a maximal ideal of the finitely generated coefficient algebra.
+
+*Starting with a trivial valuation.* Now let $K$ have trivial valuation and $L$ nontrivial valuation. Take $z in L$ of order $b>0$. It is transcendental over $K$. It suffices to extend first to $K(z)$, with valuation $b$ times order at zero. This time prescribe the homomorphism on the larger subsemiring of direct sums of $z^j X_j$, $j>=0$, with $X_j$ over $K$ and $X_0!=0$, and on zero. Set
+$ Phi(X)=sum_j lambda^j phi(X_j), quad lambda=exp(-s b\/W). $
+This rule is additive and multiplicative on presentations. Suppose $X$ is an integral restriction of $Y$ over $K(z)$. Group the summands in their $N$th powers by total exponent $d$, calling the constant arrays in these groups $X_(N,d),Y_(N,d)$. All exponents are $O(N)$. Expand the grouped maps at zero. Comparing coefficients of $z^d$ and folding the ordinary sum gives
+$ phi(X_(N,d))<= (1+d)^abs (J) sum_(e<=d) phi(Y_(N,e)). $
+Indeed the grouped map at each site contributes a nonnegative power at most $d$. Zero padding does not change values. Multiply by $lambda^d$ and sum. Since $lambda<=1$ we get $Phi(X)^N<= "poly"(N) Phi(Y)^N$. Taking roots proves monotonicity and hence independence of presentation.
+
+*Restoring the other arrays.* Write $psi$ for an extension on the semiring with a unit entry. For every integral array put $F(X)=psi(1 ⊕ X)-1$. This is monotone and nonnegative. Expanding $(1 ⊕ X) ⊕ (1 ⊕ Y)$ and $(1 ⊕ X) ⊠ (1 ⊕ Y)$ gives additivity and then multiplicativity. It agrees with $phi$ on integral base arrays. On integral scalars it equals $exp(-s v\/W)$. Indeed units have value one. For positive orders bound powers on both sides by powers of one prescribed scalar of positive order, rounding the exponent ratio up and down. Thus entry selection gives positivity on nonzero arrays. Extend $F$ by clearing scalar denominators. Multiplicativity on scalars makes this independent of the choice and preserves monotonicity.
+
+For a direct sum of two nonzero arrays on $S subset.eq J$, its $N$th power groups by the number $j$ of first summands. Each group is the corresponding product times a shared label on $S$ of size $binom(N,j)$. Its value under $W log F$ is
+$ j f(X)+(N-j)f(Y)+W(S)log binom(N,j), quad f=W log F. $
+These labels are over the base. The maximum bounds the power from below by projection and from above up to $W log(N+1)$ by ordinary addition. This gives the required rule by the binomial theorem, also at width zero by taking the maximum.
+
+Finally use compactness. The possible values on each nonzero tensor lie in a fixed closed bounded interval by the entry bounds. Every finite list of requirements, including agreement on base arrays, holds on the union of the sites involved. The rules are closed there, so all requirements hold simultaneously. A space with just one site uses the entry rule.
+]
+
+== A largest extension for the Gauss valuation
+
+Give $m$ independent variables $U_i$ orders $b_i in RR$. Extend $v$ to $K(U)$ by the Gauss rule
+$ v(sum_e a_e U^e)=min_e (v(a_e)+b dot e). $
+The following uses the coefficient formula of #citekey("ATG"), Section A4. Scalar extension supplies its hypotheses for arbitrary fields and arbitrary original functionals.
+
+#cor("2.5", [Gauss extension])[
+There is a pointwise largest extension $f^G$ of $f_s$ to this field. For a nonzero polynomial array $T(U)$ of total degree at most $d$ on sites of width $W$ put
+$ A_N=max_e ( f_s ([U^e] T^(⊠ N))-s b dot e). $
+Then
+$ abs(N f^G (T)-A_N)<= W log binom(N d+m,m). $
+If every entry is a constant times a monomial with exponent vector a sum of weights on its individual indices, all extensions agree on $T$.
+]
+#proof[
+The ordinary sum bound gives $N f'(T)<=A_N+W log M$ for every extension $f'$, with $M=binom(N d+m,m)$. This includes width zero. In the last case group the power at each site by total weight. Each of the polynomially many tuples of classes is a projection and has a single monomial. Its value is forced. Taking the maximum incurs only logarithmic error, which proves agreement.
+
+Use #result("2.4") in a valued extension with infinite residue field and elements $c_i$ of orders $b_i$. One can take an algebraic closure of the Gauss field. Evaluate $U_i=c_i u_i$ at units whose residues range along an ultrafilter containing every nonempty Zariski open condition on residue tuples. These conditions have the finite intersection property. After division by a coefficient of minimal order in the rescaled polynomial, its reduction is nonzero. Thus any fixed rational expression has its Gauss valuation on a large set, where large means belonging to the ultrafilter.
+
+Take the ultralimit of the values on evaluated arrays. Entry bounds give finiteness for nonzero arrays and the rules pass to the limit since each uses finitely many valuation conditions. On a large set $T(c u)$ has value at most this limit plus $epsilon$. The residue tuples there are Zariski dense, so $M$ such evaluations interpolate all monomials of degree at most $N d$ by a matrix invertible on reduction. Apply its integral inverse to the powers to obtain $A_N<=N(f^G (T)+epsilon)+W log M$, denoting the limit by $f^G$. Send $epsilon$ to zero. Division by $N$ and passage to the limit give maximality, also on fractions by clearing denominators.
 ]
 
 = Polynomial measurements and attainment <polynomials>
@@ -896,19 +949,17 @@ In particular, if $A=C$ is stable, the line value is $(a+c)log n$ by #result("2.
 Write $Delta_n=sum_(j=1)^n e_j ⊗ e_j ⊗ e_j$. In the next lemma only the local rules on a fixed triple of width $W>0$ are used.
 
 #lemma("9.2", [Diagonal restriction])[
-Suppose that over a finite valued extension of the completion of $K$,
+Suppose that over a valued extension of $K$,
 $ T=(G_1 ⊗ G_2 ⊗ G_3) Delta_n $
 with $G_i$ nonsingular. Every local functional $f_s$ on the triple satisfies
 $ f_s (T)>=W log n-frac(s,n) sum_i v(det G_i). $
 ]
 #proof[
-First assume the matrices are over $K$. Write $m_i=v(det G_i)\/n$. For a fixed $epsilon>0$ the fraction of the $N=n^k$ Smith entries of $G_i^(⊗ k)$ with order at most $k(m_i+epsilon)$ tends to one by the law of large numbers for sums of uniform choices from the list. Project to these entries in Smith coordinates and equalize their orders to the largest retained order by integral multiplication. Thus integral maps on the three legs produce a scalar of order at most $k sum_i (m_i+epsilon)$ times
+By #result("2.4") extend the functional to a field containing the matrices. Write $m_i=v(det G_i)\/n$. For a fixed $epsilon>0$ the fraction of the $N=n^k$ Smith entries of $G_i^(⊗ k)$ with order at most $k(m_i+epsilon)$ tends to one by the law of large numbers for sums of uniform choices from the list. Project to these entries in Smith coordinates and equalize their orders to the largest retained order by integral multiplication. Thus integral maps on the three legs produce a scalar of order at most $k sum_i (m_i+epsilon)$ times
 $ (P_1 ⊗ P_2 ⊗ P_3) Delta_N, $
 with each $P_i$ integral and of residue rank $N-o(N)$.
 
 Choose a set $S_1$ of $N-o(N)$ columns independent on reduction in $P_1$. In the second output quotient by the saturated span of the columns of $P_2$ outside $S_1$. This is an integral projection killing those columns, losing at most $N-abs(S_1)$ in residue rank. Select $S_2 subset.eq S_1$ of size $N-o(N)$ independent on reduction in that quotient. Restricting $P_3$ to $S_2$ still has residue rank $N-o(N)$, giving an independent subset $S_3$ of this size. Integral left inverses exist on the three selected sets. After applying those inverses project each output to the labels in $S_3$. A column in $S_1$ outside $S_3$ is killed by the first inverse followed by projection. Columns outside $S_1$ were killed on the second leg. This gives the diagonal of size $abs(S_3)$ times the indicated scalar. Apply the three rules, divide by $k$, and let $k$ tend to infinity and $epsilon$ to zero.
-
-For descent, $exp(f_s\/W)$ is subadditive on each fixed format and is bounded below and above by $exp(-s nu(T)\/W)$ and the same quantity times the number of entries. This follows by entry projection and addition. The resulting continuous extension to the completion respects the rules by approximation. Over a finite extension take a fixed basis as in #result("6.1"). Expand each of the three integral restriction maps just constructed in this basis. Each coordinate matrix has entries of order bounded below independently of $k$. Project the output to a basis coordinate of the scalar of order at most its original order plus a fixed constant, which exists by the valuation inequality. The projected output is a sum of boundedly many contractions over the completion with coefficients of orders bounded below. Clearing these bounded denominators and using ordinary subadditivity costs $O(1)$ in log value, independent of $k$. This disappears after division.
 ]
 
 #theorem("D", [Discriminant of an order])[
@@ -935,9 +986,9 @@ $ min_y (L_(b,s)(Gamma,D(y))+w log sum_i m_i exp(-s y_i\/w)). $
 For the largest functional, equality at even one positive placement and scale holds precisely when $A$ splits after extension into lattices with these scalar actions.
 ]
 #proof[
-The diagonal action on $A^0$ has a shared label on the two module legs. Apply #result("6.4"). For the original action pass to a finite splitting extension of the completion. A basis of the lattice adapted to a common invariant flag makes the action triangular. Give the module indices opposite weights by their positions in this flag, with sign chosen so the minimum is zero. The diagonal part is the action on $A^0$.
+The diagonal action on $A^0$ has a shared label on the two module legs. Apply #result("6.4"). For the original action extend the functional to an algebraically closed valued field by #result("2.4"). A basis of the lattice adapted to a common invariant flag makes the action triangular. Give the module indices opposite weights by their positions in this flag, with sign chosen so the minimum is zero. The diagonal part is the action on $A^0$.
 
-The lower bound in #result("6.4") descends even if these bases and characters require the extension. For fixed $N$, first extract the diagonal part and then apply the construction there, including the two auxiliary wires. On taking the $k$th power, both weights can be summed separately. The two extractions use only polynomially many integral restrictions in $k$. Their output after summation is a diagonal times $d^k$. Project to a coordinate as in #result("9.2"). The bounded cost of descent and the logarithmic cost of summation vanish after division by $k$. Now let $N$ grow. This proves the comparison without extending the given functional. It also proves it for a full parameter lattice in place of $B$, since triangularization uses only commutativity.
+Extract this minimum as in #result("6.4"). This proves the comparison, also for a full parameter lattice in place of $B$ since triangularization uses only commutativity.
 
 To study equality for the largest functional, take a feasible triple $I,J,L$ of #result("9.1"). Let $y_i$ be the least order of $chi_i$ on $J$. Composing $B arrow.r J$ with the integral map from $J$ to $D(y)$ gives $L_b (B,J)>=L_b (Gamma,D(y))$. Next choose $u in J$ attaining the individual orders simultaneously by avoiding finitely many hyperplanes in the infinite residue field. Choose a lattice basis of $I$ adapted to a common invariant flag, by successive saturated intersections. The composite $I arrow.r L arrow.r A arrow.r I$, using $u$ first, is triangular in this basis with diagonal orders $y_i$ repeated $m_i$ times. Its cost is at most $L_a (A,I)+L_c (L,A)$ by #result("2.2") and at least the second term in the minimum by principal minors. This proves the bound.
 
@@ -1035,24 +1086,20 @@ For an array $T$ let $x$ denote its list of positions. An ordinary functional us
 #prop("10.1", [Existence and specialization])[
 For every field and valuation as in Section 2, plane functionals exist at every scale. For any such functional there are ordinary plane functionals $H_k$ over the residue field and $H_K$ over the original field such that for every primitive $T$,
 $ H_k (overline(T); x)<=f_s (T;x)<=H_K (T;x). $
-In particular the plane value is forced if both ordinary values are forced and agree.
+More generally, let $D$ apply a nonsingular diagonal matrix on each leg and write $T=D U$ with $U$ primitive. Replace each diagonal entry by a monomial of the same order in a common list of variables, giving $D'$ over the Gauss field of $k$. Then
+$ f_s (T;x)>=H_k^G (D' overline(U);x), $
+where the extension in #result("2.5") uses scale $s$.
 ]
 #proof[
-*Existence.* We use the comparison theorem in #citekey("ATG"), Section A3, only for the existence of a plane functional on $overline(QQ)$ at a place above each prime. Multiplying the valuation by $c>0$ is possible by replacing $f(T;x)$ with $c f(T;x\/c)$. Thus the scale can also be prescribed.
-
-Use the sequence field construction of #result("3.1") with varying valued fields and a common scale. Plane functionals pass to this field by taking ultralimits on fixed arrays of representatives. Indeed for an array $Y$ of $N$ entries on sites of width $W$,
-$ -s nu(Y)<=f_s (Y)<=-s nu(Y)+W log N $
-by projection and addition. Hence the value has a finite limit on nonzero classes, and changing representatives makes no difference by the sum bound applied in both directions. The rules pass to the limit. In particular a map raises value by at most the largest scalar value of an entry, so even integrality only in the limit suffices. Algebraic closedness also passes to this field. Roots of monic polynomials with coefficient orders bounded below have orders bounded below by the minimum of zero and that bound.
-
-This gives an algebraically closed example with nontrivial valuation for every possible pair of field and residue characteristics. For $(0,p)$ use $overline(QQ)$ itself. For $(0,0)$ take primes $p_i$ tending to infinity with $v_i (p_i)=1$. For $(p,p)$ fix $p$ and take $v_i (p)=i$, so $p$ vanishes in the sequence field while $p^(1\/i)$ has order one.
-
-Finally pass from these examples to $K$, extending $K$ to a nontrivially valued algebraically closed field first as in #result("3.1"). By completeness for algebraically closed valued fields with fixed characteristic pair #citekey("Mar"), each finite list of field identities, inequations and valuation comparisons realized there is realized in the corresponding example. To approximate real valuations fix a nonzero $a$ of positive order. Include rational lower and upper bounds of arbitrary accuracy for each $v(b)\/v(a)$, $b!=0$. These are comparisons of orders of powers. Rescale each realization so the order of $a$ agrees. Take an ultrafilter containing every tail of the finite lists ordered by inclusion. The representatives of all field elements, set arbitrarily when absent, give a valuation-preserving embedding into the resulting sequence field. Restrict its functional.
-
 *Specialization.* First recall joint convexity in positions #citekey("ATG"), Section A2. It also follows from #result("6.2"). Induct on the number of legs moving affinely in one parameter. Use the two fixed endpoints of one moving leg in the reconstruction. In each term of $H_m$ the remaining legs still move affinely, and the subtracted expression is affine. Take a maximum and pass to the limit. Common translation therefore leaves the value unchanged by convexity and boundedness along each translation line.
 
 For primitive $T$ all legs together have value zero. Thus $f_s (T;r x)\/r$ is nondecreasing for $r>0$ and bounded by the wire estimate. Use its limits at zero and infinity, respectively. At infinity the limit also exists for all nonzero tensors by removing a scalar. It ignores all scalar valuations, so arbitrary linear maps are allowed by clearing denominators.
 
 At zero the limit depends only on the reduction. Indeed a nonzero difference of two lifts has minimum order $a>0$, hence has value at most $-s a+O(r)$ by the wire estimate. On dividing values by $r$ the sum bound uses the original width and this error tends to $-infinity$. Apply the bound in both directions. Lift linear maps arbitrarily to integral ones, treating zero outputs separately. Products and direct sums pass to both limits, since width scales by $r$. Setting the value of zero to $-infinity$ completes the construction.
+
+*Diagonal weights.* In the $N$th power project separately on every leg onto a class of words with fixed letter counts. On each tuple of classes $D$ supplies one scalar, of the same order as its counterpart in $D'$. After removing it, the unweighted specialization inequality applies to any block with nonzero reduction. Such a block over $k$ has its ordinary value in the extension. Bound the left side from below by each projection and the right side from above by their maximum with error $O(log(N+1))$ before division by $N$. This proves the assertion.
+
+*Existence.* By #result("2.4") it suffices to give examples over prime fields. For each prime $p$ use #citekey("ATG"), Section A3, restricted to $QQ$ at $p$. Sending $f(T;x)$ to $c f(T;x\/c)$ multiplies the scalar scale by $c>0$, so this covers every nontrivial valuation on $QQ$. Applied to this example, the two limits above supply ordinary plane functionals over $FF_p$ and $QQ$.
 ]
 
 == Regular multiplication in the plane
@@ -1066,19 +1113,19 @@ If $v(disc B)>0$ and the sites are noncollinear, every local functional on the m
 This includes monogenic orders over $RR[[z]]$. For special fibers that are abelian group algebras the ordinary calculation follows also from the Gaussian cut formula #citekey("Code"), Appendix A. The proof below for truncated polynomials works in every characteristic.
 
 #proof[
-*Extraction.* For an ordinary plane functional $H$ we have $H(V)<=H(U)$ if $V^(⊠ m)$ is a sum of polynomially many restrictions of $U^(⊠ m)$, by subadditivity. The maps may be over a fixed finite extension when both tensors are over the base field. Expand each grouped map in an extension basis containing one and project the result to the coefficient of one. This adds a constant factor since the number of sites is fixed.
+*Extraction.* For an ordinary plane functional $H$ we have $H(V)<=H(U)$ if $V^(⊠ m)$ is a sum of polynomially many restrictions of $U^(⊠ m)$, by subadditivity. Extend the ordinary functional to an algebraically closed field by #result("2.4").
 
-Thus the minimum-weight extraction of #result("6.4") works also over a finite extension and for lexicographically ordered integer vectors of fixed length.
+The minimum-weight extraction of #result("6.4") also works for lexicographically ordered integer vectors of fixed length.
 
 *Truncated multiplication.* For a finite nonempty set of sites $S$ put
 $ U_d (S)=sum_(sum_(p in S) i_p=d-1) limits(⨂)_(p in S) e_(i_p), quad 0<=i_p<d. $
-Write $h(S)=H(U_d (S))$. We have $h(S)<=W(S)log d$. Over a finite extension choose $d$ distinct scalars $a_j$ and solve $sum_j b_j a_j^i=delta_(i,d-1)$ for $0<=i<d$ by Vandermonde inversion. The array with entries $sum_j b_j a_j^(sum_p i_p)$ has rank at most $d$ and its first nonzero degree gives $U_d (S)$. In the $m$th power this uses only polynomially many restrictions from the diagonal of size $d^m$. On two sites equality holds by the wire value.
+Write $h(S)=H(U_d (S))$. We have $h(S)<=W(S)log d$. Choose $d$ distinct scalars $a_j$ and solve $sum_j b_j a_j^i=delta_(i,d-1)$ for $0<=i<d$ by Vandermonde inversion. The array with entries $sum_j b_j a_j^(sum_p i_p)$ has rank at most $d$ and its first nonzero degree gives $U_d (S)$. In the $m$th power this uses only polynomially many restrictions from the diagonal of size $d^m$. On two sites equality holds by the wire value.
 
 *Overlapping two tensors.* For distinct $P,Q in S$ and a new site $R$, we claim
 $ h(S union {R})+norm(P-Q)log d<=h(S)+h({P,Q,R}). $ <overlap>
 Multiply the two tensors on the right. In one copy use the ring $K_0 [X,Y]\/(X^d,Y^d)$ over the field $K_0$ of $H$. Take the coefficient of $X^(d-1) Y^(d-1)$ in the product of local monomials. The common sites $P,Q$ have both variables, the other sites of $S$ only $X$, and $R$ only $Y$.
 
-Over a finite splitting field $L$ list all roots $omega_0,dots,omega_(d-1)$ of $Z^d-1$ with multiplicities. Set
+List all roots $omega_0,dots,omega_(d-1)$ of $Z^d-1$ with multiplicities. Set
 $ A_i=product_(j<i)(X-omega_j Y), quad B_i=product_(j>i)(X-omega_j Y). $
 For $i>j$, $A_i B_j$ contains the factor $X^d-Y^d$, hence vanishes. For $i=j$,
 $ A_i B_i=sum_(k=0)^(d-1) omega_i^k X^(d-1-k)Y^k. $
@@ -1087,9 +1134,7 @@ In $m$ copies take a set $E$ of at least $d^m\/(1+m(d-1))$ words with a common s
 $ product_(l=1)^m omega_(u_l)^(d-1-c_l), $
 where $c_l$ is the degree at $R$. Indeed in each slot the sum of the $X$ degrees must be $d-1-c_l$.
 
-Keep the coordinates of the multiplier in a fixed basis of $L$ as an extra index at $R$. This tensor over $K_0$ is a sum of at most $[L:K_0]^2$ restrictions. Expand the two grouped row maps in the basis and at $R$ append the coordinate vector of the product of the corresponding basis elements.
-
-Its value is at least $m h(S union {R})+norm(P-Q)log abs(E)$. To prove this, append a further copy of the common word at $P+eta w$ where $w=R-P$ and $0<eta<1$. Translate just the three word labels by $t w$. For $1-eta<=t<=1$, the first and extra copies straddle $R$. Thus the word can be copied at $R$ for free. Conditional on the word and the local degrees there, multiply the extra vector in $L$ by the inverse multiplier. This reversible map over $K_0$ leaves the coordinate vector of one. Discarding the copy at $R$ is reversible in value. We are left with the tensor power times a shared label on the translated triple, of constant value throughout the interval.
+Its value is at least $m h(S union {R})+norm(P-Q)log abs(E)$. To prove this, append a further copy of the common word at $P+eta w$ where $w=R-P$ and $0<eta<1$. Translate just the three word labels by $t w$. For $1-eta<=t<=1$, the first and extra copies straddle $R$. Thus the word can be copied at $R$ for free. Conditional on the word and the local degrees there, cancel the multiplier by an invertible diagonal map. Discarding the copy at $R$ is reversible in value. We are left with the tensor power times a shared label on the translated triple, of constant value throughout the interval.
 
 By joint convexity in $t$, the value at zero is at least this constant. Let $eta$ decrease to zero for fixed $m$. Continuity and free duplication at $P$ give the lower bound, since the triple width tends to $norm(P-Q)$. Divide by $m$ and take the limit to prove the claim.
 
@@ -1119,7 +1164,7 @@ Setting all degrees away from the endpoints to zero gives a wire from zero to $m
 
 *The special fiber.* In one factor take the monomial basis with exponents strictly below the successive degrees $d_i$ of the defining equations. Order the exponents lexicographically with the last generator first and let $a=(d_i-1)_i$. Write $tau$ for extraction of the top coefficient. Monic reductions strictly decrease exponents. On a product of monomials $tau$ gives zero for total exponent below $a$ and one for total exponent $a$. Its pairing is therefore perfect by anti-triangularity. Use this pairing to identify the output with its dual.
 
-On all three sites give a monomial of exponent $b$ the weight $3b-a$, padding the different factors with zeros to a common length. All nonzero entries have nonnegative total weight. The part of weight zero is the direct sum over factors of the products of the tensors $U_(d_i)$ on the three sites. These splittings and basis changes use a fixed finite extension. The extraction rule and the product and sum laws give $H_k (overline(T))>=W log n$. Over a finite extension of $K$ the generic multiplication is the diagonal, so $H_K (T)<=W log n$ by the same rule. Apply #result("10.1").
+On all three sites give a monomial of exponent $b$ the weight $3b-a$, padding the different factors with zeros to a common length. All nonzero entries have nonnegative total weight. The part of weight zero is the direct sum over factors of the products of the tensors $U_(d_i)$ on the three sites. The extraction rule and the product and sum laws give $H_k (overline(T))>=W log n$. Extend $H_K$ to a splitting field by #result("2.4"). There the generic multiplication is the diagonal, so $H_K (T)<=W log n$ by the same rule. Apply #result("10.1").
 
 The largest tree value is strictly smaller for small $s$ by #result("D"). It is nonincreasing in $s$ by #result("3.3"), since the polynomials have integral coefficients and $T$ is integral.
 ]
@@ -1262,14 +1307,12 @@ Write $a=s h$, $B_a (l)=-l log(1-exp(-a\/l))$ for $l>0$ and $B_a (0)=0$. Put the
 $ Z_M=sum_(0<=i<M, k>=0) t^k [i]_x [i+k]_y [k]_0, quad G_M (x,y)=f_s (Z_M)-D log M. $
 Juxtaposition of basis vectors denotes their tensor product. Unless indicated otherwise, infinite sums here mean limits of values under increasing degree cutoffs. These exist by projection and the ordinary sum bound. In particular $0<=G_M<=B_a (W)$ by grouping on $k$, and $G_M (x,x)=B_a (norm(x))$ by the matrix rule.
 
-We give a convention for auxiliary calculations over finite field extensions. Complete the base as in #result("9.2") and take any finite valued extension $L$. For a finite array $Y$ over $L$ use
-$ F_L (Y)=lim_(m arrow.r infinity) frac(1,m) max_j f_s ((Y^(⊠ m))_j), $
-where the subscript takes a coordinate in a fixed extension basis containing one. The numerator is subadditive up to a constant by expanding products in the basis. It is bounded below linearly for $Y!=0$ by projecting to a nonzero entry, so the limit exists. The same expansion, using the uniform coordinate bound in #result("6.1") on the grouped powers of each integral map, proves monotonicity under integral maps over $L$. This value is jointly convex in positions by the maximum formula and agrees with $f_s$ on base arrays. A product with one base array has additive value directly from the formula, hence so does a product with one factor equivalent by integral maps to a base array. This argument makes no assumption about extension of a spectral point. Below, auxiliary alphabets with arbitrarily many distinct residues may be taken in finite extensions, by first choosing the elements over an algebraic closure.
+By #result("2.4") extend the functional to an algebraically closed valued field for the rest of this section. This supplies alphabets of arbitrary finite size with distinct residues. All ensuing restrictions and products can be taken there.
 
 #lemma("11.2", [Truncation])[
 The limit $g_a (x,y)=lim_M G_M (x,y)$ exists, is symmetric, and is continuous for $x!=y$. The error is $O(M^(-delta))$ on any compact set off the diagonal, for some $delta>0$. The limit is unchanged if one takes $i+k$ modulo $M$, or replaces $Z_M$ by
 $ sum_(z in Y) [z]_x [z]_y H(z)_0, quad H(z)=((t z)^k)_(k>=0), $
-for any $M$ integral letters with distinct residues. The latter assertion for $x!=y$ uses the auxiliary convention, taking degree cutoffs first. These errors are also $o(1)$ when $D$ is of order $(log M)^2$ and $W=D+O(1)$.
+for any $M$ integral letters with distinct residues. For $x!=y$ take degree cutoffs first. These errors are also $o(1)$ when $D$ is of order $(log M)^2$ and $W=D+O(1)$.
 ]
 #proof[
 For $0<K<M$ let $Z^-$ keep $i<M-K$ and $k<K$. If $W>0$ and $K<=M\/2$, the log cost of replacing $Z_M$ by $Z^-$ is at most
@@ -1308,7 +1351,7 @@ also for $x=y=o$.
 
 == Separated ends
 
-We will need a comparison for a finite alphabet $E$ on which a group acts freely and transitively. Use full taps on a nonempty set $K$, and optionally copies of a column $U(z)$ at other sites, on the same letter $z$. Assume that a column can be discarded, duplicated and shifted by a fixed group element by integral maps. For this comparison use an abelian group and columns over the base field. The argument works as well for columns over a finite extension if all the individual lists used for product equalities are equivalent to base arrays.
+We will need a comparison for a finite alphabet $E$ on which a group acts freely and transitively. Use full taps on a nonempty set $K$, and optionally copies of a column $U(z)$ at other sites, on the same letter $z$. Assume that a column can be discarded, duplicated and shifted by a fixed group element by integral maps. For this comparison take an abelian group.
 
 Write $b_K (P)$ for the cost of adding the columns at $P$ to the taps, and $w_K (P)=(W(K union P)-W(K))log abs(E)$ for the cost with full taps instead. For two single sites $p,r$,
 $ b_K (p)+b_K (r)-b_K ({p,r})<=
@@ -1320,7 +1363,7 @@ $ frac(log abs(E),2) integral_0^(2 pi)(-h_K (u)-R abs(u dot e))_+ dif theta=O(lo
 Intermediate taps on a segment are free. Consequently, writing $b(x,y)=b_({x,y})(0)$,
 $ b(x,y+R e)+b(x-R e,y)<=b(x,y)+O(log abs(E)\/R). $ <two-ends>
 
-Apply this comparison to the $M$th roots of unity for $M$ prime to the residue characteristic, with $U(z)=((t z)^k)_(0<=k<M)$. Their reductions are distinct. Duplication uses $z^M=1$ and shifts are diagonal. Every list of full taps and these columns is equivalent to a base tensor. Apply the Fourier matrix at each tap. The sum over the group vanishes unless the total exponent is zero modulo $M$, in which case it equals the unit $M$. Hence the auxiliary convention suffices. With two taps the increment is precisely the cyclic version of $G_M$, up to the geometric tail.
+Apply this comparison to the $M$th roots of unity for $M$ prime to the residue characteristic, with $U(z)=((t z)^k)_(0<=k<M)$. Their reductions are distinct. Duplication uses $z^M=1$ and shifts are diagonal. Apply the Fourier matrix at each tap. The sum over the group vanishes unless the total exponent is zero modulo $M$, in which case it equals the unit $M$. With two taps the increment is precisely the cyclic version of $G_M$, up to the geometric tail.
 
 For fixed $x$ the increment decreases when the other endpoint moves farther out on a ray, by the copying bound for ordinary taps. Indeed the increment of adding a tap is at most its cost from the existing taps alone, proved by the same mixing argument with an independent list of *only* those taps, as in #citekey("ATG"), Section B2. The monotonicity passes to $g$. With $R=(log M)^2$ use #result("11.2") in the two-end bound. The reverse inequality in the limit follows from the nested interval inequality and $g>=0$. We obtain
 $ g(x,y)=lim_(R arrow.r infinity)(g(x,y+R e)+g(x-R e,y)). $ <ends>
@@ -1382,7 +1425,7 @@ $ A_q (x,y)&=g_a (x,y)-g_(q a)(x,y), \
  C_q (-y,-x)&=T_a (-y,-x)-T_(q a)(-y,-x). $
 ]
 #proof[
-*Lower bound for the sum.* The overlap inequality in #result("10.2") persists with these weights if the wire term is replaced by the weighted two-site value. We give the changes. Use an integral splitting algebra for $Z^q-1$, successively adjoining roots by monic equations and dividing out the corresponding linear factors. The result is finite free over $O$ with a basis containing one. The roots are units, so the expansion of the two grouped maps and the conditional inverse multiplication in that proof are integral.
+*Lower bound for the sum.* The overlap inequality in #result("10.2") persists with these weights if the wire term is replaced by the weighted two-site value. We give the changes. All roots of $Z^q-1$ are units, including when the list has repetitions, so conditional cancellation of the multipliers is integral.
 
 In the common sites take $P$ unweighted and $Q$ weighted, the case needed here. The row $X^b B_j$ in the overlap proof is homogeneous of degree $b+q-1-j$. Thus after agreement of the two words the retained tensor has the desired weight $t^b$, with an extra factor $t^(q-1-j)$ in each slot. For a class $E$ of length $m$ and digit sum $l$ the shared label now contributes
 $ norm(P-Q)log abs(E)-a(m(q-1)-l). $
@@ -1418,13 +1461,13 @@ Put $b(x,y)=f_s (T)-D log q$ for the action on the separate points, with its par
 
 *Lower bound.* Use the basis $1,z,dots,z^(q-1)$ on the module, where $z$ denotes the coordinate function on $X$. It is integral by the unit differences. Identify the output with its dual by top coefficient extraction as in #result("10.2"). The part of least total degree of the action tensor is exactly $U_q$ weighted at zero. Integral degree extraction gives $b(x,y)>=A_q (x,y)$.
 
-*Specialization.* We give a rule for integral restrictions depending on an auxiliary variable. Suppose a finite input over the base field produces an array polynomial in a variable $u$ via local maps with entries in $O_L ((u))$, the Laurent series with integral coefficients and finite pole order over a fixed finite extension. After any further integral restrictions suppose the constant term is over the base field. Its value is at most the input value. Indeed in the $m$th power extract the constant term. Each grouped map has pole order $O(m)$, so only polynomially many tuples of exponents contribute. Each tuple uses integral maps over the extension. Descent by the fixed basis expansion of #result("9.2") costs $O(1)$, and ordinary addition costs $O(log(m+1))$.
+*Specialization.* If local maps with entries in $O((u))$ produce an array with no negative powers of $u$, its constant term has value at most that of the input. Indeed in the $m$th power extract the constant term. Each grouped map has pole order $O(m)$, so only polynomially many tuples of exponents contribute. Each tuple uses integral maps and ordinary addition costs $O(log(m+1))$. Divide by $m$.
 
-Put $Q(Z)=product_(xi in X)(Z-xi)$. Choose $M$ letters $w$ with distinct residues in a finite extension. Write $U(y)=((t y)^i)_(0<=i<q)$. Use the $q M$ letters
+Put $Q(Z)=product_(xi in X)(Z-xi)$. Choose $M$ letters $w$ with distinct residues. Write $U(y)=((t y)^i)_(0<=i<q)$. Use the $q M$ letters
 $ y_(xi w)(u)=xi+u w\/Q'(xi). $
 Every $Q'(xi)$ is a unit. Differences between two letters have unit leading coefficient, at degree zero for different $xi$ and degree one otherwise. The Vandermonde matrix and its inverse thus have entries in $O_L ((u))$.
 
-Apply the evaluation construction of #result("11.2") to $Z_(q M)$ truncated to the first $q k$ powers, for $1<=k<M$. At zero form both $U(y)$ and the first $k$ powers of $t^q Q(y)\/u$ on the letter $y=y_(xi w)(u)$. This uses allowed maps since $t^q Q(y)$ is integral polynomial in $t y$ and the combined degree is at most $q k-1$. The resulting array is polynomial in $u$, since $Q(y)$ vanishes at zero. Its constant term has the two independent tapped letters $xi,w$, with the readings $U(xi)$ and $((t^q w)^j)_(0<=j<k)$. Interpolation in $w$ gives the restriction $Z^-$ of #result("11.2") with multiplier $t^q$ and cutoff $k$. Thus the constant term gives a product of base arrays. Subtract $D log(q M)$, take $k=floor(M^(1\/3))$ and let $M$ grow. This gives $b(x,y)<=g_a (x,y)-g_(q a)(x,y)$, which is $A_q (x,y)$ by #result("11.4").
+Apply the evaluation construction of #result("11.2") to $Z_(q M)$ truncated to the first $q k$ powers, for $1<=k<M$. At zero form both $U(y)$ and the first $k$ powers of $t^q Q(y)\/u$ on the letter $y=y_(xi w)(u)$. This uses allowed maps since $t^q Q(y)$ is integral polynomial in $t y$ and the combined degree is at most $q k-1$. The resulting array is polynomial in $u$, since $Q(y)$ vanishes at zero. Its constant term has the two independent tapped letters $xi,w$, with the readings $U(xi)$ and $((t^q w)^j)_(0<=j<k)$. Interpolation in $w$ gives the restriction $Z^-$ of #result("11.2") with multiplier $t^q$ and cutoff $k$. Subtract $D log(q M)$, take $k=floor(M^(1\/3))$ and let $M$ grow. This gives $b(x,y)<=g_a (x,y)-g_(q a)(x,y)$, which is $A_q (x,y)$ by #result("11.4").
 
 *Inversion.* The difference in #result("11.4") has the angular Mellin formula in #result("11.3") with $B_a-B_(q a)$ in place of $B_a$. The integral operator $L mapsto J$ of Section 10.6 has multiplier $1\/c_rho$ also for these functions and $rho>1$, by the same integration by parts. At zero the functions and their scaled derivatives decay exponentially. Thus the increment is obtained by integrating this operator applied to $B_a-B_(q a)$ over directions, evaluated at $p(u)$ of Section 10.6. Indeed $p(u)$ is the projected minimum in #result("11.3") after negating the direction. Use Mellin uniqueness on $1<"Re" rho$.
 
@@ -1454,7 +1497,7 @@ as $R$ grows. To see this, tile the nonnegative orthant by boxes of side $L$ in 
 $ b^(D\/W) product_i (1-exp(-a_i\/W))^(-1) $
 in exponential units, negligible compared with $abs(E_R (l))^(D\/W)$. The full boxes are supplied by a wire carrying the box index and a product of the one-variable arrays of cutoff $L$ with multipliers $t_i$. Add the box offset at the output. Conversely restrict to the interior ranges in #result("11.2") in each coordinate so there is no carry. The output then recovers the whole box index. Take $R$ and then $L$ to infinity. The same limit holds with $alpha+gamma in E_R (l)$. The interior lower bound is unchanged, and output projection gives the upper bound.
 
-*Interpolation.* Set $l=r d$. For $alpha in E_R (l)$ take points $w_alpha$ on a product grid in a finite extension. In coordinate $i$ the value depends only on $alpha_i$ and distinct levels have distinct residues. Evaluation on this set of the monomials in $E_R (l)$ is invertible integrally. Indeed use the products of the one-variable Newton polynomials vanishing at all earlier levels in their coordinate. The set of exponents is closed under decreasing coordinates, so this is a triangular change of basis and the diagonal evaluations are units.
+*Interpolation.* Set $l=r d$. For $alpha in E_R (l)$ take points $w_alpha$ on a product grid. In coordinate $i$ the value depends only on $alpha_i$ and distinct levels have distinct residues. Evaluation on this set of the monomials in $E_R (l)$ is invertible integrally. Indeed use the products of the one-variable Newton polynomials vanishing at all earlier levels in their coordinate. The set of exponents is closed under decreasing coordinates, so this is a triangular change of basis and the diagonal evaluations are units.
 
 For each $p in P$ put
 $ Y_(p,alpha)=p+u (dif Q(p))^(-1) w_alpha, $
@@ -1466,7 +1509,7 @@ Start with $Z_(R+C)(r,t)$. At its output index evaluate the monomials on the let
 
 The constant term gives the desired action times the grid readings. Using grid interpolation in both endpoint bases as in #result("11.2") recovers $Z_R (l,t^([d]))$ with $alpha+gamma in E_R (l)$. More precisely, the coefficient vector interpolating the monomial of exponent $alpha+gamma$ agrees with its coordinate vector in that range. Outside this range each output exponent $eta$ satisfies $l dot eta<R<=l dot (alpha+gamma)$. Thus the local weight sum $l dot (alpha+gamma-eta)$ is nonnegative and picks out the required array at zero. First apply the specialization rule to the constant term, then extract weight zero by powering. This uses only finitely many $gamma$, since we can start with $l dot gamma<R$. Since $abs(E_(R+C)(r))\/abs(E_R (l)) arrow.r q$, subtraction gives the asserted bound.
 
-*Equality.* Under the additional hypothesis reduce monomials using the given relations. The box $0<=alpha_i<d_i$ spans all functions, by integral separation of the points. Its size is $q$, so it is a basis. The corresponding monomials times $t^alpha$ give a basis of the order, since the coefficient condition makes every reduction in the scaled generators integral. Use the top coefficient pairing as in #result("10.2"). Extracting the first nonzero total exponent in the stated order gives exactly the product of the weighted tensors in #result("11.4") with one weighted site and multipliers $t_i$. Over an extension the extraction descends by the same bounded basis expansion. This proves the reverse bound.
+*Equality.* Under the additional hypothesis reduce monomials using the given relations. The box $0<=alpha_i<d_i$ spans all functions, by integral separation of the points. Its size is $q$, so it is a basis. The corresponding monomials times $t^alpha$ give a basis of the order, since the coefficient condition makes every reduction in the scaled generators integral. Use the top coefficient pairing as in #result("10.2"). Extracting the first nonzero total exponent in the stated order gives exactly the product of the weighted tensors in #result("11.4") with one weighted site and multipliers $t_i$. This proves the reverse bound.
 ]
 
 #cor("11.6", [Four points])[
@@ -1514,7 +1557,7 @@ $ c d\/n <=liminf_(s arrow.r 0^+) D_s\/s <=limsup_(s arrow.r 0^+) D_s\/s <=d\/n.
 #proof[
 The upper bound follows from #result("9.2"). We claim that for distinct integral letters $xi_i$ with arbitrary reductions the value on $t xi_i$ is bounded above by the common-contact formula of #result("11.1") at $h=v(t)>0$.
 
-In Section 11.6 replace $xi_i$ by $xi_i+epsilon^(-1)b_i$ with $b_i$ of distinct residues in a finite extension. Form $Q,y_(xi w)$ as there, with $u=epsilon^N$ for a large integer $N$. Differences of deformed letters have unit leading coefficient in $epsilon$, of order $-1$ between clusters and $N+n-1$ within one cluster. Inverting these differences preserves integrality of Laurent coefficients. Thus the local maps have integral coefficients and poles of order $O(N)$ for fixed alphabet and cutoffs.
+In Section 11.6 replace $xi_i$ by $xi_i+epsilon^(-1)b_i$ with $b_i$ of distinct residues. Form $Q,y_(xi w)$ as there, with $u=epsilon^N$ for a large integer $N$. Differences of deformed letters have unit leading coefficient in $epsilon$, of order $-1$ between clusters and $N+n-1$ within one cluster. Inverting these differences preserves integrality of Laurent coefficients. Thus the local maps have integral coefficients and poles of order $O(N)$ for fixed alphabet and cutoffs.
 
 Expanding $Q(y_(xi w))\/u$ gives $w$ up to terms of order at least $N-C$ for fixed $C$. The output therefore has the former constant term in $u$, a polynomial in $epsilon^(-1)$ of bounded degree, plus terms of order $N-O(1)$ or higher. For the $m$th power take $N$ a sufficiently large multiple of $m+1$. Its constant term in $epsilon$ is exactly the unperturbed tensor power. The grouped pole orders are $O(m^2)$, so the specialization rule still costs only logarithmically in $m$.
 
@@ -1681,7 +1724,7 @@ Root at the junction and undo the split matrices of #result("D") at infinity. Th
 #set par(justify: false, leading: 0.55em)
 #bib("ALP")[J. Alman, B. Li and K. Pratt. _The edge of the asymptotic spectrum of tensors._ #arxiv("2604.01386"), Theorems 1.5 and 1.6.]
 #bib("Ami")[O. Amini. _Logarithmic tree factorials._ #arxiv("1611.02142"), Section 1.]
-#bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ Preprint, 14 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238")[Local functionals and comparison, Sections A1–A3]. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[Angular additivity, Section D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[Mellin inversion, Section F6].]
+#bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ Preprint, 14 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L1208")[Local functionals and comparison, Sections A1–A4]. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[Angular additivity, Section D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[Mellin inversion, Section F6].]
 #bib("Ba")[S. Barez. _Tensor semistability and asymptotic slice rank over arbitrary fields._ #link("https://hexagonmath.org/pdf/2612.01299v1")[Hexagon 2612.01299v1], Sections 2–3.]
 #bib("BC")[J.-B. Bost and H. Chen. _Concerning the semistability of tensor products in Arakelov geometry._ #arxiv("1203.0216"), Proposition 4.2.]
 #bib("Ch")[G. Chenevier. _The $p$-adic analytic space of pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings._ #arxiv("0809.0415"), Theorem 2.12.]
@@ -1691,7 +1734,7 @@ Root at the junction and undo the split matrices of #result("D") at infinity. Th
 #bib("CY")[H. Chen and Y. Yuan. _On the tensor product of semistable Hermitian adelic vector bundles over an adelic curve._ #arxiv("2611.28474"), Proposition 5.1.]
 #bib("DM1")[H. Derksen and V. Makam. _Polynomial degree bounds for matrix semi-invariants._ #arxiv("1512.03393"), Theorem 1.8.]
 #bib("DM2")[H. Derksen and V. Makam. _Algorithms for orbit closure separation for invariants and semi-invariants of matrices._ #arxiv("1801.02043"), Section 2.2.]
-#bib("EG")[OpenAI. _Euclidean geometry in the asymptotic spectrum of tensors._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L407-L493")[Relocating one tensor index, Section 3.2].]
+#bib("EG")[OpenAI. _Euclidean geometry in the asymptotic spectrum of tensors._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L407-L493")[Section 3.2] and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L237-L270")[Lemma 2.3].]
 #bib("EM1")[Y. El Maazouz. _The Gaussian entropy map in valued fields._ #arxiv("2101.00767"), Theorem 3.5.]
 #bib("EM2")[Y. Elmaazouz. _How to tropicalize a non-Archimedean lattice._ #arxiv("2512.12127"), Theorem 1.10.]
 #bib("FK")[V. Franjou and W. van der Kallen. _Power reductivity over an arbitrary base._ #arxiv("0806.0787"), Proposition 6 and Theorem 12.]
@@ -1700,7 +1743,7 @@ Root at the junction and undo the split matrices of #result("D") at infinity. Th
 #bib("HI")[H. Hirai and M. Ikeda. _A cost-scaling algorithm for computing the degree of determinants._ #arxiv("2008.11388"), Section 4.]
 #bib("IQS")[G. Ivanyos, Y. Qiao and K. V. Subrahmanyam. _Constructive noncommutative rank computation is in deterministic polynomial time._ #arxiv("1512.03531"), Section 1.]
 #bib("LM")[J. M. Landsberg and M. Michałek. _A $2 n^2-log(n)-1$ lower bound for the border rank of matrix multiplication._ #arxiv("1608.07486").]
-#bib("Mar")[D. Marker. #link("https://homepages.math.uic.edu/~marker/valued_fields.pdf#page=40")[_Model Theory of Valued Fields._] University of Illinois at Chicago, 2018, Corollary 4.11.]
+#bib("Mar")[D. Marker. #link("https://homepages.math.uic.edu/~marker/valued_fields.pdf#page=40")[_Model Theory of Valued Fields._] University of Illinois at Chicago, 2018, Theorem 4.4 and Corollary 4.11.]
 #bib("MM")[OpenAI. _The matrix multiplication exponent is nine fourths._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/prices.tex#L238-L270")[Geodesic determination, Lemma 5.2].]
 #bib("SC")[S. Chen. _Tensor semistability from rectangular Specht lattices._ #link("https://hexagonmath.org/pdf/2611.00911v1")[Hexagon 2611.00911v1], Lemma 3.]
 #bib("SDW")[K. Sakabe, M. L. Doğan and M. Walter. _Strassen’s support functionals coincide with the quantum functionals._ #arxiv("2601.21553").]
@@ -1708,3 +1751,4 @@ Root at the junction and undo the split matrices of #result("D") at infinity. Th
 #bib("VZ")[P. Vrana and J. Zuiddam. _The asymptotic spectrum of tensors is connected._ #arxiv("2611.34664"), Theorem 1.9.]
 #bib("YG")[R. Yan and T. Gan. _Approximate slice rank at finite and infinite places._ #arxiv("2612.27001"), Section 5.]
 #bib("Zho")[H. Zhou. _Asymptotic spectral geometry and the complexity of tensors._ #arxiv("2611.38525"), Theorem 3.24.]
+#bib("Zui")[J. Zuiddam. #link("https://staff.fnwi.uva.nl/j.zuiddam/diss/diss_v2.pdf#page=40")[_Algebraic complexity, asymptotic spectra and entanglement polytopes._] PhD thesis, University of Amsterdam, 2020 revision, Corollary 2.18.]
