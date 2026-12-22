@@ -35,23 +35,24 @@
 }
 #let targets = (
   "Theorem A": 5,
+  "Theorem 9.14": 68,
   "Theorem 9.13": 67,
   "Lemma 6.7": 33,
-  "Theorem G": 89,
-  "Theorem F": 70,
-  "Corollary 10.4": 74,
+  "Theorem G": 91,
+  "Theorem F": 73,
+  "Corollary 10.4": 76,
   "Theorem B": 45,
   "Theorem E": 54,
   "Lemma 2.2": 5,
   "Lemma 2.3": 5,
   "Proposition 3.3": 13,
   "Proposition 4.3": 18,
-  "Corollary 11.6": 83,
-  "Theorem 11.9": 87,
-  "Theorem 11.8": 85,
-  "Theorem 11.7": 84,
-  "Theorem 11.1": 75,
-  "Theorem 10.2": 68,
+  "Corollary 11.6": 86,
+  "Theorem 11.9": 90,
+  "Theorem 11.8": 87,
+  "Theorem 11.7": 86,
+  "Theorem 11.1": 77,
+  "Theorem 10.2": 71,
   "Theorem 6.3": 26,
   "Corollary 3.4": 14,
   "Theorem 6.5": 30,
@@ -919,7 +920,7 @@ For $B_1$ mix in a small mass at $(1,1,3)$. The derivative of the entropy sum is
 = Choosing the observation <boundaries>
 
 == A finite scheme with a projection
-Labelled colengths suffice for the line calculations of Part II and the character formulas of Part IV. The evaluation maps retain the extra linear relations that distinguished the sample paths in Part VI. An abstract isomorphism of algebras need not preserve chosen generating coordinates.
+For the orders on page 29 the distinction appears in the square. Select the four labels $(i,5-i)$ for $1<=i<=4$. Their projected colengths are nine and eight, respectively. Theorem 9.14 explains how the tables on tensor powers recover the largest regular values. Recovering a chosen projection of the scheme is a separate issue. Part VI uses a marked linear relation for that purpose.
 
 == A function with its critical scheme
 The differential kernel in Part V tests stationary heights. To test generation of a chosen complete intersection ideal, write the gradient as a matrix times a minimal list of generators. Generation is equivalent to invertibility of this matrix at the closed point by Nakayama's lemma. Real inertia can depend on this matrix. Even identical lists of critical values must be interpreted with a labelling and the chosen real structure.

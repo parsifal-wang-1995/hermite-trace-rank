@@ -53,8 +53,8 @@
 #let proof(body, of: none) = [
   #emph[Proof#if of != none [ of #of].] #body#h(1fr)#box[$square.stroked$]]
 #let citekey(k) = ref-to("ref-" + k, [\[#k\]])
-#let bib(k, text) = block(above: 3pt, below: 3pt, breakable: false)[
-  #metadata(k)#label("ref-" + k)#grid(columns: (37pt,1fr), [#strong[\[#k\]]], text)]
+#let bib(k, text) = block(above: 4.8pt, below: 4.8pt, breakable: false)[
+  #metadata(k)#label("ref-" + k)#grid(columns: (44pt,1fr), [#strong[\[#k\]]], text)]
 #let GL = math.op("GL")
 #let SL = math.op("SL")
 #let Mat = math.op("Mat")
@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We identify the largest local value in arithmetic tensor geometry on a tree with a lattice minimum, geodesic interpolation of matrix metrics and a dual formula in terms of partition rank. Interpolation respects tensor products precisely for noncrossing cuts. Over a nontrivially valued field, ideal products in split orders determine every local functional. Joint marginal spectra of a Haar-random complex tensor give the Monge–Ampère measure. A Gauss evaluation tests their feasibility in every residue characteristic. For finite algebras, derivatives detect semisimplification, the trace discriminant and projected minor orders. We obtain a two-term asymptotic for lengths of Tor groups and exhibit a discriminant visible on a tripod but invisible in the plane.
+  *Abstract.* We identify the largest local value in arithmetic tensor geometry on a tree with a lattice minimum, geodesic interpolation of matrix metrics and a dual formula in terms of partition rank. Interpolation respects tensor products precisely for noncrossing cuts. Over a nontrivially valued field, ideal products in split orders determine every local functional. Joint marginal spectra of a Haar-random complex tensor give the Monge–Ampère measure. A Gauss evaluation tests their feasibility in every residue characteristic. Labelled evaluation on one split order can miss an unbounded gap in regular multiplication values. We prove that evaluation on tensor powers recovers the largest value and exhibit a discriminant visible on a tripod but invisible in the plane.
 ]
 
 = Introduction <intro>
@@ -101,7 +101,7 @@ With one cut all three lines give $log R_e (T)$. To use an arbitrary total lengt
 
 A split order $B$ of rank $n$ is a full lattice of functions on $n$ points, closed under multiplication and containing the unit. Over a nontrivially valued field #result("6.15") recovers every tripod value from actions $B times I arrow.r I$ on ideals. To test equality with the largest functional, regular multiplication on $B$ itself suffices. Allow the rank and order to vary.
 
-The action on the normalization evaluates functions separately at each point. Two orders can agree on the scalar evaluation values for every labelled subset while their regular multiplication log values differ by an arbitrarily large amount (#result("9.13")). What part of evaluation is visible in regular multiplication?
+The normalization evaluates functions separately at each point. Two orders can agree on all labelled subsets and still have arbitrarily different regular multiplication log values (#result("9.13")). Taking the same data on *tensor powers* restores the largest regular value at every scale. Over $QQ_p$ it restores the entire labelled order (#result("9.14")).
 
 Now take a commutative order over a discrete valuation ring. Give the two module sites distance $w=a+c$, with $a,c>0$. Let the algebra input initially act at the point between them at distances $a,c$. Move this input a distance $b$ along a third arm. Write $Pi_(a,b,c;s)$ for the largest tree value at valuation scale $s>0$. For $T:B times B arrow.r B$ we prove
 $ Pi_(a,0,c;s)(T)=w log n, $
@@ -150,7 +150,7 @@ The descriptions of marginal spectra by highest weights and of the average entro
 #table(columns: (23%, 77%), stroke: (x: none, y: 0.45pt + rgb("#cdd9d9")),
   inset: (x: 4pt, y: 4pt), align: (left, left),
   [Sections 2–6], [#result("A"), rigidity (#result("6.13")), split orders (#result("6.15")).],
-  [Sections 7–9], [#result("B") through #result("E"), ideal products (#result("9.6")).],
+  [Sections 7–9], [#result("B") through #result("E"), ideal products (#result("9.6")), recovery (#result("9.14")).],
   [Sections 10–12], [Plane values (#result("F"), #result("11.8")) and heights (#result("G")).],
   [Sections 13–14], [#result("H"), #result("I") and prescribed tensors (#result("14.1")).])
 
@@ -239,7 +239,7 @@ The functional extends to the completion by continuity. In fixed format $exp(f_s
 *Starting with a trivial valuation.* Now let $K$ have trivial valuation and $L$ nontrivial valuation. Take $z in L$ of order $b>0$. It is transcendental over $K$. It suffices to extend first to $K(z)$, with valuation $b$ times order at zero. This time prescribe the homomorphism on the larger subsemiring of direct sums of $z^j X_j$, $j>=0$, with $X_j$ over $K$ and $X_0!=0$, and on zero. Set
 $ Phi(X)=sum_j lambda^j phi(X_j), quad lambda=exp(-s b\/W). $
 This rule is additive and multiplicative on presentations. Suppose $X$ is an integral restriction of $Y$ over $K(z)$. Group the summands in their $N$th powers by total exponent $d$, calling the constant arrays in these groups $X_(N,d),Y_(N,d)$. All exponents are $O(N)$. Expand the grouped maps at zero. Comparing coefficients of $z^d$ and folding the ordinary sum gives
-$ phi(X_(N,d))<= (1+d)^abs (J) sum_(e<=d) phi(Y_(N,e)). $
+$ phi(X_(N,d))<= (1+d)^(abs(J)) sum_(e<=d) phi(Y_(N,e)). $
 Indeed the grouped map at each site contributes a nonnegative power at most $d$. Zero padding does not change values. Multiply by $lambda^d$ and sum. Since $lambda<=1$ we get $Phi(X)^N<= "poly"(N) Phi(Y)^N$. Taking roots proves monotonicity and hence independence of presentation.
 
 *Restoring the other arrays.* Write $psi$ for an extension on the semiring with a unit entry. For every integral array put $F(X)=psi(1 ⊕ X)-1$. This is monotone and nonnegative. Expanding $(1 ⊕ X) ⊕ (1 ⊕ Y)$ and $(1 ⊕ X) ⊠ (1 ⊕ Y)$ gives additivity and then multiplicativity. It agrees with $phi$ on integral base arrays. On integral scalars it equals $exp(-s v\/W)$. Indeed units have value one. For positive orders bound powers on both sides by powers of one prescribed scalar of positive order, rounding the exponent ratio up and down. Thus entry selection gives positivity on nonzero arrays. Extend $F$ by clearing scalar denominators. Multiplicativity on scalars makes this independent of the choice and preserves monotonicity.
@@ -1627,7 +1627,7 @@ $ sup_(S!=emptyset,s>0) frac(abs(Z_U (S;b,w,s)-Z_V (S;b,w,s)),s)
 $ L_y={a in O^l:v(U^"T" a)>=y}. $
 Its determinant order is $Psi_U (y)$ by Smith reduction, the sum of the negative parts of the finite orders of $U(y)$. Thus over a local field with residue size $Q$ and normalized valuation the joint upper tail is $Q^(-Psi_U (y))$ at integral $y$, as in #citekey("EM1"), Theorem 3.5.
 
-To test exact finite values $y$, reduce the forms $z^(-y_i) u_i^"T"$ on $L_y$. For any subset $J$ their residue rank is the right derivative at zero of $Psi_U (y+t bold(1)_J)$. Indeed the added determinant cost is $sum_a (t-alpha_a)_+$ for the orders of the indicated forms on $L_y$. Real shifts may be computed after extension, since the Smith bases still compute $L_y$ there. Exact values occur precisely if all reduced forms can be simultaneously nonzero. For infinite residue field test each separately by finite avoidance. For finite residue size $Q$ the proportion avoiding all zeros is $sum_J (-1)^abs (J) Q^(-"rank"_J)$ by inclusion and exclusion.
+To test exact finite values $y$, reduce the forms $z^(-y_i) u_i^"T"$ on $L_y$. For any subset $J$ their residue rank is the right derivative at zero of $Psi_U (y+t bold(1)_J)$. Indeed the added determinant cost is $sum_a (t-alpha_a)_+$ for the orders of the indicated forms on $L_y$. Real shifts may be computed after extension, since the Smith bases still compute $L_y$ there. Exact values occur precisely if all reduced forms can be simultaneously nonzero. For infinite residue field test each separately by finite avoidance. For finite residue size $Q$ the proportion avoiding all zeros is $sum_J (-1)^(abs(J)) Q^(-"rank"_J)$ by inclusion and exclusion.
 
 For prescribed infinite coordinates restrict to their common kernel. Choose an independent subset $J$ spanning their columns. On the kernel the new minor orders on the remaining labels are $d_U (I union J)-d_U (J)$. Indeed split the integral kernel off by Smith reduction. In any nonzero minor containing the columns $J$ all complementary rows must occur, giving the determinant factor of order $d_U (J)$. Conversely compute $d_U (I)$ from valuation vectors by adding labels in order. Each increment is the least valuation at the new label when all preceding coordinates are infinite, by the same kernel identity. Stop at the first infinite increment.
 
@@ -1945,6 +1945,63 @@ On duplication the limiting log value as $v(u) arrow.r infinity$ lies between th
 ]
 
 By #result("9.4") the valuation vector sets also agree. For each fixed pair the same construction works over $QQ_p$ for all sufficiently large primes by keeping the nonzero rational minors of the unscaled matrices units. In that case even the laws of the coordinate valuations agree.
+
+== What the tensor powers restore
+
+Let $B subset O^E$ be a split order over any valued field of Section 2. Fix the labels in $E$. Write $M$ for its evaluation matrix, with rows indexed by $E$ and columns by a lattice basis, and $g=M^(-1)$. For $r>=1$ let $B_r=B^(⊗ r)$ and $d_r (S)$ be the least order of a maximal minor of the rows $S subset.eq E^r$ of $M^(⊗ r)$. Use order zero on the empty set.
+
+#theorem("9.14", [Recovery from the powers])[
+The following data determine one another.
++ The projected determinant orders $d_r (S)$ for all $r,S$.
++ The numbers $h_r (y)=nu(g^(⊗ r) y)$ for all $r$ and all vectors $y$ on $E^r$ with entries in the prime field.
++ All largest tree values obtained as follows. Use tensors with entries in the prime field in the labelled coordinates. At each site use finite direct sums of tensor products of $K^E$ and its dual. Compute the value in the bases induced by a lattice basis of $B$ and its dual basis.
+
+In particular the labelled evaluation tables of all powers at one fixed tripod and scale determine the largest values of regular multiplication on $B$ at *all* placements on trees and all scales. For a discrete valuation, finitely many powers suffice for each fixed tensor and tree, simultaneously in the lengths and scale. Over $QQ_p$ the tables determine the labelled lattice $B$ itself.
+]
+
+Here the evaluation tables refer to subsets on the normalization as in #result("E"). By that theorem and #result("9.4") the first data can equally be given by the valuation vector sets of all powers. The theorem uses only the original order and its powers. In particular it does not require adjoining a prescribed vector as in #result("6.5").
+
+*Increasing a contact.* For any full lattice $L$ of functions on a finite set write $d_L (P)$ for its projected determinant order on $P$ and $d(L)$ for the order on the entire set. If all pairs of labels in $E$ have projected order zero then $B=O^E$. Indeed for any label one can separate it from each other label by a function taking values one and zero on that pair, then multiply these functions. Otherwise some pair has positive order $b$, and the projection on this pair is
+$ D_1=O(1,1)+O(0,z), quad v(z)=b. $
+This follows by subtracting constants. Write $D_a$ for the analogous lattice with $z^a$, $a>=1$ integral.
+
+We can read the tables of $B_r$ tensored with arbitrary copies of $D_1$ by restricting labels in the extra factors to the chosen pair. In fact we can use arbitrary $D_a$ in their place. For a subset $S$ of the labels of $L ⊗ D_a$, let $P$ denote the labels where the zero bit is selected. Pull $S$ back to $S'$ by sending a bit string of length $a$ to one exactly when all its bits are one. Then
+$ d_(L ⊗ D_1^(⊗ a))(S') = d_(L ⊗ D_a)(S)+(2^a-2)d_L (P)+a(2^(a-1)-1)b abs(P). $ <increase-contact>
+Indeed at the bit string indexed by $U subset.eq [a]$ the values have the form
+$ sum_(J subset.eq U) z^(abs(J)) X_J, quad X_J in L " independently". $
+At each label in $P$ we observe all proper subsets. By inclusion and exclusion we obtain the individual terms for proper $J$. Replace the empty term by the sum of those terms. This also amounts to replacing $X_emptyset$ on the source by itself plus a combination of the other variables, preserving independence. The new sum and the value on the all-one string give the $D_a$ part. The nonempty proper terms on $P$ contribute the two remaining summands. This proves the #link(<increase-contact>)[identity], which can be applied successively.
+
+*Testing membership.* Put $L=B_r$ and $N=abs(E)^r$. For an integer vector $y$ on these labels, read in $K$, and an integer $c>=0$, we claim that the tables give
+$ d(L+z^c "diag"(y)L). $ <membership-cost>
+Start with a variable $Y$. Introduce variables $Z_1,dots,Z_l$ in order, with each equation setting $Z_j$ plus a sum of distinct earlier variables equal to zero. Arrange that for every $i$ some variable $V_i$ among these and $Y$ represents $y_i Y$. This is possible by negation, copying by two negations, and addition. An empty sum gives zero.
+
+Take one more variable $X$ and choose $a>=1$ with $a b>=d(L)$. Tensor $L$ with $D_a$ for $X$ and with $D_(a+c)$ for each of the other $l+1$ variables. At every label $i$ select the zero string, the indicator strings of the variables on the left of each equation, and the string selecting $X,V_i$. The strings are distinct since each equation introduces a variable and only the last string uses $X$.
+
+Subtract the zero-string values. Divide each equation row by $z^(a+c)$ and the final row by $z^a$. In the subset expansion, identify each singleton variable with its vector in $L$. The degree-one terms give the $l$ left sides on independent vectors in $L$, followed at label $i$ by $X_i+z^c (V_i)_i$. The equation values range independently over $L^l$. Eliminating them by triangular integral operations on the source and target gives the image
+$ L^l ⊕ (L+z^c "diag"(y)L). $
+This contains $z^a O^(N(l+1))$ by the adjugate formula. The higher terms land in that sublattice since the equation rows omit $X$. All their source variables are independent of the degree-one variables, so the image is unchanged. Restoring the constant and the row divisions, the selected determinant order is
+$ (l+1)d(L)+N b (l(a+c)+a) + d(L+z^c "diag"(y)L). $
+This proves the #link(<membership-cost>)[claim].
+
+The last term equals $d(L)$ exactly when $z^c y in L$, since $L$ is an order containing the unit. Thus we can test $c b+h_r (y)>=0$. For a nonzero prime-field vector first clear denominators and remove any common prime factors of positive order so that $y$ is integral with a unit entry. Then $-r d(B)<=h_r (y)<=0$ by the adjugate formula and integrality of $M$. Applying the test to $y^(⊗ j)$ replaces $h_r (y)$ by $j h_r (y)$. The thresholds $-c b\/j$ recover the number. For an integer-normalized discrete valuation we can simply take $j=b$ and finitely many $c$. Over $QQ_p$ membership of rational vectors determines the lattice by density.
+
+*The reverse direction.* For $A=M^(⊗ r)$ complementary minors give
+$ d_r (S)=v(det A)+nu(limits(⋀)_(i in E^r without S) A^(-1) e_i). $
+Use $S=emptyset$ to recover the determinant term first. Exterior powers embed in tensor powers by alternating sums with no division. This preserves minimum orders since distinct basis wedges have disjoint word supports. Hence the $h_r$ give all the displayed quantities.
+
+*Polynomial measurements.* The second data occur at a single site by #result("2.1"). We prove that they suffice for the third. They already give the entry orders of prime-field arrays transformed by mixed tensor products of $g$ and $g^(-"T")$. Indeed the latter matrix is the exterior power of degree $abs(E)-1$ of $g$ divided by $det g$, up to signed basis changes. Use the same exterior embedding and take minima on direct sums.
+
+Write the array to be measured as $X=(limits(⨂)_i R_i (g))X_0$ with the indicated mixed actions and $X_0$ over the prime field. For each form $P$ of #result("3.3") use independent square matrices of variables $A_i$ at the sites. It suffices to know the coefficient order of
+$ P((limits(⨂)_i A_i)X)=P((limits(⨂)_i A_i R_i (g))X_0), $ <regular-polynomial>
+since at order-zero Gauss variables each $A_i$ is integral invertible. This is substitution in a fixed prime-field polynomial. On the space $V$ of linear polynomials the substitution acts by the direct sum of copies of $R_i (g)$, one per row. On degree $d$ it acts by the corresponding symmetric power.
+
+In characteristic zero take the $j$th power of the polynomial and polarize in degree $D=j d$. This equivariant map into the tensor power replaces a coefficient indexed by counts $alpha$ by the coefficient divided by $binom(D,alpha)$ on each word of those counts. The resulting entry order is known. It differs from $j$ times the desired order by at most $O(log(D+1))$, since the multinomial valuations vanish or are bounded by the number of base-$p$ carries times $v(p)$ in a fixed number of variables. Divide by $j$ and pass to the limit. In the discrete case an error strictly below one unit after division suffices by rounding up. A zero polynomial is detected directly.
+
+In characteristic $p>0$ take a power $Q$ of $p$ greater than $d$. Write $b_0=dim V$ and $D=b_0 (Q-1)$. Truncate the symmetric algebra by the $Q$th powers of the coordinate variables. This is invariant by Frobenius. The top degree $D$ transforms by $det^(Q-1)$, as seen on diagonals, permutations and shears. Multiplication pairs degrees $d$ and $D-d$ perfectly by complementary monomials. Since degree $d$ is unchanged, pulling back this pairing from degree $D-d$ to its tensor presentation gives an equivariant injection
+$ "Sym"^d V arrow.r (V^*)^(⊗(D-d)) ⊗ (⋀^(b_0) V)^(⊗(Q-1)). $
+It has a linear left inverse over the prime field, so it preserves entry orders. The mixed tensor calculation therefore gives the #link(<regular-polynomial>)[required coefficient order] also in this case. The finite list in #result("3.3") is independent of lengths and scale. This finishes the proof. #h(1fr)#box[$square.stroked$]
+
+For example take $x=(1,2,3,4)$ and the orders over $QQ[[z]]$ spanned by $1,z^2 x,z^3 (x^2+epsilon x^3),z^4 x^3$, with $epsilon=0,1$. All projected colengths agree for one copy, as verified on page 29 of the application notes. In the square select $(i,5-i)$ for $1<=i<=4$. On that set $y=5-x$. Up to order three the available functions are $1,x,y,x^2+epsilon x^3,y^2+epsilon y^3$, with respective costs $0,2,2,3,3$. For $epsilon=0$ their rank is three, and $x^3$ enters at order four, giving colength nine. For $epsilon=1$ the two cubics are independent modulo $1,x$, giving colength eight.
 
 = Comparison with the plane <plane>
 
@@ -3013,8 +3070,8 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 
 #heading(numbering: none)[References]
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
-#set text(size: 9.7pt)
-#set par(justify: false, leading: 0.44em)
+#set text(size: 10.3pt)
+#set par(justify: false, leading: 0.51em)
 #bib("ALP")[J. Alman, B. Li and K. Pratt. _The edge of the asymptotic spectrum of tensors._ #arxiv("2604.01386"), Theorems 1.5–1.6.]
 #bib("Ami")[O. Amini. _Logarithmic tree factorials._ #arxiv("1611.02142"), Section 1.]
 #bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ 14 Dec. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L1208")[Sections A1–A4], #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[F6].]
