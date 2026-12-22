@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry of finite algebras
 
-[**Paper** · 58 pages](paper.pdf)  ·  [**Application notes** · 26 pages](notes.pdf)
+[**Paper** · 58 pages](paper.pdf)  ·  [**Application notes** · 29 pages](notes.pdf)
 
 Which invariants of a finite algebra can we read by moving one tensor index? We start with the local rules of arithmetic tensor geometry. On a line they force a unique value, computed by optimizing over lattices. On a branching tree they still determine evaluation on the separate points of a split finite scheme. Varying the input lattice connects these formulas to matrix semi-invariants and representations. In the plane a class of evaluation tensors can be reconstructed by integrating measurements on lines. Over a number field one height inequality combines the tree values at all finite places.
 
@@ -45,7 +45,9 @@ The notes cover [integral actions](notes.pdf#page=7), [normalization](notes.pdf#
 
 In a [covariance model](notes.pdf#page=17) two positive sample paths have absolute alternating Morse counts **2 and 0**. [Regular multiplication](notes.pdf#page=19) and [evaluation on the normalization](notes.pdf#page=20) give identical scalar values on every labelled subset, for every planar placement and scale. [Corollary 11.6](paper.pdf#page=50) explains the four-point calculation. Even the sets of valuation vectors agree. A linear relation retained by the integral action distinguishes the two cases.
 
-A [six-variance model](notes.pdf#page=21) gives a stronger limitation. The alternating count differs on two intervals of a real parameter. Even countably many adaptive scalar tests of the largest tree functional on rationally parametrized tensors cannot distinguish the two intervals in general, by [Corollary 3.4](paper.pdf#page=7). The [whole family of marked rows](notes.pdf#page=22) recovers the parameter. This concerns access through those tests alone. Directly observing the sample gives additional information.
+A [six-variance model](notes.pdf#page=21) gives a stronger limitation. The alternating count differs on two intervals of a real parameter. By [Corollary 3.4](paper.pdf#page=7), any countable adaptive sequence of scalar tests on meromorphic tensor families gives the same answers outside a countable exceptional set, for fixed local functionals on trees or in the plane. The [whole family of marked rows](notes.pdf#page=22) recovers the parameter. Direct access to the sample gives additional information.
+
+The [centered Smith orders](notes.pdf#page=16) bound the absolute alternating count by the multiplicity of zero, with the same parity. For every $n\ge 2$ a [single model](notes.pdf#page=26) has $n^2$ real critical sheets with the same labelled colengths and realizes **every allowed count** up to $n$. The construction uses [positive interpolation](notes.pdf#page=25) with the minimum number of variances needed for arbitrary small plane jets of the given degree in fixed coordinates.
 
 ## Sources and reproduction
 

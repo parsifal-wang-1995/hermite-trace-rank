@@ -264,10 +264,14 @@ Consequently $d_(e j)=-(w_e\/s)log p_(e j)+k_e$ is feasible whenever $sum_e k_e=
 ]
 
 #cor("3.4", [Specialization on a real parameter line])[
-Consider a deterministic experiment whose only observations are largest tree values over $RR((z))$ with $v(z)=1$. At each step specify a tree and a tensor with entries in $RR(u)((z))$ to be specialized at an unknown real $u$ in an open set. The choice may depend on previous answers. Even a countable sequence of such observations has a common transcript outside a countable exceptional set. Each observation may return the entire function of the positive edge lengths and scale.
+Let $u$ vary on a connected real interval. Consider deterministic experiments whose only answers are scalar values of fixed local functionals on trees or in the plane over $RR((z))$ with $v(z)=1$. Each query specifies a tensor of Laurent series in $z$ over the field of meromorphic functions of $u$, the functional and the placement. These choices may depend on earlier answers. Even countably many queries have a common transcript outside a countable set. A query to the largest tree functional can return the entire function of positive edge lengths and scale.
 ]
 #proof[
-For a fixed query exclude the poles of the countably many rational coefficients. In the finite list of #result("3.3") exclude also the zeros of the leading coefficient of each nonzero invariant series. Then all orders are constant, including infinite ones. Zero tensors are detected by the entries, which also handle single sites. Continue on the resulting common branch of answers and take the countable union of the exceptional sets.
+Exclude all coefficient poles, a countable set. For a largest tree value #result("3.3") suffices. Exclude also the zeros of the leading coefficients of nonzero polynomial evaluations there. The orders are then constant, including infinite ones. Use the entries themselves for the zero test and single sites.
+
+For an arbitrary fixed functional first truncate to finitely many Laurent terms. If uncountably many parameter values give log value at most $a$, so does every allowed parameter value. Indeed the entries in the $N$th power are linear combinations of polynomially many products of the finitely many coefficient functions, by counting multiplicities. On their span evaluations at the indicated parameters span the dual, by the identity theorem. Interpolate the power using that many specializations. The coefficients are real constants, so the sum bound costs $O(log(N+1))$ before division by $N$. Thus the log value equals its supremum outside a countable set, by testing rational $a$ below that supremum.
+
+Remove the countable exceptions for all truncations and pass to the limit. The omitted tail has value tending to $-infinity$ by the entry bound in fixed format. Finally follow the common branch of answers and take the countable union of exceptions.
 ]
 
 = Canonical lattices and the local optimality test <optimum>

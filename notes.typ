@@ -733,10 +733,10 @@ At the center over $CC$, the squares of $x plus.minus y\/sqrt(t)$ vanish and the
 Append the evaluation row $tau(1,c,0,0)$ at a leaf. Theorem 6.5 gives unchanged value exactly for $c=-t$. Its equality set as $c$ varies determines $t$. For the two specified inputs $t=plus.minus 1\/3$ the single choice $c=1\/3$ suffices.
 
 #panel[
-Given only answers from the largest tree functional, even countably many row tests cannot determine the alternating count for every admissible real $t$. This includes adaptive choices based solely on previous answers.
+Given only scalar answers on trees or in the plane, even countably many such row tests cannot determine the alternating count for every admissible real $t$. This includes adaptive choices based solely on previous answers.
 ]
 
-Indeed Corollary 3.4 applies to every tensor expression over $RR(t)((tau))$, with arbitrary positive lengths and scales. The weights and the model are rational in $t$. All sheet coefficients are rational in $t$ as well, since at each step implicit lifting solves a linear system with the displayed nonzero determinant. Thus outside a countable exceptional set the entire sequence of answers is constant. Both parameter intervals still contain admissible points. One can even supply the unmodified planar readings above for free.
+Corollary 3.4 applies to every tensor expression over $RR(t)((tau))$. In each query fix the local functional independently of $t$ once the previous answers are given. The weights and the model are rational in $t$. All sheet coefficients are rational in $t$ as well, since at each step implicit lifting solves a linear system with the displayed nonzero determinant. Thus outside a countable exceptional set the entire sequence of answers is constant. Both parameter intervals still contain admissible points. One can even supply the unmodified planar readings above for free.
 
 This claim concerns access through the stated scalar tests. The entries of the actual sample or a signed Hessian measurement provide additional data.
 
@@ -775,6 +775,68 @@ Take $d=M+1$. Match the jet of $g=lambda(f(x,0)-f(0,0))$ for small $lambda>0$. W
 After that coordinate change write $G(x,p)$ for the profile at nearby weights, with $G(x,0)=g(x)$. The sample derivatives and one span the gradient quotient of $g$. Write $lambda(f(x,u)-f(x,0))=sum_i u_i h_i (x,u)$ and put $H=G+sum_i v_i h_i$. By #link("https://webhomes.maths.ed.ac.uk/~v1ranick/papers/greuel.pdf#page=82")[local analytic finiteness] and Nakayama's lemma,
 $ h_i=c_i+sum_j b_(i j) partial_(p_j)G + X_i dot nabla_x H, $
 where $c_i,b_(i j)$ depend on parameters alone. Use $v=(1-r)u$, $p'_j=sum_i u_i b_(i j)$, $x'=sum_i u_i X_i$ from $r=0$ to one. The derivative of $H$ is $-sum_i u_i c_i$. These flows preserve $u$ and stay near the positive sample after shrinking the germ. This proves the local statement. The extra square preserves the index, and the analytic coordinate changes preserve the critical algebra and multiply the Hessian determinant by a unit.
+
+#pagebreak()
+#labeltext[VI   /   THE NUMBER OF VARIANCES]
+= Matching all plane jets <design>
+
+#panel[
+For $k=2$ a fixed rational model of the form on page 23 can match every sufficiently small profile jet through any fixed degree $d>=1$ with zero constant term using exactly
+$ N=binom(d+2,2) $
+diagonal variances. This number is minimal for matching all such jets in the fixed coordinates. The normalized data have only $N-1$ parameters, and the map to the jets is polynomial.
+]
+
+We need $N$ points giving invertible evaluation and strictly positive weights matching $B$ through degree $d$. Let $m$ be the least odd integer greater than $d$ and $l=floor(d\/2)+1$, so $m l=N$. Take the vertices of a regular $m$-gon at each of $l$ positive radii, with the same angular positions on each circle.
+
+== Choosing the radii
+Let the squared radii range over $0<=r_1<=dots<=r_l=1$. As on page 23 use the Dirichlet average $X$ of the vertices, allowing repeated points. Write $mu$ for the law of $norm(X)^2$. Its support is $[0,1]$ since the outer polygon contains the origin and the Dirichlet law has full support on the simplex.
+
+Take the monic polynomial $P$ of degree $l-1$ orthogonal to lower degrees for $(1-u) dif mu(u)$. Its roots are simple and interior. Otherwise multiplying by the factors at interior sign changes contradicts orthogonality. The ordered roots followed by one define a continuous self-map of the closed simplex of squared radii. Indeed moments are continuous and the Gram matrix is positive definite. Take a Brouwer fixed point.
+
+These radii give Gauss–Radau quadrature. Interpolation at the $r_i$ integrates polynomials of degree at most $2 l-2$ exactly, by division by $(u-1)P(u)$. The weights are positive by applying exactness to squared cardinal polynomials. Spread each weight evenly on its circle. Writing $z=x+sqrt(-1)y$, both laws annihilate $z^a overline(z)^b$ for $a!=b$ and $a+b<=d$ by rotation. The remaining moments agree by quadrature.
+
+== Invertibility
+Group the same monomials by $a-b$ modulo $m$. Within a group all exponents $a+b$ are distinct by parity, since $m$ is odd and $d<m$. Residue zero gives $l$ powers. For $1<=j<m$, differences $j,j-m$ give $1+floor((d-j)\/2)$ and $1+floor((d-m+j)\/2)$ powers. Their sum is $l$ since $d=m-1$ or $m-2$. Angular Fourier inversion leaves a generalized Vandermonde matrix on the positive radii in each group, invertible by Descartes’ rule of signs. Small rational perturbations preserve invertibility and positivity of the unique moment solution, now rational by the expansion of $B$. The jet argument on page 24 finishes the construction.
+
+#pagebreak()
+#labeltext[VI   /   SHARPNESS IN ALL DEGREES]
+= All counts allowed by the centered bound <sharp>
+
+#panel[
+For every $n>=2$ one rational three-dimensional linear covariance model admits positive sample arcs with rational polynomial entries with $n^2$ simple real critical sheets at a collision. The entire labelled colength table is the same, $m_0=n$, and the possible $abs(M(-1))$ include *every* integer between zero and $n$ congruent to $n$ modulo two. We can use $binom(n+3,2)$ variances.
+]
+
+== A family of polynomials
+Choose a rational monic polynomial $h$ of degree $n+1$ with simple real roots and distinct critical values. Start with distinct rational roots. Under $h(u) mapsto h(u)+delta u$, the derivatives of the critical values at $delta=0$ are the distinct critical points. A small rational $delta$ separates these values while preserving the simple real roots. Write $a_i$ for the $n$ critical points and $h_i=h(a_i)$. The minima are negative and the maxima positive.
+
+Let $c$ range from below all minima to zero, excluding the critical values. With a large positive integer $L$ put
+$ F=x^(n+1)(h(y\/x)-c)+L tau integral_0^x product_(j=1)^(n-1)(v-j tau) dif v. $
+The first term denotes its polynomial expansion. Put $x=tau X$, $y=tau Y$ and divide the gradient by $tau^n$. Since the second component is $X^n h'(Y\/X)$, all solutions satisfy
+$ Y=a_i X, quad G_i (X)=(n+1)(h_i-c)X^n+L product_(j=1)^(n-1)(X-j)=0. $
+At $X=0$ the second component forces $Y=0$, where the first is nonzero. For sufficiently large $L$, uniformly on the bounded parameter interval, $n-1$ simple roots stay near the integers. The last is real, simple and large. The first roots are analytic through $c=h_i$ by the implicit function theorem applied after division by $L$, and the last is meromorphic by the sum of the roots.
+
+== The signs
+The determinant of the scaled Jacobian is $h''(a_i) X^(n-1) G_i'(X)$, by differentiation along the line. At the small roots near $j$ its sign is that of $h''(a_i)(-1)^(n-1-j)$. Their total cancels, since either $n$ or $n-1$ is even. At the last root its sign is that of $h''(a_i)(h_i-c)$, using that the root is extreme. The sum therefore starts at zero for even $n$ and one for odd $n$, drops by two at every minimum and ends at $-n$.
+
+#pagebreak()
+#labeltext[VI   /   SHARPNESS IN ALL DEGREES]
+= Passing the example to a covariance model <lift>
+
+Use the model of page 25 for $d=n+1$. Choose its weights so that the profile has total jet $epsilon F$ in $x,y,tau$ through degree $n+1$, for a fixed small positive rational $epsilon$. More explicitly, match the jet of $B+epsilon F$ in $S_w$ through this degree, since $B(0)=1$ and $F$ is homogeneous of that degree. This uses the inverse evaluation matrix with the nonzero multinomial factors in the geometric series for $S_w$. The weights can be taken polynomial in $c,tau$ with rational coefficients. They are uniformly positive for bounded $c$ and small $tau$ by the strictly positive solution at $epsilon=0$.
+
+Substitute $x=tau X,y=tau Y$ and divide the gradient by $epsilon tau^n$. This gives the previous system plus terms of order at least one in $tau$. The four-sheet argument on page 21 therefore applies at every simple solution, preserving all signs. Every series coefficient of the lifted solutions is meromorphic on a neighborhood of the closed parameter interval, since the next coefficient solves a linear system with meromorphic entries and nonzero determinant away from the excluded values.
+
+== Checking the lattice
+The initial forms of the central gradient have degree $n$ and no common projective zero. Indeed such a zero would require $h_i=c$. As in the four-sheet example the associated graded quotient is a homogeneous complete intersection. Its Hilbert series is
+$ (1+z+dots+z^(n-1))^2. $
+Thus the local length is $n^2$. A homogeneous monomial basis also gives a basis at the leading $n^2$ solutions on the previous page. The highest-degree parts of the equations there are the same two forms, so degree reduction spans and the number of points gives independence.
+
+In the integral evaluation matrix factor $tau^j$ out of each row of degree $j$. The remaining matrix is invertible on reduction by the preceding observation. Thus the Smith list contains degree $j$ with the indicated Hilbert multiplicity. Every Hessian determinant has order $2(n-1)$, so centering subtracts $n-1$ throughout. Exactly $n$ entries become zero.
+
+== Choosing arcs with identical measurements
+Choose a common monomial basis away from the finitely many zeros of a nonzero basis determinant. Each projected minor either vanishes identically or has a first nonzero coefficient meromorphic on a neighborhood of the same compact interval. Discard the poles and zeros of these finitely many leading coefficients. Then every projected colength is constant with the indicated labelling. Each interval of the sign calculation still contains rational parameters. This proves the claim on page 26.
+
+For any prescribed countable adaptive experiment in Corollary 3.4 we can also arrange identical answers. Here we allow real parameters depending on the experiment, since the exceptional set can be countably infinite.
 
 #topic("VII", "INVERSE PROBLEMS")
 = Two-dimensional endpoints <outlook>
