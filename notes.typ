@@ -67,7 +67,7 @@
 #let nav(dest) = context {
   let where = query(dest)
   if where.len() == 1 { link(dest, [#counter(page).at(dest).first()]) }
-  else { text(fill: red, [?]) }
+  else { panic("Invalid destination " + repr(dest)) }
 }
 #let disc = math.op("disc")
 #let tr = math.op("Tr")

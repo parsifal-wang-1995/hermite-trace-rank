@@ -36,7 +36,7 @@
 #let ref-to(key, body) = context {
   let loc = query(label(key))
   if loc.len() == 1 { link(loc.first().location(), body) }
-  else { text(fill: red, body) }
+  else { panic("Invalid reference " + key) }
 }
 #let st(kind, id, name, body) = block(above: 12pt, below: 9pt, breakable: false)[
   #metadata((kind, id))#label("res-" + id)#strong[#kind~#id]#if name != none [ (#name)]. #body]
@@ -48,7 +48,7 @@
   let loc = query(label("res-" + id))
   if loc.len() == 1 {
     link(loc.first().location(), [#loc.first().value.first()~#id])
-  } else { text(fill: red, [Result~#id]) }
+  } else { panic("Invalid result " + id) }
 }
 #let proof(body, of: none) = [
   #emph[Proof#if of != none [ of #of].] #body#h(1fr)#box[$square.stroked$]]

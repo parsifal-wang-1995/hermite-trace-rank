@@ -51,17 +51,37 @@ def render(stem: str) -> tuple[bytes, list[str]]:
     return data, texts
 
 
+def check_references(texts: dict[str, list[str]]) -> None:
+    def check_target(stem: str, number: str, label: str) -> None:
+        pages = texts[stem]
+        if not 1 <= int(number) <= len(pages):
+            raise ValueError(f"{stem}: invalid page {number} for {label}")
+        if re.match(r"(Theorem|Proposition|Corollary|Lemma) ", label):
+            if f"{label} (" not in pages[int(number) - 1]:
+                raise ValueError(f"{label} is missing from {stem} page {number}")
+
+    notes = (ROOT / "notes.typ").read_text(encoding="utf-8")
+    for label, number in re.findall(r'^\s*"([^"]+)": (\d+),$', notes, re.MULTILINE):
+        check_target("paper", number, label)
+
+    guide = (ROOT / "README.md").read_text(encoding="utf-8")
+    counts = re.findall(r"· (\d+) pages\]\((paper|notes)\.pdf\)", guide)
+    if {stem: int(n) for n, stem in counts} != {k: len(v) for k, v in texts.items()}:
+        raise ValueError("Check the page counts in README.md")
+    for label, stem, number in re.findall(
+        r"\[([^\]]+)\]\((paper|notes)\.pdf#page=(\d+)\)", guide
+    ):
+        check_target(stem, number, label)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare without writing")
     args = parser.parse_args()
 
     paper, pages = render("paper")
-    notes, _ = render("notes")
-    source = (ROOT / "notes.typ").read_text(encoding="utf-8")
-    for name, number in re.findall(r'^\s*"([^"]+)": (\d+),$', source, re.MULTILINE):
-        if f"{name} (" not in pages[int(number) - 1]:
-            raise ValueError(f"notes: {name} is no longer on paper page {number}")
+    notes, examples = render("notes")
+    check_references({"paper": pages, "notes": examples})
     for stem, data in (("paper", paper), ("notes", notes)):
         path = ROOT / f"{stem}.pdf"
         if args.check:
