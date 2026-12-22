@@ -21,7 +21,7 @@
     #align(center, counter(page).display())
   ])
 #set text(font: "Libertinus Serif", size: 11.1pt, fill: ink, lang: "en", hyphenate: true)
-#set par(leading: 0.62em, spacing: 0.96em, justify: true)
+#set par(leading: 0.615em, spacing: 0.94em, justify: true)
 #set heading(numbering: "1.1", supplement: [Section])
 #show heading.where(level: 1): it => block(above: 15pt, below: 8pt, sticky: true)[
   #set text(size: 16pt, fill: accent)
@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. A second measurement over all module lattices recovers integral conjugacy. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant in the valuation scale. When a group law extends over the order we reconstruct planar evaluation tensors from line values. Their first loss weights the discriminant by the exterior angle. For uniformly branching root clusters one triangle recovers the contact tree.
+  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. At a fixed placement and scale, varying the parameter and module lattices tests integral conjugacy. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant in the valuation scale. When a group law extends over the order we reconstruct planar evaluation tensors from line values. Their first loss weights the discriminant by the exterior angle. For uniformly branching root clusters one triangle recovers the contact tree.
 ]
 
 = Introduction <intro>
@@ -108,7 +108,7 @@ For a commutative action let $chi_i$ be the distinct characters over a splitting
 $ R_X (P;t)= min_y ( t log sum_j exp(-frac(alpha_j (Gamma,D(y)),t))-sum_i mu_i y_i ). $
 Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders. The formula in #result("E") passes directly from the original action to evaluations. It also specifies what is lost. The derivative depends on the multiplicities and the character lattice. The original finite-scale value can detect the failure of an integral splitting.
 
-For a general square linear family a determinant with matrix variables takes the place of the characters. The inverse in #result("B") shows that all measurements at *one* ratio $t$, with the input lattice allowed to vary, are equivalent to the normalized valuation of that determinant on lattices. For algebra representations this identifies the semisimplification (#result("8.2")). Moving the input past a module site and varying module lattices adds enough information for integral conjugacy (#result("8.3")). For arbitrary linear families an enlargement of the parameter space gives a criterion for left-right orbit closure intersection up to a unit scalar (#result("8.4")).
+For a general square linear family a determinant with matrix variables takes the place of the characters. The inverse in #result("B") shows that all measurements at *one* ratio $t$, with the input lattice allowed to vary, are equivalent to the normalized valuation of that determinant on lattices. For algebra representations this identifies the semisimplification (#result("8.2")). At a single placement and scale the supremum of the discrepancy over all parameter and module lattices reduces to that of individual matrices. Its vanishing characterizes integral conjugacy on each prescribed lattice (#result("8.3")). For arbitrary linear families an enlargement of the parameter space gives a criterion for left-right orbit closure intersection up to a unit scalar (#result("8.4")).
 
 == Relation to previous work
 We use the local rules in #citekey("ATG"). Our width agrees with those rules on a line and on each fixed planar triple. A general metric tree is a separate geometry. For the action of an order on its two generic points, #result("6.3") distinguishes these geometries by the large-scale decay of one tensor. No comparison across places of a number field is asserted.
@@ -684,40 +684,54 @@ The classical passage from a determinant to a semisimple representation is treat
 
 == Recovering an integral action
 
-There is a second observation on a line. For a module lattice $A$ write $nu_A$ for minimum entry order in any basis of $A$, and put
-$ eta_X (A,u)=max_(lambda in K) nu_A (X(u)-lambda I). $
-Taking $lambda$ equal to any diagonal entry attains the maximum. A scalar operator has value $+infinity$. To observe this number for $u in V$, put the parameter *outside* the segment joining the two module sites, at distance $delta>0$ from it. Use the pencil $I,z^l X(u)$ in the basis of $A$ for $l$ large enough to make it integral. By #result("6.3") the decay rate multiplied by $delta$, less $l$, gives $eta_X (A,u)$. A zero gap at every scale denotes infinity. The same construction works off the segment in the plane.
+Fix two module sites at distance $D>0$, a parameter site, $s>0$ and any local functional on a tree or in the plane. For a unital representation $X$ of $V$ write $F_X (A,P)$ for the log value with the same module lattice $A$ at both ends and a parameter lattice $P$. Write $L_D^A (X(u))$ for the matrix value of one operator in a basis of $A$. For two representations on the same labelled space put
+$ R&=sup_u abs(log "rank" X(u)-log "rank" Y(u)), \
+ E&=sup_(u,x,phi: phi x=0) abs(v(phi X(u)x)-v(phi Y(u)x)). $
+Take $log 0=-infinity$ and give identical infinities difference zero. For $S in GL_n (K)$ let $sigma_A (S)$ be the spread of its Smith orders in $A$.
 
-For $S in GL_n (K)$ put $sigma_A (S)=alpha_n (S)-alpha_1 (S)$ using Smith orders in $A$. This is the spread of the relative orders of $A$ and $S A$. It vanishes exactly when a scalar multiple of $S$ preserves $A$.
-
-#theorem("8.3", [Two positions on one line])[
-For two unital representations on the same labelled space,
-$ max( sup_P abs(kappa_X (P)-kappa_Y (P)), sup_(A,u) abs(eta_X (A,u)-eta_Y (A,u)) )
-= sup_A inf_(S X S^(-1)=Y) sigma_A (S). $
-Here two infinite orders have difference zero and the empty infimum is infinite. If the common value is finite, for *every* $A$ the inner infimum is attained and equals this value. In particular equal observations give conjugacy by an automorphism of any prescribed lattice. The conjugating matrix may depend on that lattice.
+#theorem("8.3", [One placement and one scale])[
+The full discrepancy reduces to individual matrices,
+$ sup_(A,P) abs(F_X (A,P)-F_Y (A,P))
+ &=sup_(A,u) abs(L_D^A (X(u))-L_D^A (Y(u))) \
+ &=max(D R,s E). $ <one-scale>
+The values agree on all lattices if and only if for every $A$ the actions are conjugate by an automorphism of $A$. The conjugacy may depend on $A$. If the semisimplifications agree, the discrepancy divided by $s$ is
+$ sup_A inf_(S X S^(-1)=Y) sigma_A (S), $
+with empty infimum infinite. When this is finite, the inner infimum is attained and has that value for *every* $A$.
 ]
 #proof[
-Every conjugacy gives identical $kappa$. Conjugating $X(u)-lambda I$ by $S$ decreases minimum order by at most $sigma_A (S)$ since $nu_A (S)+nu_A (S^(-1))=-sigma_A (S)$. Reverse the conjugacy and maximize over $lambda$ to get the lower bound on the right.
+Let $Delta,M$ be the two suprema. For $u!=0$ complete $u$ to a parameter basis and scale all other vectors by $z^t$. As $t$ tends to infinity the value tends to that of $X(u)$ by projection and the sum bound. Hence $Delta>=M$. Differing kernels give $M=R=infinity$.
 
-Suppose the left side is finite. Then the semisimplifications agree by #result("8.2") and #result("C"). Scalar actions are then equal, which also settles $n=1$. We show that for some $c in K^times$ and linear $ell$,
-$ Y(u)=c X(u)+ell(u)I. $ <affine-representation>
-For a nonzero vector $x$ and a nonzero covector $phi$ killing it, take a basis beginning with $x$ whose last dual vector is $phi$. Let $A_t$ scale the first basis vector by $z^(-t)$ and the last by $z^t$. Then
-$ lim_(t arrow.r infinity) (eta_X (A_t,u)+2t)=v(phi X(u)x). $
-Only the bottom left entry loses $2t$ in order, and every other entry loses at most $t$. The formula includes the case of a vanishing entry.
+For nonzero $x,phi$ with $phi x=0$ take a basis beginning with $x$ whose last dual vector is $phi$. Scale the first vector by $z^(-t)$ and the last by $z^t$, giving $A_t$. Then
+$ lim_(t arrow.r infinity) (L_D^(A_t)(X(u))-2s t)=-s v(phi X(u)x). $
+Indeed multiplying the matrix by $z^(2t)$ leaves only its bottom left entry in the limit. This gives $M>=s E$, including infinity.
 
-Parametrize $x=(w,1)$, $phi=(p,-p w)$ in fixed coordinates. The polynomials $phi X(u)x$ and $phi Y(u)x$ in $w,p,u$ therefore have the same zeros and bounded valuation difference elsewhere. Unless both vanish identically they are proportional. Indeed restrict to a line through two points where they are nonzero. Approaching each root over the algebraically closed field forces equal multiplicities, so the ratio is constant on the line. This gives one constant $c$ everywhere. Thus $Y(u)-c X(u)$ preserves every line in a dense chart, hence is scalar. If both polynomials vanish identically, both actions are scalar.
+Suppose $R,E$ are finite. Equality of kernels gives an isomorphism of the image algebras. We claim
+$ Y(u)=c X(u)+ell(u) I $ <affine-representation>
+for $c in K^times$ and linear $ell$. Parametrize $x=(w,1)$ and $phi=(p,-p w)$. The polynomials $phi X(u)x$ and $phi Y(u)x$ in $w,p,u$ have the same zeros and bounded valuation difference elsewhere. If nonzero they are proportional. Restrict to a line through any two points where they survive. Approaching each root over the algebraically closed field forces equal multiplicities, hence the ratio is constant. Thus $Y(u)-c X(u)$ preserves every line in a dense chart and is scalar. If both polynomials vanish identically both actions are scalar, hence equal by their common kernel and unit.
 
-For nonscalar $X$, all finite orders $eta_X$ shift by $v(c)$ and $kappa$ is unchanged. Thus the left side is $abs(v(c))$. Work modulo scalar matrices, denoting classes by bars. Multiplicativity gives
+Assume now $X$ nonscalar, so $E=abs(v(c))$. Modulo scalar matrices, multiplicativity gives
 $ (1-c) overline(X(u v))=ell(u) overline(X(v))+ell(v) overline(X(u)). $
-If $c=1$ then either $X=Y$ or $dim X(V)<=2$, by fixing $u$ with $ell(u)!=0$. If $c!=1$, put $U(u)=X(u)-ell(u)I\/(1-c)$. Each product $U(u)U(v)$ is scalar. If any product is nonzero, some $U(u)$ is invertible, forcing all $U(v)$ to be multiples of its inverse. Again $dim X(V)<=2$.
+For $c=1$ either $X=Y$ or the image has dimension two by fixing $u$ with $ell(u)!=0$. For $c!=1$ set $U(u)=X(u)-ell(u)I\/(1-c)$. Every product $U(u)U(v)$ is scalar. A nonzero such product makes $U(u)$ invertible and all $U(v)$ multiples of its inverse, again giving dimension two.
 
-When all these products vanish we have $X(u)=chi(u) I+U(u)$, $Y(u)=chi(u) I+c U(u)$ for the same $chi$. This description also applies if the common image algebra has dimension two and a nonscalar generator has only one eigenvalue. Indeed its minimal polynomial is quadratic, the nilpotent parts are multiples of a single square-zero matrix and the scalar parts agree by semisimplification. In either situation the sum of images of the $U(u)$ lies in their common kernel. Use a basis of $A$ adapted to this subspace by Smith reduction. Scaling the subspace by $c$ and leaving the complement fixed gives the required conjugacy of spread $abs(v(c))$.
+If all these products vanish then $X=chi I+U$, $Y=chi I+c U$ with $chi=ell\/(1-c)$ and $U(V)^2=0$. This covers also a two-dimensional image with a nonscalar generator having only one eigenvalue. Indeed its minimal polynomial is quadratic, and the isomorphism of images fixes the scalars and scales the square-zero line by $c$. In a basis of $A$ adapted to the sum of images of $U(u)$, scale this subspace by $c$ and leave a complement fixed. This subspace lies in the common kernel, giving a conjugacy of spread $E$. For any conjugacy $S$,
+$ abs(F_X (A,P)-F_Y (A,P))<=s sigma_A (S) $
+by clearing denominators in $S,S^(-1)$ on the module legs. As $S U(u) S^(-1)=c U(u)$, applying the bound to a nonzero $U(u)$ forces $sigma_A (S)>=abs(v(c))$. Here $R=0$ and $s E<=M<=Delta<=s E$.
 
-It remains to consider a two-dimensional image generated by an operator with distinct eigenvalues. Both actions are scalar on the same two summands. Equal semisimplifications allow only equality or exchange of the two characters, the latter with equal multiplicities and $c=-1$. In the exchange case let $P$ be projection onto the first summand along the second. In a basis of $A$ adapted to its image, $P$ has matrix $mat(I,H;0,0)$. Diagonalize $H$ by independent integral basis changes on the two blocks. Each resulting matrix $P_t=mat(1,t;0,0)$ is conjugate to $I-P_t$ by an integral involution, namely
+It remains to treat a two-dimensional image with two distinct characters. The induced automorphism fixes or exchanges them. In the latter case $c=-1$, $E=0$. Write $p>=q$ for their multiplicities in $X$. Then $R=log(p\/q)$ and $M>=D R$ by using a character idempotent in a split basis.
+
+In a basis of $A$ adapted to its image, the projection onto the first summand has matrix $mat(I,H;0,0)$. Diagonalize $H$ by independent integral changes on the two blocks. Each of the $q$ resulting pairs $P_t=mat(1,t;0,0)$ is conjugate to $I-P_t$ by an integral involution,
 $ mat(-t,1-t^2;1,t) quad "if " v(t)>=0, quad
   mat(-1,0;1\/t,1) quad "if " v(t)<0. $
-Taking their direct sum exchanges the characters with spread zero.
+Hence the two actions on each pair are integrally equivalent and either character can be selected by projection onto its diagonal entry.
+
+Supply $p$ copies of $Y$ by a wire of size $p$ between the module sites, keeping the parameter shared. Obtain $q$ copies of $X$ by retaining $q^2$ pairs for the paired blocks and using the remaining $q(p-q)$ pairs for the extra single characters. The operations are integral on the module legs. Interchanging $X,Y$ gives the reverse comparison, so $Delta<=D log(p\/q)$. When $p=q$ the block involutions give integral conjugacy on $A$. Otherwise the semisimplifications differ.
+
+In the infinite case the supremum of the infima is infinite by the same denominator bound, which holds for every $A$.
 ]
+
+Combining #result("8.2") with #result("8.3") gives an alternative using limits,
+$ sup_A inf_(S X S^(-1)=Y) sigma_A (S)=max(E,sup_P abs(kappa_X (P)-kappa_Y (P))). $
+To measure $E$ use $eta_X (A,u)=max_lambda nu_A (X(u)-lambda I)$, with entry orders in $A$. The pencil $I,z^l X(u)$ made integral has decay rate $(l+eta_X (A,u))\/delta$ in #result("6.3"), with zero gap denoting infinity. We have $E=sup_(A,u) abs(eta_X (A,u)-eta_Y (A,u))$. Indeed $eta_X (A_t,u)+2t arrow.r v(phi X(u)x)$ as above. Conversely $eta_X$ is the minimum of this valuation for $x in A$, $phi in A^*$, $phi x=0$. Test off-diagonal entries and use $x=e_i+e_j$, $phi=e_i^*-e_j^*$ for diagonal differences.
 
 == General linear families
 

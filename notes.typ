@@ -48,7 +48,7 @@
   "Theorem 10.2": 29,
   "Theorem 6.3": 16,
   "Theorem 8.3": 22,
-  "Proposition 8.4": 23,
+  "Proposition 8.4": 24,
   "Proposition 9.1": 24,
   "Proposition 9.3": 26,
 )
@@ -690,7 +690,7 @@ For example, with separated equations $G_i (x_i)=product_j (x_i-r_(i j))$ having
 == An algebra or a family of matrices
 Let $epsilon^2=0$ and let $epsilon$ act by $z^h E_(2 1)$ on $O^2$ with $h>=0$ and $v(z)=1$. The semisimplification is two trivial characters for every $h$. Every mixed derivative agrees, even if $epsilon$ acts by zero. Place the parameter beyond one module site at unit distance. On this lattice the decay rate is exactly $h$ by Theorem 6.3. For the zero action of $epsilon$ the gap vanishes identically.
 
-Theorem 8.3 combines these observations on all parameter and module lattices. Equality gives integral conjugacy on a prescribed lattice. For general linear families the transpose in Proposition 8.4 explains the role of enlarging the parameter space.
+Theorem 8.3 also uses just one placement and one scale. Vary both lattices, keeping the same module lattice at both ends. Individual matrices suffice for the same comparison. Equality for all choices gives integral conjugacy on any prescribed lattice. For general linear families the transpose in Proposition 8.4 explains the role of enlarging the parameter space.
 
 == More than one contact order
 For the roots $0,z^3,z,z+z^3$ the two pairs separate at order one, then both split at order three. The Smith list $0,1,4,5$ has successive differences $1,3,1$. By Theorem 11.7 one triangle over all scales recovers this tree. Uniform branching matters.
