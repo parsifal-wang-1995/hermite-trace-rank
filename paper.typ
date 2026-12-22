@@ -53,7 +53,7 @@
 #let proof(body, of: none) = [
   #emph[Proof#if of != none [ of #of].] #body#h(1fr)#box[$square.stroked$]]
 #let citekey(k) = ref-to("ref-" + k, [\[#k\]])
-#let bib(k, text) = block(above: 6pt, below: 6pt, breakable: false)[
+#let bib(k, text) = block(above: 4.4pt, below: 4.4pt, breakable: false)[
   #metadata(k)#label("ref-" + k)#grid(columns: (49pt,1fr), [#strong[\[#k\]]], text)]
 #let GL = math.op("GL")
 #let SL = math.op("SL")
@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* For a tensor on a metric tree, we identify the largest local value in arithmetic tensor geometry with a minimum over lattices. We recover these minima from asymptotic partition ranks with matrix costs on the tree cuts and prove the converse. A rank bound on the leaves characterizes all local functionals. Over an algebraically closed field each one defines a continuous plurisubharmonic metric on each projective tensor space. In equal characteristic their uniqueness is equivalent to uniqueness over the residue field. For finite algebras a mixed derivative recovers the semisimplification of a representation, and labelled measurements recover the tropical entropy polynomial. For Gorenstein orders the discriminant gives the leading term in the maximum length of certain Tor groups in tensor powers. The second term measures distance to the diagonal lattices in every residue characteristic. Regular multiplication detects the discriminant on a tripod but has constant planar value for monogenic orders with étale generic fiber. Over number fields we prove a height inequality with an entropy correction.
+  *Abstract.* We give three descriptions of the largest local value in arithmetic tensor geometry on a tree. A minimum over lattices agrees with geodesic interpolation of the matrix metrics on the cuts. Tensor powers recover these minima from partition ranks with valuation-dependent costs, and conversely. In equal characteristic uniqueness reduces to the residue field. For finite algebras a mixed derivative detects semisimplification and labelled measurements recover the tropical entropy polynomial. For Gorenstein orders the discriminant and the distance to diagonal lattices control the first two terms of a maximum of Tor lengths in tensor powers. Regular multiplication detects the discriminant on a tripod but has constant planar value for monogenic orders with étale generic fiber.
 ]
 
 = Introduction <intro>
@@ -90,7 +90,7 @@ The linear term is forced on the tree. In the plane #result("10.2") gives full v
 
 #table(columns: (20%, 80%), stroke: (x: none, y: 0.45pt + rgb("#cdd9d9")),
   inset: (x: 4pt, y: 4pt), align: (left, left),
-  [#result("A")], [Tree formula, leaf criterion (#result("6.6")) and partition rank (#result("6.9")).],
+  [#result("A")], [Tree formula, geodesics (#result("3.5")) and partition rank (#result("6.9")).],
   [#result("B")], [An inverse for the operation of moving one input.],
   [#result("C")], [The mixed derivative and a determinant with matrix variables.],
   [#result("D")], [The discriminant and ideal products (#result("9.5"), #result("9.6")).],
@@ -415,6 +415,49 @@ Exclude all coefficient poles, a countable set. For a largest tree value #result
 For an arbitrary fixed functional first truncate to finitely many Laurent terms. If uncountably many parameter values give log value at most $a$, so does every allowed parameter value. Indeed the entries in the $N$th power are linear combinations of polynomially many products of the finitely many coefficient functions, by counting multiplicities. On their span evaluations at the indicated parameters span the dual, by the identity theorem. Interpolate the power using that many specializations. The coefficients are real constants, so the sum bound costs $O(log(N+1))$ before division by $N$. Thus the log value equals its supremum outside a countable set, by testing rational $a$ below that supremum.
 
 Remove the countable exceptions for all truncations and pass to the limit. The omitted tail has value tending to $-infinity$ by the entry bound in fixed format. Finally follow the common branch of answers and take the countable union of exceptions.
+]
+
+== Interpolation of the matrix metrics
+
+Fix a tree with at least one edge and its physical spaces. Let the nonnegative edge lengths $w_e$ vary independently. On the projective space of tensors over a complete nonarchimedean field, possibly trivially valued, use the weight
+$ phi_w (T)=F(T)\/s $
+from #result("3.3"), evaluated over valued extensions as in #result("2.7"). We include vanishing lengths by continuity. Put $cal(H)_w (q)=sum_e (w_e\/s) H(q_e)$ for a tuple of probability vectors. The variation of $phi_w$ with $w$ is uniformly Lipschitz by the entropy formula.
+
+On a segment $0<=t<=1$, a *Fubini–Study segment* has the form of a Fubini–Study weight with each $log a_i$ affine in $t$. A *plurisubharmonic segment* is a decreasing limit of a net of such segments #citekey("Reb"). It is maximal between two endpoints if it joins them and dominates all such segments bounded above by them at the endpoints.
+
+#theorem("3.5", [Geodesic interpolation on a tree])[
+For any two nonnegative length vectors $u,v$, the family
+$ t mapsto phi_((1-t)u+t v) $
+is the maximal plurisubharmonic segment between $phi_u$ and $phi_v$.
+
+In particular for $sum_e w_e=1$ the weight $phi_w$ is obtained by successive geodesic interpolation of the matrix weights
+$ T mapsto frac(1,s) log sum_j exp(-s alpha_j (M_e (T))) $
+with barycentric coordinates $w_e$. Here $M_e$ is the flattening across $e$. The order of interpolation does not matter.
+]
+
+We first compute the sup norms on sections. Use the dimensions $N_e$ of #result("3.2"). In the network contraction $mu(A,z)$ let the vertices $A_x$ have independent entries and each edge pairing be diagonal with independent entries $z_(e j)$. For a form $P$ of degree $N$ write
+$ P(mu(A,z))=sum_m C_m (P)(A) z^m, quad sum_j m_(e j)=N. $
+Write $abs(C)_G$ for the largest absolute coefficient. Then
+$ norm(P)_w &:=sup_(T!=0) abs(P(T)) exp(-N phi_w (T)) \
+ &=max_m abs(C_m (P))_G exp(-N cal(H)_w (m\/N)), $ <section-norm>
+where the supremum allows arbitrary valued extensions.
+
+#proof(of: [the #link(<section-norm>)[norm formula]])[
+For positive lengths put a minimizing representation in Smith coordinates and pad by zeros. The vertices are integral. On an edge divide the values $abs(z_(e j))^(s\/w_e)$ by their sum to obtain probabilities $q_j$. The contribution of a monomial on that edge after normalization is
+$ product_j q_j^(w_e m_(e j)\/s)<=exp(-(N w_e\/s) H(m_e\/N)), $
+with equality at $q=m_e\/N$. This proves the upper bound. Conversely give the vertex variables order zero and the diagonal variables orders realizing any strictly positive probabilities in the Gauss rule. No monomials cancel there. The network cost bounds $F$ from above by compression. Approximating the desired probabilities gives the reverse bound. Pass to zero lengths by uniform continuity.
+]
+
+#proof(of: [#result("3.5")])[
+In #result("3.3") write a convex combination with coefficients $theta_l$. The expression to maximize is
+$ cal(H)_w (sum_l theta_l p^l)+sum_l frac(theta_l,d_l) log abs(f_l (T)). $
+Use zero contribution for an unused polynomial. Restricting the coefficients to multiples of $1\/k$ gives a Fubini–Study segment by clearing denominators and taking products of forms. The included coordinates have no common projective zero.
+
+The approximation is uniform in $T$ and $t$. Indeed round $k theta_l$ to the adjacent integers with total $k$ and expectation $k theta_l$. Such rounding exists since the vertices of the box cut by the sum constraint are integral. No missing polynomial enters. Choose an outcome which does not decrease the linear term. The entropy error tends uniformly to zero by continuity on compact simplices. Passing to a subsequence and adding vanishing constants as in #result("2.7") makes the approximation decreasing.
+
+By the #link(<section-norm>)[norm formula] $log norm(P)_w$ is convex in $w$. Hence a Fubini–Study segment below the two endpoints is below $phi_((1-t)u+t v)$ throughout, by applying convexity to each section separately. For a decreasing net with limit below the endpoints there, the same bounds hold eventually up to any fixed positive error by compactness of analytic projective space and continuity of the endpoint weights. This proves maximality.
+
+With just one positive length the value is the matrix value across that cut. Indeed the other pairings at length zero cost only minus $s$ times their least order. Absorb these scalars into the remaining pairing and contract integral maps on its two sides. Conversely realize the Smith decomposition at that cut and distribute the two integral matrices using identity wires on the remaining edges. With every length zero the same argument gives $phi_0 (T)=log max_i abs(T_i)$. This proves the last assertion by induction on the support of $w$.
 ]
 
 = Canonical lattices and the local optimality test <optimum>
@@ -2353,8 +2396,8 @@ At infinity undo the split matrices at the junction to get the diagonal tensor. 
 
 #heading(numbering: none)[References]
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
-#set text(size: 10.25pt)
-#set par(justify: false, leading: 0.55em)
+#set text(size: 10.1pt)
+#set par(justify: false, leading: 0.51em)
 #bib("ALP")[J. Alman, B. Li and K. Pratt. _The edge of the asymptotic spectrum of tensors._ #arxiv("2604.01386"), Theorems 1.5 and 1.6.]
 #bib("Ami")[O. Amini. _Logarithmic tree factorials._ #arxiv("1611.02142"), Section 1.]
 #bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ Preprint, 14 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L1208")[Local functionals and comparison, Sections A1–A4]. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[Angular additivity, Section D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[Mellin inversion, Section F6].]
@@ -2379,6 +2422,7 @@ At infinity undo the split matrices at the junction to get the diagonal tensor. 
 #bib("LM")[J. M. Landsberg and M. Michałek. _A $2 n^2-log(n)-1$ lower bound for the border rank of matrix multiplication._ #arxiv("1608.07486").]
 #bib("Mar")[D. Marker. #link("https://homepages.math.uic.edu/~marker/valued_fields.pdf#page=40")[_Model Theory of Valued Fields._] University of Illinois at Chicago, 2018, Theorem 4.4 and Corollary 4.11.]
 #bib("MM")[OpenAI. _The matrix multiplication exponent is nine fourths._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/prices.tex#L238-L270")[Geodesic determination, Lemma 5.2].]
+#bib("Reb")[R. Reboulet. _Plurisubharmonic geodesics in spaces of non-Archimedean metrics of finite energy._ #arxiv("2012.07972"), Definitions 4.1.1 and 4.1.3, Section 5.1.]
 #bib("SC")[S. Chen. _Tensor semistability from rectangular Specht lattices._ #link("https://hexagonmath.org/pdf/2611.00911v1")[Hexagon 2611.00911v1], Lemma 3.]
 #bib("SDW")[K. Sakabe, M. L. Doğan and M. Walter. _Strassen’s support functionals coincide with the quantum functionals._ #arxiv("2601.21553").]
 #bib("Val")[The Stacks Project Authors. _Valuation rings._ #link("https://stacks.math.columbia.edu/tag/00IA")[Lemma 10.50.2, Tag 00IA].]
