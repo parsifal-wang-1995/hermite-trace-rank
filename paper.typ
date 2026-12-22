@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We construct the largest local functional of arithmetic tensor geometry on a metric tree over a real-valued nonarchimedean field. It minimizes a sum of matrix costs over lattices. All local functionals agree on paths and on a shared label observed along separate branches. At a leaf, adjoining a slice tests membership in the integral span of the original slices. Moving an input admits a left inverse, which identifies a mixed derivative with the valuation of a matrix semi-invariant. For algebra representations this recovers the semisimplification. Varying both lattices at one placement and scale tests integral conjugacy. Labelled evaluations recover a tropical entropy polynomial and, over local fields, a joint valuation law. On a tripod regular multiplication detects the discriminant. In the plane its value is constant for monogenic orders with étale generic fiber. For evaluation on the normalization we give angular reconstruction formulas and recover uniformly branching contact trees from one triangle.
+  *Abstract.* On a metric tree the largest local functional of arithmetic tensor geometry minimizes a sum of matrix costs over lattices. All local functionals agree on paths and on a shared label observed along separate branches. At a leaf an additional slice tests membership in the integral span. Inverting the motion of an input identifies a mixed derivative with the valuation of a matrix semi-invariant. For algebra representations it recovers the semisimplification. Labelled evaluations recover the tropical entropy polynomial. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant, while evaluation on the normalization admits angular reconstruction formulas under specified contact hypotheses. Over number fields we bound the sum of local losses by an archimedean height with a correction from the entropies of the tree cuts.
 ]
 
 = Introduction <intro>
@@ -89,13 +89,14 @@ The linear term is forced on the tree. In the plane #result("10.2") gives full v
 == Main results <roadmap>
 
 #table(columns: (20%, 80%), stroke: (x: none, y: 0.45pt + rgb("#cdd9d9")),
-  inset: (x: 4pt, y: 4.6pt), align: (left, left),
+  inset: (x: 4pt, y: 4pt), align: (left, left),
   [#result("A")], [The largest value on a tree and uniqueness on paths.],
   [#result("B")], [An inverse for the operation of moving one input.],
   [#result("C")], [The mixed derivative and a determinant with matrix variables.],
   [#result("D")], [The discriminant as the first loss on a tripod.],
   [#result("E")], [Character measurements, projected minors and tropical entropy.],
-  [#result("F")], [Planar reconstruction and the angular discriminant formula.])
+  [#result("F")], [Planar reconstruction and the angular discriminant formula.],
+  [#result("G")], [A height inequality at all places of a number field.])
 
 #pagebreak(weak: true)
 == The mixed derivative
@@ -111,7 +112,7 @@ Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders
 For a general square linear family a determinant with matrix variables takes the place of the characters. The inverse in #result("B") shows that all measurements at *one* ratio $t$, with the input lattice allowed to vary, are equivalent to the normalized valuation of that determinant on lattices. For algebra representations this identifies the semisimplification (#result("8.2")). At one placement and scale varying both lattices reduces the conjugacy test to individual matrices (#result("8.3")). For arbitrary linear families an enlargement of the parameter space gives a criterion for left-right orbit closure intersection up to a unit scalar (#result("8.4")).
 
 == Relation to previous work
-We use the local rules in #citekey("ATG"). Our width agrees with those rules on a line and on each fixed planar triple. A general metric tree is a separate geometry. For the action of an order on its two generic points, #result("6.3") distinguishes these geometries by the large-scale decay of one tensor. No comparison across places of a number field is asserted.
+We use the local rules in #citekey("ATG"). Our width agrees with those rules on a line and on each fixed planar triple. A general metric tree is a separate geometry. For the action of an order on its two generic points, #result("6.3") distinguishes these geometries by the large-scale decay of one tensor. Our adelic comparison concerns the largest functional on the tree.
 
 For three collinear sites with trivial valuation the normalized exponential of the value is an edge case of Strassen's upper support functional. Alman, Li and Pratt prove the corresponding extraction and rigidity results #citekey("ALP"). For complex tensors the quantum functionals of #citekey("CVZ") agree with the support functionals for singleton weights #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for non-crossing cuts with the upper quantum functional #citekey("VZ"). The tree formula specializes to their characterization. Using exterior interpolation #citekey("EG"), #result("6.2") gives a quantitative reconstruction from Koszul flattenings. The proof of the product rule extends a determinant and permutation argument of Barez #citekey("Ba") to prescribed flags. We give a proof of the coefficient step in positive characteristic.
 
@@ -119,7 +120,7 @@ The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey
 
 
 == Organization
-Sections 2–6 prove the tree formula and rigidity results. Sections 7–9 treat the inverse problem for lattices, matrix families and orders. Sections 10–11 treat the plane, including the contact tree inverse in #result("11.7").
+Sections 2–6 prove the tree formula and rigidity results. Sections 7–9 treat the inverse problem for lattices, matrix families and orders. Sections 10–11 treat the plane. Section 12 combines the local tree inequalities over a number field.
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -1534,19 +1535,156 @@ Indeed these prefixes bound the shifted Smith sums above. Apply #result("2.2") a
 
 In the second set take $exp(-s y_i)=8\/7$ on the isolated root $z$, one elsewhere. This shift of magnitude below one affects precisely the prefix minima of size at least two, all involving $z$. The trial gives $(73+32 dot 7\/8)(3+8\/7)\/64=2929\/448$. Moving the parameter perpendicularly by $1\/1024$ preserves separation since the combined log change is at most $2 log(4)\/1024<log(2940\/2929)$.
 
+= Adelic comparison on a tree <adelic>
+
+We return to the arithmetic question that motivates local functionals. Let $K$ be a number field of degree $d$ and fix a nonzero $T$ over $K$ on a finite metric tree with at least one edge. Use all embeddings $sigma:K arrow.r CC$. For a place $v$ over a prime $l$ take the valuation $v(a)=-log abs(a)_v$ with $abs(l)_v=1\/l$, and weight $n_v=[K_v:QQ_l]\/d$. Thus for $a!=0$
+$ sum_(v " finite") n_v v(a)=frac(1,d) sum_sigma log abs(sigma(a)). $
+
+Write $H_0$ for the largest log value at trivial valuation and $p_e$ for its unique maximizing probabilities in #result("3.3"). Put $h_e=H(p_e)$, so $H_0=sum_e w_e h_e$. For the largest functional at $v$ put
+$ c_v=lim_(s arrow.r 0^+) frac(H_0-Pi_(s,v)(T),s), quad
+ B(p)=sum_x max_(e " incident to " x) h_e-sum_e h_e. $
+This correction depends only on the cut entropies and the tree. In fact it is the integral over $r>0$ of the number of connected components of the forest of edges with $h_e>=r$, retaining only their endpoints. Each component contributes one more vertex than edge. In particular $B(p)>=max_e h_e$.
+
+#theorem("G", [Tree height inequality])[
+All $c_v$ exist and vanish outside a finite set. For each $s>0$,
+$ sum_v n_v frac(H_0-Pi_(s,v)(T),s)
+ <=sum_v n_v c_v
+ <=frac(1,d) sum_sigma log norm(sigma(T))_"F"-frac(1,2)B(p), $ <height>
+where the sums on the left are over finite places and the norms are Frobenius norms. Equality holds throughout for a shared label of any size on all vertices.
+]
+
+There is a stronger version of the right side. Root the tree. On each complex tensor $Z=sigma(T)$ one may replace $log norm(Z)_"F"$ by
+$ log norm(Z')_"F" +sum_e sum_i p_(e i) log s_i (G_e^(-1)), $ <arch-cost>
+where $s_i$ are singular values in decreasing order. To obtain $Z'$ apply an arbitrary invertible map $G_e$ on the grouped physical space on the far side of each edge, starting with the descendants and working toward the root. The choices may differ at each embedding.
+
+For integral tensors the losses are nonnegative by #result("3.3"). Compare the simultaneous planar inequality of #citekey("ATG"), Theorem A3. Here the tree and its largest functional prescribe every local term. The logarithmic rank correction for two factors occurs in Bost and Chen #citekey("BC"), Proposition 4.2. For the singleton cuts of a star our estimate is closely related to the common-marginal inequality of Yan and Gan #citekey("YG"), Theorem 5.1. We use their strategy of controlling divisibility by a determinant on permutation modules. Here one set of edge permutations implements projections across all nested cuts. Selecting one incidence per vertex produces the forest correction above.
+
+*The local limit.* The probability projection of the polytope in #result("3.3") is independent of $v$, since nonvanishing is independent of the place. At $s=0$ strict concavity selects $p$. Compactness gives the limit $c_v$ as the smallest last coordinate over $p$, by comparing an optimizer at $s>0$ to this point and taking a convergent subsequence as $s$ decreases to zero. Only the finitely many places occurring in the nonzero polynomial evaluations can contribute. Moreover
+$ c_v=sup sum_e p_e dot alpha(D_e), $ <local-slope>
+over integral minimal representations after valued extension at $v$. Indeed the constraints of Section 3 bound every such sum by the indicated last coordinate. Conversely Gibbs evaluated at $p$ gives $H_0-Pi_(s,v)(T)$ at most $s$ times this supremum. This proves the first inequality and the formula.
+
+== The integral Specht lattice
+
+For a partition $lambda$ of $N$ with at most $m$ rows, take the orthonormal basis of words with letter counts $lambda_i$. A tableau fills the diagram by the slots $1,dots,N$. Its row word assigns to each slot its row. Alternate this word in each column, without dividing by a factorial, to obtain a polytabloid. Let $L_lambda$ be their integral span, $S_lambda$ the rational span and $f_lambda$ its dimension.
+
+The standard tableaux give an integral basis. Indeed their vectors span over $QQ$ by the determinant argument in #result("5.2"), and the distinct first words give a triangular minor with diagonal one. The signed column sum $C_lambda$ in the group algebra sends a vector in this word space to its pairing with the chosen polytabloid times that polytabloid, as in the proof of #result("5.4"). This proves absolute irreducibility of $S_lambda$, since a nonzero submodule pairs nontrivially with some translate and must then contain its orbit. On words of counts $mu$ it acts by zero unless $mu$ rearranged decreasingly is dominated by $lambda$, meaning that each of its prefixes is at most the corresponding prefix of $lambda$. Indeed any $j$ letters can occupy at most the first $j$ rows' worth of slots if no column repeats a letter. This distinguishes the modules, which exhaust the complex irreducibles of $S_N$ since partitions count conjugacy classes.
+
+#lemma("12.1", [Covolume])[
+For fixed $m$, uniformly in $lambda$,
+$ gamma_lambda:=frac(log "vol"(L_lambda),f_lambda)=O_m (sqrt(N)). $
+]
+For rectangles see Chen and Yuan #citekey("CY"), Proposition 5.1, and S. Chen #citekey("SC"), Lemma 3. For the sublinear estimates needed in height comparisons see also #citekey("YG"), Lemma 5.3. We give a direct argument using a second moment of the successive shapes.
+
+#proof[
+The integral Gram matrix gives $gamma_lambda>=0$. Filter $S_lambda$ by requiring that the last letter be at most $j$. The standard basis vectors whose last slot is in a row at most $j$ form a basis of this step. Indeed for a removable row $j$ projection onto last letter $j$ takes the standard polytabloids ending in that row to the standard basis of $S_(lambda-e_j)$, and kills earlier rows. Descend from the largest row.
+
+Take orthogonal successive differences $B_j$. The indicated projection on $B_j$ is a similarity by irreducibility under $S_(N-1)$. Its squared ratio $a_j$ satisfies $1\/j<=a_j<=1$. Indeed lifting one smaller standard polytabloid by adding the last box multiplies squared norm by $j$, and removing the preceding filtration step can only shorten the lift. Write $p_j=f_(lambda-e_j)\/f_lambda$, zero on nonremovable rows, and $q_i=lambda_i\/N$. Orthogonal projection of the integral basis gives
+$ gamma_lambda=sum_j p_j (gamma_(lambda-e_j)-frac(1,2)log a_j), $
+omitting zero terms and starting with covolume one for the empty diagram.
+
+There is a coupling of $j$ of law $p$ and $i$ of law $q$ with $i<=j$ and diagonal masses $p_j a_j$. Use the squared Hilbert–Schmidt norm of projection from $B_j$ onto last letter $i$, divided by $f_lambda$. The second marginal follows by slot symmetry, since each word contains $lambda_i$ occurrences of $i$. Thus
+$ -sum_j p_j log a_j<=m sum_j p_j (1-a_j)<=m bb(E)(j-i). $
+
+Choose a uniform standard tableau. Let $mu(k)$ be its shape through step $k$ and $j_k$ the row added then. The reverse transitions are exactly $p$ at each shape. The coupling implies $bb(E)mu(k)\/k$ dominates $lambda\/N$ for $k>=1$. Indeed deleting a letter from a later row leaves at least as many boxes in each prefix as deleting a uniformly chosen box. Iterate this conditional inequality.
+
+We claim $bb(E) norm(mu(k)-k lambda\/N)^2<=2 m k$. The sum of transpositions acts on $S_lambda$ by the scalar
+$ b(lambda)=frac(1,2) sum_i lambda_i (lambda_i-2i+1). $
+Read its coefficient at the original row word of a polytabloid. Swaps within rows contribute one and swaps within columns minus one, giving the stated content sum. No other swaps can return an alternated word to the original. Restriction through the orthogonal steps above and equality of traces of all transpositions now give, for $N>=2$,
+$ bb(E) b(mu(k))=frac(k(k-1),N(N-1)) b(lambda). $
+Consequently $bb(E) norm(mu(k))^2<= (k\/N)^2 norm(lambda)^2+2 m k$. Dominance gives $bb(E) mu(k) dot lambda>=(k\/N) norm(lambda)^2$ by summation by parts. This proves the claim.
+
+Sum the covolume recursion along the random tableau. Since $sum_k j_k=sum_i i lambda_i$, the upper bound is
+$ frac(m,2) sum_(k=1)^N sum_i i (lambda_i\/N-bb(E) mu_i (k)\/k)=O_m (sqrt(N)) $
+by the second moment estimate and Cauchy–Schwarz.
+]
+
+== Permutations on the edges
+
+Orient every edge away from the root. Give each edge $e=x y$ a permutation $g_e$ of $N$ copies. Choose permutations $h_x$ at the vertices with $g_e=h_x h_y^(-1)$. This is possible on a tree and unique up to common right translation. Put
+$ W(g)=(limits(⨂)_x h_x) T^(⊠ N), $
+where the action permutes slots in the physical leg at $x$. It is independent of the common choice. In any representation of $T$ this amounts to applying $g_e$ on the $x$ index of each pairing power $D_e^(⊗ N)$, since the copies of each vertex tensor are identical.
+
+Use the invariant inner product to view the action on $S_lambda$ as a two-leg tensor $M_lambda (g)$, rational since the Gram matrix is. Expand in the orthogonal basis of matrix coefficients,
+$ W(g)=sum_"shapes" J_(bold(lambda)) (limits(⨂)_e M_(lambda_e)(g_e)). $ <fourier>
+Here $bold(lambda)=(lambda_e)_e$ ranges over tuples of partitions of $N$, and $J$ is multilinear on one copy of $S_(lambda_e)$ per incidence, with values in the grouped physical spaces. It is defined over $K$ by uniqueness. The change $g_e mapsto k_x g_e k_y^(-1)$ acts by $k_x,k_y$ on the two legs, so $J$ intertwines independent permutations at the vertices, acting simultaneously on their incident slots.
+
+Among nonzero components maximize $sum_e w_e H(lambda_e\/N)$. Denote this coefficient by $J$.
+
+#lemma("12.2", [Divisibility and entropy])[
+Each selected diagram has at most $n_e$ rows at edge $e$. Let $a_v (J)$ be the minimum entry order on integral polytabloids at every incidence. For every integral minimal representation at $v$,
+$ a_v (J)>=sum_e lambda_e dot alpha(D_e). $ <divisibility>
+Along a sequence of degrees tending to infinity the selected $lambda_e\/N$ converge to $p_e$ on every edge.
+]
+#proof[
+Extend the expansion linearly to group algebra inputs. At edge $e$ use two arbitrary translates of the reference polytabloid, by $l_e,r_e$. Evaluate $W$ on $l_e C_(lambda_e) r_e^(-1)$ at all edges. A surviving component must be dominated at every edge by the selected shapes. Any strict domination would increase the entropy sum by strict Schur concavity and positivity of the lengths. Thus only the selected tuple survives. On that component the input is exactly the product of the two translated polytabloids by the rank-one action of the signed column sum. This evaluates $J$ with no denominators.
+
+On pairing powers we obtain products of minors whose sizes are the column heights. This proves both bounds by integrality at the vertices. For the trivial valuation the left side is zero, even after extension. Write $q_e=lambda_e\/N$. Gibbs at an optimizer gives
+$ H_0-sum_e w_e H(q_e)>=sum_e w_e sum_i q_(e i) log(q_(e i)\/p_(e i)). $
+Indeed the additional term $-sum_e q_e dot alpha(D_e)$ is nonnegative.
+
+To approach equality use the reductions at that optimizer. As in #result("5.1") approximate the $p_e$ by rational feasible probabilities preserving their ties and strict gaps, simultaneously at all vertices with common edge variables. For a sufficiently divisible $N$ use the corresponding integer row lengths. At each vertex #result("5.2") supplies prefix determinants of precisely these shapes with nonzero evaluation on the reduction. There are no auxiliary slots in characteristic zero.
+
+Choose left and right translates independently to place these determinants on the desired slots. After removing the minimum order on each column, the alternating pairing reduces to the product of the two prefix determinants up to a unit, by the strict gap at that height as in #result("4.3"). Thus the leading contraction is a product of nonzero vertex evaluations. The corresponding group algebra value of $W$ is nonzero. Some nonzero component is therefore dominated by these trial shapes. The maximizing entropy is at least their weighted entropy and hence approaches $H_0$ along such a sequence. The displayed relative entropies force convergence.
+]
+
+== The determinant estimate
+
+For a Euclidean lattice $L$ put $gamma(L)=log "vol"(L)\/"rank"(L)$. For a $k$-dimensional subspace $A subset.eq L ⊗_ZZ K$, take the height
+$ h(A)=frac(1,d)sum_sigma log norm(sigma(z))-sum_v n_v nu_v (z), $
+using any nonzero exterior generator $z$ of $A$. The exterior norm is Hermitian and the finite order uses the lattice basis. This is independent of the generator by the product formula. In particular the full height is $k gamma(L)$.
+
+If a finite group of integral isometries acts absolutely irreducibly on the rational span, then
+$ h(A)>=k gamma(L). $ <ar-height>
+Indeed height is submodular on subspaces. Extend a common intersection basis separately to the two bases and concatenate the extensions for the sum. Orthogonal projection gives the volume inequality at infinity and the same argument in adapted integral bases gives it at the finite places. Heights in each dimension are bounded below by using one nonzero Plücker coordinate, the product formula and norm equivalence at infinity. Choose the largest dimension realizing the smallest infimum of height divided by dimension. If proper, take an approaching sequence of subspaces in that dimension and for each a distinct group translate. Submodularity and the minimal lower bound on the intersection give the same limiting ratio for their sums along a subsequence of fixed dimension, a contradiction. Use height zero for the zero space.
+
+#proof(of: [#result("G")])[
+At each embedding the squared Hilbert–Schmidt norm of the selected $J$ satisfies
+$ norm(sigma(J))^2_"HS" <= norm(sigma(T))_"F"^(2 N) product_e f_(lambda_e) $
+by orthogonality of matrix coefficients with uniform probability measure. Indeed the squared norm of each matrix entry is $1\/f_(lambda_e)$.
+
+At each vertex choose one incident edge of largest $f_(lambda_e)$. Regard $J$ as a map on the tensor product $L$ of the chosen incidence lattices, with target $M$ the tensor product of the dual lattices at unchosen incidences and the physical coordinate lattices in all slots. Write $D="rank"(L)=product_x max_(e " at " x) f_(lambda_e)$. The source is irreducible under independent vertex permutations, since just one factor was chosen at each vertex. Thus the map is injective and at every embedding all $D$ singular values equal $norm(sigma(J))_"HS"\/sqrt(D)$ by Schur's lemma. For the height lower bound on its image we can use a different group on $M$, acting independently on all remaining factors by slot permutations on the Specht modules and signed coordinate permutations on the physical spaces. This is again absolutely irreducible.
+
+Compute the image height using the exterior product of images of an integral basis of $L$. Its order is at least $D a_v (J)$ at $v$. Its norm at each embedding is the source covolume times the common singular value to power $D$. Normalized log covolumes add under tensor products and change sign on taking duals. Hence
+$ sum_v n_v a_v (J) <= frac(1,d)sum_sigma log frac(norm(sigma(J))_"HS",sqrt(D))
+    +2 sum_e gamma_(lambda_e). $ <volume-bound>
+The factor two counts the incidences. By #result("12.1") the last sum is $o(N)$. By the hook-length bounds of #result("5.4") and #result("12.2"), $log f_(lambda_e)\/N arrow.r h_e$ on the chosen sequence. Thus after division by $N$ the upper limit is at most the right side of #result("G").
+
+For an integral $T$ all $a_v (J)$ are nonnegative by the alternating formula. Fix any finite set of places and at each choose any integral minimal representation. Use #result("12.2") and pass to the limit on this finite set. Taking the independent suprema in the local formula proves the assertion. Clearing denominators handles arbitrary $T$ by the product formula.
+
+*The stronger archimedean bound.* On the physical tensor power let $P_e$ project orthogonally to the isotypic subspace of shape $lambda_e$ under simultaneous slot permutation on the far side of $e$. These projections commute, since the sets are nested or disjoint. In fact for $Z=sigma(T)$,
+$ frac(norm(sigma(J))_"HS",sqrt(product_e f_(lambda_e))) =
+ norm((product_e P_e) Z^(⊠ N)). $
+To see this, take the root permutation to be the identity. Apply the far-side permutations $g_e^(-1)$ in order from the root outwards, so $h_y=g_e^(-1)h_x$. This gives $W(g)$ at the embedding. Orthogonal projection in each variable $g_e$ to the indicated matrix coefficients inserts $P_e$ at that step. It commutes with earlier operations since they act on supersets or disjoint sets. Thus the projections can all be moved to the input. The remaining permutations are isometries, giving the identity by taking the mean square.
+
+For a terminal edge apply $G_e$ to its block in $Z$. Its inverse on the power commutes with all remaining projections. On the image of $P_e$ its norm is at most $product_i s_i (G_e^(-1))^(lambda_(e i))$. Use singular value decomposition. Each coordinate word occurring has sorted counts dominated by $lambda_e$, since otherwise the signed column sum kills the word orbit and excludes this irreducible. Remove $P_e$ by contraction after applying this estimate. Repeat toward the root. This gives the stronger bound after passage to the limit.
+
+Finally for a shared label of size $n$ all $h_e=log n$, the losses vanish and $norm(Z)_"F"=sqrt(n)$. Thus equality holds.
+]
+
+== The discriminant over a number field
+
+For the multiplication tensor of a basis of a finite étale $K$-algebra of rank $n$, place the three indices on a tripod with positive arms. At every finite place the local coefficient is $v(disc B)\/(2n)$, where the discriminant refers to the chosen basis. This is #result("D") for an order, and its proof by split coordinates works unchanged for a general basis. Each cut entropy is $log n$. Thus
+$ frac(1,2n d) log abs(N_(K\/QQ)(disc B))+frac(1,2) log n
+ <= frac(1,d) sum_sigma log norm(sigma(T))_"F". $
+This particular inequality follows also without tensor geometry. The trace matrix is the Gram matrix of the multiplication matrices for the bilinear pairing $(X,Y) mapsto tr(X Y)$. Its absolute determinant at each embedding is bounded by the squared Euclidean volume of these matrices by Cauchy–Schwarz on exterior powers. Use the arithmetic–geometric mean on the squared singular values.
+
+Root at the junction and undo the split matrices of #result("D") at infinity. The resulting tensor is diagonal, and the correction terms add to $log abs(sigma(disc B))\/(2n)$. This gives equality in the optimized bound by the product formula.
+
 #pagebreak(weak: true)
 #heading(numbering: none)[References]
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
-#set text(size: 10.55pt)
-#set par(justify: false, leading: 0.61em)
+#set text(size: 10.25pt)
+#set par(justify: false, leading: 0.55em)
 #bib("ALP")[J. Alman, B. Li and K. Pratt. _The edge of the asymptotic spectrum of tensors._ #arxiv("2604.01386"), Theorems 1.5 and 1.6.]
 #bib("Ami")[O. Amini. _Logarithmic tree factorials._ #arxiv("1611.02142"), Section 1.]
 #bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ Preprint, 14 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238")[Local functionals and comparison, Sections A1–A3]. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[Angular additivity, Section D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[Mellin inversion, Section F6].]
 #bib("Ba")[S. Barez. _Tensor semistability and asymptotic slice rank over arbitrary fields._ #link("https://hexagonmath.org/pdf/2612.01299v1")[Hexagon 2612.01299v1], Sections 2–3.]
+#bib("BC")[J.-B. Bost and H. Chen. _Concerning the semistability of tensor products in Arakelov geometry._ #arxiv("1203.0216"), Proposition 4.2.]
 #bib("Ch")[G. Chenevier. _The $p$-adic analytic space of pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings._ #arxiv("0809.0415"), Theorem 2.12.]
 #bib("Code")[OpenAI. _Arithmetic tensor geometry._ Preprint, 11 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7056")[The Gaussian cut formula, Appendix A].]
 #bib("Cro")[J. C. Álvarez Paiva and E. Fernandes. #link("https://ftp.gwdg.de/pub/misc/EMIS/journals/ERA-AMS/1998-01-013/1998-01-013.html")[_Crofton formulas in projective Finsler spaces._] Electronic Research Announcements of the AMS *4* (1998), 91–100.]
 #bib("CVZ")[M. Christandl, P. Vrana and J. Zuiddam. _Universal points in the asymptotic spectrum of tensors._ #arxiv("1709.07851").]
+#bib("CY")[H. Chen and Y. Yuan. _On the tensor product of semistable Hermitian adelic vector bundles over an adelic curve._ #arxiv("2611.28474"), Proposition 5.1.]
 #bib("DM1")[H. Derksen and V. Makam. _Polynomial degree bounds for matrix semi-invariants._ #arxiv("1512.03393"), Theorem 1.8.]
 #bib("DM2")[H. Derksen and V. Makam. _Algorithms for orbit closure separation for invariants and semi-invariants of matrices._ #arxiv("1801.02043"), Section 2.2.]
 #bib("EG")[OpenAI. _Euclidean geometry in the asymptotic spectrum of tensors._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L407-L493")[Relocating one tensor index, Section 3.2].]
@@ -1560,7 +1698,9 @@ In the second set take $exp(-s y_i)=8\/7$ on the isolated root $z$, one elsewher
 #bib("LM")[J. M. Landsberg and M. Michałek. _A $2 n^2-log(n)-1$ lower bound for the border rank of matrix multiplication._ #arxiv("1608.07486").]
 #bib("Mar")[D. Marker. #link("https://homepages.math.uic.edu/~marker/valued_fields.pdf#page=40")[_Model Theory of Valued Fields._] University of Illinois at Chicago, 2018, Corollary 4.11.]
 #bib("MM")[OpenAI. _The matrix multiplication exponent is nine fourths._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/prices.tex#L238-L270")[Geodesic determination, Lemma 5.2].]
+#bib("SC")[S. Chen. _Tensor semistability from rectangular Specht lattices._ #link("https://hexagonmath.org/pdf/2611.00911v1")[Hexagon 2611.00911v1], Lemma 3.]
 #bib("SDW")[K. Sakabe, M. L. Doğan and M. Walter. _Strassen’s support functionals coincide with the quantum functionals._ #arxiv("2601.21553").]
 #bib("Val")[The Stacks Project Authors. _Valuation rings._ #link("https://stacks.math.columbia.edu/tag/00IA")[Lemma 10.50.2, Tag 00IA].]
 #bib("VZ")[P. Vrana and J. Zuiddam. _The asymptotic spectrum of tensors is connected._ #arxiv("2611.34664"), Theorem 1.9.]
+#bib("YG")[R. Yan and T. Gan. _Approximate slice rank at finite and infinite places._ #arxiv("2612.27001"), Section 5.]
 #bib("Zho")[H. Zhou. _Asymptotic spectral geometry and the complexity of tensors._ #arxiv("2611.38525"), Theorem 3.24.]

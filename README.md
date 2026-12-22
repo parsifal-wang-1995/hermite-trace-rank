@@ -1,8 +1,8 @@
 # Arithmetic tensor geometry of finite algebras
 
-[**Paper** · 53 pages](paper.pdf)  ·  [**Application notes** · 26 pages](notes.pdf)
+[**Paper** · 58 pages](paper.pdf)  ·  [**Application notes** · 26 pages](notes.pdf)
 
-Which invariants of a finite algebra can we read by moving one tensor index? We start with the local rules of arithmetic tensor geometry. On a line they force a unique value, computed by optimizing over lattices. On a branching tree they still determine evaluation on the separate points of a split finite scheme. Varying the input lattice connects these formulas to matrix semi-invariants and representations. In the plane a class of evaluation tensors can be reconstructed by integrating measurements on lines.
+Which invariants of a finite algebra can we read by moving one tensor index? We start with the local rules of arithmetic tensor geometry. On a line they force a unique value, computed by optimizing over lattices. On a branching tree they still determine evaluation on the separate points of a split finite scheme. Varying the input lattice connects these formulas to matrix semi-invariants and representations. In the plane a class of evaluation tensors can be reconstructed by integrating measurements on lines. Over a number field one height inequality combines the tree values at all finite places.
 
 For a direct connection to nonlinear algebra, [Theorem E](paper.pdf#page=31) and [Proposition 9.4](paper.pdf#page=33) identify three equivalent data sets. They are the readings on all labelled subsets at one placement and scale, the projected minor orders and the set of coordinatewise valuations of integral functions. Over a local field these also determine the joint law of the valuations of the linear forms on a Haar-uniform input, and conversely. The [two-variable calculation](notes.pdf#page=7) illustrates the equivalence.
 
@@ -32,6 +32,7 @@ For evaluation on the normalization the coefficient is the mean Smith order time
 | What does a derivative measure? | [Theorem C](paper.pdf#page=24) gives the coefficient valuation of a determinant with matrix variables. For representations of a fixed algebra the measurements determine exactly the semisimplification. |
 | What detects an extension? | [Theorem 6.3](paper.pdf#page=17) gives a decay rate at large scale. [Theorem 8.3](paper.pdf#page=26) uses a single placement and scale. Individual matrices suffice to compare the readings over all parameter and module lattices. Agreement tests integral conjugacy on every prescribed lattice. |
 | What survives on a finite scheme? | [Theorem D](paper.pdf#page=30) detects the trace discriminant on three positive arms. [Theorem E](paper.pdf#page=31) identifies labelled derivatives with projected colengths. All tree functionals agree on this derivative for commutative actions. |
+| How do the local measurements fit together? | [Theorem G](paper.pdf#page=53) bounds the sum over finite places by the archimedean height with an entropy correction. For multiplication on a finite étale algebra the optimized bound is exact. The [cyclic algebra example](notes.pdf#page=13) has equality even with the original basis. |
 | What does one triangle determine? | For an order of functions on a finite group whose group law extends over the base, [Corollary 10.4](paper.pdf#page=40) recovers the complete Smith list of evaluation from the normalized action at all scales. |
 
 For roots that split into equally sized classes at each height, [Theorem 11.7](paper.pdf#page=51) recovers the whole contact tree up to relabelling from one triangle over all scales. For uneven clusters [a four-root example](paper.pdf#page=52) shows that a Smith list alone can give two different readings.

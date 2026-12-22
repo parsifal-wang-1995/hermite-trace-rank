@@ -34,6 +34,7 @@
   labeltext[#number #h(6pt) / #h(6pt) #area]
 }
 #let targets = (
+  "Theorem G": 53,
   "Theorem F": 37,
   "Corollary 10.4": 40,
   "Theorem B": 22,
@@ -56,7 +57,7 @@
   "Proposition 9.4": 33,
   "Proposition 9.3": 30,
 )
-#show regex("(Theorem [A-F]|(Theorem|Corollary|Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
+#show regex("(Theorem [A-G]|(Theorem|Corollary|Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
   link(paper + "#page=" + str(targets.at(it.text)), it)
 }
 #let nav(dest) = context {
@@ -503,6 +504,9 @@ $ A^∨={f:"Tr"(f A) subset.eq O}=J^(-1) A. $
 See the Stacks Project on #link("https://stacks.math.columbia.edu/tag/0BWB")[the complete intersection different] and #link("https://stacks.math.columbia.edu/tag/0BW0")[the Dedekind different]. Taking determinant orders after splitting gives $v(disc A)=sum_i v(J_i)$.
 
 More can be read from the labelled colengths. The determinant order lost on deleting sheet $i$ is the least order of a function supported there. Equivalently its negative is the smallest projected order of the trace dual at $i$. Hence $v(J_i)=d(E)-d(E without {i})$. This individual order is available without knowing the leading sign of $J_i$.
+
+== The same discriminant at all primes
+For $ZZ[X]\/(X^n-1)$ the integral power basis has multiplication given by cyclic addition. On a tripod the first losses at the primes sum to $(log n)\/2$, since the discriminant has absolute value $n^n$ and we take $v_p (p)=log p$. Each of the three cut entropies is $log n$. The correction in Theorem G contributes another $(log n)\/2$. This gives exactly the logarithm of the Frobenius norm, since there are $n^2$ unit entries. The calculation shows equality with nonzero losses.
 
 #pagebreak()
 #labeltext[IV   /   CENTERING BY THE JACOBIAN]
