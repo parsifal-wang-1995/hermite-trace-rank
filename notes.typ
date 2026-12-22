@@ -34,24 +34,24 @@
   labeltext[#number #h(6pt) / #h(6pt) #area]
 }
 #let targets = (
-  "Theorem F": 33,
+  "Theorem F": 34,
   "Corollary 10.4": 37,
-  "Theorem B": 19,
-  "Theorem E": 28,
+  "Theorem B": 20,
+  "Theorem E": 29,
   "Lemma 2.2": 4,
   "Lemma 2.3": 4,
   "Proposition 3.3": 7,
   "Proposition 4.3": 9,
-  "Corollary 11.6": 46,
+  "Corollary 11.6": 47,
   "Theorem 11.7": 47,
   "Theorem 11.1": 38,
   "Theorem 10.2": 31,
   "Theorem 6.3": 16,
   "Theorem 6.4": 18,
-  "Theorem 8.3": 23,
+  "Theorem 8.3": 24,
   "Proposition 8.4": 25,
   "Proposition 9.1": 26,
-  "Proposition 9.3": 27,
+  "Proposition 9.3": 28,
 )
 #show regex("(Theorem [A-F]|(Theorem|Corollary|Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
   link(paper + "#page=" + str(targets.at(it.text)), it)
@@ -351,7 +351,7 @@ Use these bounds in $2+3 e-e^2-8 mu\/d$ and multiply by $t(exp(t)-1)^2$. The coe
 #topic("II", "ORDERS AND THEIR MEASUREMENTS")
 = The action and the scalar table <actions>
 
-By Theorem 6.4 the value of $C(B)$ on any tripod is forced by its value on a line. Keep the three legs distinct. For two split orders of equal rank, an integral restriction from $C(B)$ to $C(B')$ exists exactly when $B' subset.eq B$ after a permutation. Thus the integral action determines the order up to relabelling.
+By Theorem 6.4 the value of $C(B)$ on any tripod is forced by its value on a line. Keep the three legs distinct. For two split orders of equal rank, an integral restriction from $C(B)$ to $C(B')$ exists exactly when $B' subset.eq B$ after a permutation.
 
 To see the converse to the immediate inclusion construction, write a restriction as three integral maps $P,Q,R$. All are invertible over the field because the three flattenings have full rank. Contraction of the first leg gives the full diagonal matrix space. Each $(Q e_i)(R e_i)^"T"$ must therefore be rank-one diagonal. The two maps are scaled permutations with the same permutation. After relabelling, $B' subset.eq u B$ for an integral coordinate vector $u$. The unit of $B'$ forces $u^(-1) in B subset.eq O^E$, so all $u_i$ are units. The polynomial $product_i (X-u_i^(-1))$ has unit constant term and implies $u in B$. Hence $u B=B$. Inclusions in both directions force equality by colength.
 
@@ -367,6 +367,9 @@ The minimum exists because the shifts are unique modulo constants and the sum is
 The only new colength at size $m$ occurs in $G_m$. If the smaller colengths are known, subtract the first $m-1$ terms from $Z_s (S)^(1\/a)$, multiply by $G_(m-1)$ and maximize over $p$. The result is $exp(-s d(S)\/a)$, since any minimizer gives equality.
 
 Thus at a fixed scale and placement the labelled line table, the mixed derivatives in Theorem E and the projected colengths carry the same information. They give every projected Smith list since its first $j$ entries sum to the smallest $d(U)$ on $j$-subsets. This last description belongs to the classical valuation theory of lattices. See #link("https://arxiv.org/abs/2101.00767")[El Maazouz on the Gaussian entropy map].
+
+== Two observations of the same label
+Take three labels and $w=b_1=b_2=1$ in Theorem 6.4. The extra branches record in basis vectors whether the label is one and whether it is three. Each contributes the entropy of its bit by the matrix rule and the Gibbs formula. Thus with binary entropy $h$, maximize $H(p)+h(p_1)+h(p_3)$. Symmetry gives $p_1=p_3=x$ and differentiation gives $(1-2x)(1-x)=x^2$. The value is $5 log((1+sqrt(5))\/2)$.
 
 #pagebreak()
 #labeltext[II   /   A LOSS OF INFORMATION]

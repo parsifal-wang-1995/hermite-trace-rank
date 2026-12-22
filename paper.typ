@@ -21,7 +21,7 @@
     #align(center, counter(page).display())
   ])
 #set text(font: "Libertinus Serif", size: 11.1pt, fill: ink, lang: "en", hyphenate: true)
-#set par(leading: 0.615em, spacing: 0.94em, justify: true)
+#set par(leading: 0.611em, spacing: 0.94em, justify: true)
 #set heading(numbering: "1.1", supplement: [Section])
 #show heading.where(level: 1): it => block(above: 15pt, below: 8pt, sticky: true)[
   #set text(size: 16pt, fill: accent)
@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. All such functionals agree on a line and on a shared label with one arbitrary leg on a tree. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. At a fixed placement and scale, varying the parameter and module lattices tests integral conjugacy. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant in the valuation scale. When a group law extends over the order we reconstruct planar evaluation tensors from line values. Their first loss weights the discriminant by the exterior angle. For uniformly branching root clusters one triangle recovers the contact tree.
+  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. They agree on a line and on tensors with a shared label observed along separate branches of a tree. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. At a fixed placement and scale, varying the parameter and module lattices tests integral conjugacy. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant in the valuation scale. When a group law extends over the order we reconstruct planar evaluation tensors from line values. Their first loss weights the discriminant by the exterior angle. For uniformly branching root clusters one triangle recovers the contact tree.
 ]
 
 = Introduction <intro>
@@ -119,7 +119,7 @@ The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey
 
 
 == Organization
-The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 prove the sum and product rules. Section 6 proves maximality, path rigidity and the decay formula. Sections 7–9 concern lattices, matrix families and orders. Sections 10 and 11 treat the plane, including the recovery of a contact tree in #result("11.7").
+The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 prove the sum and product rules. Section 6 proves maximality, path rigidity, the decay formula and the formula for a shared label. Sections 7–9 concern lattices, matrix families and orders. Sections 10 and 11 treat the plane, including the recovery of a contact tree in #result("11.7").
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -563,42 +563,49 @@ For a noncollinear planar triple the strict triangle inequality gives
 $ b=frac(d(A,B)+d(B,C)-D,2)<delta. $
 The tripod with the same pairwise distances has distance $b$ from its middle leaf to the segment. The tensors $Z_N$ thus separate the two geometries at every fixed scale, even for trivial valuation. Compare the format capacities in #citekey("Zho"), Theorem 3.24. For a nontrivial valuation one fixed tensor suffices at large scale. Take the order of pairs congruent modulo $z^h$, $h>0$, acting on $O^2$ by coordinate multiplication. Its basis acts by $I,z^h E_(2 2)$. The two decay rates are $h\/b$ on the tree and $h\/delta$ in the plane.
 
-== A shared label and one arbitrary leg
+== A shared label with several observations
 
-Uniqueness on a line also determines a class of values at branches. Put copies of the same label $i$ at all sites of a finite set $S$ of width $w>0$ in a tree. At a further site $B$ at distance $b>0$ from their hull allow arbitrary nonzero columns $u_i$ of one common size. Form
-$ T=sum_(i=1)^n (limits(⨂)_(x in S) [i]_x) ⊗ u_i, $
-where $[i]_x$ denotes the $i$th basis vector at $x$.
+Place copies of a label $i$ at a set $S$ spanning a subtree of length $w>0$. Attach $k$ segments of lengths $b_j>0$ to this subtree, disjoint except possibly at their attachment points. At the new endpoints $B_j$ put the columns $u_(j i)!=0$ of matrices $U_j$, indexed by the same label. Thus with $[i]_x$ the $i$th basis vector at $x$ the tensor is
+$ T=sum_(i=1)^n (limits(⨂)_(x in S) [i]_x) ⊗ (limits(⨂)_(j=1)^k u_(j i)). $
 
-#theorem("6.4", [Reduction to three collinear sites])[
-Every local functional on the tree gives the value on a line with $u_i$ first, followed by two copies of $i$ at successive gaps $b,w$. When $abs(S)=2$, the line value is a lower bound using only the local rules on the original triple with those same subset widths.
+For a probability vector $p$ on the labels define
+$ C_j (p)=inf_(y in RR^n) (L_(b_j,s)(U_j (y))-s p dot y), $
+where $U_j (y)$ scales column $i$ by order $-y_i$, after extension. Smith prefixes use just the original minor orders with these shifts.
 
-In the $N$th power group the words by their letter counts. For a class $I$ let $U_I$ have columns $u_(i_1) ⊗ dots ⊗ u_(i_N)$ for the words in $I$. The line value is
-$ lim_(N arrow.r infinity) frac(1,N) max_I (w log abs(I)+ L_(b,s)(U_I)). $
+#theorem("6.4", [Evaluation on a tree])[
+Every local functional on the tree gives
+$ f_s (T)=max_p (w H(p)+sum_j C_j (p)). $ <observation-price>
+The maximizing distribution is unique. With one observation this is the value on a line with the observation first, followed by two copies of the label at gaps $b_1,w$. If $abs(S)=2$ and $k=1$, this line value is also a lower bound using only the rules on the original triple with its subset widths.
 ]
 #proof[
-Write $O_0$ for the nearest point in the hull. For each class supply the shared label also at $O_0$, at cost $w log abs(I)$ in all. Use $U_I$ between $O_0$ and $B$, contracting the matching indices at $O_0$. The number of classes is polynomial in $N$, giving the upper bound with an error $O(log(N+1))$ before division.
+*Fixing letter counts.* In the $N$th power group the words by their letter counts. For a class $I$ let $U_(j I)$ have columns $u_(j i_1) ⊗ dots ⊗ u_(j i_N)$ on its words. We first prove
+$ N f_s (T)=max_I (w log abs(I)+sum_j L_(b_j,s)(U_(j I)))+O(log(N+1)). $ <observation-types>
+For the upper bound supply the common word also at the attachments. This costs $w log abs(I)$ in all. Use $U_(j I)$ along each new segment, matching indices at its attachment. There are polynomially many classes.
 
-Fix a class of size $m$. For any Smith order $alpha$ of $U_I$ let $r$ count the orders at most $alpha$. On some $r$ columns an integral map sends the columns to distinct basis vectors times a scalar $d$ of order $alpha$. Indeed keep the first $r$ Smith rows, equalize their orders to $alpha$, and select $r$ columns independent on reduction after dividing by $d$. Permutations of the slots act transitively on $I$ and permute rows of $U_I$. Thus every translate of the selected set has the same property.
+Fix a class of size $m$. For one observation suppress the subscript $j$. Let $r$ count the Smith orders of $U_I$ at most a chosen finite Smith order $alpha$. On some $r$ columns an integral map sends the columns to distinct basis vectors times a scalar $d$ of order $alpha$. Indeed keep the first $r$ Smith rows, equalize their orders to $alpha$ and select $r$ columns independent on reduction after dividing by $d$. Permutations of the slots act transitively on $I$ and permute rows of $U_I$. Every translate of the selected set has the same property.
 
-Set $l=ceil(m\/r)$. Some $l$ translates cover at least $m\/2$ words, since independent uniform translates leave an expected $m(1-r\/m)^l$ uncovered. Assign each covered word $i$ to one group $j=j(i)$ containing it, $0<=j<l$. Restrict to these words on the shared legs.
+Put $l=ceil(m\/r)$. Take $l$ independent uniform translates. Each word is covered with probability $1-(1-r\/m)^l>=1\/2$. Do this independently for all observations. Some choice covers at least $m\/2^k$ words simultaneously. Keep those words on the shared legs and for each observation assign each such word $i$ to a covering group $h=h(i)$, $0<=h<l$.
 
-Partition $S$ into two nonempty sets with hulls after adjoining $O_0$ meeting only at $O_0$. This is possible by grouping the branches there, using the singleton $O_0$ as one part if it is an endpoint. Let their lengths be $w_1,w_2$, so $w_1+w_2=w$. Supply one common label $0<=a<l$ on the first part and $B$, and another $0<=c<2l$ on the second part and $B$. Their costs total
+*Recovering the group at the observation.* Partition $S$ into two nonempty sets whose hulls after adjoining the attachment point meet only there. Group the branches there, using a singleton if the attachment is an endpoint. Let the two lengths be $w_1,w_2$, summing to $w$. Supply a common label $0<=a<l$ on the first part and $B$, and another $0<=c<2l$ on the second part and $B$. Their total cost is
 $ (b+w_1) log l+(b+w_2) log(2l). $
 
-#block(breakable: false)[Keep exactly $c=a+j(i)$. Indeed
-$ (c-a-j)^2=(2 a j+j^2) -2 c j+(c-a)^2 $
-is a sum of integer weights available on the first part, the second part and $B$, respectively. Extracting the minimum cannot increase value.] In each power project at each site to words of a fixed total local weight, then sum over the polynomially many tuples with total zero. Each surviving slot must have weight zero. Divide by the power and apply the sum bound.
+Keep exactly $c=a+h(i)$. Indeed
+$ (c-a-h)^2=(2 a h+h^2)-2 c h+(c-a)^2 $
+is a sum of integer weights available on the first part, the second part and $B$, respectively. Extracting the minimum cannot increase value. In each power project at each site to words of fixed total local weight, then sum over the polynomially many tuples with total zero. Each surviving slot must have weight zero. Divide by the power and apply the sum bound.
 
-Now $B$ knows $j=c-a$ and uses the integral map for that group. Each site in the second part recovers $a=c-j(i)$, so all sites have the same label $(i,a)$. Thus we obtain a diagonal of size at least $l m\/2$ times $d$. After deducting the two auxiliary costs this gives
-$ N f_s (T)>=w log m+b log r-s alpha-O(1), $
-since $l<=2m\/r$. For two copies this lower bound has used only the three original sites.
+Now $B$ knows $h=c-a$ and uses the integral map for that group. Each site in the second part recovers $a=c-h(i)$. Thus we have the word at all sites, and for each observation an independent label $a$ on $S union {B}$ of value $(w+b)log l$, with the scalar $d$. Restoring subscripts and deducting the auxiliary costs gives
+$ N f_s (T)>=w log m+sum_j (b_j log r_j-s alpha_j)-O(1), $
+since $l<=2m\/r$. In the three-site case this bound used only the triple. Maximizing gives the claimed estimate, since for any increasing list of length at most $m$,
+$ sum_i exp(-s alpha_i\/b)<=(1+log m)max_i i exp(-s alpha_i\/b). $
 
-For any increasing list $alpha_j$ of length at most $m$,
-$ sum_j exp(-s alpha_j\/b) <= (1+log m) max_j j exp(-s alpha_j\/b). $
-The harmonic sum therefore costs only $O(log(N+1))$ in log value. Maximizing gives the reverse bound. The argument applies on the indicated line with one copy at the nearest point and the other at the far end, so all the values agree.
+*Removing the powers.* For rational $p$ let $g_j (p)$ be the supremum of $L_(b_j,s)(U_(j I))\/N$ over classes of frequencies $p$. It is also the limit along multiples of a denominator by superadditivity. Indeed concatenating two classes supplies their tensor product by column selection in the combined class. The same argument with different frequencies proves concavity on rational points. The functions are bounded by the entry and dimension estimates, so extend continuously and concavely on the relative interior. Explicitly, on each smaller interior ball the slopes between rational points are bounded by extending the chords a fixed distance within the simplex.
+
+Apply the matrix sum bound and projection to any class in the powers. Divide by $N$ to get
+$ L_(b_j,s)(U_j (y))=sup_(p " rational") (g_j (p)+s p dot y). $
+Thus $g_j<=C_j$, with equality in the interior by a supporting hyperplane. Such a hyperplane also majorizes the rational boundary values by concavity on segments to them. Each $C_j$ is finite, concave and upper semicontinuous. Finiteness follows by testing $y=0$ and by bounding the matrix value below by its largest entry value. The entropy term makes the maximum unique and interior, since mixing with the uniform law at a missing coordinate gains order $-epsilon log epsilon$ against linear losses. Stirling's formula in the class estimate gives the upper bound. Taking common multiples at each rational interior $p$, then approximating the maximizer, gives the lower bound.
 ]
 
-If $B$ belongs to the hull one may copy the shared label there for free. Its value as a function of the added site is convex along segments by #result("6.2"), unchanged at the original copies and bounded below by discarding the new copy. With the label available, the column $u_i$ is equivalent by integral maps to an entry of minimum order. Thus the value is $w log sum_i exp(-s nu(u_i)\/w)$.
+An observation inside the hull can instead use a free copy of the label by #result("6.2"), since copying at an existing site is free and discarding is allowed. With the label available each column is equivalent by integral maps to an entry of minimum order. Its contribution inside the maximum is $-s sum_i p_i nu(u_i)$.
 
 = Moving one input along an edge <inverse>
 
@@ -864,7 +871,7 @@ The lower bound in #result("6.4") descends even if these bases and characters re
 
 To study equality for the largest functional, take a feasible triple $I,J,L$ of #result("9.1"). Let $y_i$ be the least order of $chi_i$ on $J$. Composing $B arrow.r J$ with the integral map from $J$ to $D(y)$ gives $L_b (B,J)>=L_b (Gamma,D(y))$. Next choose $u in J$ attaining the individual orders simultaneously by avoiding finitely many hyperplanes in the infinite residue field. Choose a lattice basis of $I$ adapted to a common invariant flag, by successive saturated intersections. The composite $I arrow.r L arrow.r A arrow.r I$, using $u$ first, is triangular in this basis with diagonal orders $y_i$ repeated $m_i$ times. Its cost is at most $L_a (A,I)+L_c (L,A)$ by #result("2.2") and at least the second term in the minimum by principal minors. This proves the bound.
 
-For the indicated line, if the first target lattice is $J'$ in the character space then its image on the module is the sum of blocks shifted by its coordinate minima $y_i$. Enlarging $J'$ to $D(y)$ preserves the image and cannot increase the first cost. This proves the line formula. For a split module with blocks $A_i$ take $J=D(y)$, with the acting algebra replaced by its faithful image. Shift $A_i$ by $-a y_i\/w$ for $I$ and by $c y_i\/w$ for $L$. This realizes the two bounds on the tripod.
+For the indicated line, if the first target lattice is $J'$ in the character space then its image on the module is the sum of blocks shifted by its coordinate minima $y_i$. Enlarging $J'$ to $D(y)$ preserves the image and cannot increase the first cost. This proves the line formula. This line value is attainable on the tripod for every split module by #result("6.4").
 
 Conversely equality in the first bound forces the faithful acting algebra to have dimension $r$, since a drop of rank loses a finite Smith term strictly. Thus it is the character algebra. The determinant then forces $J=D(y)$. Tightness in #result("9.1") gives
 $ I=limits(⊕)_i I_i, quad L=limits(⊕)_i z^(y_i) I_i $
@@ -898,17 +905,15 @@ $ exp(-d(S)\/t)=max_y G_(m-1)(y)
 The first identity gives the inequality in the second for every trial, and equality at a minimizer. This recovers the colengths inductively from the proper subsets.
 ]
 
-The inverse uses separate labelled representations. A single unlabelled scalar is a weaker observation. For a split finite flat algebra the normalization is $O^r$ and the character lattice is the image of its integral functions under evaluation at the generic points. Thus the experiment of #result("E") recovers ordinary determinantal data on the finite scheme.
+The inverse uses separate labelled representations. A single unlabelled scalar is a weaker observation. For a split order the experiment recovers the projected colengths of its inclusion in the normalization $O^r$.
 
-== Reconstruction of the line value
+== Combining observations
 
-For any probability vector $p$ let $R_p$ be the first formula in #result("E"), restricting to its support. For the split action with block sizes $m_i$, the value in #result("9.3") is
+For a probability vector $p$ put $R_p$ equal to the first formula of #result("E") on its support. For the split action in #result("9.3"), #result("6.4") gives
 $ max_p (w H(p)+w sum_i p_i log m_i+s R_p (b\/s)). $ <reassemble>
-To verify this, write the second term in the minimum of #result("9.3") as the Gibbs maximum of
-$ w H(p)+w sum_i p_i log m_i-s p dot y. $
-For fixed $p$, minimizing the total in $y$ gives the proposed expression. Missing coordinates can be sent to minus infinity by the minor formula. Conversely at a minimizing $y$ take the Gibbs vector of the second term. Its gradient in $y$ is $-s p$, so $s p$ is a subgradient of the convex first term. The same $y$ still minimizes after fixing this $p$, proving equality.
+Indeed average the label probabilities over permutations within each character, so $p_i$ is shared equally by its $m_i$ copies. Repeated identical columns do not affect the finite Smith orders. Missing coordinates can be sent to minus infinity.
 
-This last formula relates two placements with different meanings. The family of derivatives over all parameter lattices recovers the characters with their multiplicities. Maximizing over the frequencies recovers the value for the action on separate character spaces. The finite-scale comparison in #result("9.3") gives the exact obstruction to replacing the original action by this one.
+More generally let observation $j$ evaluate an order on a set of characters and take its column at the character $pi_j (i)$ for label $i$. Use one common distribution $p$ on the labels. Push $p$ forward by $pi_j$ to $p^j$. Then $C_j (p)=s R_(p^j)(b_j\/s)$ for that order. Indeed within each group of identical columns only the largest shift affects any Smith order. Raising all shifts to this maximum minimizes the objective there. Thus the individual labelled colength tables and the maps $pi_j$ suffice for the joint value.
 
 = Comparison with the plane <plane>
 
@@ -1391,24 +1396,24 @@ These changes are nonnegative, so this is the ordered Smith list. In its success
 
 == Arbitrary contacts
 
-Without the branching hypothesis the following estimates still detect a collision. Write $D_s$ for the loss on the normalization, $d=v(disc B)\/2$ and $c=(pi-beta)\/pi$.
+Write $D_s$ for the loss on the normalization, $d=v(disc B)\/2$ and $c=(pi-beta)\/pi$.
 
 #prop("11.8", [Bounds for the first loss])[
 For any split monogenic order and any noncollinear triangle,
 $ c d\/n <=liminf_(s arrow.r 0^+) D_s\/s <=limsup_(s arrow.r 0^+) D_s\/s <=d\/n. $
 ]
 #proof[
-Use #result("9.2") for the upper bound. We first verify that the upper bound on *value* in Section 11.6 remains true for $n$ integral letters with distinct field values but arbitrary reductions. Thus the value at contact scale $h>0$ never exceeds the formula of #result("11.1") for $n$ points with all contacts equal to $h$.
+The upper bound follows from #result("9.2"). We claim that for distinct integral letters $xi_i$ with arbitrary reductions the value on $t xi_i$ is bounded above by the common-contact formula of #result("11.1") at $h=v(t)>0$.
 
-Here are details to avoid any assumption on the residue field. In that specialization use another variable $epsilon$ and replace the letters $xi_i$ by $xi_i+epsilon^(-1)b_i$ with $b_i$ of distinct residues in a finite extension. With these new letters form $Q$ and $y_(xi w)$ as before. Use $u=epsilon^N$ for a large positive integer $N$. All differences of distinct letters now have unit leading coefficient in $epsilon$. The local maps have Laurent expansions integral coefficient by coefficient, with pole orders $O(N)$ for fixed alphabet and truncation sizes. Indeed differences between distinct clusters have order $-1$, within a cluster they have order $N+n-1$, and inversion of a series with unit leading coefficient preserves integrality of coefficients.
+In Section 11.6 replace $xi_i$ by $xi_i+epsilon^(-1)b_i$ with $b_i$ of distinct residues in a finite extension. Form $Q,y_(xi w)$ as there, with $u=epsilon^N$ for a large integer $N$. Differences of deformed letters have unit leading coefficient in $epsilon$, of order $-1$ between clusters and $N+n-1$ within one cluster. Inverting these differences preserves integrality of Laurent coefficients. Thus the local maps have integral coefficients and poles of order $O(N)$ for fixed alphabet and cutoffs.
 
-The output agrees with the former constant term in $u$, using the perturbed letters, up to terms of order at least $N-C$ in $epsilon$ for a fixed $C$. This follows by expanding $Q(y_(xi w))\/u$, whose constant term in $u$ is $w$. The former constant term is polynomial in $epsilon^(-1)$ of bounded degree. In the $m$th power choose $N$ a sufficiently large constant times $m+1$. Its constant term in $epsilon$ is exactly the required unperturbed tensor power. The poles of the grouped maps are only $O(m^2)$, so the polynomial summand bound in the specialization rule still applies. This proves the comparison.
+Expanding $Q(y_(xi w))\/u$ gives $w$ up to terms of order at least $N-C$ for fixed $C$. The output therefore has the former constant term in $u$, a polynomial in $epsilon^(-1)$ of bounded degree, plus terms of order $N-O(1)$ or higher. For the $m$th power take $N$ a sufficiently large multiple of $m+1$. Its constant term in $epsilon$ is exactly the unperturbed tensor power. The grouped pole orders are $O(m^2)$, so the specialization rule still costs only logarithmically in $m$.
 
 Proceed by induction on $n$, starting with a singleton. Different residue classes split by the Chinese remainder theorem. Their losses are nonnegative by the generic bound of #result("10.1") and $O(s)$ by #result("9.2"), so the direct sum rule gives their average weighted by size up to $O(s^2)$. Colengths add.
 
 If all roots agree on reduction, let $h$ be the smallest contact. Write them as $a+t xi_i$ with $v(t)=h$. For the roots $t^j xi_i$ denote the loss by $D_s (j)$. Then
 $ D_s (1)>=(1-1\/N)D_s (0)+D_s (N)\/N quad (N>=1). $
-In powers group the parameter indices by total degree. On each class the log value is affine in $j$. The maximum over classes differs from the full log value by at most $W$ times the logarithm of the number of classes, which grows polynomially. Divide by the power and take the limit. This proves the required concavity inequality.
+In powers group the parameter indices by total degree. Each class has log value affine in $j$. The maximum differs from the full log value by at most $W$ times the logarithm of the number of classes, linear in the power. Divide by the power and take limits.
 
 The comparison gives $liminf D_s (N)\/s >= c N h(n-1)\/2$. At $j=0$ the roots split into smaller residue classes, and the new colength is $d-binom(n,2) h$ by Vandermonde. Use induction and send $N$ to infinity.
 ]
@@ -1417,7 +1422,7 @@ The comparison gives $liminf D_s (N)\/s >= c N h(n-1)\/2$. At $j=0$ the roots sp
 
 Over $RR[[z]]$ compare the roots
 $ (0,z^2,z,z+z^4) quad "and" quad (0,z^2,z^2+z^3,z). $
-The smallest subset colengths by size are $0,0,1,4,10$ for both, counting the empty set. Thus both Smith lists are $0,1,3,6$. Put the parameter at zero, the module sites at one and two, and $s=log 2$. In #result("9.3") the two gaps are one. We show that the exponentials of the values are respectively $2940\/448$ and at most $2929\/448$.
+Both have minimum colengths $0,1,4,10$ in sizes one through four, hence Smith list $0,1,3,6$. Put the parameter at zero, the module sites at one and two, and $s=log 2$ in #result("9.3"). The exponentials are $2940\/448$ and at most $2929\/448$, respectively.
 
 For the first configuration the minimizing prefixes in the minor formula take one member of each pair first, then complete the pair of contact two. Either pair may start. For any such ordering $sigma$ the first matrix cost at shifts $y$ is bounded below by its value at zero plus
 $ s sum_j p_j y_(sigma(j)), quad p=(64,32,8,1)\/105. $
