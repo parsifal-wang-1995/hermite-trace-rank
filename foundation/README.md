@@ -1,6 +1,6 @@
 # Evaluation actions on finite fibers
 
-**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=396) · [Exact examples](check_orders.py)
+**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=416) · [Exact examples](check_orders.py)
 
 **Start with the [line theorem](evaluation.pdf#page=372).** On any ordered list of sites the log value is the infimum of the total cost of a [tensor train](evaluation.pdf#page=373) with real potentials on its intermediate coordinates. The interval lengths weight the terms of the [entropy formula](evaluation.pdf#page=391). An independently defined contraction to two endpoints on $k$ copies comes within
 
@@ -11,6 +11,19 @@ $$
 per copy of the same value. Here $W$ is the span and $n_i$ are the successive flattening ranks. The [proof](evaluation.pdf#page=381) uses the noncommutative rank theorem. The [filtration inequality](evaluation.pdf#page=380) carries the local weighted subspace conditions across a shared interval. The [binary test](check_line_flags.py) checks 31,347 projection inequalities on all 129 lattices between $t^2 O^3$ and $O^3$ for $O=\mathbb F_2[[t]]$, with the three diagonal orders chosen from $\{0,1,2\}$.
 
 **[Why only one value?](evaluation.pdf#page=393)** Even if addition is imposed only for disjoint sums at every party, the adjacent binary wire costs have a minimum possible total. Attaining it determines the value on all inputs from those costs. The resulting simplex is characterized by the [cut bound](evaluation.pdf#page=395). Over the complex numbers with trivial valuation the normalized exponential is the upper quantum functional on the consecutive cuts. General noncrossing families can branch and are outside this identification.
+
+**[Canonical lattices](evaluation.pdf#page=396)** identify the optimizer independently of a tensor train basis. The lattices are unique up to scalar at each interior site. They multiply under products. The [first derivatives](evaluation.pdf#page=402) recover interval entropies and the mean valuation cost. A [single criterion](evaluation.pdf#page=404) decides equality in the cut bound for every interior placement and every positive scale.
+
+**[The ideal theorem](evaluation.pdf#page=406)** is the specialization to nonlinear algebra. Let an order $B$ act by multiplication from the lattice $A$ to the lattice $C$. The optimization reduces to the locus of stable lattices $J$ with $BJ\subseteq J$. For a split normalization the ideal is diagonal by the sheet idempotents, which explains the column prices. For a monogenic order over a Laurent series field the ordinary lattice condition defines an affine Springer fiber. The minimum allows real orders, and the infimum can be taken over finite ramified extensions.
+
+**[The distance theorem](evaluation.pdf#page=411)** uses $A=C=L$. At scale $s$ write $P_s$ for the log value on this action, and $\mathcal S_B$ for the stable classes under homothety. For the two metrics on [p. 410](evaluation.pdf#page=410),
+
+$$
+\lim_{s\downarrow0}\frac{2na(1-a)}{s^2}(P_s-\log n)=d_2(L,\mathcal S_B)^2,\qquad
+\lim_{s\to\infty}\frac{P_s-\log n}{s}=d_\infty(L,\mathcal S_B).
+$$
+
+The optimal projective ideal converges to the [unique nearest stable lattice](evaluation.pdf#page=413) in the Euclidean metric. The [three-sheet calculation](evaluation.pdf#page=414) shows that the finite-scale optimum can move. The [general endpoint formula](evaluation.pdf#page=415) detects a strict excess already in the quadratic term.
 
 **For just three sites use the [three-site theorem](evaluation.pdf#page=356).** Put the legs of an arbitrary tensor $T$ at $0,a,1$ with $0<a<1$ and write $b=1-a$. Over any field with a real nonarchimedean valuation $v$, the local ATG rules determine exactly one log value at scale $s>0$. In the endpoint bases $U,V$ varying over integral invertible matrices, choose real potentials with $d_i+e_h\le v((U T_j V^{\mathsf T})_{ih})$ for every middle slice $T_j$. The value is
 
@@ -37,6 +50,9 @@ For a first application follow the [numerical coefficient](evaluation.pdf#page=1
 | --- | --- | --- |
 | [Line, pp. 372–390](evaluation.pdf#page=372) | Arbitrary tensors on any ordered list of sites | Unique value, successive matrix factorizations and contraction bounds |
 | [Rigidity, pp. 391–395](evaluation.pdf#page=391) | Adjacent binary wires at minimum total cost | Every value, including the identification for complex tensors |
+| [Lattices, pp. 396–405](evaluation.pdf#page=396) | The successive maps on the cut spaces | Canonical lattices, response to placement and the test for equality in the cut bound |
+| [Ideals, pp. 406–409](evaluation.pdf#page=406) | Ordered module actions | A minimum over stable lattices and the criterion for a redundant acting order |
+| [Distances, pp. 410–415](evaluation.pdf#page=410) | An action between fixed endpoint lattices | The stable locus, its metric projection and the quadratic excess over the direct matrix |
 | [Three sites, pp. 356–368](evaluation.pdf#page=356) | All tensors on the given three sites | Existence and uniqueness from the local rules with error bounds for each power |
 | [Factorization, pp. 369–371](evaluation.pdf#page=369) | The integral module of middle slices | One factorization after base change and the reduction to minors for evaluation |
 | [A, p. 3](evaluation.pdf#page=3) | Integral restriction between equal-rank actions | Inclusion of split orders up to a permutation |
