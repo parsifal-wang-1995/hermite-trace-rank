@@ -41,7 +41,7 @@ Give a matrix observer all Smith lists after shifting each block of columns inde
  [#link(<ade-fiber>)[255]], [Compare all the inverse classes in a simple singularity.],
  [#link(<resolvents>)[271]], [Generate evaluation rows using symmetric matrix inverses.],
  [#link(<optimal-degree>)[278]], [Find the sharp degree after changing local coordinates.],
- [#link(<routes>)[303]], [Index of all topics, including contact classes and jet orders.])
+ [#link(<routes>)[304]], [Index of all topics, including contact classes and jet orders.])
 
 The placement calculation assumes the local functional rules on pages 4–6. The corresponding determinant calculations work over the valuation ring directly.
 
@@ -5530,7 +5530,22 @@ $ Y slash T=(u slash v)^(1-a)<= q^(-(d slash 2-b)(1-a))<= q^(-(c-b)) $
 by $d<=b+c$. This proves optimality. In both cases the formula depends only on the Smith list, completing page 299. For $b=0<d$ we have $c=d$, $v<u$ and a strict loss from the constant-vector bound. This illustrates the distinction between the two sufficiency statements.
 
 #pagebreak()
-#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   303]
+#tag[THE INVERSE IN FINITE ARITHMETIC   /   303]
+= From the scalar back to the minors
+The inverse on page 297 recovers all the ranks $r_j(B_g)$ by digits. Hence it recovers $H$ on block-constant precision vectors in the integer cube $[0,C]^r$, by unit steps using page 288. For a step in coordinate $g$ starting at $v$, take $j=v_g$ and $ell_h=v_h-v_g$. Write $H_B(v)$ for this block restriction.
+
+#band[For each admissible quota $d$ on page 289,
+$ D(d)=max_(v in {0,dots,C}^r)(d dot v-H_B(v)). $]
+
+Here are details of the finite range. For real $v$ extend $H_B$ by taking the maximum of $e dot v-D(e)$ over all quotas $e$. This is the sum of negative parts of shifted orders by page 293. Clamp prices to the cube when maximizing $d dot v-H_B(v)$. Negative coordinates have zero maximizing count and above $C$ each count is full, by the bounds on permutation increments. Within the cube the function is affine on each simplex fixing integer parts and the weak order of fractional parts. Indeed elimination compares shifted integral orders and then compares each pivot with zero. These simplices have integer vertices.
+
+At an optimizing integer $v$ the quota $d$ lies in the convex hull of active quotas by convexity. Adjoin the identity to a shifted generating matrix in row basis. The least maximal minors correspond to those active choices, completing each minor by identity columns. Normalize on one least basis and reduce. Cramer’s rule makes the entries integral and the residue bases are exactly the least bases. Add the identity group with requested count $n-sum_g d_g$. Every group union has enough rank by the convex combination. #link("https://doi.org/10.1093/qmath/os-13.1.83")[Rado’s independent transversal theorem] applied to one slot per requested column supplies a basis with the exact counts. This proves the formula. Compare #link("../invariants/branch-filtrations.pdf")[Branch filtrations, pp. 5–6] for the selection argument.
+
+== An independent verification
+The decoder #raw("block_inverse.py") receives only scalar intervals and the design parameters. It rejects ambiguity. The check #raw("check_block_inverse.py") generates 290 outward-rounded intervals using the earlier #link("../invariants/central-level.pdf")[principal partition algorithm], then recovers 145 conditional distributions and all quota minima in eight examples. Its 44 fractional bits concern these examples alone.
+
+#pagebreak()
+#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   304]
 = Topics and dependencies <routes>
 Begin with the integral action, then choose an observation. Direct determinant calculations use no placement assumption. The first column links to the start of each topic.
 
@@ -5567,7 +5582,7 @@ Begin with the integral action, then choose an observation. Direct determinant c
  [#link(<ade-fiber>)[255–270]], [Simple types], [The inverse order, conductors, socles and real classes.],
  [#link(<resolvents>)[271–277]], [Resolvents], [Plane pencils, trees, compression and finite quotients.],
  [#link(<optimal-degree>)[278–286]], [Degree and products], [Optimal local coordinates and shorter first legs.],
- [#link(<block-test>)[287–302]], [Block observations], [Conditional flags, exact inverse and sharp separations.])
+ [#link(<block-test>)[287–303]], [Block observations], [Conditional flags, exact inverse and sharp separations.])
 
 #band[*The main comparison.* Read pages 2–10, then pages 287–294. See page 296 for the entropy of the conditional flags and page 299 for the classification of partitions.]
 

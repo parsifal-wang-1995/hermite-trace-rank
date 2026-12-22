@@ -101,6 +101,7 @@ def target(part, link, guide_only):
         "../invariants/rank-inequalities.pdf",
         "../invariants/branch-filtrations.pdf",
         "../invariants/repetition-bounds.pdf",
+        "../invariants/central-level.pdf",
     ):
         path = link["file"].removeprefix("../")
         if not (ROOT / path).is_file():
