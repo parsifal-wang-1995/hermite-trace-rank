@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. A second measurement over all module lattices recovers integral conjugacy. Regular multiplication detects the discriminant on a tripod and can lose it in the plane. When a group law extends over the order we reconstruct planar evaluation tensors from line values. Their first loss weights the discriminant by the exterior angle.
+  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. A second measurement over all module lattices recovers integral conjugacy. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant in the valuation scale. When a group law extends over the order we reconstruct planar evaluation tensors from line values. Their first loss weights the discriminant by the exterior angle.
 ]
 
 = Introduction <intro>
@@ -84,7 +84,7 @@ Give the two module sites distance $w=a+c$, with $a,c>0$. Let the algebra input 
 $ Pi_(a,0,c;s)(T)=w log n, $
 whereas for fixed $b>0$ and étale generic fiber,
 $ Pi_(a,b,c;s)(T)=(w+b) log n-frac(s,2n) v(disc B)+O(s^2) quad (s arrow.r 0^+). $
-The linear term is forced on the tree. In the plane #result("10.2") gives orders with full value at every scale and arbitrarily large discriminant valuation. For an order with a group law extending over the base, #result("F") gives the first loss for evaluation at its separate points. Multiply the tripod coefficient by $1-beta\/pi$, where $beta$ is the angle at the parameter.
+The linear term is forced on the tree. In the plane #result("10.2") gives full value for every monogenic order with étale generic fiber. For an order with a group law extending over the base, #result("F") gives the first loss for evaluation at its separate points. Multiply the tripod coefficient by $1-beta\/pi$, where $beta$ is the angle at the parameter.
 
 == Main results <roadmap>
 
@@ -861,33 +861,99 @@ The upper bound in #result("D") uses the junction. We give a family where removi
 
 For an array $T$ let $x$ denote its list of positions. An ordinary functional uses the trivial valuation. We call an integral array primitive when at least one entry is a unit.
 
-#prop("10.1", [Specialization])[
-There are ordinary plane functionals $H_k$ over the residue field and $H_K$ over the original field such that for every primitive $T$,
+#prop("10.1", [Existence and specialization])[
+For every field and valuation as in Section 2, plane functionals exist at every scale. For any such functional there are ordinary plane functionals $H_k$ over the residue field and $H_K$ over the original field such that for every primitive $T$,
 $ H_k (overline(T); x)<=f_s (T;x)<=H_K (T;x). $
 In particular the plane value is forced if both ordinary values are forced and agree.
 ]
 #proof[
-First recall joint convexity in positions #citekey("ATG"), Section A2. It also follows from #result("6.2"). Induct on the number of legs moving affinely in one parameter. Use the two fixed endpoints of one moving leg in the reconstruction. In each term of $H_m$ the remaining legs still move affinely, and the subtracted expression is affine. Take a maximum and pass to the limit. Common translation therefore leaves the value unchanged by convexity and boundedness along each translation line.
+*Existence.* We use the comparison theorem in #citekey("ATG"), Section A3, only for the existence of a plane functional on $overline(QQ)$ at a place above each prime. Multiplying the valuation by $c>0$ is possible by replacing $f(T;x)$ with $c f(T;x\/c)$. Thus the scale can also be prescribed.
+
+Use the sequence field construction of #result("3.1") with varying valued fields and a common scale. Plane functionals pass to this field by taking ultralimits on fixed arrays of representatives. Indeed for an array $Y$ of $N$ entries on sites of width $W$,
+$ -s nu(Y)<=f_s (Y)<=-s nu(Y)+W log N $
+by projection and addition. Hence the value has a finite limit on nonzero classes, and changing representatives makes no difference by the sum bound applied in both directions. The rules pass to the limit. In particular a map raises value by at most the largest scalar value of an entry, so even integrality only in the limit suffices. Algebraic closedness also passes to this field. Roots of monic polynomials with coefficient orders bounded below have orders bounded below by the minimum of zero and that bound.
+
+This gives an algebraically closed example with nontrivial valuation for every possible pair of field and residue characteristics. For $(0,p)$ use $overline(QQ)$ itself. For $(0,0)$ take primes $p_i$ tending to infinity with $v_i (p_i)=1$. For $(p,p)$ fix $p$ and take $v_i (p)=i$, so $p$ vanishes in the sequence field while $p^(1\/i)$ has order one.
+
+Finally pass from these examples to $K$, extending $K$ to a nontrivially valued algebraically closed field first as in #result("3.1"). By completeness for algebraically closed valued fields with fixed characteristic pair #citekey("Mar"), each finite list of field identities, inequations and valuation comparisons realized there is realized in the corresponding example. To approximate real valuations fix a nonzero $a$ of positive order. Include rational lower and upper bounds of arbitrary accuracy for each $v(b)\/v(a)$, $b!=0$. These are comparisons of orders of powers. Rescale each realization so the order of $a$ agrees. Take an ultrafilter containing every tail of the finite lists ordered by inclusion. The representatives of all field elements, set arbitrarily when absent, give a valuation-preserving embedding into the resulting sequence field. Restrict its functional.
+
+*Specialization.* First recall joint convexity in positions #citekey("ATG"), Section A2. It also follows from #result("6.2"). Induct on the number of legs moving affinely in one parameter. Use the two fixed endpoints of one moving leg in the reconstruction. In each term of $H_m$ the remaining legs still move affinely, and the subtracted expression is affine. Take a maximum and pass to the limit. Common translation therefore leaves the value unchanged by convexity and boundedness along each translation line.
 
 For primitive $T$ all legs together have value zero. Thus $f_s (T;r x)\/r$ is nondecreasing for $r>0$ and bounded by the wire estimate. Use its limits at zero and infinity, respectively. At infinity the limit also exists for all nonzero tensors by removing a scalar. It ignores all scalar valuations, so arbitrary linear maps are allowed by clearing denominators.
 
 At zero the limit depends only on the reduction. Indeed a nonzero difference of two lifts has minimum order $a>0$, hence has value at most $-s a+O(r)$ by the wire estimate. On dividing values by $r$ the sum bound uses the original width and this error tends to $-infinity$. Apply the bound in both directions. Lift linear maps arbitrarily to integral ones, treating zero outputs separately. Products and direct sums pass to both limits, since width scales by $r$. Setting the value of zero to $-infinity$ completes the construction.
 ]
 
-#cor("10.2", [A discriminant invisible in the plane])[
-Let $B$ be an order of rank $n$ with split étale generic fiber. Suppose its reduction is a product of group algebras $k[G_i]$ of finite abelian groups. For the multiplication tensor $T$ at any three planar sites of width $W$,
+== Regular multiplication in the plane
+
+#theorem("10.2", [A discriminant invisible in the plane])[
+Let $B$ be an order of rank $n$ with étale generic fiber. Suppose its special fiber over an algebraic closure of the residue field is a product of algebras obtained by successive extensions $R_j=R_(j-1)[X_j]\/(g_j)$, with each $g_j$ monic of positive degree in the new variable. At any three planar sites of width $W$ the regular multiplication tensor $T$ satisfies
 $ f_s (T)=W log n quad "for every "s>0. $
 If $v(disc B)>0$ and the sites are noncollinear, every local functional on the matching tripod is strictly smaller at every positive scale.
 ]
+
+This includes monogenic orders over $RR[[z]]$. For special fibers that are abelian group algebras the ordinary calculation follows also from the Gaussian cut formula #citekey("Code"), Appendix A. The proof below for truncated polynomials works in every characteristic.
+
 #proof[
-Over $K$ the tensor is equivalent to $Delta_n$. In a group basis each special factor has tensor
-$ sum_(a,b in G_i) e_a ⊗ e_b ⊗ e_(a+b). $
-Its support is a subgroup, and the flattening rank at each nontrivial cut is $abs(G_i)$. The Gaussian cut formula #citekey("Code"), Appendix A, over arbitrary fields gives $W log abs(G_i)$, since the cut ranks agree with those of the diagonal of this size. Apply the direct sum rule and #result("10.1"). The largest tree value is strictly smaller for small $s$ by #result("D"). It is nonincreasing in $s$ by #result("3.3"), since all polynomials there have integral coefficients and $T$ is integral.
+*Extraction.* For an ordinary plane functional $H$ we have $H(V)<=H(U)$ if $V^(⊠ m)$ is a sum of polynomially many restrictions of $U^(⊠ m)$, by subadditivity. The maps may be over a fixed finite extension when both tensors are over the base field. Expand each grouped map in an extension basis containing one and project the result to the coefficient of one. This adds a constant factor since the number of sites is fixed.
+
+In particular we may retain just the entries of minimum total weight for any integer weights on the coordinate indices at each site. In each power project at each site onto words of fixed weight and sum over the tuples attaining the minimum. There are polynomially many tuples. The argument works also for lexicographically ordered integer vectors of fixed length.
+
+*Truncated multiplication.* For a finite nonempty set of sites $S$ put
+$ U_d (S)=sum_(sum_(p in S) i_p=d-1) limits(⨂)_(p in S) e_(i_p), quad 0<=i_p<d. $
+Write $h(S)=H(U_d (S))$. We have $h(S)<=W(S)log d$. Over a finite extension choose $d$ distinct scalars $a_j$ and solve $sum_j b_j a_j^i=delta_(i,d-1)$ for $0<=i<d$ by Vandermonde inversion. The array with entries $sum_j b_j a_j^(sum_p i_p)$ has rank at most $d$ and its first nonzero degree gives $U_d (S)$. In the $m$th power this uses only polynomially many restrictions from the diagonal of size $d^m$. On two sites equality holds by the wire value.
+
+*Overlapping two tensors.* For distinct $P,Q in S$ and a new site $R$, we claim
+$ h(S union {R})+norm(P-Q)log d<=h(S)+h({P,Q,R}). $ <overlap>
+Multiply the two tensors on the right. In one copy use the ring $K_0 [X,Y]\/(X^d,Y^d)$ over the field $K_0$ of $H$. Take the coefficient of $X^(d-1) Y^(d-1)$ in the product of local monomials. The common sites $P,Q$ have both variables, the other sites of $S$ only $X$, and $R$ only $Y$.
+
+Over a finite splitting field $L$ list all roots $omega_0,dots,omega_(d-1)$ of $Z^d-1$ with multiplicities. Set
+$ A_i=product_(j<i)(X-omega_j Y), quad B_i=product_(j>i)(X-omega_j Y). $
+For $i>j$, $A_i B_j$ contains the factor $X^d-Y^d$, hence vanishes. For $i=j$,
+$ A_i B_i=sum_(k=0)^(d-1) omega_i^k X^(d-1-k)Y^k. $
+
+In $m$ copies take a set $E$ of at least $d^m\/(1+m(d-1))$ words with a common sum of digits. At $P$ use rows indexed by $u in E$ and an arbitrary word of new degrees. In a slot with letter $i$ of $u$ and degree $a$, use the coefficients of $X^a A_i$ in the original monomial basis. At $Q$ use $B_j$ in the same way with word $v in E$. If $u!=v$ some slot has $i>j$, giving zero. When $u=v$ the displayed identity gives $U_d (S union {R})^(⊠ m)$ with each entry multiplied by
+$ product_(l=1)^m omega_(u_l)^(d-1-c_l), $
+where $c_l$ is the degree at $R$. Indeed in each slot the sum of the $X$ degrees must be $d-1-c_l$.
+
+Keep the coordinates of the multiplier in a fixed basis of $L$ as an extra index at $R$. This tensor over $K_0$ is a sum of at most $[L:K_0]^2$ restrictions. Expand the two grouped row maps in the basis and at $R$ append the coordinate vector of the product of the corresponding basis elements.
+
+Its value is at least $m h(S union {R})+norm(P-Q)log abs(E)$. To prove this, append a further copy of the common word at $P+eta w$ where $w=R-P$ and $0<eta<1$. Translate just the three word labels by $t w$. For $1-eta<=t<=1$, the first and extra copies straddle $R$. Thus the word can be copied at $R$ for free. Conditional on the word and the local degrees there, multiply the extra vector in $L$ by the inverse multiplier. This reversible map over $K_0$ leaves the coordinate vector of one. Discarding the copy at $R$ is reversible in value. We are left with the tensor power times a shared label on the translated triple, of constant value throughout the interval.
+
+By joint convexity in $t$, the value at zero is at least this constant. Let $eta$ decrease to zero for fixed $m$. Continuity and free duplication at $P$ give the lower bound, since the triple width tends to $norm(P-Q)$. Divide by $m$ and take the limit to prove the claim.
+
+*The triangle.* Let $epsilon$ be the deficit from the upper bound for a triangle $S={0,u,v}$ of width $W$. Starting from $0,u$, successively add $(j+1)v$ and $u+(j+1)v$ for $0<=j<m$. Apply the claim first to the edge from $j v$ to $u+j v$, then to the edge from $u+j v$ to $(j+1)v$. The first triangle is a translate of $S$ and the second has the same perimeter. Each pair of steps therefore increases the value by at most
+$ (2 W-norm(u)-norm(v-u))log d-epsilon=norm(v)log d-epsilon. $
+Setting all degrees away from the endpoints to zero gives a wire from zero to $m v$. Thus $m epsilon<=norm(u)log d$ for all $m$, proving equality. For collinear sites the extreme wire suffices.
+
+#block(height: 95pt, above: 8pt, below: 4pt, breakable: false)[
+  #let lo(j)=(65pt+72pt*j, 61pt)
+  #let hi(j)=(91pt+72pt*j, 16pt)
+  #let label-at(p, v, t) = place(top+left, dx: p.at(0)-29pt, dy:p.at(1)+v, box(width:58pt,align(center,text(size:9.3pt,t))))
+  #for j in range(4) {
+    place(top+left, polygon(lo(j),hi(j),lo(j+1),fill:rgb("#d9eeeb")))
+    place(top+left,polygon(lo(j+1),hi(j),hi(j+1),fill:rgb("#f3f5f6")))
+    for (u,v) in ((lo(j),lo(j+1)),(hi(j),hi(j+1)),(lo(j+1),hi(j))) {
+      place(top+left,line(start:u,end:v,stroke:0.66pt+quiet))
+    }
+  }
+  #for j in range(5){
+    place(top+left,line(start:lo(j),end:hi(j),stroke:0.7pt+quiet))
+    for p in (lo(j),hi(j)) {place(top+left, dx:p.at(0)-1.75pt,dy:p.at(1)-1.75pt,circle(radius:1.75pt,fill:ink))}
+    label-at(hi(j),-14pt, ([$u$],[$u+v$],[$u+2v$],[$u+3v$],[$u+4v$]).at(j))
+    label-at(lo(j),4pt, ([$0$],[$v$],[$2v$],[$3v$],[$4v$]).at(j))
+  }
+  #place(top+left,dy:81pt,box(width:100%,align(center,text(size:9.3pt,fill:quiet)[Each shaded copy of $S$ contributes the same deficit by translation.])))
 ]
 
-For instance take a prime $p$, $O=ZZ_((p))$, $v(p)=1$ and
-$ B=O[X] \/ (product_(j=0)^(p-1)(X-j p^h)), quad h in ZZ_(>0). $
-The reduction is $k[X]\/(X^p)$, the group algebra of a cyclic group of order $p$ via $X mapsto g-1$ for a generator $g$. The Vandermonde determinant gives $v(disc B)=p(p-1)h$. The loss on the tripod is $s(p-1)h\/2+O(s^2)$, while in the plane it vanishes. Such plane functionals over $QQ$ exist by restriction from the simultaneous comparison theorem of #citekey("ATG"), Section A3, adjusting the scale for the normalization of $v$.
+*The special fiber.* In one factor take the monomial basis with exponents strictly below the successive degrees $d_i$ of the defining equations. Order the exponents lexicographically with the last generator first and let $a=(d_i-1)_i$. Write $tau$ for extraction of the top coefficient. Monic reductions strictly decrease exponents. On a product of monomials $tau$ gives zero for total exponent below $a$ and one for total exponent $a$. Its pairing is therefore perfect by anti-triangularity. Use this pairing to identify the output with its dual.
+
+On all three sites give a monomial of exponent $b$ the weight $3b-a$, padding the different factors with zeros to a common length. All nonzero entries have nonnegative total weight. The part of weight zero is the direct sum over factors of the products of the tensors $U_(d_i)$ on the three sites. These splittings and basis changes use a fixed finite extension. The extraction rule and the product and sum laws give $H_k (overline(T))>=W log n$. Over a finite extension of $K$ the generic multiplication is the diagonal, so $H_K (T)<=W log n$ by the same rule. Apply #result("10.1").
+
+The largest tree value is strictly smaller for small $s$ by #result("D"). It is nonincreasing in $s$ by #result("3.3"), since the polynomials have integral coefficients and $T$ is integral.
+]
+
+For example take $O=RR[[z]]$, $v(z)=1$ and $B=O[X]\/(product_(j=0)^(n-1)(X-j z^h))$ with $h$ a positive integer. The Vandermonde determinant gives $v(disc B)=n(n-1)h$. The loss on the tripod is $s(n-1)h\/2+O(s^2)$, while in the plane it vanishes. The same calculation works over $ZZ_((p))$ with $n=p$ and $z=p$.
 
 == A plane formula from line values
 
@@ -1020,6 +1086,7 @@ For example let $Gamma=O[H]$ for a finite abelian group $H$ of order $q$ in char
 #bib("HI")[H. Hirai and M. Ikeda. _A cost-scaling algorithm for computing the degree of determinants._ #arxiv("2008.11388"), Section 4.]
 #bib("IQS")[G. Ivanyos, Y. Qiao and K. V. Subrahmanyam. _Constructive noncommutative rank computation is in deterministic polynomial time._ #arxiv("1512.03531"), Section 1.]
 #bib("LM")[J. M. Landsberg and M. Michałek. _A $2 n^2-log(n)-1$ lower bound for the border rank of matrix multiplication._ #arxiv("1608.07486").]
+#bib("Mar")[D. Marker. #link("https://homepages.math.uic.edu/~marker/valued_fields.pdf#page=40")[_Model Theory of Valued Fields._] University of Illinois at Chicago, 2018, Corollary 4.11.]
 #bib("MM")[OpenAI. _The matrix multiplication exponent is nine fourths._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/prices.tex#L238-L270")[Geodesic determination, Lemma 5.2].]
 #bib("SDW")[K. Sakabe, M. L. Doğan and M. Walter. _Strassen’s support functionals coincide with the quantum functionals._ #arxiv("2601.21553").]
 #bib("Val")[The Stacks Project Authors. _Valuation rings._ #link("https://stacks.math.columbia.edu/tag/00IA")[Lemma 10.50.2, Tag 00IA].]
