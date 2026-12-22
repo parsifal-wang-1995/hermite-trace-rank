@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* For a tensor on a metric tree, we identify the largest local value in arithmetic tensor geometry with a minimum over lattices. We recover these minima from asymptotic partition ranks with matrix costs on the tree cuts and prove the converse. A rank bound on the leaves characterizes every local functional. For finite algebras a mixed derivative recovers the semisimplification of a representation, and labelled measurements recover the tropical entropy polynomial. For Gorenstein orders the discriminant gives the leading term in the maximum length of certain Tor groups in tensor powers. The second term measures distance to the diagonal lattices in every residue characteristic. Regular multiplication detects the discriminant on a tripod but has constant planar value for monogenic orders with étale generic fiber. Over number fields we prove a height inequality with an entropy correction.
+  *Abstract.* For a tensor on a metric tree, we identify the largest local value in arithmetic tensor geometry with a minimum over lattices. We recover these minima from asymptotic partition ranks with matrix costs on the tree cuts and prove the converse. A rank bound on the leaves characterizes all local functionals. In equal characteristic their uniqueness is equivalent to uniqueness over the residue field. For finite algebras a mixed derivative recovers the semisimplification of a representation, and labelled measurements recover the tropical entropy polynomial. For Gorenstein orders the discriminant gives the leading term in the maximum length of certain Tor groups in tensor powers. The second term measures distance to the diagonal lattices in every residue characteristic. Regular multiplication detects the discriminant on a tripod but has constant planar value for monogenic orders with étale generic fiber. Over number fields we prove a height inequality with an entropy correction.
 ]
 
 = Introduction <intro>
@@ -118,9 +118,7 @@ For three collinear sites with trivial valuation the normalized exponential of t
 
 The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey("DM2") and are related to lattice optimization for the Dieudonné determinant #citekey("HI"). The trace discriminant and semisimplification are classical. For the tropical entropy polynomial of #citekey("EM1") and #citekey("EM2"), #result("9.4") gives an exact comparison with tensor measurements over all scales.
 
-
-== Organization
-Sections 2–6 prove the tree formula and rigidity results. The scalar extension theorem (#result("2.4")) allows one to pass to a splitting field while preserving all the original measurements, even on the plane. Sections 7–9 treat the inverse problem for lattices, matrix families and orders. Sections 10–11 treat the plane. Section 12 combines the local tree inequalities over a number field.
+Sections 2–6 prove the tree formula. By #result("2.4") measurements persist over splitting fields. Specialization at differentiable Gauss values (#result("2.6")) reduces tree rigidity in equal characteristic to the residue field (#result("6.12")). Sections 7–9 study lattices and finite algebras, Sections 10–11 planar placements and Section 12 adelic bounds.
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -239,6 +237,34 @@ Use #result("2.4") in a valued extension with infinite residue field and element
 
 Take the ultralimit of the values on evaluated arrays. Entry bounds give finiteness for nonzero arrays and the rules pass to the limit since each uses finitely many valuation conditions. On a large set $T(c u)$ has value at most this limit plus $epsilon$. The residue tuples there are Zariski dense, so $M$ such evaluations interpolate all monomials of degree at most $N d$ by a matrix invertible on reduction. Apply its integral inverse to the powers to obtain $A_N<=N(f^G (T)+epsilon)+W log M$, denoting the limit by $f^G$. Send $epsilon$ to zero. Division by $N$ and passage to the limit give maximality, also on fractions by clearing denominators.
 ]
+
+== Specialization at a differentiable point
+
+#theorem("2.6", [Specialization of a polynomial tensor])[
+Fix a placement, a local functional $f$ of scale $s>0$ over $K$ and a nonzero polynomial tensor $T(U)$. Let $g(b)$ be its value in the largest Gauss extension of #result("2.5") with variable orders $b in RR^m$. Then $g$ is finite and convex. For *any* extension $f'$ of $f$ and any nonzero scalars $x_i$ of orders $b_i$,
+$ f'(T(x))<=g(b), quad "with equality if " g " is differentiable at " b. $
+No independence of the scalars or of their initial forms is required.
+]
+#proof[
+Put $A_e=x^e [U^e] T(U)^(⊠ N)$. By #result("2.5") we have
+$ max_e (f'(A_e)-s (b'-b) dot e)=N g(b')+O(log(N+1)). $
+This proves convexity on taking limits. The coordinate bounds give finiteness. Summing at $b'=b$ and dividing by $N$ proves the inequality.
+
+Assume differentiability and put $a=-nabla g(b)\/s$. Outside any fixed box $norm(e\/N-a)_infinity<=epsilon$ there is a $c>0$ such that, for large $N$,
+$ f'(A_e)<=N(g(b)-c). $
+Otherwise some sequence outside the box with values divided by $N$ tending to $g(b)$ has $e\/N$ converging to a vector $a'$ different from $a$, by the degree bound. The displayed maximum would give the supporting slope $-s a'$ at $b$.
+
+Suppose $f'(T(x))<g(b)$. Consider the coefficients
+$ B_j=[Y^j] T(x_1 (1+Y_1),dots,x_m (1+Y_m))^(⊠ N)
+ =sum_e (product_i binom(e_i,j_i)) A_e. $
+There exist $delta,c'>0$ such that $f'(B_j)<=N(g(b)-c')$ for $sum j_i<=delta N$. Indeed at most $delta N$ slots use a nonconstant coefficient. The others contribute $f'(T(x))$ each. With $h$ fixed nonconstant coefficients the number of terms is at most $sum_(l<=delta N) binom(N,l) h^l <=(1+h sqrt(delta))^N delta^(-delta N\/2)$ for $delta<1$. Use the sum bound. If $T(x)=0$ the indicated coefficients vanish for $delta<1$.
+
+Take $2m epsilon<delta$. In the formula for $B_j$ subtract the terms outside the box. Their number is polynomial and the binomial coefficients are integral. The remaining sums still have a uniform strict gap after division by $N$. In coordinate $i$ let the interval of nonnegative integer indices in the box run from $l_i$ to $l_i+r_i$. Include missing terms as zeros. Use all $0<=j_i<=r_i$. The resulting square matrix is a tensor product of matrices
+$ (binom(l_i+u,j))_(0<=j,u<=r_i). $
+Each has determinant one by subtracting successive columns from right to left and using Pascal's identity. Hence inversion is integral in every characteristic. We get the same strict gap up to $O(log(N+1)\/N)$ for every remaining $A_e$, contradicting the maximum at $b$.
+]
+
+For the scalar polynomial $1+U$ the Gauss value has a corner at $b=0$, where $x=-1$ gives strict inequality. In #result("6.12") a smooth upper bound from a minimizing network will ensure differentiability.
 
 = Polynomial measurements and attainment <polynomials>
 
@@ -943,6 +969,40 @@ Compare $1 ⊕ pi_0^j Delta_r$ to $T ⊠ A ⊠ Delta_2 ⊠ L^(⊠ N)$. The latte
 ]
 
 For example take a four-leaf star with trivial valuation. Let $T$ consist of size-$q$ wires on $12$ and $34$. It has asymptotic subrank one by separating $1,2$ from $3,4$. Take $A$ to be the two wires on $13$ and $24$. Now $T ⊠ A$ is a cycle of asymptotic subrank $q^2$ by the progression argument in #result("6.6"). The largest one-leg rank of $A$ is $q$. Thus the second supremum recovers the slice rank rate $q$ in exponential units. The auxiliary tensor can be essential.
+
+== Rigidity and the residue field
+
+#theorem("6.12", [Algebraic residue extension])[
+Let $L\/K$ be a valued extension inducing an algebraic extension of residue fields. Fix a metric tree and $s>0$. The largest local functional over $K$ has exactly one extension to $L$. It is the largest functional over $L$. In particular, uniqueness of the local functional is equivalent over these two fields.
+
+In equal characteristic, uniqueness on the tree over a valued field is equivalent to uniqueness over its residue field with the trivial valuation.
+]
+#proof[
+Write $f$ for an extension of the largest functional and $Pi$ for the largest functional over any current field. We have $f<=Pi$ and may extend $f$ further by #result("2.4"). All values of $Pi$ are preserved by #result("A").
+
+*Algebraic extensions.* Work first in an algebraic closure of $K$. For a tensor $T!=0$ over a finite Galois extension $E\/K$ of group $G$ put $X=limits(⊠)_(g in G) g T$. In $X^(⊠ N)$ each local coordinate basis is permuted by $G$, permuting the conjugate factors in each copy. The tensor is fixed under the resulting semilinear action.
+
+On a basis orbit $G\/H$ use the invariant vectors
+$ sum_(g H in G\/H) g(u) e_(g H) $
+for $u$ in a $K$-basis of the fixed field $E^H$. They form an $E$-basis on this orbit by separability, as is seen using powers of a primitive element. Use one fixed choice for each subgroup. The changes of basis and their inverses have entry orders bounded below independently of $N$, since there are only finitely many orbit types. In these bases the tensor is over $K$. Thus $f$ and $Pi$ agree there, and changing back costs $O(1)$ in each value by clearing denominators at each of the fixed sites. Dividing by $N$ gives $f(X)=Pi(X)$. Additivity on products and domination give $f(T)=Pi(T)$ on every factor, regardless of whether $G$ preserves the valuation.
+
+For a finite purely inseparable extension $P\/E$ suppose equality holds over $E$. Take $T$ over $P$ and write $T^(⊠ N)=sum_j u_j C_(j N)$ in a fixed $E$-basis of $P$. In $P ⊗_E P$ the kernel $I$ of multiplication is nilpotent. Indeed it is generated by the finitely many differences $1 ⊗ u_j-u_j ⊗ 1$, and each such difference has a $p^a$-th power equal to zero in characteristic $p$. Take the $N$th power of $1 ⊗ T=T ⊗ 1+R$, where all entries of $R$ lie in $I$.
+Only a bounded number of slots can use $R$. Apply the coefficient map for $u_j$ on the second factor. This writes $C_(j N)$ over $P$ as a sum of polynomially many terms. Each has intact copies of $T$ except for boundedly many slots carrying a tensor from a fixed finite list. Hence
+$ f(C_(j N))<=N f(T)+O(log(N+1)). $
+The left side equals $Pi(C_(j N))$. Sum with the coefficients $u_j$ and divide by $N$ to conclude. These two cases suffice by taking a Galois closure of the separable part and then adjoining purely inseparable elements.
+
+*Arbitrary value groups.* Enlarge $L$ to an algebraically closed field with value group $RR$ without introducing transcendental residues. First pass to an algebraic closure. The value group is now divisible. Adjoin Gauss variables of orders representing a $QQ$-basis of $RR$ modulo this group and take an algebraic closure again. Each nonzero polynomial in the variables has a unique term of least order. In a quotient of order zero the two least monomials have the same exponent vector, so this step adds no residues. Algebraic extensions add only algebraic residues. Thus the valuation ring of the algebraic closure of $K$ inside the resulting field already maps onto the entire residue field.
+
+Take $T!=0$ over $L$ and realize a minimizing representation over this enlarged field. This is possible by #result("3.3") and quantifier elimination as in #result("6.1"), using parameters of the prescribed orders. In Smith coordinates replace each diagonal edge entry by a separate variable. At each vertex lift the reduction of its integral tensor over the algebraic closure of $K$. For each entry add a separate variable to its lift if the corresponding error is nonzero. The errors have strictly positive orders.
+
+For this polynomial network take the Gauss value $g$ of #result("2.6") over the algebraic closure of $K$. By the first step $f$ restricts there to $Pi$. Its largest Gauss extension is $Pi$ by #result("A"). Write $b$ for the actual variable orders. For $b'$ near $b$ all vertex tensors remain integral, so
+$ g(b')<=sum_e w_e log sum_j exp(-s b'_(e j)\/w_e), $
+where the displayed variables are the edge orders. By #result("2.6") applied to $Pi$ the value $g(b)$ is at least $Pi(T)$, which is precisely the right side at $b$. A convex function touching a differentiable upper bound at an interior point is differentiable there. Apply #result("2.6") again, now to $f$, to obtain $f(T)=g(b)=Pi(T)$.
+
+*Uniqueness.* If the extension field has only one functional, #result("2.4") gives uniqueness on the base. The converse follows from what we proved. In equal characteristic lift a transcendence basis of the residue field over its prime field. The subfield generated by these lifts over the prime field has trivial valuation and reduces isomorphically onto a subfield over which the residue field is algebraic. Apply the equivalence twice.
+]
+
+In mixed characteristic $(0,p)$ the same lifts generate a Gauss extension of $QQ$ with variable orders zero and the prescribed $v(p)$. Indeed, divide a polynomial over $QQ$ by a coefficient of least order before reduction. This reduces the uniqueness question to that valued subfield. For stars #result("6.8") also gives a quantitative comparison across fields.
 
 = Moving one input along an edge <inverse>
 
