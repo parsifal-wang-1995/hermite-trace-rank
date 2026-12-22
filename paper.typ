@@ -1343,14 +1343,7 @@ In either case, with $l=0$ in the split case, at most $2M\/N$ labels are exclude
 $ b(B_N)\/M >= N mu-2 u-l h-2 h. $
 This gives both individual limits since $v(disc B_N)\/2=M N mu$.
 
-*Joint limit.* Repeat the construction with $log(2N)+s N h$ in place of $log(2N)$, including in the prefix estimate. Thus $l=O(log(2N)+s N h)<N$ for large $N$ and small $s$, and $b=abs(S union R)<=2 M exp(-s N h)\/N$. Set $F=2u+l h$. Write $a_j$ for the ordered Smith list of $B_N$, consisting of sums of $N$ original orders. The inclusion from $O^M$ into the full trace dual has this same list by inverse transpose.
-
-On the remaining coordinates the inclusion from $O^(M-b)$ into $J_(S union R)$ has orders at least $a_j$ term by term. It is a restriction of that full inclusion followed by integral projection to a saturated summand. Recall that integral matrix factors can only increase each Smith order, by the characterization of order $j$ as the largest minimum entry order after subtraction of a matrix of rank less than $j$. This characterization follows in diagonal coordinates by restricting the kernel of the subtracted matrix to the first $j$ columns.
-
-Allowing a valued extension to realize $F$, the product lies in $z^(-F)O^(M-b)$. Hence its inclusion into $J_(S union R)$ has orders at least $a_j-F$. Thus with $Z=sum_j exp(-s a_j)$ the same projected decomposition gives
-$ C_s (B_N) &<= b+exp(s F) sum_(j<=M-b) exp(-s a_j) \
- &<= exp(s F)(Z+b(1-exp(-s N h)))<=exp(s F) Z(1+2s h). $
-Use $Z>=M exp(-s N h)$ for the last step. Now $F\/N arrow.r 0$, and $Z$ is the $N$th power of the original exponential sum, so $log(Z\/M)\/(N s) arrow.r -mu$. The determinant bound proves the joint limit. By #result("6.9") taking powers first computes the infimum of the tree values over tripods of total length one.
+If $d=0$ the two bounds for $C_s$ already coincide, also on all powers. For $d>0$ we prove the joint limit with a sharper error estimate in #result("9.11"). Its proof below uses only the preceding bounds, independently of that limit.
 
 *One local collision.* Suppose the points are split and the special fiber is local with maximal ideal $frak(m)$. For two distinct singleton sets, $I_S,I_R$ both reduce to $frak(m)$. Thus
 $ dim_k ((I_(S union R)\/(I_S I_R)) ⊗ k) = dim_k (frak(m)\/frak(m)^2)-1. $
@@ -1484,6 +1477,92 @@ Thus the rate on any interval immediately to the right of zero determines this l
 ]
 #proof[
 Pair the output by $tr_(A\/K)(u x y)$, a perfect integral pairing. The resulting tensor is symmetric, so the infimum of #result("6.9") is at equal lengths $1\/3$ by convexity. Distribute each $u_a$ equally among the three evaluation columns after extension. The convex minimum in #result("9.9") then has a zero-shift minimizer by permutation symmetry. The ratio of largest to smallest probability is $exp(3s(gamma_n-gamma_1))$. Thus three times the smallest is at least twice the largest, which bounds $2 max_a q_a$ from above. This gives the formula. The exponential sum determines the multiset by linear independence.
+]
+
+== Two rates of convergence to the discriminant
+
+Retain the setting of #result("9.5") and put $M=n^N$, $mu=d\/n$. For the three matrices $G_i$ in the diagonal representation of #result("D") let $r_i (y)$ be the standard deviation of the Smith orders of $G_i (y)$ from #result("9.9"), with equal mass on all $n$ orders. Define
+$ kappa=inf_(sum_i y_i=0) sum_i r_i (y_i), quad
+ E_N (s)=log C_s (B_N)-N(log n-s mu). $
+
+#theorem("9.11", [Uniform estimate in the two parameters])[
+Suppose $d>0$. There are constants $c,C>0$ depending only on the order such that, for all sufficiently large $N$ and all sufficiently small $s>0$,
+$ c(s sqrt(N)+N s^2)<= E_N (s)<= C(s sqrt(N)+N s^2). $
+Thus $E_N (s)\/(N s)=O(1\/sqrt(N)+s)$, giving the joint limit in #result("9.5"). In particular $N mu-delta(B_N)$ is of order $sqrt(N)$, whereas $N mu-b(B_N)\/M$ is asymptotic to $2 sigma sqrt(N log N)$. If $s arrow.r 0$ and $s sqrt(N) arrow.r infinity$, then
+$ E_N (s)\/(N s^2) arrow.r kappa^2\/2. $
+In the Gorenstein case $kappa$ is three times the standard deviation of the list in #result("9.10").
+]
+
+We first prepare two facts about the centered lattice $P$ of #result("9.6"). Choose the shift $x$ invariant under the Galois group by averaging minimizers. This is possible by convexity of the squared norm and invariance of the valuation. Write $a$ for the centered Smith list as before.
+
+#lemma("9.12", [Coordinate projections])[
+For $Q=P$ or $P^∨$, the following assertions hold over a splitting extension, allowing real orders.
++ Independently rescale the $M$ coordinates of $Q^(⊗ N)$ by arbitrary nonzero scalars. At most $(1-rho+o(1))M$ of the resulting Smith orders lie in any open interval of radius $sigma sqrt(N)\/5$, where $rho=bb(P)(Z<=-1\/5)>1\/3$ for a standard normal variable $Z$. The estimate is uniform in the scalars and interval.
++ Take three spaces at level $-K sqrt(N)$ from #result("9.8"), two from $P$ and one from $P^∨$, for a sufficiently large fixed $K$. There are three pairwise disjoint sets of coordinates such that projection onto the respective set is injective on each space.
+]
+#proof[
+*Random pivot sets.* For $P$ assign the weights $a_j$ bijectively to coordinates so that at every jump the coordinates assigned the first $j$ weights form a row basis for the flag step $F_j$. There is a probability distribution on these assignments under which the weight at every coordinate has mean zero. Indeed, for any vector $z$, process the rows by decreasing $z_i$, selecting an independent set greedily at each step of the flag. These sets are nested because independence of a row from preceding rows persists on the larger space. Thus all the maxima in the #link(<balance-flag>)[shift inequality] are realized simultaneously. Summation by parts gives an assignment whose scalar product with $z$ is nonpositive. Apply separation. The same argument applies to the dual.
+
+Take independent assignments in the $N$ slots. At each level $b$ the words of assigned sum at most $b$ give an invertible coordinate projection of $V_b (Q^(⊗ N))$. In one slot take an adapted basis triangular in the assigned row order, by clearing each successive set of pivot rows using earlier columns. In the power this is still triangular after ordering by total weight, breaking ties lexicographically.
+
+*The interval bound.* At level $-sigma sqrt(N)\/5$ each word with all letter counts within $N^(3\/4)$ of $N\/n$ is selected with probability $rho+o(1)$ uniformly. Its independent bounded weights have mean zero and total variance $N(sigma^2+o(1))$, so the central limit theorem applies along every sequence of such words. Only $o(M)$ words are exceptional. On any set $S$ of coordinates the projected rank is therefore at least $rho abs(S)-o(M)$ by averaging pivot counts.
+
+For an interval centered at $q$ use $S$ consisting of the coordinates whose rescalings have orders at most $q$. Projecting to $S$ gives at least this many Smith orders at most $-sigma sqrt(N)\/5$ before rescaling, by the definition of $V_b$. On $S$ rescaling can increase each order by at most $q$, by applying the inverse scalings. Projection itself cannot decrease orders. On the complement apply the same argument to the dual with inverse scalings to count orders above the interval. Addition gives the bound.
+
+*Three projections.* At level $-K sqrt(N)$ each word is selected with probability at most $1\/3$ for large $K$ by Chebyshev's inequality, since even the individual variances are bounded. In each space the subspace supported on any set $S$ has dimension at most $abs(S)\/3$, by averaging over invertible projections. The sum of these dimensions for the three spaces is at most $abs(S)$.
+
+This is the #link("https://www.maths.nottingham.ac.uk/plp/pmadw/PG/matroid.ch3.pdf#page=8")[Rado–Hall condition]. In the direct sum of the three duals, of dimension $l$, give each coordinate a choice of its three evaluations in separate summands, or one of $M-l$ extra basis vectors in a complementary space. The union of the choices at any nonempty set of coordinates has rank at least its size, by applying the supported dimension bound to the complement. Independent representatives therefore exist. The chosen evaluations in each dual form a basis.
+]
+
+#proof(of: [#result("9.11")])[
+*Lower bound of order $s sqrt(N)$.* Apply the first step of #result("9.5") to a decomposition in the power, using the first $M$ orders $beta_j$ and shifts $u_(i j)$ there. After the three divisions the tensor is integral. Its diagonal representation matrices $A_i$ have total determinant order
+$ D=M N mu-sum_(j<=M) beta_j. $
+Let $l_i$ list the minimum column orders of $A_i$. Then
+$ c_i=v(det A_i)-sum_j l_(i j)<=D, $
+by contracting leg $i$ with a generic integral covector and taking the determinant of the resulting integral matrix. The generic contraction attains all the column minima simultaneously.
+
+The matrix obtained by normalizing these columns to order zero has determinant order $c_i$. Restore the row factors of orders $u_(i j)$ after this normalization. Its Smith list dominates the sorted shifts entrywise, with total excess $c_i$. On transposing, this matrix represents an independent coordinate rescaling of either $P^(⊗ N)$ or its dual, since the initial changes at the leaves were integral isomorphisms.
+
+On some leg at least $2M\/3$ shifts are equal to $beta_M\/3$, since at most $M$ orders are strictly below $beta_M$ across all three legs. By #result("9.12"), at least $(rho-1\/3-o(1))M$ of those entries increase by at least $sigma sqrt(N)\/5$. Here use the interval of the lemma starting just below the common shift so that it contains the entire first increment of length $sigma sqrt(N)\/5$. Thus $D>=c M sqrt(N)$ for some $c>0$. The arithmetic–geometric mean on the first $M$ terms gives the desired lower bound.
+
+*Upper bound for bounded $s sqrt(N)$.* Fix $H>0$ and suppose $s sqrt(N)<=H$. We construct a decomposition using exactly $M$ slices with controlled entry orders. Work with the three integral input lattices $B_N,B_N,B_N^♯$ in the trace form, with signs $epsilon_i=1,1,-1$ respectively. At a word $j$ let $x(j)$ be the sum of its shifts $x_a$. The centered coordinate order of a vector $v$ on leg $i$ is its order at $j$ minus $epsilon_i x(j)$.
+
+We partition the labels into invariant sets $S_i$ so that any integral input on leg $i$ vanishing on $S_i$ has centered orders at least $-C_0 sqrt(N)$ on all but a common exceptional set of size at most $M exp(-A sqrt(N))$. Here $A$ may be chosen as large as needed, and $C_0$ may depend on it. On split points use #result("9.12") and distribute the leftover labels arbitrarily. Otherwise take a prefix of length $O_A (sqrt(N))$ as in #result("9.5"), so prefixes with nontrivial stabilizer give at most the indicated exceptional count. Put those words in $S_1$. On each free orbit use the three disjoint projections on the suffixes at a representative, distribute leftovers and transport equivariantly. A vector vanishing on the assigned suffixes cannot have a centered order below the chosen level, since scaling to minimum order zero would give a nonzero residue vector killed by the indicated projection. Both the prefix evaluation costs and its centering shifts are $O_A (sqrt(N))$.
+
+Start the following increasing filtration at $t_0=C_0 sqrt(N)$. On each input lattice require centered orders at least $-t$ at all nonexceptional words and require vanishing on those words in $S_i$ with $x(j)<N mu-t$, and on the exceptional words in $S_i$. Stop at $C_1 N$ by taking the full lattice there. Choose $C_1>mu$ independently of $A$. These spaces contain the entire vanishing submodule on $S_i$.
+
+The codimension of the reduction inside the original lattice modulo its uniformizer is bounded by
+$ C M (exp(-c t^2\/N)+exp(-A sqrt(N))) quad (t_0<=t<C_1 N). $
+For the coordinate equations this follows by counting excluded words using the exponential tail bound for sums of bounded uniform letters, since $x$ has mean $mu$. Each equation over the splitting field costs at most its degree in ground field equations. For the centered order conditions work in a fixed integral input basis and round each required shift $epsilon_i x(j)$ upwards to an integer. Over the splitting field, the resulting evaluation matrix has Smith orders within one of the sums of $N$ letters from the list $a$ or its reverse negative. Kill the input coordinates in Smith bases whose orders are below $-t$. Their number satisfies the same exponential estimate by mean zero. These equations too cost at most the fixed extension degree per coordinate. The joint kernel is saturated over the ground ring, proving the claimed bound.
+
+Choose an integral basis beginning with a basis of the vanishing submodule, called the inactive vectors. Lift the remaining vectors from a basis adapted to the nested reductions, giving each its first level $t$. Give the inactive vectors level $t_0$. There are exactly $M$ active vectors over the three legs. In each nonzero entry of the form on these bases at least one leg is active. Let $t$ be the largest active level in that entry. If a word contributes to the entry, its assigned leg must be active. At a nonexceptional word the three orders sum to at least
+$ x(j)-3t>=N mu-4t $
+unless the last level has been reached. A nonzero contribution on an exceptional word requires the last level. Whenever that level occurs the bound on the entry follows from integrality.
+
+Assign each entry to a largest active level. By row addition the cost is at most $exp(-s N mu) sum_"active" exp(4s t)$. Divide the sum by $M$. Above $t_0$ the fraction of levels exceeding $t$ is bounded by the three codimension estimates. Integrating these bounds against $4s exp(4s t)$ gives
+$ frac(1,M) sum_"active" exp(4s t)<= exp(4s t_0)+O_H (s sqrt(N)). $
+Indeed substitute $t=u sqrt(N)$ in the Gaussian integral and take $A>4 H C_1+1$ in the exceptional term. This proves $E_N (s)=O_H (s sqrt(N))$.
+
+*The range $s sqrt(N) arrow.r infinity$.* Put $P(s)=inf_w Pi_(w,s)(T)$ over positive lengths of sum one. At fixed such lengths, #result("9.9") gives
+$ lim_(s arrow.r 0^+) frac(Pi_(w,s)(T)-log n+s mu,s^2)
+   =min_(sum_i y_i=0) sum_i frac(r_i (y_i)^2,2 w_i). $
+Indeed compare to zero shifts and subtract the means of the individual Smith lists. The remaining log sums above their uniform bounds are nonnegative and total $O(s^2)$. As in #result("9.6") the centered lists are bounded, giving uniform Taylor expansion there. We can normalize each shift vector to mean zero. Bounded centered lists then bound all shifts by the minimum entry orders, since the matrices have no zero columns.
+
+The infima over $w$ converge to the infimum of this limit. To see this, the functions on the left before passage to the limit are convex and nonnegative. They converge locally uniformly on the open simplex by convexity. Mix any sequence of near minimizers with a fixed interior point in a fixed positive proportion to stay in a compact interior set. Convexity gives the lower limit inequality on sending this proportion to zero. The upper limit inequality follows by fixed trials. Optimizing the lengths for fixed shifts by Cauchy–Schwarz now gives
+$ P(s)=log n-s mu+s^2 kappa^2\/2+o(s^2). $
+Here $kappa>=3 sigma>0$ by the definition of $sigma$ on the primal and dual lattices. Comparison with #result("9.10") gives the stated Gorenstein formula.
+
+The lower estimate of #result("6.9") sharpens here to
+$ log C_s (B_N)>=N P(s)-O(1+s sqrt(N)). $
+Indeed use the minimizing lengths with each coordinate at least $epsilon$ as in that proof. With $h=min_i H(p_i)$, we have $h-s c>=P(s)-O(epsilon)$ and $h-2s c<=P(2s)$ by the entropy formula. Thus $log n-h=O(s^2+epsilon)$. For $epsilon<=s^2$ all probabilities differ from uniform by $O(s)$ by the entropy Hessian at its strict maximum. The information variances are $O(s^2)$. Use $u=C s sqrt(N)$ in the same proof and send $epsilon$ to zero.
+
+Finally fix positive lengths of sum one and any fixed shifts of sum zero with rational entries. All scalars may be realized in a fixed finite extension. In Smith bases of the shifted matrices the entries of the form have orders at least the sums of the corresponding orders. Write $D_i$ for the matrix value on leg $i$. In the power, for each entry the three numbers
+$ (N D_i+s alpha_i)\/w_i, $
+where $alpha_i$ denotes the row order in the matrix power, have weighted mean $N sum_i D_i+s sum_i alpha_i$. Assign the entry to a least number. Each row assigned to leg $i$ therefore contributes at most
+$ exp(N sum_j D_j) exp(-(N D_i+s alpha_i)\/w_i). $
+The last factors sum to one over the rows on that leg. Descend each rank-one slice in the original coordinates by expanding its two factors in a fixed extension basis as in #result("6.1"). The number of terms per slice and all losses in order are bounded independently of $N$, so
+$ log C_s (B_N)<= N sum_i D_i+O(1) $
+for bounded $s$. Divide after centering by $N s^2$, pass to the limit and take the infimum over these fixed trials, using continuity in the shifts. This proves the limit in the remaining range. Together with the bounded range it gives the uniform two-sided estimate, since any sequence with $N$ growing and $s$ decreasing to zero has a subsequence in one of these two regimes.
 ]
 
 = Comparison with the plane <plane>

@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry of finite algebras
 
-[**Paper** · 76 pages](paper.pdf)  ·  [**Application notes** · 29 pages](notes.pdf)
+[**Paper** · 79 pages](paper.pdf)  ·  [**Application notes** · 29 pages](notes.pdf)
 
 Which invariants of a finite algebra can we read by moving one tensor index? In arithmetic tensor geometry the positions of the indices specify how much it costs to share a label. On a tree we can calculate the largest value in two equivalent ways.
 
@@ -22,11 +22,11 @@ Take $X(X-2)=0$ over the integers localized at $2$, with $v(2)=1$. The order act
 | Regular multiplication | 1/2 | 0 |
 | Evaluation on the two points | 1/2 | 1/3 |
 
-The [worked example](notes.pdf#page=4) explains all four entries. The same numbers hold for the roots $0,t$ over $\mathbb R[[t]]$ with $v(t)=1$. [Theorem 10.2](paper.pdf#page=51) gives zero planar loss for regular multiplication at **every** scale for monogenic orders with étale generic fiber.
+The [worked example](notes.pdf#page=4) explains all four entries. The same numbers hold for the roots $0,t$ over $\mathbb R[[t]]$ with $v(t)=1$. [Theorem 10.2](paper.pdf#page=55) gives zero planar loss for regular multiplication at **every** scale for monogenic orders with étale generic fiber.
 
 If all the roots coincide on reduction, regular multiplication on the tripod becomes constant above a [scale threshold](notes.pdf#page=5). The threshold uses the arm lengths, the number of roots and their minimum contact order.
 
-For evaluation on the normalization the coefficient is the mean Smith order times the exterior angle at the parameter site divided by $\pi$. This holds under the group law hypothesis of [Theorem F](paper.pdf#page=54) and for a common root contact by [Theorem 11.1](paper.pdf#page=58). In the latter case one measurement at any positive scale on a fixed noncollinear triangle determines the contact order.
+For evaluation on the normalization the coefficient is the mean Smith order times the exterior angle at the parameter site divided by $\pi$. This holds under the group law hypothesis of [Theorem F](paper.pdf#page=57) and for a common root contact by [Theorem 11.1](paper.pdf#page=61). In the latter case one measurement at any positive scale on a fixed noncollinear triangle determines the contact order.
 
 The same discriminant coefficient can be read without specifying sites. [Theorem 9.5](paper.pdf#page=44) recovers it from lengths of quotients of ideal products in tensor powers. For Gorenstein orders these are lengths of $\mathrm{Tor}_1$ groups. In the [two-root example](notes.pdf#page=10) the one-copy slice cost is constant, while the tensor square already detects the collision.
 
@@ -38,7 +38,9 @@ $$
 
 More generally the correction coefficient is twice the distance from the evaluation lattice to the diagonal lattices divided by $\sqrt n$. [Theorem 9.6](paper.pdf#page=47) recovers the same distance from the mixed derivative. The [centered calculation](notes.pdf#page=14) explains its relation to the Jacobian.
 
-There are two different shifts of the evaluation lattice. In a complete intersection the [half-Jacobian shift](notes.pdf#page=14) computes this distance. The one-third shift in [Corollary 9.10](paper.pdf#page=51) gives the entire slice cost rate near scale zero. [Theorem 9.9](paper.pdf#page=50) explains when a shared label at the junction adds no cost to the largest functional.
+[Theorem 9.11](paper.pdf#page=51) distinguishes the two approximations to the discriminant. For the first loss of the slice cost, the error relative to $N$ times the limiting coefficient grows as $\sqrt{N}$ for a ramified order. For the maximum ideal-product length divided by the rank of the tensor power, the error grows as $\sqrt{N\log N}$. Dividing once more by $N$ gives the same limit.
+
+For a complete intersection, the [half-Jacobian shift](notes.pdf#page=14) computes the distance. The one-third shift in [Corollary 9.10](paper.pdf#page=50) gives the entire slice cost rate near scale zero. [Theorem 9.9](paper.pdf#page=50) explains when a shared label at the junction adds no cost to the largest functional.
 
 ## The argument
 
@@ -49,10 +51,10 @@ There are two different shifts of the evaluation lattice. In a complete intersec
 | What does a derivative measure? | [Theorem C](paper.pdf#page=35) gives the coefficient valuation of a determinant with matrix variables. For representations of a fixed algebra the measurements determine exactly the semisimplification. |
 | What detects an extension? | [Theorem 6.3](paper.pdf#page=19) gives a decay rate at large scale. [Theorem 8.3](paper.pdf#page=37) uses a single placement and scale. Individual matrices suffice to compare the readings over all parameter and module lattices. Agreement tests integral conjugacy on every prescribed lattice. |
 | What survives on a finite scheme? | [Theorem D](paper.pdf#page=40) detects the trace discriminant on three positive arms. [Theorem E](paper.pdf#page=42) identifies labelled derivatives with projected colengths. All tree functionals agree on this derivative for commutative actions. |
-| How do the local measurements fit together? | [Theorem G](paper.pdf#page=71) bounds the sum over finite places by the archimedean height with an entropy correction. For multiplication on a finite étale algebra the optimized bound is exact. The [cyclic algebra example](notes.pdf#page=13) has equality even with the original basis. |
-| What does one triangle determine? | For an order of functions on a finite group whose group law extends over the base, [Corollary 10.4](paper.pdf#page=57) recovers the complete Smith list of evaluation from the normalized action at all scales. |
+| How do the local measurements fit together? | [Theorem G](paper.pdf#page=74) bounds the sum over finite places by the archimedean height with an entropy correction. For multiplication on a finite étale algebra the optimized bound is exact. The [cyclic algebra example](notes.pdf#page=13) has equality even with the original basis. |
+| What does one triangle determine? | For an order of functions on a finite group whose group law extends over the base, [Corollary 10.4](paper.pdf#page=60) recovers the complete Smith list of evaluation from the normalized action at all scales. |
 
-For roots that split into equally sized classes at each height, [Theorem 11.7](paper.pdf#page=67) recovers the whole contact tree up to relabelling from one triangle over all scales. For uneven clusters [a four-root example](paper.pdf#page=69) shows that the Smith list $0,1,3,6$ can give two different readings. Their squared distances to the diagonal lattices divided by four are $5$ and $37/8$ respectively.
+For roots that split into equally sized classes at each height, [Theorem 11.7](paper.pdf#page=70) recovers the whole contact tree up to relabelling from one triangle over all scales. For uneven clusters [a four-root example](paper.pdf#page=72) shows that the Smith list $0,1,3,6$ can give two different readings. Their squared distances to the diagonal lattices divided by four are $5$ and $37/8$ respectively.
 
 By [Theorem 2.4](paper.pdf#page=5) every local functional extends to any valued field extension with all original measurements preserved. This justifies passing to a splitting field. For a Gauss valuation [Corollary 2.5](paper.pdf#page=6) constructs a largest extension from coefficients of tensor powers. The inverse over all lattices uses an algebraically closed extension with real value group.
 
@@ -73,13 +75,13 @@ Here $\mathrm{SR}$ is slice rank, $\widetilde Q$ is asymptotic subrank, and the 
 
 The notes cover [integral actions](notes.pdf#page=7), [normalization](notes.pdf#page=9), [curve singularities](notes.pdf#page=13) and [real critical points](notes.pdf#page=15).
 
-In a [covariance model](notes.pdf#page=17) two positive sample paths have absolute alternating Morse counts **2 and 0**. [Regular multiplication](notes.pdf#page=19) and [evaluation on the normalization](notes.pdf#page=20) give identical scalar values on every labelled subset, for every planar placement and scale. [Corollary 11.6](paper.pdf#page=67) explains the four-point calculation. Even the sets of valuation vectors agree. A linear relation retained by the integral action distinguishes the two cases.
+In a [covariance model](notes.pdf#page=17) two positive sample paths have absolute alternating Morse counts **2 and 0**. [Regular multiplication](notes.pdf#page=19) and [evaluation on the normalization](notes.pdf#page=20) give identical scalar values on every labelled subset, for every planar placement and scale. [Corollary 11.6](paper.pdf#page=70) explains the four-point calculation. Even the sets of valuation vectors agree. A linear relation retained by the integral action distinguishes the two cases.
 
 A [six-variance model](notes.pdf#page=21) gives a stronger limitation. The alternating count differs on two intervals of a real parameter. By [Corollary 3.4](paper.pdf#page=10), any countable adaptive sequence of scalar tests on meromorphic tensor families gives the same answers outside a countable exceptional set, for fixed local functionals on trees or in the plane. The [whole family of marked rows](notes.pdf#page=22) recovers the parameter. Direct access to the sample gives additional information.
 
 The [centered Smith orders](notes.pdf#page=16) bound the absolute alternating count by the multiplicity of zero, with the same parity. For every $n\ge 2$ a [single model](notes.pdf#page=26) has $n^2$ real critical sheets with the same labelled colengths and realizes **every allowed count** up to $n$. The construction uses [positive interpolation](notes.pdf#page=25) with the minimum number of variances needed for arbitrary small plane jets of the given degree in fixed coordinates.
 
-[Theorem 11.9](paper.pdf#page=70) compares both actions for a complete intersection using the initial equations. In the [same covariance family](notes.pdf#page=27), for a fixed plane functional the values on the whole fiber agree across the different counts at every triangle outside a countable exceptional set of parameters.
+[Theorem 11.9](paper.pdf#page=73) compares both actions for a complete intersection using the initial equations. In the [same covariance family](notes.pdf#page=27), for a fixed plane functional the values on the whole fiber agree across the different counts at every triangle outside a countable exceptional set of parameters.
 
 ## Sources and reproduction
 
