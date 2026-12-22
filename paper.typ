@@ -1255,7 +1255,7 @@ Let a finite tree have $k=q+1>=3$ leaves, total length $W$ and shortest pendant 
 + The values of $f$ on the product maps $I_1 times dots times I_q arrow.r B$ for full ideals of split orders determine $f$ on the entire tree. On a tripod even the actions $B times I arrow.r I$ suffice.
 + For equality with the largest functional, the regular products $B^q arrow.r B$ alone suffice. That is, $f=Pi_s$ everywhere if and only if they agree on all these products. On a tripod this tests ordinary multiplication tables.
 
-The first assertion recovers the ordered inputs. For regular products the proof recovers the sum of log values over permutations of the inputs.
+The tripod action test and the regular product test still suffice if one requires a perfect multiplication pairing. Over a discrete valuation ring these are Gorenstein orders.
 ]
 
 #proof[
@@ -1282,9 +1282,19 @@ $ max_pi F(T^pi)<=F(S(T))<=q! max_pi F(T^pi). $
 Form $U=limits(⊠)_pi T^pi$. Permuting its inputs only reorders the grouped factors at each site by local isomorphisms. Apply these bounds to $U^(⊠ N)$ to obtain
 $ sum_pi f(T^pi)=lim_(N arrow.r infinity) frac(W,N) log F(S(U^(⊠ N))). $
 The #link(<split-estimate>)[estimate] determines each term on the right from regular products. If $f$ agrees with $Pi_s$ there, the sums on the left agree. Every individual difference has the same sign by #result("A"), so equality holds on $T$.
+
+*A perfect multiplication pairing.* Put $B^∨={y in K^d: sum_i y_i b_i in O " for all "b in B}$. For a nonzero scalar $u$ of sufficiently high order form the amalgamated duplication #citekey("DF")
+$ C_u={ (b,b+u y): b in B, y in B^∨ }. $ <duplication>
+Indeed $u B^∨ subset B$ is an ideal, so this is a split order. The linear form $ell(b,b+u y)=sum_i y_i$ gives a perfect pairing on $C_u$ by multiplication. In the indicated coordinates the two off-diagonal blocks are the trace dualities, and the first diagonal block is zero. In particular $C_u^∨$ is obtained from $C_u$ by multiplying the first $d$ coordinates by $-1\/u$ and the others by $1\/u$.
+
+For the tripod action use the full ideal $I times I$ after scaling it into $C_u$ by a common scalar. The action on it tends in these bases as $v(u) arrow.r infinity$ to two copies of the $B$-action with a common parameter. This adds exactly the log value of a size-two wire on the module legs. The value converges by the ordinary sum and entry bounds, so the action test needs only these orders.
+
+For the regular product identify the output with the dual by the perfect pairing. The tensor becomes $ell(x_1 dots x_k)$. As $v(u) arrow.r infinity$ it tends to the sum of $k$ copies of the regular product on $B$, placing the output at each site in turn. Indeed only terms using exactly one $y$ survive. The limit projects onto each copy. Hence its $F$ lies between the largest of the $k$ values and $k$ times that largest.
+
+Now take $U=limits(⊠)_(pi in frak(S)_k) T^pi$ using all permutations, including the output. Use $U^(⊠ N)$ in the grid construction, then duplicate. First send $v(u)$ to infinity, then $m,v(z)$ to infinity. After division by $m$, the successive upper limit of $F$ lies between $F(U)^N$ and $k! F(U)^N$, by the #link(<split-estimate>)[estimate] for every output placement and the permutation bound. As before this determines $sum_(pi in frak(S)_k) f(T^pi)$, sufficient to test equality with $Pi_s$.
 ]
 
-The orders and ranks in this theorem vary. For example their special fibers in the construction have nilpotent maximal ideal of index at most $q+1$. For ordinary fields one can first pass to a nontrivially valued extension using #result("2.4") and #result("A").
+The orders and ranks in this theorem vary. For ordinary fields one can first pass to a nontrivially valued extension using #result("2.4") and #result("A").
 
 = Moving one input along an edge <inverse>
 
@@ -1912,7 +1922,7 @@ for bounded $s$. Divide after centering by $N s^2$, pass to the limit and take t
 At fixed positive arm lengths $w_1,w_2,w_3$ put $W=sum_i w_i$. Use the third leaf for the output. The following comparison keeps the entire labelled table in #result("E") fixed within each pair. The ranks of the orders may grow.
 
 #theorem("9.13", [Unbounded separation])[
-Over $QQ[[t]]$, $v(t)=1$, at any prescribed scale $s>0$ there are pairs of split orders of the same rank with identical projected colengths on every subset, for which the difference of the regular multiplication log values is arbitrarily large, uniformly over all local functionals. The orders in each pair have identical Smith orders and discriminant valuation. For each pair the *largest* regular values agree at all sufficiently small scales.
+Over $QQ[[t]]$, $v(t)=1$, at any prescribed scale $s>0$ there are pairs of split orders of the same rank with identical projected colengths on every subset, for which the difference of the regular multiplication log values is arbitrarily large, uniformly over all local functionals. The orders in each pair have identical Smith orders and discriminant valuation. For each pair the *largest* regular values agree at all sufficiently small scales. The orders may both be chosen Gorenstein.
 ]
 #proof[
 Use the #link(<grid-order>)[orders] of #result("6.15") with two inputs of dimension $n$, one output coordinate and $z=t^l$. Choose the bilinear forms $T$ once of rank one and once of rank $n$. We can make the orders of *all* square minors of the two evaluation matrices identical, simultaneously for every $m,l$.
@@ -1926,6 +1936,12 @@ $ mat(0,T; T^"T",0). $
 Its rank is twice the rank of $T$ and all finite Smith orders are zero. As $m,l$ tend to infinity the #link(<split-estimate>)[estimate] gives the regular log values
 $ W log m+(w_1+w_2) log (2 "rank" T)+o(1). $
 Their difference tends to $(w_1+w_2)log n$, uniformly as claimed.
+
+To impose the Gorenstein condition apply the #link(<duplication>)[duplication] of #result("6.15") with the same $u$ for both orders. Let $E$ be the old label set. Write $d_B (S)$ for the projected colength and $d_(C_u)(P,Q)$ for the projection on $P$ in the first copy and $Q$ in the second. For sufficiently large $v(u)$, with $R=P inter Q$,
+$ d_(C_u)(P,Q)=d_B (P union Q)+abs(R) v(u)+d_B (E without R)-d_B (E). $
+Indeed take differences on the overlaps and retain one of each remaining coordinate. The projected lattice becomes the product of the projection of $B$ on $P union Q$ and the projection of $u B^∨$ on $R$. Corrections on $Q without P$ can be subtracted independently since all coordinate truncations of $u B^∨$ lie in $B$ for large $v(u)$. Complementary minors give the last two terms.
+
+On duplication the limiting log value as $v(u) arrow.r infinity$ lies between the largest of the three output placements and that number plus $W log 3$. By the preceding estimate the difference of the two maxima tends as $m,l$ grow to $(max_(i<j)(w_i+w_j)) log n$. Thus the separation remains unbounded. All approximations are uniform in the functional at the fixed scale by the entry bounds.
 ]
 
 By #result("9.4") the valuation vector sets also agree. For each fixed pair the same construction works over $QQ_p$ for all sufficiently large primes by keeping the nonzero rational minors of the unscaled matrices units. In that case even the laws of the coordinate valuations agree.
@@ -2999,9 +3015,9 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
 #set text(size: 9.7pt)
 #set par(justify: false, leading: 0.44em)
-#bib("ALP")[J. Alman, B. Li and K. Pratt. _The edge of the asymptotic spectrum of tensors._ #arxiv("2604.01386"), Theorems 1.5 and 1.6.]
+#bib("ALP")[J. Alman, B. Li and K. Pratt. _The edge of the asymptotic spectrum of tensors._ #arxiv("2604.01386"), Theorems 1.5–1.6.]
 #bib("Ami")[O. Amini. _Logarithmic tree factorials._ #arxiv("1611.02142"), Section 1.]
-#bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ Preprint, 14 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L1208")[Local functionals and comparison, Sections A1–A4]. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[Angular additivity, Section D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[Mellin inversion, Section F6].]
+#bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ 14 Dec. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L1208")[Sections A1–A4], #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[F6].]
 #bib("Ba")[S. Barez. _Tensor semistability and asymptotic slice rank over arbitrary fields._ #link("https://hexagonmath.org/pdf/2612.01299v1")[Hexagon 2612.01299v1], Theorems A and B.]
 #bib("BC")[J.-B. Bost and H. Chen. _Concerning the semistability of tensor products in Arakelov geometry._ #arxiv("1203.0216"), Proposition 4.2.]
 #bib("BE")[S. Boucksom and D. Eriksson. _Spaces of norms, determinant of cohomology and Fekete points in non-Archimedean geometry._ #arxiv("1805.01016"), Definitions 5.2, 7.2 and 9.6, Theorem A.]
@@ -3009,18 +3025,19 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #bib("BGM")[S. Boucksom, W. Gubler and F. Martin. _Differentiability of relative volumes over an arbitrary non-Archimedean field._ #arxiv("2004.03847"), Theorem A.]
 #bib("BL")[P. Breiding and A. Lerario. #link("https://pbrdng.github.io/rag.pdf#page=95")[_Random algebraic geometry._] Theorem 5.18.]
 #bib("Ch")[G. Chenevier. _The $p$-adic analytic space of pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings._ #arxiv("0809.0415"), Theorem 2.12.]
-#bib("Code")[OpenAI. _Arithmetic tensor geometry._ Preprint, 11 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7056")[The Gaussian cut formula, Appendix A].]
+#bib("Code")[OpenAI. _Arithmetic tensor geometry._ 11 Dec. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7056")[Appendix A].]
 #bib("Cro")[J. C. Álvarez Paiva and E. Fernandes. #link("https://ftp.gwdg.de/pub/misc/EMIS/journals/ERA-AMS/1998-01-013/1998-01-013.html")[_Crofton formulas in projective Finsler spaces._] Electronic Research Announcements of the AMS *4* (1998), 91–100.]
 #bib("CVZ")[M. Christandl, P. Vrana and J. Zuiddam. _Universal points in the asymptotic spectrum of tensors._ #arxiv("1709.07851").]
 #bib("CY")[H. Chen and Y. Yuan. _On the tensor product of semistable Hermitian adelic vector bundles over an adelic curve._ #arxiv("2611.28474"), Proposition 5.1.]
+#bib("DF")[M. D’Anna and M. Fontana. #link("https://arxiv.org/abs/math/0605602")[_An amalgamated duplication of a ring along an ideal. The basic properties._] Section 2.]
 #bib("DM1")[H. Derksen and V. Makam. _Polynomial degree bounds for matrix semi-invariants._ #arxiv("1512.03393"), Theorem 1.8.]
 #bib("DM2")[H. Derksen and V. Makam. _Algorithms for orbit closure separation for invariants and semi-invariants of matrices._ #arxiv("1801.02043"), Section 2.2.]
-#bib("EG")[OpenAI. _Euclidean geometry in the asymptotic spectrum of tensors._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L272-L493")[Sections 3.1–3.2], #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L237-L270")[Lemma 2.3] and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L14-L47")[shifted crossing].]
+#bib("EG")[OpenAI. _Euclidean geometry in the asymptotic spectrum of tensors._ 24 Nov. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L272-L493")[Sections 3.1–3.2], #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L237-L270")[Lemma 2.3] and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L14-L47")[shifted crossing].]
 #bib("EM1")[Y. El Maazouz. _The Gaussian entropy map in valued fields._ #arxiv("2101.00767"), Theorem 3.5.]
 #bib("EM2")[Y. Elmaazouz. _How to tropicalize a non-Archimedean lattice._ #arxiv("2512.12127"), Theorem 1.10.]
 #bib("FK")[V. Franjou and W. van der Kallen. _Power reductivity over an arbitrary base._ #arxiv("0806.0787"), Proposition 6 and Theorem 12.]
-#bib("GNW")[C. Greene, A. Nijenhuis and H. S. Wilf. #link("https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/greene.nijenhuis.wilf.pdf")[_A probabilistic proof of a formula for the number of Young tableaux of a given shape._] Advances in Mathematics *31* (1979), 104–109.]
 #bib("GAL")[D. Goyeneche, D. Alsina, J. I. Latorre, A. Riera and K. Życzkowski. _Absolutely maximally entangled states, combinatorial designs and multi-unitary matrices._ #arxiv("1506.08857"), equation (11).]
+#bib("GNW")[C. Greene, A. Nijenhuis and H. S. Wilf. #link("https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/greene.nijenhuis.wilf.pdf")[_A probabilistic proof of a formula for the number of Young tableaux of a given shape._] Advances in Mathematics *31* (1979), 104–109.]
 #bib("Hir")[H. Hirai. _Convex analysis on Hadamard spaces and scaling problems._ #arxiv("2203.03193").]
 #bib("HI")[H. Hirai and M. Ikeda. _A cost-scaling algorithm for computing the degree of determinants._ #arxiv("2008.11388"), Section 4.]
 #bib("IQS")[G. Ivanyos, Y. Qiao and K. V. Subrahmanyam. _Constructive noncommutative rank computation is in deterministic polynomial time._ #arxiv("1512.03531"), Section 1.]
@@ -3028,7 +3045,7 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #bib("KW")[M. Keyl and R. F. Werner. _Estimating the spectrum of a density operator._ #arxiv("quant-ph/0102027").]
 #bib("LM")[J. M. Landsberg and M. Michałek. _A $2 n^2-log(n)-1$ lower bound for the border rank of matrix multiplication._ #arxiv("1608.07486").]
 #bib("Mar")[D. Marker. #link("https://homepages.math.uic.edu/~marker/valued_fields.pdf#page=40")[_Model Theory of Valued Fields._] University of Illinois at Chicago, 2018, Theorem 4.4 and Corollary 4.11.]
-#bib("MM")[OpenAI. _The matrix multiplication exponent is nine fourths._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/prices.tex#L238-L270")[Geodesic determination, Lemma 5.2].]
+#bib("MM")[OpenAI. _The matrix multiplication exponent is nine fourths._ 24 Nov. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/prices.tex#L238-L270")[Lemma 5.2].]
 #bib("Nor")[The Stacks Project Authors. #link("https://stacks.math.columbia.edu/tag/0BXR")[Lemma 33.27.1, Tag 0BXR] and #link("https://stacks.math.columbia.edu/tag/031T")[Lemma 10.157.6, Tag 031T].]
 #bib("Page")[D. N. Page. _Average entropy of a subsystem._ #arxiv("gr-qc/9305007").]
 #bib("Reb")[R. Reboulet. _Plurisubharmonic geodesics in spaces of non-Archimedean metrics of finite energy._ #arxiv("2012.07972"), Definitions 4.1.1 and 4.1.3, Section 5.1.]

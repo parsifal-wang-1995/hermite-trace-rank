@@ -20,9 +20,9 @@ In the [local rules of arithmetic tensor geometry](https://github.com/openai/mat
 
 ## Why finite algebras suffice
 
-Over a nontrivially valued field, [Theorem 6.15](paper.pdf#page=43) recovers every tripod value from actions $B \times I \to I$ of split orders on their ideals. To test equality with the largest functional, regular multiplication $B \times B \to B$ alone suffices. The theorem also covers trees with more leaves.
+Over a nontrivially valued field, [Theorem 6.15](paper.pdf#page=43) recovers every tripod value from actions $B \times I \to I$ of split orders on their ideals. To test equality with the largest functional, regular multiplication $B \times B \to B$ alone suffices. Both tests can be restricted to Gorenstein orders over a discrete valuation ring. The regular product test extends to any finite tree.
 
-Replacing $B$ by its normalization on the module legs loses information. In a [four-point example](notes.pdf#page=29), two orders agree on the scalar evaluation for every labelled subset. One product in the special fiber separates the regular values at large scale. [Theorem 9.13](paper.pdf#page=66) makes the gap arbitrarily large as the rank grows.
+Replacing $B$ by its normalization on the module legs loses information. In a [four-point example](notes.pdf#page=29), two orders agree on the scalar evaluation for every labelled subset. One product in the special fiber separates the regular values at large scale. [Theorem 9.13](paper.pdf#page=67) makes the gap arbitrarily large as the rank grows, even for Gorenstein orders.
 
 ## Two roots, two geometries
 
@@ -33,14 +33,14 @@ Take $X(X-2)=0$ over the integers localized at $2$, with $v(2)=1$. Put the three
 | Multiplication on the order | 1/2 | 0 |
 | Evaluation on the normalization | 1/2 | 1/3 |
 
-[Theorem D](paper.pdf#page=52) recovers the trace discriminant on a tripod. For a monogenic order with étale generic fiber, [Theorem 10.2](paper.pdf#page=68) gives zero planar loss for regular multiplication at every scale. On the normalization of a split monogenic order, [Theorem 11.8](paper.pdf#page=84) multiplies the mean Smith order by the exterior angle divided by $\pi$, even for uneven clusters. It also gives a sharp lower bound on the loss at every scale.
+[Theorem D](paper.pdf#page=52) recovers the trace discriminant on a tripod. For a monogenic order with étale generic fiber, [Theorem 10.2](paper.pdf#page=68) gives zero planar loss for regular multiplication at every scale. On the normalization of a split monogenic order, [Theorem 11.8](paper.pdf#page=85) multiplies the mean Smith order by the exterior angle divided by $\pi$, even for uneven clusters. It also gives a sharp lower bound on the loss at every scale.
 
 ## What the measurements recover
 
 * **Representations.** Move an input as the valuation scale shrinks. [Theorem C](paper.pdf#page=47) identifies the derivative with a transform of a determinant with matrix variables. Varying the input lattice determines the semisimplification.
 * **Labelled points.** [Theorem E](paper.pdf#page=54) and [Proposition 9.4](paper.pdf#page=55) identify the table of subset readings at one placement and scale with projected minor orders, the tropical entropy polynomial and the set of valuation vectors. [Theorem 6.5](paper.pdf#page=30) tests lattice membership with [one extra slice](notes.pdf#page=22).
 * **Tensor powers of orders.** [Theorem 9.6](paper.pdf#page=59) relates the first two terms of a maximum of Tor lengths for Gorenstein orders to the discriminant and distance to diagonal lattices. [Theorem 9.11](paper.pdf#page=63) distinguishes the two convergence rates.
-* **Marginal spectra.** [Theorem I](paper.pdf#page=97) identifies the support of the Monge–Ampère measure with the feasible joint spectra of a complex pure state. A Gauss evaluation gives the minimum weighted relative entropy to feasibility in every residue characteristic. Over trivially valued $\mathbb C$, [Corollary 14.3](paper.pdf#page=104) recovers the moment polytope of an orbit closure. [Theorem 14.4](paper.pdf#page=105) identifies the distribution of spectra on it. In [Corollary 14.5](paper.pdf#page=106) the same polytope gives different normalized energies, $1/3$ and $127/360$.
+* **Marginal spectra.** [Theorem I](paper.pdf#page=98) identifies the support of the Monge–Ampère measure with the feasible joint spectra of a complex pure state. A Gauss evaluation gives the minimum weighted relative entropy to feasibility in every residue characteristic. Over trivially valued $\mathbb C$, [Corollary 14.3](paper.pdf#page=104) recovers the moment polytope of an orbit closure. [Theorem 14.4](paper.pdf#page=105) identifies the distribution of spectra on it. In [Corollary 14.5](paper.pdf#page=107) the same polytope gives different normalized energies, $1/3$ and $127/360$.
 
 ## What they miss
 
