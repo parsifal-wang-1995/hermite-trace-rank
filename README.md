@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry of finite algebras
 
-[**Paper** · 50 pages](paper.pdf)  ·  [**Application notes** · 22 pages](notes.pdf)
+[**Paper** · 50 pages](paper.pdf)  ·  [**Application notes** · 24 pages](notes.pdf)
 
 Which invariants of a finite algebra can we read by moving one tensor index? We start with the local rules of arithmetic tensor geometry. On a line they force a unique value, computed by optimizing over lattices. On a branching tree they still determine evaluation on the separate points of a finite scheme. Varying the input lattice connects these formulas to matrix semi-invariants and representations. In the plane a class of evaluation tensors can be reconstructed by integrating measurements on lines.
 
@@ -14,6 +14,8 @@ Take $X(X-2)=0$ over the integers localized at $2$, with $v(2)=1$. The order act
 | Evaluation on the two points | 1/2 | 1/3 |
 
 The [worked example](notes.pdf#page=4) explains all four entries. The same numbers hold for the roots $0,t$ over $\mathbb R[[t]]$ with $v(t)=1$. [Theorem 10.2](paper.pdf#page=31) gives zero planar loss for regular multiplication at **every** scale for monogenic orders with étale generic fiber.
+
+If all the roots coincide on reduction, regular multiplication on the tripod becomes constant above a [scale threshold](notes.pdf#page=5). The threshold uses the arm lengths, the number of roots and their minimum contact order.
 
 For evaluation on the normalization the coefficient is the mean Smith order times the exterior angle at the parameter site divided by $\pi$. This holds under the group law hypothesis of [Theorem F](paper.pdf#page=33) and for a common root contact by [Theorem 11.1](paper.pdf#page=38). In the latter case one measurement at any positive scale on a fixed noncollinear triangle determines the contact order.
 
@@ -34,9 +36,9 @@ The inverse over all lattices uses an algebraically closed extension with real v
 
 ## Applications
 
-The notes cover [integral actions](notes.pdf#page=5), [normalization](notes.pdf#page=7), [curve singularities](notes.pdf#page=11) and [real critical points](notes.pdf#page=13).
+The notes cover [integral actions](notes.pdf#page=7), [normalization](notes.pdf#page=9), [curve singularities](notes.pdf#page=13) and [real critical points](notes.pdf#page=15).
 
-In a [covariance model](notes.pdf#page=15) two positive sample paths have absolute alternating Morse counts **2 and 0**. [Regular multiplication](notes.pdf#page=17) and [evaluation on the normalization](notes.pdf#page=18) give identical scalar values on every labelled subset, for every planar placement and scale. [Corollary 11.6](paper.pdf#page=46) explains the four-point calculation. A linear relation retained by the integral action distinguishes the two cases.
+In a [covariance model](notes.pdf#page=17) two positive sample paths have absolute alternating Morse counts **2 and 0**. [Regular multiplication](notes.pdf#page=19) and [evaluation on the normalization](notes.pdf#page=20) give identical scalar values on every labelled subset, for every planar placement and scale. [Corollary 11.6](paper.pdf#page=46) explains the four-point calculation. A linear relation retained by the integral action distinguishes the two cases.
 
 ## Sources and reproduction
 

@@ -296,6 +296,58 @@ Here $theta$ runs through half the exterior angle starting at its edge. The func
 $ J(r)=frac(1,pi) integral_0^(pi\/2) sin phi (2 L(t)-frac(1,1+exp(1\/t))) dif phi, quad t=r sin phi. $
 The endpoints use continuous limits. By Theorem 11.1 the same integral applies over $RR[[z]]$ to $X(X-z)=0$ with $v(z)=1$. For contact order $h$ use $s h$ as the scale.
 
+#pagebreak()
+#labeltext[I   /   REGULAR MULTIPLICATION]
+= The transition for any number of roots <regular>
+#block[
+#set text(size:11.55pt)
+#set par(leading:0.69em,spacing:1.08em)
+
+Let $B=O[X]\/product_(i=1)^q (X-x_i)$ for $q>=2$ distinct integral roots of common contact $h>0$. Translate one root to zero. Put $d=q-1$ and fix positive arm lengths $w_i$ for $1<=i<=3$. On $0,dots,d$ give leg $i$ probabilities $p_(i j)(r)$ proportional to $exp(-r j\/w_i)$. The sum of their means decreases strictly from $3d\/2$ to zero. Write $r_*$ for the unique value at which this sum is $d$.
+#panel[
+With $r=min(s h,r_*)$ the largest tree value of regular multiplication is
+$ d r+sum_(i=1)^3 w_i log sum_(j=0)^d exp(-r j\/w_i). $
+For $s h>=r_*$ this holds for every tree functional, even for unequal contacts of minimum $h$.
+]
+
+== The lattice giving the bound
+Pair the output with a third input by taking the coefficient of $X^d$ in the product. The pairing matrix is anti-triangular with ones on its anti-diagonal. For a scalar $b$ of order $r\/s$ use roots $x_i\/b$ at the junction. Put the diagonal with entries $b^j$ on each arm and multiply by $b^(-d)$ overall. Substitution gives the original tensor, so the cost gives the stated upper bound. The preferred order on each leg is by increasing degree.
+
+== Once the value is constant
+Extract minimum total degree as in Theorem 6.4. This gives the tensor of ones on $i+j+k=d$, zero elsewhere. By #link("https://arxiv.org/pdf/1608.05740#page=3")[Pebody’s coupling theorem] its support admits the three marginals at $r_*$. This also gives the test of Proposition 4.3. In adapted bases a row of degree $j$ represents a polynomial of degree exactly $j$, so the entries of total degree $d$ survive.
+
+For the assertion about every functional, write $H_i$ for the three marginal entropies. In $N$ copies, add a wire of size $ceil(exp(N H_i))$ opposite each leg $i$. The support is tight, meaning there are injective integer weights on each leg summing to zero on the support. Use the degree in each slot, subtracting $d$ on one leg, and give each wire label opposite signs at its ends. Combine these integer weights in a sufficiently large base. Taking independent uniform wire labels gives all three entropies $N sum_i H_i+O(1)$. #link("https://arxiv.org/pdf/1805.09096#page=6")[Strassen’s diagonal extraction] bounds the asymptotic log size of a diagonal obtainable by coordinate projections from below by the least of these entropies. All coefficients on the support are one. Apply the sum law to that diagonal. Deduct $sum_i (sum_(j!=i) w_j)(N H_i+O(1))$ for the wires. After division by $N$ the bound is $sum_i w_i H_i$, the stated value by the mean condition.
+
+== Which information is lost?
+Thus for arbitrary contacts the large-scale value depends only on $q$ and the three lengths. For common contact the graph up to this constant value is strictly decreasing in $s h$, since the derivative in $r$ is $d$ minus the sum of the means. One observation below the transition determines $h$. On the normalization in the plane a single observation at a noncollinear triangle always determines $h$ by Theorem 11.1.
+]
+
+#pagebreak()
+#labeltext[I   /   BEFORE THE TRANSITION]
+= Why the three probabilities fit <fit>
+#block[
+#set text(size:11.45pt)
+#set par(leading:0.66em,spacing:0.96em)
+For $s h<r_*$ the common contact gives distinct rescaled roots on reduction. In adapted bases the junction tensor is evaluation of three polynomial bases against nonzero weights at these $q$ points, since the interpolation weights are the inverses of the root polynomial derivatives. We verify the marginals of Proposition 4.3 in each such basis. The leaves have full rank.
+
+First take two uniform marginals and a third uniform on the first $m$ degrees, $m<=q$. The determinant of the matrix of slices with variables on those $m$ degrees is a nonzero scalar times the product of the $q$ evaluation linear forms. Give these variables arbitrary costs. The cheapest monomial in the product costs the sum of the separate minima by multiplicativity of initial forms. This is at most $q$ times the mean cost, since on every $m$ points the evaluation minor is invertible and thus admits a matching to the $m$ degrees. Average over these subsets. Some determinant term gives that monomial, using each row and column once. Thus for arbitrary costs on all three legs the minimum on the support is at most the prescribed mean. Apply separation.
+
+== Splitting a decreasing law
+Write each $p_i$ as a mixture of uniforms on the first $m$ indices, with masses $m(p_(i,m-1)-p_(i,m))$, taking $p_(i,q)=0$. Let $b_i$ be the mass on $m<q$ in leg $i$. For these three random lengths $m_i$, $sum_i bb(E)(q-m_i)<=d$ since the degree mean for length $m$ is $(m-1)\/2$. If $sum b_i<=1$ the preceding case suffices.
+
+Otherwise put $z_0=max((sum_i b_i-1)\/2,max_(i<j)(b_i+b_j-1))$. For $z_0<=z<=1$ retain the first $z$ units of mass of each law in order of increasing $m$, allowing fractions. The unused masses on $m<q$ sum to $sum_i (b_i-z)_+<=1-z$, hence can be mixed with two uniform legs as above. It suffices that at $z=z_0$ the three retained conditional means of $q-m$ sum to at least $d$. At $z=1$ the sum is at most $d$. Continuity gives equality at some $z$. The three retained degree laws there are decreasing with means summing to $d$, as required by Pebody.
+
+If $z_0<=min_i b_i$, each retained mean is at least $d\/3$. Indeed the masses for $m<q$ are proportional to $m x^(m-1)$ with $0<x<1$, so the mean of $m-1$ is at most $2(q-2)\/3$ by comparison with weights $m$.
+
+Otherwise $z_0=b_i+b_j-1$ for two legs. For either of these let $A(z)$ be the retained mean of $(m-1)\/d$, $0<z<=b=b_i$ on the chosen leg. We claim
+$ A(z)<=frac(3-2 b+z,4). $
+At $z=z_0$ the two bounds sum to one, which is enough. On an interval ending in index $m$, comparison with weights $1,dots,m$ gives $A(z)<=2(m-1)\/(3d)$. Thus $z A'(z)=(m-1)\/d-A(z)>=A(z)\/2$. It follows that $A(z)<=sqrt(z\/b) A(b)$. The tangent to the square root at $z=b$ reduces the claim to $A(b)<=(3-b)\/4$.
+
+For this last estimate write $x=exp(-t\/q)$, $e=1-b$, and $mu$ for the original degree mean. Since $2 mu\/d=e+b A(b)$, we need $8 mu\/d<=2+3e-e^2$. Put $g(t)=1\/t-1\/(exp(t)-1)$, decreasing by $2sinh(t\/2)>=t$. The geometric sum gives
+$ mu\/d=frac(q g(t)-g(t\/q),q-1)<=g(t), quad e=frac(q(exp(t\/q)-1),exp(t)-1)>=frac(t,exp(t)-1). $
+Use these bounds in $2+3 e-e^2-8 mu\/d$ and multiply by $t(exp(t)-1)^2$. The coefficients through degree three vanish. For $k>=4$ the coefficient times $k!$ is $(k-8) 2^k+4k+16+3 k(k-1)>=0$, proving the estimate.
+]
+
 #topic("II", "ORDERS AND THEIR MEASUREMENTS")
 = The action and the scalar table <actions>
 
