@@ -42,6 +42,7 @@
   "Lemma 2.3": 4,
   "Proposition 3.3": 7,
   "Proposition 4.3": 9,
+  "Theorem 11.1": 36,
   "Theorem 10.2": 29,
   "Theorem 6.3": 16,
   "Theorem 8.3": 22,
@@ -290,7 +291,7 @@ $ L(t)=t log 2-t log(1+exp(-1\/t)), quad
  D_1=2 integral_0^(pi\/3) J(sin theta) dif theta. $
 Here $theta$ runs through half the exterior angle starting at its edge. The function $J$ is
 $ J(r)=frac(1,pi) integral_0^(pi\/2) sin phi (2 L(t)-frac(1,1+exp(1\/t))) dif phi, quad t=r sin phi. $
-The endpoints use continuous limits. Over all scales the normalized action on this one triangle determines the two Smith orders.
+The endpoints use continuous limits. By Theorem 11.1 the same integral applies over $RR[[z]]$ to $X(X-z)=0$ with $v(z)=1$. For contact order $h$ use $s h$ as the scale.
 
 #topic("II", "ORDERS AND THEIR MEASUREMENTS")
 = The action and the scalar table <actions>
@@ -331,6 +332,9 @@ Take $a=1\/2$ and $exp(-2s)=1\/2$. Both squared readings are $3(1+1\/2+1\/4)=21\
 ]
 
 This last operation uses a specified vector in the common coordinate space. It tests more than the labelled subset data. The distinction also explains why taking more scales on the original subsets cannot resolve the ambiguity.
+
+== What a triangle detects
+For a split monogenic order with roots $z_i$, each pair has contact $h_(i j)=v(z_i-z_j)$. The first planar loss of its normalized action at parameter angle $beta$ gives $(pi-beta)h_(i j)\/(2 pi)$ on that pair by Theorem 11.1. Thus the pairs recover all $d(S)=sum_(i<j, i,j in S)h_(i j)$ by the Vandermonde determinant. In the two triples above, the first planar losses still agree. The exact formula at every scale in that theorem uses an extra symmetry of the points.
 
 #topic("III", "LATTICES AND NORMALIZATION")
 = Distance to stability <stable>
@@ -682,9 +686,6 @@ For example, with separated equations $G_i (x_i)=product_j (x_i-r_(i j))$ having
 Let $epsilon^2=0$ and let $epsilon$ act by $z^h E_(2 1)$ on $O^2$ with $h>=0$ and $v(z)=1$. The semisimplification is two trivial characters for every $h$. Every mixed derivative agrees, even if $epsilon$ acts by zero. Place the parameter beyond one module site at unit distance. On this lattice the decay rate is exactly $h$ by Theorem 6.3. For the zero action of $epsilon$ the gap vanishes identically.
 
 Theorem 8.3 combines these observations on all parameter and module lattices. Equality gives integral conjugacy on a prescribed lattice. For general linear families the transpose in Proposition 8.4 explains the role of enlarging the parameter space.
-
-== The same data in a different geometry
-On a noncollinear triangle the scale dependence of the action on the normalization determines the entire Smith list under the group law condition in Theorem F. The #link(<angle>)[two-root calculation] shows how this differs from regular multiplication.
 
 == Questions left open
 Does every local functional on a branched tree coincide with the largest one? Which finite collections of lattice tests separate prescribed classes of orders? Can one give effective small degree bounds for the uniform polynomial list in Proposition 3.3? Which special fibers force full planar value for regular multiplication?

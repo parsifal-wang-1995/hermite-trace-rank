@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. A second measurement over all module lattices recovers integral conjugacy. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant in the valuation scale. When a group law extends over the order we reconstruct planar evaluation tensors from line values. Their first loss weights the discriminant by the exterior angle.
+  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. A second measurement over all module lattices recovers integral conjugacy. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant in the valuation scale. When a group law extends over the order we reconstruct planar evaluation tensors from line values. Their first loss weights the discriminant by the exterior angle. The first-order formula also holds when all roots have the same contact order.
 ]
 
 = Introduction <intro>
@@ -84,7 +84,7 @@ Give the two module sites distance $w=a+c$, with $a,c>0$. Let the algebra input 
 $ Pi_(a,0,c;s)(T)=w log n, $
 whereas for fixed $b>0$ and étale generic fiber,
 $ Pi_(a,b,c;s)(T)=(w+b) log n-frac(s,2n) v(disc B)+O(s^2) quad (s arrow.r 0^+). $
-The linear term is forced on the tree. In the plane #result("10.2") gives full value for every monogenic order with étale generic fiber. For an order with a group law extending over the base, #result("F") gives the first loss for evaluation at its separate points. Multiply the tripod coefficient by $1-beta\/pi$, where $beta$ is the angle at the parameter.
+The linear term is forced on the tree. In the plane #result("10.2") gives full value for every monogenic order with étale generic fiber. For evaluation on the separate points, #result("F") and #result("11.1") give the first loss under two different hypotheses. Multiply the tripod coefficient by $1-beta\/pi$, where $beta$ is the angle at the parameter.
 
 == Main results <roadmap>
 
@@ -119,7 +119,7 @@ The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey
 
 
 == Organization
-The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 prove the sum and product rules. Section 6 proves maximality, path rigidity and the decay formula. Sections 7–9 concern lattices, matrix families and orders. Section 10 treats the plane.
+The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 prove the sum and product rules. Section 6 proves maximality, path rigidity and the decay formula. Sections 7–9 concern lattices, matrix families and orders. Sections 10 and 11 treat the plane.
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -1067,6 +1067,190 @@ Indeed $L$ is nondecreasing, bounded and concave with $L(0)=0$, so $0<=a L'(a)<=
 
 For example let $Gamma=O[H]$ for a finite abelian group $H$ of order $q$ in characteristic zero, over a field containing its character values. Here $G$ is the character group. Evaluation identifies the order with the span of the characters of $G$, which satisfy the group law condition. The trace matrix is $q$ times the permutation for inversion, so $v(disc Gamma)=q v(q)$. Regular multiplication has zero loss by #result("10.2"). On the normalization the first loss at parameter angle $beta$ is $s (pi-beta) v(q)\/(2 pi)$. When $v(q)>0$ the loss is strictly positive at every scale, by concavity and monotonicity in dilation of the scale-one loss.
 
+= Collisions without an integral group law <affine>
+
+In residue characteristic zero the order of pairs congruent to positive order fails the group law condition of #result("F"). We prove the same triangle formula in this case by a different argument. The first-order result applies to any number of points with a common contact order.
+
+Let $X subset O$ consist of $q>=2$ points with pairwise distinct reductions. Choose $t in O$ with $h=v(t)>0$ and let
+$ Gamma=O[(t z)_(z in X)] subset O^X. $
+The evaluation columns are $(1,t z,dots,(t z)^(q-1))$ by the monic relation. The Smith orders are $0,h,dots,(q-1)h$ by Vandermonde inversion.
+
+#theorem("11.1", [A common contact order])[
+For the action of $Gamma$ on $O^X$ at a noncollinear triangle, let $beta$ be the angle at the parameter. The first loss is
+$ frac(pi-beta,pi) frac(q-1,2) s h + o(s). $
+At every scale the value is at most the prediction of #result("10.4"). There is equality, with the same inverse, when $X$ is a free orbit of a finite abelian group $G$ acting by $z mapsto b_g+c_g z$ with $b_g in O$ and $c_g$ a unit.
+
+This covers the action on the normalization of every order of two split points. Use $X={0,1}$ and the involution $z mapsto 1-z$. The case $h=0$ is the ordinary shared label.
+]
+
+We use power series as in #citekey("ATG"), Section F. The main step is a bound by the difference of two limits of polynomial evaluations (#result("11.4")). We will determine a two-endpoint function from its diagonal values. Polynomial substitution gives a stationarity identity for broken lines. A planar Crofton formula then recovers the function. All the comparisons are local and keep the original choice of $f_s$ fixed.
+
+== A limit of polynomial evaluations
+
+Write $a=s h$, $B_a (l)=-l log(1-exp(-a\/l))$ for $l>0$ and $B_a (0)=0$. Put the parameter at zero and the other two sites at $x,y$. Write $D=norm(x-y)$ and $W=W({0,x,y})$. We use $[i]_x$ for a basis vector at $x$. Consider
+$ Z_M=sum_(0<=i<M, k>=0) t^k [i]_x [i+k]_y [k]_0, quad G_M (x,y)=f_s (Z_M)-D log M. $
+Juxtaposition of basis vectors denotes their tensor product. Unless indicated otherwise, infinite sums here mean limits of values under increasing degree cutoffs. These exist by projection and the ordinary sum bound. In particular $0<=G_M<=B_a (W)$ by grouping on $k$, and $G_M (x,x)=B_a (norm(x))$ by the matrix rule.
+
+We give a convention for auxiliary calculations over finite field extensions. Complete the base as in #result("9.2") and take any finite valued extension $L$. For a finite array $Y$ over $L$ use
+$ F_L (Y)=lim_(m arrow.r infinity) frac(1,m) max_j f_s ((Y^(⊠ m))_j), $
+where the subscript takes a coordinate in a fixed extension basis containing one. The numerator is subadditive up to a constant by expanding products in the basis. It is bounded below linearly for $Y!=0$ by projecting to a nonzero entry, so the limit exists. The same expansion, using the uniform coordinate bound in #result("6.1") on the grouped powers of each integral map, proves monotonicity under integral maps over $L$. This value is jointly convex in positions by the maximum formula and agrees with $f_s$ on base arrays. A product with one base array has additive value directly from the formula, hence so does a product with one factor equivalent by integral maps to a base array. This argument makes no assumption about extension of a spectral point. Below, auxiliary alphabets with arbitrarily many distinct residues may be taken in finite extensions, by first choosing the elements over an algebraic closure.
+
+#lemma("11.2", [Truncation])[
+The limit $g_a (x,y)=lim_M G_M (x,y)$ exists, is symmetric, and is continuous for $x!=y$. The error is $O(M^(-delta))$ on any compact set off the diagonal, for some $delta>0$. The limit is unchanged if one takes $i+k$ modulo $M$, or replaces $Z_M$ by
+$ sum_(z in Y) [z]_x [z]_y H(z)_0, quad H(z)=((t z)^k)_(k>=0), $
+for any $M$ integral letters with distinct residues. The latter assertion for $x!=y$ uses the auxiliary convention, taking degree cutoffs first. These errors are also $o(1)$ when $D$ is of order $(log M)^2$ and $W=D+O(1)$.
+]
+#proof[
+For $0<K<M$ let $Z^-$ keep $i<M-K$ and $k<K$. If $W>0$ and $K<=M\/2$, the log cost of replacing $Z_M$ by $Z^-$ is at most
+$ 2 W frac((K\/M)^(D\/W)+exp(-a K\/W),1-exp(-a\/W)). $
+Indeed in the exponential sum the last $K$ rows contribute at most $K^(D\/W)\/(1-exp(-a\/W))$ and the tail contributes at most $M^(D\/W) exp(-a K\/W)\/(1-exp(-a\/W))$. Divide by the retained contribution, at least $(M-K)^(D\/W)>=M^(D\/W)\/2$, and use $log(1+r)<=r$.
+
+Writing $i=M j+l$ shows that $Z_(M N)$ is obtained from $Z_M$ and a wire of size $N$ by adding $M j$ to the sum index. Conversely it gives $Z^-$ times that wire by keeping $l<M-K$ and $k<K$, so no carry occurs. Thus $G_(M N)$ lies between $G_M$ and $G_M$ less the error. Set $K=floor(M^(1\/3))$ and compare common multiples. This proves convergence and the asserted rates for $D>0$.
+
+The cyclic version is obtained by folding and gives back $Z^-$ by projection. Negating and interchanging its endpoint indices proves symmetry of the limit. Continuity off the diagonal follows by local uniform convergence, using the same tail estimate for finite truncations. For the evaluation array change basis at $x$ by the powers $z^i$ and at $y$ by the inverse transpose. The sum index becomes the coefficient vector interpolating $z^(i+k)$ on $Y$. Thus the array is obtained from $Z_M$ by an integral map, with exact agreement in the retained range. At $x=y$ the cyclic version gives the matrix rule up to the first $M$ terms, as does interpolation on the alphabet. This proves the assertions.
+]
+
+== Moving a point off a segment
+
+Abbreviate $g=g_a$. For a list of polynomials in a formal variable $z$, placed in separate arrays, recording the total degree at $o$ means multiplying the polynomials and replacing each $z^j$ by $[j]_o$. Let $P_N (z)=(1,z,dots,z^(N-1))$. Use the value
+$ V_(N,M)(x,o,y)=f_s (sum_(i<N,j<M,k>=0) t^k [i]_x [j]_y [k]_0 [i+j+k]_o), $
+with $i,j>=0$. This records the degree of $P_N (z)$ at $x$, $P_M (z)$ at $y$ and $H(z)$ at zero. All arguments with these lists can be made at finite cutoffs on $H$ and then passed to the limit. The bounds for convergence follow by summing the geometric tail at fixed $N,M$.
+
+Project the total degree to $M-1$ in $V_(M,M)$ and reverse the $j$ index. This gives $Z^-$ after restriction. Hence, locally uniformly for $x!=y$,
+$ V_(M,M)(x,o,y)>=D log M+g(x,y)-O(M^(-delta)). $ <anchor-lower>
+In the reverse direction, if $o$ lies on the segment from $x$ to $y$, convexity in $o$ gives
+$ V_(N,M)(x,o,y)<= norm(x-o)log N+norm(y-o)log M+g(x,y)+o(1) $
+as both cutoffs grow. Indeed at $o=x$ the extra local index $i$ can be removed, leaving $Z_M$ with the endpoints reversed. For each $l=j+k$ the vectors $sum_i [i][i+l]$ have disjoint supports and admit an integral left inverse. At $o=y$ one obtains $Z_N$. If $x=y=o$ the value is $g(o,o)$ directly, also in the lower bound.
+
+The polynomial operation used twice below takes two lists on independent variables $z,w$ with their degrees recorded at the same $o$. At zero replace $H(z)H(w)$ by $H(z)H(w-z)$ using the binomial formula. A cutoff twice the desired degree suffices since $(t z)^i (t(w-z))^j$ has integral coefficients in $t z,t w$. Wherever two copies $P_M (z)P_M (w)$ are designated, retain $P_M (w-z)$ by the same argument. Substitute $w=z+u$ on the two degree indices at $o$, an integral map by binomial expansion. The remaining factors in $w$ now carry powers of $z+u$. Give each entry weight equal to its recorded $u$ degree less the sum of degrees on the factors now in $u$ alone. These weights are sums of local weights and are nonnegative on the support. Extraction of weight zero replaces every remaining $z+u$ by $z$. The projection argument of #result("10.2") uses integral maps here, so it applies at positive scale. The result is a product of two independent lists, one on $z$ and one on $u$.
+
+First use one list with $P_M$ at $x$ and one with $P_M$ at $y$, without designated pairs. The resulting value is $V_(M,M)(x,o,y)+g(o,o)$. Comparing with the inputs gives
+$ g(x,y)+g(o,o)<=g(x,o)+g(o,y)
+ +(norm(x-o)+norm(o-y)-D)log M+O(M^(-delta)). $ <bending>
+The error is uniform on compact sets of pairwise distinct triples, with $delta>0$ depending on the compact set.
+
+Next take collinear points ordered $a_0<=x<=o<=y<=a_1$. Put $P_N$ at $a_0$ in the first list and at $a_1$ in the second. In *both* lists put $P_M$ at $x$ and $y$ as designated pairs. The output has value
+$ V_(N,N)(a_0,o,a_1)+V_(M,M)(x,o,y). $
+Bound the first input by moving its $P_M$ at $x$ to $a_0$ or $o$ and taking the larger bound. At $o$ this factor is free. At $a_0$ it increases the cutoff $N$ to $N+M-1$ by grouping equal degrees. Treat $y$ in the second input in the same way. With $N=M^2$ the increase in log cutoff vanishes. Apply the upper segment bound to the inputs and the lower bound to the output. The log terms cancel since the distances on each line add. This gives
+$ g(a_0,a_1)+g(x,y)<=g(a_0,y)+g(x,a_1), $ <nested>
+also for $x=y=o$.
+
+== Separated ends
+
+We will need a comparison for a finite alphabet $E$ on which a group acts freely and transitively. Use full taps on a nonempty set $K$, and optionally copies of a column $U(z)$ at other sites, on the same letter $z$. Assume that a column can be discarded, duplicated and shifted by a fixed group element by integral maps. For this comparison use an abelian group and columns over the base field. The argument works as well for columns over a finite extension if all the individual lists used for product equalities are equivalent to base arrays.
+
+Write $b_K (P)$ for the cost of adding the columns at $P$ to the taps, and $w_K (P)=(W(K union P)-W(K))log abs(E)$ for the cost with full taps instead. For two single sites $p,r$,
+$ b_K (p)+b_K (r)-b_K ({p,r})<=
+ w_K (p)+w_K (r)-w_K ({p,r}). $ <interaction>
+Indeed the increment at $r$ can only decrease if the reading at $p$ is upgraded to a tap. Start with the list having both readings on letter $z$ times full taps on $K union{p}$ on an independent letter $y$. Substitute $z=u y$. The taps of $y$ permit undoing the shift on $K$ and at $p$. The reading at $r$ is still on $u y$. Translate the list on $u$, including its reading at $p$, with an extra nearby tap as in the mixing argument of Section 10. On an interval $u$ is available at $r$ and the reading there becomes one on $y$ alone. Convexity bounds the original value from below by that product value. Subtraction gives the assertion, which also works with a tap at $r$. Apply it twice, once for each upgrade, to get the inequality.
+
+Take $K={x,y}$, let $e$ point along $y-x$, and use any unit direction for $x=y$. Adjoin a translate by $R e$ of the whole list with one reading at zero. The increase is at most $R log abs(E)$. In fact the value is convex in $R$, agrees with the original at zero by duplication and has at most this slope at infinity by supplying full taps. The tap width on adjoining the translated endpoints increases by $R$. The reading at a translated site uses the same letter as the original. Thus the joint cost of the two readings over those taps is at most $b_K (0)$. By the last inequality the sum of their individual costs exceeds this bound by at most
+$ frac(log abs(E),2) integral_0^(2 pi)(-h_K (u)-R abs(u dot e))_+ dif theta=O(log abs(E)\/R). $
+Intermediate taps on a segment are free. Consequently, writing $b(x,y)=b_({x,y})(0)$,
+$ b(x,y+R e)+b(x-R e,y)<=b(x,y)+O(log abs(E)\/R). $ <two-ends>
+
+Apply this comparison to the $M$th roots of unity for $M$ prime to the residue characteristic, with $U(z)=((t z)^k)_(0<=k<M)$. Their reductions are distinct. Duplication uses $z^M=1$ and shifts are diagonal. Every list of full taps and these columns is equivalent to a base tensor. Apply the Fourier matrix at each tap. The sum over the group vanishes unless the total exponent is zero modulo $M$, in which case it equals the unit $M$. Hence the auxiliary convention suffices. With two taps the increment is precisely the cyclic version of $G_M$, up to the geometric tail.
+
+For fixed $x$ the increment decreases when the other endpoint moves farther out on a ray, by the copying bound for ordinary taps. Indeed the increment of adding a tap is at most its cost from the existing taps alone, proved by the same mixing argument with an independent list of *only* those taps, as in #citekey("ATG"), Section B2. The monotonicity passes to $g$. With $R=(log M)^2$ use #result("11.2") in the two-end bound. The reverse inequality in the limit follows from the nested interval inequality and $g>=0$. We obtain
+$ g(x,y)=lim_(R arrow.r infinity)(g(x,y+R e)+g(x-R e,y)). $ <ends>
+The limits on the right exist separately. On any oriented line this expresses the value on an interval as a sum of a function of each endpoint. Therefore
+$ g(x,y)+g(o,o)=g(x,o)+g(o,y) quad (o in [x,y]). $ <line-cocycle>
+
+== A planar integral determined by its diagonal
+
+For nonintegral $rho>1$ set
+$ P(x,y)=integral_0^infinity g(r x,r y)r^(-1-rho) dif r, quad C=integral_0^infinity B_a (r) r^(-1-rho) dif r. $
+These converge locally uniformly in the positions by the bound $B_a (r W)$, exponentially small at zero and $O(r log r)$ at infinity. We have $P(x,x)=C norm(x)^rho$ and $P(x,0)=0$ by grouping the parameter with the endpoint.
+
+#lemma("11.3", [Angular measure])[
+With $c_rho$ as in #result("F"),
+$ P(x,y)=frac(C,c_rho) integral_0^(2 pi) min((u dot x)_+,(u dot y)_+)^rho dif theta. $
+]
+#proof[
+We give the planar argument, related to the Crofton representation of projective Finsler metrics #citekey("Cro"). Here a signed density suffices. Put
+$ L(x,y)=frac(1,2)(P(x,x)+P(y,y))-P(x,y). $
+This symmetric function is additive on segments and homogeneous of degree $rho$ under simultaneous dilation. Off the diagonal, for $o=(1-lambda)x+lambda y$ with $0<lambda<1$ we have the stationarity identity
+$ partial_2 L(x,o)+partial_1 L(o,y)=0 $ <stationary>
+in distributions in $(x,y)$, where the partials are gradients.
+
+Indeed first use $g$ in place of $P$. Displace $o$ by $epsilon w$ for fixed $w$. In the inequality for moving a point off the segment the excess distance is $O(epsilon^2)$ locally uniformly. Take $M=ceil(exp((log abs(epsilon))^2))$. Since equality holds on the segment, the sum of the two lengths can increase by at most $O(epsilon^2 (1+log^2 abs(epsilon)))$. Integrate against a nonnegative smooth test function compactly supported off the diagonal. The changes $(x,y) mapsto (x,o)$ and $(x,y) mapsto (o,y)$ are invertible, so the displacement differentiates the test function. Using both signs gives the identity. Dilation preserves this identity. Integrate it against the Mellin weight after transferring derivatives to the tests, using the preceding bounds.
+
+Smooth $L$ off the diagonal by averaging over simultaneous affine transformations near the identity. Such averages with smooth compactly supported densities are smooth there, since the affine group acts transitively on distinct pairs. They preserve segment additivity, symmetry and stationarity. For such an average $L_j$ put
+$ F_j (x,v)=partial_2 L_j (x-v,x) dot v, quad v!=0. $
+Additivity on a line makes this the derivative at $x$ of length from *any* earlier point in direction $v$. Thus $F_j$ is positively homogeneous of degree one in $v$ and even by symmetry, and
+$ L_j (x,x+v)=integral_0^1 F_j (x+t v,v) dif t. $
+Stationarity says that the first variation vanishes for a displacement at any interior point extended linearly to zero at the endpoints. Piecewise linear variations are sums of these. Differentiating the integral and integrating by parts on the straight segment gives the Hamel equations
+$ nabla_x F_j=(v dot nabla_x)nabla_v F_j. $
+After differentiation in $v$ the difference of the two mixed derivative matrices is skew symmetric, whereas $(v dot nabla_x)nabla_v^2 F_j$ is symmetric. Hence the latter vanishes.
+
+Let $e_theta=(cos theta,sin theta)$ and $n_theta=(-sin theta,cos theta)$. For $b_j (x,theta)=F_j (x,e_theta)$ the transverse second derivative in $v$ at $e_theta$ is $b_j+partial_theta^2 b_j$. The above identities pass to distributions as the averaging kernels shrink to the identity. Indeed the formula for $F_j$ uses an invertible linear change off the diagonal. Degree-one homogeneity permits passage to angles by averaging over a fixed annulus in $v$. The integral formula for $L_j$ uses only the shears $(x,v) mapsto (x+t v,v)$, so it passes to the limit as well. Writing $b$ for the angular limit, we have
+$ (1+partial_theta^2)b(x,theta)=K(theta,n_theta dot x), $
+since the right side is constant along $e_theta$ in the $x$ variable.
+
+Homogeneity makes $K(theta,p)$ of degree $rho-1$ in $p$. On each half-line the Euler equation gives a multiple of $abs(p)^(rho-1)$. No distribution supported at zero can contribute, since derivatives of a point mass have negative degrees. Evenness in $v$ interchanges the two half-lines when $theta$ is increased by $pi$. To treat the angular coefficients, carry out this construction for averages of $L$ over rotations about zero with a smooth density. They retain homogeneity and the same values $L(x,0)$. This simply convolves the angular coefficients, so we can write
+$ K(theta,p)=A(n_theta) p_+^(rho-1)+A(-n_theta)(-p)_+^(rho-1) $
+with $A$ smooth, and remove this averaging at the end.
+
+On $pi$-periodic functions the inverse of $1+partial_theta^2$ is integration against $abs(sin(theta-phi))\/4$ over a full circle. Indeed the derivative jumps at zero and $pi$ give the identity, and the homogeneous solutions have no nonzero $pi$-periodic member. Thus the limiting integrand for length is
+$ F(x,v)=frac(1,4) integral_0^(2 pi) abs(n_theta dot v) K(theta,n_theta dot x) dif theta. $
+It is now continuous. Integrating on the segment and pairing opposite directions gives pointwise off the diagonal
+$ L(x,y)=frac(1,2 rho) integral_0^(2 pi) A(u) abs((u dot x)_+^rho-(u dot y)_+^rho) dif theta. $
+Taking $y=0$ yields $C norm(x)^rho\/2$. The Fourier recurrence in the proof of #result("F") also holds for nonintegral $rho>1$, so every multiplier is nonzero. It forces $A=rho C\/c_rho$. Undo the rotation averages and subtract the length from the mean of the diagonal values to obtain the claimed minimum.
+]
+
+== Returning to a finite set
+
+Write $b(x,y)$ for the increment above $D log q$ for the evaluation tensor of #result("11.1"). Its column $U(z)=((t z)^j)_(0<=j<q)$ is equivalent by integral maps to $H(z)$ on $X$, by the monic equation with roots $t z$.
+
+#lemma("11.4", [Subtraction of two power series])[
+For every $x,y$,
+$ b(x,y)<=g_a (x,y)-g_(q a)(x,y). $
+There is equality if $X$ is an orbit as in #result("11.1").
+]
+#proof[
+*Upper bound.* We first give a specialization rule. Suppose a finite input over the base field produces an array polynomial in a variable $u$ via local maps with entries in $O_L ((u))$, the Laurent series with integral coefficients and finite pole order over a fixed finite extension. After any further integral restrictions suppose the constant term is over the base field. Its value is at most the input value. Indeed in the $m$th power extract the constant term. Each grouped map has pole order $O(m)$, so only polynomially many tuples of exponents contribute. Each tuple uses integral maps over the extension. Descent by the fixed basis expansion of #result("9.2") costs $O(1)$, and ordinary addition costs $O(log(m+1))$.
+
+Put $Q(Z)=product_(xi in X)(Z-xi)$. Choose $M$ letters $w$ with distinct residues in a finite extension. Use the $q M$ letters
+$ y_(xi w)(u)=xi+u w\/Q'(xi). $
+Every $Q'(xi)$ is a unit. Differences between two letters have unit leading coefficient, at degree zero for different $xi$ and degree one otherwise. The Vandermonde matrix and its inverse thus have entries in $O_L ((u))$.
+
+Apply the evaluation construction of #result("11.2") to $Z_(q M)$ truncated to the first $q k$ powers, for $1<=k<M$. At zero form both $U(y)$ and the first $k$ powers of $t^q Q(y)\/u$ on the letter $y=y_(xi w)(u)$. This uses allowed maps since $t^q Q(y)$ is integral polynomial in $t y$ and the combined degree is at most $q k-1$. The resulting array is polynomial in $u$, since $Q(y)$ vanishes at zero. Its constant term has the two independent tapped letters $xi,w$, with the readings $U(xi)$ and $((t^q w)^j)_(0<=j<k)$. Interpolation in $w$ gives the restriction $Z^-$ of #result("11.2") with multiplier $t^q$ and cutoff $k$. Thus the constant term gives a product of base arrays. Subtract $D log(q M)$, take $k=floor(M^(1\/3))$ and let $M$ grow. This gives the upper bound for distinct endpoints.
+
+For $x=y$ the formula is an equality by the matrix rule and the geometric sum
+$ B_a (l)-B_(q a)(l)=l log sum_(j=0)^(q-1) exp(-a j\/l). $ <finite-sum>
+
+Now assume the orbit hypothesis. The shifts are integral on $U$ by the affine transformations, and duplication and deletion are also integral. Thus the two-end estimate applies.
+
+*One endpoint and one reading.* We prove that for the list $F$ consisting of one tap at $x$ and one column $U$ at zero, adjoining a translated copy of the list on the same letter raises its value by exactly $norm(v)log q$ for translation by $v$. The upper bound was proved in Section 11.3. For the lower bound take a chain of translates $F_j=F+j v$, and let $C_j$ join $F_0,dots,F_j$ on the same letter. We claim
+$ l(C_(j+1))+l(F_j)<=l(C_j)+l(F_j ∨ F_(j+1)). $
+We give a direct restriction since the group law on functions need not preserve this order.
+
+Take $N$ copies of the product on the right, with letters $z,w$ per copy. Enumerate the group as $g_0,dots,g_(q-1)$ and write $w=g_i z$ in each slot. Choose a set $E$ of words of length $N$ of a fixed digit sum $m$. At the common tap retain the word in the indices $i$ only if it lies in $E$, keeping the word in $z$ as well. At the common parameter site form $U(z)$ together with the index $l$ of coefficient
+$ product_(k<l) t(w-g_k z), quad 0<=l<q. $
+This map is integral. Each factor is integral linear in $1,t z,t w$ and higher powers reduce by the monic equations. Retain the words in $l$ lying in $E$. The product vanishes when $l>i$, so the equal sums force agreement slot by slot. On agreement the multiplier is $t^m$ times a unit known at the common tap, since the points have distinct residues. Clear that unit there.
+
+We have a shared word on the two sites of $F_j$. The new list $F_(j+1)$ still uses $w$ instead of $z$. Translate the shared word by multiples of $v$, adding tiny duplicate taps at *both* of its sites in direction $v$ before translating. As in #result("10.2"), on a common interval the word is available at both translated target sites. There the group actions undo the shifts. Convexity and removal of the tiny displacements show that the output has value at least
+$ N l(C_(j+1))+norm(x) log abs(E)-a m. $
+Take the largest bound over digit sums, using each entire class. By the multinomial expansion the last two terms divided by $N$ tend to $l(F_j)$, by the geometric sum above. For $x=0$ take $m=0$. This proves the claim. Summing the increments and keeping just the extreme taps, of value $j norm(v) log q$, gives the translation identity.
+
+*Equality.* For the first translated copy the identity gives exact joint increment $b(x,x)$ over the two taps. The sum of the two individual increments is at least the joint increment. Indeed with only taps as the common base, decreasing increments follow from the mixing proof in Section 10, since the shear is needed only on the common taps and individual shifts suffice for a new reading. The two-end estimate therefore gives
+$ b(x,x)=lim_(R arrow.r infinity)(b(x,x+R e)+b(x-R e,x)). $
+The same formula holds for $g_a-g_(q a)$ by the separate limits in Section 11.3. The upper bound and equality on the diagonal force equality in each directional limit. Finally the two-end estimate for $x,y$ gives the lower bound by the sum of these limits for the two endpoints. This sum is $g_a (x,y)-g_(q a)(x,y)$, proving equality.
+]
+
+#proof(of: [#result("11.1")])[
+The difference in #result("11.4") has the angular Mellin formula in #result("11.3") with $B_a-B_(q a)$ in place of $B_a$. The integral operator $L mapsto J$ of Section 10.6 has multiplier $1\/c_rho$ also for these functions and $rho>1$, by the same integration by parts. At zero the functions and their scaled derivatives decay exponentially. Thus the upper bound for the increment is obtained by integrating this operator applied to $B_a-B_(q a)$ over directions, evaluated at $p(u)$ of Section 10.6. Indeed $p(u)$ is the projected minimum in #result("11.3") after negating the direction. Use Mellin uniqueness on $1<"Re" rho$.
+
+The operator sends $r log q$ to $r(log q)\/2$, with directional integral $(W-D)log q$. Subtracting gives precisely the loss formula of #result("10.4"), with scale absorbed in $a$. Its first coefficient follows by bounded convergence since $J(r)$ for the scale-one matrix loss tends to the mean Smith order divided by $pi$ at infinity. The positive directions have angular measure $pi-beta$. This proves the assertions under the orbit hypothesis. A split two-point order contains all constant pairs. Its ideal of differences is finitely generated, hence principal, giving the stated form.
+
+*First order for arbitrary $X$.* Use the basis $1,z,dots,z^(q-1)$ on the module, where $z$ denotes the coordinate function on $X$. The basis is integral by the unit differences. Identify the output with its dual by extraction of the top coefficient as in #result("10.2"). With the parameter at vertex $i$, the part of least total degree of the action tensor is $U_q$ of that proof, weighted by $t^j$ on index $j$ at vertex $i$. It is obtained by the same degree extraction, using integral projections.
+
+The unweighted $U_q$ has value $W log q$ by #result("10.1") and the triangle argument of #result("10.2") in both fields. Decompose its $m$th power by the three total degrees and retain a class of value at least $m W log q-O(log(m+1))$. Its degrees $k_i$ sum to $m(q-1)$. Use that same class at each of the three placements. Weighting at $i$ costs exactly $s h k_i$ on the class. Adding the three bounds and dividing by $m$ shows that the sum of the three losses is at most $s h(q-1)$.
+
+By #result("11.4") each loss is bounded below by the predicted loss. The three predicted linear terms sum to $s h(q-1)$ since the exterior angles sum to $2 pi$. Each lower bound must therefore be exact to first order.
+]
+
+#pagebreak(weak: true)
 #heading(numbering: none)[References]
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
 #set text(size: 10.55pt)
@@ -1076,6 +1260,7 @@ For example let $Gamma=O[H]$ for a finite abelian group $H$ of order $q$ in char
 #bib("Ba")[S. Barez. _Tensor semistability and asymptotic slice rank over arbitrary fields._ #link("https://hexagonmath.org/pdf/2612.01299v1")[Hexagon 2612.01299v1], Sections 2–3.]
 #bib("Ch")[G. Chenevier. _The $p$-adic analytic space of pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings._ #arxiv("0809.0415"), Theorem 2.12.]
 #bib("Code")[OpenAI. _Arithmetic tensor geometry._ Preprint, 11 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7056")[The Gaussian cut formula, Appendix A].]
+#bib("Cro")[J. C. Álvarez Paiva and E. Fernandes. #link("https://ftp.gwdg.de/pub/misc/EMIS/journals/ERA-AMS/1998-01-013/1998-01-013.html")[_Crofton formulas in projective Finsler spaces._] Electronic Research Announcements of the AMS *4* (1998), 91–100.]
 #bib("CVZ")[M. Christandl, P. Vrana and J. Zuiddam. _Universal points in the asymptotic spectrum of tensors._ #arxiv("1709.07851").]
 #bib("DM1")[H. Derksen and V. Makam. _Polynomial degree bounds for matrix semi-invariants._ #arxiv("1512.03393"), Theorem 1.8.]
 #bib("DM2")[H. Derksen and V. Makam. _Algorithms for orbit closure separation for invariants and semi-invariants of matrices._ #arxiv("1801.02043"), Section 2.2.]

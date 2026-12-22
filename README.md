@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry of finite algebras
 
-[**Paper** · 36 pages](paper.pdf)  ·  [**Application notes** · 22 pages](notes.pdf)
+[**Paper** · 44 pages](paper.pdf)  ·  [**Application notes** · 22 pages](notes.pdf)
 
 Which invariants of a finite algebra can we read by moving one tensor index? We start with the local rules of arithmetic tensor geometry. On a line they force a unique value, computed by optimizing over lattices. This connects changes of position to matrix semi-invariants, representations and finite schemes. In the plane a class of evaluation tensors can be reconstructed by integrating measurements on lines.
 
@@ -13,7 +13,7 @@ Take $X(X-2)=0$ over the integers localized at $2$, with $v(2)=1$. The order act
 | Regular multiplication | 1/2 | 0 |
 | Evaluation on the two points | 1/2 | 1/3 |
 
-The [worked example](notes.pdf#page=4) explains all four entries. For regular multiplication in the plane the loss vanishes at **every** scale. [Theorem 10.2](paper.pdf#page=29) proves the same phenomenon for every monogenic order with étale generic fiber, including collisions over $\mathbb R[[t]]$. For evaluation, the parameter site's exterior angle determines the coefficient under the group law hypothesis of [Theorem F](paper.pdf#page=32).
+The [worked example](notes.pdf#page=4) explains all four entries. For regular multiplication in the plane the loss vanishes at **every** scale. [Theorem 10.2](paper.pdf#page=29) proves the same phenomenon for every monogenic order with étale generic fiber, including collisions over $\mathbb R[[t]]$. For evaluation on the normalization the coefficient is the mean Smith order times the exterior angle at the parameter site divided by $\pi$. This holds under the group law hypothesis of [Theorem F](paper.pdf#page=32). [Theorem 11.1](paper.pdf#page=36) gives the same first-order formula for monogenic orders with equal root contacts, and an exact formula at every scale for split pairs of points, including real ones.
 
 ## The argument
 
