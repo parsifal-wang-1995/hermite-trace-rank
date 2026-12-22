@@ -22,15 +22,16 @@ The input from *Evaluation actions on finite fibers* is the action of integral f
 #band[*A sharp cutoff.* Suppose all nearby critical points are real and simple on a chosen side. Give their labelled height germs and the ranks of the split quadratic part. For any central $A,D,E$ singularity of Milnor number at least two the scalar and numerical tests through four labels determine all Morse indices. Four also suffice for the analytic right class except at $E_8$, where five are necessary and sufficient. At $X_9$ four suffice for both. In three variables at $P_8$ the exact cutoff is five for each problem. The central moduli may be hidden.]
 
 == Why these questions occur in statistics
-In fixed dimension one rational diagonal covariance model realizes all these germs up to a given Milnor number, with one extra positive square. For general symmetric covariances the matrix size can be linear in that bound, even with positive diagonal samples. Both the recovery theorems and the obstructions apply to statistical models.
+In fixed dimension one rational covariance model realizes all these germs through Milnor number $M$, with one extra positive square. The optimal matrix size grows linearly in $M$ for diagonal models. With at least two shape variables it grows as $sqrt(M)$ for general symmetric matrices and positive definite samples.
 
 #table(columns: (12%, 88%), stroke: none, inset: 3.7pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<readings>)[2]], [Compute a measurement and solve a symmetric variance example.],
  [#link(<realization>)[17]], [Build one covariance model before choosing the germ.],
+ [#link(<optimal-growth>)[368]], [Find the optimal growth for a Milnor bound.],
  [#link(<cubic-model>)[323]], [Realize every real $P_8$ unfolding with eight variances.],
  [#link(<nine>)[96]], [Realize the plane family through length nine on nine variances.],
- [#link(<lower>)[173]], [Bound the growth of model size in fixed dimension.],
+ [#link(<lower>)[173]], [Sample many monomial lists on a common set of nodes.],
  [#link(<ambiguity>)[47]], [See identical critical values with different indices.],
  [#link(<product>)[102]], [Understand why separate scalar tables can still fail.],
  [#link(<coefficients>)[233]], [Read a numerical coefficient at the first separation.],
@@ -41,7 +42,7 @@ In fixed dimension one rational diagonal covariance model realizes all these ger
  [#link(<given-form>)[344]], [Distinguish the three real flexes using the central form.],
  [#link(<binary-search>)[352]], [Count every test in the exceptional height boxes.],
  [#link(<matrix-models>)[357]], [Use symmetric covariance matrices in optimal order of growth.],
- [#link(<routes>)[368]], [Index of all topics and the symmetric recovery theorem.])
+ [#link(<routes>)[374]], [Index of all topics and the symmetric recovery theorem.])
 
 The likelihood convention throughout is minimization of the negative log likelihood. The assertions about germs and Morse indices are local.
 
@@ -347,7 +348,7 @@ Let $f(x,u)$ be any real analytic germ, with $x in RR^k$ and any finite number o
 $ C(u)+lambda f(x,u)+z^2, quad lambda>0. $
 The coordinate change is real analytic, preserves $u$, and sends the central origin to the identity covariance. The extra variable is the scale of the covariance.]
 
-Here equivalence allows an additive function of the parameters and a positive constant factor. We may take the sample sum equal to the number of diagonal entries. The model is chosen before knowing $f$. No rationality of the analytic coordinate change is required.
+Here equivalence allows an additive function of the parameters and a positive constant factor. We may take the sample sum equal to the number of diagonal entries. The model is chosen before knowing $f$. No rationality of the analytic coordinate change is required. Page 368 gives optimal growth for the matrix size, using the coordinate theorem on page~278 of the foundation.
 
 == Consequences for finite fibers
 The critical equations in the extra variable set $z=0$. By the chain rule the other equations generate the same ideal after the coordinate change and complexification. In particular every one-parameter finite critical algebra in this class is realized over the same base parameter. Splitting and evaluation give the same integral action up to relabelling and basis choices. Hessian determinants on the critical locus change by a unit, and real Morse indices at simple solutions are preserved.
@@ -774,7 +775,7 @@ Let $N_k (d)$ be the smallest number of diagonal entries for the open jet proper
 
 #band[*Size theorem.* For every fixed $k>=1$ there is a constant $C_k$ independent of $d$ such that
 $ binom(k+d,d)<=N_k (d)<=C_k d^k quad (d>=1). $
-Consequently one can use $O_k ((M+1)^k)$ diagonal entries in the local realization theorem. The lower bound concerns control of all jets in the given coordinates. Pages 126–139 improve the bound for realization up to analytic equivalence.]
+Consequently one can use $O_k ((M+1)^k)$ diagonal entries in the local realization theorem. The lower bound concerns control of all jets in the given coordinates. Page 368 uses this jet result at a smaller degree to obtain linear growth in the Milnor bound.]
 
 For $k=1$ see page 27. Let $k>=2$. Denote uniform probability on the unit sphere $S^k subset RR^(k+1)$ by $sigma$, and projection onto the first $k$ coordinates by $p$. The proof needs equal weights on the sphere to fix the logarithmic moments and different, strictly positive weights on the same nodes to fit the reciprocal moments.
 
@@ -2370,7 +2371,7 @@ Controlling every Taylor coefficient of degree at most $M+1$ costs order $M^k$ d
 $ C_k M log^k (2M) $
 variances. One rational linear model works for all the germs at that bound. The center can always be the identity. The general lower bound is $M$ variances.]
 
-Here $log^k (2M)$ denotes the $k$-th power of the logarithm. The lower bound follows by requiring a versal unfolding of a single length-$M$ critical point. Modulo constants this requires $M-1$ parameters, whereas normalized data give at most $n-1$. Such a germ exists in each dimension by adjoining squares to a univariate power. Thus the growth exponent in $M$ is exactly one. Page 173 reduces the power of the logarithm to one in all dimensions by varying the weights with the quotient. Page 27 already gives a linear bound in one variable.
+Here $log^k (2M)$ denotes the $k$-th power of the logarithm. The lower bound follows by requiring a versal unfolding of a single length-$M$ critical point. Modulo constants this requires $M-1$ parameters, whereas normalized data give at most $n-1$. Such a germ exists in each dimension by adjoining squares to a univariate power. Page 173 gives a single logarithm by varying the weights with the quotient. The optimal linear bound on page 368 uses different local coordinates. The cross construction here gives more control in the original variables.
 
 == Two reductions
 First we replace the whole jet by a quotient of length linear in $M$. A diagonal change of variables degenerates this quotient to a monomial basis inside a single hyperbolic cross. The required sample must work before the particular ideal is known.
@@ -3246,7 +3247,7 @@ $ S_w=B quad "in the coefficients of " Lambda. $
 There are only finitely many such sets. One arbitrarily small rational perturbation preserves all the separate strict feasibility conditions, by correction on a minor in each system. Given the germ, apply page 128 with the weights chosen for its particular $Lambda$. The analytic quotient projection and the flow proof are unchanged.
 
 == The sampling question
-It suffices to prove the positive rule on page 129 separately for every such $Lambda$, simultaneously on the same nodes. We prove this for independent samples from product arcsine measure with probability tending to one. For symmetric models with diagonal samples, page 358 gives linear growth. We also show that these independent random nodes need order $N log N$ even for the one-variable moment problem. This last statement does not give a logarithmic lower bound for deterministic models.
+It suffices to prove the positive rule on page 129 separately for every such $Lambda$, simultaneously on the same nodes. We prove this for independent samples from product arcsine measure with probability tending to one. For the optimal size up to analytic equivalence see page 368. We also show that these independent random nodes need order $N log N$ even for the one-variable moment problem. This last statement does not give a logarithmic lower bound for deterministic models.
 
 [T] Dai, Prymak, Shadrin, Temlyakov and Tikhonov, #link("https://arxiv.org/pdf/2208.02113#page=18")[*On the cardinality of lower sets and universal discretization*], §5, treats simultaneous sampling of the $L^2$ norm. Our argument concerns weighted $L^1$ errors and a target measure depending on the nodes themselves.
 
@@ -6632,7 +6633,7 @@ There is a second result for exact jet control. Here use all symmetric positive 
 
 #band[*Optimal symmetric jet sizes.* The minimum matrix order is exactly $d+1$ in one or two shape variables. For every fixed $k>=3$ it is of order $d^(k slash 2)$. In all cases the model and a positive sample giving the zero jet can be rational.]
 
-These are different resource counts. With diagonal samples there are $n-1$ independent normalized entries. With general samples there are $binom(n+1,2)-1$. For the linear realization theorem we charge only the former. The fixed diagonal *covariance* spaces of page 173 obey the stronger commutativity constraint. The logarithmic gap in their bounds is left open here.
+These are different resource counts. With diagonal samples there are $n-1$ independent normalized entries. With general samples there are $binom(n+1,2)-1$. For the linear realization theorem we charge only the former. The fixed diagonal *covariance* spaces of page 173 obey the stronger commutativity constraint. Page 368 settles the growth question in both classes by changing the coordinates used for interpolation.
 
 == Proof
 The starting point is the symmetric inverse on pages~271–277 of the foundation. A tree of matrix blocks supplies independent coefficient functionals and an orthogonal basis makes selected diagonal measurements sufficient. To turn this into a statistical realization we must solve an additional positive moment problem for the determinant of the same matrices. We do this on pages 359–361. For the exact planar minimum we will replace the tree by a path or cycle with a reflection symmetry.
@@ -6800,7 +6801,123 @@ Use a product of Householder reflections on the indicated block. For its first $
 These examples check the simultaneous choice and positivity. Their constants are not optimized. The asymptotic order uses the count on page~275 of the foundation and the parameter lower bound on page 361.
 
 #pagebreak()
-#part[Guide   /   Topics and the variance example][368   /   TOPIC INDEX]
+#part[XXVIII   /   Optimal growth for the Milnor bound][368   /   BOTH MODEL CLASSES]
+= The size needed for arbitrary unfoldings <optimal-growth>
+Fix $k>=1$ shape variables and a Milnor bound $M$. Use one rational linear covariance model of dimension $k+1$, the identity center, strictly positive samples and the full local conclusion on page 17. In particular the only additional square is the positive scale square. Count the matrix order, denoted by $n$. Allow the choice of central sample and the analytic state coordinates to depend on the germ.
+
+#band[*Size theorem.* In fixed dimension the minimum order of such a universal model satisfies
+#table(columns:(48%,23%,29%),stroke:none,inset:5pt,
+ [Covariances and samples],[$k=1$],[$k>=2$],
+ [Both diagonal],[$Theta(M)$],[$Theta_k (M)$],
+ [Both general symmetric],[$Theta(M)$],[$Theta_k (sqrt(M))$])
+For symmetric covariances with diagonal samples the order is also linear, as on page 358.]
+
+For the lower bounds a single length-$M$ germ with a versal unfolding already needs $M-1$ effective sample directions by differentiating in its critical quotient modulo constants. A sample rescaling contributes only an additive parameter function in the profile. The available dimensions are at most $n-1$ or $binom(n+1,2)-1$ respectively. When $k=1$ the whole pencil through the identity is simultaneously diagonalizable. Off-diagonal sample entries then have no effect.
+
+== The upper bounds in one formula
+Set
+$ N=(k+1)M+binom(k+1,2), quad d=D_k (N) $
+with $D_k$ from page~278 of the foundation. *Any* open jet design through degree $d$ as on page 18 or page 360 suffices. We prove this transfer on pages 369–370. Since $d=O_k (N^(1 slash k))$, pages 41 and 358 then give all upper bounds. In particular for general symmetric matrices with two shape variables it suffices to take
+$ n=ceil(2 sqrt(3M+4))-2. $
+The proof uses nonlinear local coordinates before a uniform dilation. It imposes no simultaneous sampling condition on all lower sets in the original coordinates.
+
+#pagebreak()
+#tag[369   /   TRANSFERRING A JET DESIGN]
+= Matching in a quotient of small length
+Write $f$ for the prescribed central germ with its constant removed. Its gradient ideal is $J$ and $I=frak(m) J^2$ as on page 127. The algebra $A=R slash I$ has length at most $N$. By page~278 of the foundation choose analytic local coordinates $y_1(x),dots,y_k(x)$, zero at the origin, in which monomials through degree $d$ span $A$. We can take a polynomial change with invertible derivative. The degree of this change itself is unrestricted.
+
+For either kind of open jet design use $S_W,B$ from page 360, with diagonal matrices in the diagonal setting. Take a positive normalized baseline $W_0$ with $S_(W_0)=B$ through degree $d$. For each exponent $alpha$ of positive degree at most $d$ one can choose an allowed trace-zero variation $U_alpha$ satisfying
+$ S_(U_alpha) (z)=z^alpha+O(norm(z)^(d+1)). $
+Indeed open jet control implies full rank of the linear coefficients by the invertible truncated logarithm. Restrict to exponents whose monomials in $y$ complete one to a basis of $A$.
+
+#band[Use the actual shape input $z=epsilon y(x)$ for $epsilon>0$ small. In $A$ the functions
+$ epsilon^(-abs(alpha)) S_(U_alpha) (epsilon y) $
+extend analytically to $epsilon=0$ and there give a basis of the maximal ideal. Thus their inverse coefficient matrix is bounded near zero.]
+
+This step uses the ability to prescribe all low coefficients in the *fixed* model. The higher terms cannot spoil independence, even if many monomials in a given degree satisfy relations. Their substituted coefficients start in order $d+1$ of $epsilon$, and at most $d$ powers are divided off.
+
+The dilation here is made in the state coordinates of the realization. It changes neither the covariance space nor the identity center. The earlier coordinate change that made low degrees span is essential. For instance a pure coordinate on a univariate quotient of length $N$ can still have a nonzero power of order $N-1$ inside a presentation by several variables.
+
+#pagebreak()
+#tag[370   /   POSITIVITY AND THE UNFOLDING]
+= One power of the dilation is left over
+In the algebra $A$ of page 369 set $lambda=epsilon^(d+1)$ and consider the discrepancy
+$ B(epsilon y) exp(lambda f)-S_(W_0) (epsilon y). $
+This is in the maximal ideal and has coefficients of order at least $d+1$ in $epsilon$, since the baseline agrees through degree $d$. Apply the bounded inverse on page 369. The required variation of the actual sample is
+$ sum_alpha epsilon^(-abs(alpha)) O(epsilon^(d+1)) U_alpha=O(epsilon). $
+Thus it is trace preserving and sufficiently small for strict positivity.
+
+#band[For the resulting fixed central sample $W_*$ the profile in the original state variables satisfies
+$ F_(W_*) (epsilon y(x)) equiv lambda f(x) mod frak(m) J^2. $
+The equality is exact in the finite algebra, even when $f$ has essential Taylor coefficients far above $d$.]
+
+The logarithm in the quotient is well defined since all units used have constant one. The ideal $J$ is unchanged by multiplying $f$ by $lambda$. Page 127 gives equality of gradient ideals and analytic right equivalence by a flow fixing the origin. The profile derivatives in the chosen sample directions are $S_(U_alpha) slash S_(W_*)$. They still span the maximal ideal of $A$ by multiplication by a unit, and hence span the gradient quotient together with one. The parameter argument on page 21 now gives every prescribed analytic unfolding over its own base. This proves page 368. #h(1fr) □
+
+== The two size questions
+In the original coordinates the cross sampling theorem on page 180 requires one fixed set of sample nodes to support many different sets of coefficients. Its independent random construction has a logarithmic loss, necessary for that sampling scheme by pages 182–183. The proof here requires just a moderate total degree on a full jet design. The hard part moves to the choice of coordinates of the given finite algebra. This is why the random sampling obstruction and the linear diagonal bound are compatible.
+
+The transfer applies equally to the full symmetric designs. Their extra sample directions give the square root in the second row of the table on page 368.
+
+#pagebreak()
+#tag[371   /   A DETERMINISTIC DIAGONAL GRID]
+= A second proof for the required jets
+The diagonal upper bound can also be obtained using a product of equal angle grids. This avoids an existence theorem for spherical designs. Use the continuous laws $P,Q$ and the weight $w$ on page 130. Take $l$ Chebyshev nodes of the first kind on each axis as on page 27, all $l^k$ combinations given equal mass for the logarithmic term. For $l>=d+1$ this empirical law integrates every monomial of degree through $d$ exactly against $P$ by cosine orthogonality. Therefore the inverse determinant target has exactly the reciprocal moments of $Q$ through that degree, by page 129.
+
+#band[For $l>=C_k d$ a nonzero polynomial $f$ of degree at most $d$ nonnegative on this grid has $Q f>0$. Thus these *fixed* grids give the required strict positive moment rule and full row rank.]
+
+In angles let $g(theta)=f(cos theta)$ coordinatewise, $b(theta)=min_i sin^2 theta_i$, and let $theta'$ be a nearest grid point using reflection on the torus. Put $delta=pi slash (2l)$. Reproduce $g$ with the product of the $k$ single-scale kernels $K_d$ of page 133. For $d delta<=1$, subtraction at $theta,theta'$ and integration give
+$ integral b(theta) abs(g(theta)-g(theta')) dif theta
+ <=C_k d delta integral b(theta) abs(g(theta)) dif theta. $
+Indeed differentiating the trigonometric sum in the first variable costs a factor $d$ by the same finite difference estimate as on page 133. Moving that variable up to $delta$ preserves the localization bound up to constants. For the coordinate minimizing $sin^2 eta_i$ at the integration point $eta$, keep the factor $1-cos(4d eta_i)$. The quotient estimate on page 134 bounds the weighted difference kernel by
+$ C_k d delta product_i d(1+d abs(theta_i-eta_i))^(-3). $
+Its integral in $theta$ is $O_k (d delta)$. This proves the estimate.
+
+It bounds the negative part when the grid values are nonnegative. Apply page 130 and take $d delta$ sufficiently small. Separation and rational perturbation as on page 138 finish the second proof.
+
+#pagebreak()
+#tag[372   /   A NINE BY NINE EXAMPLE]
+= Both real signs of $A_27$ in one model
+The transfer can use a smaller quotient when the central type is specified. Consider the two variables $x,y$ and the ideal
+$ I=(x^29,x^15 y,x y^2,y^3). $
+The standard monomials are the powers of $x$ through degree 28, those powers through degree 14 multiplied by $y$, and $y^2$. This gives length 45. Take the local coordinates
+$ u=x, quad v=y+x^2+x^7. $
+
+#band[All monomials in $u,v$ through degree eight give a basis of $A=RR{x,y} slash I$. Thus the size-nine jet model on page 366 permits matching any sufficiently small target after dilation in this algebra.]
+
+To verify the basis use columns $u^a v^b$ in increasing total degree and then increasing $a$. In the row of $x^i y^j$ the entry is
+$ binom(b,j) binom(b-j,l), quad i=a+2(b-j)+5l. $
+Use zero unless $0<=j<=b$ and $l$ is a nonnegative integer at most $b-j$. In the displayed standard row order the determinant is $-224$ by integer elimination. The two powers in the change of coordinates replace many higher degrees by accessible lower ones.
+
+== Identifying the central germ
+Prescribe in this quotient
+$ lambda (sigma x^28+y^2), quad lambda>0, quad sigma=plus.minus 1. $
+Here we do not assume that $I$ equals the ideal of page 127 for this target. Instead solve the $y$ derivative by the implicit function theorem. Its solution has $y=O(x^15)$ since at zero the $y$ Hessian is $2lambda$ and the derivative at $y=0$ is divisible by $x^15$. Thus the residual univariate function starts with $sigma lambda x^28$. Splitting and a real analytic unit root identify the germ with the claimed real form and a positive square.
+
+The gradient ideal contains $I$ since setting $y$ to its critical graph and reducing modulo $x^27$ kills every generator. Consequently the sample variations span the gradient quotient modulo constants as soon as they span the indicated quotient modulo constants. Both signs therefore have versal sample families.
+
+#pagebreak()
+#tag[373   /   TWO POSITIVE RATIONAL SAMPLES]
+= An exact determinant certificate
+Use the pencil of size nine from page 366, in the fixed real basis of page 362. Denote its two direction matrices by $A_1,A_2$. In the quotient of page 372 write
+$ M=I_9+epsilon(u A_1+v A_2), quad
+ epsilon=2^(-20), quad lambda=epsilon^9. $
+Set $D=det M$. Use a symmetric trace-one matrix $W$ and put $H=[s] det(M+s W)$. The actual data are $9W$.
+
+#band[For each $sigma=plus.minus 1$ there is a rational sample with
+$ H^9=(1+9lambda (sigma x^28+y^2))D^8, $
+$ W_(i i)-sum_(j!=i)abs(W_(i j))>1 slash 100 quad "for every " i. $
+The equality is taken in the quotient and the linear trace map there is invertible.]
+
+For reproduction first form the inverse of $M$ by the finite geometric series through power 28. Use the 45 independent entries of $W$ as columns in the 45 coefficient equations
+$ "Tr"(W M^(-1))=D^(-1 slash 9)+lambda(sigma x^28+y^2). $
+The two target monomials are killed by the maximal ideal. Thus the sum on the right already equals the product of the determinant power and the desired exponential. Compute that power by the log derivative recurrence of page 366, now using all degrees in the two shape variables and the factor $j n$ at degree $j$. Substitute $epsilon u,epsilon v$ and solve by rational elimination.
+
+The script `plane_sample.py` checks nonsingularity by solving the square system over the rationals. It checks the margins and independently expands the determinant with a variable $s$ satisfying $s^2=0$. The determinant identity verifies the profile since $H=D "Tr"(W M^(-1))$ and the constant terms of $D,H$ are one. Strict diagonal dominance gives positivity. The optional export supplies both full symmetric samples and the single pair of rational direction matrices.
+
+The scale square of the likelihood and the $y$ square on page 372 are both positive. The two realizations differ in the sign of the remaining power. No minimal size for this individual type is claimed.
+
+#pagebreak()
+#part[Guide   /   Topics and the variance example][374   /   TOPIC INDEX]
 = Topics and the variance example <routes>
 #table(columns: (16%, 84%), stroke: none, inset: 1.75pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
@@ -6834,7 +6951,8 @@ These examples check the simultaneous choice and positivity. Their constants are
  [#link(<odd-cubic>)[329–343]], [The odd cubic inverse from two binary tests.],
  [#link(<given-form>)[344–351]], [When the central form selects the real flex.],
  [#link(<binary-search>)[352–356]], [Optimal adaptive tests for the exceptional real inverse.],
- [#link(<matrix-models>)[357–367]], [General symmetric covariances, optimal jets and linear growth.])
+ [#link(<matrix-models>)[357–367]], [General symmetric covariances, optimal jets and linear growth.],
+ [#link(<optimal-growth>)[368–373]], [Sharp growth in both covariance classes and a nine by nine example.])
 
 When real critical points meet, how much of their Morse theory can we read from the lattice of functions on the solutions? We study a variance hyperplane with $p$ equal sample entries on one side and $q$ on the other. The sample sum on the second side crosses a critical value. We ask for the indices of the individual solutions, with their labels retained but their coordinates hidden.
 

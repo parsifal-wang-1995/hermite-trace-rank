@@ -19,7 +19,7 @@ TOPICS = {
         "foundation/check_orders", "foundation/check_metric", "foundation/check_signed",
         "foundation/check_sparse_probes", "foundation/check_recognition",
         "foundation/check_ordinary_inverse", "foundation/check_inverse_algebra",
-        "foundation/check_simple_inverse",
+        "foundation/check_simple_inverse", "foundation/check_degree_coordinates",
         "check_adaptive_filtration", "check_branch_counts", "check_retained_branch",
         "second_variation", "centered_orders", "centered_collision",
     ),
@@ -49,7 +49,7 @@ TOPICS = {
     ),
     "sizes": (
         "minimal_models", "quartic_obstruction", "small_universal", "d_models",
-        "exceptional_models", "exceptional_centers", "quartic_family", "length_ten",
+        "exceptional_models", "exceptional_centers", "quartic_family", "length_ten", "plane_sample",
         "weighted_cubic", "ternary_cubic",
     ),
     "degree": ("adjugate_smoothing", "kernel_polynomial", "certify_scores --workers 4"),

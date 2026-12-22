@@ -39,7 +39,8 @@ Take an analytic potential in $k>=2$ residual variables. Suppose its central lea
  [#link(<inverse-ring>)[243]], [Recover the nine marked solutions of a cubic inverse problem.],
  [#link(<ade-fiber>)[255]], [Compare all the inverse classes in a simple singularity.],
  [#link(<resolvents>)[271]], [Generate evaluation rows using symmetric matrix inverses.],
- [#link(<routes>)[278]], [Index of all topics, including contact classes and jet orders.])
+ [#link(<optimal-degree>)[278]], [Find the sharp degree after changing local coordinates.],
+ [#link(<routes>)[287]], [Index of all topics, including contact classes and jet orders.])
 
 The placement calculation assumes the local functional rules on pages 4–6. The corresponding determinant calculations work over the valuation ring directly.
 
@@ -5063,7 +5064,7 @@ Change one column sign if necessary to give determinant one. The rank condition 
 
 #pagebreak()
 #tag[FROM COEFFICIENTS TO ROWS   /   277]
-= Generating a local algebra without its equations
+= Generating a local algebra by dilation
 Let $A_0$ be a local real algebra of length at most $N$ with residue field $RR$ and chosen generators in its maximal ideal, denoted by $x_i$. Write the algebra as a quotient by $I$. Use a pencil of page 271 giving independence on the cross. Alternatively require only independence on each lower set of size at most $N$.
 
 #band[After a suitable positive diagonal scaling of the state coordinates the entries of $K$ generate $A_0$ as a vector space. In a finite flat family with this special fiber the same entries on the lifted coordinates generate the evaluation rows over the base.]
@@ -5078,7 +5079,152 @@ The same argument uses only the constant and the diagonal differences of page 27
 By page 2 these row generators give the original integral action with possible redundant inputs. The scaling need only be chosen after the particular quotient is known. The pencil and displayed measurements can be fixed before that choice.
 
 #pagebreak()
-#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   278]
+#part[XXII   /   Recovering more rows from fewer inputs][THE OPTIMAL DEGREE   /   278]
+= How large a degree is necessary? <optimal-degree>
+Let $A$ be a local algebra of length $n$ with residue field $K$ of characteristic zero. Fix $k>=1$ generators in its maximal ideal, allowing redundancy. Equivalently take a quotient of the power series ring in $k$ variables. We allow an invertible change of these local coordinates. For the new generators $a$ let $V_j(a)$ be the span of all monomials in them of ordinary total degree at most $j$, including one.
+
+#band[*Sharp degree theorem.* Put
+$ W_k (d)=#text[cardinality of ]{alpha in NN^k: alpha_1+2 sum_(i>1)alpha_i<=d}, $
+$ D_k (N)=max{d: W_k (d)<=N}. $
+Every algebra of length at most $N$ admits coordinates with $V_(D_k (N))=A$. No smaller uniform degree works. A general choice works for a fixed algebra.]
+
+Only the jets of the coordinate change through degree $n-1$ matter, with its invertible derivative understood. The result applies over the reals with analytic changes. It controls the degrees in the *new* generators. The generators themselves may have high degrees in the initial ones.
+
+In particular $W_1 (d)=d+1$, $W_2 (d)=floor((d+2)^2 slash 4)$ and for fixed $k$
+$ W_k (d)=frac(d^k,2^(k-1) k!)+O_k ((1+d)^(k-1)). $
+Count by the sum in the last $k-1$ coordinates, or compare the unit cubes with the simplex enlarged by a strip of bounded width. Thus a degree of order $N^(1 slash k)$ always suffices.
+
+== The evaluation question
+On a finite flat disk one may generate all integral evaluation rows by the same monomials on lifts, by Nakayama. A second question asks how many initial rows suffice if only *pairwise* products may be taken. Page 282 gives a sharp result for large length. The degree theorem will determine the growth in the statistical realization problem on page~368 of the companion.
+
+#pagebreak()
+#tag[DIFFERENTIATING A RELATION   /   279]
+= Why a monomial of high degree needs company
+Choose coordinates simultaneously maximizing $dim V_j$ for all $j$. These are open conditions given by minors in the coefficients of the coordinate change. There are only finitely many relevant degrees since the $n$th power of the maximal ideal is zero. The intersection is nonempty by irreducibility of the open set of invertible jets and infinitude of $K$. Write $D$ for the first degree giving the whole algebra.
+
+Choose a degree-compatible monomial order with $X_1$ its smallest variable. Make a linear change so $a_1^D$ is independent of $V_(D-1)$ when $D>0$. This is possible by polarization since powers of linear forms span the homogeneous forms in characteristic zero. Linear changes preserve all the ranks. The standard monomials form a lower set $Lambda$ of size $n$, including $X_1^D$. Here take the *largest* monomial as leading term, so the standard monomials through each degree give a basis of that span.
+
+#band[If a monomial is standard, replacing any two of its factors by any one variable gives another standard monomial. Repeated factors are allowed.]
+
+For a proof let $P$ of degree $j$ be any polynomial relation at the chosen coordinates. Change $a_i$ to $a_i+t a_p a_q$, holding all other generators fixed. This comes from an invertible change of local coordinates near $t=0$. The rank through degree $j$ stays constant locally since it is maximal at zero. Thus $P$ extends to a family of relations of degree at most $j$. Indeed keep its coefficients on nonpivot columns fixed and solve on a maximal minor. The solution is rational in $t$, regular at zero.
+
+Differentiation gives $a_p a_q partial_i P(a) in V_j$. If the leading monomial $M$ of $P$ contains $X_i$, the polynomial $X_p X_q partial_i P$ therefore gives, after subtracting a polynomial of degree at most $j$, a relation with leading monomial $X_p X_q M slash X_i$. The coefficient is nonzero and the term order is preserved on the terms differentiated. This proves the contrapositive of the displayed rule.
+
+#pagebreak()
+#tag[EQUALITY AND RANK PROFILES   /   280]
+= The exact obstruction
+From $X_1^D$ take divisors and replace disjoint pairs of factors by arbitrary other variables. This produces every monomial of weighted degree at most $D$ for weights $1,2,dots,2$. Hence $W_k (D)<=n$ and gives the upper bound on page 278.
+
+Conversely take the quotient killing all monomials of weighted degree greater than $D$. Every local change with identity linear part preserves this ideal in both directions. Indeed all added terms have weight at least two. Any linear change preserves the span through each ordinary degree, so factoring an arbitrary change into these two operations leaves the dimensions unchanged. The power $X_1^D$ still requires degree $D$. This proves sharpness. One may enlarge the lower set by further powers of $X_1$ to reach any intermediate length. The enlarged algebra surjects onto the extremal one. #h(1fr) □
+
+#band[*Rank profiles.* A sequence of maximal dimensions $dim V_j$ in $k$ generators occurs exactly when it counts, through each degree, the members of a finite nonempty lower set closed under replacing two letters by one as on page 279.]
+
+Necessity is page 279. For sufficiency use the monomial quotient defined by the complement. Every replacement of one variable in a forbidden monomial by a product of two variables still gives a forbidden monomial. Repeating the operation permits every higher-degree replacement. Thus changes tangent to the identity again preserve the ideal, and the argument of the first paragraph gives the entire sequence.
+
+This last invariance is the monomial case of the derivation criterion in #link("https://www.math.purdue.edu/~wlodarcz/singularities/Seattle.pdf#page=46")[Kollár, Resolution of Singularities, Proposition 82], with the square of the maximal ideal. Here the rank argument applies it to the leading ideal reached by maximizing the dimensions in *any* given algebra.
+
+== The first failure of a dimension count
+In two variables the standard list $1,x,y,x^2,x y,x^3$ has length six. It obeys the replacement rule. The six monomials of degree at most two therefore have rank only five in every invertible local chart, even though their number equals the length.
+
+#pagebreak()
+#tag[A FINITE COORDINATE ALGORITHM   /   281]
+= Improving a given system of generators
+The proof gives a deterministic procedure over a field with exact linear algebra. Start with any generators and compute all ranks and an ordered basis by reduction of their values in the algebra. The evaluation matrix has one column per monomial, visited in increasing term order. Stop after the first degree $D$ at which the rank is $n$.
+
+If $D<=D_k (n)$ the requested bound already holds. Otherwise make $X_1^D$ standard as on page 279. One can try $X_1+sum_(i>1) b_i X_i$ with $b_i in {0,dots,D}$. A nonzero polynomial of degree at most $D$ cannot vanish on this grid, and the power test restricted to coefficient one on $X_1$ is nonzero by homogeneity. A linear change alters none of the ranks.
+
+#band[There must be a standard monomial whose contraction of two letters to one is nonstandard. The coordinate change determined by this violation strictly improves at least one rank, without decreasing any other rank.]
+
+Indeed otherwise the counting argument on page 280 contradicts the value of $D$. Take the relation for the nonstandard contraction, in degree $j$. Under the corresponding quadratic perturbation of page 279 the derivative of its evaluation is outside $V_j$. Its leading monomial is precisely the standard one of degree $j+1$, and the smaller terms cannot generate this monomial. Thus some augmented minor of order $dim V_j+1$ has nonzero first derivative, using the old basis columns and this relation as the last column.
+
+For each old rank also retain a minor that is nonzero at zero. The product with the improved minor is a nonzero polynomial in the perturbation parameter. Each minor has at most $n$ columns of degrees at most $D$. Thus testing more than $(D+2)n D$ different integers suffices to find a simultaneous improvement.
+
+The sum of ranks through degree $n-1$ increases strictly and is bounded by $n^2$. This proves termination. If one continues to a list closed under the replacement rule, that condition alone need not certify simultaneous rank maximality for the starting algebra. The algorithm only needs the bound on the first degree of spanning.
+
+#pagebreak()
+#tag[PRODUCTS OF ACTION MATRICES   /   282]
+= A dimension bound attained by two factors
+Return to the split integral action of page 2. Restrict its first input to a list of $q$ rows from the order $A$. Keep the resulting tensor, allowing invertible changes of bases on all three legs. We want the span of the pairwise products of the input functions, including their squares, to be the entire order. This is a specified recovery operation, with dimension lower bound $binom(q+1,2)>=n$ at rank $n$.
+
+#band[*Two-factor theorem.* Suppose the special algebra over a field of characteristic zero is generated by $k$ elements. Write $q_0$ for the least integer with $binom(q_0+1,2)>=n$. If $q_0>=2^(k+2)-1$, a general list of exactly $q_0$ rows suffices. In every rank at most $min(n,max(q_0,2^(k+2)-1))$ suffice.]
+
+In particular the dimension lower bound is attained eventually at any fixed number of generators. Generality is an open condition in the special algebra. Once the products span there, any lifts work by Nakayama. We give the algebraic proof next. The length threshold is sufficient and is not asserted to be necessary.
+
+== Recovery when the diagonal basis is hidden
+View the slices of the restricted tensor as maps between the input and output modules. Choose an invertible linear combination $B$ of the slices, meaning one with unit determinant. It exists since the rows do not all vanish at any one label on reduction. Avoid the finite set of corresponding hyperplanes over the infinite residue field. If the diagonal entries of the combination in the original basis are the values of $b$, then $b$ is a unit in $A$. Indeed the determinant of multiplication by $b$ is their product.
+
+For each slice $C_i$ take $B^(-1) C_i$. Compute the module spanned by all products of two of these endomorphisms. In the diagonal basis it represents precisely $b^(-2) A=A$. Changing the input and output bases merely conjugates this result on the input module. Thus a basis of the recovered module restores the original action, and page 3 recovers the order. This procedure uses the integral maps themselves.
+
+#pagebreak()
+#tag[FUNCTIONALS OF SMALL RANK   /   283]
+= Bounding the obstruction by its tangent space
+In this proof $A$ denotes the special algebra of dimension $n$, after extension to an algebraic closure. For a nonzero functional $lambda$ put
+$ B_lambda (x,y)=lambda(x y), quad r="rank" B_lambda, quad I=ker B_lambda. $
+Then $I$ is an ideal of colength $r$. The matrix entries of the form are linear in $lambda$.
+
+#band[The projective locus of functionals of rank $r$ has dimension at most
+$ min(n,2^k r)-1. $]
+
+Indeed at a point of rank $r$, the tangent space of the determinantal scheme of rank at most $r$ consists of variations $mu$ with $B_mu$ zero on $I times I$. To see the necessity, use a basis completing the kernel by a nondegenerate block. Differentiate each minor extending this block by one kernel row and column. The only contribution is that block determinant times the indicated entry. This gives the upper bound $dim(A slash I^2)$ on affine tangent dimension. Sufficiency for the determinantal equations follows by the same block calculation, though the bound only needs necessity.
+
+Write $A$ as a quotient of a polynomial ring in $k$ variables. Lift $I$ to an ideal $J$ there. Its colength is $r$, and the quotient by $J^2$ surjects onto $A slash I^2$. The leading ideal of $J^2$ contains the square of the leading ideal of $J$. If $x^alpha$ survives the former, then $x^(floor(alpha slash 2))$ survives the leading ideal of $J$, taking floors coordinatewise. Indeed otherwise the square of the latter monomial divides $x^alpha$. This gives at most $2^k r$ survivors. Passing to projective dimension proves the assertion.
+
+== Why a low-rank functional matters
+A bad list $v_1,dots,v_q$ with products failing to span is totally isotropic for at least one $B_lambda$. At large $r$ the independent equations of isotropy suffice to exclude such lists generically. At small $r$ this need not hold just by counting the ambient functionals. The bound above pays for those exceptional ranks.
+
+#pagebreak()
+#tag[ISOTROPIC LISTS   /   284]
+= Counting constraints on the rows
+Fix one functional of rank $r$ on page 283. In the nondegenerate quotient let the $q$ vectors span a space of dimension $s<=min(q,floor(r slash 2))$. Isotropy has codimension
+$ (r-s)(q-s)+s(s+1) slash 2 $
+in the full space of lists, on this stratum. Indeed select $s$ independent columns, for which the $s(s+1) slash 2$ pairing equations have independent differentials by nondegeneracy. One can prescribe the pairings of each column variation against the chosen columns arbitrarily and then symmetrize. Each remaining vector must lie in their span. Lifting back through the radical is unrestricted.
+
+#band[The codimension is at least $binom(q+1,2)$ if $r>=2q$, and at least $r(q+1) slash 4$ otherwise.]
+
+The displayed quadratic decreases to the last allowed $s$, as is seen by taking consecutive differences. For $r>=2q$ substitute $q$. For $r=2s$ or $2s+1$ at the smaller bound the values are $s q-s(s-1) slash 2$ and $(s+1)(q-s slash 2)$ respectively. Both satisfy the stated estimate.
+
+If $binom(q+1,2)>=n$ and $q+1>=2^(k+2)$, the codimension exceeds the dimension of the projective locus on page 283 in every rank. The union of bad lists is contained in a proper closed subset by the incidence dimension estimate. The failure of spanning itself is closed by minors, so a general list works over the original infinite field. A full basis always works if the bound exceeds $n$. This proves page 282. #h(1fr) □
+
+== A limitation without a generator bound
+For $A=K ⊕ M$ with $M^2=0$ and $dim M=n-1$, at least $n$ rows are needed. After dividing by a unit in their span, one may include one and take all other rows in $M$. Pairwise products give nothing beyond that span. Such a special fiber occurs for the split order $O bold(1)+t O^n$. Thus a bound just in terms of the dimension of the symmetric square could not hold for unrestricted embedding dimension.
+
+#pagebreak()
+#tag[FIXING THE POLYNOMIAL LIST   /   285]
+= One list before the algebra is known
+The list on page 282 could be chosen using a particular multiplication table. In fact after allowing local coordinate changes there is a simultaneous version. Use $k,N$ as on page 278 and a number of rows $q$ sufficient by page 282 at rank $N$.
+
+#band[There are $q$ polynomials with rational coefficients of degree at most $D_k (N)$ such that in every local algebra of length at most $N$ as on page 278, some invertible local coordinate choice makes their pairwise products span the algebra.]
+
+If $q=N$ and the actual rank is smaller, a full basis and extra rows work there. In every other case the same upper bound on the number of rows applies at the smaller rank. Choose the standard monomials in the chart on page 279. There are only finitely many possible lists $Lambda$. On each corresponding monomial quotient all the elements can be represented in degree at most $D_k (N)$. Thus the spanning condition on $q$ polynomials of that degree is open nonempty by page 282. Take rational coefficients in the intersection, using the monomial presentations over the rationals.
+
+== Lifting a choice
+Use a graded lexicographic order on page 279. In the truncation below degree $n$, choose positive integer weights realizing that order, with one common large part to enforce total degree. Replace each variable in the relations by $t^(-b_i) X_i$ for these weights $b_i$. Normalize every pivot by its highest weight. The nonleading tails approach zero, so the quotient projection onto the standard monomials extends to $t=0$ with the specified monomial quotient. Page 277 used the lowest weight. Here the pivots have highest weight.
+
+The chosen products still span close to zero, or over an arbitrary field outside the finite set of zeros of a suitable nonzero minor in $t$. Pulling back at a nonzero such value gives the promised coordinates. The same list generates by products on a finite flat family by taking lifts as before.
+
+The degree theorem and the two-factor theorem thus limit different resources. One bounds the maximal polynomial degree in a chosen system of local coordinates. The other bounds how many input functions are needed when the endomorphisms may be composed once.
+
+#pagebreak()
+#tag[THE PLANE PROFILE   /   286]
+= The fewest available rows in every degree
+Take $k=2$. For a fixed length $n$ we can minimize the optimized ranks of page 280 in *all* degrees simultaneously. Let $D=D_2 (n)$, $r=n-W_2 (D)$, $c=ceil((D+1) slash 2)$. Put, for $0<=j<=D$,
+$ e_j=min(j+1,D+1-j)+bold(1)_(c<=j<c+r). $
+
+#band[For every plane algebra of length $n$ and general coordinates,
+$ dim V_h >=sum_(j=0)^(min(h,D)) e_j. $
+One monomial algebra gives equality at every degree in every invertible local chart.]
+
+Start with the monomials of weight at most $D$ for weights one and two. On the next weight add $r$ monomials in decreasing order of the second exponent. The added list stops before $X_1^(D+1)$. This lower set obeys the contraction rule since the only change preserving the weight replaces two copies of $X_1$ by $X_2$. Its counts are precisely $e_j$, proving attainability.
+
+== An inequality between two levels
+Let $h_j$ denote the exact degree counts in any nonempty list of page 280. If $h_j>0$ for $j>=2$, then
+$ h_(j-1)>=min(j,h_j+1). $
+Indeed identify monomials by the exponent of $X_2$ in the path of vertices $0,dots,j$. Removing one letter corresponds to taking all incident edges, viewed as vertices of the shorter path. A nonempty set of $s$ vertices meets at least $min(s,j)$ edges, by counting the complementary runs. Remove two letters in this way and add either letter. The last operation increases cardinality by at least one. This proves the inequality.
+
+If $h_j<e_j$ at some degree, then $h_(j+l)<=max(0,h_j-l)$ for all $l>=0$ by the inequality. Yet $e_(j+l)>=e_j-l-1$ up to degree $D$. Thus no later count can exceed the displayed extremal count. All counts above $D$ vanish by page 278. Since the two totals are $n$, the original cumulative counts can never fall below the claimed bound.
+
+#pagebreak()
+#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   287]
 = Topics and dependencies <routes>
 Begin with the integral action, then choose an observation. Direct determinant calculations use no placement assumption. The first column links to the start of each topic.
 
@@ -5113,7 +5259,8 @@ Begin with the integral action, then choose an observation. Direct determinant c
  [#link(<radial>)[233–242]], [Polar fibers], [Scaling, cyclic covers, orbit readings and signs.],
  [#link(<inverse-ring>)[243–254]], [The inverse algebra], [Rigidity, the nine flexes, multiplicities and the trace.],
  [#link(<ade-fiber>)[255–270]], [Simple types], [The inverse order, conductors, socles and real classes.],
- [#link(<resolvents>)[271–277]], [Resolvents], [Plane pencils, trees, compression and finite quotients.])
+ [#link(<resolvents>)[271–277]], [Resolvents], [Plane pencils, trees, compression and finite quotients.],
+ [#link(<optimal-degree>)[278–286]], [Degree and products], [Optimal local coordinates and shorter first legs.])
 
 #band[*Two ways to continue.* For the real inverse problem follow pages 30–53, then pages 145–151 and 174–188. For deformation invariants follow pages 18–26, then pages 54–93. The statistical examples are applications of these constructions.]
 
