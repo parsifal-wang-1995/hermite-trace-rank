@@ -40,6 +40,7 @@
   "Lemma 2.3": 4,
   "Proposition 3.3": 7,
   "Proposition 4.3": 9,
+  "Corollary 10.2": 28,
   "Theorem 6.3": 16,
   "Theorem 8.3": 22,
   "Proposition 8.4": 23,
@@ -284,8 +285,8 @@ This last operation uses a specified vector in the common coordinate space. It t
 
 Let $B$ act on a vector space of dimension $n$. Fix a lattice $L$, without requiring stability, and read $L times B arrow.r L$ at $0,a,1$. Write $b=1-a$ and $P_s$ for the log value. Fractional entries are allowed. Proposition 9.1 minimizes over stable lattices $J$, including shifts with real orders.
 
-For the relative Smith list $alpha=alpha(L,J)$ and its mean $bar(alpha)$ set
-$ d_2 (L,J)^2=sum_j (alpha_j-bar(alpha))^2, quad
+For the relative Smith list $alpha=alpha(L,J)$ and its mean $overline(alpha)$ set
+$ d_2 (L,J)^2=sum_j (alpha_j-overline(alpha))^2, quad
  d_infinity (L,J)=max alpha-min alpha. $
 These distances ignore homotheties. Write $cal(S)_B$ for the set of stable classes, and take the infimum over that set for distance to stability.
 
@@ -295,7 +296,7 @@ $ P_s=log n quad &<==> quad B L subset.eq L, \
  lim_(s arrow.r infinity) frac(P_s-log n,s) &= d_infinity (L,cal(S)_B). $
 ]
 
-For each $J$ the costs in the two directions use opposite lists, so the mean cancels. Jensen gives the lower bound with equality precisely for a constant list. At small scale the two log sums give the displayed quadratic coefficient. This expansion is uniform along minimizers. A fixed stable comparison bounds the excess by $O(s^2)$. For the centered exponents $u_j=-s(alpha_j-bar(alpha))\/a$ this implies $sum_j (exp(u_j)-1-u_j)=O(s^2)$. Each term is nonnegative and quadratic near zero, so the centered orders stay bounded. At large scale the cost differs from $s d_infinity (L,J)$ by a quantity between zero and $log n$, uniformly in $J$.
+For each $J$ the costs in the two directions use opposite lists, so the mean cancels. Jensen gives the lower bound with equality precisely for a constant list. At small scale the two log sums give the displayed quadratic coefficient. This expansion is uniform along minimizers. A fixed stable comparison bounds the excess by $O(s^2)$. For the centered exponents $u_j=-s(alpha_j-overline(alpha))\/a$ this implies $sum_j (exp(u_j)-1-u_j)=O(s^2)$. Each term is nonnegative and quadratic near zero, so the centered orders stay bounded. At large scale the cost differs from $s d_infinity (L,J)$ by a quantity between zero and $log n$, uniformly in $J$.
 
 == The algebraic meaning
 For regular multiplication the equality test recovers the embedded order from the family of all tested lattices,
@@ -627,5 +628,8 @@ Let $epsilon^2=0$ and let $epsilon$ act by $z^h E_(2 1)$ on $O^2$ with $h>=0$ an
 
 Theorem 8.3 combines these observations on all parameter and module lattices. Equality gives integral conjugacy on a prescribed lattice. For general linear families the transpose in Proposition 8.4 explains the role of enlarging the parameter space.
 
+== Dependence on the sites
+For $X(X-2)=0$ over $ZZ_((2))$ the regular action has value $W log 2$ on every planar triangle. Indeed the special fiber is the group algebra of the group of order two. On the matching tripod the loss is $s\/2+O(s^2)$. See Corollary 10.2.
+
 == Questions left open
-Does every local functional on a branched tree coincide with the largest one? Which finite collections of lattice tests separate prescribed classes of orders? Can one give effective small degree bounds for the uniform polynomial list in Proposition 3.3? Theorem 6.3 distinguishes a planar triangle from its matching tripod at large scale. Does the discriminant formula for regular multiplication extend to a noncollinear planar triple at small scale?
+Does every local functional on a branched tree coincide with the largest one? Which finite collections of lattice tests separate prescribed classes of orders? Can one give effective small degree bounds for the uniform polynomial list in Proposition 3.3? Which special fibers force full planar value for regular multiplication?

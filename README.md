@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry on trees
 
-[**Paper** · 28 pages](paper.pdf)  ·  [**Application notes** · 21 pages](notes.pdf)
+[**Paper** · 29 pages](paper.pdf)  ·  [**Application notes** · 21 pages](notes.pdf)
 
 What does the position of a tensor index tell us about a finite algebra? Start with the multiplication tensor of an order $B$ of rank $n$ with étale generic fiber. On a line with one input between the other two sites, the log value is the span times $\log n$. Move that input out along a third arm. For fixed positive arm lengths of total length $W$, every functional satisfying the local rules on the tree obeys
 
@@ -10,6 +10,8 @@ $$
 $$
 
 If the new arm shrinks proportionally to $s$, a different limit gives the evaluation data on the generic points. [Two colliding roots](notes.pdf#page=2) illustrate both calculations.
+
+The junction matters. Over the integers localized at $2$, the equation $X(X-2)=0$ has discriminant $4$. With $v(2)=1$, the first loss is $s/2$ on a tripod. On a planar triangle with the same pairwise distances the loss is exactly zero for every scale. [Corollary 10.2](paper.pdf#page=28) gives a family for every prime.
 
 ## The argument
 

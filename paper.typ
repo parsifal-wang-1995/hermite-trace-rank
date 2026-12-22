@@ -53,7 +53,7 @@
 #let proof(body, of: none) = [
   #emph[Proof#if of != none [ of #of].] #body#h(1fr)#box[$square.stroked$]]
 #let citekey(k) = ref-to("ref-" + k, [\[#k\]])
-#let bib(k, text) = block(above: 8pt, below: 8pt, breakable: false)[
+#let bib(k, text) = block(above: 6pt, below: 6pt, breakable: false)[
   #metadata(k)#label("ref-" + k)#grid(columns: (49pt,1fr), [#strong[\[#k\]]], text)]
 #let GL = math.op("GL")
 #let SL = math.op("SL")
@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. A second measurement over all module lattices recovers integral conjugacy. For a commutative order acting on itself, three positive arms detect the discriminant even though the line value is constant in the valuation scale. The labelled derivatives recover projected colengths. At large scale the rate of decay for an integral action measures the distance to a segment, distinguishing a triangle from its matching tripod.
+  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. A second measurement over all module lattices recovers integral conjugacy. The labelled derivatives recover projected colengths. For an order acting on itself, three positive arms detect the discriminant. We show that the plane can miss this invariant entirely. A large-scale decay rate measures the distance to a segment.
 ]
 
 = Introduction <intro>
@@ -84,7 +84,7 @@ Give the two module sites distance $w=a+c$, with $a,c>0$. Let the algebra input 
 $ Pi_(a,0,c;s)(T)=w log n, $
 whereas for fixed $b>0$ and étale generic fiber,
 $ Pi_(a,b,c;s)(T)=(w+b) log n-frac(s,2n) v(disc B)+O(s^2) quad (s arrow.r 0^+). $
-The linear term is forced by the local rules, even if one chooses a different functional on the tree. The bounds come from integral restrictions of a diagonal tensor and the three matrices of split multiplication.
+The linear term is forced by the local rules, even if one chooses a different functional on the tree. For a planar triangle #result("10.2") gives orders with arbitrarily large discriminant valuation whose regular multiplication has full value at every scale.
 
 == Main results <roadmap>
 
@@ -118,7 +118,7 @@ The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey
 
 
 == Organization
-The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 prove the sum and product rules. Section 6 proves maximality, path rigidity and the decay formula. Sections 7–9 apply these results to lattices, matrix families and orders.
+The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 prove the sum and product rules. Section 6 proves maximality, path rigidity and the decay formula. Sections 7–9 concern lattices, matrix families and orders. Section 10 tests the results in the plane.
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -587,7 +587,7 @@ The order and scaling properties follow from the local rules. For convexity inte
 
 == Supporting a convex function by a matrix
 
-We give the convex argument explicitly. For broader background on convex functions and slopes in nonpositive curvature see #citekey("Hir"). Fix $Q$ and let $bar(Q)$ be its reduction. In a lattice basis $b_j$ consider the path $Q_x (u)$ with basis $z^(u x_j)b_j$, $u>=0$. Its initial direction is the filtration on $bar(Q)^*$ spanned at level $l$ by $bar(b)_j^*$ with $x_j>=l$.
+We give the convex argument explicitly. For broader background on convex functions and slopes in nonpositive curvature see #citekey("Hir"). Fix $Q$ and let $overline(Q)$ be its reduction. In a lattice basis $b_j$ consider the path $Q_x (u)$ with basis $z^(u x_j)b_j$, $u>=0$. Its initial direction is the filtration on $overline(Q)^*$ spanned at level $l$ by $overline(b)_j^*$ with $x_j>=l$.
 
 Two bases specifying the same filtration give the same lattice for all sufficiently small $u$. Indeed after reordering the weights, the basis change entry in row $i$, column $j$ vanishes on reduction if $x_i>x_j$, since the low primal subspaces are preserved. Its order on the path changes by $u(x_j-x_i)$. This preserves integrality in both directions for small $u$. Define
 $ h(x)=-frac(d,d u) f(Q_x (u)) |_(u=0^+). $
@@ -608,9 +608,9 @@ Use the competitor $p+epsilon x$ in a common splitting. Superadditivity gives $e
 Choose $b_j$ with reduced dual splitting $p$ in decreasing order. Let the positive weights end at $k$. Temporarily allow the rank-$k$ source $P_*$ with basis $z^(-t log p_j)b_j$ for $j<=k$ and use its finite list of orders. Then $K_t (P_*,Q)=0$. We claim
 $ K_t (P_*,J)+f(J)>=f(Q) quad "for every full lattice " J. $ <support-inequality>
 
-Follow the segment from $Q$ to $J$ with initial direction $x$. For a positive gap $p_i-p_(i+1)$ write $E_i$ for the corresponding subspace of the dual flag of $p$, and $G_i$ for the span of the first $i$ reduced primal vectors $bar(b)_j$. The pairing between these two spaces is perfect. In the segment basis the first $i$ source columns form the unique minimizing column set for the $i$-minors at $Q$. Their minimizing row sets are precisely the independent coordinate projections of $G_i$. Row orders change by $-u x_j$.
+Follow the segment from $Q$ to $J$ with initial direction $x$. For a positive gap $p_i-p_(i+1)$ write $E_i$ for the corresponding subspace of the dual flag of $p$, and $G_i$ for the span of the first $i$ reduced primal vectors $overline(b)_j$. The pairing between these two spaces is perfect. In the segment basis the first $i$ source columns form the unique minimizing column set for the $i$-minors at $Q$. Their minimizing row sets are precisely the independent coordinate projections of $G_i$. Row orders change by $-u x_j$.
 
-As in #result("4.3"), the right derivative of $K_t$ is the sum over gaps of $p_i-p_(i+1)$ times the maximum $x$-weight of such a row set. For each level $X_l$ of the test filtration on $bar(Q)^*$, its restriction to $G_i$ has rank at least $dim(E_i ∩ X_l)$ by perfect pairing. Greedy selection therefore gives a sum at least the total $x$-weight in $E_i$ in a common splitting. This comparison holds also for negative weights since the two lists have equal size. Summing yields the lower bound $p dot x$ for the derivative. By #result("7.1") this is at least $h(x)$. Convexity now proves the claim. For a rectangular source the convexity proof of #result("2.3") is unchanged through the source rank.
+As in #result("4.3"), the right derivative of $K_t$ is the sum over gaps of $p_i-p_(i+1)$ times the maximum $x$-weight of such a row set. For each level $X_l$ of the test filtration on $overline(Q)^*$, its restriction to $G_i$ has rank at least $dim(E_i ∩ X_l)$ by perfect pairing. Greedy selection therefore gives a sum at least the total $x$-weight in $E_i$ in a common splitting. This comparison holds also for negative weights since the two lists have equal size. Summing yields the lower bound $p dot x$ for the derivative. By #result("7.1") this is at least $h(x)$. Convexity now proves the claim. For a rectangular source the convexity proof of #result("2.3") is unchanged through the source rank.
 
 Complete $P_*$ by including the remaining basis directions at order $M$, obtaining $P_M$. Projection to the chosen columns gives $K_t (P_M,J)>=K_t (P_*,J)$, so $f_t (P_M)>=f(Q)$ by the claim. But $K_t (P_M,Q)=t log(1+(r-k)exp(-M\/t))$ tends to zero. This gives the lower bound for the supremum, and the reverse follows from the infimum definition. Both functions are finite since $f(P)<=f_t (P)<=f(P)+t log r$ by the hypotheses. Monotonicity and translation by constants in the two identities give equality of the suprema of differences.
 ]
@@ -852,14 +852,51 @@ For fixed $p$, minimizing the total in $y$ gives the proposed expression. Missin
 
 This last formula relates two placements with different meanings. The family of derivatives over all parameter lattices recovers the characters with their multiplicities. Maximizing over the frequencies recovers the value for the action on separate character spaces. The finite-scale comparison in #result("9.3") gives the exact obstruction to replacing the original action by this one.
 
+= Comparison with the plane <plane>
+
+The upper bound in #result("D") uses the junction. We give a family where removing that hypothesis changes the first derivative for every simultaneous plane functional. Throughout this section $f_s$ is any one such functional. Its values at other scales need not have been specified.
+
+== The generic and special fibers
+
+For an array $T$ let $x$ denote its list of positions. An ordinary functional uses the trivial valuation. We call an integral array primitive when at least one entry is a unit.
+
+#prop("10.1", [Specialization])[
+There are ordinary plane functionals $H_k$ over the residue field and $H_K$ over the original field such that for every primitive $T$,
+$ H_k (overline(T); x)<=f_s (T;x)<=H_K (T;x). $
+In particular the plane value is forced if both ordinary values are forced and agree.
+]
+#proof[
+First recall joint convexity in positions #citekey("ATG"), Section A2. It also follows from #result("6.2"). Induct on the number of legs moving affinely in one parameter. Use the two fixed endpoints of one moving leg in the reconstruction. In each term of $H_m$ the remaining legs still move affinely, and the subtracted expression is affine. Take a maximum and pass to the limit. Common translation therefore leaves the value unchanged by convexity and boundedness along each translation line.
+
+For primitive $T$ all legs together have value zero. Thus $f_s (T;r x)\/r$ is nondecreasing for $r>0$ and bounded by the wire estimate. Use its limits at zero and infinity, respectively. At infinity the limit also exists for all nonzero tensors by removing a scalar. It ignores all scalar valuations, so arbitrary linear maps are allowed by clearing denominators.
+
+At zero the limit depends only on the reduction. Indeed a nonzero difference of two lifts has minimum order $a>0$, hence has value at most $-s a+O(r)$ by the wire estimate. On dividing values by $r$ the sum bound uses the original width and this error tends to $-infinity$. Apply the bound in both directions. Lift linear maps arbitrarily to integral ones, treating zero outputs separately. Products and direct sums pass to both limits, since width scales by $r$. Setting the value of zero to $-infinity$ completes the construction.
+]
+
+#cor("10.2", [A discriminant invisible in the plane])[
+Let $B$ be an order of rank $n$ with split étale generic fiber. Suppose its reduction is a product of group algebras $k[G_i]$ of finite abelian groups. For the multiplication tensor $T$ at any three planar sites of width $W$,
+$ f_s (T)=W log n quad "for every "s>0. $
+If $v(disc B)>0$ and the sites are noncollinear, every local functional on the matching tripod is strictly smaller at every positive scale.
+]
+#proof[
+Over $K$ the tensor is equivalent to $Delta_n$. In a group basis each special factor has tensor
+$ sum_(a,b in G_i) e_a ⊗ e_b ⊗ e_(a+b). $
+Its support is a subgroup, and the flattening rank at each nontrivial cut is $abs(G_i)$. The Gaussian cut formula #citekey("Code"), Appendix A, over arbitrary fields gives $W log abs(G_i)$, since the cut ranks agree with those of the diagonal of this size. Apply the direct sum rule and #result("10.1"). The largest tree value is strictly smaller for small $s$ by #result("D"). It is nonincreasing in $s$ by #result("3.3"), since all polynomials there have integral coefficients and $T$ is integral.
+]
+
+For instance take a prime $p$, $O=ZZ_((p))$, $v(p)=1$ and
+$ B=O[X] \/ (product_(j=0)^(p-1)(X-j p^h)), quad h in ZZ_(>0). $
+The reduction is $k[X]\/(X^p)$, the group algebra of a cyclic group of order $p$ via $X mapsto g-1$ for a generator $g$. The Vandermonde determinant gives $v(disc B)=p(p-1)h$. The loss on the tripod is $s(p-1)h\/2+O(s^2)$, while in the plane it vanishes. Such plane functionals over $QQ$ exist by restriction from the simultaneous comparison theorem of #citekey("ATG"), Section A3, adjusting the scale for the normalization of $v$.
+
 #heading(numbering: none)[References]
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
-#set text(size: 10.9pt)
-#set par(justify: false, leading: 0.67em)
+#set text(size: 10.55pt)
+#set par(justify: false, leading: 0.61em)
 #bib("ALP")[J. Alman, B. Li and K. Pratt. _The edge of the asymptotic spectrum of tensors._ #arxiv("2604.01386"), Theorems 1.5 and 1.6.]
-#bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ Preprint, 14 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L182")[Local tensor functionals, Section A1].]
+#bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ Preprint, 14 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238")[Local functionals and comparison, Sections A1–A3].]
 #bib("Ba")[S. Barez. _Tensor semistability and asymptotic slice rank over arbitrary fields._ #link("https://hexagonmath.org/pdf/2612.01299v1")[Hexagon 2612.01299v1], Sections 2–3.]
 #bib("Ch")[G. Chenevier. _The $p$-adic analytic space of pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings._ #arxiv("0809.0415"), Theorem 2.12.]
+#bib("Code")[OpenAI. _Arithmetic tensor geometry._ Preprint, 11 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7056")[The Gaussian cut formula, Appendix A].]
 #bib("CVZ")[M. Christandl, P. Vrana and J. Zuiddam. _Universal points in the asymptotic spectrum of tensors._ #arxiv("1709.07851").]
 #bib("DM1")[H. Derksen and V. Makam. _Polynomial degree bounds for matrix semi-invariants._ #arxiv("1512.03393"), Theorem 1.8.]
 #bib("DM2")[H. Derksen and V. Makam. _Algorithms for orbit closure separation for invariants and semi-invariants of matrices._ #arxiv("1801.02043"), Section 2.2.]
