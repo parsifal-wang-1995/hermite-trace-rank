@@ -1,8 +1,18 @@
 # Evaluation actions on finite fibers
 
-**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=372) · [Exact examples](check_orders.py)
+**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=396) · [Exact examples](check_orders.py)
 
-**Start with the [three-site theorem](evaluation.pdf#page=356).** Put the legs of an arbitrary tensor $T$ at $0,a,1$ with $0<a<1$ and write $b=1-a$. Over any field with a real nonarchimedean valuation $v$, the local ATG rules determine exactly one log value at scale $s>0$. In the endpoint bases $U,V$ varying over integral invertible matrices, choose real potentials with $d_i+e_h\le v((U T_j V^{\mathsf T})_{ih})$ for every middle slice $T_j$. The value is
+**Start with the [line theorem](evaluation.pdf#page=372).** On any ordered list of sites the log value is the infimum of the total cost of a [tensor train](evaluation.pdf#page=373) with real potentials on its intermediate coordinates. The interval lengths weight the terms of the [entropy formula](evaluation.pdf#page=391). An independently defined contraction to two endpoints on $k$ copies comes within
+
+$$
+\frac{W}{k}\sum_i\log\binom{k+n_i-1}{n_i-1}
+$$
+
+per copy of the same value. Here $W$ is the span and $n_i$ are the successive flattening ranks. The [proof](evaluation.pdf#page=381) uses the noncommutative rank theorem. The [filtration inequality](evaluation.pdf#page=380) carries the local weighted subspace conditions across a shared interval. The [binary test](check_line_flags.py) checks 31,347 projection inequalities on all 129 lattices between $t^2 O^3$ and $O^3$ for $O=\mathbb F_2[[t]]$, with the three diagonal orders chosen from $\{0,1,2\}$.
+
+**[Why only one value?](evaluation.pdf#page=393)** Even if addition is imposed only for disjoint sums at every party, the adjacent binary wire costs have a minimum possible total. Attaining it determines the value on all inputs from those costs. The resulting simplex is characterized by the [cut bound](evaluation.pdf#page=395). Over the complex numbers with trivial valuation the normalized exponential is the upper quantum functional on the consecutive cuts. General noncrossing families can branch and are outside this identification.
+
+**For just three sites use the [three-site theorem](evaluation.pdf#page=356).** Put the legs of an arbitrary tensor $T$ at $0,a,1$ with $0<a<1$ and write $b=1-a$. Over any field with a real nonarchimedean valuation $v$, the local ATG rules determine exactly one log value at scale $s>0$. In the endpoint bases $U,V$ varying over integral invertible matrices, choose real potentials with $d_i+e_h\le v((U T_j V^{\mathsf T})_{ih})$ for every middle slice $T_j$. The value is
 
 $$
 \Pi(T)=\inf_{U,V,d,e}\left(a\log\sum_i\exp(-s d_i/a)+b\log\sum_h\exp(-s e_h/b)\right).
@@ -25,6 +35,8 @@ For a first application follow the [numerical coefficient](evaluation.pdf#page=1
 
 | Result | What is observed | What it determines |
 | --- | --- | --- |
+| [Line, pp. 372–390](evaluation.pdf#page=372) | Arbitrary tensors on any ordered list of sites | Unique value, successive matrix factorizations and contraction bounds |
+| [Rigidity, pp. 391–395](evaluation.pdf#page=391) | Adjacent binary wires at minimum total cost | Every value, including the identification for complex tensors |
 | [Three sites, pp. 356–368](evaluation.pdf#page=356) | All tensors on the given three sites | Existence and uniqueness from the local rules with error bounds for each power |
 | [Factorization, pp. 369–371](evaluation.pdf#page=369) | The integral module of middle slices | One factorization after base change and the reduction to minors for evaluation |
 | [A, p. 3](evaluation.pdf#page=3) | Integral restriction between equal-rank actions | Inclusion of split orders up to a permutation |

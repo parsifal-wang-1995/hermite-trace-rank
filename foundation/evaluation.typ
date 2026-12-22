@@ -15,7 +15,7 @@
 #let tag(body) = text(size: 10pt, weight: "bold", fill: warm, body)
 #tag[FOUNDATIONS   /   01]
 = Evaluation actions on finite fibers <contents>
-What does arithmetic tensor geometry measure on a finite family of solutions? At three fixed collinear sites there is a unique functional. It minimizes the cost of enclosing the middle slices in a product of two lattices. For a split order $A subset.eq O^E$ over a discrete valuation ring, take multiplication on the normalization
+What does arithmetic tensor geometry measure on a finite family of solutions? On a line the local rules determine a unique functional. Its value is the minimum cost in a chain of matrix factorizations, allowing scalar extension. For a split order $A subset.eq O^E$ over a discrete valuation ring, take multiplication on the normalization
 $ C(A)=sum_(i in E) "ev"_i ⊗ e_i^* ⊗ e_i. $
 
 #band[*The dictionary.* The full action determines the order up to relabelling. At a fixed interior placement the scalar table of all restrictions is equivalent to the projected colengths. Over the real disk this is exactly the set of unsigned valuation vectors. Positive tests add the signs. Recording the successful coefficient itself can also recover ratios of leading determinants.]
@@ -23,9 +23,11 @@ $ C(A)=sum_(i in E) "ev"_i ⊗ e_i^* ⊗ e_i. $
 == Where is the difference?
 Allow a separate valuation shift of each block of columns in a matrix, or repeat whole blocks in an action. Symmetry can make the two experiments equivalent. The exact rank test is a torus semistability condition. If both observers may compare equality of labels across all powers, one fixed scalar of either kind determines the same information. Yet *one action reading can require arbitrarily high matrix powers*, even at conductor exponent two. Adding the trace dual changes the comparison.
 
-#table(columns: (12%, 88%), stroke: none, inset: 3.2pt,
+#table(columns: (12%, 88%), stroke: none, inset: 3pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
- [#link(<three-sites>)[356]], [Prove existence and uniqueness for three sites for real nonarchimedean valuations.],
+ [#link(<line-theorem>)[372]], [Construct and characterize the unique functional on a line.],
+ [#link(<wire-rigidity>)[393]], [Identify it from adjacent wires and compare with the upper quantum functional.],
+ [#link(<three-sites>)[356]], [Read the elementary proof for three sites.],
  [#link(<one-factor>)[369]], [Derive the lattice formula and specialize it to evaluation.],
  [#link(<action>)[2]], [Construct the action and prove integral recovery.],
  [#link(<comparison>)[7]], [Invert the placed scalar by ordinary determinantal ideals.],
@@ -43,9 +45,9 @@ Allow a separate valuation shift of each block of columns in a matrix, or repeat
  [#link(<branches>)[189]], [Recover a curve filtration when only whole branches are accessible.],
  [#link(<inverse-ring>)[243]], [Recover the nine marked solutions of a cubic inverse problem.],
  [#link(<optimal-degree>)[278]], [Find the sharp degree after changing local coordinates.],
- [#link(<routes>)[372]], [Index of all topics, including contact classes and jet orders.])
+ [#link(<routes>)[396]], [Index of all topics, including contact classes and jet orders.])
 
-The general proof begins on page 356. For the direct calculation with evaluations alone, read pages 2–10. The block and power comparisons start on pages 287 and 323.
+For the calculation with evaluations alone, read pages 2–10. For the general principle read pages 372–375 and 391–395. The intermediate argument is on pages 376–390.
 
 #pagebreak()
 #set heading(offset: 1)
@@ -6552,7 +6554,7 @@ Set $Pi(0)=-infinity$. The middle leg enters only through the $O$-module spanned
 At fixed bases one can equivalently maximize $a H(p)+b H(q)-s 𝔼 c$ over joint laws on the finite entries of $c$ with marginals $p,q$ (page 359). With the trivial valuation this specializes to the log upper support functional with weights $(a,0,b)$.
 
 == What the assertion covers
-For a segment of length $w>0$ use the relative position, replace $s$ by $s/w$ and multiply the answer by $w$. Thus every functional on a larger system with the stated laws must agree on each such triple. The theorem makes no assertion about simultaneous extension to the plane.
+For a segment of length $w>0$ use the relative position, replace $s$ by $s/w$ and multiply the answer by $w$. Thus every functional on a larger system with the stated laws must agree on each such triple. Page 372 extends the result to every finite set on a line. Simultaneous extension to the plane is a separate question.
 
 The proof sandwiches a tensor between two operations on ordinary matrices. After taking powers the two bounds coincide. A weighted subspace inequality on leading coefficients supplies the lower bound. It also gives a way of verifying a proposed answer without taking powers.
 
@@ -6825,12 +6827,434 @@ $ p_-(S)=sum_i (p_i-p_(i+1)) dim(S ∩ F_i), $
 where $F_i$ is the first $i$ coordinates and $p_(m+1)=0$. This follows by greedy elimination from the other end. For the uniform dimension obstruction see #link("https://www.mat.univie.ac.at/~slc/s/s52reut.pdf#page=4")[Fortin and Reutenauer]. Pages 356–369 give a direct proof with valuation costs and arbitrary residue characteristic.
 
 #pagebreak()
-#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   372]
+#part[XXX   /   The functional on a line][FROM THREE SITES TO A LINE   /   372]
+= A unique value on the whole line <line-theorem>
+Fix any field $K$ with a real nonarchimedean valuation $v$, including the trivial one, and a scale $s>0$. Use the rules on page 4 for every finite collection of sites on $RR$. Group legs at the same point. A direct sum may use any nonempty finite set containing the occupied sites. In particular, it may put a summand label at a previously unoccupied site.
+
+#band[*Line theorem.* There exists exactly one such functional. It is unchanged by every valued field extension preserving $v$. On any finite list of sites it is given by an optimization on the successive flattenings of the tensor. The formula is compatible with inserting or deleting unused sites and moving to a larger interval.]
+
+A scalar $c$ has value $-s v(c)$, the zero tensor has value $-infinity$, and an array at one point has the largest of its entry values. For the other cases fix $x_0<dots<x_r$ with $r>=1$. Put
+$ w_i=x_i-x_(i-1), quad W=sum_i w_i. $
+For a nonzero tensor $T$, the rank $n_i$ of the flattening separating sites $0,dots,i-1$ from $i,dots,r$ determines the size of an intermediate space on interval $i$. Factor the tensor through these spaces in a chain. Each interval contributes a weighted log sum of exponentials of orders. Minimize the total over factorizations.
+
+== Why a line matters
+The successive cuts are nested. A subspace entering one interval must pass through its diagonal matrix before it reaches the next local map. The proof compares its maximum coordinate weight before this passage with its minimum weight afterwards. This is the step missing from an argument that simply applies the three-site result independently at each point.
+
+For three sites pages 356–368 give an elementary proof. Here we use the noncommutative rank theorem over an infinite field to turn simultaneous dimension bounds into a single contraction. All other steps of the extension are given below. The width used here is length on a line. The theorem does not determine prices for noncollinear configurations.
+
+#pagebreak()
+#tag[THE FACTORIZATION   /   373]
+= A matrix for each physical index
+Delete redundant endpoint directions by integral equivalences as on page 357. For fixed interior indices $j_1,dots,j_(r-1)$, view $T$ as a matrix from the first endpoint to the last. Factor it over $K$ as
+$ T_(j_1 dots j_(r-1))=V A_(r-1)(j_(r-1)) dots A_1(j_1) U, $
+where $A_i(j)$ maps $K^(n_i)$ to $K^(n_(i+1))$. Take $U,V$ integral invertible of sizes $n_1,n_r$. For now suppose $r>=2$.
+
+Such a tensor train exists. Cut after the first index and use a basis of the resulting space of suffix arrays. Each basis array at cut $i$ expands, for each fixed next index, in the suffix basis at cut $i+1$. The coefficient matrices give the $A_i$. At the two ends one may arrange identities, because the endpoint flattenings have full row rank and the two cut spaces are distinct positions. Minimality of the dimensions implies that the images of all $A_i(j)$ together span the next space. Otherwise the corresponding cut rank would drop.
+
+== Two potentials on each interval
+For its coordinate $h$ give interval $i$ a left potential $l_(i h)$ and a right potential $rho_(i h)$, both real. Write $d_(i h)=l_(i h)+rho_(i h)$. Require $l_1=rho_r=0$ as vectors and
+$ v(A_i(j)_(h k))>=l_(i+1,h)+rho_(i k) quad "for all" i,j,h,k. $
+All bases of the intermediate spaces may vary, subject to the displayed factorization.
+#band[$ F(T)=inf sum_(i=1)^r Phi_i(d_i), quad
+ Phi_i(d_i)=w_i log sum_(h=1)^(n_i) exp(-s d_(i h)/w_i). $]
+The infimum runs over all these data. Trials exist by taking sufficiently low potentials at each internal site. For one interval take $F(T)=L_W(T)$ in the matrix notation of page 357. For two intervals this is exactly page 356 after rescaling the distances.
+
+A simultaneous choice of the intermediate bases is essential. The coordinate on interval $i$ is summed over just once, identifying the output of one matrix and the input of the next.
+
+#pagebreak()
+#tag[EXTRACTING A MATRIX   /   374]
+= What can be read at the endpoints? <line-bounds>
+Attach an identity wire of size $u_i>=1$ along each interval. At every interior point choose an integral array of matrices $X_i(j)$ of size $u_(i+1) times u_i$. Contract the three legs there. The resulting endpoint matrix is
+$ Y=sum_(j_1,dots,j_(r-1)) T_(j_1 dots j_(r-1)) ⊗
+ (X_(r-1)(j_(r-1)) dots X_1(j_1)). $
+In this display use the original endpoint format, so projection or expansion there acts by the same integral maps on $Y$. Put
+$ D(T)=sup_(u,X) (L_W(Y)-sum_i w_i log u_i). $
+For $r=1$ the empty product is the identity of size $u_1$. This bound is monotone under integral restrictions, by pulling back the interior arrays. It is superadditive on products on this list of sites, by tensoring trials. Every functional obeying the rules is at least $D$.
+
+== An unconditional bound in the other direction
+Use a trial of page 373. In a valued extension providing monomials $z^c$ of all real valuations as on page 369, write
+$ T=V D_r M_(r-1) dots M_1 D_1 U, quad D_i="diag"(z^(d_(i h))), $
+where $M_i(j)_(h k)=z^(-l_(i+1,h)-rho_(i k)) A_i(j)_(h k)$ is integral. The notation for $D_i$ uses a subscript and denotes a diagonal matrix. The identity follows by cancelling the powers at each coordinate.
+
+After the contraction each middle matrix is $sum_j M_i(j)⊗X_i(j)$ and each diagonal is repeated $u_i$ times. Cauchy–Binet bounds the partial sums of the increasing Smith orders below by those of the sum of the sorted repeated lists. As on page 358, integration and Hölder with weights $w_i/W$ give
+#band[$ L_W(Y)<=sum_i (Phi_i(d_i)+w_i log u_i), quad D(T)<=F(T). $]
+In forming the sum of sorted lists, pad by infinity and compare through the rank of the product. The original matrix $Y$ has unchanged Smith valuations on extension. No extension of a functional was assumed.
+
+#pagebreak()
+#tag[THE COST OF FACTORIZATION   /   375]
+= Why the upper bound is forced
+Take $k$ copies of a trial on page 373, over the original field. At each cut $i$ split words of length $k$ according to multiplicities of their $n_i$ letters. There are at most
+$ B_k=product_i binom(k+n_i-1,n_i-1) $
+simultaneous choices of types. For a choice $I_1,dots,I_r$, restrict the internal sums of the factored expression to those words. Every nonzero array at an interior site has minimum entry valuation at least the sum of the right potentials along the incoming word plus the left potentials along the outgoing word. Those sums are constant on the chosen types.
+
+Remove an entry of least valuation at each interior site. The remaining integral chain is obtained by placing identity wires of sizes $abs(I_i)$ on the consecutive intervals and applying integral maps at all sites, including the endpoint embeddings. Restore the scalars. A nonzero contribution has forced upper bound
+$ sum_i (w_i log abs(I_i)-s d_i(I_i)) <= k sum_i Phi_i(d_i) $
+where $d_i(I_i)$ is the total potential of a word of that type. This uses the single type contribution to the $k$th power of each exponential sum. Ordinary addition costs at most $W log B_k$ over the maximum since we can fold a disjoint sum. Divide by $k$ and pass to the limit. Thus every possible functional has value at most $F(T)$.
+
+== The estimate to prove
+Products of trials remain trials because ranks across the same cut multiply. Therefore $F(T ⊗ T')<=F(T)+F(T')$. Together with page 374 the missing estimate is
+#band[$ k F(T)-W log B_k <= D(T^(⊗ k))<= F(T^(⊗ k))<= k F(T). $]
+It suffices to prove the lower bound for one factorization that minimizes the cost and passes a weighted test at each interior point, over a suitable extension. We first produce such a factorization. We then show how the tests control all intervening diagonal matrices simultaneously.
+
+#pagebreak()
+#tag[ATTAINMENT   /   376]
+= Bounding the intermediate orders
+Opposite translations of $rho_i$ and $l_(i+1)$ by the same constant preserve the constraints and the total cost. Use them to make $min d_i=0$ for every $i>1$. Put $m_i=min d_i$. Every entry of $T$ has valuation at least $sum_i m_i$ by expansion. A cost bounded above bounds $sum_i m_i$ below since $Phi_i(d_i)>=-s m_i$. Thus all minima are bounded in a minimizing sequence.
+
+Let $c_i$ be the least valuation of a maximal nonzero minor across cut $i$. Factor the flattening there using the diagonal model on page 374. All other diagonal factors contribute their minima to the entry bounds on the two sides. By Cauchy–Binet,
+$ c_i>=sum_h d_(i h)+n_i sum_(j!=i)m_j. $
+Hence every $d_(i h)$ is bounded. The objective is bounded below and finite.
+
+== Discrete or trivial valuation
+For a discrete value group $g ZZ$, $g>0$, at every intermediate cut $1<i<r$ multiply each output coordinate of $A_(i-1)$ by a power of a uniformizer and the corresponding input coordinate of $A_i$ by its inverse. Add that valuation to $l_(i h)$ and subtract it from $rho_(i h)$. Thus $0<=l_(i h)<g$, and both lists at each cut are bounded. The two outer cuts already have one zero list. All entry valuations in the constraints are bounded below, and sufficiently large ones can be replaced by infinity. Only finitely many truncated patterns occur. Pass to one such pattern and convergent potentials to obtain an optimum.
+
+For the trivial valuation there are finitely many support patterns. For each, the possible total lists $d$ form a closed polyhedron by elimination of $l,rho$ in the linear constraints. Again a convergent minimizing subsequence gives an optimum.
+
+== Residues of a trial
+For the discrete case use symbols $z^a$ with $z^g$ equal to a chosen uniformizer. Take finite sums with exponents in $[0,g)$, carrying powers of the uniformizer in products. The least valued term is unique, so the minimum defines a valuation on this domain and hence on its fraction field. The residue field is unchanged, since equal leading valuations require equal exponents. For the trivial valuation use the construction on page 369, also with unchanged residue field.
+
+#pagebreak()
+#tag[INTERIOR MAPS   /   377]
+= Each local map must pass the test
+In the normalized representation on page 374 let $cal(M)_i$ be the span of the reductions of the integral matrices $M_i(j)$, mapping from interval $i$ to interval $i+1$. Put
+$ p_(i h)=exp(-s d_(i h)/w_i) slash sum_k exp(-s d_(i k)/w_i). $
+At a minimizing trial with discrete or trivial valuation we claim
+#band[$ (p_i)_-(S)<=(p_(i+1))_+(cal(M)_i S) quad "for every" S "and every" i<r. $]
+Use the coordinate basis weights defined on page 360. Conversely these conditions will suffice for optimality.
+
+== A change that respects both neighbours
+Fix the interior point $i$. The incoming coordinates split by $rho_(i k)$ modulo the value group of $K$, and the outgoing ones by $-l_(i+1,h)$. The reductions vanish across unmatched classes. As on page 361 consider an annihilating pair in matching classes, extending the outgoing annihilator by all the other classes. Choose echelon bases by decreasing *total* $d_i,d_(i+1)$ with pivots $I,J$. Let $G,H$ be the corresponding changes, so the intended new arrays over the residue field are $H bar(M)_i(j) G^"T"$.
+
+Lift the incoming operation $G$ by multiplying the lift of its $(k,k')$ entry by $z^(rho_(i k)-rho_(i k'))$. These powers lie in $K$ on every allowed entry. Call the result $G'$. Apply its transpose on the right of $A_i(j)$ and the inverse transpose on the left of the preceding matrices. At the current site this preserves all constraints and implements $G$ after normalization. At the preceding site the coefficient from $k'$ to $k$ has valuation at least $rho_(i k')-rho_(i k)$ and can occur only if $d_(i k')>=d_(i k)$. Its sum with $l_(i k')$ is therefore at least $l_(i k)$. At the first endpoint the operation and its inverse are integral.
+
+The outgoing operation uses $l_(i+1)$ in the same way, acting on the left and undone on the right at the next site. There is strict slack on $I times J$. Raise $rho_i$ on $I$ by $epsilon$ and lower $l_(i+1)$ off $J$ by $epsilon$. The derivative is $s(1-p_i(I)-p_(i+1)(J))$. Optimality and the block argument on page 361 prove the claim.
+
+#pagebreak()
+#tag[REAL ORDERS   /   378]
+= An exact chain in a valued extension
+For dense $v(K^times)$ one can approximate each trial by factorizations over $K$ of the form
+$ V D_r M_(r-1) dots M_1 D_1 U $
+with invertible diagonal $D_i$ and integral middle arrays. Indeed approximate all potentials from below by valuations of scalars, leaving required zeros unchanged. Divide each local entry by the two incident scalars and put their products on the diagonals. Conversely any such chain gives a trial of equal cost. Split each diagonal entry into two scalars in any way compatible with the zero end potentials and absorb these into the adjacent arrays.
+
+Choose a minimizing sequence of these chains with convergent diagonal valuations, using the bounds of page 376. The gauge translations there can be taken in the value group. We use one valued extension to retain the limiting matrices.
+
+== A field of sequences
+Fix a nonprincipal ultrafilter on the positive integers. Take sequences in $K$ whose valuations have ultralimit greater than $-infinity$ in the extended real line. This ring modulo those of ultralimit $+infinity$ is a field. Indeed a sequence of finite limiting valuation is invertible on a set in the ultrafilter with inverse of finite limiting valuation. The valuation on the field is the ultralimit, by the valuation rules. Constants embed and all real values occur by density.
+
+The chains give an exact factorization of $T$ in this field with integral middle entries, integral invertible endpoints and diagonal orders $d_i$ giving cost $F(T)$. Matrix identities hold on passing to classes. Write $z^c$ for an arbitrary scalar of valuation $c$ when needed below. A multiplicative section is unnecessary.
+
+== Why no further choice of bases is needed
+An arbitrary factorization of $T$ by integral local arrays and invertible interval matrices over $K$ also gives an upper bound for $F(T)$ by the sum of interval matrix values. Use Smith reduction and absorb integral invertible changes into the local arrays. At endpoints we require integral invertible matrices as before. This observation allows us to test the limiting chain by varying two of its interval matrices on the original sequence.
+
+#pagebreak()
+#tag[THE LIMITING WEIGHTS   /   379]
+= Testing the limiting chain
+For any annihilating pair over the residue field of the extension on page 378, choose the echelon operations $G,H$ of page 377, now across all coordinates, in decreasing total order. Lift their coefficients to integral elements of the extension, preserving the echelon zeros and ones. Represent the lifts by sequences over $K$ with nonnegative lower valuation in the ultralimit. The inverse matrices obey the same bounds and pattern, since the operations add nonpivot coordinates to pivot coordinates.
+
+For clarity, suppress the sequence index. At site $i$ replace $M_i(j)$ by
+$ E^(-1) H M_i(j) G^"T" D^(-1), $
+where $D,E$ are diagonal over $K$ with valuations tending to the two shifts on page 377. On the vanishing rectangle every transformed entry before division has strictly positive limiting valuation. For a small fixed positive shift the new entries have nonnegative limiting valuation everywhere. Clear any shortfall by a common scalar of valuation tending to zero and compensate on one of the adjacent matrices.
+
+== What happens to the Smith lists?
+Before this negligible scalar correction the two new interval matrices are
+$ D G^(-"T") D_i, quad D_(i+1) H^(-1) E. $
+They restore the product exactly over $K$. The matrices $D_i^(-1) G^(-"T") D_i$ and $D_(i+1) H^(-1) D_(i+1)^(-1)$ and their inverses have nonnegative limiting entry valuations by the echelon orders. Thus the new Smith lists converge to the sorted lists of $d_i,d_(i+1)$ with the proposed shifts, by Cauchy–Binet in both directions. The limiting cost cannot decrease by the last paragraph of page 378. The same derivative proves the weighted Hall condition.
+
+#band[*Conclusion for every value group.* In some valued extension with all real values there is an exact chain with integral local arrays, integral invertible endpoints and diagonal interval matrices of cost $F(T)$ satisfying the weighted Hall test at every interior site.]
+In the discrete and trivial cases use pages 376–377. We will descend the matrix contraction to $K$. Nothing here presupposes that a functional, or the infimum defining it, is preserved by scalar extension.
+
+#pagebreak()
+#tag[FILTERED LATTICES   /   380]
+= Passing through a diagonal matrix <line-flags>
+Work in the extension just obtained, with valuation ring $O'$ and residue field $kappa$. A lattice $B$ in dimension $n$ means the image of $(O')^n$ by an invertible matrix. For real $x$ put
+$ B[x]="red" (z^(-x) B ∩ (O')^n). $
+This is a residue subspace. The scalar of valuation $-x$ can be chosen arbitrarily. For $A subset.eq B$ write $ell(B/A)$ for the valuation of the determinant of a basis of $A$ minus that for $B$. This nonnegative real number satisfies
+$ ell(B/A)=integral_RR (dim B[x]-dim A[x]) dif x. $
+Indeed by Smith reduction the dimensions count orders at most $x$. Lattice sums and intersections are lattices by simultaneous reduction of two bases. Their determinant valuations add to those of the two original lattices. In particular intersecting with a sublattice, or summing several inclusions, costs at most the sum of the corresponding differences.
+
+== The projection inequality
+Let $D$ be invertible diagonal with entries of orders $d_j$. For real $c$ write $E_c$ for the coordinates with $d_j<=c$, also denoting their span. Then
+#band[$ dim "pr"_(E_c) B[x] <= dim ((z^(-c) D B)[x] ∩ E_c). $]
+*Proof.* Take $h$ lifts in $B$ of order at least $x$ giving independent projected residues after normalization, with $h$ the dimension on the left. On $h$ chosen rows of $E_c$ their column matrix has inverse with entries of valuation at least $-x$. After multiplying by $z^(-c) D$ this remains true since the corresponding rows have been scaled by nonpositive orders. Multiply on the right by the new inverse times $z^x$, an integral operation. The chosen rows are now $z^x I_h$ and all rows outside $E_c$ have order strictly above $x$.
+
+Other rows inside $E_c$ may have lower order. Reduce the entire $E_c$ rectangle by Smith operations. Its $h$ orders are at most $x$ because projection gives $z^x I_h$. Use integral column operations and scaling to bring each to $x$, keeping all exterior rows of order above $x$. This gives $h$ independent residues supported inside $E_c$. #h(1fr) □
+
+#pagebreak()
+#tag[THE LINEAR NETWORK   /   381]
+= A determinant with an extra return map <line-det>
+For each interval $i$ take two nodes $L_i,R_i$ of dimension $n_i$, before and after $D_i$. Use the following arrows, each with its indicated linear map.
+
+#table(columns:(30%,70%),stroke:none,inset:6pt,
+  fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [$L_i arrow.r R_i$], [One arrow $D_i$.],
+ [$R_i arrow.r L_(i+1)$], [One arrow for each local matrix $M_i(j)$.],
+ [$R_r arrow.r L_1$], [All matrix units times $z^(-lambda)$, for real $lambda$.],
+ [Each node to itself], [The identity.])
+
+Assign both nodes on interval $i$ a positive number $u_i$. At every node $v$ choose two lattices $H_v^+ subset.eq H_v^-$ in its coordinate space. For each arrow $A:v arrow.r w$ require $A H_v^+ subset.eq H_w^-$. The identity arrows impose exactly the stated inclusions. Define
+#band[$ delta(u,lambda)=inf_H sum_v u_(i(v)) ell(H_v^(-) slash H_v^(+)), $]
+where $i(v)$ is the interval of $v$. The infimum is finite since sufficiently small source lattices and standard target lattices suffice. It is homogeneous in $u$ and increasing in each coordinate in the weak sense.
+
+== From lattices to independent matrix variables
+Take integer $u_i$ and a common positive integer multiplier $d$. Replace every arrow by $A ⊗ X_A$ with independent variables in a matrix of size $d u_(i(w)) times d u_(i(v))$. Add all resulting blocks in their respective positions in one square matrix $P_d$, with target nodes indexing the block rows. For a polynomial write $nu$ for the minimum valuation of a coefficient.
+
+For every choice of lattices with basis matrices $B_v^±$, the normalized arrows $(B_w^-)^(-1) A B_v^+$ are integral. Thus the determinant of the normalized pencil has integral coefficients. The determinant changes by the scalar with valuation $d sum_v u_(i(v)) ell(H_v^- slash H_v^+)$. Consequently
+$ nu(det P_d)>=-d delta(u,lambda). $
+We need equality for some $d$. This type of comparison has a precedent in the degree of a Dieudonné determinant over a rational function field. See #link("https://arxiv.org/abs/1805.11245")[Hirai] for lattice optimization and #link("https://arxiv.org/pdf/2008.11388#page=14")[Hirai and Ikeda, §4] for blow-ups. We give the argument for the present real-valued network.
+
+#pagebreak()
+#tag[NONCOMMUTATIVE RANK   /   382]
+= Why a common multiplier suffices
+Choose lattices approaching the infimum on page 381. The normalized arrows are integral. Pass to the field of sequences on page 378 for this sequence and take their residues, obtaining a family over a field $L$. The original field for this step already has all real values.
+
+#band[*Claim.* With multiplicities $u_i$, the span of the resulting blocks $bar(A) ⊗ X_A$ with arbitrary coefficient matrices over $L$ has no shrunk subspace. That is, the span of the images of every subspace has dimension at least its dimension.]
+
+*Proof.* If there is a shrunk subspace, at each input node $v$ take $S_v$ spanned by its components along the auxiliary coordinates. Enlarge the input to the sum of all $S_v ⊗ L^(u_(i(v)))$. The image span is unchanged by independence of the arrow blocks and the availability of every auxiliary matrix unit. It is the direct sum of $Y_w ⊗ L^(u_(i(w)))$, where $Y_w$ is the sum of all $bar(A) S_v$ entering $w$. Thus
+$ sum_v u_(i(v)) dim S_v > sum_w u_(i(w)) dim Y_w. $
+
+Lift bases adapted to these subspaces to changes of the normalized source and target bases, integral invertible on a set in the ultrafilter. All blocks from $S_v$ to the complement of $Y_w$ have strictly positive limiting valuation. For small fixed $epsilon>0$ enlarge the source lattices along the chosen $S_v$ by order $epsilon$ and the target lattices along $Y_w$ by the same order, multiplying the corresponding basis vectors by $z^(-epsilon)$. The only new integrality requirements are on those blocks. They hold simultaneously on a set in the ultrafilter. The strict dimension inequality decreases the cost by a fixed amount along the minimizing sequence, a contradiction. #h(1fr) □
+
+== The external theorem used here
+Over an infinite field a square matrix space with no shrunk subspace has a tensor blow-up containing an invertible matrix. This is the full rank equivalence recalled in #link("https://arxiv.org/pdf/1512.03531#page=3")[Ivanyos, Qiao and Subrahmanyam, §1, Definition 1.2 and the paragraph after it]. For finite $L$ pass to its algebraic closure. The largest minimizer argument on page 364 rules out a shrunk subspace over any finite extension, hence over the closure.
+
+#pagebreak()
+#tag[THE DETERMINANT IDENTITY   /   383]
+= Returning from the cycle to the line
+By page 382 there is a common $d$ with a nonzero determinant polynomial on the normalized residue blocks. A further tensor blow-up replaces each auxiliary matrix space by the full space in the multiplied dimensions. Some coefficient therefore has valuation tending to zero in the ultralimit, since determinant coefficients are integer polynomials in the normalized arrow entries. The change of valuation on page 381 gives
+#band[$ nu(det P_d)=-d delta(u,lambda). $]
+
+Work over the rational function field in all matrix variables, with the valuation $nu$ on polynomials extended to fractions. Multiplicativity follows by reducing two normalized polynomials and using the domain property. Every variable matrix on an identity loop is integral invertible. Divide each block row by its loop, paying zero valuation. This only replaces the auxiliary matrix on each incoming arrow by another integral matrix.
+
+Eliminating successive identity blocks now gives the determinant of
+$ I ± z^(-lambda) C Y' . $
+Here $C$ is an integral matrix from the last enlarged space to the first and $Y'$ is the product of all forward blocks. Indeed the equations for the intermediate rows recursively express each unknown by its predecessor, leaving precisely the first equation. This is determinant elimination with unit pivots.
+
+== A large minor of a genuine contraction
+Along a diagonal arrow the factor is $D_i ⊗ X$. Its auxiliary part commutes past the diagonal and can be absorbed into a neighbouring auxiliary matrix, or an integral endpoint operation. Each internal vertex contributes $sum_j M_i(j) ⊗ X_j$. Restoring the original integral invertible endpoints gives a contraction $Y$ of page 374, of auxiliary sizes $d u_i$, with entries evaluated over this larger valued field. Thus $Y'$ is obtained from $Y$ by integral endpoint maps.
+
+If $delta(u,lambda)>0$, expansion of the determinant and Cauchy–Binet give an $h>=1$ and an $h$-minor of $Y$ of valuation at most
+$ h lambda -d delta(u,lambda). $
+Thus the corresponding minor polynomial of the original contraction with independent auxiliary variables over $K$ has a coefficient of at most this valuation. Otherwise integral substitution could not produce the bound. This step removes all dependence on the extension used to choose the chain.
+
+#pagebreak()
+#tag[DESCENT   /   384]
+= A matrix inequality over the ground field
+For a matrix $Y$ over $K$ put $G_lambda(Y)=sum_h (lambda-alpha_h(Y))_+$. This is the maximum of $h lambda$ minus the least valuation of an $h$-minor, allowing $h=0$.
+
+The minor polynomial on page 383 can be evaluated at integral matrices over $K$ with its least coefficient valuation when the residue field is infinite. Indeed factor out a coefficient of least valuation, specialize the nonzero reduction at a nonvanishing point and lift. This gives $G_lambda(Y)>=d delta(u,lambda)$.
+
+== Finite residue fields
+In the finite case first specialize the normalized reduction in a finite extension of the residue field of degree $f$. Take a monic polynomial over $O$ lifting an irreducible defining polynomial of degree $f$. Work in its quotient algebra, free of rank $f$ over $O$. Lift the specialization there. Replace each auxiliary scalar by its matrix of multiplication in this algebra. This commutes with all additions and products, so gives a contraction over $K$ with sizes $f d u_i$.
+
+On the selected minor the expanded determinant has valuation $f$ times its least coefficient valuation before specialization. Indeed the determinant of the expanded block is the determinant of multiplication by the original determinant. To verify the identity, triangularize the commuting multiplication matrices over an algebraic closure of $K$ and group by diagonal positions. The normalized determinant reduces to a unit, so its multiplication determinant is a unit. The scalar removed contributes its valuation $f$ times. Hence $G_lambda(Y)>= f d delta(u,lambda)$ for the expanded matrix.
+
+== The lower bound in log value
+For every $x$,
+$ exp(-s x/W)>=exp(1-s lambda/W) (s/W) (lambda-x)_+. $
+This is the tangent estimate at $x=lambda-W/s$. Apply it to the Smith orders and subtract the cost of the auxiliary wires. The common multiplier, including any $f$, cancels. For positive $delta$ this proves
+#band[$ D(T)>= W log((exp(1) s/W) delta(u,lambda))-s lambda-sum_i w_i log u_i . $]
+The inequality also holds for real positive $u_i$. Round $N u_i$ upward, use monotonicity and homogeneity of $delta$, and let $N$ tend to infinity.
+
+#pagebreak()
+#tag[COMBINING THE TESTS   /   385]
+= One inequality for all choices of orders <line-combine>
+For each $i$ let $C_i$ be the distinct orders on its diagonal $D_i$. In increasing order of $c in C_i$ let $p_i(c)$ be the individual probability of any coordinate of that order, as on page 377. These numbers decrease. They sum to one when counted with the coordinate multiplicities.
+
+Choose a positive number $b$. For each tuple $gamma=(c_1,dots,c_r)$ in $product_i C_i$ set
+$ u_i(gamma)=p_i(c_i), quad lambda(gamma)= b+sum_i c_i. $
+#band[*Lemma.* If every interior map passes the weighted Hall test, then
+$ sum_gamma delta(u(gamma),lambda(gamma))>= b. $]
+The different terms in the sum can use completely different lattice systems. This freedom is important when the diagonal matrices have several orders.
+
+== Put the starting and ending conditions in common coordinates
+For every tuple choose any feasible lattices of page 381 and keep them separate. Within one tuple write $a$ for the minimum coordinate valuation in its final source lattice $H_(R_r)^+$. The return arrows imply that $H_(L_1)^-$ contains the standard lattice multiplied by a scalar of valuation $a-lambda(gamma)$. Indeed a vector attaining $a$ supplies one coordinate, and every matrix unit is available.
+
+Scale both lattices at $L_i$ by an order
+$ lambda(gamma)-a-sum_(j<i)c_j $
+and both at $R_i$ by this order minus $c_i$. Denote the results by $H_(gamma,v)^±$. The differences $ell$ at each node are unchanged. In these coordinates
+$ H_(gamma,L_1)^- &supset.eq (O')^(n_1), quad H_(gamma,R_r)^+ subset.eq z^b (O')^(n_r), \
+ z^(-c_i) D_i H_(gamma,L_i)^+ &subset.eq H_(gamma,R_i)^-, quad
+ M_i(j)H_(gamma,R_i)^+ subset.eq H_(gamma,L_(i+1))^- . $
+Only the valuations of the scalars matter, since unit multiples give the same lattice. The next step combines tuples by taking sums over earlier choices and intersections over later choices.
+
+#pagebreak()
+#tag[THE LATTICE CONSTRUCTION   /   386]
+= Keep the possible continuations together
+Set $A_1=(O')^(n_1)$. At step $i$ write each tuple as $gamma=(sigma,c,tau)$ with $sigma$ the previous choices and $tau$ the remaining ones. Empty prefixes or suffixes have one possibility. For $v=L_i,R_i$ define
+$ P_(v,c,tau)^± = sum_sigma H_((sigma,c,tau),v)^±. $
+Maintain $A_i subset.eq P_(L_i,c,tau)^-$ for every continuation $(c,tau)$. This holds at the start by page 385.
+
+Form the following lattices for each $c in C_i$ and their indicated sum
+$ B_(i c) &= A_i ∩ (⋂_tau P_(L_i,c,tau)^+), \
+ U_(i c) &= z^(-c) D_i B_(i c), \
+ V_(i c) &= U_(i c) ∩ (⋂_tau P_(R_i,c,tau)^+), \
+ Y_i &= sum_(c in C_i) V_(i c). $
+The last sum is taken once per step. We have $U_(i c) subset.eq P_(R_i,c,tau)^-$ for each $tau$ by the diagonal inclusions. If $i<r$ set
+$ A_(i+1) = sum_j M_i(j) Y_i. $
+This is a full lattice because the images span by the cut ranks. For a fixed suffix $tau$, each term from $V_(i c)$ maps into the sum of the next target lattices over $sigma$ with this $c,tau$. Summing also over $c$ proves the maintained inclusion at $i+1$. At the end $Y_r subset.eq z^b (O')^(n_r)$.
+
+== How much can the intersections lose?
+Put $e_(i c)=ell(A_i slash B_(i c))+ell(U_(i c) slash V_(i c))$. The sum and intersection inequalities on page 380 imply
+#band[$ e_(i c)<=sum_(gamma:c_i=c) sum_(v in {L_i,R_i}) ell(H_(gamma,v)^- slash H_(gamma,v)^+). $]
+Indeed for each $tau$, moving from the sum of targets to the sum of sources costs at most the sum of the individual differences. Restricting to a lattice already inside the target and intersecting the resulting conditions over $tau$ gives the stated bound. This estimates the loss separately for each order.
+
+#pagebreak()
+#tag[TELESCOPING THE WEIGHTS   /   387]
+= Recovering the prescribed probabilities
+At a real level $x$ put
+$ g_(i c)(x)=dim A_i[x]-dim B_(i c)[x]+dim U_(i c)[x]-dim V_(i c)[x]. $
+These functions are nonnegative and have integrals $e_(i c)$. Write $E_c$ for the coordinates on interval $i$ of order at most $c$. The diagonal projection inequality on page 380 gives
+#band[$ dim (Y_i[x] ∩ E_c)>=dim "pr"_(E_c) A_i[x]-g_(i c)(x). $]
+Indeed projecting $B_(i c)[x]$ loses at most the first dimension difference from the projected $A_i[x]$. The projected dimension is bounded by the intersection dimension for $U_(i c)[x]$. Passing to $V_(i c)[x]$ loses at most the second difference, and $Y_i$ contains this lattice.
+
+Let $Delta p_i(c)$ be $p_i(c)$ minus the next smaller weight, taking zero beyond the last. Multiply the inequality by $Delta p_i(c)$ and sum over $c$. Greedy coordinate selection in decreasing weight order counts projected dimensions on the right. In increasing weight order it counts intersection dimensions on the left, by subtracting the projection onto the complementary suffix from the total dimension. Thus
+$ (p_i)_-(Y_i[x]) >= (p_i)_+(A_i[x])-sum_c p_i(c) g_(i c)(x). $
+We used $0<=Delta p_i(c)<=p_i(c)$ for the error.
+
+The reductions of the $M_i(j)$ send $Y_i[x]$ into $A_(i+1)[x]$ by integrality. Hence the weighted Hall condition gives
+$ (p_(i+1))_+(A_(i+1)[x])>=(p_i)_-(Y_i[x]). $
+For $0<=x<b$ the starting space is full and the last one is zero. Summing over all intervals therefore gives $1<=sum_(i,c) p_i(c)g_(i c)(x)$. Integrate over this range and use nonnegativity outside it to obtain
+$ b<=sum_(i,c) p_i(c)e_(i c). $
+Insert page 386 and take separate infima over the finitely many lattice systems. This proves the lemma on page 385. #h(1fr) □
+
+#pagebreak()
+#tag[THE MATCHING BOUND   /   388]
+= The cost of the entire chain
+Let $N=product_i abs(C_i)$ be the number of tuples on page 385. Choose $b=W/s$. For some tuple $gamma$ the quantity $delta(u(gamma),lambda(gamma))$ is at least $b/N$. Substitution on page 384 yields
+$ D(T)&>=W(1-log N)-s(b+sum_i c_i)-sum_i w_i log p_i(c_i) \
+ &=sum_i Phi_i(d_i)-W log N. $
+The second equality uses $-w_i log p_i(c_i)=s c_i+Phi_i(d_i)$ at each coordinate. This explains why the individual probabilities, rather than the total probabilities of the groups, enter the choice of auxiliary sizes.
+
+== Use the same factorization for every power
+For the chain on page 379, tensor the diagonal matrices and the local arrays with themselves $k$ times. The new probabilities are products. The weighted Hall property persists by page 362. The number of distinct diagonal orders on interval $i$ is bounded by the number of types of $k$ letters from its $n_i$ coordinates. The cost on that interval multiplies by $k$. Applying the preceding bound proves
+#band[$ k F(T)-W log B_k <= D(T^(⊗ k)) <= F(T^(⊗ k)) <= k F(T), $
+$ F(T)=lim_(k arrow.r infinity) D(T^(⊗ k))/k . $]
+The proof of the lower bound works for any exact chain over a valued extension with all real values, the indicated local tests and minimal dimensions, since page 383 returns to the original tensor. Thus any such chain gives the optimum. In particular the test on page 377 certifies optimality of any trial in the discrete and trivial cases using the extension on page 376.
+
+== Two consequences
+Every proposed functional lies between these bounds per copy. This proves uniqueness on each fixed list once existence is shown. Moreover $F$ is monotone under integral restrictions by the limit formula, and additive under products by superadditivity of $D$ and subadditivity of $F$. For an arbitrary valued extension of $K$, $D$ cannot decrease and $F$ cannot increase since every old trial is still available. Apply the limit formula over both fields to obtain exact invariance.
+
+#pagebreak()
+#tag[DIRECT SUMS   /   389]
+= Exactly the prescribed width
+At a fixed list of sites the common diagonal on $h$ labels has $F=W log h$. Contract the interior indices with ones for the lower bound. For the upper bound every cut has rank $h$ and coordinate matching at the interior sites is integral with zero potentials. Single intervals follow from Smith reduction.
+
+For two nonzero tensors $T,T'$ on that list choose trials as on page 373. Translate the potentials at successive sites oppositely as on page 376 so that on each interval $Phi_i(d_i)/w_i$ equals the total cost divided by $W$. This is possible since all changes of the interval costs with zero sum are generated by changes at consecutive pairs. Do so separately for the two tensors. Direct sums of the local matrices then give a trial for the disjoint sum on all sites. Ranks add on every cut, and endpoint reductions can be performed blockwise. The two exponential sums on each interval add. Consequently
+$ F(T ⊕ T')<=W log(exp(F(T)/W)+exp(F(T')/W)). $
+
+For the reverse inequality take the $k$th power and retain the blocks using $T$ exactly $j$ times. This is a restriction since the summand label occurs at each site. Permute factors within each retained block. The result is a product of the common diagonal of size $binom(k,j)$ with the individual powers. Additivity and monotonicity give
+$ k F(T ⊕ T')>=W log binom(k,j)+j F(T)+(k-j)F(T'). $
+Use the maximum term in the binomial expansion, losing at most $W log(k+1)$ before division by $k$. The two bounds agree. Zero summands can be deleted by integral equivalence. This proves the direct sum law on the full list.
+
+== Missing sites
+A tensor may have a one-dimensional leg at some sites in the list. To use a direct sum on a smaller list one needs the same value before and after deleting those sites. Likewise products must be computed on a common refinement of two lists. These are genuine consistency conditions. We check them next, using the base change just proved.
+
+#pagebreak()
+#tag[CONSISTENCY   /   390]
+= Inserting an unused point
+By page 388 work over a field with value group $RR$. One may compute $F$ by the infimum of the sum of the interval matrix values in exact chains with invertible interval matrices and integral local arrays. Indeed page 374 gives diagonal chains from all trials, and Smith reduction gives the converse as on page 378. For a single interval this is the ordinary matrix description.
+
+== Subdividing an interval
+Replace an interval of length $w$ by two of lengths $u,v'$ summing to $w$. Its two new cut ranks are the old rank. In a diagonal chain split every order $d$ into $u d/w$ and $v'd/w$, factoring the original scalar exactly. Put an identity at the inserted point. The sum of the new costs equals the old one. Conversely, with a one-dimensional physical leg, the inserted map is a single square integral matrix. It is invertible over the field by the cut rank. Multiply the two interval matrices through it. The cost of this single matrix is at most their total by page 358 with weights $u/w,v'/w$ and scale $s/w$. Taking infima proves equality.
+
+== Extending at an endpoint
+A new outside interval has rank one. Insert the scalar one and turn the old endpoint change into an integral map at the old point. Conversely consider insertion on the left. In a reduced old endpoint format the new interior array there is a square matrix from the physical coordinates to the first old cut, since that cut has rank equal to the reduced physical dimension. It is integral and invertible over the field. Absorb it and the outside scalar into the first old interval matrix, leaving an identity at the old endpoint. The matrix value increases by at most the value of the scalar by integral monotonicity. Reflection gives the other end.
+
+An array at only one occupied point is integrally equivalent to a scalar of least entry valuation. A scalar on any nonempty list has the prescribed value, by a single contraction and a rank-one chain. At width zero use the maximum directly. The zero tensor is handled by $-infinity$.
+
+#band[All finite lists therefore agree on overlaps. Use their union for a product and the chosen summation set for a direct sum. Pages 388–389 prove the three rules, completing the line theorem. #h(1fr) □]
+
+#pagebreak()
+#tag[THE ENTROPY FORMULA   /   391]
+= Distributions on paths <line-support>
+Fix matrices in the factorization on page 373, and let
+$ c_i(k,h)=min_j v(A_i(j)_(h k)). $
+Join coordinate $k$ in interval $i$ to $h$ in the next interval when this cost is finite. A path chooses one coordinate $h_i$ per interval, with all successive pairs joined. Write $C(h)=sum_(i<r)c_i(h_i,h_(i+1))$. For $r>=2$ the line theorem has the equivalent form
+#band[$ Pi(T)=inf_"factorizations" max_"path laws" (sum_i w_i H(p_i) -s 𝔼 C(h)), $]
+where $p_i$ are the marginal laws of the interval coordinates. At trivial valuation this uses only the support of the intermediate maps and the allowed changes of bases.
+
+*Proof.* At fixed matrices, the feasible set of total orders is a closed polyhedron by linear elimination. The gauge and bounds on page 376 give an optimum. Differentiate with respect to the two free lists $rho_i$ and $l_(i+1)$ at each interior site. As on page 359 the negative gradient divided by $s$ is a nonnegative combination of active constraint normals. This gives a coupling of the two Gibbs distributions $p_i,p_(i+1)$ on the tight pairs. They are the same distributions on a shared interval, since the derivatives in the two incident lists use its total order.
+
+Successive couplings give a joint law by starting at $p_1$ and using the conditional transitions. On its paths the sum of the costs equals the sum of the total orders. Thus equality holds in the entropy bound. Conversely for any path law the path cost is at least this sum, and the Gibbs inequality on every interval gives the upper bound by the trial cost. Taking the infimum proves the formula. #h(1fr) □
+
+== A distinction between the two tests
+A coupling of the coordinate measures checks optimality for fixed matrices. It sees zero entries only in those coordinates. The subspace test on page 377 permits a further change of bases. It checks all simultaneously vanishing rectangles after such changes, including cancellations in leading coefficients.
+
+#pagebreak()
+#tag[MOVING THE SITES   /   392]
+= Convexity in the gaps and the scale <line-convex>
+Fix the ordered factors of a nonzero tensor $T$. For $w_i>=0$ allow consecutive sites to coincide, grouping their legs. Put $W=sum_i w_i$. When $W>0$ write $Pi_(w,s)$ for the line value. Let $T^(i)$ be the matrix across cut $i$ in the original list.
+
+#band[*Cut inequality.*
+$ Pi_(w,s)(T)<=sum_i w_i/W L_W(T^(i)). $
+The function of $(w,s)$ is convex and positively homogeneous for $s>0$. With fixed $W,s$ it is continuous on the closed simplex of interval lengths.]
+
+*Proof.* For positive gaps page 388 writes $Pi$ as a supremum over powers and contractions of
+$ 1/k (W log sum_h exp(-s alpha_h(Y)/W)-sum_i w_i log u_i). $
+Indeed every trial is a lower bound and the limit recovers $Pi$. Here $Y$ is the contracted matrix of a power. Each expression is convex by the perspective of log sum exp, or by maximizing the affine expression $W H(p)-s sum_h p_h alpha_h(Y)$ before subtracting the wire costs. All are positively homogeneous.
+
+If a leg of dimension $m$ moves by distance $d$, the absolute change in value is at most $d log m$. Attach an identity wire of size $m$, contract at the old location and keep the copy at the new one. The reverse move gives the other bound. Thus the expression extends continuously in the gaps, including coalescence. Joint convexity extends by taking limits. Homogeneity also follows directly by rescaling the formula on page 373.
+
+At a vertex of the simplex all but one gap vanish and the tensor is exactly the corresponding matrix at distance $W$. Convexity gives the cut inequality. #h(1fr) □
+
+The bound charges the valuation loss once, as is already necessary for a scalar. With the trivial valuation it says that the exponential of $Pi/W$ is at most the weighted geometric mean of the flattening ranks. The next result characterizes the entire functional using only a small set of inputs.
+
+#pagebreak()
+#tag[WIRE PRICES   /   393]
+= Equality in the cost of a shared label <wire-rigidity>
+Fix $r+1>=2$ ordered parties, $W>0$ and $s>0$. Consider a finite log value $f$ on nonzero tensors, $-infinity$ on zero, additive on products with scalar rule $-s v$, monotone under integral maps, with $exp(f/W)$ additive on disjoint sums at *all parties*. No sum law on a proper subset is required. For a wire $E_i(m)$ of size $m$ on adjacent parties $i-1,i$, put $w_i=f(E_i(2))/log 2$.
+
+#band[*Rigidity theorem.* Always $w_i>=0$ and $sum_i w_i>=W$. In the equality case $f=Pi_(w,s)$ on every tensor, with zero gaps interpreted by grouping. Thus the possible functionals attaining the least total adjacent wire cost are parametrized by the closed simplex $sum_i w_i=W$.]
+
+*Proof.* Wires restrict to a unit scalar, multiply sizes under products and restrict to smaller sizes. Squeezing powers of $m$ between consecutive powers of two gives $f(E_i(m))=w_i log m$. Joining the wires and matching the adjacent labels at each interior site produces a common diagonal of size $m$ with value $W log m$. This proves the first bounds.
+
+Suppose there is equality and all gaps are positive. The wire on the two extreme parties costs at most $W log m$ by contracting the intermediate indices of the path. We show equality by closing the path into a cycle. For $r=1$ this is immediate.
+
+== A coordinate restriction of the cycle
+For each $N$ put one independent label in $0,dots,N-1$ on every edge of the cycle. Write $y_1,dots,y_(r+1)$ for these labels in cyclic order. Choose a set $D subset.eq {0,dots,floor(N/(2 r))}$ for which the equation $d_1+dots+d_r=r d$ in $D$ forces equality of all entries. Keep exactly the successive pairs with $y_(i+1)-y_i in D$ at the first $r$ junctions and $y_(r+1)-y_1 in r D$ at the last, where $r D={r d:d in D}$.
+
+Every surviving labelling is an arithmetic progression. Each local pair determines its first label and step. Thus coordinate deletion and permutation give a common diagonal of size at least $floor(N/2) abs(D)$.
+
+#pagebreak()
+#tag[RIGIDITY   /   394]
+= From the end wire to every tensor
+For the construction on page 393 take $N=2r (r m)^h$. Use base $r m$ and $h$ digits in $0,dots,m-1$. Among the digit vectors of equal squared norm take a largest class, of size at least $m^h/(1+h m^2)$. There are no carries in the equation. A vector on a Euclidean sphere cannot be the average of others on that sphere unless all agree. Taking $m=h$ tending to infinity gives $abs(D)=N^(1-o(1))$. This is the cycle case of the distillation phenomenon studied by #link("https://arxiv.org/abs/1603.03964")[Vrana and Christandl], with a coordinate proof valid for every valuation.
+
+If the extreme wire costs $c log N$, the cycle has value $(W+c)log N$. The diagonal restriction gives $W+c>=2W$ in the limit. Hence $c=W$.
+
+== Matrices without interior labels
+Every endpoint matrix $A$ therefore has $f(A)=L_W(A)$. To see this without a two-site sum law, reduce to Smith form and take powers. Each diagonal type of $k$ copies has common order $d$ and multiplicity $m$, so has value $W log m-s d$ by integral unit changes. The largest such term bounds $k f(A)$ below by projection. Folding a disjoint sum with labels on *all* parties bounds it above by the log sum at width $W$, which is exactly $k L_W(A)$. The difference is at most $W$ times the log of the polynomial number of types.
+
+The lower contraction bound on page 374 now applies to $f$. The upper argument on page 375 uses only adjacent wires and full sums. Hence page 388 gives equality on every tensor.
+
+== Zero gaps
+Transport any leg along a zero-cost wire by attaching a wire and contracting. This works in both directions and permits grouping the parties connected by zero gaps. On representatives, the induced functional still has the full sum rule. The extra copies of each summand label at omitted parties can be moved freely to a representative and inserted or deleted there by integral maps, since the representative itself carries the label. The remaining adjacent costs are unchanged. Their positive sum is $W$, so the result just proved applies to the shorter list. Conversely grouping gives a functional with the requested laws by page 390. #h(1fr) □
+
+#pagebreak()
+#tag[IDENTIFICATION WITH EXISTING THEORY   /   395]
+= The spectrum below the cut bound <line-quantum>
+Fix any $w_i>=0$ with $sum w_i=W>0$. Among functionals as on page 393 consider the pointwise upper bound
+$ f(T)<=sum_i w_i/W L_W(T^(i)). $
+#band[*Corollary.* Exactly one such functional obeys this bound. It suffices to test the bound on the $r$ adjacent binary wires. Over $CC$ with the trivial valuation, $exp(Pi_(w,s)/W)$ equals the upper quantum functional for the consecutive cuts with probabilities $w_i/W$.]
+
+*Proof.* The line functional obeys the bound by page 392. Each adjacent binary wire crosses exactly one cut. Its bound is $w_i log 2$. The sum of these bounds is the least possible total, so equality holds for every wire. Pages 393–394 prove uniqueness.
+
+For a trivial valuation, exponentiating $f/W$ gives a spectral point. Conversely a spectral point is positive on each nonzero tensor by restriction to a nonzero scalar and fits the hypotheses after taking $W$ times its log. The bound becomes
+$ exp(f(T)/W)<= product_i "rank"(T^(i))^(w_i/W). $
+The cuts are pairwise noncrossing because their left parts are nested. By #link("https://arxiv.org/pdf/2611.34664#page=12")[Vrana and Zuiddam, Theorem 1.9], the complex upper quantum functional of #link("https://arxiv.org/pdf/1709.07851#page=18")[Christandl, Vrana and Zuiddam, Definition 3.3] is a spectral point below this bound. Uniqueness proves the identification. #h(1fr) □
+
+== What the comparison adds
+The cited theorem gives the *largest* spectral point under the geometric mean bound for arbitrary noncrossing cut families over $CC$. For a chain there is just one point under the bound. The construction on pages 373–390 works in every characteristic, admits nontrivial valuations and gives a formula using the intermediate spaces of one tensor. The entropy formulation is on page 391. No identification with a lower quantum functional is required.
+
+The order of parties matters. A general noncrossing family can branch, so it need not be the successive cuts of any ordering. The argument through the diagonal matrices uses this ordering throughout.
+
+#pagebreak()
+#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   396]
 = Topics and dependencies <routes>
-Begin with the three-site theorem and the evaluation formula in the last two entries.
+For the line theorem and the three-site calculation see the last five entries.
 
 #set text(size:10.9pt)
-#table(columns: (13%, 29%, 58%), stroke: none, inset: 1.5pt,
+#table(columns: (13%, 29%, 58%), stroke: none, inset: 1.25pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2–9]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
  [#link(<scale>)[10–17]], [Scale variation], [Second variation and statistical examples.],
@@ -6872,8 +7296,11 @@ Begin with the three-site theorem and the evaluation formula in the last two ent
  [#link(<local-linear>)[346–350]], [Linear combinations], [Distinct sheets, trace duality and a tied critical value.],
  [#link(<stable-refinement>)[351–355]], [Refinement], [Coarsest pricing partition and an anonymous simulation.],
  [#link(<three-sites>)[356–368]], [Three sites], [Uniqueness, tensor products and the weighted Hall test.],
- [#link(<one-factor>)[369–371]], [Factorization], [Base change, evaluation and operator scaling.])
+ [#link(<one-factor>)[369–371]], [Factorization], [Base change, evaluation and operator scaling.],
+ [#link(<line-theorem>)[372–380]], [Line theorem], [Cut spaces, optimality and the subspace inequality.],
+ [#link(<line-det>)[381–390]], [Determinants], [Noncommutative rank and simultaneous contractions.],
+ [#link(<line-support>)[391–395]], [Rigidity], [Entropy, the cut bound and the upper quantum functional.])
 
 #band[*The main comparison.* Read pages 2–10, then pages 287–294. For the trace degree see page 304. For powers read pages 323–326, then pages 335–345. For the trace dual see pages 348–355.]
 
-The companion *Critical points of linear covariance models* transfers the local theory to positive samples. Its inverses use the small projections studied on pages 145–151 and 174–188.
+See the companion *Critical points of linear covariance models* for positive samples.
