@@ -19,6 +19,7 @@ TOPICS = {
         "foundation/check_orders", "foundation/check_metric", "foundation/check_signed",
         "foundation/check_sparse_probes", "foundation/check_recognition",
         "foundation/check_ordinary_inverse", "foundation/check_inverse_algebra",
+        "foundation/check_simple_inverse",
         "check_adaptive_filtration", "check_branch_counts", "check_retained_branch",
         "second_variation", "centered_orders", "centered_collision",
     ),

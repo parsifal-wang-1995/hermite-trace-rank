@@ -4,7 +4,7 @@
 
 ## 1. Real critical points and statistical models
 
-**[Critical points of linear covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ) · [Topic index](statistics/indices.pdf#page=352)
+**[Critical points of linear covariance models](statistics/indices.pdf)** · [Source](statistics/indices.typ) · [Topic index](statistics/indices.pdf#page=357)
 
 The score equations supply a finite algebra. The first variation of its evaluation action gives projected colengths. For a symmetric variance hyperplane collision these detect rectangles among sign directions. Folded Hamming distance then determines the inertia on each real side.
 
@@ -73,6 +73,7 @@ For a simple central singularity, the [table of sharp label cutoffs](statistics/
 | [Eight rational heights, pp. 341–343](statistics/indices.pdf#page=341) | Three real embeddings of one degree-nine field. Even the central cubic forms differ over the complex numbers. [Exact certificates](../invariants/lab/check_odd_cubic.py). |
 | [A given central form, pp. 344–348](statistics/indices.pdf#page=344) | A signed Hessian invariant orders the three real flexes. It selects the class when all normalized magnitudes stay nonzero and at least two have different limits. A fixed central cubic can still require one five-label bit. |
 | [Heights and bits, pp. 349–351](statistics/indices.pdf#page=349) | Prepare the two tests without any preliminary scalar readings. The [decision procedure](../invariants/lab/odd_cubic.py) allows a list of candidate names restricted by prior knowledge. |
+| [Optimal decision trees, pp. 352–356](statistics/indices.pdf#page=352) | On the certified height boxes count all positive two-entry comparisons, including triples. The [search](../invariants/lab/exceptional_search.py) attains the minimum worst depth and mean depth simultaneously. |
 
 For the odd inverse the input to `plan` is the list of four ordered nonnegative magnitudes. For example, run the following from the repository root.
 
@@ -88,6 +89,16 @@ PY
 ```
 
 This case uses one test on labels $(2,-2,4,1,3)$ after cubic ramification. The row has two nonzero entries on the final two labels, with exponents nine and five. A positive coefficient selects Both. The [foundation solver](../foundation/README.md#14-an-action-on-the-solutions-of-an-inverse-problem) gives the corresponding algebraic construction for fixed values.
+
+For the exceptional classes the following commands first certify the charts and build all decision trees, then inspect a partial path and replay the complete example on [page 356](statistics/indices.pdf#page=356).
+
+```sh
+python3 -B invariants/lab/exceptional_heights.py --csv Exceptional-inverses.csv --decisions Exceptional-decisions.json
+python3 -B invariants/lab/exceptional_search.py Exceptional-decisions.json --type E8 --answers 110
+python3 -B invariants/lab/exceptional_search.py Exceptional-decisions.json --type E8 --chart 643
+```
+
+The first query on the default $E_8$ tree uses the six labels $3,4,5,6,7,8$ and tests positive membership on entries 3 and 5 at exponent eight. A one records success, a zero failure. The default tree uses six labels twice, then at most four. With `--width 6-once` the first comparison uses six and all later comparisons use at most five. The alternatives `--width 4` and `--width 5` never exceed that width. For `--type E6` use the positive central form and its specified box. Both `E6` and `E7` default to four labels. These optima concern recovery of the right class from the specified tests in the certified boxes.
 
 To reproduce the two statistical centers in the five-label example, run from the repository root
 

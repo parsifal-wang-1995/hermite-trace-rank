@@ -42,10 +42,10 @@ A system of equations has a finite set of solutions moving over a disk. When som
   [#go("G",3,[*G3   /   Four critical points*]) \
   Compare two real cubics with the same critical values. A single sign detects a change in the number of minima.])
 #subsection[Two parts of the argument]
-#go("F",1,[*F   /   Evaluation actions on finite fibers*]) #h(1fr) #go("F",255,[Topic index]) \
+#go("F",1,[*F   /   Evaluation actions on finite fibers*]) #h(1fr) #go("F",271,[Topic index]) \
 The integral action, the scalar comparison and reconstruction from small labelled subsets. Start at #F(2) for the definitions or #F(174) for the sharp inverse.
 
-#go("S",1,[*S   /   Critical points of linear covariance models*]) #h(1fr) #go("S",352,[Topic index]) \
+#go("S",1,[*S   /   Critical points of linear covariance models*]) #h(1fr) #go("S",357,[Topic index]) \
 A fixed statistical model can realize a bounded class of local problems. Start at #S(17) for the construction or #S(273) for the exact measurement cutoffs.
 
 #v(1fr)
@@ -114,7 +114,7 @@ The tie in this example can be removed by varying four coefficients, as on #F(18
 #subsection[What is intrinsic to the family?]
 The order determines multiplication on the normalization. Integral equivalence of these actions recovers the order up to a permutation of the sheets (#F(2)–#F(3)). Over the real disk the scalar table is exactly the set of unsigned valuation vectors. Adding selected sign tests is equivalent to keeping signed valuation vectors (#F(145)–#F(151)). When individual sheets of one branch cannot be separated, repeated whole branches still recover the multibranch Hilbert function (#F(189)). The optimal cost depends on the branch indices (#F(206)).
 
-For a critical scheme, take the kernel of the relative differential on the order (#F(40)). It describes the classes admitting a stationary lift. A determinant decides which lifts generate the given gradient ideal. With a generating height mark and quadratic data the individual Morse indices can be read from the order (#F(44)). The joint comparison on #F(30) addresses analytic equivalence.
+For a critical scheme, take the kernel of the relative differential on the order (#F(40)). It describes the classes admitting a stationary lift. A determinant decides which lifts generate the given gradient ideal. With a generating height mark and quadratic data the individual Morse indices can be read from the order (#F(44)). The joint comparison on #F(30) addresses analytic equivalence. For simple singularities the inverse order on #F(255) parametrizes all the marked actions at given heights.
 
 #subsection[How much of the action must we observe?]
 #note[After removing nonsingular squares let the central leading form have degree $d>=3$ in #box[$k>=2$] variables with smooth projective hypersurface. All $(d-1)^k$ critical sheets are assumed real and simple on one side. With common pair order $s$, the sharp cutoff for the scalar and numerical tests with marked heights is $k+2$ labels (#F(174)).]
@@ -124,7 +124,7 @@ The colengths detect affine bases. Ratios of leading simplex determinants recove
 #subsection[What changes in statistics?]
 An analytic change of states preserves the critical order. Adding a positive square preserves all Morse indices. These facts make the positive sample construction on #S(17) applicable to both the proofs and the counterexamples. Its size bound in fixed dimension is on #S(173). Eight variances suffice for the entire ternary cubic family and all its unfoldings (#S(323)).
 
-For arbitrary separation orders the simple types admit sharp cutoffs by real form (#S(273)). Four labels suffice for the indices. At $E_8$ reconstruction of the analytic right class can require five. At a plane quartic with distinct complex projective roots, four labels recover even the continuous modulus (#S(280)). The ternary cubic family needs five labels for both questions (#S(297)). See #S(318) for an example with two separation rates inside the first clusters. The class uses full labelled height germs. The indices need only the initial differences, with exact ties marked.
+For arbitrary separation orders the simple types admit sharp cutoffs by real form (#S(273)). Four labels suffice for the indices. At $E_8$ reconstruction of the analytic right class can require five. At a plane quartic with distinct complex projective roots, four labels recover even the continuous modulus (#S(280)). The ternary cubic family needs five labels for both questions (#S(297)). See #S(318) for a collision at several rates. For a restricted range of exceptional heights, #S(352) counts every sign test needed to recover the class.
 
 #v(1fr)
 #text(size: 10.7pt)[The polar comparison on #F(234) reduces the odd cubic inverse to four heights. The algebra on #F(243) identifies the nine choices with flex tangents. See #S(344) for the three real choices and #S(349) for a decision using two bits.]

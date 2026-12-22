@@ -167,7 +167,7 @@ def signs(n, ball, H, M):
                 raise ArithmeticError((j, I, d))
             row.append(1 if d > 0 else -1)
         bits.append(tuple(z * row[0] for z in row))
-    return tuple(idx), bits[0], bits[1]
+    return (tuple(idx), *bits)
 
 
 @lru_cache(None)
@@ -181,14 +181,26 @@ class Cell:
     morse: tuple
     directions: tuple
     triangles: tuple
+    fourths: tuple = ()
 
     def probe(self, S, i, j):
-        """Positive test by relative cofactor signs on three or four labels."""
+        """Positive test from cofactor signs or the complementary test identity."""
         S = tuple(sorted(S))
         n = len(self.morse)
-        if len(S) not in (3, 4) or i == j or i not in S or j not in S:
+        if (
+            len(set(S)) != len(S)
+            or not set(S) <= set(range(n))
+            or i == j
+            or i not in S
+            or j not in S
+        ):
             raise ValueError("Need two different labels in a set of size three or four.")
-        bits = self.directions if len(S) == 3 else self.triangles
+        if len(S) == 2:
+            return True
+        if len(S) - 1 > n // 2:
+            complement = (set(range(n)) - set(S)) | {i, j}
+            return self.probe(complement, i, j) == bool((self.morse[i] + self.morse[j]) % 2)
+        bits = (self.directions, self.triangles, self.fourths)[len(S) - 3]
 
         def sign(a):
             col = tuple(u for u in S if u != a)
@@ -338,7 +350,9 @@ def check(cells):
         cell = cells[0]
         point = chart(n, cell.label)
         _, _, H, M = data(n, point, list(map(arb, TARGET[:n])))
-        assert signs(n, point, H, M) == (cell.morse, cell.directions, cell.triangles)
+        assert signs(n, point, H, M) == (cell.morse, cell.directions, cell.triangles) + (
+            (cell.fourths,) if n == 8 else ()
+        )
     if n == 8:
         example = [cells[i - 1] for i in (643, 1507, 1775)]
         assert all(tuple(j + 1 for j in c.order()) == (5, 6, 3, 4, 7, 8, 1, 2) for c in example)
@@ -416,21 +430,30 @@ def export(path, tables):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("ranks", nargs="*", type=int)
+    parser.add_argument(
+        "--decisions", metavar="PATH", help="write the complete certified decision trees as JSON"
+    )
     parser.add_argument("--csv", metavar="PATH", help="write all verified signatures and indices")
     parser.add_argument(
         "--chart", type=int, help="enclose the normal form at the center of one chart"
     )
     args = parser.parse_args()
     if args.chart is not None:
-        if len(args.ranks) != 1 or args.csv:
+        if len(args.ranks) != 1 or args.csv or args.decisions:
             parser.error("Use --chart with a single rank, without --csv.")
         for u in chart(args.ranks[0], args.chart):
             print(u.str(25))
         raise SystemExit
 
+    from exceptional_search import check_decisions, export_decisions
+
     tables = {}
+    plans = {}
     for n in args.ranks or (6, 7, 8):
         tables[n] = atlas(n)
         check(tables[n])
+        plans[n] = check_decisions(tables[n])
     if args.csv:
         export(args.csv, tables)
+    if args.decisions:
+        export_decisions(args.decisions, plans, tables, TARGET, POWERS)

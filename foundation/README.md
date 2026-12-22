@@ -1,6 +1,6 @@
 # Evaluation actions on finite fibers
 
-**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=255) · [Exact examples](check_orders.py)
+**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=271) · [Exact examples](check_orders.py)
 
 The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. For a first application follow the [numerical coefficient](evaluation.pdf#page=151) to the [marked reconstruction theorem](evaluation.pdf#page=174). With one common contact order, the sharp label cutoff is two more than the residual dimension. The [statistics chapter](../applications/statistics/indices.pdf#page=273) also treats unequal rates in the simple, plane quartic and [ternary cubic families](../applications/statistics/indices.pdf#page=297). Four other uses of the same action follow.
 
@@ -77,6 +77,9 @@ The summary below specializes the comparison to the midpoint. The paper gives th
 | [Opposite pairs, pp. 238–242](evaluation.pdf#page=238) | Fifteen midpoint readings on pair unions at a single discount | Exactly the common scale and the polar colengths. A [binary test on five labels](evaluation.pdf#page=239) compares two Hessian signs at any contact orders. |
 | [The algebra of the inverse, pp. 243–248](evaluation.pdf#page=243) | The monic quartic of critical values | A finite free algebra of rank nine classifying the marked actions of plane cubic families after splitting. The [trace determinant](evaluation.pdf#page=248) is proportional to the fourth power of the quartic discriminant. |
 | [Flex tangents, pp. 249–254](evaluation.pdf#page=249) | An affine relation in the original marked order | The corresponding flex tangent on the cubic defined by the values. [Exact reconstruction](inverse_algebra.py) includes repeated values. |
+| [All simple types, pp. 255–262](evaluation.pdf#page=255) | Complex type and distinct height germs | A finite free inverse order, the discriminant exponent and a conservation law for deletion costs at every label. |
+| [The dual, pp. 263–264](evaluation.pdf#page=263) | The ordinary inverse action and its own deletion costs | A sharp positive first variation after centering from rank four on. The inverse at complete collision is Gorenstein only for $A_2,A_3$. |
+| [Arithmetic and real choices, pp. 265–270](evaluation.pdf#page=265) | Rational normalized height choices and a fixed number field for common rows | A dense set where all separate stationary scalar tables agree on every inverse class. The trace signature counts the real choices. |
 
 The [plane cubic calculation](evaluation.pdf#page=188) completes the sharpness proof for two variables. It gives two local inverses of the same ordered heights. The full [ordinary inverse checks](check_ordinary_inverse.py) include the initial configurations and their rational coordinates.
 
@@ -293,3 +296,24 @@ python3 -B foundation/check_inverse_algebra.py
 ```
 
 Each CSV row uses a real root $z$ of the polynomial in the indicated interval. For a rational root both endpoints coincide. The columns $a,b$ give $Q$, the next four coefficients give the plane polynomial on [page 341 of the statistics chapter](../applications/statistics/indices.pdf#page=341), and the final three entries give the remaining critical position and the numerator of the real invariant at zero. For general quartics the Python class `InverseAlgebra` returns multiplication matrices, the trace pairing, the reduced coordinates and their multiplicities. The [finite checks](check_inverse_algebra.py) also verify the universal Hessian and characteristic polynomial identities.
+
+## 15. The inverse order in simple types
+
+For heights $h_i$ in a simple type of Milnor number $n$ there are two questions. The critical action on the $n$ labels measures one realization. The inverse action on $N$ labels measures how the realizations themselves meet. Here the classes are taken over a common splitting disk, with the height germs pairwise distinct and the nondegenerate quadratic ranks specified.
+
+For example the $E_8$ inverse has 2,531,250 complex classes. With all heights real and distinct, 4,056 are real. On the complex classes the [mean cost of deleting label $i$](evaluation.pdf#page=261) is
+
+$$
+\frac{2}{15}\sum_{l\ne i}\nu(h_i-h_l).
+$$
+
+This holds at arbitrary contact orders. For a [dense set of rational choices](evaluation.pdf#page=267) scaled by $t^{15}$ even the stationary tables with extra rows over a fixed number field agree across the classes. To separate the real answers the [decision trees](../applications/statistics/indices.pdf#page=352) use signed membership tests on a certified range of heights.
+
+The [graded computation](simple_inverse.py) works directly with weights, including a cyclic quotient after removing the reflections. The output gives the rank, trace discriminant exponent and coefficient in the mean deletion cost. With `--csv` it gives the Smith list when all height differences have order $Ds$, recording an exponent $js$ by its weight $j$. With `--socle` it counts the generators of the trace dual at complete collision.
+
+```sh
+python3 -B foundation/simple_inverse.py A3 A4 D4 D5 E6 E7 E8 --csv Inverse-weights.csv --socle
+python3 -B foundation/check_simple_inverse.py
+```
+
+The [checks](check_simple_inverse.py) test ranks, symmetry of the character tables and the count of dual generators through rank fifteen, including the exceptional types. They also use the two independent low-rank presentations for $A_3,D_4$.

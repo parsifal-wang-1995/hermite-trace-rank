@@ -39,7 +39,8 @@ For fixed residual dimension and a bound on the Milnor number a single rational 
  [#link(<cubic-inverse>)[297]], [Recover the cubic family in three variables at arbitrary rates.],
  [#link(<odd-cubic>)[329]], [Use only two sign tests for the odd cubic inverse.],
  [#link(<given-form>)[344]], [Distinguish the three real flexes using the central form.],
- [#link(<routes>)[352]], [Index of all topics and the symmetric recovery theorem.])
+ [#link(<binary-search>)[352]], [Count every test in the exceptional height boxes.],
+ [#link(<routes>)[357]], [Index of all topics and the symmetric recovery theorem.])
 
 The likelihood convention throughout is minimization of the negative log likelihood. The assertions about germs and Morse indices are local.
 
@@ -2067,7 +2068,7 @@ Indeed, collect a convergent series in $(x,t)$ by total degree $d$. A piece is $
 These dimensions for every $k$ determine every projected Smith list by successive differences. The centered ordinary lists shift by $-2r$. The foundation comparison gives the asserted scalar readings.
 
 Finally page 96 realizes each factor in the same rational model. Invertible analytic state changes preserve all $P_m$ by composition. A scale square also preserves them by restriction to zero and extension independent of that variable. Rescale positive samples as on page 60 to match constants exactly. The Morse polynomial of the full model, including the positive scale directions, is
-$ (1+6z+2z^2)^j(2+5z+2z^2)^(r-j). $
+$ (1+6z+2z^2)^j (2+5z+2z^2)^(r-j). $
 Evaluation at zero and minus one proves the product theorem. #h(1fr) □
 
 #pagebreak()
@@ -2814,7 +2815,7 @@ Indeed summing over $T$ with the sign forces $U=ker X$, by the binomial theorem 
 Over the ordinary flag take the projective bundle of lines in $cal(E)="Sym"^2(V/T)^*$, with hyperplane class $H$. Write $Z$ for this smooth space. The restrictions $S(D,U)$ are a section of the bundle $B$ of symmetric restrictions, of rank $i j-binom(i,2)$. Its roots are the pair sums from $U^*$ with at least one member in $D^*$, allowing doubled entries in that block. This is the quotient of $"Sym"^2 U^*$ by $"Sym"^2(U/D)^*$.
 
 The section and the $c=N-s$ hyperplanes cutting out $L$ are general in generated systems. Successive sections are smooth of expected dimension or empty. The auxiliary hypersurface also pulls back from a generated system. Adjunction and Gauss–Bonnet therefore give
-$ E_(p,j,i)(a)=integral_Z c(T Z) frac(c_"top"(B),c(B)) frac(H^c,(1+H)^c(1+a H)). $
+$ E_(p,j,i)(a)=integral_Z c(T Z) frac(c_"top"(B),c(B)) frac(H^c,(1+H)^c (1+a H)). $
 
 #pagebreak()
 #tag[151   /   TWO LOCALIZATION CALCULATIONS]
@@ -2824,7 +2825,7 @@ The program #raw("invariants/lab/adjugate_smoothing.py") evaluates the integral 
 == First sum
 Give the basis of $V$ weights $1,2,4,dots,2^(n-1)$. At every coordinate flag take the differences later minus earlier across its four successive blocks. These are the flag tangent weights. Put $h_l$ equal to the pair sums of the complementary block $V/T$, including doubles. For every choice $h=h_l$, append $h-h_j$ for $j!=l$ to the tangent weights. This list $P$ accounts for the entire projective bundle. Write $B'$ for the weights of $B$, the negatives of the indicated pair sums. Put $m=abs(P)-abs(B')-c$. Add
 $ frac(h^c product B', product P) [z^m]
- frac(product_(u in P)(1+u z),(1+h z)^c(1+a h z) product_(v in B')(1+v z)). $
+ frac(product_(u in P)(1+u z),(1+h z)^c (1+a h z) product_(v in B')(1+v z)). $
 Negative coefficient indices give zero. Only the characteristic classes need equivariant lifts.
 
 == Second sum
@@ -5787,7 +5788,7 @@ by a shear of $z$ and real scalings. Splitting $x$ at $P$ gives a residual fourt
 
 #band[Keeping one exterior label $q$ in the tests gives the local $E_6$ inverse on pages 250–264. In particular we recover the plane indices. Given the full heights we recover the local parameters up to reflection of the long coordinate.]
 
-To see this, by a moving affine change specializing to the identity keep $q$ at $(1,0,0)$. On a set $I$ at $P$ first require zero value at $q$. Divide the resulting rows on $I$ coordinatewise by $t^s(1-x)$. Their lattice has colength
+To see this, by a moving affine change specializing to the identity keep $q$ at $(1,0,0)$. On a set $I$ at $P$ first require zero value at $q$. Divide the resulting rows on $I$ coordinatewise by $t^s (1-x)$. Their lattice has colength
 $ Delta(I)=delta(I q)-abs(I)s. $
 Indeed evaluation at $q$ is surjective. The conditional differences of $Delta$ are the original ones with $q$ retained in the common set. The normalized ratios are unchanged since $1-x$ has residue one on the cluster.
 
@@ -6364,7 +6365,7 @@ The file `check_odd_cubic.py` verifies the polynomial identities, modular certif
 = Which flex gives the observed family? <given-form>
 The four-value inverse on page 50 has a geometric meaning. With distinct values it chooses a flex tangent of the plane cubic on page~249 of the foundation. The full marked action makes the choice. We now ask whether a supplied central form in the odd inverse of page 329 can do the same. We will also remove the scalar table from that theorem.
 
-Take a real plane cubic $g$ realizing four distinct real heights $b_1<dots<b_4$. Write $P(w)=product_i(w-b_i)$ and let $F_w$ be the ternary homogenization of $g-w$. Use the invariants $S,T,D_0$ of page~250 of the foundation, and define
+Take a real plane cubic $g$ realizing four distinct real heights $b_1<dots<b_4$. Write $P(w)=product_i (w-b_i)$ and let $F_w$ be the ternary homogenization of $g-w$. Use the invariants $S,T,D_0$ of page~250 of the foundation, and define
 $ U(w)=T(F_w) slash (72 abs(D_0)), quad
  V(w)=S(F_w) slash (72 abs(D_0))^(2 slash 3). $
 Thus $U^2-P=V^3$. The quadratic $U$ is the flex polynomial $Q$ times the sign of $D_0$. The polynomial $V$ is affine.
@@ -6402,7 +6403,7 @@ In fact this second comparison is strict even in the limit at arbitrary height t
 #pagebreak()
 #tag[346   /   THE CENTRAL LIMIT]
 = The selection rule on a disk
-Use the notation $r,s,m,H_i$ of pages 330–333. For $m=0$ all the $H_i$ are units. Put $b_i=-4 slash (9H_i(0)^2)$. For each admissible answer use the limit of its polynomial $U$ as the four distinct ordered values approach these $b_i$.
+Use the notation $r,s,m,H_i$ of pages 330–333. For $m=0$ all the $H_i$ are units. Put $b_i=-4 slash (9H_i (0)^2)$. For each admissible answer use the limit of its polynomial $U$ as the four distinct ordered values approach these $b_i$.
 
 #band[*Central form theorem.* For $m=0$ with at least two different $b_i$, the central cubic and the heights alone determine the answer. Match $cal(T)$ with $U(0) slash sqrt(P(0))$. If all four $b_i$ coincide, Lower and Upper have the same central form whenever both occur, and Both has a different one. For $m=1,2$ all admissible answers have the same central form.]
 
@@ -6456,12 +6457,12 @@ The first version of the odd inverse used ordinary scalar data to choose exponen
 Use a common splitting disk and express depths as integers on it. Only the ordering, ties and orders of the heights and gaps are needed to set the tests when the central class is hidden. As on page 211 the oracle answers membership for some positive real coefficient. The full analytic heights are retained to specify the right class.
 
 For a candidate $P$ use its polar colengths $delta_P$ from pages 338–340. Write $E$ for the four directions, and compute
-$ d_i(P)=2s+delta_P(E)-delta_P(E without {i}). $
-Compare $i,j$ on the five labels of page 336, using the exponents $d_i(P)-1,d_j(P)-1$. A true candidate gives a positive answer just for different parity by pages~239–242 of the foundation.
+$ d_i (P)=2s+delta_P (E)-delta_P (E without {i}). $
+Compare $i,j$ on the five labels of page 336, using the exponents $d_i (P)-1,d_j (P)-1$. A true candidate gives a positive answer just for different parity by pages~239–242 of the foundation.
 
 == Certifying a negative answer
 Suppose instead the actual candidate is $R$. If the two differences
-$ d_i(P)-d_i(R), quad d_j(P)-d_j(R) $
+$ d_i (P)-d_i (R), quad d_j (P)-d_j (R) $
 are unequal with at least one nonpositive, the answer must be negative. To see this, impose zeros at the three common labels. The normalized two-coordinate order is the congruence of page~151 of the foundation with exponent $gamma>0$ and unit multiplier. The normalized orders of the two proposed entries equal $gamma-1$ plus the displayed differences. A negative order precludes membership. For nonnegative orders, if the smaller is below $gamma$, the two orders must be equal. This proves the test for rejection.
 
 This argument allows us to choose a query which works only in a specified case, even when the deletion costs used by the query have yet to be determined.
@@ -6501,7 +6502,108 @@ The function `limiting_quadratics` in the foundation's `inverse_algebra.py` retu
 The separate `plan` function in `odd_cubic.py` takes the four ordered nonnegative magnitude polynomials on the original disk. Its output lists the common ramification, the five labels and the two integer row exponents for each comparison. One can restrict the possible class names before choosing the queries. For the example on page 340 the only query on the cubic splitting disk compares labels 1 and 3 at exponents nine and five. A positive answer selects Both.
 
 #pagebreak()
-#part[Guide   /   Topics and the variance example][352   /   TOPIC INDEX]
+#part[XXVI   /   Counting every exceptional sign test][352   /   OPTIMAL SEARCH]
+= How many binary answers identify the class? <binary-search>
+Return to the closed boxes of page 219 for $E_6^+, E_7,E_8$. Give the ordered height germs and the indicated central real form. The unknown is the real analytic right class. We now charge for *every* comparison on page 225, including those on triples. A test on a set $S$ uses two different labels $i,j in S$. With $d_1,dots,d_n$ the increasing weights on page 220, ask for membership of
+$ t^(d_(abs(S))-1)(e_i+z e_j) quad "for some real" z>0 $
+in the projected ordinary order. Use the same parameter as in the boxes. The next question can depend on the previous answers. No scalar table is required.
+
+#band[*Optimal costs.* The following are simultaneous optima for worst depth and mean depth under the uniform distribution on the classes. For an allowed maximum number $k$ of labels, the mean is the final column divided by the second.]
+#table(columns:(17%,20%,18%,19%,26%),stroke:none,inset:4pt,
+ fill:(x,y)=>if calc.even(y){rgb("#eaf5f6")},
+ [Type],[Classes],[$k$],[Worst],[Sum of depths],
+ [$E_6^+$],[41],[$>=4$],[6],[223],
+ [$E_7$],[768],[$>=4$],[10],[7424],
+ [$E_8$],[4056],[4],[13],[48916],
+ [$E_8$],[4056],[5],[13],[48661],
+ [$E_8$],[4056],[$>=6$],[12],[48632])
+
+At three labels identification is impossible in every row by page 225. For $E_6^-$ use the reversed and negated box of page 219. The same costs apply. At $E_8$ the last saving in worst depth is possible with just two tests above four labels. On the other hand allowing a fifth label alone strictly improves mean depth.
+
+The group counts use the classical real component numbers on page 222. The decision calculation below uses the individual signs certified on pages 224–225. A trace description of the full space of inverse classes appears on page~268 of the foundation paper.
+
+#pagebreak()
+#tag[353   /   THE AVAILABLE BITS]
+= Exhausting the possible first answers
+For $k=abs(S)$ the bit is the comparison of two cofactors of the first $k-1$ columns in the weight order of page 223. Their zero-based row positions in the increasing list $S$ give the two alternating signs on page 225. All minors in question are nonzero throughout the boxes. At $E_8$ the certificate retains also the minors of size four, on the columns $1,Y,X,Y^2$.
+
+For larger sets use the complementary identity on page~157 of the foundation. The comparison on $S$ for $i,j$ and the comparison on $(E without S) union {i,j}$ agree exactly when the two Hessian determinants have different signs. On a pair the bit is always positive. Thus the signs through size four and the index list of each proposed chart give its answer to every possible test.
+
+#band[At $E_8$ there are 1764 questions on sets of three or more labels. For each allowed size bound, minimize the larger child over all possible first questions. The results for $k=4,5,6$ are respectively
+$ 2332, quad 2077, quad 2030. $]
+
+The counts follow by enumeration. A direct way to reproduce it is to put one bit per chart in a vector for every minor, with one denoting a negative determinant. Take the exclusive or of two such vectors for the two omitted labels, complementing when the positions have different parity. For a complementary question use the preceding identity with the parity of the indices. Count the ones and zeros in the resulting vector.
+
+A depth-twelve search can accommodate at most $2^11=2048$ classes after its first question. This proves the lower bound of thirteen at both four and five labels. At six labels the information bound from $4056>2^11$ is attained, as the construction on page 354 shows.
+
+The ordinary scalar readings cannot improve these costs since their values are independent of the chart by page 223. Even arbitrary monomial exponents on the two entries cannot improve the worst case. On constant normalized heights the congruence on page~151 of the foundation has constant unit representative. Indeed the minimizing cofactors are powers times constants. Thus an exponent choice gives either a constant answer or this same bit.
+
+#pagebreak()
+#tag[354   /   MATCHING THE LOWER BOUNDS]
+= A balanced test at each stage
+For $m>=1$ put $d=ceil(log_2 m)$ and $B(m)=(d+1)m-2^d$. This is the least sum of leaf depths of an unrestricted binary tree with $m$ leaves. Indeed a deepest sibling pair and a leaf at least two levels shallower can be replaced by a single deep leaf and a shallow sibling pair, decreasing the sum. Thus optimal depths differ by at most one. Counting leaves gives the stated formula.
+
+#band[If the best larger child at the first question has size $u$, a lower bound for $N$ classes is
+$ N+B(u)+B(N-u). $
+The increments of $B$ are nondecreasing. This proves the bound for every less balanced first question too.]
+
+For the first two rows of page 352 take the unrestricted bound. At $E_8$ use the child sizes of page 353 for the first two bounds and the unrestricted bound at six labels. These give exactly the sums on page 352.
+
+== A deterministic search attaining the bounds
+At each step choose the available question with the smallest absolute difference between the two child sizes among the remaining charts. Break ties lexicographically on $(S,i,j)$ with $S$ an increasing tuple and $i<j$. Compare the entire tuple $S$ before $i,j$, with a proper prefix first. Use the following sizes.
+
++ For the first three rows use size four throughout.
++ For the fourth row use four and five throughout.
++ For the last row use six twice, then three and four.
+
+Replaying each tree on every certified chart reaches that chart alone. The leaf counts in increasing depth order are
+#table(columns:(24%,29%,47%),stroke:none,inset:3.5pt,
+ fill:(x,y)=>if calc.even(y){rgb("#eaf5f6")},
+ [Type],[Depths],[Number of leaves],
+ [$E_6^+$],[5, 6],[23, 18],
+ [$E_7$],[9, 10],[256, 512],
+ [$E_8$ at four],[11, 12, 13],[324, 3164, 568],
+ [$E_8$ at five],[11, 12, 13],[69, 3929, 58],
+ [$E_8$ at six],[11, 12],[40, 4016])
+
+This is a finite certificate for the given height boxes. No general optimality principle for greedy decisions is assumed.
+
+#pagebreak()
+#tag[355   /   THE FIRST TWO QUESTIONS]
+= How often are more than four labels needed?
+For twelve tests at $E_8$ one optimal first comparison uses
+$ S={3,4,5,6,7,8}, quad i=3, quad j=5. $
+It selects 2026 classes on a positive answer and 2030 otherwise. In the first group compare 5 and 7 on ${1,2,4,5,6,7}$. In the second compare 4 and 5 on ${1,3,4,5,6,8}$. The four remaining sizes are $1016,1010,1016,1014$ in positive-first order. The rest of the tree uses at most four labels. All three displayed questions use exponent eight.
+
+#band[Two questions above four labels are necessary in the worst case even if all eight labels are allowed. Alternatively one can attain both optima with a single six-label question followed by tests on at most five labels.]
+
+For the lower bound, only eight first questions leave at most 2048 classes in either child. For each of them look at the best larger child available in one more question on at most four labels. Take the worse of the two first answers. The minimum of those eight worst cases is 1030. Since only ten further bits would be available, this exceeds capacity by six. The alternative tree uses the same first question and the rule on page 354 with sizes four and five thereafter. It has 40 leaves at depth eleven and 4016 at depth twelve.
+
+== One further restriction
+A first bound of six, second bound of five and then four throughout is impossible in twelve tests. The following exhaustive recursion verifies this last, stronger statement. For a set of remaining charts $A$ with $d$ available answers, return true at size at most one and false if $abs(A)>2^d$. Otherwise try all questions of size at most $max(4,d-6)$. Discard nonsplitting questions and any split with a child larger than $2^(d-1)$. Return true if and only if some retained question has both child calls true at $d-1$.
+
+Nonsplitting questions are dispensable since the allowed sizes only decrease. The recursion at all 4056 charts and $d=12$ returns false. Thus using only one six-label question in the alternative tree has a cost in the later five-label questions.
+
+#pagebreak()
+#tag[356   /   REPLAYING THE DECISIONS]
+= An explicit path to a real class
+Take chart 643 on page 226. In the last tree on page 354 its answers, with one for positive membership, are
+$ "110101010111". $
+The first two select a group of 1016 classes. The third asks about labels 3 and 8 on ${3,5,7,8}$ with exponent five and receives a negative answer. After all twelve comparisons the unique index list for this chart is
+$ (1,2,0,1,1,2,1,2). $
+For this demonstration the class number is supplied in advance to simulate the answers. For an unknown class only the observed answers are used.
+
+#band[Run `exceptional_heights.py` with `--decisions` followed by an output path. In addition to the contraction and sign checks it writes the verified trees for all three ranks. The file `exceptional_search.py` implements both construction and replay.]
+
+For each central type the export stores the target heights and the base-two exponent of the permitted radius on page 219. The weights are in the order of page 220. Each tree node stores five items. They are the ordered set of labels, the two distinguished labels, the child on success and the child on failure. An integer leaf is a chart number, starting at one. The corresponding row of the index table lists the indices in increasing height order. The row exponent of a test on $k$ labels is the $k$th weight minus one.
+
+== Scope of the count
+The costs are for the analytic class, with the central real form as specified. Recovering only the index list can take fewer answers. The individual queries in the count ask for positive feasibility of the displayed two-entry rows. A numerical coefficient, a test with several independently variable entries or an unrestricted measurement on the full order can have a different cost.
+
+Even if separate stationary scalar tables with common number field rows are free, the same worst-case lower bounds hold within these boxes. Choose rational normalized heights as on page~267 of the foundation. The transitivity there gives identical separate data simultaneously on every candidate. The sign patterns remain the certified ones. This rational choice is an existence argument, independent of the specific center used for numerical verification.
+
+#pagebreak()
+#part[Guide   /   Topics and the variance example][357   /   TOPIC INDEX]
 = Topics and the variance example <routes>
 #table(columns: (16%, 84%), stroke: none, inset: 1.75pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
@@ -6533,7 +6635,8 @@ The separate `plan` function in `odd_cubic.py` takes the four ordered nonnegativ
  [#link(<cubic-inverse>)[297–322]], [Cubics in three variables and the sharp five-label inverse.],
  [#link(<cubic-model>)[323–328]], [Eight variances for the entire real ternary cubic family.],
  [#link(<odd-cubic>)[329–343]], [The odd cubic inverse from two binary tests.],
- [#link(<given-form>)[344–351]], [When the central form selects the real flex.])
+ [#link(<given-form>)[344–351]], [When the central form selects the real flex.],
+ [#link(<binary-search>)[352–356]], [Optimal adaptive tests for the exceptional real inverse.])
 
 When real critical points meet, how much of their Morse theory can we read from the lattice of functions on the solutions? We study a variance hyperplane with $p$ equal sample entries on one side and $q$ on the other. The sample sum on the second side crosses a critical value. We ask for the indices of the individual solutions, with their labels retained but their coordinates hidden.
 
