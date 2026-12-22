@@ -12,3 +12,8 @@ import ATG
 #print axioms ATG.Profile.middle_bound
 #print axioms ATG.path_sum
 #print axioms ATG.one_path
+#print axioms ATG.coordinate_test
+#print axioms ATG.Residue.primitive
+#print axioms ATG.Residue.projected_kernel
+#print axioms ATG.Residue.diagonal_transfer
+#print axioms ATG.Profile.diagonal_of_reductions

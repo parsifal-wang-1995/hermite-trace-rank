@@ -9,10 +9,10 @@ here="$(cd "$(dirname "$0")" && pwd)"
 project="$(cd "$here/../../invariants/lean" && pwd)"
 cd "$project"
 unset LEAN_PATH
-if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.olean ]]; then
+if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.olean || ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Valuation/ValuationSubring.olean ]]; then
     lake build Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.LinearAlgebra.Dimension.Constructions \
         Mathlib.Tactic.Linarith Mathlib.Basic.Real.Basic Mathlib.Algebra.Order.BigOperators.Group.Finset \
-        Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+        Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic Mathlib.RingTheory.Valuation.ValuationSubring
 fi
 toolchain="$(lake env lean --print-prefix)"
 deps="$(lake env printenv LEAN_PATH)"
@@ -25,7 +25,7 @@ cd "$work"
 export PATH="$toolchain/bin:$PATH" LEAN_PATH="$work:$deps"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 lean --version
-sources=(Levels Flags Weighted Interchange TensorHall LatticeSize Composition Interval Profiles PathBound)
+sources=(Levels Flags Weighted Interchange TensorHall LatticeSize Composition Interval Profiles PathBound Residues Diagonal DiagonalBound)
 for name in "${sources[@]}"; do
     lean -DautoImplicit=false -DwarningAsError=true -o "ATG/$name.olean" "ATG/$name.lean"
 done

@@ -55,4 +55,15 @@ For full lattices take $v$ equal to minus the determinant valuation. Then $d(A,B
 
 [Composition](ATG/Composition.lean) proves that the estimate for a finite set of possible orders composes along a chain. For an incoming object $x$ and candidate outputs $y_{ct}$ indexed by order $c$ and continuation $t$, it requires a common intermediate point below $\bigvee_c y_{ct}$ for every $t$. [Interval](ATG/Interval.lean) takes $\bigvee_c\bigwedge_t y_{ct}$ and pays for the missing parts by the one-sided differences. This gives a separate proof of the simultaneous choice argument.
 
-[Profiles](ATG/Profiles.lean) uses interval integrals of the two weighted dimensions. Its hypotheses include monotonicity of the graded spaces, the integral dimension bound from Smith reduction and the diagonal projection inequality. For an interior family it assumes the weighted Hall property and compatibility with the graded spaces. [PathBound](ATG/PathBound.lean) proves that the sum of all path costs is at least the prescribed length $b$ when the input is full and the output is zero throughout the open interval $(0,b)$. The theorem `ATG.one_path` gives a tuple whose infimum cost is at least $b$ divided by the number of tuples.
+[Profiles](ATG/Profiles.lean) uses interval integrals of the two weighted dimensions. For the lattice model it requires monotonicity of graded spaces and the integral dimension bound from Smith reduction. The diagonal projection inequality is proved for arbitrary valuation subrings below. For an interior family it assumes the weighted Hall property and compatibility with the graded spaces. [PathBound](ATG/PathBound.lean) proves that the sum of all path costs is at least the prescribed length $b$ when the input is full and the output is zero throughout the open interval $(0,b)$. The theorem `ATG.one_path` gives a tuple whose infimum cost is at least $b$ divided by the number of tuples.
+
+
+## The diagonal projection inequality
+
+[Residues](ATG/Residues.lean) constructs reduction of the integral part of a submodule over a valuation subring and proves the coordinate detection and normalization lemmas. [Diagonal](ATG/Diagonal.lean) proves the projection inequality of [the manuscript](../evaluation.pdf#page=380). The theorem uses the multiplicative valuation convention of Mathlib. The coordinates in the prefix have diagonal absolute value at least one after shifting. All others have absolute value less than one.
+
+The proof kills fewer coordinates than the projected dimension by exact linear equations over the field. Normalizing the coefficients preserves a nonzero input projection. A second normalization after applying the diagonal gives a nonzero output residue supported on the desired prefix. [DiagonalBound](ATG/DiagonalBound.lean) supplies this comparison to the interval estimate by identifying the graded spaces with such reductions.
+
+## Verification record
+
+The Linux AArch64 run on 22 December 2026 checked the 18 listed declarations, replayed 14 modules in each of the two kernel modes, and checked 37,815 declarations in the Nanoda export including dependencies. The run used the pinned Lean and Mathlib revisions. These counts concern the formal results in this folder.

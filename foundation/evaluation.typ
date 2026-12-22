@@ -6975,9 +6975,13 @@ Indeed by Smith reduction the dimensions count orders at most $x$. Lattice sums 
 == The projection inequality
 Let $D$ be invertible diagonal with entries of orders $d_j$. For real $c$ write $E_c$ for the coordinates with $d_j<=c$, also denoting their span. Then
 #band[$ dim "pr"_(E_c) B[x] <= dim ((z^(-c) D B)[x] ∩ E_c). $]
-*Proof.* Take $h$ lifts in $B$ of order at least $x$ giving independent projected residues after normalization, with $h$ the dimension on the left. On $h$ chosen rows of $E_c$ their column matrix has inverse with entries of valuation at least $-x$. After multiplying by $z^(-c) D$ this remains true since the corresponding rows have been scaled by nonpositive orders. Multiply on the right by the new inverse times $z^x$, an integral operation. The chosen rows are now $z^x I_h$ and all rows outside $E_c$ have order strictly above $x$.
+*Proof.* Write $h$ for the left dimension. Choose $h$ lifts in $B$ with all coordinate valuations at least $x$ and independent projected residues at level $x$. Suppose the right space has dimension $k<h$. Pick $k$ coordinates whose restrictions detect all vectors in that space.
 
-Other rows inside $E_c$ may have lower order. Reduce the entire $E_c$ rectangle by Smith operations. Its $h$ orders are at most $x$ because projection gives $z^x I_h$. Use integral column operations and scaling to bring each to $x$, keeping all exterior rows of order above $x$. This gives $h$ independent residues supported inside $E_c$. #h(1fr) □
+Impose vanishing on these $k$ coordinates of a linear combination of the lifts, as exact equations over the field. There is a nonzero vector of coefficients. Rescale it so that all coefficients are integral and one is a unit. The combination still belongs to $B$ and has some coordinate of order exactly $x$ in $E_c$, by independence.
+
+Apply $z^(-c)D$. The new minimum order is at most $x$, but all coordinates outside $E_c$ now have order strictly above $x$. Multiply by an integral scalar to bring the minimum to $x$. This gives a nonzero vector of the right space, vanishing on all its detecting coordinates, a contradiction. #h(1fr) □
+
+The argument uses only linear equations over the field and reduction. It applies to arbitrary submodules once the two sides are defined.
 
 #pagebreak()
 #tag[THE LINEAR NETWORK   /   381]
