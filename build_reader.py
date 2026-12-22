@@ -3,6 +3,7 @@
 import re
 from argparse import ArgumentParser
 from collections import Counter
+from functools import cache
 from pathlib import Path
 
 import pymupdf as pdf
@@ -11,6 +12,8 @@ import typst
 from build_papers import PAPERS, RELEASE_EPOCH, ROOT
 
 NAME = "Evaluation-actions-and-statistics.pdf"
+GUIDE = ROOT / "reading-guide.pdf"
+BLOB = "https://github.com/parsifal-wang-1995/hermite-trace-rank/blob/main/"
 URL = "https://reader.invalid/"
 FILES = {"G": "reader", "F": "foundation/evaluation", "S": "applications/statistics/indices"}
 TITLES = {
@@ -18,7 +21,7 @@ TITLES = {
     "F": "Evaluation actions on finite fibers",
     "S": "Critical points of linear covariance models",
 }
-COUNTS = {key: (4 if key == "G" else PAPERS[stem]) for key, stem in FILES.items()}
+COUNTS = {key: (10 if key == "G" else PAPERS[stem]) for key, stem in FILES.items()}
 # Nonbreaking page numbers in each paper refer to the other manuscript.
 CITATION = re.compile(r"[Pp]ages?~\d+(?:–\d+)?(?:(?:, | and )\d+(?:–\d+)?)*")
 
@@ -72,7 +75,26 @@ def render(part):
     return doc
 
 
-def target(part, link):
+@cache
+def source_pages(part):
+    """URLs covering the exact hand-paginated sections of the two source files."""
+    name = FILES[part] + ".typ"
+    lines = (ROOT / name).read_text(encoding="utf-8").splitlines()
+    breaks = (
+        [0] + [i for i, line in enumerate(lines, 1) if line == "#pagebreak()"] + [len(lines) + 1]
+    )
+    if len(breaks) != COUNTS[part] + 1:
+        raise ValueError(f"Expected one source section per page in {name}")
+    urls = []
+    for before, after in zip(breaks, breaks[1:]):
+        nonblank = [i for i in range(before + 1, after) if lines[i - 1].strip()]
+        if not nonblank:
+            raise ValueError(f"Empty section in {name} following line {before}")
+        urls.append(f"{BLOB}{name}#L{nonblank[0]}-L{nonblank[-1]}")
+    return urls
+
+
+def target(part, link, guide_only):
     if link["kind"] in (pdf.LINK_GOTO, pdf.LINK_NAMED):
         return destination(part, link["page"] + 1)
     if link["kind"] == pdf.LINK_LAUNCH and link["file"] in (
@@ -83,32 +105,44 @@ def target(part, link):
         path = link["file"].removeprefix("../")
         if not (ROOT / path).is_file():
             raise ValueError(f"Missing archived article {path}")
-        return "https://github.com/parsifal-wang-1995/hermite-trace-rank/blob/main/" + path
+        return BLOB + path
     if link["kind"] == pdf.LINK_URI:
         uri = link["uri"]
         if uri.startswith(URL):
             prefix, n = uri.removeprefix(URL).split("/")
-            return destination(prefix, int(n))
+            page = destination(prefix, int(n))
+            if guide_only and prefix != "G":
+                return source_pages(prefix)[int(n) - 1]
+            return page
         if uri.startswith(("https://", "http://")):
             return uri
     raise ValueError(f"Unrecognized link in {part}: {link}")
 
 
-def assemble():
+def assemble(guide_only=False):
     bookmarks, labels, links = [], [], []
     with pdf.open() as book:
-        for part in FILES:
+        for part in ("G",) if guide_only else FILES:
             offset = len(book)
             assert offset == OFFSETS[part]
             labels.append({"startpage": offset, "prefix": part, "firstpagenum": 1, "style": "D"})
             bookmarks.append([1, part + "   /   " + TITLES[part], offset + 1])
             with render(part) as src:
+                if part == "G" and [p for _, _, p in src.get_toc()] != list(
+                    range(2, COUNTS[part] + 1)
+                ):
+                    raise ValueError("Give each guide page after the cover one heading")
                 bookmarks.extend(
                     [level + 1, title, offset + p] for level, title, p in src.get_toc()
                 )
                 book.insert_pdf(src, links=False)
                 for page in src:
-                    links.append([(link["from"], target(part, link)) for link in page.get_links()])
+                    links.append(
+                        [
+                            (link["from"], target(part, link, guide_only))
+                            for link in page.get_links()
+                        ]
+                    )
         # Resolve all links after the last page exists. Named destinations in
         # the two independent PDFs can otherwise shadow each other.
         for page, shortcuts in zip(book, links, strict=True):
@@ -144,21 +178,48 @@ def assemble():
             if any(b[0] < 40 or b[2] > 557 for b in page.get_text("blocks")):
                 raise ValueError(f"Overflow on {page.get_label()}")
             count += actual.total()
+        if guide_only:
+            # Landing page links to every following guide page. All other
+            # pages return to the first page in both output formats.
+            local = {dest for _, dest in links[0] if isinstance(dest, int)}
+            if local != set(range(COUNTS["G"])):
+                raise ValueError(f"Guide navigation incomplete: {local}")
         print(f"Checked {len(check)} pages, {len(bookmarks)} bookmarks and {count} links.")
     return data
+
+
+def publish(path, data, check_only):
+    if check_only:
+        if not path.exists() or path.read_bytes() != data:
+            raise ValueError(f"Rebuild differs from {path}")
+        print(f"Verified {path}")
+    else:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        print(f"Built {path}")
 
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "invariants/.build/reading" / NAME)
     parser.add_argument("--check", action="store_true", help="compare bytes without writing")
+    parser.add_argument(
+        "--guide-out",
+        type=Path,
+        default=GUIDE,
+        help="the opening pages with links to the manuscript sources",
+    )
     args = parser.parse_args()
-    data = assemble()
-    if args.check:
-        if not args.out.exists() or args.out.read_bytes() != data:
-            raise ValueError(f"Rebuild differs from {args.out}")
-        print(f"Verified {args.out}")
-    else:
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_bytes(data)
-        print(f"Built {args.out}")
+    if args.out.resolve() == args.guide_out.resolve():
+        parser.error("--out and --guide-out must be distinct")
+    book = assemble()
+    guide = assemble(guide_only=True)
+    with (
+        pdf.open(stream=book, filetype="pdf") as whole,
+        pdf.open(stream=guide, filetype="pdf") as part,
+    ):
+        for i in range(len(part)):
+            if whole[i].get_text() != part[i].get_text():
+                raise ValueError(f"Guide differs from reader on page {i + 1}")
+    publish(args.guide_out, guide, args.check)
+    publish(args.out, book, args.check)

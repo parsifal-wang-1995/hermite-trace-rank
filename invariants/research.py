@@ -444,10 +444,14 @@ def write_zip(path, root, entries):
 def bundle(papers, groups, out):
     out.mkdir(exist_ok=True, parents=True)
     reader = out / "Evaluation-actions-and-statistics.pdf"
+    guide = out / "reading-guide.pdf"
     subprocess.run(
-        [sys.executable, "-B", str(HERE.parent / "build_reader.py"), "--out", str(reader)],
+        [sys.executable, "-B", str(HERE.parent / "build_reader.py"),
+         "--out", str(reader), "--guide-out", str(guide)],
         check=True,
     )
+    if guide.read_bytes() != (HERE.parent / guide.name).read_bytes():
+        raise ValueError("Rebuild the standalone guide before packaging")
     focused = out / "Three-site-recovery.pdf"
     complete = out / "Collected-studies.pdf"
     make_volume(papers, groups, focused, True)
@@ -598,6 +602,7 @@ The proof map specifies the boundary of the formalization. The midpoint price fo
             + "\nThe [research collection](invariants/RESEARCH.md) includes the individual papers, TeX sources, computations, data and instructions. The [collected volume](Collected-studies.pdf) has a clickable index for each of five topics.\n",
             "Three-site-recovery.pdf": focused,
             reader.name: reader,
+            guide.name: guide,
             "Collected-studies.pdf": complete,
             **generated,
             **current,
@@ -607,7 +612,7 @@ The proof map specifies the boundary of the formalization. The midpoint price fo
             },
         },
     )
-    targets = [reader, focused, complete, proof, full, *generated.values()]
+    targets = [reader, guide, focused, complete, proof, full, *generated.values()]
     (out / "Checksums.sha256").write_text(
         "".join(f"{hashes(path)}  {path.name}\n" for path in sorted(targets)),
         encoding="utf-8",
