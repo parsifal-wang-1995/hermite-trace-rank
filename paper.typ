@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* On a metric tree the largest local functional of arithmetic tensor geometry minimizes a sum of matrix costs over lattices. All local functionals agree on paths and on a shared label observed along separate branches. At a leaf an additional slice tests membership in the integral span. Inverting the motion of an input identifies a mixed derivative with the valuation of a matrix semi-invariant. For algebra representations it recovers the semisimplification. Labelled evaluations recover the tropical entropy polynomial. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant, while evaluation on the normalization admits angular reconstruction formulas under specified contact hypotheses. Over number fields we bound the sum of local losses by an archimedean height with a correction from the entropies of the tree cuts.
+  *Abstract.* On a metric tree the largest local functional of arithmetic tensor geometry minimizes a sum of matrix costs over lattices. The whole space of functionals is determined by one rank bound on the leaves. All functionals agree on paths and on a shared label observed along separate branches. At a leaf an additional slice tests membership in the integral span. Inverting the motion of an input identifies a mixed derivative with the valuation of a matrix semi-invariant. For algebra representations it recovers the semisimplification. Labelled evaluations recover the tropical entropy polynomial. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant, while evaluation on the normalization admits angular reconstruction formulas under specified contact hypotheses. Over number fields we bound the sum of local losses by an archimedean height with a correction from the entropies of the tree cuts.
 ]
 
 = Introduction <intro>
@@ -90,7 +90,7 @@ The linear term is forced on the tree. In the plane #result("10.2") gives full v
 
 #table(columns: (20%, 80%), stroke: (x: none, y: 0.45pt + rgb("#cdd9d9")),
   inset: (x: 4pt, y: 4pt), align: (left, left),
-  [#result("A")], [The largest value on a tree and uniqueness on paths.],
+  [#result("A")], [The tree formula, path rigidity and the leaf criterion (#result("6.6")).],
   [#result("B")], [An inverse for the operation of moving one input.],
   [#result("C")], [The mixed derivative and a determinant with matrix variables.],
   [#result("D")], [The discriminant as the first loss on a tripod.],
@@ -730,6 +730,81 @@ Hence $J_e subset.eq V_e^0+ z^(u w_e) Q_e (J)$, by separating the integral coord
 
 For fixed $s$ the limit of $-log Delta_s (t)\/(s t)$ is the reciprocal of the largest positive length present in $Y$, or infinity if there is none. For example take an identity wire with a trivial leg at $x$. On its segment $Q_x (P^*)$ consists of all integral matrices by the identity representation. Off the segment it consists of the integral scalar matrices by the leaf assertion. Every nonscalar addition then has largest length equal to the distance to the segment, as in #result("6.3").
 
+== Which measurements on the leaves extend?
+
+Let $J$ be the leaves of a finite metric tree, $abs(J)>=2$, and $W$ its length. A *spectral point on the leaves* is a function $Phi$ on tensors with one leg per leaf. It is zero at zero, positive elsewhere, multiplicative, additive for the direct sum on all of $J$, monotone for integral maps, and $Phi(c)=exp(-s v(c)\/W)$ on scalars. There is no prescription here for a diagonal on a proper subset.
+
+#theorem("6.6", [Extension from the leaves])[
+The map $f mapsto exp(f|_J \/W)$ is a bijection from local functionals on the whole tree to spectral points on the leaves satisfying
+$ W log Phi(T)<=sum_e w_e log n_e (T)-s nu(T) quad (T!=0). $ <leaf-condition>
+Equivalently, $W log Phi<=Pi_s$. This is an order isomorphism for pointwise comparison.
+]
+
+The proof uses the wire construction of #citekey("EG"), Section 3.1, for adding a party. We add all junctions at once. A common enlargement of the wires makes the bound sharp on each prescribed product separately.
+
+#proof[
+Necessity and equivalence follow from #result("6.1"). If two extensions are ordered on the leaves, eliminate each remaining occupied site by #result("6.2") along a path between leaves containing it. Every contraction in that formula uses only the other sites and the two leaves. Induction proves the same order everywhere. We prove existence on any finite subdivision $V$ containing the junctions. Compactness as in #result("2.4") then gives the whole tree.
+
+*Prescribing the wires.* On $V$ use the semiring from #result("2.4"), consisting of zero and integral arrays with a unit entry. Consider full direct sums of products
+$ M=X ⊠ limits(⊠)_e E_e (2)^(⊠ m_e), quad
+ a(M)=Phi(X) 2^(sum_e w_e m_e\/W), $
+where $X$ is integral on the old leaves, $m_e>=0$ are integers and $E_e$ is the wire across edge $e$ in the subdivision. Allow individual products without unit entries as long as the whole sum belongs to the semiring. Sum the targets $a$ on each presentation. Products of presentations multiply targets.
+
+Contract each new site by an integral covector. On a product $M$ the result is $X$ times an integral tree contraction with ranks at most $2^(m_e)$. Its $Phi$ value is at most $a(M)$ by #link(<leaf-condition>)[the rank bound]. On a direct sum, contraction gives a direct sum at the old sites. If all $m_e$ in a product are equal, the bound is attained. At each new site require all incident labels to agree. This gives a diagonal on all leaves. The covectors may be chosen separately on the blocks.
+
+Suppose $Y$ is an integral restriction of $Z$, both presented as above. Take $N$th powers. Among classes of summand words in $Y^(⊠ N)$ with fixed letter counts, retain one with largest total target including multiplicity. Projection is local, and we lose at most a polynomial factor. All words retained have identical edge exponents. Multiply both sides by the same additional wires, raising each exponent in the retained class to the maximum over edges. Contract that class optimally at the new sites. Pull those covectors back through the restriction. The maps at old sites can only decrease $Phi$. On the right, the bound by the sum of targets applies even to covectors mixing the wire factors. Cancel the common positive target of the additional wires. This gives
+$ a(Y)^N<= "poly"(N) a(Z)^N. $
+Thus the prescription is monotone and independent of presentation. By the subsemiring theorem and the restoration step of #result("2.4") we get a log functional $f$ with the full sum law on $V$. Indeed $1 ⊕_V X$ was prescribed for every integral leaf array $X$, fixing the scalar scale and all the old values.
+
+*Distances.* For a nonempty set $S subset.eq V$ the shared label of size $q$ has log value $delta(S) log q$, by comparing powers with powers of two. Pair values of $delta$ satisfy the triangle inequality by composing wires. They therefore do not exceed tree distances. To see equality take a cyclic tour of the leaves traversing each edge twice. Two specified leaves can be made consecutive by following their path and visiting the attached subtrees on the return.
+
+Take a size-$q$ wire between every cyclically consecutive pair. For $k=abs(J)$ write their labels as $x_1,dots,x_k in {0,dots,q-1}$. The sum of local weights
+$ (k-1)sum_(i=1)^(k-1) (x_(i+1)-x_i)^2-(x_k-x_1)^2 $
+is nonnegative. Extract its zero part by the power argument in #result("6.4"). This leaves the arithmetic progressions. There are at least $c_k q^2$ for a constant $c_k>0$ and each vertex sees two labels determining the whole progression. This gives a full leaf diagonal. Equivalently one can use the #link("https://arxiv.org/pdf/1603.03964#page=3")[graph distillation theorem of Vrana and Christandl]. Let $q$ grow. The sum of the pair distances along the tour is at least $2W$, so every term reaches its tree distance. Every path in $V$ lies on a path between leaves, proving all pair equalities.
+
+*Widths.* A label at $i,j$ may be copied for free at any $p in [i,j]$. For a label $x$ of size $q$ supply wires $a$ of size $L$ on $i,p$ and $b$ of size $L+q$ on $j,p$, counting from zero. Extract $b=a+x$ by the square identity in #result("6.4"). Now $p$ knows $x$, and the three sites share $a$. This last label is worth at least $delta({i,j}) log L$, paying for the wires up to $o(1)$ as $L$ grows.
+
+Thus a shared label may be supplied throughout its hull. Wires on the remaining edges then suffice for the full diagonal on $V$, of width $W$. Conversely wires inside the hull suffice for the label. Hence $delta(S)=W(S)$ on every subset. The binomial argument of #result("2.4") restores the full local rules.
+]
+
+== Reduction of star rigidity to ordinary tensors
+
+Call an integral array *primitive* if one entry is a unit. An ordinary functional uses the trivial valuation. In a star we scale positions about its center and in the plane about the origin.
+
+#lemma("6.7", [Weighted reduction])[
+On a star or in the plane let $f_s$ be a local functional. There is an ordinary functional $H$ over the residue field such that $H(overline(U))<=f_s (U)$ for all primitive $U$. More generally, let $D$ act diagonally on each leg with nonzero diagonal entries. Replace these entries by monomials of the same orders in a common list of Gauss variables, giving $D'$. Then
+$ H^G (D' overline(U))<=f_s (D U), $
+where #result("2.5") uses scale $s$.
+]
+#proof[
+The value is convex as the sites move along fixed segments affinely in one parameter. Induct on the number of moving legs. Use the two fixed endpoints of one moving leg in #result("6.2"). Each term involves fewer moving legs and an affine correction. Take a maximum and pass to the limit.
+
+For a list of sites $x$ consider $f_s (U;r x)\/r$ for $0<r<=1$. It is nondecreasing since the value at the collapsed placement is zero. Its limit is finite by the entry bounds. A difference of lifts of minimum order $a>0$ has value at most $-s a+O(r)$. Thus the ordinary sum bound in both directions shows that the limit depends only on the reduction. Lifting linear maps and passing to the limit gives the rules for $H$, since widths scale by $r$. The zero tensor has value $-infinity$.
+
+In the $N$th power project on each leg to words of fixed letter counts. Every tuple of classes contributes one scalar from $D$ and one of equal order from $D'$. Removing these, apply the unweighted comparison on each block with nonzero reduction. The right side bounds the maximum of the projected log values after division by $N$. On the left we can sum these blocks with error $O(log(N+1))$ before division by $N$, since their number is polynomial.
+]
+
+For a star with $k>=2$ leaves and lengths $w_i$ put $R(T)=sum_i w_i log n_i (T)$, where $n_i$ is the corresponding flattening rank. Use only tensors on the leaves. Define the discrepancy of a nonzero tensor by
+$ frac(Pi_s (T)-f_s (T),R(T)), $
+with value zero when $R(T)=0$. It belongs to $[0,1]$ by #result("6.1") and entry projection.
+
+#theorem("6.8", [No additional discrepancy from a valuation])[
+Fix the star, a residue characteristic and $s>0$. The supremum of the discrepancy over all nontrivially valued fields of that residue characteristic, all local functionals and all leaf tensors equals the supremum for ordinary functionals over fields of that characteristic.
+
+In particular uniqueness on the star over all those valued fields is equivalent to uniqueness of the ordinary spectral point under the bound
+$ Phi(T)<= product_i n_i (T)^(w_i\/W). $
+In residue characteristic zero it suffices to test this condition over $CC$.
+]
+#proof[
+An ordinary example persists over the Laurent series field by #result("2.4") and #result("A"). For the other direction write $eta$ for the ordinary supremum. Extend the given functional by #result("2.4") to a field where an optimum in #result("A") is realized. Use Smith coordinates. Each leaf matrix has full column rank on reduction. Otherwise weight its active support by one and its missing direction by zero. The minimum is one while the bound in #result("4.3") is strictly smaller since the last probability is positive. Thus the leaf maps have integral left inverses and may be removed.
+
+We are left with $D U$ for the primitive central array $U$ and the edge diagonal matrices $D$. On the residue field take $H$ from #result("6.7"). The representation $D' overline(U)$ over the Gauss field is still minimizing. The vertex tests see the same reduced tensors and flags, and the pairing orders are unchanged. The central reduction has full rank on each leg by the same weight test, so the representation is minimal.
+
+By #result("6.7") it suffices to compare the largest value on $D' overline(U)$ with $H^G$ there. The former is the Gauss extension of the largest ordinary functional by #result("A") and #result("2.5"). In the coefficient formula at power $N$ each nonzero coefficient is an ordinary tensor with $i$th rank at most $n_i (T)^N$. The two log values on it differ by at most $eta N R(T)$. Maximizing with the same scalar corrections, dividing by $N$ and passing to the limit proves the assertion.
+
+Apply #result("6.6") for the equivalence. In characteristic zero restrict any example to the finitely generated field of its entries. Embed it in $CC$ and extend the functional again. Both values are preserved.
+]
+
 = Moving one input along an edge <inverse>
 
 From now on, when we vary all lattices, we work over an algebraically closed valued field with value group $RR$. One can first extend the original field as in Section 3. Invariance under extension applies separately to each tensor. Allowing lattice changes over that extension enlarges the family of tests.
@@ -1081,23 +1156,12 @@ The upper bound in #result("D") uses the junction. We give a family where removi
 
 == The generic and special fibers
 
-For an array $T$ let $x$ denote its list of positions. An ordinary functional uses the trivial valuation. We call an integral array primitive when at least one entry is a unit.
-
 #prop("10.1", [Existence and specialization])[
-For every field and valuation as in Section 2, plane functionals exist at every scale. For any such functional there are ordinary plane functionals $H_k$ over the residue field and $H_K$ over the original field such that for every primitive $T$,
+Plane functionals exist over every valued field at every scale. Given one, write $H_k$ for the ordinary residue functional in #result("6.7"). There is an ordinary plane functional $H_K$ over the original field such that for every primitive array $T$ at positions $x$,
 $ H_k (overline(T); x)<=f_s (T;x)<=H_K (T;x). $
-More generally, let $D$ apply a nonsingular diagonal matrix on each leg and write $T=D U$ with $U$ primitive. Replace each diagonal entry by a monomial of the same order in a common list of variables, giving $D'$ over the Gauss field of $k$. Then
-$ f_s (T;x)>=H_k^G (D' overline(U);x), $
-where the extension in #result("2.5") uses scale $s$.
 ]
 #proof[
-*Specialization.* First recall joint convexity in positions #citekey("ATG"), Section A2. It also follows from #result("6.2"). Induct on the number of legs moving affinely in one parameter. Use the two fixed endpoints of one moving leg in the reconstruction. In each term of $H_m$ the remaining legs still move affinely, and the subtracted expression is affine. Take a maximum and pass to the limit. Common translation therefore leaves the value unchanged by convexity and boundedness along each translation line.
-
-For primitive $T$ all legs together have value zero. Thus $f_s (T;r x)\/r$ is nondecreasing for $r>0$ and bounded by the wire estimate. Use its limits at zero and infinity, respectively. At infinity the limit also exists for all nonzero tensors by removing a scalar. It ignores all scalar valuations, so arbitrary linear maps are allowed by clearing denominators.
-
-At zero the limit depends only on the reduction. Indeed a nonzero difference of two lifts has minimum order $a>0$, hence has value at most $-s a+O(r)$ by the wire estimate. On dividing values by $r$ the sum bound uses the original width and this error tends to $-infinity$. Apply the bound in both directions. Lift linear maps arbitrarily to integral ones, treating zero outputs separately. Products and direct sums pass to both limits, since width scales by $r$. Setting the value of zero to $-infinity$ completes the construction.
-
-*Diagonal weights.* In the $N$th power project separately on every leg onto a class of words with fixed letter counts. On each tuple of classes $D$ supplies one scalar, of the same order as its counterpart in $D'$. After removing it, the unweighted specialization inequality applies to any block with nonzero reduction. Such a block over $k$ has its ordinary value in the extension. Bound the left side from below by each projection and the right side from above by their maximum with error $O(log(N+1))$ before division by $N$. This proves the assertion.
+By the joint convexity in the proof of #result("6.7"), also in #citekey("ATG"), Section A2, common translation preserves value by boundedness on each translation line. At infinity take the limit of $f_s (T;r x)\/r$ for nonzero $T$. After removing a scalar it exists by convexity and the wire bound. This limit ignores scalar valuations, so arbitrary linear maps are allowed by clearing denominators. The remaining rules pass to the limit since widths scale by $r$. This gives $H_K$.
 
 *Existence.* By #result("2.4") it suffices to give examples over prime fields. For each prime $p$ use #citekey("ATG"), Section A3, restricted to $QQ$ at $p$. Sending $f(T;x)$ to $c f(T;x\/c)$ multiplies the scalar scale by $c>0$, so this covers every nontrivial valuation on $QQ$. Applied to this example, the two limits above supply ordinary plane functionals over $FF_p$ and $QQ$.
 ]
@@ -1513,7 +1577,7 @@ Start with $Z_(R+C)(r,t)$. At its output index evaluate the monomials on the let
 
 The constant term gives the desired action times the grid readings. Using grid interpolation in both endpoint bases as in #result("11.2") recovers $Z_R (l,t^([d]))$ with $alpha+gamma in E_R (l)$. More precisely, the coefficient vector interpolating the monomial of exponent $alpha+gamma$ agrees with its coordinate vector in that range. Outside this range each output exponent $eta$ satisfies $l dot eta<R<=l dot (alpha+gamma)$. Thus the local weight sum $l dot (alpha+gamma-eta)$ is nonnegative and picks out the required array at zero. First apply the specialization rule to the constant term, then extract weight zero by powering. This uses only finitely many $gamma$, since we can start with $l dot gamma<R$. Since $abs(E_(R+C)(r))\/abs(E_R (l)) arrow.r q$, subtraction gives the asserted bound.
 
-*Equality.* Restrict the parameter to the monomials $t^alpha z^alpha$ in the box $0<=alpha_i<d_i$. By #result("10.1") the value dominates that on the reduced points with the same diagonal weights, using formal multipliers of orders $v(t_i)$. On reduction, division by the given equations shows that the box spans all functions. It is a basis since its size is $q$.
+*Equality.* Restrict the parameter to the monomials $t^alpha z^alpha$ in the box $0<=alpha_i<d_i$. By #result("6.7") the value dominates that on the reduced points with the same diagonal weights, using formal multipliers of orders $v(t_i)$. On reduction, division by the given equations shows that the box spans all functions. It is a basis since its size is $q$.
 
 Use extraction of the top box coefficient to pair the two module legs, as in #result("10.2"). Indeed products of smaller total exponent in the monomial order have zero top coefficient and the pairing is anti-triangular. Extract the minimum total exponent in the three legs. The argument on powers works for any monomial order, since it respects addition and only polynomially many total exponent vectors occur. This gives exactly the product of the weighted tensors in #result("11.4") with one weighted site, proving the reverse bound.
 ]
@@ -1592,7 +1656,7 @@ In the second set take $exp(-s y_i)=8\/7$ on the isolated root $z$, one elsewher
 
 Let $O=k[[z]]$, $v(z)=1$, and let $F_i (z,X)$, $1<=i<=m$, be formal series in $z$ and $m$ coordinates $X$. Suppose their first homogeneous parts $H_i (z,X)$ have degrees $d_i>0$ and
 $ h_i (X)=H_i (0,X) quad "form a regular sequence". $
-Assume $H_i (1,X)=0$ have $q=product_i d_i$ distinct common solutions over $k$ with invertible Jacobian. Each solution lifts uniquely by formal implicit solution after putting $X=z Z$ and dividing equation $i$ by $z^(d_i)$.
+Assume $H_i (1,X)=0$ have $q=product_i d_i$ distinct common solutions over $k$ with invertible Jacobian. Each solution lifts uniquely by the implicit function theorem after putting $X=z Z$ and dividing equation $i$ by $z^(d_i)$.
 
 Let $B$ be the order of functions on the lifted sheets generated by $X$ and write $A=k[X]\/(h_1,dots,h_m)$. Denote regular multiplication by $mu$, and the action of $B$ on $O^q$ by $C(B)$. In a homogeneous basis let $mu_A [U]$ weight the parameter index of degree $j$ by $U^j$, where $U$ has Gauss order one. Let $P_d$ be the log value in #result("11.1") for $d$ points of contact one at the given scale and sites, allowing a residue field extension, with $P_1=0$.
 
@@ -1609,7 +1673,7 @@ For $k=RR$ suppose the $h_i$ vary rationally in one real parameter and have this
 
 In $k[[z,X]]\/(F_i)$ set $z=0$ and filter by powers of the maximal ideal. Again the associated graded is a quotient of $A$. Thus any homogeneous monomial basis of $A$ spans this fiber. It generates the full quotient over $O$ by successive approximation modulo powers of $z$, using completeness at the origin. On the lifted points these $q$ monomials are independent, since removing $z^j$ in degree $j$ gives invertible evaluation on reduction by the preceding paragraph. Therefore the quotient identifies with $B$, is free, and the second associated graded is also $A$.
 
-*Lower estimates.* For regular multiplication use #result("10.1") and extract the associated graded multiplication by the minimum of output degree minus the two input degrees. For the normalized action first remove the parameter factors $z^j$ in the monomial basis and apply the weighted statement of #result("10.1"). Over the residue field use the degree filtration of functions on the reduced points on both module legs. Now extract the minimum of the input degrees minus output degree, retaining the formal parameter weights. This gives the two stated lower bounds.
+*Lower estimates.* For regular multiplication use #result("10.1") and extract the associated graded multiplication by the minimum of output degree minus the two input degrees. For the normalized action first remove the parameter factors $z^j$ in the monomial basis and apply #result("6.7"). Over the residue field use the degree filtration of functions on the reduced points on both module legs. Now extract the minimum of the input degrees minus output degree, retaining the formal parameter weights. This gives the two stated lower bounds.
 
 *Upper estimates.* The first follows by generic splitting. For the second write $Q_i (Z)=z^(-d_i) F_i (z,z Z)$. The coefficient of $Z^alpha$ has order at least $abs(alpha)-d_i$, with $abs(alpha)=sum_j alpha_j$. Truncate modulo $z^N$ for $N>q$. Restore exact vanishing on the lifted $Z$ by subtracting the errors times integral point indicators of degree at most $q-1$. These exist by unit separation, and the corrections preserve the coefficient inequalities and the reduced Jacobian. Apply #result("11.5") with $t_i=z$.
 
@@ -1770,7 +1834,7 @@ Root at the junction and undo the split matrices of #result("D") at infinity. Th
 #bib("CY")[H. Chen and Y. Yuan. _On the tensor product of semistable Hermitian adelic vector bundles over an adelic curve._ #arxiv("2611.28474"), Proposition 5.1.]
 #bib("DM1")[H. Derksen and V. Makam. _Polynomial degree bounds for matrix semi-invariants._ #arxiv("1512.03393"), Theorem 1.8.]
 #bib("DM2")[H. Derksen and V. Makam. _Algorithms for orbit closure separation for invariants and semi-invariants of matrices._ #arxiv("1801.02043"), Section 2.2.]
-#bib("EG")[OpenAI. _Euclidean geometry in the asymptotic spectrum of tensors._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L407-L493")[Section 3.2] and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L237-L270")[Lemma 2.3].]
+#bib("EG")[OpenAI. _Euclidean geometry in the asymptotic spectrum of tensors._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L272-L493")[Sections 3.1–3.2] and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L237-L270")[Lemma 2.3].]
 #bib("EM1")[Y. El Maazouz. _The Gaussian entropy map in valued fields._ #arxiv("2101.00767"), Theorem 3.5.]
 #bib("EM2")[Y. Elmaazouz. _How to tropicalize a non-Archimedean lattice._ #arxiv("2512.12127"), Theorem 1.10.]
 #bib("FK")[V. Franjou and W. van der Kallen. _Power reductivity over an arbitrary base._ #arxiv("0806.0787"), Proposition 6 and Theorem 12.]
