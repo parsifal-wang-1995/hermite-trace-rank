@@ -1307,7 +1307,7 @@ Write $a=s h$, $B_a (l)=-l log(1-exp(-a\/l))$ for $l>0$ and $B_a (0)=0$. Put the
 $ Z_M=sum_(0<=i<M, k>=0) t^k [i]_x [i+k]_y [k]_0, quad G_M (x,y)=f_s (Z_M)-D log M. $
 Juxtaposition of basis vectors denotes their tensor product. Unless indicated otherwise, infinite sums here mean limits of values under increasing degree cutoffs. These exist by projection and the ordinary sum bound. In particular $0<=G_M<=B_a (W)$ by grouping on $k$, and $G_M (x,x)=B_a (norm(x))$ by the matrix rule.
 
-By #result("2.4") extend the functional to an algebraically closed valued field for the rest of this section. This supplies alphabets of arbitrary finite size with distinct residues. All ensuing restrictions and products can be taken there.
+When auxiliary scalars are needed, extend the functional to an algebraically closed valued field by #result("2.4"). This supplies alphabets of arbitrary finite size with distinct residues. All ensuing restrictions and products can be taken there.
 
 #lemma("11.2", [Truncation])[
 The limit $g_a (x,y)=lim_M G_M (x,y)$ exists, is symmetric, and is continuous for $x!=y$. The error is $O(M^(-delta))$ on any compact set off the diagonal, for some $delta>0$. The limit is unchanged if one takes $i+k$ modulo $M$, or replaces $Z_M$ by
@@ -1478,14 +1478,14 @@ To see strictness at a fixed scale, write the increment for $h=1$ under spatial 
 
 == Several generators and four real points
 
-Take $q$ points $P$ in $O^m$ with pairwise distinct reductions and denote the coordinate functions on them by $z_i$. Write $Gamma=O[t_1 z_1,dots,t_m z_m] subset O^P$ where $a_i=s v(t_i)>0$ are finite. These generators are integral and separate the points. Give the variables positive integer degrees $r_i$, independent of the valuations. For vectors $u,v$ write $u v$ for coordinatewise multiplication and $t^alpha=product_i t_i^(alpha_i)$. Write $t^([d])=(t_i^(d_i))_i$.
+Take $q$ points $P$ in $O^m$ with pairwise distinct reductions and denote the coordinate functions on them by $z_i$. Write $Gamma=O[t_1 z_1,dots,t_m z_m] subset O^P$ where $a_i=s v(t_i)>0$ are finite. These generators are integral and separate the points. For vectors $u,v$ write $u v$ for coordinatewise multiplication and $t^alpha=product_i t_i^(alpha_i)$. Write $t^([d])=(t_i^(d_i))_i$.
 
-#prop("11.5", [Polynomial equations of prescribed degrees])[
+#prop("11.5", [Polynomial equations with weighted coefficients])[
 Let $d_i$ be positive integers with $product_i d_i=q$. Suppose that polynomials $Q_i (Z)$ over $O$ vanish on $P$ with unit Jacobian determinant there, and that every term $c Z^alpha$ of $Q_i$ satisfies
-$ r dot alpha<=r_i d_i, quad c t_i^(d_i)\/t^alpha in O. $
+$ c t_i^(d_i)\/t^alpha in O. $
 At noncollinear sites with the parameter at zero and module sites $x,y$, the action of $Gamma$ on $O^P$ satisfies
 $ f_s (T)-D log q<= sum_(i=1)^m (g_(a_i)(x,y)-g_(d_i a_i)(x,y)). $
-There is equality if each equation expresses $Z_i^(d_i)$ as an integral combination of strictly smaller monomials in a common order by $r$-degree with lexicographic tie breaking. One may use a different such presentation of $Gamma$ over a finite extension with the same degrees and valuations.
+There is equality if the reductions $overline(Q)_i$ have leading monomials $Z_i^(d_i)$ for a common monomial order. A different such presentation with the same $d_i,a_i$ over an extension suffices.
 ]
 #proof[
 *Truncation in several variables.* For positive integer weights $l_i$ put $E_R (l)={alpha in NN^m : l dot alpha<R}$, including the zero multi-index. Consider
@@ -1497,26 +1497,32 @@ as $R$ grows. To see this, tile the nonnegative orthant by boxes of side $L$ in 
 $ b^(D\/W) product_i (1-exp(-a_i\/W))^(-1) $
 in exponential units, negligible compared with $abs(E_R (l))^(D\/W)$. The full boxes are supplied by a wire carrying the box index and a product of the one-variable arrays of cutoff $L$ with multipliers $t_i$. Add the box offset at the output. Conversely restrict to the interior ranges in #result("11.2") in each coordinate so there is no carry. The output then recovers the whole box index. Take $R$ and then $L$ to infinity. The same limit holds with $alpha+gamma in E_R (l)$. The interior lower bound is unchanged, and output projection gives the upper bound.
 
-*Interpolation.* Set $l=r d$. For $alpha in E_R (l)$ take points $w_alpha$ on a product grid. In coordinate $i$ the value depends only on $alpha_i$ and distinct levels have distinct residues. Evaluation on this set of the monomials in $E_R (l)$ is invertible integrally. Indeed use the products of the one-variable Newton polynomials vanishing at all earlier levels in their coordinate. The set of exponents is closed under decreasing coordinates, so this is a triangular change of basis and the diagonal evaluations are units.
+*Interpolation.* The surviving monomials in $overline(Q)_i$ satisfy $a dot alpha<=a_i d_i$. Choose positive integer weights $r$ satisfying the same inequalities. Indeed rational points are dense in this rational polyhedral cone and one can clear denominators. Set $l=r d$. For $alpha in E_R (l)$ take points $w_alpha$ on a product grid. In coordinate $i$ the value depends only on $alpha_i$ and distinct levels have distinct residues. Evaluation on this set of the monomials in $E_R (l)$ is invertible integrally. Indeed use the products of the one-variable Newton polynomials vanishing at all earlier levels in their coordinate. The set of exponents is closed under decreasing coordinates, so this is a triangular change of basis and the diagonal evaluations are units.
 
-For each $p in P$ put
-$ Y_(p,alpha)=p+u (dif Q(p))^(-1) w_alpha, $
-where $dif Q(p)$ is the Jacobian matrix and $u$ the auxiliary variable of Section 11.6. Then $Q(Y_(p,alpha))\/u$ has constant term $w_alpha$. The evaluation matrix of all monomials of $r$-degree less than $R+C$ for a fixed $C$ on these letters admits a one-sided inverse over $O_L ((u))$. Indeed choose polynomials $l_p$ of ordinary degree at most $q-1$ separating $P$ by the coordinate indicators. They are products of normalized coordinate differences. Evaluate
-$ l_p (Z) product_i (Q_i (Z)\/u)^(beta_i), quad beta in E_R (l). $
-These are in the indicated span when $C$ exceeds the $r$-degrees of the separating polynomials. Their evaluation matrix has constant term the direct sum of the invertible grid matrices.
+At each point $p$ let $Y_p (V)$ be the formal inverse of $Q$ at zero with $Y_p (0)=p$. Its coefficients are integral by recursive solution with the unit Jacobian. In the variable $u$ of Section 11.6 take letters
+$ Y_(p,alpha)=Y_p ((u^(l_i) w_(alpha i))_i). $
+Then $Q_i (Y_(p,alpha))\/u^(l_i)=w_(alpha i)$.
 
-Start with $Z_(R+C)(r,t)$. At its output index evaluate the monomials on the letters $Y_(p,alpha)$, and at its input use the one-sided inverse. The two remaining labels agree, and the parameter now supplies all powers of the coordinates of $t Y_(p,alpha)$. From them form a basis of the order evaluated on those letters and the required powers of $t_i^(d_i) Q_i (Y_(p,alpha))\/u$. These operations use integral Laurent series by the coefficient condition. Only finitely many powers are needed for each fixed $R$.
+We claim that evaluation on these letters from the monomials in $E_(R+C)(r)$ has a right inverse over $O((u))$, for a fixed $C$ independent of $R$. At each $p$ apply inverse grid interpolation to the values of a polynomial $A$ and divide the coordinate for $beta in E_R (l)$ by $u^(l dot beta)$. The result is in $O[[u]]$ with constant term $[V^beta] A(Y_p (V))$, because all omitted monomials have $u$-order at least $R$.
+
+On reduction, these coefficient maps are jointly surjective. Use polynomials $L_p$ giving the point indicators, obtained by products of normalized coordinate differences. Take
+$ L_p (Z) product_i overline(Q)_i (Z)^(beta_i), quad beta in E_R (l), $
+over the residue field. Their $r$-degrees are below $R+C$ for $C$ larger than all indicator degrees. Their coefficient matrix is triangular with identity diagonal blocks by $l$-degree, since substitution at any point gives the indicated monomial times the corresponding indicator plus terms of strictly higher weight. Thus the transformed evaluation has a unit maximal minor over $O[[u]]$. Undo the transformation over $O((u))$. This proves the claim, even with high-degree terms in the original equations.
+
+Start with $Z_(R+C)(r,t)$. At its output index evaluate the monomials on the letters $Y_(p,alpha)$, and at its input use the one-sided inverse. The two remaining labels agree, and the parameter now supplies all powers of the coordinates of $t Y_(p,alpha)$. From them form a basis of the order evaluated on those letters and the required powers of $t_i^(d_i) Q_i (Y_(p,alpha))\/u^(l_i)$. These operations use integral Laurent series by the coefficient condition. Only finitely many powers are needed for each fixed $R$.
 
 The constant term gives the desired action times the grid readings. Using grid interpolation in both endpoint bases as in #result("11.2") recovers $Z_R (l,t^([d]))$ with $alpha+gamma in E_R (l)$. More precisely, the coefficient vector interpolating the monomial of exponent $alpha+gamma$ agrees with its coordinate vector in that range. Outside this range each output exponent $eta$ satisfies $l dot eta<R<=l dot (alpha+gamma)$. Thus the local weight sum $l dot (alpha+gamma-eta)$ is nonnegative and picks out the required array at zero. First apply the specialization rule to the constant term, then extract weight zero by powering. This uses only finitely many $gamma$, since we can start with $l dot gamma<R$. Since $abs(E_(R+C)(r))\/abs(E_R (l)) arrow.r q$, subtraction gives the asserted bound.
 
-*Equality.* Under the additional hypothesis reduce monomials using the given relations. The box $0<=alpha_i<d_i$ spans all functions, by integral separation of the points. Its size is $q$, so it is a basis. The corresponding monomials times $t^alpha$ give a basis of the order, since the coefficient condition makes every reduction in the scaled generators integral. Use the top coefficient pairing as in #result("10.2"). Extracting the first nonzero total exponent in the stated order gives exactly the product of the weighted tensors in #result("11.4") with one weighted site and multipliers $t_i$. This proves the reverse bound.
+*Equality.* Restrict the parameter to the monomials $t^alpha z^alpha$ in the box $0<=alpha_i<d_i$. By #result("10.1") the value dominates that on the reduced points with the same diagonal weights, using formal multipliers of orders $v(t_i)$. On reduction, division by the given equations shows that the box spans all functions. It is a basis since its size is $q$.
+
+Use extraction of the top box coefficient to pair the two module legs, as in #result("10.2"). Indeed products of smaller total exponent in the monomial order have zero top coefficient and the pairing is anti-triangular. Extract the minimum total exponent in the three legs. The argument on powers works for any monomial order, since it respects addition and only polynomially many total exponent vectors occur. This gives exactly the product of the weighted tensors in #result("11.4") with one weighted site, proving the reverse bound.
 ]
 
 #cor("11.6", [Four points])[
 Let $m=2$, $q=4$ and $t_1=t_2$ of order $h$, with residue characteristic different from two. If no three reduced points are collinear, then the value equals twice that of the two-point action with contact $h$ at the same sites. Thus no planar placement or scale distinguishes two such quadrangles by this action.
 ]
 #proof[
-Use $r_1=r_2=1$ and two quadrics, each a product of the lines through the two pairs in a different pairing. Their gradients are independent on reduction at each point. For equality let $U$ be the span of the constant and the two coordinates on the four points. Its annihilator has a generator $c$ with all entries units, by the condition on triples. On $U$ modulo constants the bilinear form $sum_i c_i x_i y_i$ is nonsingular on reduction. Indeed the orthogonal complement of $U$ for this diagonal pairing is exactly the constant line, also on reduction. After finite extension a binary nonsingular form has two independent isotropic directions, with integral representatives independent on reduction since the two roots are simple there. Use them as new coordinates. Their squares belong to $U$, so the hypothesis of #result("11.5") holds with degrees $2,2$. Apply #result("11.1") and extend to collinear sites by continuity.
+Use two quadrics, each a product of the lines through the two pairs in a different pairing. Their gradients are independent on reduction at each point. For equality let $U$ be the span of the constant and the two coordinates on the four points. Its annihilator has a generator $c$ with all entries units, by the condition on triples. On $U$ modulo constants the bilinear form $sum_i c_i x_i y_i$ is nonsingular on reduction. Indeed the orthogonal complement of $U$ for this diagonal pairing is exactly the constant line, also on reduction. After finite extension a binary nonsingular form has two independent isotropic directions, with integral representatives independent on reduction since the two roots are simple there. Use them as new coordinates. Their squares belong to $U$, so the hypothesis of #result("11.5") holds with degrees $2,2$. Apply #result("11.1") and extend to collinear sites by continuity.
 ]
 
 == Recovering the tree of contacts
@@ -1581,6 +1587,36 @@ $ s sum_j p_j y_(sigma(j)), quad p=(64,32,8,1)\/105. $
 Indeed these prefixes bound the shifted Smith sums above. Apply #result("2.2") and the tangent inequality. Start with the pair of contact two with probability $25\/64$, choosing uniformly inside each pair. The averaged weights are $1\/4$ per label. Jensen for the second cost cancels this tangent. Thus zero is optimal and the exponential is $4(105\/64)=2940\/448$.
 
 In the second set take $exp(-s y_i)=8\/7$ on the isolated root $z$, one elsewhere. This shift of magnitude below one affects precisely the prefix minima of size at least two, all involving $z$. The trial gives $(73+32 dot 7\/8)(3+8\/7)\/64=2929\/448$. Moving the parameter perpendicularly by $1\/1024$ preserves separation since the combined log change is at most $2 log(4)\/1024<log(2940\/2929)$.
+
+== A complete intersection at a collision
+
+Let $O=k[[z]]$, $v(z)=1$, and let $F_i (z,X)$, $1<=i<=m$, be formal series in $z$ and $m$ coordinates $X$. Suppose their first homogeneous parts $H_i (z,X)$ have degrees $d_i>0$ and
+$ h_i (X)=H_i (0,X) quad "form a regular sequence". $
+Assume $H_i (1,X)=0$ have $q=product_i d_i$ distinct common solutions over $k$ with invertible Jacobian. Each solution lifts uniquely by formal implicit solution after putting $X=z Z$ and dividing equation $i$ by $z^(d_i)$.
+
+Let $B$ be the order of functions on the lifted sheets generated by $X$ and write $A=k[X]\/(h_1,dots,h_m)$. Denote regular multiplication by $mu$, and the action of $B$ on $O^q$ by $C(B)$. In a homogeneous basis let $mu_A [U]$ weight the parameter index of degree $j$ by $U^j$, where $U$ has Gauss order one. Let $P_d$ be the log value in #result("11.1") for $d$ points of contact one at the given scale and sites, allowing a residue field extension, with $P_1=0$.
+
+#theorem("11.9", [Comparison by the initial equations])[
+At noncollinear sites of width $W$, with $H_k$ from #result("10.1"),
+$ H_k (mu_A)&<= f_s (mu_B)<= W log q, \
+ H_k^G (mu_A [U])&<= f_s (C(B))<=sum_i P_(d_i). $
+Both lines consist of equalities if the homogeneous ideal of the $h_i$ admits homogeneous generators with leading monomials $X_i^(d_i)$ in some linear coordinates and monomial order, possibly over an extension.
+
+For $k=RR$ suppose the $h_i$ vary rationally in one real parameter and have this property at one specialization, possibly at infinity. For each fixed plane functional both lines are equalities outside a countable set of parameters, simultaneously at all noncollinear placements. This conclusion only requires that the other hypotheses hold at the parameters being measured.
+]
+#proof[
+*The two graded algebras.* The Hilbert series of $A$ is $product_i (1+u+dots+u^(d_i-1))$ by successive multiplication by nonzero divisors. Filter functions on the reduced points by total degree. The relations $H_i (1,X)$ have top parts $h_i$, so the associated graded is a quotient of $A$. Both have dimension $q$, so it is $A$.
+
+In $k[[z,X]]\/(F_i)$ set $z=0$ and filter by powers of the maximal ideal. Again the associated graded is a quotient of $A$. Thus any homogeneous monomial basis of $A$ spans this fiber. It generates the full quotient over $O$ by successive approximation modulo powers of $z$, using completeness at the origin. On the lifted points these $q$ monomials are independent, since removing $z^j$ in degree $j$ gives invertible evaluation on reduction by the preceding paragraph. Therefore the quotient identifies with $B$, is free, and the second associated graded is also $A$.
+
+*Lower estimates.* For regular multiplication use #result("10.1") and extract the associated graded multiplication by the minimum of output degree minus the two input degrees. For the normalized action first remove the parameter factors $z^j$ in the monomial basis and apply the weighted statement of #result("10.1"). Over the residue field use the degree filtration of functions on the reduced points on both module legs. Now extract the minimum of the input degrees minus output degree, retaining the formal parameter weights. This gives the two stated lower bounds.
+
+*Upper estimates.* The first follows by generic splitting. For the second write $Q_i (Z)=z^(-d_i) F_i (z,z Z)$. The coefficient of $Z^alpha$ has order at least $abs(alpha)-d_i$, with $abs(alpha)=sum_j alpha_j$. Truncate modulo $z^N$ for $N>q$. Restore exact vanishing on the lifted $Z$ by subtracting the errors times integral point indicators of degree at most $q-1$. These exist by unit separation, and the corrections preserve the coefficient inequalities and the reduced Jacobian. Apply #result("11.5") with $t_i=z$.
+
+*Equality.* Under the monomial hypothesis the top coefficient extraction of #result("11.5") applies to $A$, with and without the formal weights. The extractions give the products of the truncated multiplication tensors of sizes $d_i$ in #result("10.2") and #result("11.4"). Thus the lower bounds attain the upper bounds. Linear changes preserve the degrees, and #result("2.4") permits scalar extension.
+
+Finally choose a homogeneous basis at the indicated specialization. In each relevant degree, complement this basis by multiples of the $h_i$ to a basis of the polynomial space. These bases work generically. Thus the multiplication entries are rational functions regular at the specialization. At fixed sites, outside a countable set each lower bound is at least its value at the specialization by the interpolation argument of #result("3.4"). For the second bound one may extend to $RR((U))$ by #result("2.4"). Apply this to a countable dense set of triples and use continuity in the sites. The upper bounds are independent of the parameter, proving the last assertion.
+]
 
 = Adelic comparison on a tree <adelic>
 

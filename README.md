@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry of finite algebras
 
-[**Paper** · 59 pages](paper.pdf)  ·  [**Application notes** · 29 pages](notes.pdf)
+[**Paper** · 61 pages](paper.pdf)  ·  [**Application notes** · 29 pages](notes.pdf)
 
 Which invariants of a finite algebra can we read by moving one tensor index? We start with the local rules of arithmetic tensor geometry. On a line they force a unique value, computed by optimizing over lattices. On a branching tree they still determine evaluation on the separate points of a split finite scheme. Varying the input lattice connects these formulas to matrix semi-invariants and representations. In the plane a class of evaluation tensors can be reconstructed by integrating measurements on lines. Over a number field one height inequality combines the tree values at all finite places.
 
@@ -32,7 +32,7 @@ For evaluation on the normalization the coefficient is the mean Smith order time
 | What does a derivative measure? | [Theorem C](paper.pdf#page=26) gives the coefficient valuation of a determinant with matrix variables. For representations of a fixed algebra the measurements determine exactly the semisimplification. |
 | What detects an extension? | [Theorem 6.3](paper.pdf#page=19) gives a decay rate at large scale. [Theorem 8.3](paper.pdf#page=28) uses a single placement and scale. Individual matrices suffice to compare the readings over all parameter and module lattices. Agreement tests integral conjugacy on every prescribed lattice. |
 | What survives on a finite scheme? | [Theorem D](paper.pdf#page=32) detects the trace discriminant on three positive arms. [Theorem E](paper.pdf#page=33) identifies labelled derivatives with projected colengths. All tree functionals agree on this derivative for commutative actions. |
-| How do the local measurements fit together? | [Theorem G](paper.pdf#page=54) bounds the sum over finite places by the archimedean height with an entropy correction. For multiplication on a finite étale algebra the optimized bound is exact. The [cyclic algebra example](notes.pdf#page=13) has equality even with the original basis. |
+| How do the local measurements fit together? | [Theorem G](paper.pdf#page=55) bounds the sum over finite places by the archimedean height with an entropy correction. For multiplication on a finite étale algebra the optimized bound is exact. The [cyclic algebra example](notes.pdf#page=13) has equality even with the original basis. |
 | What does one triangle determine? | For an order of functions on a finite group whose group law extends over the base, [Corollary 10.4](paper.pdf#page=42) recovers the complete Smith list of evaluation from the normalized action at all scales. |
 
 For roots that split into equally sized classes at each height, [Theorem 11.7](paper.pdf#page=52) recovers the whole contact tree up to relabelling from one triangle over all scales. For uneven clusters [a four-root example](paper.pdf#page=53) shows that a Smith list alone can give two different readings.
@@ -48,6 +48,8 @@ In a [covariance model](notes.pdf#page=17) two positive sample paths have absolu
 A [six-variance model](notes.pdf#page=21) gives a stronger limitation. The alternating count differs on two intervals of a real parameter. By [Corollary 3.4](paper.pdf#page=10), any countable adaptive sequence of scalar tests on meromorphic tensor families gives the same answers outside a countable exceptional set, for fixed local functionals on trees or in the plane. The [whole family of marked rows](notes.pdf#page=22) recovers the parameter. Direct access to the sample gives additional information.
 
 The [centered Smith orders](notes.pdf#page=16) bound the absolute alternating count by the multiplicity of zero, with the same parity. For every $n\ge 2$ a [single model](notes.pdf#page=26) has $n^2$ real critical sheets with the same labelled colengths and realizes **every allowed count** up to $n$. The construction uses [positive interpolation](notes.pdf#page=25) with the minimum number of variances needed for arbitrary small plane jets of the given degree in fixed coordinates.
+
+[Theorem 11.9](paper.pdf#page=54) compares both actions for a complete intersection using the initial equations. In the [same covariance family](notes.pdf#page=27), for a fixed plane functional the values on the whole fiber agree across the different counts at every triangle outside a countable exceptional set of parameters.
 
 ## Sources and reproduction
 

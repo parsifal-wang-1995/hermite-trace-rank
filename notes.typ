@@ -34,7 +34,7 @@
   labeltext[#number #h(6pt) / #h(6pt) #area]
 }
 #let targets = (
-  "Theorem G": 54,
+  "Theorem G": 55,
   "Theorem F": 39,
   "Corollary 10.4": 42,
   "Theorem B": 24,
@@ -44,6 +44,7 @@
   "Proposition 3.3": 9,
   "Proposition 4.3": 12,
   "Corollary 11.6": 51,
+  "Theorem 11.9": 54,
   "Theorem 11.7": 52,
   "Theorem 11.1": 43,
   "Theorem 10.2": 36,
@@ -822,21 +823,27 @@ The determinant of the scaled Jacobian is $h''(a_i) X^(n-1) G_i'(X)$, by differe
 #labeltext[VI   /   SHARPNESS IN ALL DEGREES]
 = Passing the example to a covariance model <lift>
 
-Use the model of page 25 for $d=n+1$. Choose its weights so that the profile has total jet $epsilon F$ in $x,y,tau$ through degree $n+1$, for a fixed small positive rational $epsilon$. More explicitly, match the jet of $B+epsilon F$ in $S_w$ through this degree, since $B(0)=1$ and $F$ is homogeneous of that degree. This uses the inverse evaluation matrix with the nonzero multinomial factors in the geometric series for $S_w$. The weights can be taken polynomial in $c,tau$ with rational coefficients. They are uniformly positive for bounded $c$ and small $tau$ by the strictly positive solution at $epsilon=0$.
+Use page 25 with $d=n+1$. In $S_w$ match the jet of $B+epsilon F$ through this degree for a small positive rational $epsilon$. Then the profile $log(S_w\/B)$ has total jet $epsilon F$ in $x,y,tau$ since $B(0)=1$ and $F$ is homogeneous. The inverse evaluation matrix, with the multinomial factors from the geometric series, gives weights polynomial in $c,tau$ over $QQ$. They stay positive for bounded $c$ and small $tau$ by positivity at $epsilon=0$.
 
-Substitute $x=tau X,y=tau Y$ and divide the gradient by $epsilon tau^n$. This gives the previous system plus terms of order at least one in $tau$. The four-sheet argument on page 21 therefore applies at every simple solution, preserving all signs. Every series coefficient of the lifted solutions is meromorphic on a neighborhood of the closed parameter interval, since the next coefficient solves a linear system with meromorphic entries and nonzero determinant away from the excluded values.
+Substitute $x=tau X,y=tau Y$ and divide the gradient by $epsilon tau^n$. We get the previous system up to terms of order at least one in $tau$. Thus the sheets lift analytically with the indicated signs. Their series coefficients are meromorphic near the whole closed parameter interval by successive implicit solution.
 
 == Checking the lattice
-The initial forms of the central gradient have degree $n$ and no common projective zero. Indeed such a zero would require $h_i=c$. As in the four-sheet example the associated graded quotient is a homogeneous complete intersection. Its Hilbert series is
-$ (1+z+dots+z^(n-1))^2. $
-Thus the local length is $n^2$. A homogeneous monomial basis also gives a basis at the leading $n^2$ solutions on the previous page. The highest-degree parts of the equations there are the same two forms, so degree reduction spans and the number of points gives independence.
+The two leading forms of the central gradient have degree $n$ and no common projective zero, since that would require $h_i=c$. The proof of Theorem 11.9 gives a monomial basis whose evaluations become invertible on reduction after removing $tau^j$ in degree $j$. Hence the Smith orders have generating polynomial
+$ (1+u+dots+u^(n-1))^2. $
+All Hessian determinants have order $2(n-1)$, so centering subtracts $n-1$. Exactly $n$ entries become zero.
 
-In the integral evaluation matrix factor $tau^j$ out of each row of degree $j$. The remaining matrix is invertible on reduction by the preceding observation. Thus the Smith list contains degree $j$ with the indicated Hilbert multiplicity. Every Hessian determinant has order $2(n-1)$, so centering subtracts $n-1$ throughout. Exactly $n$ entries become zero.
+Choose the same basis off the finitely many zeros of a nonzero basis determinant. Each projected minor is identically zero or has a first nonzero coefficient meromorphic near the compact interval. Outside finitely many poles and zeros all projected colengths are constant. Each sign interval still contains rational parameters.
 
-== Choosing arcs with identical measurements
-Choose a common monomial basis away from the finitely many zeros of a nonzero basis determinant. Each projected minor either vanishes identically or has a first nonzero coefficient meromorphic on a neighborhood of the same compact interval. Discard the poles and zeros of these finitely many leading coefficients. Then every projected colength is constant with the indicated labelling. Each interval of the sign calculation still contains rational parameters. This proves the claim on page 26.
+== What the plane sees
+Divide the first leading form by $c$ and specialize at infinity. Up to constants we get
+$ X^n, quad X^n h'(Y\/X), $
+with leading monomials $X^n,Y^n$ for $Y$ first. Fix a plane functional and exclude a countable set of $c$. On the whole fiber, Theorem 11.9 gives $W log(n^2)$ for regular multiplication. The normalized log value is twice that of $n$ roots of contact one at the same sites, simultaneously on all noncollinear triangles.
 
-For any prescribed countable adaptive experiment in Corollary 3.4 we can also arrange identical answers. Here we allow real parameters depending on the experiment, since the exceptional set can be countably infinite.
+Take a sequence of scales tending to zero with a fixed functional at each scale. Outside the union of the exceptional sets, at parameter angle $beta$ the first losses are
+$ 0 quad "and" quad (1-beta\/pi)(n-1). $
+The corresponding tripod coefficient is $n-1$ for both actions by the Smith list above.
+
+For any prescribed countable adaptive experiment of Corollary 3.4 we may also arrange identical answers. Here the real parameters can depend on the experiment, since the combined exceptional set can be countably infinite.
 
 #topic("VII", "INVERSE PROBLEMS")
 = Two-dimensional endpoints <outlook>
