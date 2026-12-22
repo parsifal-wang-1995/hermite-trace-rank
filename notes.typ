@@ -34,23 +34,24 @@
   labeltext[#number #h(6pt) / #h(6pt) #area]
 }
 #let targets = (
-  "Theorem F": 34,
-  "Corollary 10.4": 37,
+  "Theorem F": 35,
+  "Corollary 10.4": 38,
   "Theorem B": 20,
   "Theorem E": 29,
   "Lemma 2.2": 4,
   "Lemma 2.3": 4,
   "Proposition 3.3": 7,
   "Proposition 4.3": 9,
-  "Corollary 11.6": 47,
-  "Theorem 11.7": 47,
-  "Theorem 11.1": 38,
-  "Theorem 10.2": 31,
+  "Corollary 11.6": 48,
+  "Theorem 11.7": 48,
+  "Theorem 11.1": 39,
+  "Theorem 10.2": 32,
   "Theorem 6.3": 16,
   "Theorem 6.4": 18,
   "Theorem 8.3": 24,
   "Proposition 8.4": 25,
   "Proposition 9.1": 26,
+  "Proposition 9.4": 30,
   "Proposition 9.3": 28,
 )
 #show regex("(Theorem [A-F]|(Theorem|Corollary|Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
@@ -356,17 +357,15 @@ By Theorem 6.4 the value of $C(B)$ on any tripod is forced by its value on a lin
 To see the converse to the immediate inclusion construction, write a restriction as three integral maps $P,Q,R$. All are invertible over the field because the three flattenings have full rank. Contraction of the first leg gives the full diagonal matrix space. Each $(Q e_i)(R e_i)^"T"$ must therefore be rank-one diagonal. The two maps are scaled permutations with the same permutation. After relabelling, $B' subset.eq u B$ for an integral coordinate vector $u$. The unit of $B'$ forces $u^(-1) in B subset.eq O^E$, so all $u_i$ are units. The polynomial $product_i (X-u_i^(-1))$ has unit constant term and implies $u in B$. Hence $u B=B$. Inclusions in both directions force equality by colength.
 
 == What is retained by one line experiment?
-Use sites $0,a,1$ in function, module, output order. Put $b=1-a$, $0<a<1$ and $Z_s (S)=exp Pi(C(B_S))$. On a set $S$ of $m$ sheets let $p$ range over positive probability vectors. Define
-$ G_j=max_(U subset.eq S, abs(U)=j) exp(-s d(U)\/a)
- product_(i in S without U) p_i^(b\/a). $
-In Proposition 9.3 normalize the coordinate shifts by $sum_i exp(-s y_i\/b)=1$ and put $p_i=exp(-s y_i\/b)$. The ratios of consecutive exponential minor maxima then give
-#panel[
-$ Z_s (S)^(1\/a)=min_p sum_(j=1)^m G_j\/G_(j-1). $
-The minimum exists because the shifts are unique modulo constants and the sum is coercive in their spread.
-]
-The only new colength at size $m$ occurs in $G_m$. If the smaller colengths are known, subtract the first $m-1$ terms from $Z_s (S)^(1\/a)$, multiply by $G_(m-1)$ and maximize over $p$. The result is $exp(-s d(S)\/a)$, since any minimizer gives equality.
+Use sites $0,a,1$ in function, module, output order with $0<a<1$. Put $Z_s (S)=exp Pi(C(B_S))$. By Theorem E the labelled readings at any fixed scale give exactly the projected colengths $d(S)$. This includes every projected Smith list, since its first $j$ entries sum to the smallest $d(U)$ on $j$-subsets. The same information has a direct probability interpretation.
 
-Thus at a fixed scale and placement the labelled line table, the mixed derivatives in Theorem E and the projected colengths carry the same information. They give every projected Smith list since its first $j$ entries sum to the smallest $d(U)$ on $j$-subsets. This last description belongs to the classical valuation theory of lattices. See #link("https://arxiv.org/abs/2101.00767")[El Maazouz on the Gaussian entropy map].
+#panel[
+Over $ZZ_p$ take a Haar-uniform random integral function in $B$. In a lattice basis its coefficients are independent uniform $p$-adic integers. For its evaluations $X_i$ and integer thresholds $y_i$, Proposition 9.4 gives
+$ -log_p bb(P)(v(X_i)>=y_i " for all " i)=max_S (sum_(i in S)y_i-d(S)). $
+Include the empty set. The left side is the classical #link("https://arxiv.org/abs/2101.00767")[Gaussian entropy polynomial] evaluated at $y$.
+]
+
+For the two-root order of contact $h$, write $X_1=U$, $X_2=U+p^h V$ with independent uniform $U,V$. At a common nonnegative threshold $l$ the probability is $p^(-max(l,2l-h))$. It drops by a factor of $p$ per step up to $h$ and by $p^2$ after that. The change recovers the contact. Over $RR[[z]]$ one can use the set of possible valuation vectors directly.
 
 == Two observations of the same label
 Take three labels and $w=b_1=b_2=1$ in Theorem 6.4. The extra branches record in basis vectors whether the label is one and whether it is three. Each contributes the entropy of its bit by the matrix rule and the Gibbs formula. Thus with binary entropy $h$, maximize $H(p)+h(p_1)+h(p_3)$. Symmetry gives $p_1=p_3=x$ and differentiation gives $(1-2x)(1-x)=x^2$. The value is $5 log((1+sqrt(5))\/2)$.
@@ -661,7 +660,7 @@ In the first family these coefficients are affine evaluations on the four vector
 == Why all planar evaluations agree
 Both orders contain $tau^2 O^4$ by the Smith list. Use $x=sigma_1\/M$, $y=sigma_2\/M$ for the symmetric collision and the two bit coordinates for the folds. Matching the constant and linear terms gives the order $O[tau x,tau y]$, since quadratics complete interpolation. No three points in either picture are collinear. By Corollary 11.6 both full normalized values are twice the same two-point value. The proper projected orders coincide, and centering shifts all sheets equally.
 
-No permutation and common rescaling match the two relations. Thus the integral actions are inequivalent by Part II.
+Proposition 9.4 also gives identical sets of valuation vectors of integral functions. No permutation and common rescaling match the two relations, so the integral actions are inequivalent by Part II.
 
 == How the signs enter
 Write the Hessian determinants as $J_i=j_i tau^2+O(tau^3)$. Subtract the common constant term from any evaluation vector. By the trace duality of Part IV its trace after division by $J$ has no coefficient of $tau^(-1)$. The vector $(1\/j_i)_i$ is therefore the relation just calculated, up to a common factor. The imbalance of its signs gives the absolute alternating count.

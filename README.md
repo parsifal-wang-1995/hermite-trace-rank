@@ -1,8 +1,10 @@
 # Arithmetic tensor geometry of finite algebras
 
-[**Paper** · 50 pages](paper.pdf)  ·  [**Application notes** · 24 pages](notes.pdf)
+[**Paper** · 51 pages](paper.pdf)  ·  [**Application notes** · 24 pages](notes.pdf)
 
-Which invariants of a finite algebra can we read by moving one tensor index? We start with the local rules of arithmetic tensor geometry. On a line they force a unique value, computed by optimizing over lattices. On a branching tree they still determine evaluation on the separate points of a finite scheme. Varying the input lattice connects these formulas to matrix semi-invariants and representations. In the plane a class of evaluation tensors can be reconstructed by integrating measurements on lines.
+Which invariants of a finite algebra can we read by moving one tensor index? We start with the local rules of arithmetic tensor geometry. On a line they force a unique value, computed by optimizing over lattices. On a branching tree they still determine evaluation on the separate points of a split finite scheme. Varying the input lattice connects these formulas to matrix semi-invariants and representations. In the plane a class of evaluation tensors can be reconstructed by integrating measurements on lines.
+
+For a direct connection to nonlinear algebra, [Theorem E](paper.pdf#page=29) and [Proposition 9.4](paper.pdf#page=30) identify three equivalent data sets. They are the readings on all labelled subsets at one placement and scale, the projected minor orders and the set of coordinatewise valuations of integral functions. Over a local field these also determine the joint valuation law of a Haar-uniform input, and conversely. The [two-variable calculation](notes.pdf#page=7) illustrates the equivalence.
 
 ## Two roots, two geometries
 
@@ -13,11 +15,11 @@ Take $X(X-2)=0$ over the integers localized at $2$, with $v(2)=1$. The order act
 | Regular multiplication | 1/2 | 0 |
 | Evaluation on the two points | 1/2 | 1/3 |
 
-The [worked example](notes.pdf#page=4) explains all four entries. The same numbers hold for the roots $0,t$ over $\mathbb R[[t]]$ with $v(t)=1$. [Theorem 10.2](paper.pdf#page=31) gives zero planar loss for regular multiplication at **every** scale for monogenic orders with étale generic fiber.
+The [worked example](notes.pdf#page=4) explains all four entries. The same numbers hold for the roots $0,t$ over $\mathbb R[[t]]$ with $v(t)=1$. [Theorem 10.2](paper.pdf#page=32) gives zero planar loss for regular multiplication at **every** scale for monogenic orders with étale generic fiber.
 
 If all the roots coincide on reduction, regular multiplication on the tripod becomes constant above a [scale threshold](notes.pdf#page=5). The threshold uses the arm lengths, the number of roots and their minimum contact order.
 
-For evaluation on the normalization the coefficient is the mean Smith order times the exterior angle at the parameter site divided by $\pi$. This holds under the group law hypothesis of [Theorem F](paper.pdf#page=34) and for a common root contact by [Theorem 11.1](paper.pdf#page=38). In the latter case one measurement at any positive scale on a fixed noncollinear triangle determines the contact order.
+For evaluation on the normalization the coefficient is the mean Smith order times the exterior angle at the parameter site divided by $\pi$. This holds under the group law hypothesis of [Theorem F](paper.pdf#page=35) and for a common root contact by [Theorem 11.1](paper.pdf#page=39). In the latter case one measurement at any positive scale on a fixed noncollinear triangle determines the contact order.
 
 ## The argument
 
@@ -28,9 +30,9 @@ For evaluation on the normalization the coefficient is the mean Smith order time
 | What does a derivative measure? | [Theorem C](paper.pdf#page=22) gives the coefficient valuation of a determinant with matrix variables. For representations of a fixed algebra the measurements determine exactly the semisimplification. |
 | What detects an extension? | [Theorem 6.3](paper.pdf#page=16) gives a decay rate at large scale. [Theorem 8.3](paper.pdf#page=24) uses a single placement and scale. Individual matrices suffice to compare the readings over all parameter and module lattices. Agreement tests integral conjugacy on every prescribed lattice. |
 | What survives on a finite scheme? | [Theorem D](paper.pdf#page=27) detects the trace discriminant on three positive arms. [Theorem E](paper.pdf#page=29) identifies labelled derivatives with projected colengths. All tree functionals agree on this derivative for commutative actions. |
-| What does one triangle determine? | For an order of functions on a finite group whose group law extends over the base, [Corollary 10.4](paper.pdf#page=37) recovers the complete Smith list of evaluation from the normalized action at all scales. |
+| What does one triangle determine? | For an order of functions on a finite group whose group law extends over the base, [Corollary 10.4](paper.pdf#page=38) recovers the complete Smith list of evaluation from the normalized action at all scales. |
 
-For roots that split into equally sized classes at each height, [Theorem 11.7](paper.pdf#page=47) recovers the whole contact tree up to relabelling from one triangle over all scales. For uneven clusters [a four-root example](paper.pdf#page=49) shows that a Smith list alone can give two different readings.
+For roots that split into equally sized classes at each height, [Theorem 11.7](paper.pdf#page=48) recovers the whole contact tree up to relabelling from one triangle over all scales. For uneven clusters [a four-root example](paper.pdf#page=50) shows that a Smith list alone can give two different readings.
 
 The inverse over all lattices uses an algebraically closed extension with real value group. The labelled inverse requires a separate observation for each chosen subset. [Theorem 6.4](paper.pdf#page=18) proves uniqueness for several observations of the same label along separate branches. Each observation contributes a matrix formula, and one common probability distribution combines them. This includes evaluation on the normalization. Uniqueness for general tensors on branching trees remains open here.
 
@@ -38,7 +40,7 @@ The inverse over all lattices uses an algebraically closed extension with real v
 
 The notes cover [integral actions](notes.pdf#page=7), [normalization](notes.pdf#page=9), [curve singularities](notes.pdf#page=13) and [real critical points](notes.pdf#page=15).
 
-In a [covariance model](notes.pdf#page=17) two positive sample paths have absolute alternating Morse counts **2 and 0**. [Regular multiplication](notes.pdf#page=19) and [evaluation on the normalization](notes.pdf#page=20) give identical scalar values on every labelled subset, for every planar placement and scale. [Corollary 11.6](paper.pdf#page=47) explains the four-point calculation. A linear relation retained by the integral action distinguishes the two cases.
+In a [covariance model](notes.pdf#page=17) two positive sample paths have absolute alternating Morse counts **2 and 0**. [Regular multiplication](notes.pdf#page=19) and [evaluation on the normalization](notes.pdf#page=20) give identical scalar values on every labelled subset, for every planar placement and scale. [Corollary 11.6](paper.pdf#page=48) explains the four-point calculation. Even the sets of valuation vectors agree. A linear relation retained by the integral action distinguishes the two cases.
 
 ## Sources and reproduction
 

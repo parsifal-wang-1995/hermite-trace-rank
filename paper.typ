@@ -21,7 +21,7 @@
     #align(center, counter(page).display())
   ])
 #set text(font: "Libertinus Serif", size: 11.1pt, fill: ink, lang: "en", hyphenate: true)
-#set par(leading: 0.611em, spacing: 0.94em, justify: true)
+#set par(leading: 0.606em, spacing: 0.94em, justify: true)
 #set heading(numbering: "1.1", supplement: [Section])
 #show heading.where(level: 1): it => block(above: 15pt, below: 8pt, sticky: true)[
   #set text(size: 16pt, fill: accent)
@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. They agree on a line and on tensors with a shared label observed along separate branches of a tree. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. At a fixed placement and scale, varying the parameter and module lattices tests integral conjugacy. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant in the valuation scale. When a group law extends over the order we reconstruct planar evaluation tensors from line values. Their first loss weights the discriminant by the exterior angle. For uniformly branching root clusters one triangle recovers the contact tree.
+  *Abstract.* We construct the largest local functional of arithmetic tensor geometry on a metric tree over a real-valued nonarchimedean field. It minimizes a sum of matrix costs over lattices. All local functionals agree on paths and on a shared label observed along separate branches. Moving an input admits a left inverse, which identifies a mixed derivative with the valuation of a matrix semi-invariant. For algebra representations this recovers the semisimplification. Varying both lattices at one placement and scale tests integral conjugacy. Labelled evaluations recover a tropical entropy polynomial and, over local fields, a joint valuation law. On a tripod regular multiplication detects the discriminant. In the plane its value is constant for monogenic orders with étale generic fiber. For evaluation on the normalization we give angular reconstruction formulas and recover uniformly branching contact trees from one triangle.
 ]
 
 = Introduction <intro>
@@ -94,7 +94,7 @@ The linear term is forced on the tree. In the plane #result("10.2") gives full v
   [#result("B")], [An inverse for the operation of moving one input.],
   [#result("C")], [The mixed derivative and a determinant with matrix variables.],
   [#result("D")], [The discriminant as the first loss on a tripod.],
-  [#result("E")], [The character formula and recovery of projected colengths.],
+  [#result("E")], [Character measurements, projected minors and tropical entropy.],
   [#result("F")], [Planar reconstruction and the angular discriminant formula.])
 
 #pagebreak(weak: true)
@@ -106,20 +106,20 @@ Here the same module lattice is used at the two ends. The limit is independent o
 
 For a commutative action let $chi_i$ be the distinct characters over a splitting extension and $mu_i$ their relative multiplicities. Write $Gamma$ for the image of $P$ under the joint character map. The formula is
 $ R_X (P;t)= min_y ( t log sum_j exp(-frac(alpha_j (Gamma,D(y)),t))-sum_i mu_i y_i ). $
-Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders. For commuting operators #result("6.4") and #result("E") force this derivative even without assuming maximality on the tree. It also specifies what is lost. The derivative depends on the multiplicities and the character lattice. The original finite-scale value can detect the failure of an integral splitting.
+Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders. For commuting operators #result("6.4") and #result("E") force this derivative even without assuming maximality on the tree. The derivative depends on the multiplicities and the character lattice. The original action at finite scale can detect the failure of an integral splitting.
 
-For a general square linear family a determinant with matrix variables takes the place of the characters. The inverse in #result("B") shows that all measurements at *one* ratio $t$, with the input lattice allowed to vary, are equivalent to the normalized valuation of that determinant on lattices. For algebra representations this identifies the semisimplification (#result("8.2")). At a single placement and scale the supremum of the discrepancy over all parameter and module lattices reduces to that of individual matrices. Its vanishing characterizes integral conjugacy on each prescribed lattice (#result("8.3")). For arbitrary linear families an enlargement of the parameter space gives a criterion for left-right orbit closure intersection up to a unit scalar (#result("8.4")).
+For a general square linear family a determinant with matrix variables takes the place of the characters. The inverse in #result("B") shows that all measurements at *one* ratio $t$, with the input lattice allowed to vary, are equivalent to the normalized valuation of that determinant on lattices. For algebra representations this identifies the semisimplification (#result("8.2")). At one placement and scale varying both lattices reduces the conjugacy test to individual matrices (#result("8.3")). For arbitrary linear families an enlargement of the parameter space gives a criterion for left-right orbit closure intersection up to a unit scalar (#result("8.4")).
 
 == Relation to previous work
 We use the local rules in #citekey("ATG"). Our width agrees with those rules on a line and on each fixed planar triple. A general metric tree is a separate geometry. For the action of an order on its two generic points, #result("6.3") distinguishes these geometries by the large-scale decay of one tensor. No comparison across places of a number field is asserted.
 
 For three collinear sites with trivial valuation the normalized exponential of the value is an edge case of Strassen's upper support functional. Alman, Li and Pratt prove the corresponding extraction and rigidity results #citekey("ALP"). For complex tensors the quantum functionals of #citekey("CVZ") agree with the support functionals for singleton weights #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for non-crossing cuts with the upper quantum functional #citekey("VZ"). The tree formula specializes to their characterization. Using exterior interpolation #citekey("EG"), #result("6.2") gives a quantitative reconstruction from Koszul flattenings. The proof of the product rule extends a determinant and permutation argument of Barez #citekey("Ba") to prescribed flags. We give a proof of the coefficient step in positive characteristic.
 
-The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey("DM2") and are related to lattice optimization for the Dieudonné determinant #citekey("HI"). The trace discriminant and semisimplification are classical. Our comparison identifies the position and scale experiments that recover them, including the hypotheses on the lattices that may be varied.
+The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey("DM2") and are related to lattice optimization for the Dieudonné determinant #citekey("HI"). The trace discriminant and semisimplification are classical. For the tropical entropy polynomial of #citekey("EM1") and #citekey("EM2"), #result("9.4") gives an exact comparison with tensor measurements over all scales.
 
 
 == Organization
-The tree theorem is proved first. Section 3 gives a finite polynomial model. Sections 4 and 5 prove the sum and product rules. Section 6 proves maximality, path rigidity, the decay formula and the formula for a shared label. Sections 7–9 concern lattices, matrix families and orders. Sections 10 and 11 treat the plane, including the recovery of a contact tree in #result("11.7").
+Sections 2–6 prove the tree formula and rigidity results. Sections 7–9 treat the inverse problem for lattices, matrix families and orders. Sections 10–11 treat the plane, including the contact tree inverse in #result("11.7").
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -565,7 +565,7 @@ The tripod with the same pairwise distances has distance $b$ from its middle lea
 
 == A shared label with several observations
 
-Place copies of a label $i$ at a set $S$ spanning a subtree of length $w>0$. Attach $k$ segments of lengths $b_j>0$ to this subtree, disjoint except possibly at their attachment points. At the new endpoints $B_j$ put the columns $u_(j i)!=0$ of matrices $U_j$, indexed by the same label. Thus with $[i]_x$ the $i$th basis vector at $x$ the tensor is
+Place copies of a label $i$ at a set $S$ spanning a subtree of length $w>=0$. Attach $k$ segments of lengths $b_j>0$ to this subtree, disjoint except possibly at their attachment points. At the new endpoints $B_j$ put the columns $u_(j i)!=0$ of matrices $U_j$, indexed by the same label. Thus with $[i]_x$ the $i$th basis vector at $x$ the tensor is
 $ T=sum_(i=1)^n (limits(⨂)_(x in S) [i]_x) ⊗ (limits(⨂)_(j=1)^k u_(j i)). $
 
 For a probability vector $p$ on the labels define
@@ -575,7 +575,7 @@ where $U_j (y)$ scales column $i$ by order $-y_i$, after extension. Smith prefix
 #theorem("6.4", [Evaluation on a tree])[
 Every local functional on the tree gives
 $ f_s (T)=max_p (w H(p)+sum_j C_j (p)). $ <observation-price>
-The maximizing distribution is unique. With one observation this is the value on a line with the observation first, followed by two copies of the label at gaps $b_1,w$. If $abs(S)=2$ and $k=1$, this line value is also a lower bound using only the rules on the original triple with its subset widths.
+For $w>0$ the maximizing distribution is unique. With one observation this is the value on a line with the observation first, followed by two copies of the label at gaps $b_1,w$. If $abs(S)=2$ and $k=1$, this line value is also a lower bound using only the rules on the original triple with its subset widths.
 ]
 #proof[
 *Fixing letter counts.* In the $N$th power group the words by their letter counts. For a class $I$ let $U_(j I)$ have columns $u_(j i_1) ⊗ dots ⊗ u_(j i_N)$ on its words. We first prove
@@ -586,7 +586,7 @@ Fix a class of size $m$. For one observation suppress the subscript $j$. Let $r$
 
 Put $l=ceil(m\/r)$. Take $l$ independent uniform translates. Each word is covered with probability $1-(1-r\/m)^l>=1\/2$. Do this independently for all observations. Some choice covers at least $m\/2^k$ words simultaneously. Keep those words on the shared legs and for each observation assign each such word $i$ to a covering group $h=h(i)$, $0<=h<l$.
 
-*Recovering the group at the observation.* Partition $S$ into two nonempty sets whose hulls after adjoining the attachment point meet only there. Group the branches there, using a singleton if the attachment is an endpoint. Let the two lengths be $w_1,w_2$, summing to $w$. Supply a common label $0<=a<l$ on the first part and $B$, and another $0<=c<2l$ on the second part and $B$. Their total cost is
+*Recovering the group at the observation.* Partition $S$ into two nonempty sets whose hulls after adjoining the attachment point meet only there. Group the branches there, using a singleton if the attachment is an endpoint. For $w=0$ use the sole site in both parts. Let the two lengths be $w_1,w_2$, summing to $w$. Supply a common label $0<=a<l$ on the first part and $B$, and another $0<=c<2l$ on the second part and $B$. Their total cost is
 $ (b+w_1) log l+(b+w_2) log(2l). $
 
 Keep exactly $c=a+h(i)$. Indeed
@@ -602,7 +602,7 @@ $ sum_i exp(-s alpha_i\/b)<=(1+log m)max_i i exp(-s alpha_i\/b). $
 
 Apply the matrix sum bound and projection to any class in the powers. Divide by $N$ to get
 $ L_(b_j,s)(U_j (y))=sup_(p " rational") (g_j (p)+s p dot y). $
-Thus $g_j<=C_j$, with equality in the interior by a supporting hyperplane. Such a hyperplane also majorizes the rational boundary values by concavity on segments to them. Each $C_j$ is finite, concave and upper semicontinuous. Finiteness follows by testing $y=0$ and by bounding the matrix value below by its largest entry value. The entropy term makes the maximum unique and interior, since mixing with the uniform law at a missing coordinate gains order $-epsilon log epsilon$ against linear losses. Stirling's formula in the class estimate gives the upper bound. Taking common multiples at each rational interior $p$, then approximating the maximizer, gives the lower bound.
+Thus $g_j<=C_j$, with equality in the interior by a supporting hyperplane. Such a hyperplane also majorizes the rational boundary values by concavity on segments to them. Each $C_j$ is finite, concave and upper semicontinuous. Finiteness follows by testing $y=0$ and by bounding the matrix value below by its largest entry value. For $w>0$ the entropy term makes the maximum unique and interior. Mixing with the uniform law at a missing coordinate gains order $-epsilon log epsilon$ against linear losses. For $w=0$ the same mixing still approximates any boundary maximum from the interior. Stirling's formula in the class estimate gives the upper bound. Taking common multiples at each rational interior $p$, then approximating the maximizer, gives the lower bound.
 ]
 
 An observation inside the hull can instead use a free copy of the label by #result("6.2"), since copying at an existing site is free and discarding is allowed. With the label available each column is equivalent by integral maps to an entry of minimum order. Its contribution inside the maximum is $-s sum_i p_i nu(u_i)$.
@@ -878,42 +878,81 @@ $ I=limits(⊕)_i I_i, quad L=limits(⊕)_i z^(y_i) I_i $
 with $I_i$ the projections of $I$, by using the scaled coordinate idempotents. For these fixed $I,L$ the second bound is attained when $A=limits(⊕)_i z^(a y_i\/w) I_i$. By #result("2.3") this intermediate lattice is unique up to homothety. Hence the original $A$ splits.
 ]
 
-== Recovering the projected colengths
+== Recovering the projected minors
 
-We now return to the mixed derivative in Section 1. Define
-$ d(S)=d("pr"_S Gamma), quad d(emptyset)=0 $
-using the determinant in the indicated coordinates. These are colengths in a discrete valuation ring with uniformizer order one, by Smith reduction. After extension they are measured in the original valuation units.
+Let $U$ over any field of Section 2 have nonzero columns $u_i$ indexed by $E$. Put
+$ d_U (S)=nu(limits(⋀)_(i in S) u_i), quad d_U (emptyset)=0. $
+This is the least order of a minor using all columns in $S$, infinite for dependent columns. For columns of character evaluations on a basis of $B$ it equals $d(S)=d("pr"_S Gamma)$, the projected colength in uniformizer units.
 
-#theorem("E", [Character formula and inversion])[
-For the commutative action above the mixed derivative is the same for every choice of tree functionals at the successive scales. In particular,
-$ R_X (B;t)=R_mu (t):=min_y (K_t (Gamma,D(y))-mu dot y). $
-For each nonempty labelled subset $S$ choose one copy of each of its characters, with any stable module lattice in that representation, and denote its derivative by $R_S (t)$. At any fixed $t>0$, for every cutoff $k$ the data
-$ (R_S (t))_(1<=abs(S)<=k) quad "and" quad (d(S))_(1<=abs(S)<=k) $
-determine one another. For $k=r$ they determine every $R_mu (t')$ at every positive ratio $t'$ for these characters.
+Let $Z_U (S;b,w,s)$ be the log value with one observation $U$ restricted to $S$ in #result("6.4"), with observation length $b$ and shared length $w$. In its notation put
+$ R_p^U (t)=inf_y (L_(t,1)(U(y))-p dot y), quad R_S^U (t)=R_("unif"(S))^(U_S)(t), $
+where $U_S$ keeps the columns in $S$. For character evaluations omit the superscript.
+
+#theorem("E", [Character formula and labelled inversion])[
+For a commutative action as in #result("9.3"), every choice of tree functionals at successive scales gives the same mixed derivative,
+$ R_X (B;t)=R_mu (t)=min_y (K_t (Gamma,D(y))-mu dot y). $
+In particular $R_S (t)$ uses one copy of each character in $S$ with any stable module lattice.
+
+For arbitrary $U$ fix $b,w,s,t>0$. On the nonempty subsets of size at most $k$, each of the three labelled tables
+$ (Z_U (S;b,w,s))_S, quad (R_S^U (t))_S, quad (d_U (S))_S $
+determines the other two. With all subsets they determine every $R_p^U (t')$ for every $t'>0$.
 ]
 #proof[
-By #result("9.3") each value is bounded below by the evaluation value and above by the largest value of the original action. Both bounds have the same mixed derivative by #result("C") and #result("8.2"). This works for any full parameter lattice. Thus the two inversions in #result("C") still hold in this case.
+By #result("9.3") each action value lies between the evaluation value and the largest value of the original action. Both bounds have the same mixed derivative by #result("C") and #result("8.2"), also on varying the full parameter lattice. Thus both inversions in #result("C") hold here.
 
-Simultaneous triangularization factors $D_g$ into a product of determinants of the character combinations of the auxiliary matrices. The factor for character $i$ has least coefficient order $g y_i$ in a basis of $J$, by taking only a matrix variable attaining the smallest character order. The Gauss valuation is multiplicative, so $kappa_X (J)=sum_i mu_i y_i$. Projection to the characters gives the lower bound in the proposed formula from #result("C"). For the upper bound split $B$ into its kernel under the character map and a lift of $Gamma$. Use the corresponding lift of $D(y)$, enlarging the kernel lattice by order $-M$. The extra Smith entries of order $M$ disappear as $M$ tends to infinity. A minimum exists since $K_t (Gamma,D(y))>=max_i y_i$ and subtracting a strictly positive weighted mean gives coercivity modulo common shifts. It is unique modulo constants by #result("2.3").
+Triangularization factors the enlarged determinant into determinants for the characters. In a basis of a parameter lattice $J$ the factor for $i$ has coefficient order $g y_i$, where $y_i$ is the least order of $chi_i$ on $J$. Use only one matrix variable attaining this order. Hence $kappa_X (J)=sum_i mu_i y_i$ by the Gauss valuation. Projection to the characters gives the lower bound in the stated minimum from #result("C"). For the upper bound split $B$ into the kernel of evaluation and a lift of $Gamma$. Lift $D(y)$ and enlarge the kernel lattice by order $-M$. The extra Smith terms of order $M$ disappear as $M$ grows. The matrix for $Gamma$ in $D(y)$ is the transpose of $U(y)$ up to redundant source columns. The minimum exists since $K_t (Gamma,D(y))>=max_i y_i$ gives coercivity modulo constants. It is unique modulo constants by #result("2.3").
 
-The least order of a $j$-minor from $Gamma$ to $D(y)$ is
-$ h_j (y)=min_(abs(U)=j)(d(U)-sum_(i in U) y_i). $
-Indeed projection to $U$ gives a generating matrix of that projected lattice. Taking consecutive differences therefore computes the objective from $d$. On a subset $S$ of size $m$ use the same formula with $U subset.eq S$ and normalize $sum_(i in S)y_i=0$. Put $G_j (y)=exp(-h_j (y)\/t)$ and $G_0=1$. The last numerator $G_m=exp(-d(S)\/t)$ is independent of $y$. Hence
-$ exp(R_S (t)\/t)=min_y sum_(j=1)^m frac(G_j (y),G_(j-1)(y)), $
-$ exp(-d(S)\/t)=max_y G_(m-1)(y)
- ( exp(R_S (t)\/t)-sum_(j=1)^(m-1) frac(G_j (y),G_(j-1)(y)) ). $
-The first identity gives the inequality in the second for every trial, and equality at a minimizer. This recovers the colengths inductively from the proper subsets.
+For $S$ of size $m$ write $y(I)=sum_(i in I)y_i$ and normalize $y(S)=0$. Both readings have the form
+$ A=min_y (L_(tau,1)(U_S (y))+B(y)). $
+For $R_S^U (t)$ take $tau=t,B=0$. For $Z_U (S;b,w,s)\/s$ take
+$ tau=b\/s, quad B(y)=(w\/s)log sum_(i in S) exp(-s y_i\/w). $
+Indeed the Gibbs maximum in #result("6.4") at fixed $y$ gives this upper bound. A minimum exists since the matrix term is at least $max_i y_i-max_i nu(u_i)$, and $B>=0$ on the given hyperplane. At a minimizer the Gibbs probabilities give a subgradient of the convex matrix term by cancellation with $nabla B$. Constant shifts leave this second objective unchanged. Thus the same $y$ minimizes at the fixed Gibbs probabilities, proving equality.
+
+The exponentials of the negative Smith prefixes divided by $tau$ are
+$ G_j (y)=max_(I subset.eq S,abs(I)=j) exp((y(I)-d_U (I))\/tau), quad G_0=1. $
+Consequently $exp(A\/tau)$ is the minimum of $exp(B(y)\/tau) sum_j G_j\/G_(j-1)$, summing through the rank. This computes both tables from the minors. The same prefixes give $R_p^U$ directly.
+
+Conversely if a proper subset is dependent then $d_U (S)=infinity$. Otherwise $G_(m-1)>0$, and
+$ exp(-d_U (S)\/tau)=max_y G_(m-1)(y)
+ (exp((A-B(y))\/tau)-sum_(j=1)^(m-1) frac(G_j (y),G_(j-1)(y))). $
+Indeed the last numerator $G_m$ is constant, possibly zero. The minimum formula bounds the right side above by it and gives equality at a minimizer. Induct on $m$.
 ]
 
-The inverse uses separate labelled representations. A single unlabelled scalar is a weaker observation. For a split order the experiment recovers the projected colengths of its inclusion in the normalization $O^r$.
-
-== Combining observations
-
-For a probability vector $p$ put $R_p$ equal to the first formula of #result("E") on its support. For the split action in #result("9.3"), #result("6.4") gives
+For a split action with multiplicities $m_i$, #result("6.4") gives the value in #result("9.3") as
 $ max_p (w H(p)+w sum_i p_i log m_i+s R_p (b\/s)). $ <reassemble>
-Indeed average the label probabilities over permutations within each character, so $p_i$ is shared equally by its $m_i$ copies. Repeated identical columns do not affect the finite Smith orders. Missing coordinates can be sent to minus infinity.
+The $p_i$ are total probabilities on characters, shared equally by their copies by symmetry. In general, if observation $j$ uses the character $pi_j (i)$ for label $i$, push $p$ forward to $p^j$ by $pi_j$. Then $C_j (p)=s R_(p^j)(b_j\/s)$ for that order. Within identical columns only the largest shift affects any Smith order. Raising all shifts to this maximum minimizes the objective there. Missing coordinates can be sent to minus infinity. Thus the separate labelled tables and the maps $pi_j$ suffice for the joint value.
 
-More generally let observation $j$ evaluate an order on a set of characters and take its column at the character $pi_j (i)$ for label $i$. Use one common distribution $p$ on the labels. Push $p$ forward by $pi_j$ to $p^j$. Then $C_j (p)=s R_(p^j)(b_j\/s)$ for that order. Indeed within each group of identical columns only the largest shift affects any Smith order. Raising all shifts to this maximum minimizes the objective there. Thus the individual labelled colength tables and the maps $pi_j$ suffice for the joint value.
+== The tropical entropy polynomial
+
+For $U$ with $l$ rows let $Lambda=U^"T" O^l$. Use the entropy polynomial of #citekey("EM1") and #citekey("EM2"),
+$ Psi_U (y)=max_(I subset.eq E)(y(I)-d_U (I)), quad y in RR^E. $
+The following comparison includes rectangular matrices and finite residue fields. We keep the actual valuation vectors, with infinite coordinates allowed.
+
+#prop("9.4", [Valuation vectors and sharp comparison])[
+The full tables in #result("E"), $Psi_U$, and the set $ {v(x):x in Lambda}$ of coordinatewise valuations determine one another. Over a nonarchimedean local field with normalized valuation they are also equivalent to the joint law of $v(U^"T" X)$ for $X$ Haar-uniform on $O^l$.
+
+For two matrices on the same labels put $delta=max_(I!=emptyset) abs(d_U (I)-d_V (I))\/abs(I)$, giving identical infinities difference zero. At fixed $b,w>0$,
+$ sup_(S!=emptyset,s>0) frac(abs(Z_U (S;b,w,s)-Z_V (S;b,w,s)),s)
+ =sup_(S!=emptyset,t>0) abs(R_S^U (t)-R_S^V (t))=delta. $
+]
+#proof[
+*Valuation vectors.* Recover $d_U (I)$ as $sup_y (y(I)-Psi_U (y))$ by taking $y$ large positive on $I$ and large negative elsewhere. Integer arguments suffice. For $y$ in the value group let
+$ L_y={a in O^l:v(U^"T" a)>=y}. $
+Its determinant order is $Psi_U (y)$ by Smith reduction, the sum of the negative parts of the finite orders of $U(y)$. Thus over a local field with residue size $Q$ and normalized valuation the joint upper tail is $Q^(-Psi_U (y))$ at integral $y$, as in #citekey("EM1"), Theorem 3.5.
+
+To test exact finite values $y$, reduce the forms $z^(-y_i) u_i^"T"$ on $L_y$. For any subset $J$ their residue rank is the right derivative at zero of $Psi_U (y+t bold(1)_J)$. Indeed the added determinant cost is $sum_a (t-alpha_a)_+$ for the orders of the indicated forms on $L_y$. Real shifts may be computed after extension, since the Smith bases still compute $L_y$ there. Exact values occur precisely if all reduced forms can be simultaneously nonzero. For infinite residue field test each separately by finite avoidance. For finite residue size $Q$ the proportion avoiding all zeros is $sum_J (-1)^abs (J) Q^(-"rank"_J)$ by inclusion and exclusion.
+
+For prescribed infinite coordinates restrict to their common kernel. Choose an independent subset $J$ spanning their columns. On the kernel the new minor orders on the remaining labels are $d_U (I union J)-d_U (J)$. Indeed split the integral kernel off by Smith reduction. In any nonzero minor containing the columns $J$ all complementary rows must occur, giving the determinant factor of order $d_U (J)$. Conversely compute $d_U (I)$ from valuation vectors by adding labels in order. Each increment is the least valuation at the new label when all preceding coordinates are infinite, by the same kernel identity. Stop at the first infinite increment.
+
+*Comparison.* With $lambda=s\/b$ the integral in #result("2.2") gives
+$ exp(L_(b,s)(U(y))\/b)=lambda^2 integral_RR exp(-lambda x) Psi_U (y+x bold(1)) dif x. $ <tropical-transform>
+For finite $delta$, $Psi_U (y)$ lies between $Psi_V (y-delta bold(1))$ and $Psi_V (y+delta bold(1))$. Translation in the integral bounds the matrix discrepancy by $s delta$, also on all subsets. Both upper bounds now follow from the infima in #result("E").
+
+On $m$ independent columns, Jensen and the trial $y=0$ give
+$ Z_U (S;b,w,s)&=(w+b)log m-s d_U (S)\/m+O(s^2), \
+ R_S^U (t)&=t log m-d_U (S)\/m+O(1\/t) $
+at zero and infinity respectively. If the other rank is smaller, its matrix contribution at zero shifts is bounded above using that smaller rank, making both suprema infinite. Otherwise these limits give the reverse bounds.
+]
 
 = Comparison with the plane <plane>
 
@@ -1446,6 +1485,8 @@ In the second configuration put $exp(-s y_i)=8\/7$ on the isolated root $z$ and 
 #bib("DM1")[H. Derksen and V. Makam. _Polynomial degree bounds for matrix semi-invariants._ #arxiv("1512.03393"), Theorem 1.8.]
 #bib("DM2")[H. Derksen and V. Makam. _Algorithms for orbit closure separation for invariants and semi-invariants of matrices._ #arxiv("1801.02043"), Section 2.2.]
 #bib("EG")[OpenAI. _Euclidean geometry in the asymptotic spectrum of tensors._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L407-L493")[Relocating one tensor index, Section 3.2].]
+#bib("EM1")[Y. El Maazouz. _The Gaussian entropy map in valued fields._ #arxiv("2101.00767"), Theorem 3.5.]
+#bib("EM2")[Y. Elmaazouz. _How to tropicalize a non-Archimedean lattice._ #arxiv("2512.12127"), Theorem 1.10.]
 #bib("FK")[V. Franjou and W. van der Kallen. _Power reductivity over an arbitrary base._ #arxiv("0806.0787"), Proposition 6 and Theorem 12.]
 #bib("GNW")[C. Greene, A. Nijenhuis and H. S. Wilf. #link("https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/greene.nijenhuis.wilf.pdf")[_A probabilistic proof of a formula for the number of Young tableaux of a given shape._] Advances in Mathematics *31* (1979), 104–109.]
 #bib("Hir")[H. Hirai. _Convex analysis on Hadamard spaces and scaling problems._ #arxiv("2203.03193").]
