@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry of finite algebras
 
-[**Paper** · 75 pages](paper.pdf)  ·  [**Application notes** · 29 pages](notes.pdf)
+[**Paper** · 74 pages](paper.pdf)  ·  [**Application notes** · 29 pages](notes.pdf)
 
 Which invariants of a finite algebra can we read by moving one tensor index? In arithmetic tensor geometry the positions of the indices specify how much it costs to share a label. On a tree we can calculate the largest value in two equivalent ways.
 
@@ -26,11 +26,11 @@ The [worked example](notes.pdf#page=4) explains all four entries. The same numbe
 
 If all the roots coincide on reduction, regular multiplication on the tripod becomes constant above a [scale threshold](notes.pdf#page=5). The threshold uses the arm lengths, the number of roots and their minimum contact order.
 
-For evaluation on the normalization the coefficient is the mean Smith order times the exterior angle at the parameter site divided by $\pi$. This holds under the group law hypothesis of [Theorem F](paper.pdf#page=53) and for a common root contact by [Theorem 11.1](paper.pdf#page=57). In the latter case one measurement at any positive scale on a fixed noncollinear triangle determines the contact order.
+For evaluation on the normalization the coefficient is the mean Smith order times the exterior angle at the parameter site divided by $\pi$. This holds under the group law hypothesis of [Theorem F](paper.pdf#page=52) and for a common root contact by [Theorem 11.1](paper.pdf#page=56). In the latter case one measurement at any positive scale on a fixed noncollinear triangle determines the contact order.
 
 The same discriminant coefficient can be read without specifying sites. [Theorem 9.5](paper.pdf#page=44) recovers it from lengths of quotients of ideal products in tensor powers. For Gorenstein orders these are lengths of $\mathrm{Tor}_1$ groups. In the [two-root example](notes.pdf#page=10) the one-copy slice cost is constant, while the tensor square already detects the collision.
 
-In residue characteristic zero there is a sharp second term. If $b_N$ is the largest such length for the two roots $0,t$ over $\mathbb R[[t]]$, then
+The sharp second term holds in every residue characteristic. For example, let $b_N$ be the largest such length for the two roots $0,t$ over $k[[t]]$. Then
 
 $$
 \frac{b_N}{2^N}=\frac{N}{2}-\sqrt{N\log N}+o(\sqrt{N\log N}).
@@ -48,9 +48,9 @@ More generally the correction coefficient is twice the distance from the evaluat
 | What detects an extension? | [Theorem 6.3](paper.pdf#page=19) gives a decay rate at large scale. [Theorem 8.3](paper.pdf#page=37) uses a single placement and scale. Individual matrices suffice to compare the readings over all parameter and module lattices. Agreement tests integral conjugacy on every prescribed lattice. |
 | What survives on a finite scheme? | [Theorem D](paper.pdf#page=40) detects the trace discriminant on three positive arms. [Theorem E](paper.pdf#page=42) identifies labelled derivatives with projected colengths. All tree functionals agree on this derivative for commutative actions. |
 | How do the local measurements fit together? | [Theorem G](paper.pdf#page=69) bounds the sum over finite places by the archimedean height with an entropy correction. For multiplication on a finite étale algebra the optimized bound is exact. The [cyclic algebra example](notes.pdf#page=13) has equality even with the original basis. |
-| What does one triangle determine? | For an order of functions on a finite group whose group law extends over the base, [Corollary 10.4](paper.pdf#page=56) recovers the complete Smith list of evaluation from the normalized action at all scales. |
+| What does one triangle determine? | For an order of functions on a finite group whose group law extends over the base, [Corollary 10.4](paper.pdf#page=55) recovers the complete Smith list of evaluation from the normalized action at all scales. |
 
-For roots that split into equally sized classes at each height, [Theorem 11.7](paper.pdf#page=66) recovers the whole contact tree up to relabelling from one triangle over all scales. For uneven clusters [a four-root example](paper.pdf#page=67) shows that the Smith list $0,1,3,6$ can give two different readings. Their squared distances to the diagonal lattices divided by four are $5$ and $37/8$ respectively.
+For roots that split into equally sized classes at each height, [Theorem 11.7](paper.pdf#page=65) recovers the whole contact tree up to relabelling from one triangle over all scales. For uneven clusters [a four-root example](paper.pdf#page=67) shows that the Smith list $0,1,3,6$ can give two different readings. Their squared distances to the diagonal lattices divided by four are $5$ and $37/8$ respectively.
 
 By [Theorem 2.4](paper.pdf#page=5) every local functional extends to any valued field extension with all original measurements preserved. This justifies passing to a splitting field. For a Gauss valuation [Corollary 2.5](paper.pdf#page=6) constructs a largest extension from coefficients of tensor powers. The inverse over all lattices uses an algebraically closed extension with real value group.
 

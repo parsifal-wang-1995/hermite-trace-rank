@@ -35,8 +35,8 @@
 }
 #let targets = (
   "Theorem G": 69,
-  "Theorem F": 53,
-  "Corollary 10.4": 56,
+  "Theorem F": 52,
+  "Corollary 10.4": 55,
   "Theorem B": 33,
   "Theorem E": 42,
   "Lemma 2.2": 4,
@@ -45,8 +45,8 @@
   "Proposition 4.3": 12,
   "Corollary 11.6": 65,
   "Theorem 11.9": 68,
-  "Theorem 11.7": 66,
-  "Theorem 11.1": 57,
+  "Theorem 11.7": 65,
+  "Theorem 11.1": 56,
   "Theorem 10.2": 50,
   "Theorem 6.3": 19,
   "Corollary 3.4": 10,
@@ -536,7 +536,7 @@ Indeed, in the coordinate minimum of Proposition 9.3 normalize the shifts $y$ to
 $ frac(d_2 (P,D(y))^2,a)+frac(sum_i y_i^2,1-a). $
 The first term is convex in $y$ by comparing the quadratic terms in Lemma 2.3. Duality makes it even. Thus zero minimizes both terms. As in the distance calculation, the comparison with zero bounds the shifts of optimizers and justifies the uniform expansion.
 
-In particular the distance in Theorem 9.6 is attained at this shift and $sigma^2=sum_j beta_j^2\/n$. In residue characteristic zero this gives the correction to the maximum Tor length. For two roots of contact $h$ it gives $sigma=h\/2$.
+In particular the distance in Theorem 9.6 is attained at this shift and $sigma^2=sum_j beta_j^2\/n$. This gives the correction to the maximum Tor length in every residue characteristic. For two roots of contact $h$ it gives $sigma=h\/2$.
 
 == Counting in the original branch coordinates
 Write $c_i$ for the exponent of the conductor on branch $i$. The branch shift is $w_i=(c_i+e_i-1)\/(2e_i)$ since $A:N=J N^∨$. For real $x>=0$ let $H_x$ be the complex dimension of the image of $A$ on the branches truncated modulo

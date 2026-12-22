@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* For a tensor on a metric tree, we identify the largest local value in arithmetic tensor geometry with a minimum over lattices. We recover these minima from asymptotic partition ranks with matrix costs on the tree cuts and prove the converse. A rank bound on the leaves characterizes every local functional. For finite algebras a mixed derivative recovers the semisimplification of a representation, and labelled measurements recover the tropical entropy polynomial. For Gorenstein orders the discriminant gives the leading term in the maximum length of certain Tor groups in tensor powers. In residue characteristic zero the second term measures distance to the diagonal lattices. Regular multiplication detects the discriminant on a tripod but has constant planar value for monogenic orders with étale generic fiber. Over number fields we prove a height inequality with an entropy correction.
+  *Abstract.* For a tensor on a metric tree, we identify the largest local value in arithmetic tensor geometry with a minimum over lattices. We recover these minima from asymptotic partition ranks with matrix costs on the tree cuts and prove the converse. A rank bound on the leaves characterizes every local functional. For finite algebras a mixed derivative recovers the semisimplification of a representation, and labelled measurements recover the tropical entropy polynomial. For Gorenstein orders the discriminant gives the leading term in the maximum length of certain Tor groups in tensor powers. The second term measures distance to the diagonal lattices in every residue characteristic. Regular multiplication detects the discriminant on a tripod but has constant planar value for monogenic orders with étale generic fiber. Over number fields we prove a height inequality with an entropy correction.
 ]
 
 = Introduction <intro>
@@ -1368,7 +1368,7 @@ Here the Smith orders are relative to the coordinate lattice. Equivalently, $sqr
 #theorem("9.6", [Second term for products of ideals])[
 For the regular action the mixed derivative in #result("E") satisfies
 $ R_E (t)=t log n-mu+frac(sigma^2,2 t)+O(t^(-2)), quad mu=d\/n, quad t arrow.r infinity. $
-If the residue characteristic is zero, then
+In every residue characteristic,
 $ b(B_N)\/n^N=N mu-2 sigma sqrt(N log N)+o(sqrt(N log N)). $
 For Gorenstein orders this computes the second term in the maximum length of the Tor groups from the preceding section.
 ]
@@ -1384,49 +1384,41 @@ For the second formula assume $sigma>0$. In particular $mu>0$. Write $M=n^N$ and
 For a lattice $Q$ write $V_b (Q)$ for the reduction of $(z^(-b) Q) inter O^M$, in the relevant coordinate space. Its dimension counts Smith orders at most $b$. Imposing vanishing on $s$ coordinates before reduction costs at most $s$ dimensions by saturation of the kernel. Coordinatewise products of two such reduced spaces at level $b$ lie in the space at level $2b$ for the product lattice.
 
 #lemma("9.7", [Products of filtered spaces])[
-Assume residue characteristic zero. Fix $0<epsilon<1$ and put $b=-(1-epsilon)sigma L$. In each of
+Fix $0<epsilon<1$ and put $b=-(1-epsilon)sigma L$. In each of
 $ V_b (P^(⊗ N)), quad V_b ((P^∨)^(⊗ N)) $
 take an arbitrary subspace of codimension $O(M L\/N)$. The coordinatewise products span a space of dimension $M-o(M)$.
 ]
 #proof[
-*Balancing the flag.* In Smith coordinates of $P$ write $F_j$ for the span of the first $j$ reduced column vectors on the coordinate side of the Smith decomposition, at jumps $g_j=a_(j+1)-a_j>0$. Denote its Plücker coordinates by $c_(j S)$, $abs(S)=j$. We can embed the subfield of residue coefficients used in the proof into $CC$, since there are only countably many. We give the diagonal scaling argument explicitly, as in the #link("https://people.math.harvard.edu/~williams/papers/KW3-Apr24-2014.pdf#page=20")[torus moment map] for a Grassmannian.
+*One copy.* Use the residue flag $F_j$ of normalized Smith columns of $P$ on the coordinate side, at the jumps $g_j=a_(j+1)-a_j>0$. Its filtered spaces are spanned by basis vectors of weights at most the specified level. Let $cal(I)_j$ be the sets of $j$ rows giving nonzero Plücker coordinates of $F_j$. For every $z in RR^n$,
+$ sum_j g_j max_(S in cal(I)_j) z(S)>=a_n sum_i z_i, quad z(S)=sum_(i in S)z_i. $ <balance-flag>
+Indeed the index sets attaining the prefix order of size $j$ at $x$ are exactly $cal(I)_j$, by the rank-one leading exterior matrix at that gap. Varying $x$ along $z$ of sum zero differentiates that prefix from the right to $-max_S z(S)$. Apply this to half the squared norm and sum by parts, using minimality. Translation gives the general assertion since $sum_j j g_j=n a_n$. It also holds for the dual lattice with its own ordered weights, since dualizing negates and reverses the Smith list and reverses coordinate shifts.
 
-The index sets minimizing the prefix order of size $j$ at $x$ are exactly those with $c_(j S)!=0$, since at a jump the leading exterior matrix has rank one. Thus varying $x$ along $y$ of sum zero differentiates this prefix from the right to $-max_(c_(j S)!=0) y(S)$, where $y(S)=sum_(i in S) y_i$. Differentiating half the squared norm and summing by parts gives
-$ sum_j g_j max_(c_(j S)!=0) y(S) >= a_n sum_i y_i. $
-This extends to arbitrary $y$ by translation since $sum_j j g_j=n a_n$.
+Consider the form on three residue spaces
+$ (x,y,z) mapsto sum_i x_i y_i z_i. $
+Use the flag of $P$ on the first argument and the flag of $P^∨$ on the second, with ordered weights $a'_j=-a_(n+1-j)$. For all sufficiently small $lambda>0$ we claim that the test of #result("4.3") holds with marginals
+$ p_j=(1-lambda a_j)\/n, quad p'_j=(1-lambda a'_j)\/n, quad p''_j=1\/n. $
 
-Consequently the function
-$ G(y)=sum_j g_j log sum_S abs(c_(j S))^2 exp(y(S))-a_n sum_i y_i $
-is bounded below. There is a sequence on which its gradient tends to zero. Minimize $G(y)+eta norm(y)^2$ and use $eta norm(y)^2=O(1)$ as $eta$ decreases to zero. With $D="diag"(exp(y_i\/2))$ the gradient is the diagonal of $sum_j g_j P_(D F_j)-a_n I$, using orthogonal projections. Indeed the sum inside the logarithm is a Gram determinant by Cauchy–Binet. Differentiating its logarithm in $y_i$ gives the $i$th diagonal entry of the projection. Pass to a limiting flag. The Hermitian matrix
-$ H=a_n I-sum_j g_j P_(F_j^"lim") $
-has zero diagonal and eigenvalues $a_i$.
+Choose bases $X,Y,Z$ of the three argument spaces adapted to the flags. Give their columns costs $u,v,w$, normalized so every support triple has nonnegative total cost and the minimum is zero. Write $l_i=min_(X_(i j)!=0) u_j$. Then
+$ sum_j u_j>=sum_i l_i>=-sum_j (v_j+w_j). $
+The first inequality uses a nonzero permutation term of $det X$. For the second use a generic combination $x$ of the columns of $X$ with coefficients of orders $u_j$, passing to a Gauss field. The matrix $Y^"T" "diag"(x) Z$ with rows and columns scaled by orders $v,w$ is integral by the support condition. Its determinant has order $sum_i l_i+sum_j (v_j+w_j)$.
 
-The two original spaces are spanned by words in a flag-adapted basis of total weight at most $b$, and words in its dual basis of total original weight at least $-b$, respectively. This follows by powering the Smith bases. Changes preserving the flag only mix a vector with others of no greater weight, and act in the reverse order on the dual. Scale the two spaces and their chosen subspaces by $D^(⊗ N)$ and its inverse. Their coordinatewise products are unchanged. For each fixed $N$, take limits in the Grassmannians along a subsequence. Rank of the product map can only drop at the limit. Taking an orthonormal basis adapted to the limiting flag, whose dual is its conjugate, it suffices to work with the projections
-$ P_-=bold(1)_(H_N<=b), quad P_+=overline(bold(1)_((H_N)>=-b)), $
-where $H_N$ is the sum of the $N$ copies of $H$ acting in separate tensor slots.
+This proves the support inequality for uniform marginals. In case of equality, $sum u_j=sum l_i$. In every prefix of size $j$ with $g_j>0$, a permutation term of the corresponding minor gives
+$ sum_(h<=j) u_h>=max_(S in cal(I)_j) l(S). $
+By summation by parts and #link(<balance-flag>)[the shift inequality], $sum_j a_j u_j<=0$. The same proof on the second leg gives $sum_j a'_j v_j<=0$. Thus every supporting inequality tight at the uniform tuple remains valid under the proposed perturbation. There are finitely many support patterns and each marginal polytope has a finite inequality description. This proves the claim with one positive range of $lambda$.
 
-*Projection entries.* Call a word typical if each letter count differs from $N\/n$ by at most $N^(3\/4)$. These words number $M-o(M)$ by Chebyshev's inequality. On this principal submatrix, with $gamma=(1-epsilon)^2\/2$, both projections have
-$ "diagonal entries"=N^(-gamma+o(1)), quad
- "off-diagonal magnitudes"<=N^(-gamma-1\/2+o(1)). $
-All estimates are uniform on the typical words.
+*Powers.* Use #result("5.1") with
+$ lambda=frac(1-epsilon\/2,sigma) sqrt(log N\/N). $
+For the first leg, under $N$ independent letters of law $p$ the expected sum of the $a_j$ is $-(1-epsilon\/2)sigma L$, with variance $O(N)$. Consequently $V_b (P^(⊗ N))$ has mass $1-o(1)$ in the sense of #result("6.10"). Indeed it is a coordinate span in the tensor product of the adapted bases, selected by total weight at most $b$. Its mass is the probability of those words, even if their order by probability differs from the order by total weight.
 
-Indeed the spectral law of $H$ at a coordinate vector has mean zero and the average of these variances is $tr(H^2)\/n=sigma^2$. A diagonal entry is a tail probability for the sum of independent such variables along the word, changing signs for one of the two tails. Its variance $V$ is $(sigma^2+o(1))N$. These estimates persist on removing one letter.
+Passing to a subspace of codimension $r$ loses at most the sum of the $r$ largest word probabilities. This is $o(1)$ for $r=O(M L\/N)$. To see this, the log of $M$ times the word probability is a sum of independent variables $log(1-lambda a_j)$ sampled under $p$. Its expectation and variance satisfy
+$ bb(E)=N lambda^2 sigma^2\/2 + O(N lambda^3), quad "Var"=O(N lambda^2). $
+Take $(1-epsilon\/2)^2\/2<theta<1\/2$. By Chebyshev's inequality words of probability above $N^theta\/M$ have total probability $o(1)$, and $r N^theta\/M$ tends to zero. The dual leg has the same estimates.
 
-For clarity, the log moment generating function at $t=O(L\/N)$ is $K(t)=V t^2\/2+O(N abs(t)^3)$ by boundedness. For the upper tail starting at $u=-b$, the exponential bound at $t=u\/V$ gives $N^(-gamma+o(1))$. For the lower estimate tilt by $exp(t X-K(t))$ for the sum $X$, with $t=(u+C sqrt(N))\/V$. Its mean is $u+C sqrt(N)+O(log N)$ and variance $O(N)$ by differentiation. For large fixed $C$ the interval from $u$ to $u+2 C sqrt(N)$ has tilted probability at least one half. Undo the tilt to get the same exponent. Under the tilted law every fixed-width interval about $u$ has probability $O(N^(-1\/2))$. Undoing the tilt on it gives the ordinary bound $N^(-gamma-1\/2+o(1))$. Indeed some nonconstant law occurs a positive fraction of the time. Condition on which of these trials take one of two fixed distinct values and on all other outcomes. Except with probability $O(1\/N)$, a positive fraction remain. Their binomial point probabilities are $O(N^(-1\/2))$ by Stirling, uniformly since the two conditional probabilities stay away from zero.
-
-For an off-diagonal entry expand in the spectral projections at a slot where the two words differ. In the other slots subtract the same extreme threshold projection in every term. Its contribution is zero since the one-slot projections sum to the identity. Each remaining difference is, up to sign, an interval projection of bounded width at the threshold. Apply Cauchy–Schwarz and the preceding interval estimate.
-
-*Rank.* For orthogonal projections the entrywise product is the Gram matrix of the row tensors obtained from orthonormal column bases. Its rank is therefore the dimension sought for the full spaces. On typical rows its diagonal is at least $N^(-2 gamma-o(1))$. Its off-diagonal part has squared Frobenius norm at most $M N^(-2 gamma-1+o(1))$ by the off-diagonal estimate for one factor and the squared norm bound $M$ for the other.
-
-Passing to the two subspaces subtracts a positive semidefinite matrix by the same Gram description, changing one factor at a time. Its trace on the typical rows is at most
-$ O(M L\/N) N^(-gamma+o(1)), $
-using the diagonal bound on the other factor. Take the trace against the projection onto the kernel of the resulting principal submatrix. If that kernel has dimension $l$, we obtain
-$ l N^(-2 gamma-o(1)) <= sqrt(l M) N^(-gamma-1\/2+o(1)) + M N^(-gamma-1\/2+o(1)). $
-Since $gamma<1\/2$, this forces $l=o(M)$. The principal submatrix gives the required lower bound on rank.
+At the third leg the mass is normalized dimension. The vertex argument of #result("6.10") applied to these two incoming spaces now gives dimension $M-o(M)$ for their products.
 ]
 
 #proof(of: [the second assertion of #result("9.6")])[
-*Lower estimate.* Repeat the suffix construction of #result("9.5") with the triangular basis of $P$ and the inverse transpose basis of its dual. Now the letter orders have mean zero and variance $sigma^2$. Use thresholds $plus.minus (1+epsilon)sigma L$ for their sums. The exponential bound just proved gives an excluded fraction at most $2N^(-(1+epsilon)^2\/2+o(1))$ on the suffixes. The prefix exceptions still have fraction at most $1\/N$. Although the shifts may depend on the labels, they cancel on each suffix coordinate in the product before transporting the sets by Galois conjugacy. Thus the product has orders at least $-2(1+epsilon)sigma L-O(log N)$ on all remaining coordinates. The excluded labels contribute $o(M L)$ to the determinant estimate. Hence
+*Lower estimate.* Repeat the suffix construction of #result("9.5") with the triangular basis of $P$ and the inverse transpose basis of its dual. Now the letter orders have mean zero and variance $sigma^2$. Use thresholds $plus.minus (1+epsilon)sigma L$ for their sums. For a uniform letter $A$ of the centered list, $log bb(E) exp(t A)=t^2 sigma^2\/2+O(abs(t)^3)$. Applying the exponential moment bound with $t=plus.minus(1+epsilon)L\/(N sigma)$ gives an excluded fraction at most $2N^(-(1+epsilon)^2\/2+o(1))$ on the suffixes. The prefix exceptions still have fraction at most $1\/N$. Although the shifts may depend on the labels, they cancel on each suffix coordinate in the product before transporting the sets by Galois conjugacy. Thus the product has orders at least $-2(1+epsilon)sigma L-O(log N)$ on all remaining coordinates. The excluded labels contribute $o(M L)$ to the determinant estimate. Hence
 $ b(B_N)\/M>=N mu-2(1+epsilon)sigma L-o(L). $
 
 *Upper estimate.* For maximizing $S,R$ write $C$ for the remaining labels, $c=abs(C)$ and $Y=I_S J_R$. The negative of the determinant order of $J_(S union R)$ on $C$ equals the determinant order of the projection of $B_N$ to $C$, by duality. It is at most
@@ -2104,12 +2096,12 @@ Finally for a shared label of size $n$ all $h_e=log n$, the losses vanish and $n
 
 == The discriminant over a number field
 
-For the multiplication tensor of a basis of a finite étale $K$-algebra of rank $n$, place the three indices on a tripod with positive arms. At every finite place the local coefficient is $v(disc B)\/(2n)$, where the discriminant refers to the chosen basis. This is #result("D") for an order, and its proof by split coordinates works unchanged for a general basis. Each cut entropy is $log n$. Thus
+For multiplication in a basis of a finite étale algebra of rank $n$ on a tripod, every cut entropy is $log n$. The finite coefficient is $v(disc B)\/(2n)$ by the split basis proof of #result("D"), valid for the discriminant of any basis. Thus
 $ frac(1,2n d) log abs(N_(K\/QQ)(disc B))+frac(1,2) log n
  <= frac(1,d) sum_sigma log norm(sigma(T))_"F". $
-This particular inequality follows also without tensor geometry. The trace matrix is the Gram matrix of the multiplication matrices for the bilinear pairing $(X,Y) mapsto tr(X Y)$. Its absolute determinant at each embedding is bounded by the squared Euclidean volume of these matrices by Cauchy–Schwarz on exterior powers. Use the arithmetic–geometric mean on the squared singular values.
+Indeed the trace matrix pairs the multiplication matrices by $tr(X Y)$. Cauchy–Schwarz on exterior powers bounds its absolute determinant by their squared Euclidean volume. Apply the arithmetic–geometric mean to the squared singular values.
 
-Root at the junction and undo the split matrices of #result("D") at infinity. The resulting tensor is diagonal, and the correction terms add to $log abs(sigma(disc B))\/(2n)$. This gives equality in the optimized bound by the product formula.
+At infinity undo the split matrices at the junction to get the diagonal tensor. The corrections sum to $log abs(sigma(disc B))\/(2n)$, giving equality after optimization by the product formula.
 
 #pagebreak(weak: true)
 #heading(numbering: none)[References]
