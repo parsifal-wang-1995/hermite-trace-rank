@@ -52,7 +52,7 @@ When solutions of polynomial equations collide, which functions on the separate 
 #v(1fr)
 #line(length:100%,stroke:rule)
 #text(size:11pt)[
-  #go("F",1,[*F   /   Evaluation actions on finite fibers*]) #h(1fr) #go("F",304,[Foundation index]) \
+  #go("F",1,[*F   /   Evaluation actions on finite fibers*]) #h(1fr) #go("F",315,[Foundation index]) \
   #go("S",1,[*S   /   Critical points of linear covariance models*]) #h(1fr) #go("S",374,[Statistics index])
 ]
 
@@ -132,7 +132,9 @@ Thus Smith reduction also supplies the data on #go("G",2,[G2]). Over $RR[[t]]$ t
 #subsection[What if we can only observe whole blocks?]
 Repeated action readings recover the multibranch Hilbert function (#F(189)). The example on #F(205) separates two curves whose Smith lists agree on every branch union. Now allow the matrix observer to rescale the branches independently before taking Smith lists. This stronger operation closes the gap for whole branches, by inertia symmetry (#F(290)).
 
-For arbitrary groups of sheets, the shifted lists give an upper bound on every repeated action reading. Equality for all counts is precisely a semistability condition on flags of leading coefficients (#F(288), #F(292)). A failed rank inequality supplies separating counts. Already on three sheets two orders agree under every common shift within each block yet give different action readings (#F(294)). The classification is on #F(299).
+For arbitrary groups of sheets, the shifted lists give an upper bound on every repeated action reading. Equality for all counts is precisely a semistability condition on flags of leading coefficients (#F(288), #F(292)). A failed rank inequality supplies separating counts. Already on three sheets two orders agree under every common shift within each block yet give different action readings (#F(294)). See #F(299) for the sharp classification.
+
+Even the entire inclusion of modules with its Hermite form can lose this information. The cubic trace recovers multiplication (#F(304)). For the roots of one polynomial, blocks of size at most two permit reconstruction from shifts alone (#F(308)).
 
 #pagebreak()
 #small[FROM VALUES TO POSITIONS    /    05]
@@ -276,4 +278,4 @@ Use the rational pencil of #S(366) at $epsilon (u,v)$ with $epsilon=2^(-20)$. Wr
 Indeed $H slash D="Tr"(W M^(-1))$. Taking the logarithm of the identity gives nine times the desired profile since the target squares to zero in the quotient. The row margins certify positive definiteness. This verifies existence for both signs. Minimality for this individual germ remains a separate question.
 
 #v(1fr)
-#text(size:10.7pt)[Run #raw("python3 -B invariants/lab/plane_sample.py --json samples.json") from the repository root for the matrices. For further results select the #go("F",304,[foundation index]) or the #go("S",374,[statistics index]). The two manuscripts are research drafts with written proofs and selected computational checks.]
+#text(size:10.7pt)[Run #raw("python3 -B invariants/lab/plane_sample.py --json samples.json") from the repository root for the matrices. For further results select the #go("F",315,[foundation index]) or the #go("S",374,[statistics index]). The two manuscripts are research drafts with written proofs and selected computational checks.]

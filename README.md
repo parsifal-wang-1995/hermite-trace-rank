@@ -35,6 +35,10 @@ Suppose the labels can be accessed only in blocks. A matrix observer may shift e
 * **For an arbitrary partition there is an exact test.** The matrix calculation gives an upper bound on every repeated reading. Equality for all counts is equivalent to [torus semistability of conditional flags](foundation/evaluation.pdf#page=292) for rational discounts over the complex numbers. The [rank inequalities](foundation/evaluation.pdf#page=288) apply over any residue field.
 * **Three sheets suffice for strict separation.** Two [local orders](foundation/evaluation.pdf#page=294) have identical shifted Smith lists for every block shift, yet differ after repeating one sheet four times. The [classification](foundation/evaluation.pdf#page=299) describes precisely which partitions can exhibit this difference.
 
+**Why degree three matters.** Even an integral change of basis preserving the unit, all block traces and every Hermite pairing can change the reading. The [least trace degree](foundation/evaluation.pdf#page=304) needed to determine every reading with two or more blocks is zero for named sheets, two for maximum block size two, and three for larger blocks. The cubic trace recovers multiplication by polarization.
+
+**What changes for one polynomial?** For blocks of one or two roots the [reconstruction theorem](foundation/evaluation.pdf#page=308) obtains the whole contact tree from the shifted Smith lists alone. A [four-root example](foundation/evaluation.pdf#page=311) shows why a block of three can be different.
+
 [Proof from first principles](foundation/evaluation.pdf#page=287) · [Conditional distributions and the inverse](foundation/evaluation.pdf#page=296) · [Exact certificates](foundation/block_actions.py)
 
 ## From the action to a statistical model

@@ -1,6 +1,6 @@
 # Evaluation actions on finite fibers
 
-**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=304) · [Exact examples](check_orders.py)
+**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=315) · [Exact examples](check_orders.py)
 
 The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. The [comparison for blocks](#18-which-observations-distinguish-an-action-from-a-matrix) allows a separate valuation shift on each block of columns. It identifies the exact obstruction to obtaining the action reading by minimizing over block prices.
 
@@ -18,6 +18,8 @@ For a first application follow the [numerical coefficient](evaluation.pdf#page=1
 | [A, p. 3](evaluation.pdf#page=3) | Integral restriction between equal-rank actions | Inclusion of split orders up to a permutation |
 | [B, p. 7](evaluation.pdf#page=7) | Scalar readings on every labelled subset through a size cutoff | The projected colengths and Smith lists through that cutoff |
 | [Blocks, pp. 287–302](evaluation.pdf#page=287) | All shifted block Smith lists compared with repeated actions | A [rank criterion](evaluation.pdf#page=288), [inverse at one placement](evaluation.pdf#page=297) and [classification of sufficient partitions](evaluation.pdf#page=299) |
+| [Trace degree, pp. 304–307](evaluation.pdf#page=304) | The inclusion of modules with invariant polynomial probes | The minimum degree is zero, two or three, depending on the partition. |
+| [One polynomial, pp. 308–314](evaluation.pdf#page=308) | Shifted Smith lists on blocks of one or two roots | The full contact tree up to within-block swaps. Four blocks per quota query are sufficient and sometimes necessary. |
 | [C, p. 8](evaluation.pdf#page=8) | A full reading before and after a specified row is appended | Membership of that row in the evaluation lattice |
 | [D, p. 9](evaluation.pdf#page=9) | All subset readings including repeated sheets | These still miss affine moduli in a three-sheet family |
 | [E, pp. 10–13](evaluation.pdf#page=10) | A single full reading as the scale varies near zero | Colength at first order and a quadratic optimization over permutations at second order |
@@ -353,3 +355,13 @@ For an entire class of orders, asking whether the shifted lists determine the ac
 Run `python3 -B foundation/block_actions.py` for the [three-sheet example](evaluation.pdf#page=294). Run the [independent verification](check_block_actions.py) to compare projected coefficient ranks with all permutation slopes and to check explicit strict bounds. No implementation of an abstract placed functional is required.
 
 The [inverse](block_inverse.py) on [p. 303](evaluation.pdf#page=303) uses block sizes and a conductor bound to choose the placement, discount and all count vectors before seeing any answers. Given certified scalar intervals it enumerates the possible conditional distributions and rejects ambiguity. The [round trip](check_block_inverse.py) independently generates 290 intervals from matrices using the original principal partition calculation. At 44 fractional bits it recovers 145 distributions and every quota minimum in these examples. No uniform 44-bit guarantee is assumed.
+
+## 19. The least trace degree
+
+Give the matrix observer the whole inclusion up to an integral change within each block fixing the unit. Add all polynomial probes through a given total degree invariant under relabelling the sheets in each block. The [degree theorem](evaluation.pdf#page=304) classifies the minimum degree determining all scalar action readings. For at least two blocks, sizes at most two need at most quadratic data. With a block of size three or larger the cubic trace is necessary in general. This holds even over the reals and for local orders. The lower bound uses a [reflection](evaluation.pdf#page=306) preserving the unit, block traces and Hermite forms simultaneously. The upper bound uses the classical identity pairing a product against a third argument by the cubic trace. The necessity concerns the stated invariant probes.
+
+## 20. One polynomial and hidden pairs
+
+For a [monogenic order](evaluation.pdf#page=308) every subset colength is a sum of pair contacts. With at least two blocks, shifted Smith lists determine all repeated action readings over this class exactly when every block has size at most two. For these sizes, the [reconstruction algorithm](block_contacts.py) actually recovers every contact up to exchanging the two roots of any pair. It uses quadratically many quota minima in the number of blocks and each quota has support at most four. The [eight-root example](evaluation.pdf#page=310) proves that three blocks per query can be insufficient. The [exact checks](check_block_contacts.py) exhaust 11,169 instances through six roots and verify the explicit changes of basis.
+
+In the opposite direction, [four roots](evaluation.pdf#page=311) already separate two monogenic orders with the same matrix up to an integral change within a block of three. The [padding argument](evaluation.pdf#page=312) works at every fixed discount and interior placement. These statements concern arbitrary prescribed groups of roots. Requiring groups to be full orbits of a symmetry preserving the contact matrix changes the problem.

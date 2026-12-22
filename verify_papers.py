@@ -21,6 +21,7 @@ TOPICS = {
         "foundation/check_ordinary_inverse", "foundation/check_inverse_algebra",
         "foundation/check_simple_inverse", "foundation/check_degree_coordinates",
         "foundation/check_block_actions", "foundation/check_block_inverse",
+        "foundation/check_block_contacts",
         "check_adaptive_filtration", "check_branch_counts", "check_retained_branch",
         "second_variation", "centered_orders", "centered_collision",
     ),

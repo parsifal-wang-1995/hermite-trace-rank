@@ -21,13 +21,15 @@ $ C(A)=sum_(i in E) "ev"_i ⊗ e_i^* ⊗ e_i. $
 #band[*The dictionary.* The full action determines the order up to relabelling. At a fixed interior placement the scalar table of all restrictions is equivalent to the projected colengths. Over the real disk this is exactly the set of unsigned valuation vectors. Positive tests add the signs. Recording the successful coefficient itself can also recover ratios of leading determinants.]
 
 == What if labels come in blocks?
-Give a matrix observer all Smith lists after shifting each block of columns independently. Give an action observer repeated copies of whole blocks. The two descriptions are equivalent for symmetry orbits with suitable measurement parameters. For general partitions the action detects a failure of torus semistability in conditional flags. The smallest strict separation uses *three sheets*. For the separate question of recovering a potential from few labels see the marked inverse below.
+Give a matrix observer all Smith lists after shifting each block of columns independently. Give an action observer repeated copies of whole blocks. The two descriptions are equivalent for symmetry orbits with suitable measurement parameters. For general partitions the action detects a failure of torus semistability in conditional flags. Three sheets suffice for a strict separation. Even the full inclusion with its Hermite form can miss a reading. The cubic trace recovers multiplication.
 
-#table(columns: (12%, 88%), stroke: none, inset: 3.4pt,
+#table(columns: (12%, 88%), stroke: none, inset: 3pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2]], [Construct the action and prove integral recovery.],
  [#link(<comparison>)[7]], [Invert the placed scalar by ordinary determinantal ideals.],
  [#link(<block-test>)[287]], [Test when shifted block Smith lists suffice and classify all partitions.],
+ [#link(<trace-degree>)[304]], [Find the least trace degree, even with the full inclusion of modules.],
+ [#link(<pairs-test>)[308]], [Recover the contact tree of roots from hidden pairs.],
  [#link(<signed>)[145]], [Pass from colengths to real tropical data.],
  [#link(<coefftest>)[151]], [Separate a binary sign test from a numerical measurement.],
  [#link(<families>)[30]], [Match the order and critical heights under analytic equivalence.],
@@ -41,7 +43,7 @@ Give a matrix observer all Smith lists after shifting each block of columns inde
  [#link(<ade-fiber>)[255]], [Compare all the inverse classes in a simple singularity.],
  [#link(<resolvents>)[271]], [Generate evaluation rows using symmetric matrix inverses.],
  [#link(<optimal-degree>)[278]], [Find the sharp degree after changing local coordinates.],
- [#link(<routes>)[304]], [Index of all topics, including contact classes and jet orders.])
+ [#link(<routes>)[315]], [Index of all topics, including contact classes and jet orders.])
 
 The placement calculation assumes the local functional rules on pages 4–6. The corresponding determinant calculations work over the valuation ring directly.
 
@@ -5545,11 +5547,225 @@ At an optimizing integer $v$ the quota $d$ lies in the convex hull of active quo
 The decoder #raw("block_inverse.py") receives only scalar intervals and the design parameters. It rejects ambiguity. The check #raw("check_block_inverse.py") generates 290 outward-rounded intervals using the earlier #link("../invariants/central-level.pdf")[principal partition algorithm], then recovers 145 conditional distributions and all quota minima in eight examples. Its 44 fractional bits concern these examples alone.
 
 #pagebreak()
-#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   304]
+#part[XXIV   /   Why degree three matters][FROM THE HERMITE FORM TO MULTIPLICATION   /   304]
+= Can quadratic data replace the third leg? <trace-degree>
+Take $O=RR[[t]]$ or $CC[[t]]$ and a split order $A subset.eq B=O^E$ with labelled blocks $B_g$. We ask what survives even if the matrix observer keeps the *whole inclusion of modules*. Allow a simultaneous integral change of basis on the rows and one in each target block fixing its constant vector. The observer knows the block decomposition, but has no distinguished basis within a block. In particular every shifted Smith list is available.
+
+At degree $d$ retain in addition all scalar polynomial probes of total degree at most $d$ in arbitrarily many input functions, invariant under permutations within the blocks. Compare all probes under the same changes of basis. The first three basic probes on a block are
+$ p_(g,j)(f)=sum_(i in B_g) f_i^j, quad j=1,2,3. $
+These are block traces. Their sum in degree two polarizes to the Hermite trace form. At degree zero only the inclusion with its unit is given.
+
+#band[*Trace degree theorem.* Fix any interior placement and discount. The least degree determining every repeated action reading on all split orders is as follows.
+#table(columns:(75%,25%),stroke:none,inset:4pt,
+ [*Partition*],[*Degree*],
+ [All singleton blocks],[0],
+ [At least two blocks, maximum size two],[2],
+ [At least two blocks, maximum size at least three],[3],
+ [One block, at most three sheets],[0],
+ [One block, at least four sheets],[3])
+For local orders change just the last entry to zero when $q<=1 slash (n-1)$.]
+
+At every positive entry of the table this degree even determines the order up to permutations within blocks. At degree zero the statement concerns the scalar observations. The one-block three-sheet example on page 9 illustrates the distinction between the order and those readings.
+
+The same minimum degrees hold for an observer given all the shifted Smith lists, the abstract unital module of functions and the polynomial probes on that module, without a specified inclusion up to block basis change. The bounds below use this weaker input for recovery and give identical data even for the stronger input in the counterexamples.
+
+#pagebreak()
+#tag[THE UPPER BOUNDS   /   305]
+= What the first three traces determine
+At degree one, invariance forces equal coefficients within each block on each input. At degree two a cross-block monomial sums over its orbit to a product of linear traces. Within a block the two possibilities are a product on one coordinate or on two distinct coordinates. Their sums are a polarized quadratic trace and its difference from the product of linear traces, up to scalar factors. Thus the first two traces on each block account for *all* the permitted probes through degree two.
+
+== Why pairs are special
+On a block consisting of two sheets the unordered coordinate functionals are determined by their sum and sum of squares. Indeed their product is $(p_1^2-p_2) slash 2$, so they are the linear factors in the identity
+$ T^2-p_1(f) T+(p_1(f)^2-p_2(f)) slash 2
+  =(T-f_i)(T-f_j). $
+Perform the factorization in the polynomial ring on a basis of input functions over the fraction field. Uniqueness matches the whole functionals up to one swap. Thus the labels can be matched simultaneously for all inputs. Singletons are even simpler.
+
+== Why cubes always suffice
+Let $Q$ and $P$ be the polarizations of the sums over all blocks of the second and third traces, normalized to coincide with the polynomials on the diagonal. Then
+$ Q(f,h)=sum_i f_i h_i, quad P(f,g,h)=sum_i f_i g_i h_i. $
+Although the determinant of $Q$ on the order can have high valuation, $Q$ is nondegenerate over the fraction field.
+
+#band[Multiplication is the unique solution of
+$ Q(f g,h)=P(f,g,h) quad "for every " h. $
+It exists integrally since the data come from an order.]
+
+Thus any common integral identification of the probes is an algebra isomorphism. The primitive factors over the fraction field give the individual labels. The linear block traces identify their blocks, by evaluating on the primitive idempotents. Page 3 gives the corresponding action equivalence. This is the classical trace argument. It needs no tensor functional. The degree zero upper bounds follow from pages 299–302, since both observation conventions include the shifted lists.
+
+#pagebreak()
+#tag[THE LOWER BOUNDS   /   306]
+= A separation even under isometries
+Suppose there are at least two blocks. On a block $G$ choose a vector $u$ with coordinate sum one and take a label $o$ outside. In the construction on page 299 use the equation
+$ u dot x_G = x_o. $
+The initial choice $u=e_1$ gives one supported coordinate inside $G$. The action experiment on page 300 distinguishes this from any choice with support of size $l>1$. Indeed the value there has a contribution of $l$ copies of the average of $q^2$ and $l-1$ copies of $q$, each raised to the power $a$.
+
+If $G$ has size two take $v=(2,-1)$. The linear map on $G$ fixing the constant vector and multiplying the zero-sum line by $1 slash 3$ sends $v$ to $u$. It is symmetric, preserves the trace and fixes the unit. Applying it to functions sends the first equation to the one with $v$ in place of $u$. This proves failure at degree one.
+
+#band[If $G$ has at least three sheets take
+$ v=(2 slash 3,2 slash 3,-1 slash 3,0,dots,0). $
+It has sum and squared norm one. Reflection with normal $u-v$ fixes the unit and exchanges $u$ and $v$. Extend it by the identity on all other blocks. This is an integral isometry of the normalizations carrying one order to the other as a module. Every invariant probe of degree at most two agrees, while the action readings differ.]
+
+In particular even preserving all block Hermite forms in a simultaneous integral basis does not remove the obstruction. All these constructions work over the reals, including the reflection with rational coefficients. In the smallest quadratic example $G$ has size three and the other block has size one.
+
+== One block
+Use the two clusters of page 301 with sizes $1,n-1$ and $2,n-2$. Project the two indicator vectors off the constants. Their squared norms are the positive units $l(n-l) slash n$, $l=1,2$. A real constant orthogonal map fixing the constants takes one normalized projection to the other. It therefore takes the two displayed lattices into each other, preserving every quadratic probe. The same map works over the complex numbers. Page 301 gives strict separation in precisely the ranges needed. This proves page 304. #h(1fr) □
+
+#pagebreak()
+#tag[THE ROLE OF THE NORMALIZATION   /   307]
+= A choice of coordinate lines
+For one block over $RR[[t]]$, remembering the entire quadratic form together with the inclusion and its unit adds no information to the Smith list. Here is the direct integral explanation.
+
+#band[Two full unital row lattices in $O^n$ with the same Smith list are carried one to the other by an integral orthogonal transformation fixing $bold(1)$, over $O=RR[[t]]$.]
+
+First project off $bold(1)$ by subtracting the mean. This splits off a unit line in the lattice, so the remaining Smith list drops one zero. In the orthogonal complement choose an element of the residual lattice with minimum coordinate valuation $h$. Dividing by $t^h$ gives a primitive vector of unit norm squared, by positivity in the residue field. Normalize it to a unit vector by taking the square root with positive constant coefficient. The residual lattice contains $t^h$ times this vector and is contained in $t^h$ times the ambient complement. Orthogonal projection onto the new line thus preserves the residual lattice. Iterate. Matching these two orthonormal bases in Smith order proves the assertion.
+
+The argument uses positivity. Over $CC[[t]]$ primitive vectors may be isotropic. The isometries on page 306 are real and already suffice for the lower bounds over both fields.
+
+== What the tensor contributes
+The trace pairing identifies the normalization with its dual. Multiplication by a function gives a symmetric bilinear form on this module. For the true split algebra these bilinear forms are simultaneously diagonal on the primitive lines. Forgetting the multiplication allows orthogonal changes which may move those lines. Preserving the multiplication allows just permutations. The repeated action can distinguish some of these choices even when the names of the individual lines are hidden.
+
+The separation is an assertion about the information given to an observer. With the multiplication table in hand one can recover every order and compute all the numerical formulas by classical methods. The cubic trace, for example, provides exactly such a method. Degree three is forced in the observation problem on page 304 even though a single action reading may detect the particular difference.
+
+== A geometric restriction
+The examples above use arbitrary orders. On the much smaller class generated by one function, every subset colength is a sum of pair contacts. The next question is whether this constraint makes the shifts alone sufficient. The answer will depend on the block sizes.
+
+#pagebreak()
+#tag[ONE GENERATOR   /   308]
+= When the sheets are roots of one polynomial <pairs-test>
+Suppose $A=O[x] subset.eq O^E$, with $x=(x_i)_i$ pairwise distinct over the fraction field. The elements $1,x,dots,x^(n-1)$ form a basis by the monic root polynomial. Let $d_(i j)=v(x_i-x_j)$ for distinct indices. Then
+$ delta(S)=sum_({i,j} subset.eq S) d_(i j). $
+Indeed the lowest powers through degree $abs(S)-1$ give the Vandermonde determinant, and any alternating polynomial in those variables is divisible by it. The contact matrix is intrinsic to the order since its entries are the pair colengths. The valuation inequality makes $d_(i j)>b$ an equivalence relation at each level, with the diagonal included.
+
+#band[*Classification for monogenic orders.* Keep the field and observation conventions of pages 299 and 304. For at least two blocks the following are equivalent at every fixed $a,q$.
++ Every block has at most two sheets.
++ All shifted block Smith lists determine the entire contact matrix up to permutations within blocks.
++ All shifted block Smith lists determine the repeated action readings.
+
+This holds for both local orders and unrestricted orders. With a single block the sufficiency threshold for the readings is exactly the one on page 299, including the discount dependence for local orders.]
+
+For at least two blocks, sizes one and two even allow a reconstruction using only quota minima on at most *four blocks at a time*. Four is sharp. For a supplied partition into $r$ blocks the procedure asks only $O(r^2)$ quota questions. Page 303 converts shifted lists into quota minima. This count concerns the minima themselves.
+
+The blocks here can be any prescribed grouping of roots. If the original problem specifies that each block is a full orbit under a group preserving the contacts, the symmetry argument of page 290 applies for any block size. In particular assigning a separate block to each branch of a reduced plane curve gives more structure than is assumed here.
+
+== Why the difference from general orders?
+The triangle on page 294 already separates general orders for blocks of sizes two and one. Its second order has full colength three but sum of pair orders four. It cannot be generated by one function. In this sense the contact formula imposes a genuine extra restriction on the comparison.
+
+#pagebreak()
+#tag[THE TWO ENDPOINTS OF A PAIR   /   309]
+= Orienting the contacts
+Assume all blocks are singletons or pairs. Call the two endpoints of a pair $G$ temporarily 0 and 1. For each other block $H$ write
+$ s_i(G,H)=sum_(j in H)d_(i j) quad (i in G). $
+Quotas on two blocks give the sum of these numbers by using both blocks in full and subtracting their internal colengths. They give the smaller number by taking one from $G$ and all of $H$, then subtracting the internal colength of $H$. For a singleton $G$ the sole number is already known.
+
+== Consistent choices of the two names
+Call a pair oriented if some $H$ distinguishes its endpoints by the two sums. Choose one such block as reference and label the endpoint with smaller sum zero. For any other distinguishing block $K$, using one from $G$ and all of $H,K$ gives, after removing their joint colength,
+$ min_(i in G) (s_i(G,H)+s_i(G,K)). $
+This equals the sum of the two separate minima precisely when the smaller endpoint is the same for both. Thus every row of sums has been oriented consistently, with one extra quota per comparison and the joint colength already known.
+
+== Reconstruct each two by two matrix
+The only remaining contacts are between two pairs. Subtract the minimum $b$ of the four contacts, known by quota $(1,1)$. Row and column sums of the remaining nonnegative matrix are now known. A zero row or column determines the matrix from its sums. Otherwise the positive entries form a perfect matching. Indeed three positives force the fourth by transitivity of contact greater than $b$, whereas at least one entry is zero.
+
+#band[For such a matching the internal contact in each pair is exactly $b$. Both pairs meet the same two classes of contact greater than $b$, once each. If the two positive entries are unequal, matching equal row and column sums determines the entries.]
+
+It remains to determine a perfect matching with two equal positive entries $h$. The two possible matrices differ by exchanging the two classes. A block with no orientation can still be labelled either way. The next page shows that this freedom accounts for all the remaining ambiguity.
+
+#pagebreak()
+#tag[CONSISTENCY OF THE MATCHINGS   /   310]
+= Why four blocks suffice
+Take two oriented pairs $G,H$ with the undetermined matching on page 309. They cannot be each other’s distinguishing block, since both their sums agree. Select their two references, keeping just one if it distinguishes both pairs. This gives a union $T$ of at most two whole external blocks such that on each of $G,H$ the sums of contacts with $T$ have a strict minimum. Indeed if neither reference works by itself, each has equal sums on the other pair.
+
+Take the quota of one from $G$, one from $H$, and all of $T$. From its minimum subtract $delta(T)$, the two separate minimum sums with $T$ and the common contact $b$.
+
+#band[The result is positive precisely if the two minimizing endpoints are matched. In that case it is the minimum of $h$ and the two strict gaps. Otherwise it is zero.]
+
+The assertion follows by minimizing over the four endpoint choices. Thus all matchings between oriented pairs are known.
+
+== Unoriented pairs cause no further ambiguity
+The relation of having a perfect matching is an equivalence relation on pairs after adjoining the diagonal. Indeed two pairs match exactly when they have the same internal contact $b$ and meet the same two classes at the strict threshold $b$. Matching identifies endpoints in the same class and is automatically consistent along every path. Within each group choose an oriented reference pair if available. Label each unoriented pair to agree with the reference. Outside its matching group an unoriented pair has identical rows in every contact matrix. This follows from the zero-row or zero-column case on page 309 and equality of the row sums. Thus the labels can be chosen independently across groups. This proves the recovery on page 308.
+
+== Four really are needed
+Use four pairs $A,B,C,D$. Each pair has one leaf in each of two children. Cross-child contacts are one and contacts within each child are two, except for the following two increases. Increase $A C$ in child zero to three and $B D$ in one child to three. Compare putting the two increases in the same child and in different children. These are contact trees, realized by assigning distinct coefficients at each split. Deleting any pair leaves the same tree up to exchanges of the children. But the quota $(1,1,2,2)$ costs 22 and 21 respectively by the comparison above. Thus even all three-block tables can fail. The orientation procedure uses a bounded number of queries per ordered pair of blocks.
+
+#pagebreak()
+#tag[THE SMALLEST MONOGENIC OBSTRUCTION   /   311]
+= A block of three and an outside root
+Take three roots in one block and put a fourth outside it. Use the following two contact trees. The common depth is $b>=1$, and $h>=1$.
+#table(columns:(25%,42%,33%),stroke:none,inset:5pt,fill:(x,y)=>if calc.even(y){rgb("#f1f5f6")},
+ [Tree],[Contacts above $b$],[Their values],
+ [$A$],[12, 34],[$b+h,b+2h$],
+ [$B$],[12, 14, 24],[$b+h$ on all three])
+The quota minima coincide. Subtracting $b$ per pair and dividing by $h$, the costs of choosing zero, one, two or three of the first roots are $0,0,0,1$ without the fourth and $0,0,1,3$ with it.
+
+#band[At $b=h=1$ take $q=1 slash 2$. Even one copy per sheet separates the actions for *every* interior placement. Both Smith lists are $0,1,3,5$.]
+
+Indeed at price one the exposed face in tree $A$ includes the uniform vector of mean $53 slash 128$. First take one root from each of 12 and 34, then the remaining members of 12 and 34 in that order. Average within pairs. Reversing which pair starts lets the total on 12 vary from $1 slash 2+1 slash 8$ to $1+1 slash 8$, bracketing the required $53 slash 64$. Thus strict concavity gives the constant-vector upper bound. In tree $B$ any maximizing permutation for the sum must have label 3 first or second. Indeed the increment multiset must agree with the Smith list by strict convexity in the majorization argument on page 10. To have the second increment one requires a cross pair. Hence the coordinate on 3 is at least $1 slash 2$ throughout this face and the constant vector is excluded.
+
+== Embedding in a larger partition
+Keep labels 1, 2, 3 in a block $G$ and label 4 outside. Give every additional pair involving a new root contact one, with $b>1$. These are again contact trees. Given any quotas, fix the selection of the new labels and whether label 4 is taken. All their interactions with the three distinguished roots except those of label 4 depend only on counts. Minimize first on the three roots. Thus all quota minima agree even after adding the extra roots.
+
+#pagebreak()
+#tag[AN ARBITRARY DISCOUNT   /   312]
+= Forcing the outside roots to enter first
+Fix $0<a,q<1$. Use the padded examples on page 311 with $b=h$ tending to infinity. Put $H=E without G$, $m=abs(H)$, and let $l=abs(G)-3$ count the additional roots in $G$. Give each sheet in $H$ a common count $N$ and each sheet in $G$ count one.
+
+Use probability laws on permutations as on page 10. Write $x_i$ for the average $q$ to the power of the increment at $i$. In a monogenic order that increment is the sum of contacts with the preceding labels. We use twice the elementary compactness rule
+$ max (T f+g_T)-T max f arrow.r max_("argmax " f) g $
+for continuous functions on a fixed compact set, $T arrow.r infinity$, $g_T arrow.r g$ uniformly. Evaluate at a maximizing point on the right for the lower bound. For the upper bound any limit point of optimizers must maximize $f$, and dropping the nonpositive term $T(f-max f)$ suffices.
+
+== First the outside block union
+For fixed $b$ send $T=N^(1-a)$ to infinity, with $f=sum_(i in H)x_i^a$. Any law maximizing $f$ puts all of $H$ first in every permutation of positive mass. Moving them stably to the front increases at least one term if this fails, since all contacts are positive. Their mutual contacts are identical in both trees. The residual maximum is over arbitrary orders of $G$ after that prefix. Every such law can be combined independently with a maximizing law on $H$.
+
+== Then the extra members of the chosen block
+The contributions of the $l$ new roots within $G$ are independent of $b$. Their sum is maximized only by putting them before the three distinguished roots, by the same argument. Each of the three remaining increments is at least $m-1+b$. Divide their total contribution by $q^(a(m-1+b+l))$. As $b$ tends to infinity this normalized continuous function has a uniform limit on laws, since each of the finitely many scaled pivot entries has a finite limit.
+
+#band[On the maximizing laws for the extra roots, just the first of the three roots can contribute in the limit. In tree $A$ either 1 or 2 contributes one before averaging. In tree $B$ only 3 can do so. The maxima after averaging and taking powers are $2^(1-a)$ and one.]
+
+Apply the compactness rule with $T=q^(-a(m-1+b+l))$. Thus first choose $b$ sufficiently large, then an integer $N$ sufficiently large. This gives strict separation at the prescribed parameters, including when $l=0$.
+
+#pagebreak()
+#tag[THE INCLUSION OF MODULES   /   313]
+= A common integral matrix
+The separation of pages 311–312 persists even when the entire matrix is given up to a change of basis within each block fixing its unit, as at degree zero on page 304. Here is a simultaneous equivalence, with the identity map on every sheet outside the chosen triple.
+
+Write $e=t^h$, $s=t^b$ and place root 4 at zero. For the first three labels choose
+$ X=s (1,1+e,e^2), quad Y=s (2e,e(1+e) slash 2,1). $
+These give exactly trees $A,B$. Take the other roots to be distinct nonzero constant multiples of $t$. If these are present assume $b$ exceeds the number of roots outside the triple.
+
+#band[Send the values of any quadratic polynomial on $X$ to its values on $Y$. This defines an integral invertible linear map on the three coordinates fixing the constant vector. Extended by the identity it takes the first evaluation lattice onto the second.]
+
+For integrality divide the nodes by $s$ in the Lagrange interpolation matrix. The only nonunit denominators have order $h$, at the first two nodes of $X slash s$. In either corresponding numerator one factor vanishes modulo $t^h$ at every new node, since they all reduce to zero or one modulo $t^h$. The determinant is a unit by equality of the two Vandermonde orders.
+
+== Preserving all the higher rows
+Let $P_X,P_Y$ be the monic cubics of these triples and $P_0$ the monic polynomial of the remaining nodes, including zero. At zero $P_X slash P_Y=1$ by equality of the products. At each remaining nonzero node its value is $1+O(t^(b-1))$. Interpolate these values by $U$ on the nodes of $P_0$. This gives an integral polynomial, since Lagrange denominators have order $deg P_0-1$ and we interpolate the differences from one. Thus $P_X-U P_Y$ is integrally divisible by $P_0$.
+
+For any integral polynomial $f=R+P_X Q$ with $deg R<=2$, the mapped row is the evaluation of $R+U P_Y Q$ on the new configuration. It agrees at every outside node and uses $R$ on the new triple. This proves inclusion. Equality follows from equal full colengths and the unit determinant. The map uses no multiplication in the observed module. Marking even the trace can impose an additional restriction.
+
+#pagebreak()
+#tag[ONE POLYNOMIAL AND ONE BLOCK   /   314]
+= The threshold persists for roots
+Consider one block of $n>=4$ roots. The upper bounds on pages 301–302 already apply. To prove the matching lower bounds within monogenic orders, use contact $b=1$ between two clusters in the local case and $b=0$ without the locality restriction. For an integer $K>=1$ take the following trees.
++ One singleton and $n-1$ roots with common internal contact $b+K$.
++ Two roots at contact $b+(n-2)K$ and $n-2$ roots at common contact $b+K$.
+
+#band[The two ordinary Smith lists agree for every $K$. Their action readings are different for all sufficiently large $K$ if $(n-1)q^b>1$.]
+
+Subtract $b$ per pair from the subset colength. In a cluster of size $m$ with extra contact $h$, taking its first through last members costs in succession $0,h,dots,(m-1)h$. For a prescribed total size select the smallest increments across the two lists, since this can be done by prefixes. The combined multiset in both trees is
+$ 0,0,K,2K,dots,(n-2)K. $
+Restoring $b$ per pair proves the Smith assertion.
+
+For each permutation only the first root of each cluster contributes a nonvanishing pivot power in the limit $K arrow.r infinity$. The first contribution is one and the other is at most $q^b$. Choosing the two prescribed roots first attains both bounds. Thus the limiting maximum on laws is exactly the two-cluster calculation of page 301 at $u=0$. The finite list gives uniform convergence of the objective. Since $(n-1)q^b>1$, the chord argument there gives a strict difference. This completes page 308. #h(1fr) □
+
+== Computational checks
+The algorithm #raw("block_contacts.py") uses only quota minima. The program #raw("check_block_contacts.py") tests all contact trees with levels in $1,2,3$ through six roots, using each possible number of pairs in a fixed partition. Permuting the input labels covers other partitions of the same sizes. It checks 11,169 instances against the full contact matrices up to swaps. It also checks the four-block obstruction and a further hundred trees through ten roots. These are checks of the finite reconstruction, separate from the limiting proofs.
+
+For one block the real isometry of page 307 applies to the two trees just constructed. Thus even quadratic trace data can fail on the monogenic class.
+
+#pagebreak()
+#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   315]
 = Topics and dependencies <routes>
 Begin with the integral action, then choose an observation. Direct determinant calculations use no placement assumption. The first column links to the start of each topic.
 
-#table(columns: (13%, 29%, 58%), stroke: none, inset: 1.45pt,
+#set text(size:10.9pt)
+#table(columns: (13%, 29%, 58%), stroke: none, inset: 1.7pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2–9]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
  [#link(<scale>)[10–17]], [Scale variation], [Second variation and statistical examples.],
@@ -5582,8 +5798,10 @@ Begin with the integral action, then choose an observation. Direct determinant c
  [#link(<ade-fiber>)[255–270]], [Simple types], [The inverse order, conductors, socles and real classes.],
  [#link(<resolvents>)[271–277]], [Resolvents], [Plane pencils, trees, compression and finite quotients.],
  [#link(<optimal-degree>)[278–286]], [Degree and products], [Optimal local coordinates and shorter first legs.],
- [#link(<block-test>)[287–303]], [Block observations], [Conditional flags, exact inverse and sharp separations.])
+ [#link(<block-test>)[287–303]], [Block observations], [Conditional flags, exact inverse and sharp separations.],
+ [#link(<trace-degree>)[304–307]], [Trace degree], [Unit, trace, Hermite form and multiplication.],
+ [#link(<pairs-test>)[308–314]], [One polynomial], [Pair orientations and a four-root obstruction.])
 
-#band[*The main comparison.* Read pages 2–10, then pages 287–294. See page 296 for the entropy of the conditional flags and page 299 for the classification of partitions.]
+#band[*The main comparison.* Read pages 2–10, then pages 287–294. For the degree threshold and one polynomial see pages 304–314.]
 
 The companion *Critical points of linear covariance models* transfers the local theory to positive samples. Its inverses use the small projections studied on pages 145–151 and 174–188.
