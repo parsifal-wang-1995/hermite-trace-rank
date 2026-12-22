@@ -1,6 +1,6 @@
-# Arithmetic tensor geometry of finite algebras
+# Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 91 pages](paper.pdf)  ·  [**Application notes** · 29 pages](notes.pdf)
+[**Paper** · 93 pages](paper.pdf)  ·  [**Application notes** · 29 pages](notes.pdf)
 
 What can the multiplication tensor of a finite algebra tell us about the solutions of its defining equations? We start from the [local rules of arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238). Moving an index changes the cost of sharing a summand label. On a metric tree, we give three equivalent descriptions of the **largest local value**.
 
@@ -40,9 +40,13 @@ $$
 
 [Theorem 9.5](paper.pdf#page=51) and [Theorem 9.6](paper.pdf#page=53) relate these terms for Gorenstein orders to the discriminant and the distance to diagonal lattices. The first loss for the slice cost has the same leading term and a smaller error of order $\sqrt N$ by [Theorem 9.11](paper.pdf#page=57).
 
-**Analytic interpretation.** Over an algebraically closed field every local functional defines a continuous plurisubharmonic metric on each projective tensor space. [Theorem 2.7](paper.pdf#page=8) gives explicit polynomial approximations and an error bound valid over every valued extension. [Theorem H](paper.pdf#page=85) computes the relative spectrum of the tree metrics in the limit. In every residue characteristic it is the law of a weighted sum of cut entropies of a single Haar-random complex tensor. Its mean gives the Monge–Ampère energy. [Corollary 13.3](paper.pdf#page=89) detects crossing cuts by the failure of this distribution law. [Corollary 13.2](paper.pdf#page=89) turns agreement with the largest functional into one energy test per format.
+## Metrics and marginal spectra
 
-**Uniqueness.** [Theorem 6.6](paper.pdf#page=30) characterizes all tree functionals by their restrictions to the leaves. In equal characteristic [Theorem 6.12](paper.pdf#page=38) reduces uniqueness on any fixed tree to uniqueness over the residue field with trivial valuation. Its proof uses [Theorem 2.6](paper.pdf#page=7) on specialization at a differentiable Gauss value. [Theorem 6.11](paper.pdf#page=36) reduces uniqueness on stars with trivial valuation, including contractions, to an identity between slice rank growth and asymptotic subrank with an auxiliary tensor. The general identity remains open here.
+By [Theorem 2.7](paper.pdf#page=8) every local functional over an algebraically closed field defines a continuous plurisubharmonic metric on projective tensor space. [Theorem H](paper.pdf#page=85) identifies the limiting relative spectrum of two tree metrics with a weighted sum of cut entropies of one Haar-random complex tensor. Its mean gives the Monge–Ampère energy.
+
+[Theorem I](paper.pdf#page=90) identifies the support of the Monge–Ampère measure with the set of feasible joint marginal spectra. Given candidate spectra, form one tensor using Gauss variables. Its tree value is zero exactly for feasible data. Otherwise its negative is the least weighted relative entropy to feasibility. This test works in every residue characteristic.
+
+**Uniqueness.** [Theorem 6.6](paper.pdf#page=30) characterizes all tree functionals by their restrictions to the leaves. In equal characteristic [Theorem 6.12](paper.pdf#page=38) reduces uniqueness on any fixed tree to uniqueness over the residue field with trivial valuation. Its proof uses [Theorem 2.6](paper.pdf#page=7) on specialization at a differentiable Gauss value. [Theorem 6.11](paper.pdf#page=36) reduces uniqueness on stars with trivial valuation, including contractions, to an identity between slice rank growth and asymptotic subrank with an auxiliary tensor. The general identity remains open here. [Corollary 13.2](paper.pdf#page=91) gives an energy test for equality in each format.
 
 ## What the measurements miss
 

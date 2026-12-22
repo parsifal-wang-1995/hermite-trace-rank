@@ -1,8 +1,8 @@
-#let title = [Arithmetic tensor geometry of finite algebras]
-#let subtitle = [Lattice formulas on trees and in the plane]
+#let title = [Arithmetic tensor geometry and nonlinear algebra]
+#let subtitle = [Matrix metrics, finite algebras and marginal spectra]
 #set document(
-  title: "Arithmetic tensor geometry of finite algebras",
-  description: "Lattice formulas on trees and in the plane.",
+  title: "Arithmetic tensor geometry and nonlinear algebra",
+  description: "Matrix metrics, finite algebras and marginal spectra.",
   keywords: ("arithmetic tensor geometry", "nonlinear algebra", "finite algebras",
              "matrix semi-invariants", "nonarchimedean valuations"))
 #let ink = rgb("#182331")
@@ -63,7 +63,7 @@
 
 #align(center)[
   #v(5pt)
-  #text(size: 21.8pt, weight: "bold", title)
+  #text(size: 19.65pt, weight: "bold", hyphenate: false, title)
   #v(3pt)
   #text(size: 15pt, fill: accent, subtitle)
   #v(6pt)
@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We give three descriptions of the largest local value in arithmetic tensor geometry on a tree. A minimum over lattices agrees with geodesic interpolation of the matrix metrics on the cuts. This interpolation respects tensor products precisely for noncrossing cuts. Tensor powers recover these minima from partition ranks with valuation-dependent costs, and conversely. The relative spectrum of the metrics converges to the law of a weighted sum of entropies of a single Haar-random complex tensor. The limit holds in all residue characteristics. For finite algebras a mixed derivative detects semisimplification and labelled measurements recover the tropical entropy polynomial. For Gorenstein orders the discriminant and the distance to diagonal lattices control the first two terms of a maximum of Tor lengths in tensor powers. Regular multiplication detects the discriminant on a tripod but has constant planar value for monogenic orders with étale generic fiber.
+  *Abstract.* We identify the largest local value in arithmetic tensor geometry on a tree with a lattice minimum, geodesic interpolation of matrix metrics and a dual formula in terms of partition rank. Interpolation respects tensor products precisely for noncrossing cuts. We compute the Monge–Ampère measure from the joint marginal spectra of a Haar-random complex tensor. A single Gauss evaluation tests feasibility of prescribed spectra and gives the minimum relative entropy in every residue characteristic. For finite algebras, derivatives detect semisimplification, the trace discriminant and projected minor orders. We obtain a two-term asymptotic for lengths of Tor groups and exhibit a discriminant visible on a tripod but invisible in the plane.
 ]
 
 = Introduction <intro>
@@ -97,7 +97,8 @@ The linear term is forced on the tree. In the plane #result("10.2") gives full v
   [#result("E")], [Character measurements, projected minors and tropical entropy.],
   [#result("F")], [Planar reconstruction and the angular discriminant formula.],
   [#result("G")], [A height inequality at all places of a number field.],
-  [#result("H")], [The relative spectrum, Monge–Ampère energy and a criterion for equality.])
+  [#result("H")], [Relative spectrum, energy and an equality criterion (#result("13.2")).],
+  [#result("I")], [Joint marginal spectra, relative entropy and Monge–Ampère measure.])
 
 #pagebreak(weak: true)
 == The mixed derivative
@@ -2423,7 +2424,7 @@ Indeed the trace matrix pairs the multiplication matrices by $tr(X Y)$. Cauchy�
 
 At infinity undo the split matrices at the junction to get the diagonal tensor. The corrections sum to $log abs(sigma(disc B))\/(2n)$, giving equality after optimization by the product formula.
 
-= The energy of the tree metric <energy>
+= Energy and Monge–Ampère measure <energy>
 
 For a fixed tree put $V=limits(⨂)_x H_x$, $d=dim V$ and $D_N=binom(N+d-1,d-1)$. Use the metrics $phi_w=Pi_(w,s)\/s$ of #result("3.5") over a complete nonarchimedean field $K$ with residue field $k$. The weights $w,u$ are arbitrary nonnegative length vectors on the same tree. Write $a_e<=b_e$ for the two physical dimensions of cut $e$, so $a_e b_e=d$.
 
@@ -2442,20 +2443,22 @@ $ E(phi_w,phi_u)=frac(1,s) sum_e (w_e-u_e) (sum_(j=b_e+1)^(a_e b_e) frac(1,j)-fr
 
 The same random vector is used at every cut. Thus the limiting mean absolute weight, the $d_1$ distance of #citekey("Reb"), is the mean of the absolute value of the displayed random sum. For three two-dimensional legs, $s=1$ and lengths of sum one, the energy relative to $phi_0$ is $107\/210$.
 
+Let $Lambda(Z)$ be the tuple of decreasing lists of squared singular values, padded with zeros up to the child dimensions $N_e$ of #result("3.2"). Write $sigma$ for its law and $Sigma$ for its image as $Z$ ranges over the unit sphere. Then $Sigma$ is compact and equals the support of $sigma$. We will also compute the full Monge–Ampère measure in #result("I").
+
 == Joint constraints on the coefficients
 
-Over any field $F$ use the polynomial substitution in #result("3.5"), with no valuation. Fix finitely many length vectors $w^j$ and real thresholds $t_j$. Write $L_F (N,t)$ for the space of degree $N$ forms $P$ satisfying
-$ C_m (P)!=0 quad ==> quad cal(H)_(w^j)(m\/N)>=t_j quad "for every " j. $ <joint-tail>
+Over any field $F$ use the polynomial substitution in #result("3.5"), with no valuation. On the product of the probability simplices of sizes $N_e$ fix finitely many continuous concave functions $g_j$, each invariant under separate permutations of every list. For real thresholds $t_j$ write $L_F (N,t)$ for the space of degree $N$ forms $P$ satisfying
+$ C_m (P)!=0 quad ==> quad g_j (m\/N)>=t_j quad "for every " j. $ <joint-tail>
 Here coefficient polynomials must vanish identically when required, even over finite fields.
 
 #lemma("13.1", [Joint dimensions])[
-At thresholds which are continuity points of the individual laws,
-$ frac(dim L_F (N,t),D_N) arrow.r bb(P) (frac(1,s)sum_e w^j_e h_e (Z)>=t_j quad "for every " j). $
+At continuity thresholds of the respective distributions of $g_j (Lambda(Z))$,
+$ frac(dim L_F (N,t),D_N) arrow.r bb(P) (g_j (Lambda(Z))>=t_j quad "for every " j). $
 ]
 
 *Characteristic zero.* The coefficient conditions are integer linear equations. Work over $CC$ and use the symmetric power of the tensor space, dual to the forms. At cut $e$ project the $N$ copies of the child side onto the isotypic component of shape $lambda_e$, a partition of $N$. Denote this operator by $R_(e,lambda_e)$ on the whole power, using the identity on the other side. These projections commute. For nested cuts, a permutation on the larger side conjugates the smaller projection to itself by centrality. They preserve the symmetric power by the same argument.
 
-We claim that $L_(CC)(N,t)$ is the direct sum of the dual joint components for the tuples $bold(lambda)$ satisfying #link(<joint-tail>)[the inequalities] with $m=bold(lambda)$. First consider a coefficient at counts $m_e$ across one edge. On the child side the contracted array is obtained by applying the same map in each slot to a word with these counts. This operation commutes with slot permutations. By the column alternation argument of Section 12, a contributing shape must dominate the decreasing rearrangement of $m_e$. Entropy can only increase on passing from the shape to the counts. This gives the inclusion for every allowed tuple.
+We claim that $L_(CC)(N,t)$ is the direct sum of the dual joint components for the tuples $bold(lambda)$ satisfying #link(<joint-tail>)[the inequalities] with $m=bold(lambda)$. First consider a coefficient at counts $m_e$ across one edge. On the child side the contracted array is obtained by applying the same map in each slot to a word with these counts. This operation commutes with slot permutations. By the column alternation argument of Section 12, a contributing shape must dominate the decreasing rearrangement of $m_e$. Each $g_j$ can only increase on passing from the normalized shape to the normalized counts, by symmetry and concavity. This gives the inclusion for every allowed tuple.
 
 Conversely, if $C_(bold(lambda))(P)=0$ for a tuple of shapes, then $P$ annihilates its joint component. To see this, start with the representation by identifications in #result("3.2") with an arbitrary tensor at the root. At each edge insert
 $ G_e "diag"(z_e) B_e $
@@ -2465,7 +2468,7 @@ where $U_(lambda_e)$ projects onto the span of the words with those counts.
 
 The linear span of the matrices $G_e^(⊗ N)$ is the full commutant of the slot permutations. Indeed the coefficients in the entries of $G_e$ are the sums over the simultaneous permutation orbits of pairs of words, and interpolation gives all these sums. Thus the span of the displayed operators is the two-sided ideal of this commutant generated by $U_(lambda_e)$. It contains $R_(e,lambda_e)$. In fact the commutant is a direct sum of full matrix algebras on the multiplicity spaces, and the word space of counts $lambda_e$ contains the polytabloid of that shape. Apply this argument independently at every edge. Vanishing of $C_(bold(lambda))(P)$ therefore implies vanishing on the joint projection of every pure power. These powers span the symmetric power, proving the claim.
 
-Dividing joint dimensions by $D_N$ gives the outcome probabilities of these commuting projections on $Z^(⊗ N)$, averaged over $Z$. Indeed the mean orthogonal projector onto this unit vector is the identity on the symmetric power divided by $D_N$, by unitary invariance and irreducibility. For fixed $Z$ the marginal at each cut is the Schur–Weyl measurement on $N$ copies of the reduced density matrix. Its normalized rows converge in probability to the spectrum by the theorem of Keyl and Werner #citekey("KW"). A union bound gives joint convergence. Now average and use the continuity assumption.
+Dividing joint dimensions by $D_N$ gives the outcome probabilities of these commuting projections on $Z^(⊗ N)$, averaged over $Z$. Indeed the mean orthogonal projector onto this unit vector is the identity on the symmetric power divided by $D_N$, by unitary invariance and irreducibility. For fixed $Z$ the marginal at each cut is the Schur–Weyl measurement on $N$ copies of the reduced density matrix. Its normalized rows converge in probability to the spectrum by the theorem of Keyl and Werner #citekey("KW"). The convergence is uniform and exponentially fast outside any fixed neighborhood. Indeed for decreasing eigenvalues $p$ each word in a contributing weight space has probability at most $product_i p_i^(lambda_i)$ by dominance. The isotypic dimension is at most a polynomial in $N$ times $exp(N H(lambda\/N))$ by the tableau bound in #result("5.4"), since the commutant has polynomial dimension. Thus the probability is at most $"poly"(N) exp(-N D(lambda\/N || p))$ with $D$ the relative entropy. There are polynomially many partitions with the given row bound. A union bound gives joint convergence. Average and use the continuity assumption.
 
 == Passage to positive characteristic
 
@@ -2477,7 +2480,7 @@ qualifies. Indeed under a shear on any leg the extra complementary products occu
 $ dim L_F (N,t)<=dim L_(QQ)(N+l,t-epsilon bold(1)) $ <shifted-tails>
 for every $N>=1$. This suffices by the characteristic-zero result at continuity thresholds approaching $t$ from below.
 
-Let $C_0$ be the closed convex set of tuples of probability vectors satisfying the entropy bounds in #link(<joint-tail>)[the coefficient condition], in the full edge dimensions $N_e$. We may assume a nonzero form qualifies in some positive degree. Take a rational polytope $C$ containing a neighborhood of $C_0$ relative to the product of simplices and contained in the bounds relaxed by $epsilon$. We can require invariance under separate coordinate permutations. Indeed take the convex hull of the vertices of all sufficiently fine rational grid cells meeting $C_0$, including their neighbors, and symmetrize. This stays close to $C_0$ by convexity.
+Let $C_0$ be the closed convex set of tuples of probability vectors satisfying the bounds in #link(<joint-tail>)[the coefficient condition], in the full edge dimensions $N_e$. We may assume a nonzero form qualifies in some positive degree. Take a rational polytope $C$ containing a neighborhood of $C_0$ relative to the product of simplices and contained in the bounds relaxed by $epsilon$. We can require invariance under separate coordinate permutations. Indeed take the convex hull of the vertices of all sufficiently fine rational grid cells meeting $C_0$, including their neighbors, and symmetrize. This stays close to $C_0$ by convexity.
 
 Take the nonzero polynomials $f_i$ of #result("3.2") over $F$, of degrees $d_i$ and shapes $p^i$ from #result("3.3"), including all coordinates. In the polynomial ring of the tensor entries take the algebra $B$ spanned by constants and the products
 $ product_i f_i^(n_i), quad frac(sum_i n_i d_i p^i,sum_i n_i d_i) in C. $
@@ -2502,13 +2505,16 @@ The normalization of $B$ is finite and is the intersection of its localizations 
 == Two section norms at once
 
 #proof(of: [#result("H")])[
-*One norm.* Write $norm(dot)_0$ for the coefficient norm, which is the section norm at zero lengths by #result("3.5"). First take $u=0$. The number of weights at least $t$ equals the dimension of the reduction of
-$ {P:norm(P)_0<=1, norm(P)_w<=exp(-N t)} $
+*One norm.* For a continuous symmetric function $g$ on the product of simplices put
+$ B_(g,N)(P)=max_m abs(C_m (P))_G exp(-N g(m\/N)). $
+In particular $B_(0,N)=norm(dot)_0$ is the coefficient norm and $B_(cal(H)_w,N)=norm(dot)_w$ by #result("3.5"). Suppose $g$ is concave. The number of relative weights for $B_(g,N)$ against $B_(0,N)$ at least $t$ equals the dimension of the reduction of
+$ {P:norm(P)_0<=1, B_(g,N)(P)<=exp(-N t)} $
 inside the reduction of the coefficient unit ball. Indeed use a common orthogonal basis scaled to have unit coefficient norm.
 
-This reduction contains the reduction of the integral elements of $L_K (N,t)$, by the #link(<section-norm>)[norm formula]. The dimension is preserved since the integral elements form a direct summand by elimination. The reduction is contained in $L_k (N,t)$, since every coefficient with entropy below $t$ must have strictly positive valuation. Thus #result("13.1") proves the limit for one norm. All weights are uniformly bounded by the rank and entry estimates on $phi_w$. In particular the means converge.
+This reduction contains the reduction of the integral elements of $L_K (N,t)$, by the #link(<section-norm>)[norm formula]. The dimension is preserved since the integral elements form a direct summand by elimination. The reduction is contained in $L_k (N,t)$, since every coefficient with $g(m\/N)<t$ must have strictly positive valuation. Thus #result("13.1") proves the limit for one norm. The relative weights lie between the extrema of $g$. In particular their mean satisfies
+$ V_N (g):=frac(1,N D_N) log frac(det B_(0,N),det B_(g,N)) arrow.r integral g dif sigma. $ <coefficient-volume>
 
-*Two norms.* Fix a finite grid for each of the two entropy variables, using continuity thresholds, starting below zero and ending above the possible values. Use meshes at most $eta$, with initial thresholds at least $-eta$. On the reduction of the coefficient unit ball take the two decreasing filtrations $A_i,B_j$ given by reducing the integral elements of $L_K$ for the single conditions at thresholds $t_i,r_j$ respectively.
+*Two norms.* Take $g=cal(H)_w,cal(H)_u$. Fix a finite grid for each of the two entropy variables, using continuity thresholds, starting below zero and ending above the possible values. Use meshes at most $eta$, with initial thresholds at least $-eta$. On the reduction of the coefficient unit ball take the two decreasing filtrations $A_i,B_j$ given by reducing the integral elements of $L_K$ for the single conditions at thresholds $t_i,r_j$ respectively.
 
 The intersection $A_i inter B_j$ contains the reduction of the integral elements satisfying both exact coefficient conditions over $K$, and is contained in the space satisfying both over $k$. By #result("13.1") its dimension divided by $D_N$ tends to the joint upper tail. The smaller subspace misses only $o(D_N)$ dimensions there.
 
@@ -2522,6 +2528,66 @@ Give such a basis element in cell $(i,j)$ the two norms $exp(-N t_i)$ and $exp(-
 
 Finally by Boucksom and Eriksson #citekey("BE"), Theorem A, relative energy is relative volume. In dimension $d-1$ its normalization $(d-1)!\/N^d$ on the log determinant ratio is asymptotic to $1\/(N D_N)$. Apply the mean formula of Page #citekey("Page"), proved by Sen #citekey("Sen"), to each cut. This proves the energy identity.
 ]
+
+== Recovering the joint marginal spectra
+
+Assume $w_e>0$. For probability lists $p_e$ of sizes $N_e$ use the same network $mu(A,z)$ as in #result("3.5"). Evaluate with independent Gauss variables, giving the vertex entries absolute value one and the diagonal entries
+$ abs(z_(e j))=p_(e j)^(w_e\/s). $
+Set an entry to zero if its probability is zero. Write $Xi(p)$ for this tensor and $eta(p)$ for its projective analytic point. It is nonzero since the largest absolute entry is $product_e (max_j p_(e j))^(w_e\/s)$. Its polynomial absolute values are continuous functions of $p$, invariant under permuting each list.
+
+Use relative entropy $D(q||p)=sum_j q_j log(q_j\/p_j)$, ignoring zero numerators and taking the value $+infinity$ if a positive numerator has a zero denominator.
+
+#theorem("I", [The marginal problem and the Monge–Ampère measure])[
+For decreasing probability lists $p_e$ the tree value is
+$ Pi_(w,s)(Xi(p))=-min_(q in Sigma) sum_e w_e D(q_e||p_e). $
+The unique minimizer is the probability tuple in #result("3.3") for $Xi(p)$. In particular $p$ occurs as the joint cut spectra of a complex pure state exactly when the tree value is zero.
+
+The Monge–Ampère measure of $phi_w$ is the distribution of $eta(Lambda(Z))$ for the Haar vector $Z$ of #result("H"). The map $eta$ sends $Sigma$ homeomorphically onto its support.
+]
+
+*Variation of the coefficient norms.* Put $h=cal(H)_w$. For every continuous function $b$ invariant under separate permutations, the #link(<coefficient-volume>)[normalized log determinants] satisfy
+$ lim_(t arrow.r 0) limsup_(N arrow.r infinity)
+ abs(frac(V_N (h+t b)-V_N (h),t)-integral b dif sigma)=0. $ <coefficient-derivative>
+For a polynomial $b$, the functions $h+t b$ remain concave for all sufficiently small $abs(t)$. Indeed in the relative interior the negative Hessian of $h$ is bounded below by $(min_e w_e)\/s$ times the identity on the tangent space. Apply the volume limit. For general $b$ approximate uniformly by polynomials and average over permutations. The $V_N$ are one-Lipschitz in the uniform norm by comparison of the determinant norms.
+
+For $C_m (P)$ in degree $N$, taking $r=m\/N$ gives
+$ abs(P(Xi(r)))>=abs(C_m (P))_G exp(-N h(r)). $ <gauss-test>
+Indeed this term of the expansion cannot cancel. Let $c(p)=phi_w (Xi(p))$, using the specified affine representative. Then $c<=0$ by the network trial. For $0<=t<=1$ the last inequality gives
+$ norm(P)_w>=B_(h+c,N)(P)>=B_(h+t c,N)(P)>=B_(h,N)(P)=norm(P)_w. $
+Hence the #link(<coefficient-derivative>)[variation formula] gives $integral c dif sigma=0$. By continuity $c=0$ on $Sigma$.
+
+For a continuous real function $u$ on the analytic projective space, let $norm(dot)_(phi_w+t u)$ be the section sup norm. The #link(<gauss-test>)[same evaluation] and $c<=0$ give, for either sign of $t$,
+$ norm(P)_(phi_w+t u)>=B_(h+t u compose eta,N)(P). $
+Form log determinant ratios as in #link(<coefficient-volume>)[the volume limit], with the displayed norms as denominators. The left ratio is bounded above by the right one, with equality at zero. The derivative at zero of the limiting relative volume on the left is the integral of $u$ against the Monge–Ampère measure, by Boucksom, Gubler and Martin #citekey("BGM"). On the right use #link(<coefficient-derivative>)[the variation formula]. Taking both signs proves that this integral equals $integral (u compose eta) dif sigma$.
+
+*Joint shapes.* We need one further consequence of the characteristic-zero argument of #result("13.1"). The closed set $Sigma$ is the closure of the normalized tuples of shapes occurring in the joint decomposition of the symmetric powers, and it is convex.
+
+Indeed the tuples form an additive semigroup across degrees. Choose forms supported in two nonzero joint components of shapes $bold(lambda),bold(gamma)$. In their product the coefficient at $bold(lambda)+bold(gamma)$ is the product of their nonzero coefficients at those shapes. Each list of counts in a summand is dominated by its own shape, so equality of all prefixes forces each list to agree with its shape. No larger joint shape can occur, since it would give its own nonzero coefficient. Conversely a nonzero coefficient requires a dominating shape. Thus the sum occurs. It follows that the closure of the normalized tuples is convex.
+
+The distribution of normalized tuples with multiplicities divided by $D_N$ converges to $sigma$ by #result("13.1") and its Schur–Weyl argument. Hence the closure contains $Sigma$. Conversely a tuple occurring in degree $N$ occurs stretched in every multiple $l N$, with probability at least $1\/D_(l N)$. Outside any fixed neighborhood of $Sigma$ the joint probability is exponentially small by that argument, while $D_(l N)$ grows only polynomially. This proves the assertion.
+
+#proof(of: [the relative entropy formula in #result("I")])[
+*Upper bound.* In #result("3.3") take any $f_i$ nonzero on $Xi(p)$. Choose a tuple of counts realizing its Gauss value. That coefficient polynomial is nonzero over $QQ$ since the construction is integral. In characteristic zero some joint component of $f_i$ dominates the counts. Its normalized shape $q^i$ lies in $Sigma$, and $p^i$ dominates $q^i$ by the exterior power argument in #result("13.1"), since the component gives its own nonzero coefficient.
+
+All integer coefficients have absolute value at most one. The lists $log p_e$ are decreasing, so
+$ frac(1,d_i) log abs(f_i (Xi(p)))<=sum_e frac(w_e,s) q_e^i dot log p_e. $
+Zero coordinates cause no problem. The chosen counts are supported on the positive coordinates, so any dominating shape is too.
+
+Use an optimizing mixture $theta_i$ in #result("3.3"). Put $q=sum_i theta_i q^i in Sigma$. Its entropy term $h(q)$ is at least $h(sum_i theta_i p^i)$, with equality only for identical tuples by strict Schur concavity. Therefore
+$ phi_w (Xi(p))<=h(q)+sum_e frac(w_e,s) q_e dot log p_e
+ =-sum_e frac(w_e,s) D(q_e||p_e). $
+
+*Lower bound.* Take any $q in Sigma$ supported where $p$ is positive. In the Gauss prescription replace its positive entries by $exp(y_(e j))$, keeping the other entries zero. The value of $phi_w$ on these tensors is convex in $y$ by #result("3.3") and the Gauss rule. It lies below
+$ sum_e frac(w_e,s) log sum_(j:q_(e j)>0) exp(y_(e j)) $
+by the network trial. At $y=log q$ both values are zero by the contact result above. Thus the tangent of this smooth upper bound supports the convex function there. Evaluate the tangent at the corresponding entries of $log p$ and then restore any remaining entries. The latter operation cannot decrease any polynomial absolute value, by independence of Gauss variables. This gives the reverse bound.
+
+A feasible tuple with finite objective exists by using a product state. Strict convexity on the relevant face gives uniqueness, and equality in the upper bound identifies the optimizer as asserted. On $Sigma$ this optimizer recovers $p$ itself. It depends only on the projective analytic point since rescaling shifts the objective by a constant. Thus $eta$ is injective on $Sigma$. Compactness and the measure formula give the homeomorphism.
+]
+
+In particular the finitely many shapes of the nonzero joint components of the polynomials $f_i$ over $QQ$, each divided by the corresponding $d_i$, have convex hull exactly $Sigma$. Indeed all are in $Sigma$, and at each $p in Sigma$ the upper bound represents the optimizer $p$ by these shapes.
+
+For example take a path with two edges of lengths $a,b$, no physical leg in the middle and equal dimensions at the ends. The two spectra must coincide. For candidate lists $p,r$ the minimizing list is proportional to $p_j^(a\/(a+b)) r_j^(b\/(a+b))$, by the Gibbs formula. The tree value on the prescribed network is
+$ (a+b) log sum_j p_j^(a\/(a+b)) r_j^(b\/(a+b)). $
 
 == An equality test for a local functional
 
@@ -2565,6 +2631,7 @@ Any two labels determine both summation indices, so every two-against-two flatte
 #bib("Ba")[S. Barez. _Tensor semistability and asymptotic slice rank over arbitrary fields._ #link("https://hexagonmath.org/pdf/2612.01299v1")[Hexagon 2612.01299v1], Theorems A and B.]
 #bib("BC")[J.-B. Bost and H. Chen. _Concerning the semistability of tensor products in Arakelov geometry._ #arxiv("1203.0216"), Proposition 4.2.]
 #bib("BE")[S. Boucksom and D. Eriksson. _Spaces of norms, determinant of cohomology and Fekete points in non-Archimedean geometry._ #arxiv("1805.01016"), Definitions 5.2, 7.2 and 9.6, Theorem A.]
+#bib("BGM")[S. Boucksom, W. Gubler and F. Martin. _Differentiability of relative volumes over an arbitrary non-Archimedean field._ #arxiv("2004.03847"), Theorem A.]
 #bib("Ch")[G. Chenevier. _The $p$-adic analytic space of pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings._ #arxiv("0809.0415"), Theorem 2.12.]
 #bib("Code")[OpenAI. _Arithmetic tensor geometry._ Preprint, 11 December 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7056")[The Gaussian cut formula, Appendix A].]
 #bib("Cro")[J. C. Álvarez Paiva and E. Fernandes. #link("https://ftp.gwdg.de/pub/misc/EMIS/journals/ERA-AMS/1998-01-013/1998-01-013.html")[_Crofton formulas in projective Finsler spaces._] Electronic Research Announcements of the AMS *4* (1998), 91–100.]

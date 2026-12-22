@@ -1,5 +1,5 @@
 #set document(title: "Evaluation on finite fibers",
-  description: "Application notes for Arithmetic tensor geometry of finite algebras.",
+  description: "Application notes for Arithmetic tensor geometry and nonlinear algebra.",
   keywords: ("finite algebras", "real algebraic geometry", "likelihood equations"))
 #let ink = rgb("#192b39")
 #let teal = rgb("#006962")
@@ -171,7 +171,7 @@
 #v(5pt)
 #heading(level: 1, text(size: 29pt, weight: "bold")[Evaluation on finite fibers]) <contents>
 #v(2pt)
-#text(size: 14pt, fill: teal)[Applications of #link(paper)[_Arithmetic tensor geometry of finite algebras_]]
+#text(size: 14pt, fill: teal)[Applications of #link(paper)[_Arithmetic tensor geometry and nonlinear algebra_]]
 #v(8pt)
 
 A finite system can have the same number of solutions on two arcs and very different collisions. Keep the integral functions on the solutions as the parameter varies. Their action on the solutions supplies a single tensor for the calculations in these notes.
