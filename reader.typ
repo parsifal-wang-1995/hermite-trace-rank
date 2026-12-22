@@ -43,7 +43,7 @@ When solutions of polynomial equations collide, which functions on the separate 
   Compare two real potentials with the same heights. A single sign detects a change in the number of minima.])
 #subsection[Follow the construction]
 #grid(columns:(20%,80%),row-gutter:7pt,
- [#go("G",4,[*G4*])],[What does the tensor measure beyond ordinary minors?],
+ [#go("G",4,[*G4*])],[When can shifted Smith lists reproduce the action?],
  [#go("G",5,[*G5*])  /  #go("G",6,[*G6*])],[Recover a configuration or enumerate the choices at fixed heights.],
  [#go("G",7,[*G7*])  /  #go("G",8,[*G8*])],[Turn the likelihood problem into a question about generators.],
  [#go("G",9,[*G9*])  /  #go("G",10,[*G10*])],[Bound the matrix size and verify a positive rational sample.])
@@ -52,7 +52,7 @@ When solutions of polynomial equations collide, which functions on the separate 
 #v(1fr)
 #line(length:100%,stroke:rule)
 #text(size:11pt)[
-  #go("F",1,[*F   /   Evaluation actions on finite fibers*]) #h(1fr) #go("F",287,[Foundation index]) \
+  #go("F",1,[*F   /   Evaluation actions on finite fibers*]) #h(1fr) #go("F",303,[Foundation index]) \
   #go("S",1,[*S   /   Critical points of linear covariance models*]) #h(1fr) #go("S",374,[Statistics index])
 ]
 
@@ -129,10 +129,10 @@ $ delta(S)=lim_(s arrow.r 0^+) frac(abs(S)-Z_s(S),s). $]
 
 Thus Smith reduction also supplies the data on #go("G",2,[G2]). Over $RR[[t]]$ the complete table gives exactly the unsigned valuation vectors of the lattice (#F(145)). The positive feasibility questions of #F(146) refine these to the signed valuation vectors. A numerical test keeps the actual successful coefficient (#F(151)).
 
-#subsection[Where separate input and output matter]
-Suppose we can keep or repeat a branch only as a whole. Duplicating columns in a matrix leaves the nonzero Smith factors unchanged. Giving each copy its own input and output changes the tensor reading. For fixed ramification indices and a defect bound, a bounded number of adaptive readings recovers the dimensions of all simultaneous branch truncations (#F(189)).
+#subsection[What if we can only observe whole blocks?]
+Repeated action readings recover the multibranch Hilbert function (#F(189)). The example on #F(205) separates two curves whose Smith lists agree on every branch union. Now allow the matrix observer to rescale the branches independently before taking Smith lists. This stronger operation closes the gap for whole branches, by inertia symmetry (#F(290)).
 
-On #F(205) two curve rings of defect 19 agree on the Smith lists of every branch union. Their truncation dimensions at $(3,5,17)$ are 9 and 8. This separates the two observation models. Direct truncation still works if the rings themselves are given.
+For arbitrary groups of sheets, the shifted lists give an upper bound on every repeated action reading. Equality for all counts is precisely a semistability condition on flags of leading coefficients (#F(288), #F(292)). A failed rank inequality supplies separating counts. Already on three sheets two orders agree under every common shift within each block yet give different action readings (#F(294)). The classification is on #F(299).
 
 #pagebreak()
 #small[FROM VALUES TO POSITIONS    /    05]
@@ -276,4 +276,4 @@ Use the rational pencil of #S(366) at $epsilon (u,v)$ with $epsilon=2^(-20)$. Wr
 Indeed $H slash D="Tr"(W M^(-1))$. Taking the logarithm of the identity gives nine times the desired profile since the target squares to zero in the quotient. The row margins certify positive definiteness. This verifies existence for both signs. Minimality for this individual germ remains a separate question.
 
 #v(1fr)
-#text(size:10.7pt)[Run #raw("python3 -B invariants/lab/plane_sample.py --json samples.json") from the repository root for the matrices. For further results select the #go("F",287,[foundation index]) or the #go("S",374,[statistics index]). The two manuscripts are research drafts with written proofs and selected computational checks.]
+#text(size:10.7pt)[Run #raw("python3 -B invariants/lab/plane_sample.py --json samples.json") from the repository root for the matrices. For further results select the #go("F",303,[foundation index]) or the #go("S",374,[statistics index]). The two manuscripts are research drafts with written proofs and selected computational checks.]

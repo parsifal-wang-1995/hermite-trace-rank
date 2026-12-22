@@ -27,7 +27,15 @@ The placed scalar uses the [local collinear rules](https://github.com/openai/mat
 
 The roots $(0,t,2t)$ and $(0,t,3t)$ have [the same scalar table](reading-guide.pdf#page=2). A single extra row distinguishes their nonisomorphic orders. The [next example](reading-guide.pdf#page=3) has identical critical heights and different numbers of minima.
 
-**An advantage under restricted observations.** Suppose a whole branch can be retained or repeated only as a unit. Copying columns preserves the nonzero Smith factors. Giving each copy a separate input and output changes the tensor reading. For two [explicit curve rings](foundation/evaluation.pdf#page=205) every branch union has the same Smith list, yet the Hilbert values at $(3,5,17)$ are 9 and 8. The [whole-branch theorem](foundation/evaluation.pdf#page=189) recovers the entire multibranch Hilbert function using a bounded number of adaptive readings at fixed indices and a supplied defect bound.
+## When can a matrix reproduce the action?
+
+Suppose the labels can be accessed only in blocks. A matrix observer may shift each block independently by any valuation and read all Smith factors. An action observer may repeat each block independently, with a separate input and output for every copy. This is a stronger comparison than simply duplicating matrix columns.
+
+* **For symmetry orbits the two descriptions are equivalent** at suitable measurement parameters. This includes whole branches of a complex curve. In the [branch example](foundation/evaluation.pdf#page=205) the two unshifted Smith tables agree on every union, while the repeated readings differ. Allowing independent shifts recovers the missing information.
+* **For an arbitrary partition there is an exact test.** The matrix calculation gives an upper bound on every repeated reading. Equality for all counts is equivalent to [torus semistability of conditional flags](foundation/evaluation.pdf#page=292) for rational discounts over the complex numbers. The [rank inequalities](foundation/evaluation.pdf#page=288) apply over any residue field.
+* **Three sheets suffice for strict separation.** Two [local orders](foundation/evaluation.pdf#page=294) have identical shifted Smith lists for every block shift, yet differ after repeating one sheet four times. The [classification](foundation/evaluation.pdf#page=299) describes precisely which partitions can exhibit this difference.
+
+[Proof from first principles](foundation/evaluation.pdf#page=287) · [Conditional distributions and the inverse](foundation/evaluation.pdf#page=296) · [Exact certificates](foundation/block_actions.py)
 
 ## From the action to a statistical model
 

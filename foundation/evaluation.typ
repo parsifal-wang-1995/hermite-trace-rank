@@ -20,13 +20,14 @@ $ C(A)=sum_(i in E) "ev"_i ⊗ e_i^* ⊗ e_i. $
 
 #band[*The dictionary.* The full action determines the order up to relabelling. At a fixed interior placement the scalar table of all restrictions is equivalent to the projected colengths. Over the real disk this is exactly the set of unsigned valuation vectors. Positive tests add the signs. Recording the successful coefficient itself can also recover ratios of leading determinants.]
 
-== When does a small part determine the whole?
-Take an analytic potential in $k>=2$ residual variables. Suppose its central leading form of degree $d>=3$ has smooth projective zero set. Let all $(d-1)^k$ critical points be real and simple on one side with a common pair order $s$. Give the split quadratic ranks. The reconstruction theorem gives a sharp cutoff of *$k+2$ labels* for the scalar and numerical tests with marked heights. Heights through order $d s$ give all Morse indices. Heights modulo $t^((k(d-2)+d-1)s)$ give the labelled integral action.
+== What if labels come in blocks?
+Give a matrix observer all Smith lists after shifting each block of columns independently. Give an action observer repeated copies of whole blocks. The two descriptions are equivalent for symmetry orbits with suitable measurement parameters. For general partitions the action detects a failure of torus semistability in conditional flags. The smallest strict separation uses *three sheets*. For the separate question of recovering a potential from few labels see the marked inverse below.
 
-#table(columns: (12%, 88%), stroke: none, inset: 4pt,
+#table(columns: (12%, 88%), stroke: none, inset: 3.4pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2]], [Construct the action and prove integral recovery.],
  [#link(<comparison>)[7]], [Invert the placed scalar by ordinary determinantal ideals.],
+ [#link(<block-test>)[287]], [Test when shifted block Smith lists suffice and classify all partitions.],
  [#link(<signed>)[145]], [Pass from colengths to real tropical data.],
  [#link(<coefftest>)[151]], [Separate a binary sign test from a numerical measurement.],
  [#link(<families>)[30]], [Match the order and critical heights under analytic equivalence.],
@@ -40,7 +41,7 @@ Take an analytic potential in $k>=2$ residual variables. Suppose its central lea
  [#link(<ade-fiber>)[255]], [Compare all the inverse classes in a simple singularity.],
  [#link(<resolvents>)[271]], [Generate evaluation rows using symmetric matrix inverses.],
  [#link(<optimal-degree>)[278]], [Find the sharp degree after changing local coordinates.],
- [#link(<routes>)[287]], [Index of all topics, including contact classes and jet orders.])
+ [#link(<routes>)[303]], [Index of all topics, including contact classes and jet orders.])
 
 The placement calculation assumes the local functional rules on pages 4–6. The corresponding determinant calculations work over the valuation ring directly.
 
@@ -5224,11 +5225,316 @@ Indeed identify monomials by the exponent of $X_2$ in the path of vertices $0,do
 If $h_j<e_j$ at some degree, then $h_(j+l)<=max(0,h_j-l)$ for all $l>=0$ by the inequality. Yet $e_(j+l)>=e_j-l-1$ up to degree $D$. Thus no later count can exceed the displayed extremal count. All counts above $D$ vanish by page 278. Since the two totals are $n$, the original cumulative counts can never fall below the claimed bound.
 
 #pagebreak()
-#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   287]
+#part[XXIII   /   Which observations distinguish an action from a matrix?][BLOCKS OF SHEETS   /   287]
+= A stronger comparison <block-test>
+Return to the question on page 2. What do the two copies of a sheet label contribute when individual sheets cannot be observed? Partition the labels $E$ into blocks $B_g$ of sizes $m_g$. Treat an arbitrary full row lattice $L subset.eq O^E$ over a discrete valuation ring. Split orders are the main case. Fix an interior placement $0<a<1$ and a discount $q=exp(-s slash a)$ in $(0,1)$.
+
++ *Matrix observations.* Allow a different shift $t^(-w_g)$ of each block of columns before taking the entire Smith list. Use rational shifts after extending the valuation, in original units. This includes the lists on all block unions by taking large gaps.
++ *Action observations.* Give each sheet in block $g$ exactly $c_g$ separate inputs and outputs, sharing the function leg. Read one scalar $Z(c)$ for each choice of positive integer counts. The counts are constant within a block. The prices in the variational formula are free.
+
+#band[*Comparison theorem for a partition.* The shifted Smith lists give an upper bound $U(c)$ on every action reading. For an infinite residue field it is achieved simultaneously by a generic change of column basis within each block, considered as a row lattice. For the actual lattice,
+$ Z(c)=U(c) quad "for every count vector" $
+if and only if a finite family of flags of leading coefficients satisfies the rank inequalities on page 288. At fixed $q$ the criterion is independent of $a$.]
+
+The generic change of basis can destroy coordinatewise multiplication. The two lattices on page 294 are themselves local orders. All shifted Smith lists agree and the action readings differ. Three sheets suffice.
+
+== Why the stronger comparison matters
+The branch result on page 189 distinguished repetitions from unshifted Smith lists on unions. With shifts allowed, cyclic inertia forces equality here. For arbitrary partitions a failure of equality is exactly a failure of semistability for one of the weighted flags, in the sense made precise on page 292. The matrix and action data need not be related by symmetry. The test is on the actual integral lattice.
+
+#pagebreak()
+#tag[THE CRITERION   /   288]
+= The flags to test
+Let $C>=0$ satisfy $t^C O^E subset.eq L$ and write $k$ for the residue field. Fix one block $B_g$ and integers $ell_h$ with $ell_g=0$. At each integer $j>=0$ take the following subspace of $k^(B_g)$.
+$ W_j= { (t^(-j) f_i " mod " t)_(i in B_g) :
+ f in L, quad v(f_i)>=j+ell_h " on every " B_h }. $
+The other blocks impose relative orders of vanishing. Multiplication by $t$ gives $W_j subset.eq W_(j+1)$, and $W_j=k^(B_g)$ for $j>=C$. Write $r_j(J)$ for the rank of projection of $W_j$ onto $J subset.eq B_g$. Define
+$ R(J)=(1-q)sum_(j>=0) q^j r_j(J). $
+The tail from $C$ contributes $q^C abs(J)$.
+
+#band[*Rank criterion.* Test every block and every such offset vector. For every nonempty proper $J subset B_g$ require
+$ frac(R(J),abs(J))>=frac(R(B_g),m_g). $
+Equivalently the polynomial
+$ sum_(j=0)^(C-1) (m_g r_j(J)-abs(J) r_j(B_g)) q^j $
+must be nonnegative. Offsets between $-C$ and $C$ suffice.]
+
+Indeed for $j<C$ an offset below $-C$ has no effect and an offset above $C$ can be replaced by $C$. Any coordinates already zero modulo $t^C$ may be set identically to zero by subtracting supported rows. At $C=0$ the tests are empty.
+
+== Computing the ranks
+For an integral vector $p$ on the sheets write $H(p)$ for the length of the image of $L$ in the sum of the coordinate quotients modulo $t^(max(0,p_i))$. At $p_i=j+ell_h$ on each $B_h$,
+$ r_j(J)=H(p+bold(1)_J)-H(p). $
+This follows by projecting the more precise image onto the former one. The kernel consists of the new leading coefficients at the specified zeros. Therefore every quantity in the test can be computed by ordinary linear algebra. A failure at a rational discount supplies an explicit separating count vector at the midpoint by page 293.
+
+#pagebreak()
+#tag[THE TWO OPTIMIZATIONS   /   289]
+= What is allowed to vary?
+Let $y_i=q^(-w_i)>0$ be individual prices. Denote the Smith orders after shifting each column by $-w_i$ by $beta_j(w)$ and set
+$ M(y)=sum_j q^(beta_j(w))=max_pi sum_i q^(h_i^pi) y_i. $
+Here $h_i^pi$ are the ordinary permutation increments of page 10. That formula proves the equality, including at real shifts by continuity. All slopes are positive. Let $T y$ replace the prices in each block by their arithmetic mean.
+
+#band[With $b=a slash (1-a)$ and $c_i$ on a sheet denoting its block count, put
+$ F_c(y)=a M(y)+(1-a)sum_i c_i y_i^(-b). $
+Then $Z(c)=min_(y>0) F_c(y)$ and $U(c)=min_(y=T y>0) F_c(y)$.]
+
+Indeed the homogeneous price formula on page 6 is the minimum of $M(y)^a (sum_i y_i^(-b))^(1-a)$ for unrepeated labels. Optimizing the common scale gives the additive form. For copies at different prices only the largest price of a sheet enters $M$, by column subtraction. Raising the other prices to it reduces the second term. This yields the formula with counts. Positivity of the slopes gives coercivity at infinity and the charges diverge at zero. Strict convexity gives unique minimizing prices. Both minima are continuous in positive real counts and homogeneous of degree $1-a$. Thus equality for integer counts also implies equality for real counts.
+
+== The block bound is attainable for lattices
+For block quotas $d_g$ let $D(d)$ be the least $delta(S)$ over subsets with $abs(S ∩ B_g)=d_g$. Block shifts use just $D$, by taking the minimum of $D(d)-d dot w$ at each size. Every invertible integral change within blocks preserves $D$ by Cauchy–Binet in both directions.
+
+Over an infinite residue field a generic such change gives $delta(S)=D(d)$ for every $S$. Indeed for a fixed $S$ a block permutation already brings a minimizing subset to it. Nonvanishing of some leading minor after division by $t^(D(d))$ is consequently a nonempty open condition on the residue matrices. Impose the finitely many conditions together. Now all within-block permutations preserve $M$. Uniqueness forces the minimizing prices to be block constant, giving the upper bound exactly.
+
+#pagebreak()
+#tag[THE ROLE OF SYMMETRY   /   290]
+= When averaging prices is valid
+We shall use the following equivalence for the actual lattice.
+#band[$ Z(c)=U(c) " for all " c
+  quad arrow.l.r.double quad
+  M(T y)<=M(y) " for all " y>0. $]
+
+If the right side holds, Jensen’s inequality reduces the charge under averaging, so restricting the prices preserves the minimum. Conversely fix any positive $z=T z$. Take an active permutation vector $x=(q^(h_i^pi))_i$ at $z$ and choose counts constant in each block by
+$ c_i=(T x)_i z_i^(b+1). $
+The linear lower bound $M(y)>=x dot y$ is tight at $z$. On the block subspace this lower bound plus the charge, with the factors on page 289, is minimized at $z$ by differentiation. Equality of the two readings therefore makes $z$ a global minimum for $F_c$.
+
+For any direction $u$ with $T u=0$ the charge has zero derivative at $z$. The right derivative of $M$ in that direction is consequently nonnegative. Convexity gives $M(z+u)>=M(z)$ whenever $z+u>0$. Take $z=T y$ and $u=y-z$ to prove the equivalence.
+
+== A symmetry hypothesis suffices
+If a group preserving $delta$ has the given blocks as its orbits, averaging the prices over the group is precisely $T$. Convexity and invariance of $M$ give the right side. Independent permutations on different blocks are unnecessary. In particular the simultaneous inertia rotation on the split complex curve of page 189 suffices. Thus the information gain demonstrated on page 205 is relative to *unshifted* Smith lists on unions. The shifted lists already give the branch Hilbert function by page 190.
+
+== What replaces symmetry?
+It suffices to test the directional inequalities at block prices $z_i=q^(-w_g)$ where distinct blocks have distinct $w_g$ modulo $ZZ$. Indeed these prices are dense. For any zero-mean direction use the inequality $M(z+u)>=M(z)$ and continuity, holding $u$ fixed. At a price of this kind the first variation splits into the flags of page 288. The next two pages prove the precise formula.
+
+#pagebreak()
+#tag[RECOVERING THE FACE   /   291]
+= A jump formula at each price
+First use arbitrary real shifts $w_i$ on the individual sheets. For a real threshold $u$, take $p_i=ceil(w_i+u)$. Then
+$ #text[cardinality of ]{l:beta_l(w)<u}= H(p)-H(p-bold(1)). $
+To verify this, initially take rational shifts and threshold. Rounding the column shifts $w_i+u$ up to $p_i$ rounds each shifted Smith order down to its floor. Indeed in minimum-entry elimination each unshifted entry has integral order, so the chosen pivot remains minimal after rounding. Clearing other rows in its column is independent of the shift in that column. The operations are integral. Clearing its row by column operations preserves the remaining rectangle. Induct on the pivots. At integer shifts the image of the shifted lattice modulo $O^E$ has length equal to the sum of the negative parts of its orders, which is $H(p)$. Lowering all shifts by one proves the formula. The same elimination comparisons work with real orders, or approximate while preserving all ties and strict comparisons.
+
+== Separate the blocks by fractional parts
+At a block price as on page 290 fix $g$ and take
+$ ell_h=ceil(w_h-w_g). $
+At $u=j-w_g$ the vector $p$ equals $j+ell_h$ on $B_h$. Just after this threshold precisely $B_g$ increases by one. Thus the number of Smith orders at $j-w_g$ is $r_j(B_g)-r_(j-1)(B_g)$, with zero ranks for negative levels. Their contribution to $M$ is $q^j z_g$ apiece.
+
+#band[Raise the common price of a subset $J subset.eq B_g$ slightly, keeping the other prices fixed. At its new, slightly earlier threshold the jump is $r_j(J)-r_(j-1)(J)$. Hence
+$ partial_(bold(1)_J)^+ M(z)=sum_(j>=0) q^j (r_j(J)-r_(j-1)(J))=R(J). $]
+
+Indeed the first jump uses $H(p+bold(1)_J)-H(p)$ and the same difference one level lower. The remaining jump at the old threshold is reduced by that amount. No other block changes its jumps. More generally, perturbing all coordinates slightly in a fixed order, each prefix in decreasing price within a block has exactly these cumulative jumps. Sum over the prefix before the following prices enter. This argument holds simultaneously at all levels since the fractional gaps repeat.
+
+#pagebreak()
+#tag[THE GEOMETRIC CRITERION   /   292]
+= Weighted flags and semistability
+For a direction $u$, list its entries within a block in decreasing order $u_1>=dots>=u_m$ with prefixes $J_l$. Using page 291 and summation by parts, this block contributes to the right derivative of $M$ exactly
+$ u_m R(B_g)+sum_(l<m)(u_l-u_(l+1)) R(J_l). $
+Sum these contributions over the blocks. For a block of mean zero this expression is nonnegative for all such directions precisely when the inequalities of page 288 hold. Sufficiency follows by substituting the lower bounds on the prefixes. For necessity take $u=bold(1)_J-(abs(J) slash m)bold(1)_(B_g)$ supported on this block.
+
+Every offset vector of page 288 is realized for its distinguished block. Set $w_g=0$ and choose $w_h$ in $(ell_h-1,ell_h)$ with distinct fractional parts for the other blocks. Thus the criterion is necessary and sufficient by page 290. This proves the comparison theorem on page 287. #h(1fr) □
+
+== A classical interpretation
+For a subspace $W_j$ use the convex hull $P_j$ of indicator vectors of bases of its coordinate matroid. Its support in direction $u$ is the formula above with $r_j$ in place of $R$. The upper bound on every prefix holds by dimension, and greedy selection of independent coordinate functionals attains all prefix bounds together. Hence the face of the permutation polytope of page 10 exposed by $z$ is the product over blocks of
+$ q^C bold(1)_(B_g) + (1-q) sum_(j<C) q^j P_j. $
+This follows by equality of support functions. The rank test says that this sum contains the constant vector with its prescribed total.
+
+For rational $q$ over $CC$, clear the denominators of the positive weights. Use the corresponding tensor powers of the Plücker vectors of the spaces $W_j$, omitting the constant translation. The weights with nonzero coordinates sum by Minkowski addition. On the diagonal torus of determinant one in the block, a constant vector restricts to zero. The test is therefore precisely torus semistability of this weighted flag. Compare #link("https://arxiv.org/pdf/0810.3947#page=12")[Ardila, Benedetti and Doker, Theorem 5.1] for flag polytopes and #link("https://arxiv.org/pdf/1601.00340#page=8")[Bérczi, Doran, Hawes and Kirwan, Proposition 1.4(ii)] for the weight criterion. For real weights the convex formulation above suffices.
+
+#pagebreak()
+#tag[FROM A FAILURE TO A QUERY   /   293]
+= An explicit separating experiment
+Suppose a subset $J$ fails the rank test at block $g$, with offsets $ell$ and rational $0<q<1$. Use the midpoint. In the price notation of page 290 choose $z_g=1$, $z_h=q^(-ell_h) v_h$ for the remaining blocks, with distinct rational $q<v_h<1$. These realize the prescribed offsets. Let $A_h$ be the sum of the slopes in block $h$ of any active permutation at $z$. The jump formula with that block distinguished shows that this sum is independent of the active choice.
+
+#band[Take counts $c_h=A_h z_h^2 slash m_h$ and clear denominators by a common multiplier. Then the action reading is strictly below the answer for block prices. All calculations giving a strict certificate can be made rational.]
+
+Before clearing denominators $z$ minimizes the restricted objective by page 290. Now move in direction $m_g bold(1)_J-abs(J) bold(1)_(B_g)$. The derivative of the charge vanishes and the derivative of $M$ is strictly negative. Thus small enough rational steps lower the full objective. Halve the step until a positive competitor proves the strict inequality. Clearing denominators rescales both readings by the same square root. Before rescaling, both the restricted optimum and the upper bound for the action are rational. One can compute $M$ at both price vectors by the least minor order at each size. No numerical solution of the unrestricted optimization is needed.
+
+== Exact calculations
+The program #raw("block_actions.py") takes all $delta(S)$ as input. Use
+$ H(p)=max_(S subset.eq E) (sum_(i in S)p_i-delta(S)), $
+by the negative parts formula on page 291, minimizing shifted minors at every size. The least conductor exponent $C$ is the maximum of $delta(E)-delta(E without {i})$, by the supported coordinate kernels. Enumerate the finite offsets and subset inequalities. The program also constructs the strict certificate above.
+
+The separate check #raw("check_block_actions.py") computes ranks from truncated polynomial rows over $QQ$. It verifies the simultaneous greedy equalities against all permutations in 90 instances with three to five sheets, including 48 strict certificates. The test is finite and exponential in general. The formula itself applies to arbitrary rank-$n$ lattices in $O^n$.
+
+#pagebreak()
+#tag[THREE SHEETS   /   294]
+= What no common shift can see
+Take $O=QQ[[t]]$, with blocks ${1,2}$ and ${3}$. Consider the rows
+$ L_(+)=O bold(1)+O t(0,1,2)+t^2 O^3, quad
+ L_(-)=O bold(1)+O t(0,1,0)+t^2 O^3. $
+Both are local orders. Constants agree on all sheets, and products of positive-order terms lie in $t^2 O^3$. On any pair the colength is one except on ${1,3}$ for $L_(-)$, where it is two. Both full colengths are three.
+
+#band[Every quota minimum $D$ agrees. Consequently *all* shifted block Smith lists agree. At $a=q=1 slash 2$ with counts $(1,4)$,
+$ Z_(+)=2+sqrt(3 slash 2), quad Z_(-)=2+1 slash 2+1 slash sqrt(2). $
+Thus one action reading separates these orders even with the strengthened matrix observations of page 287.]
+
+== Where the difference occurs
+On the first block impose one more order of vanishing on the third sheet. At level zero both leading spaces vanish. At level one the vectors on the first block are spanned by $(-2,-1)$ and $(0,1)$ respectively. Indeed subtract the third coordinate from the linear row. At level two both flags are full. For $J={1}$ the polynomial on page 288 for the second order is $-q$. The first order is symmetric in its minor data. It attains the common block bound at all counts.
+
+== Verifying the two values
+By page 10, with repetitions the maximum for these counts is $sqrt(x_1)+sqrt(x_2)+2 sqrt(x_3)$ on the convex hull of the vectors $q^(h^pi)$. This follows also by minimizing the linear supports in the formula on page 289 and using the gradient at a maximizing $x$ as on page 10.
+
+For $L_(+)$ take $x=(3 slash 8,3 slash 8,1)$ by putting label three first and averaging the two remaining orders. For $L_(-)$ take $x=(1 slash 4,1 slash 2,1)$ with label three first. In each case the vector $(1 slash sqrt(x_1),1 slash sqrt(x_2),2 slash sqrt(x_3))$ supports the hull at that point, by substitution of the six permutations. Concavity proves the displayed optima.
+
+#pagebreak()
+#tag[THE CONVERSE QUESTION   /   295]
+= Which way does information flow?
+For a fixed $q$, let $P$ be the convex hull of the vectors $(q^(h_i^pi))_i$ as on page 10. All coordinates are in $[q^C,1]$. For every block price $z>0$ and placement $a$ form the normalized experiment
+$ V_a(z)=Z(c), quad c_g=z_g^(1 slash (1-a)). $
+Positive real counts mean continuous extension from normalized integer counts by page 289. The support calculation of page 10 gives
+$ V_a(z)=max_(x in P) sum_g z_g sum_(i in B_g)x_i^a. $
+In fact the gradient at the maximizing $x$ is a positive multiple of a minimizing price in the sense that one may take $y_i=z_g x_i^(a-1)$ in $F_c$. This price supports $P$ there and minimizes the cost with $M(y)$ replaced by the supporting linear form.
+
+#band[*Endpoint.* Holding $q$ fixed,
+$ M(z) <= V_a(z)<= q^(-C(1-a)) M(z). $
+In particular the action readings over the interior placements determine every block value of $M$, without any symmetry assumption.]
+
+This follows termwise from $q^C<=x_i<=1$. The counts change with $a$. Keeping the counts fixed as $a$ tends to one would give only $M(bold(1))$.
+
+== Inverting the matrix sum
+Choose $q=1 slash B$ with $B$ an integer greater than every block size. The function $M$ on block prices determines all the shifted Smith lists. At a regular price, meaning distinct fractional parts of the shifts across blocks, its gradient in block $g$ is
+$ R(B_g)=sum_(j=0)^C q^j (r_j(B_g)-r_(j-1)(B_g)). $
+Indeed page 291 gives this in a neighborhood with constant offsets. The base-$B$ digits give all these nonnegative multiplicities without carries. Each copy has order $j-w_g$, giving the entire list. Pass to ties by continuity.
+
+Even one placement sufficiently close to one, chosen using a conductor bound, will suffice. A stronger inverse also gives a geometric meaning to the first term that can distinguish the two observations.
+
+#pagebreak()
+#tag[THE FIRST LOSS OF INFORMATION   /   296]
+= The entropy of a conditional flag
+At a regular block price $z$ write $P(z)$ for the exposed face of $P$. By page 292 it is a product of translated weighted sums of matroid base polytopes. In each factor take the unique point of minimum Euclidean norm, giving $x^*$ in $P(z)$. Write $d(z)$ for the smallest circular gap between the fractional parts of the distinct block shifts, or one for a single block.
+
+#band[For $C(1-a)<d(z)$ the exact answer is
+$ V_a(z)=sum_g z_g sum_(i in B_g) (x_i^*)^a. $
+At a fixed discount the same vector works throughout this range.]
+
+*Proof.* In a factor the minimum-norm vector minimizes the linear form with itself as coefficient vector, by first variation. Thus it maximizes the form with coefficients $-x_i^*$. The prefix formula of page 292 shows that the maximizing face depends only on the weak ordering of coefficients. In particular this point maximizes also with coefficients $(x_i^*)^(a-1)$. This is the minimum-norm property of the principal partition. Compare #link("https://www.kurims.kyoto-u.ac.jp/~fujishig/Preprint010208.pdf#page=16")[Fujishige, Theorems 18–19].
+
+Now use prices $y_i=z_g (x_i^*)^(a-1)$. Each shift increases by a number in $[0,C(1-a)]$. No inequality between different fractional classes crosses an integer difference. Ties inside a block can only refine. Thus the maximizing face for $y$ is contained in $P(z)$. Indeed the only walls of $M$ are $y_i q^h=y_l q^k$ with integral $h,k$, by minimum-entry elimination as on page 192. Along the segment from $z$ to $y$ all such comparisons are fixed after departure, so an active form at $y$ stays active back to $z$. Hence $x^*$ supports $y$ also in the full polytope. The gradient test on page 295 proves the formula. #h(1fr) □
+
+== The size of the discrepancy
+For $mu=T x^*$ the block bound has the same formula with $mu$ throughout. Indeed $z_g mu_i^(a-1)$ remains on the same block chamber. Thus for these normalized counts
+$ lim_(a arrow.r 1^-) frac(U(c)-Z(c),1-a)=sum_g z_g sum_(i in B_g) x_i^* log frac(x_i^*,mu_i). $
+This weighted relative entropy vanishes exactly when every flag at these prices passes the test of page 288.
+
+#pagebreak()
+#tag[ONE FIXED PLACEMENT   /   297]
+= Recovering the conditional distributions
+Supply a bound $C$ as on page 288 and choose any integer $B>max_g m_g$, $B>=2$. For each distinguished block $g$ and offset tuple in the box on page 288 choose a rational regular price as on page 293. Also choose one nearby rational price varying only $z_g$ and leaving all offsets unchanged. Take $d>0$ to be the least circular gap for this finite list.
+
+#band[*Fixed-placement inverse.* Put $m=max_g m_g$. Choose a prime $p$ with
+$ p>C slash d, quad 2^p> m^2 B^C. $
+At $a=1-1 slash p$ and $q=1 slash B$, a finite list of exact integer repetition readings recovers
++ the multiset of entries of the minimum-norm vector in every conditional flag factor on page 288,
++ every block-shifted Smith list, and
++ whether the rank criterion holds at this discount, for all placements.]
+
+Use $c_h=z_h^p$ and clear denominators, undoing a known scaling in the answer. Subtract the two normalized readings at each pair of prices and divide by the change in $z_g$. Since the face has stayed fixed, page 296 gives exactly
+$ sum_(i in B_g) (x_i^*)^(1-1 slash p). $
+Every distinct entry $x_i^*$ is an average of at most $m$ powers $B^(-j)$ with $0<=j<=C$. Indeed the subsets where $x_i^*$ is below any strict gap between its levels are tight for $R$ by the greedy formula with coefficients $-x_i^*$. Subtract successive tight totals. On any greedy vertex of this factor the entries are individual powers, by page 291. The average on each level gives its common value.
+
+== What is being recovered
+The multiset determines its sum $R(B_g)$ and hence the digits on page 295. It tests equality by constancy, since a constant vector in a factor necessarily minimizes its Euclidean norm. Arbitrary offsets outside the box give the same flags as their clamped versions. No labels inside a block are recovered by this argument. The step separating the finitely many possible multisets is proved next. The measurement assertion concerns exact answers and allows large repetition counts.
+
+#pagebreak()
+#tag[SEPARATING THE AVERAGES   /   298]
+= Why a single power sum suffices
+Every possible distinct entry $u$ on page 297 is a positive rational of the form $A slash (r B^C)$ for $1<=r<=m$ and $1<=A<=r B^C$. For distinct entries $u,v$, both numerator and denominator of $u slash v$ in lowest terms are less than $2^p$. Consequently the ratio cannot be a rational $p$th power, since at least one of those two integers exceeds one.
+
+#band[For the finite set of possible entries the numbers $u^(1-1 slash p)$ are linearly independent over $QQ$.]
+
+*Proof.* Let $K=QQ(zeta_p)$ for a primitive $p$th root of unity. A rational ratio above cannot become a $p$th power in $K$. Otherwise taking the field norm would make its $(p-1)$st power a rational $p$th power. Coprimality gives a contradiction.
+
+Adjoin to $K$ the positive $p$th roots of all the entries. This is a finite Galois extension since all roots of unity needed are present. Each $u^(1-1 slash p)$ spans a character line for the Galois group over $K$, the action multiplying it by a $p$th root of unity. Two characters cannot agree, for then the quotient of the two roots would be fixed and their ratio would be a $p$th power in $K$. Distinct characters give independent eigenvectors. Indeed from a shortest relation apply a group element distinguishing two terms, then subtract a multiple of the relation to cancel just one of those two. This proves the assertion. #h(1fr) □
+
+Now equality of the observed power sums forces equality of the multiplicities by linear independence. One possible decoder enumerates the finite candidate multisets, evaluating the sums in real algebraic arithmetic. This completes the proof on page 297. The finite list can use $2 r(2C+1)^(r-1)$ readings for $r$ blocks. It is selected before the answers.
+
+== Scope
+For a class of lattices satisfying the criterion at this discount, the action data at the chosen placement and the shifted Smith lists are equivalent. For general lattices the same observations recover at least those lists and detect every failure of the criterion. This proves a direction of recovery in addition to the upper bound of page 287. The finite-precision bounds on page 189 apply to a more structured class. No comparable precision or efficiency is assumed in this argument.
+
+#pagebreak()
+#tag[UNIVERSAL SUFFICIENCY   /   299]
+= Exactly which partitions can lose data?
+Fix $a,q$ as on page 287 and orders in $O^E$, with $O=CC[[t]]$. Call a partition sufficient for a class of orders if any two in the class with equal block-shifted Smith lists give identical readings at all positive integer block counts. This asks for determination within the class. The equality $Z=U$ on each member is sufficient but can be stronger. Call an order local if the residues of all its sheets agree for every function in it.
+
+#band[*Classification.* For the class of all orders, the sufficient partitions are
++ all singleton blocks, and
++ a single block with $n=abs(E)<=3$.
+
+For local orders there is just one additional case. A single block with $n>=4$ is sufficient exactly at discounts $q<=1 slash (n-1)$. Every other partition admits a strict separation already among local orders. The answer holds for every interior placement.]
+
+Singleton blocks are immediate. Suppose a block $G$ contains at least two labels and has nonempty complement $H$. Fix $o in H$. On $G$ select either one label or two, denoting the selected set by $J$. Put $F=J union {o}$. Take a row space $W$ over $CC$ defined by one linear equation with support exactly $F$, the coefficients summing to zero. Use coefficients $(1,-1)$ or $(1,1,-2)$. Set
+$ A_F=O bold(1)+t W+t^2 O^E. $
+This is a local order because $bold(1) in W$ and products of rows of positive order lie in $t^2 O^E$. For nonempty $S$ we have
+$ delta(S)=abs(S)-1+bold(1)_(F subset.eq S). $
+Indeed the constant term has dimension one, and the image of $W$ loses one dimension only when all of $F$ is retained. Hence the quota minimum pays the extra one exactly when both blocks meeting $F$ are full. The two choices have identical quota minima and thus identical shifted Smith lists.
+
+The next page separates them at the *same counts* for every placement at the prescribed discount. In particular the least size allowing any strict separation of orders under block shifts is three.
+
+#pagebreak()
+#tag[ASYMMETRY INSIDE A BLOCK   /   300]
+= An experiment independent of the placement
+For $A_F$ on page 299 every permutation vector is $q$ on all labels except for one entry $1$ at the first label and one entry $q^2$ at the last member of $F$. The exceptional entries must be distinct. Every such assignment is attainable.
+
+Give each sheet in $G$ one copy and every sheet of $H$ the same integer number $N>=q^(-2)$ of copies. Write $m=abs(G)$, $h=abs(H)$ and $l=abs(J)$. In the convex hull on page 295 consider
+$ x_i=cases(
+ q+(1-q) slash h & "on " H,
+ q-q(1-q) slash l & "on " J,
+ q & "elsewhere".) $
+To realize it choose the first label uniformly on $H$ and the last member of $F$ uniformly on $J$.
+
+#band[The action value is exactly
+$ N^(1-a) h (q+(1-q) slash h)^a+(m-l) q^a + l (q-q(1-q) slash l)^a. $
+It is strictly larger at $l=2$ than at $l=1$.]
+
+Indeed the gradient divided by $a$ on $H$ is at least $N^(1-a)$, and the entries on $G$ are at most $q^(-2(1-a))$. Thus the largest gradient occurs on $H$. Among the members of $F$ the smallest occurs on $J$. The two choices can be made together. This supports the proposed vector, proving optimality by concavity. For the inequality, changing $l=1$ to $l=2$ replaces $q,q^2$ by two copies of their mean. Strict concavity proves the claim. The experiment of page 294 is the smallest instance.
+
+== Why shifts cannot simulate this observation
+With a common price on $G$ a matrix can only minimize over which sheets in this block are used. At any nonfull quota the unique relation may be avoided, so these minima lose the size of its support in $G$. The action records a strict concavity difference between concentrating the loss on a single sheet and sharing it between two. This persists even if arbitrarily large shifts are allowed. No individual sheet is named by the experiment.
+
+#pagebreak()
+#tag[ONE BLOCK   /   301]
+= A sharp discount threshold
+With only one block all counts amount to an overall factor. For one or two sheets the unshifted Smith list determines all subset colengths of an order. Page 302 treats three. Assume here $n>=4$.
+
+For a local order, the flag on page 288 begins with the constants. For every nonempty proper $J$ of size $l$,
+$ n r_0(J)-l r_0(E)=n-l. $
+At every later level $r_j(J)>=1$ and $r_j(E)<=r_j(J)+n-l$, so the difference is at least $(n-l)(1-l)$. After weighting by $(1-q)q^j$, the total is at least $(n-l)(1-l q)$. Thus the rank inequalities hold when $q<=1 slash (n-1)$. The common block bound is then the answer for all local orders.
+
+== Two clusters
+Take $b=1$ for local orders and $b=0$ when locality is not required. Choose an integer $d>b$. Partition the sheets into clusters of sizes $l$ and $n-l$, where $l=1,2$. With $J$ the smaller cluster, take
+$ A_l=O bold(1)+O t^b bold(1)_J +t^d O^E. $
+Since the indicator is idempotent this is an order. In any permutation the first sheet has increment zero, the first of the other cluster has increment $b$, and all remaining sheets have increment $d$. The Smith list is that same multiset for both orders.
+
+Put $u=q^d$, $v=q^b-u$ and $w=1-u$. A maximizing vector is constant on each cluster by symmetry. It starts at $u$ everywhere. The total excess of the smaller cluster can be any number in $[v,w]$, with the rest of $v+w$ going to the other. Thus if $l(v+w) slash n>=v$ the uniform vector is feasible and optimal. Otherwise the two entries, with multiplicities $l,n-l$, are
+$ u+v slash l, quad u+w slash (n-l). $
+
+#band[If $(n-1)v>w$, changing $l=1$ to $l=2$ gives a strict gain. The first vector is nonuniform. The second is uniform or has both entries strictly between the former extremes. Strict concavity gives the gain by comparison with the chord between the extremes.]
+
+For $b=0$ the inequality always holds. For $b=1$ and $q>1 slash (n-1)$ take $d$ large. This proves both claims at $n>=4$.
+
+#pagebreak()
+#tag[THREE SHEETS TOGETHER   /   302]
+= A consequence of multiplication
+Let the three pair colengths be $c>=b=b$, relabelling the sheets so that $c$ occurs on $1,2$. Indeed the colength of a pair is the minimum order of its difference, by subtracting constants. The two smaller orders agree by the valuation inequality. The Smith list is $0,b,d$, where $b+d$ is the full colength.
+
+#band[Multiplication in the order gives
+$ c<=d<=b+c. $
+The one-block answer depends only on $b,d$, even when the rank criterion on page 288 fails.]
+
+The supported kernel on the third sheet has order $b+d-c>=b$, giving the first inequality. Take a general integral function $f$ attaining all three difference orders. This requires avoiding finitely many proper linear subspaces over the infinite residue field. The rows $1,f,f^2$ then have determinant of order $2b+c$ by Vandermonde, proving the other inequality.
+
+== The optimizing vector
+Put $u=q^b$ and $v=(1+q^d) slash 2$. A permutation using a pair of order $b$ across the split first gives increments $0,b,d$. Taking the two labels of that pair in either order and using the symmetry between labels one and two, we can attain a vector constant on those two labels with third entry anywhere from $u$ to one.
+
+If $v>=u$ this includes the constant vector with entry $(2v+u) slash 3$. All permutation vectors have the same sum or a smaller one by the Smith bound on page 10. Hence the constant vector maximizes the sum of the $a$th powers.
+
+If $v<u$, take $x=(v,v,u)$. Write $Y=v^(a-1)$ and $T=u^(a-1)$. The linear coefficient vector $(Y,Y,T)$ supports $x$ against the permutations using a cross pair first. Against either remaining permutation its advantage is
+$ (1-q^(d-c))(T q^b-Y q^c). $
+This too is nonnegative. Indeed $v>=q^(d slash 2)$, so $v<u$ implies $d>2b$. Thus
+$ Y slash T=(u slash v)^(1-a)<= q^(-(d slash 2-b)(1-a))<= q^(-(c-b)) $
+by $d<=b+c$. This proves optimality. In both cases the formula depends only on the Smith list, completing page 299. For $b=0<d$ we have $c=d$, $v<u$ and a strict loss from the constant-vector bound. This illustrates the distinction between the two sufficiency statements.
+
+#pagebreak()
+#part[Guide   /   Topics and dependencies][TOPIC INDEX   /   303]
 = Topics and dependencies <routes>
 Begin with the integral action, then choose an observation. Direct determinant calculations use no placement assumption. The first column links to the start of each topic.
 
-#table(columns: (13%, 29%, 58%), stroke: none, inset: 1.65pt,
+#table(columns: (13%, 29%, 58%), stroke: none, inset: 1.45pt,
  fill: (x,y) => if calc.even(y) {rgb("#f1f5f6")},
  [#link(<action>)[2–9]], [Action and scalar], [Restriction, placement, inversion and ambiguity.],
  [#link(<scale>)[10–17]], [Scale variation], [Second variation and statistical examples.],
@@ -5260,8 +5566,9 @@ Begin with the integral action, then choose an observation. Direct determinant c
  [#link(<inverse-ring>)[243–254]], [The inverse algebra], [Rigidity, the nine flexes, multiplicities and the trace.],
  [#link(<ade-fiber>)[255–270]], [Simple types], [The inverse order, conductors, socles and real classes.],
  [#link(<resolvents>)[271–277]], [Resolvents], [Plane pencils, trees, compression and finite quotients.],
- [#link(<optimal-degree>)[278–286]], [Degree and products], [Optimal local coordinates and shorter first legs.])
+ [#link(<optimal-degree>)[278–286]], [Degree and products], [Optimal local coordinates and shorter first legs.],
+ [#link(<block-test>)[287–302]], [Block observations], [Conditional flags, exact inverse and sharp separations.])
 
-#band[*Two ways to continue.* For the real inverse problem follow pages 30–53, then pages 145–151 and 174–188. For deformation invariants follow pages 18–26, then pages 54–93. The statistical examples are applications of these constructions.]
+#band[*The main comparison.* Read pages 2–10, then pages 287–294. See page 296 for the entropy of the conditional flags and page 299 for the classification of partitions.]
 
-The companion *Critical points of linear covariance models* starts with an explicit model. Its realization theorem transfers the local theory to positive samples. Its final parts allow arbitrarily many distinct separation orders in the simple, plane quartic and ternary cubic families.
+The companion *Critical points of linear covariance models* transfers the local theory to positive samples. Its inverses use the small projections studied on pages 145–151 and 174–188.

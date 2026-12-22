@@ -1,8 +1,10 @@
 # Evaluation actions on finite fibers
 
-**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=287) · [Exact examples](check_orders.py)
+**[Read the main paper](evaluation.pdf)** · [Source](evaluation.typ) · [Topic index](evaluation.pdf#page=303) · [Exact examples](check_orders.py)
 
-The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. For a first application follow the [numerical coefficient](evaluation.pdf#page=151) to the [marked reconstruction theorem](evaluation.pdf#page=174). With one common contact order, the sharp label cutoff is two more than the residual dimension. The [statistics chapter](../applications/statistics/indices.pdf#page=273) also treats unequal rates in the simple, plane quartic and [ternary cubic families](../applications/statistics/indices.pdf#page=297). Four other uses of the same action follow.
+The construction starts with [multiplication on the normalization](#1-why-an-action-appears). The [comparison theorem](#3-the-comparison-theorem) translates the placed scalar table into classical colengths. The [comparison for blocks](#18-which-observations-distinguish-an-action-from-a-matrix) allows a separate valuation shift on each block of columns. It identifies the exact obstruction to obtaining the action reading by minimizing over block prices.
+
+For a first application follow the [numerical coefficient](evaluation.pdf#page=151) to the [marked reconstruction theorem](evaluation.pdf#page=174). With one common contact order, the sharp label cutoff is two more than the residual dimension. The [statistics chapter](../applications/statistics/indices.pdf#page=273) also treats unequal rates in the simple, plane quartic and [ternary cubic families](../applications/statistics/indices.pdf#page=297). Four other uses of the same action follow.
 
 * [When do two analytic families agree?](evaluation.pdf#page=30) Keep the order, centered heights and nonsingular quadratic data. A joint test on one good arc suffices under the identity of the critical-value polynomials over the whole base. The [trace formulation](evaluation.pdf#page=34) uses the differential of the Lyashko–Looijenga map.
 * [Which real indices are determined?](evaluation.pdf#page=44) The relative differential kernel gives admissible stationary heights. A determinant selects generating heights. The residue forms on the Smith blocks give the individual indices. [Separate observations can fail](../applications/statistics/indices.pdf#page=102) even with all the numerical heights.
@@ -15,6 +17,7 @@ The construction starts with [multiplication on the normalization](#1-why-an-act
 | --- | --- | --- |
 | [A, p. 3](evaluation.pdf#page=3) | Integral restriction between equal-rank actions | Inclusion of split orders up to a permutation |
 | [B, p. 7](evaluation.pdf#page=7) | Scalar readings on every labelled subset through a size cutoff | The projected colengths and Smith lists through that cutoff |
+| [Blocks, pp. 287–302](evaluation.pdf#page=287) | All shifted block Smith lists compared with repeated actions | A [rank criterion](evaluation.pdf#page=288), [inverse at one placement](evaluation.pdf#page=297) and [classification of sufficient partitions](evaluation.pdf#page=299) |
 | [C, p. 8](evaluation.pdf#page=8) | A full reading before and after a specified row is appended | Membership of that row in the evaluation lattice |
 | [D, p. 9](evaluation.pdf#page=9) | All subset readings including repeated sheets | These still miss affine moduli in a three-sheet family |
 | [E, pp. 10–13](evaluation.pdf#page=10) | A single full reading as the scale varies near zero | Colength at first order and a quadratic optimization over permutations at second order |
@@ -336,3 +339,15 @@ The [coordinate algorithm](degree_coordinates.py) accepts multiplication matrice
 There is a second way to reduce the number of rows. Retain $q$ integral slices, normalize by an invertible combination and take the span of their pairwise products. The [two-factor theorem](evaluation.pdf#page=282) shows that at fixed generator count the smallest $q$ satisfying $q(q+1)/2\ge n$ suffices for large rank $n$. This bound is for the stated operation. It does not limit other measurements of a known tensor.
 
 The [checks](check_degree_coordinates.py) enumerate 13,493 lower sets, test the [sharp plane rank profile](evaluation.pdf#page=286), run coordinate changes and give two modular product certificates.
+
+## 18. Which observations distinguish an action from a matrix?
+
+The comparison on [pp. 287–302](evaluation.pdf#page=287) is the next step after the basic equivalence on [p. 7](evaluation.pdf#page=7). It applies to full lattices with a partition of the sheet set. Both observers get the partition. One may shift each block independently before taking a Smith list. The other may repeat sheets with counts constant on each block. Shifting columns is a stronger matrix operation than choosing unions or duplicating columns.
+
+For an individual lattice, the block calculation gives an upper bound on every action reading. At fixed discount, this upper bound is attained for every count vector exactly when certain flags of leading coefficients satisfy the [rank criterion](evaluation.pdf#page=288). Prescribe additional vanishing orders on the other blocks and project each leading space to a subset of the distinguished block. The discounted sum of ranks per coordinate must be at least the corresponding average on the whole block. These are the [torus semistability inequalities](evaluation.pdf#page=292) of the weighted flag when the discount is rational and the residue field is complex. Symmetry of the minor orders with transitive action on each block is sufficient. This explains [why independent shifts close the gap for whole branches](evaluation.pdf#page=290).
+
+The [endpoint formula](evaluation.pdf#page=296) identifies the first loss from imposing common prices as a weighted relative entropy. The [fixed-placement inverse](evaluation.pdf#page=297), with a supplied conductor bound and suitable parameters, recovers the shifted Smith data and the minimum-norm distributions by finitely many exact readings. Its copy counts may be large. The earlier [finite-precision theorem](evaluation.pdf#page=189) uses more structure.
+
+For an entire class of orders, asking whether the shifted lists determine the action allows other possible formulas too. The [classification on p. 299](evaluation.pdf#page=299) treats this separate question. At every interior placement and discount, a mixed partition with at least two blocks and a nonsingleton block admits two local orders distinguished by the action alone among these observations. With a single block, multiplication forces sufficiency through three sheets. For local orders of size $n\ge4$, a single block suffices exactly at $q\le1/(n-1)$.
+
+Run `python3 -B foundation/block_actions.py` for the [three-sheet example](evaluation.pdf#page=294). Run the [independent verification](check_block_actions.py) to compare projected coefficient ranks with all permutation slopes and to check explicit strict bounds. No implementation of an abstract placed functional is required.
