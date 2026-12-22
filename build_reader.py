@@ -18,7 +18,7 @@ URL = "https://reader.invalid/"
 FILES = {"G": "reader", "F": "foundation/evaluation", "S": "applications/statistics/indices"}
 TITLES = {
     "G": "Reader’s guide",
-    "F": "Arithmetic tensor geometry on a line",
+    "F": "Arithmetic tensor geometry on trees",
     "S": "Critical points of linear covariance models",
 }
 COUNTS = {key: (10 if key == "G" else PAPERS[stem]) for key, stem in FILES.items()}

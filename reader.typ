@@ -39,12 +39,13 @@ What does a placed tensor measure on a system of polynomial equations? Start wit
   $ Pi(A times B arrow.r C)=min_(B J subset.eq J) (L_a (A,J)+L_(1-a) (J,C)). $
 ]
 #subsection[Read the theory first]
-#grid(columns:(20%,80%),row-gutter:10pt,
+#grid(columns:(20%,80%),row-gutter:8pt,
  [#go("F",3,[*F3*])  /  #go("F",5,[*F5*])],[The main theorem and the calculation for two colliding roots.],
  [#go("F",22,[*F22*])  /  #go("F",46,[*F46*])],[The line proof and the canonical lattices that it selects.],
- [#go("F",56,[*F56*])  /  #go("F",66,[*F66*])],[The ideal theorem and the effect of normalization.])
+ [#go("F",56,[*F56*])  /  #go("F",66,[*F66*])],[The ideal theorem and the effect of normalization.],
+ [#go("F",97,[*F97*])  /  #go("F",121,[*F121*])],[Trees, the discriminant and the origin of the evaluation action.])
 #subsection[Follow the application]
-#grid(columns:(20%,80%),row-gutter:10pt,
+#grid(columns:(20%,80%),row-gutter:8pt,
  [#go("G",2,[*G2*])  /  #go("G",3,[*G3*])],[Pass from an ideal to a scalar table and see which coefficient is lost.],
  [#go("G",4,[*G4*])  /  #go("G",5,[*G5*])  /  #go("G",6,[*G6*])],[Recover Hessians and distinguish real minima at fixed heights.],
  [#go("G",7,[*G7*])  /  #go("G",8,[*G8*])],[Turn a likelihood into a question about algebra generators.],
@@ -52,7 +53,7 @@ What does a placed tensor measure on a system of polynomial equations? Start wit
 #v(1fr)
 #line(length:100%,stroke:rule)
 #text(size:11pt)[
-  #go("F",1,[*F   /   Arithmetic tensor geometry on a line*]) #h(1fr) #go("F",451,[Theory index]) \
+  #go("F",1,[*F   /   Arithmetic tensor geometry on trees*]) #h(1fr) #go("F",486,[Theory index]) \
   #go("S",1,[*S   /   Critical points of linear covariance models*]) #h(1fr) #go("S",374,[Statistics index])
 ]
 #pagebreak()
@@ -71,7 +72,7 @@ Let the middle leg run through the elements of an order $B$ acting from the latt
 #subsection[Why determinants then suffice on labelled sheets]
 When the generic fiber splits into sheets $E$ and $B=C=O^E$ is the normalization, the idempotents make $J$ diagonal. Each diagonal order gives one column price. For functions in $A$ the action itself is
 $ C(A)=sum_(i in E) "ev"_i ⊗ e_i^* ⊗ e_i. $
-The whole action determines the order up to relabelling (#F(98)). On labelled subsets the scalar readings at any fixed positive scale and interior position are equivalent to the projected colengths (#F(102)). The distinction between these two observations is visible on #go("G",3,[G3]).
+The whole action determines the order up to relabelling (#F(133)). On labelled subsets the scalar readings at any fixed positive scale and interior position are equivalent to the projected colengths (#F(137)). The distinction between these two observations is visible on #go("G",3,[G3]).
 
 Normalization is part of the model. Extending coefficients preserves the value. Normalizing the last two legs afterwards lowers it strictly if this step enlarges their lattice (#F(71)).
 #pagebreak()
@@ -82,7 +83,7 @@ Over $O=RR[[t]]$ take three roots $0,t,c t$ with $c>1$. Evaluate $1,X,X^2$ at th
 $ V_c=mat(1,1,1; 0,t,c t; 0,0,c^2 t^2). $
 
 #subsection[What does a scalar table determine?]
-For a subset $S$ of the columns take the least valuation $delta(S)$ of a maximal minor. This is the length of the cokernel of evaluation onto those coordinates. The placed scalar readings of the action on every labelled subset determine all these lengths and conversely, by #F(102).
+For a subset $S$ of the columns take the least valuation $delta(S)$ of a maximal minor. This is the length of the cokernel of evaluation onto those coordinates. The placed scalar readings of the action on every labelled subset determine all these lengths and conversely, by #F(137).
 
 #table(columns: (32%, 33%, 35%), stroke: none, inset: 6pt,
   fill:(x,y)=>if calc.even(y){mist},
@@ -91,14 +92,14 @@ For a subset $S$ of the columns take the least valuation $delta(S)$ of a maximal
   [Any two], [0, 1], [1],
   [All three], [0, 1, 2], [3])
 
-Indeed the two-column differences are nonzero multiples of $t$ and the determinant is #box[$c(c-1)t^3$]. Thus even the entire table forgets $c$. For $c=2$ the middle direction is the midpoint of the others. For $c=3$ none is. These two orders are nonisomorphic by the affine test on #F(104).
+Indeed the two-column differences are nonzero multiples of $t$ and the determinant is #box[$c(c-1)t^3$]. Thus even the entire table forgets $c$. For $c=2$ the middle direction is the midpoint of the others. For $c=3$ none is. These two orders are nonisomorphic by the affine test on #F(139).
 
 #subsection[What if we can append a row?]
 #note[Ask when $(0,t,z t)$ belongs to the span over $O$. Its first two coordinates force the coefficients of the first two rows to be zero and one. The last coordinate then requires $(z-c)t$ to be divisible by $t^2$. For $z in RR$ this gives exactly $z=c$.]
 
-Appending this row leaves the reading unchanged precisely when the row already belongs to the lattice, by #F(103). Asking only whether a positive $z$ works gives the same answer for both orders. Retaining the numerical coefficient recovers the position in the affine frame $0,1$. The general two-entry test appears on #F(244).
+Appending this row leaves the reading unchanged precisely when the row already belongs to the lattice, by #F(138). Asking only whether a positive $z$ works gives the same answer for both orders. Retaining the numerical coefficient recovers the position in the affine frame $0,1$. The general two-entry test appears on #F(279).
 
-*What has been lost?* A colength counts how many independent conditions a row must satisfy. A new operation can recover more. Compare equality of labels in different positions of a Cartesian power. Even without an external row, three positions suffice for the action with repeated equality patterns, while a matrix needs four (#F(212)). Across all powers both methods recover exactly the rational polynomial relations of the normalized configuration (#F(209)). There is no uniform bound on the number of matrix positions needed to reproduce one action reading (#F(217)). For the same examples a trace dual restores a two-position calculation (#F(230)).
+*What has been lost?* A colength counts how many independent conditions a row must satisfy. A new operation can recover more. Compare equality of labels in different positions of a Cartesian power. Even without an external row, three positions suffice for the action with repeated equality patterns, while a matrix needs four (#F(247)). Across all powers both methods recover exactly the rational polynomial relations of the normalized configuration (#F(244)). There is no uniform bound on the number of matrix positions needed to reproduce one action reading (#F(252)). For the same examples a trace dual restores a two-position calculation (#F(265)).
 
 #v(1fr)
 #text(size: 10.7pt)[The line theorem (#F(22)) selects canonical lattices (#F(46)). For multiplication, the optimal lattice is an ideal (#F(56)). The split action reduces to minors (#F(20)).]
@@ -127,7 +128,7 @@ The affine function $L(U,V)=U+1+(q+1)V slash sqrt(2)$ vanishes on labels 2 and 4
 
 #note[It follows that $(t,0,z t,0)$ is an integral evaluation exactly at the real coefficient #box[$z=1+q$]. The function $t L slash 2$ realizes it. A positive coefficient exists precisely on the side with one minimum.]
 
-The tie in this example can be removed by varying four coefficients, as on #F(281). The construction at #S(267)–#S(271) puts the obstruction inside larger simple singularities while preserving every separate stationary scalar table. The positive realization theorem on #S(17) transfers it to likelihoods.
+The tie in this example can be removed by varying four coefficients, as on #F(316). The construction at #S(267)–#S(271) puts the obstruction inside larger simple singularities while preserving every separate stationary scalar table. The positive realization theorem on #S(17) transfers it to likelihoods.
 
 #v(1fr)
 #text(size: 10.7pt)[The sign test asks for existence over the reals. The two successful coefficients above are irrational. Trying rational coefficients one at a time misses both.]
@@ -139,16 +140,16 @@ The tie in this example can be removed by varying four coefficients, as on #F(28
 Remove the nonsingular squares of a real analytic potential, keeping their signs. Suppose its central leading form of degree $d>=3$ in $k>=2$ remaining variables defines a smooth complex projective hypersurface. Work on one side of the disk, with all $(d-1)^k$ critical points real and simple. Mark each sheet with its critical height, subtracting the height of one reference sheet.
 
 #subsection[One common separation order]
-Assume every pair has colength $s>0$. Translate the reference point to zero. After division of the positions by $t^s$, their limits $u_i$ are the distinct critical points of a degree-$d$ polynomial $P$. Its top part is the central form. The scaling argument in #F(268) uses the Lê–Saito–Teissier criterion.
+Assume every pair has colength $s>0$. Translate the reference point to zero. After division of the positions by $t^s$, their limits $u_i$ are the distinct critical points of a degree-$d$ polynomial $P$. Its top part is the central form. The scaling argument in #F(303) uses the Lê–Saito–Teissier criterion.
 
 + *Find an affine basis.* For $j$ labels the colength is at least $(j-1)s$. Equality means that the limiting positions are affinely independent. Subtract one chosen column from the others in each minor to see why only the constant and linear rows can attain equality.
-+ *Recover the remaining positions.* Replace one vertex of the basis by a new point. The associated affine coordinate is zero if the replacement is dependent. Otherwise it is the ratio of two oriented simplex determinants. The affine function vanishing on the shared vertices gives just the two-entry test of #go("G",4,[G4]). The union uses $k+2$ labels (#F(269)).
-+ *Interpolate.* Impose $nabla P(u_i)=0$ and $P(u_i)=[t^(d s)] h_i$ for the centered heights $h_i$. The difference of two solutions is an affine vector field applied to $P$, by reduction in the gradient ideal. Its gradient at each $u_i$ forces this field to vanish there because the Hessian is invertible. The positions span, so the solution is unique (#F(270)).
++ *Recover the remaining positions.* Replace one vertex of the basis by a new point. The associated affine coordinate is zero if the replacement is dependent. Otherwise it is the ratio of two oriented simplex determinants. The affine function vanishing on the shared vertices gives just the two-entry test of #go("G",4,[G4]). The union uses $k+2$ labels (#F(304)).
++ *Interpolate.* Impose $nabla P(u_i)=0$ and $P(u_i)=[t^(d s)] h_i$ for the centered heights $h_i$. The difference of two solutions is an affine vector field applied to $P$, by reduction in the gradient ideal. Its gradient at each $u_i$ forces this field to vanish there because the Hessian is invertible. The positions span, so the solution is unique (#F(305)).
 
-#note[The negative ranks of these Hessians, plus the negative rank split off at the outset, are the Morse indices. The cutoff $k+2$ is sharp even with all heights. Heights modulo $t^((k(d-2)+d-1)s)$ recover the entire labelled order with the same observations (#F(267)).]
+#note[The negative ranks of these Hessians, plus the negative rank split off at the outset, are the Morse indices. The cutoff $k+2$ is sharp even with all heights. Heights modulo $t^((k(d-2)+d-1)s)$ recover the entire labelled order with the same observations (#F(302)).]
 
 #subsection[Why the extra label matters]
-In #go("G",4,[G4]) each triple realizes the same lattice. The two possible fourth points give the same colength on four labels, yet a single oriented determinant ratio changes sign. The construction on #F(274)–#F(281) produces the obstruction in every dimension and degree covered above.
+In #go("G",4,[G4]) each triple realizes the same lattice. The two possible fourth points give the same colength on four labels, yet a single oriented determinant ratio changes sign. The construction on #F(309)–#F(316) produces the obstruction in every dimension and degree covered above.
 #v(1fr)
 #text(size:10.7pt)[At unequal rates use #S(273) for the simple types, #S(280) for plane quartics and #S(297) for ternary cubics. In the last family five labels remain necessary and sufficient. The full height germs give analytic right equivalence in the stated models.]
 
@@ -156,17 +157,17 @@ In #go("G",4,[G4]) each triple realizes the same lattice. The two possible fourt
 #small[THE INVERSE AT FIXED HEIGHTS    /    06]
 = Where the ambiguity lives
 
-Now suppose the heights are known first. How many marked actions could have produced them? For simple singularities the Lyashko–Looijenga map sends a normalized deformation to the polynomial of its critical values. Removing the symmetries gives another finite algebra. Its own evaluation action describes how the candidate realizations collide (#F(419)–#F(425)).
+Now suppose the heights are known first. How many marked actions could have produced them? For simple singularities the Lyashko–Looijenga map sends a normalized deformation to the polynomial of its critical values. Removing the symmetries gives another finite algebra. Its own evaluation action describes how the candidate realizations collide (#F(454)–#F(460)).
 
 #subsection[Four heights give a plane cubic]
 Consider a polynomial of degree three in two variables with squarefree binary top, up to affine coordinate change. Let $P(w)$ be the monic quartic whose roots are the four prescribed heights. Solve for $Q=w^2+a w+b$ such that
 $ Q(w)^2-P(w)=(c w+d)^3. $
-The three equations of #F(409) give a finite free algebra of rank nine, even at repeated heights. For distinct heights there is a simple geometric explanation.
+The three equations of #F(444) give a finite free algebra of rank nine, even at repeated heights. For distinct heights there is a simple geometric explanation.
 
-#note[Draw the smooth projective cubic with affine equation $(z-w^2)^2=P(w)$. The line $z+a w+b=0$ cuts it in the zeros of $Q^2-P$, counting infinity. The cube condition means triple contact. Thus the answers are its nine flex tangents. For four distinct real heights exactly three are real (#F(413)).]
+#note[Draw the smooth projective cubic with affine equation $(z-w^2)^2=P(w)$. The line $z+a w+b=0$ cuts it in the zeros of $Q^2-P$, counting infinity. The cube condition means triple contact. Thus the answers are its nine flex tangents. For four distinct real heights exactly three are real (#F(448)).]
 
 #subsection[Eight heights can be the same problem]
-For an odd potential in three variables write $F=L+C slash 3$ with $L$ linear and $C$ a smooth projective cubic. At a critical point $p$ of height $h!=0$, Euler’s identity gives $L(p)=3h slash 2$. The direction $p slash L(p)$ is critical for $C$ on the plane $L=1$ and the corresponding value is $-4 slash (9h^2)$. Opposite points give the same direction (#F(398)).
+For an odd potential in three variables write $F=L+C slash 3$ with $L$ linear and $C$ a smooth projective cubic. At a critical point $p$ of height $h!=0$, Euler’s identity gives $L(p)=3h slash 2$. The direction $p slash L(p)$ is critical for $C$ on the plane $L=1$ and the corresponding value is $-4 slash (9h^2)$. Opposite points give the same direction (#F(433)).
 
 For distinct positive magnitudes on a fixed fiber the three possible residual index lists on the positive sheets are as follows, in increasing height order.
 #table(columns:(40%,30%,30%),stroke:none,inset:5pt,fill:(x,y)=>if calc.even(y){mist},
@@ -214,7 +215,7 @@ A sample has finitely many entries. To reproduce an analytic germ we need to kno
 
 #note[After an invertible local change of coordinates the sharp uniform spanning degree is
 $ D_k(N)=max{d:W_k(d)<=N}, quad W_k(d)=sum_(alpha_1+2 sum_(i>1) alpha_i<=d) 1, $
-where the exponents are nonnegative integers. In particular $W_2(d)=floor((d+2)^2 slash 4)$ and $D_k(N)$ has order $N^(1 slash k)$ for fixed $k$ (#F(442)).]
+where the exponents are nonnegative integers. In particular $W_2(d)=floor((d+2)^2 slash 4)$ and $D_k(N)$ has order $N^(1 slash k)$ for fixed $k$ (#F(477)).]
 
 #subsection[Why do the weights 1 and 2 appear?]
 Choose generators maximizing every $dim V_j$ simultaneously. There are only finitely many rank conditions and each maximum holds on a nonempty open set of invertible jets. Suppose $P(a)=0$ is a relation of degree $j$. Vary one generator by
@@ -222,12 +223,12 @@ $ a_i mapsto a_i + t a_p a_q. $
 By maximality the rank stays constant near zero, so the relation extends by solving on a maximal minor. Differentiating gives
 $ a_p a_q partial_i P(a) in V_j. $
 
-For a degree-compatible term order, the leading monomial of a relation can therefore have any one letter replaced by two and still be a leading monomial. Equivalently, among the standard monomials one may contract any two letters to one arbitrary letter (#F(443)).
+For a degree-compatible term order, the leading monomial of a relation can therefore have any one letter replaced by two and still be a leading monomial. Equivalently, among the standard monomials one may contract any two letters to one arbitrary letter (#F(478)).
 
 If $D$ is the first spanning degree, polarization and a linear change let us choose $X_1^D$ standard, with $X_1$ the smallest variable. Taking divisors and contracting disjoint pairs produces every monomial counted by $W_k(D)$. Thus $W_k(D)<=N$.
 
 #subsection[The obstruction is attained]
-Kill all monomials of weight above $D$. A coordinate change tangent to the identity preserves this ideal since each nonlinear term has weight at least two. Linear changes preserve the spans in each ordinary degree. Hence the class of $X_1^D$ cannot be reached earlier. See #F(444)–#F(445) for exact lengths and an algorithm.
+Kill all monomials of weight above $D$. A coordinate change tangent to the identity preserves this ideal since each nonlinear term has weight at least two. Linear changes preserve the spans in each ordinary degree. Hence the class of $X_1^D$ cannot be reached earlier. See #F(479)–#F(480) for exact lengths and an algorithm.
 
 *Example.* At length six in two variables take the monomials $1,x,y,x^2,x y,x^3$. Although six monomials have ordinary degree at most two, they span only five dimensions in every chart. The missing class requires degree three.
 
@@ -274,4 +275,4 @@ Use the rational pencil of #S(366) at $epsilon (u,v)$ with $epsilon=2^(-20)$. Wr
 Indeed $H slash D="Tr"(W M^(-1))$. Taking the logarithm of the identity gives nine times the desired profile since the target squares to zero in the quotient. The row margins certify positive definiteness. This verifies existence for both signs. Minimality for this individual germ remains a separate question.
 
 #v(1fr)
-#text(size:10.7pt)[Run #raw("python3 -B invariants/lab/plane_sample.py --json samples.json") from the repository root for the matrices. For further results select the #go("F",451,[foundation index]) or the #go("S",374,[statistics index]). The two manuscripts are research drafts with written proofs and selected computational checks.]
+#text(size:10.7pt)[Run #raw("python3 -B invariants/lab/plane_sample.py --json samples.json") from the repository root for the matrices. For further results select the #go("F",486,[foundation index]) or the #go("S",374,[statistics index]). The two manuscripts are research drafts with written proofs and selected computational checks.]
