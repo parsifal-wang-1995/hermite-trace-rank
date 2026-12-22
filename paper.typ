@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We give three descriptions of the largest local value in arithmetic tensor geometry on a tree. A minimum over lattices agrees with geodesic interpolation of the matrix metrics on the cuts. Tensor powers recover these minima from partition ranks with valuation-dependent costs, and conversely. The relative spectrum of the metrics converges to the law of a weighted sum of entropies of a single Haar-random complex tensor. The limit holds in all residue characteristics. For finite algebras a mixed derivative detects semisimplification and labelled measurements recover the tropical entropy polynomial. For Gorenstein orders the discriminant and the distance to diagonal lattices control the first two terms of a maximum of Tor lengths in tensor powers. Regular multiplication detects the discriminant on a tripod but has constant planar value for monogenic orders with étale generic fiber.
+  *Abstract.* We give three descriptions of the largest local value in arithmetic tensor geometry on a tree. A minimum over lattices agrees with geodesic interpolation of the matrix metrics on the cuts. This interpolation respects tensor products precisely for noncrossing cuts. Tensor powers recover these minima from partition ranks with valuation-dependent costs, and conversely. The relative spectrum of the metrics converges to the law of a weighted sum of entropies of a single Haar-random complex tensor. The limit holds in all residue characteristics. For finite algebras a mixed derivative detects semisimplification and labelled measurements recover the tropical entropy polynomial. For Gorenstein orders the discriminant and the distance to diagonal lattices control the first two terms of a maximum of Tor lengths in tensor powers. Regular multiplication detects the discriminant on a tripod but has constant planar value for monogenic orders with étale generic fiber.
 ]
 
 = Introduction <intro>
@@ -460,6 +460,34 @@ By the #link(<section-norm>)[norm formula] $log norm(P)_w$ is convex in $w$. Hen
 
 With just one positive length the value is the matrix value across that cut. Indeed the other pairings at length zero cost only minus $s$ times their least order. Absorb these scalars into the remaining pairing and contract integral maps on its two sides. Conversely realize the Smith decomposition at that cut and distribute the two integral matrices using identity wires on the remaining edges. With every length zero the same argument gives $phi_0 (T)=log max_i abs(T_i)$. This proves the last assertion by induction on the support of $w$.
 ]
+
+== Which systems of cuts admit this interpolation?
+
+Take distinct bipartitions $e$ of the sites with $w_e>0$, $sum w_e=1$. Two cuts *cross* if all four intersections of sides are nonempty. Let $phi_e$ be the matrix weight of #result("3.5") and use its section norm $norm(P)_e$. Consider the simultaneous interpolation
+$ I_w (T)=sup_(N>=1,P!=0) frac(1,N) (log abs(P(T))-sum_e w_e log norm(P)_e), $ <simplex-envelope>
+where $P$ has degree $N$. This is the envelope of Fubini–Study families with constants affine on the simplex and weights bounded by the specified matrix metrics at its vertices. Indeed each individual term is bounded at the vertices, and one can adjoin coordinate terms to avoid common zeros. Conversely the bound on each section at the vertices forces the displayed bound throughout.
+
+#theorem("3.6", [The obstruction from crossing cuts])[
+The identity $I_w (T ⊠ U)=I_w (T)+I_w (U)$ holds in all formats if and only if the cuts are pairwise noncrossing. In that case $s I_w$ is the largest tree value for those cuts. Otherwise two wires of size two already violate the identity.
+]
+#proof[
+For noncrossing cuts orient the sides away from a fixed site. They are nested or disjoint. Include the full set as root, attach each side to its smallest strict superset and place each site at the smallest set containing it. The #link(<section-norm>)[norm formula] gives $I_w<=phi_w$ by convexity of each log norm in the lengths. The Fubini–Study approximations in #result("3.5") are affine in all lengths in their section constants, and lie below the endpoint metrics before adding the vanishing constants. Thus $I_w=phi_w$. Apply #result("A").
+
+For crossing cuts choose one site in each intersection, ordered so the cuts are $A=12 "|" 34$ and $B=13 "|" 24$ there. Use dimension $q>=2$ on these sites and one elsewhere. Put $m=q^2$. The two flattening determinants are relatively prime over every residue field. Each is the determinant of a generic square matrix, hence irreducible. They are distinct up to scalars since the product of wires on $13,24$ has rank one on $B$ and rank $m$ on $A$.
+
+Normalize a nonzero degree $N$ form $P$ to have largest absolute coefficient one. For at least one determinant the multiplicity in the reduced polynomial is $r<=N\/(2m)$, since both have degree $m$. Call its cut $e$. For $t>=0$ test on the matrix
+$ G "diag"(1,dots,1,z) B', quad v(z)=t, $
+with independent Gauss variables of order zero as entries of $G,B'$ and $z$ an additional Gauss variable. The coefficient of $z^r$ in the evaluation is a unit. Indeed after dividing the reduction by the determinant power the quotient is nonzero at a generic matrix of rank $m-1$. Such matrices are parametrized by the displayed product at $z=0$. Hence
+$ -frac(s,N) log norm(P)_e <= inf_(t>=0) (log(m-1+exp(-s t))+s t r\/N)
+ <= H(x,(1-x)\/(m-1),dots,(1-x)\/(m-1)), $
+where $x=1\/(2m)$. Denote the strict gap from $log m$ by $epsilon_m>0$.
+
+Now let $T$ be the product of the two wires on $14,23$. Both flattenings are permutation matrices. Since $abs(P(T))<=1$, the estimate on $e$ and the endpoint bounds on the other cuts give
+$ s I_w (T)<=s sum_e w_e phi_e (T)-min(w_A,w_B) epsilon_m. $
+For either wire alone the corresponding bound without the gap is an equality, using its determinant in the envelope. Indeed on a separating cut its norm is $q^(-q\/s)$ by the matrix formula, and otherwise one. Since the endpoint weights add on products, this is a strict failure of additivity.
+]
+
+The obstruction concerns the #link(<simplex-envelope>)[specified envelope]. It is separate from the restrictions on wire distances obtained by crossing decompositions in #citekey("EG").
 
 = Canonical lattices and the local optimality test <optimum>
 
@@ -2510,6 +2538,23 @@ We have $psi<=phi_w$ by #result("A"). Thus in each degree the sup norm for $psi$
 
 The criterion uses a single real number per format. The value on the right can vanish only if all the measurements in that format agree. Determining whether the local rules force this equality on a branching tree remains a separate question.
 
+== The spectral law detects crossing cuts
+
+For a system of cuts as in #result("3.6") compare the section norms of its envelope $I_w$ with those of $phi_0$, using the same sup formula. We can use the min–max definition of the relative weights, with suprema and infima if necessary.
+
+#cor("13.3", [The upper end of the distribution])[
+The limit law of #result("H") with $u=0$ holds in every format for $I_w$ if and only if the cuts are pairwise noncrossing.
+]
+#proof[
+For noncrossing cuts apply #result("3.6") and #result("H"). Otherwise use the four sites in the proof of #result("3.6") with $q=3$. Write $a_e$ for the smaller matrix dimension. The same determinant estimate applies to every tensor with entry norm one, over any extension. Indeed a form of unit coefficient norm still has absolute value at most one there, and each matrix weight is at most $(log a_e)\/s$. Therefore
+$ I_w-phi_0<=frac(1,s) (sum_e w_e log a_e-min(w_A,w_B) epsilon_9). $
+This bounds every relative weight from above.
+
+In the complex space use the four-qutrit state of #citekey("GAL"), equation (11),
+$ frac(1,3) sum_(i,j in bb(F)_3) e_i ⊗ e_j ⊗ e_(i+j) ⊗ e_(i+2j). $
+Any two labels determine both summation indices, so every two-against-two flattening is a permutation matrix divided by three. Each one-site marginal is uniform as well. Thus all the entropies attain $log a_e$ simultaneously. A neighborhood of positive Haar measure exceeds the strict upper bound, excluding the proposed limit.
+]
+
 #heading(numbering: none)[References]
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
 #set text(size: 10.1pt)
@@ -2527,11 +2572,12 @@ The criterion uses a single real number per format. The value on the right can v
 #bib("CY")[H. Chen and Y. Yuan. _On the tensor product of semistable Hermitian adelic vector bundles over an adelic curve._ #arxiv("2611.28474"), Proposition 5.1.]
 #bib("DM1")[H. Derksen and V. Makam. _Polynomial degree bounds for matrix semi-invariants._ #arxiv("1512.03393"), Theorem 1.8.]
 #bib("DM2")[H. Derksen and V. Makam. _Algorithms for orbit closure separation for invariants and semi-invariants of matrices._ #arxiv("1801.02043"), Section 2.2.]
-#bib("EG")[OpenAI. _Euclidean geometry in the asymptotic spectrum of tensors._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L272-L493")[Sections 3.1–3.2] and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L237-L270")[Lemma 2.3].]
+#bib("EG")[OpenAI. _Euclidean geometry in the asymptotic spectrum of tensors._ Preprint, 24 November 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L272-L493")[Sections 3.1–3.2], #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L237-L270")[Lemma 2.3] and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L14-L47")[shifted crossing].]
 #bib("EM1")[Y. El Maazouz. _The Gaussian entropy map in valued fields._ #arxiv("2101.00767"), Theorem 3.5.]
 #bib("EM2")[Y. Elmaazouz. _How to tropicalize a non-Archimedean lattice._ #arxiv("2512.12127"), Theorem 1.10.]
 #bib("FK")[V. Franjou and W. van der Kallen. _Power reductivity over an arbitrary base._ #arxiv("0806.0787"), Proposition 6 and Theorem 12.]
 #bib("GNW")[C. Greene, A. Nijenhuis and H. S. Wilf. #link("https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/greene.nijenhuis.wilf.pdf")[_A probabilistic proof of a formula for the number of Young tableaux of a given shape._] Advances in Mathematics *31* (1979), 104–109.]
+#bib("GAL")[D. Goyeneche, D. Alsina, J. I. Latorre, A. Riera and K. Życzkowski. _Absolutely maximally entangled states, combinatorial designs and multi-unitary matrices._ #arxiv("1506.08857"), equation (11).]
 #bib("Hir")[H. Hirai. _Convex analysis on Hadamard spaces and scaling problems._ #arxiv("2203.03193").]
 #bib("HI")[H. Hirai and M. Ikeda. _A cost-scaling algorithm for computing the degree of determinants._ #arxiv("2008.11388"), Section 4.]
 #bib("IQS")[G. Ivanyos, Y. Qiao and K. V. Subrahmanyam. _Constructive noncommutative rank computation is in deterministic polynomial time._ #arxiv("1512.03531"), Section 1.]
