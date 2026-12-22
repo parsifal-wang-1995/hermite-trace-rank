@@ -38,9 +38,9 @@
   "Theorem 9.14": 68,
   "Theorem 9.13": 67,
   "Lemma 6.7": 33,
-  "Theorem G": 91,
+  "Theorem G": 92,
   "Theorem F": 73,
-  "Corollary 10.4": 76,
+  "Corollary 10.4": 77,
   "Theorem B": 45,
   "Theorem E": 54,
   "Lemma 2.2": 5,
@@ -49,9 +49,9 @@
   "Proposition 4.3": 18,
   "Corollary 11.6": 86,
   "Theorem 11.9": 90,
-  "Theorem 11.8": 87,
-  "Theorem 11.7": 86,
-  "Theorem 11.1": 77,
+  "Theorem 11.8": 88,
+  "Theorem 11.7": 87,
+  "Theorem 11.1": 78,
   "Theorem 10.2": 71,
   "Theorem 6.3": 26,
   "Corollary 3.4": 14,
@@ -919,21 +919,25 @@ For $B_1$ mix in a small mass at $(1,1,3)$. The derivative of the entropy sum is
 #labeltext[VII   /   BOUNDARIES OF THE RESULTS]
 = Choosing the observation <boundaries>
 
-== A finite scheme with a projection
-For the orders on page 29 the distinction appears in the square. Select the four labels $(i,5-i)$ for $1<=i<=4$. Their projected colengths are nine and eight, respectively. Theorem 9.14 explains how the tables on tensor powers recover the largest regular values. Recovering a chosen projection of the scheme is a separate issue. Part VI uses a marked linear relation for that purpose.
+== All tensor powers and the real signs
+For the orders on page 29, the tensor square gives projected colengths nine and eight on the labels $(i,5-i)$. Theorem 9.14 gives the general recovery result.
+
+Now take $t=plus.minus a$ on page 22 for any transcendental $0<a<1\/2$. The absolute alternating counts are two and zero. All projected colengths agree in *every* tensor power. The sheet coefficients are rational functions of $t$ over $QQ$, so each minor has the same order at both parameters.
+
+By Theorem 9.14 two isometric embeddings can identify the labelled orders in a common valued field. Its residue field cannot be ordered. To see this, take elements with entries of order at least one, divide by an element of order one and reduce. The resulting hyperplane has normal vector $(2t,2,-1-t,-1-t)$, up to a common factor. Equality of hyperplanes identifies the two residues of $t$ by the first two components. One is a nonzero square. The other is the negative of a nonzero square.
 
 == A function with its critical scheme
-The differential kernel in Part V tests stationary heights. To test generation of a chosen complete intersection ideal, write the gradient as a matrix times a minimal list of generators. Generation is equivalent to invertibility of this matrix at the closed point by Nakayama's lemma. Real inertia can depend on this matrix. Even identical lists of critical values must be interpreted with a labelling and the chosen real structure.
+Write the gradient as a matrix times generators of a complete intersection ideal. For a minimal list of the same size, generation is equivalent to invertibility of the matrix at the closed point by Nakayama’s lemma. Real inertia can depend on this matrix.
 
-For example, with separated equations $G_i (x_i)=product_j (x_i-r_(i j))$ having distinct real roots on one side of an arc, take a sum of signed primitives. At a product root, the $i$th Hessian sign is the sign of the primitive times $(-1)^(n_i-j)$ for the $j$th of $n_i$ ordered roots. A comparison of adjacent critical values in that factor fixes this extra sign. The valuations of the root differences do not do so.
+For separated equations $G_i (x_i)=product_j (x_i-r_(i j))$ having distinct real roots on one side of an arc, take a sum of signed primitives. At a product root, the $i$th Hessian sign is the sign of the primitive times $(-1)^(n_i-j)$ for the $j$th of $n_i$ ordered roots. Comparing adjacent critical values in that factor fixes this extra sign.
 
 == An algebra or a family of matrices
-Let $epsilon^2=0$ and let $epsilon$ act by $z^h E_(2 1)$ on $O^2$ with $h>=0$ and $v(z)=1$. The semisimplification is two trivial characters for every $h$. Every mixed derivative agrees, even if $epsilon$ acts by zero. Place the parameter beyond one module site at unit distance. On this lattice the decay rate is exactly $h$ by Theorem 6.3. For the zero action of $epsilon$ the gap vanishes identically.
+Let $epsilon$ with $epsilon^2=0$ act by $z^h E_(2 1)$ on $O^2$, with $h>=0$. The semisimplification and mixed derivatives agree with the zero action of $epsilon$. Place the parameter one unit beyond a module site. Theorem 6.3 recovers $h$ from the decay rate.
 
-Theorem 8.3 also uses just one placement and one scale. Vary both lattices, keeping the same module lattice at both ends. Individual matrices suffice for the same comparison. Equality for all choices gives integral conjugacy on any prescribed lattice. For general linear families the transpose in Proposition 8.4 explains the role of enlarging the parameter space.
+At one placement and scale vary both lattices, keeping the same module lattice at both ends. By Theorem 8.3 equality for all choices gives integral conjugacy on any prescribed lattice. For general families see Proposition 8.4.
 
 == More than one contact order
-For the roots $0,z^3,z,z+z^3$ the two pairs separate at order one, then both split at order three. The Smith list $0,1,4,5$ has successive differences $1,3,1$. Theorem 11.7 recovers this tree from one triangle over all scales. Even for uneven branching, Theorem 11.8 gives the first loss as the mean Smith order times the exterior angle at the parameter divided by $pi$.
+For $0,z^3,z,z+z^3$ the Smith list $0,1,4,5$ has gaps $1,3,1$. Theorem 11.7 recovers this tree from one triangle over all scales. Theorem 11.8 gives the first loss even for uneven branching.
 
 == Questions left open
 Is the largest tree functional unique on every tree? What determines the full planar value for uneven root clusters?

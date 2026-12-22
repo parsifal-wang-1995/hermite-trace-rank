@@ -123,7 +123,7 @@ For a general square linear family #result("C") replaces the characters by a det
 
 == Real critical points
 
-The labelled readings in #result("E") determine projected minor orders. They need not determine signs. The application notes give two paths of positive data with identical values for both actions on every labelled subset in the plane. Their absolute alternating Morse counts are two and zero.
+The application notes give two paths of positive data in one covariance model with identical projected minor orders on every tensor power. Their absolute alternating Morse counts are two and zero. No common valued extension identifying these orders as in #result("9.14") can have an ordered residue field.
 
 #pagebreak(weak: true)
 == From matrices to marginal spectra
@@ -1951,12 +1951,14 @@ By #result("9.4") the valuation vector sets also agree. For each fixed pair the 
 Let $B subset O^E$ be a split order over any valued field of Section 2. Fix the labels in $E$. Write $M$ for its evaluation matrix, with rows indexed by $E$ and columns by a lattice basis, and $g=M^(-1)$. For $r>=1$ let $B_r=B^(⊗ r)$ and $d_r (S)$ be the least order of a maximal minor of the rows $S subset.eq E^r$ of $M^(⊗ r)$. Use order zero on the empty set.
 
 #theorem("9.14", [Recovery from the powers])[
-The following data determine one another.
+The following three sets of data determine one another.
 + The projected determinant orders $d_r (S)$ for all $r,S$.
 + The numbers $h_r (y)=nu(g^(⊗ r) y)$ for all $r$ and all vectors $y$ on $E^r$ with entries in the prime field.
 + All largest tree values obtained as follows. Use tensors with entries in the prime field in the labelled coordinates. At each site use finite direct sums of tensor products of $K^E$ and its dual. Compute the value in the bases induced by a lattice basis of $B$ and its dual basis.
 
-In particular the labelled evaluation tables of all powers at one fixed tripod and scale determine the largest values of regular multiplication on $B$ at *all* placements on trees and all scales. For a discrete valuation, finitely many powers suffice for each fixed tensor and tree, simultaneously in the lengths and scale. Over $QQ_p$ the tables determine the labelled lattice $B$ itself.
+Two orders in $O^E$ have identical data exactly when two isometric embeddings of $K$ into a common valued field make their extended labelled orders coincide. The embeddings may differ on $K$.
+
+Thus evaluation on all powers at one fixed tripod and scale determines the largest regular multiplication values at *all* placements on trees and all scales. For a discrete valuation, finitely many powers suffice for each fixed tensor and tree, simultaneously in the lengths and scale. Over $QQ_p$ the tables determine the labelled lattice $B$ itself.
 ]
 
 Here the evaluation tables refer to subsets on the normalization as in #result("E"). By that theorem and #result("9.4") the first data can equally be given by the valuation vector sets of all powers. The theorem uses only the original order and its powers. In particular it does not require adjoining a prescribed vector as in #result("6.5").
@@ -1999,9 +2001,17 @@ In characteristic zero take the $j$th power of the polynomial and polarize in de
 
 In characteristic $p>0$ take a power $Q$ of $p$ greater than $d$. Write $b_0=dim V$ and $D=b_0 (Q-1)$. Truncate the symmetric algebra by the $Q$th powers of the coordinate variables. This is invariant by Frobenius. The top degree $D$ transforms by $det^(Q-1)$, as seen on diagonals, permutations and shears. Multiplication pairs degrees $d$ and $D-d$ perfectly by complementary monomials. Since degree $d$ is unchanged, pulling back this pairing from degree $D-d$ to its tensor presentation gives an equivariant injection
 $ "Sym"^d V arrow.r (V^*)^(⊗(D-d)) ⊗ (⋀^(b_0) V)^(⊗(Q-1)). $
-It has a linear left inverse over the prime field, so it preserves entry orders. The mixed tensor calculation therefore gives the #link(<regular-polynomial>)[required coefficient order] also in this case. The finite list in #result("3.3") is independent of lengths and scale. This finishes the proof. #h(1fr)#box[$square.stroked$]
+It has a linear left inverse over the prime field, so it preserves entry orders. The mixed tensor calculation therefore gives the #link(<regular-polynomial>)[required coefficient order] also in this case. The finite list in #result("3.3") is independent of lengths and scale.
 
-For example take $x=(1,2,3,4)$ and the orders over $QQ[[z]]$ spanned by $1,z^2 x,z^3 (x^2+epsilon x^3),z^4 x^3$, with $epsilon=0,1$. All projected colengths agree for one copy, as verified on page 29 of the application notes. In the square select $(i,5-i)$ for $1<=i<=4$. On that set $y=5-x$. Up to order three the available functions are $1,x,y,x^2+epsilon x^3,y^2+epsilon y^3$, with respective costs $0,2,2,3,3$. For $epsilon=0$ their rank is three, and $x^3$ enters at order four, giving colength nine. For $epsilon=1$ the two cubics are independent modulo $1,x$, giving colength eight.
+*A common field.* For a matrix $Z$ of independent Gauss variables of order zero, the same polynomial argument with one copy of $g$ gives the values $v(P(Z g))$ of all prime-field polynomials. For an inhomogeneous polynomial take the minimum over its homogeneous parts. Thus the data determine the valuation of the rational function field generated over the prime field by the entries of $Z g$. They are algebraically independent since $g$ is invertible.
+
+For two orders with the same data identify these subfields by matching the two matrices. Their ambient valued fields admit isometric embeddings into one real-valued field agreeing on the identified subfield. To see this, first adjoin a common Gauss variable of order one. Every finite list of field relations over the shared field and comparisons of valuations of powers with powers of this variable realized in the first field is realized in an algebraic closure of the second by quantifier elimination #citekey("Mar"). Index these choices by finite lists involving elements of the first field, including their sums and products as needed. Use an ultrafilter containing every tail and the sequence-field construction of #result("3.1"). Rational comparisons preserve the precise order of each nonzero element in the limit. This gives one embedding alongside the constant embedding of the second field.
+
+Now $(Z g)^(-1)=M Z^(-1)$ is a lattice basis since $Z$ is integral invertible. Thus the two labelled orders coincide after these embeddings. Conversely such an identification preserves every projected determinant order by base change. Moreover the joint ranges of values over all local functionals then agree on the indicated tensors. Extend a functional along one embedding by #result("2.4") and restrict it along the other. #h(1fr)#box[$square.stroked$]
+
+*The number of powers.* Over $QQ((z))$ there is no fixed truncation capturing the entire equivalence even in rank three. Take $B=O[z x]$ with $x=(0,1,a)$ for rational $a!=0,1$. Up to any fixed tensor exponent, all projected orders are constant outside finitely many $a$ since the relevant matrices have polynomial entries in $a,z$. But $h_1 (x)=-1$ for its own order and $-2$ for any other parameter, by interpolation in $1,z x,z^2 x^2$. The single test vector here varies with the pair of orders.
+
+On page 29 of the notes, select $(i,5-i)$ in the square, so $y=5-x$. For orders below four we have $1,x,y,x^2+epsilon x^3,y^2+epsilon y^3$ of costs $0,2,2,3,3$. For $epsilon=0$ their rank is three and $x^3$ enters at order four, giving colength nine. For $epsilon=1$ the cubics are independent modulo $1,x$, giving eight.
 
 = Comparison with the plane <plane>
 
