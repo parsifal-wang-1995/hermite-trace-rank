@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. It is unique on a line, where Koszul flattenings of powers recover three-site values. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. At a fixed placement and scale, varying the parameter and module lattices tests integral conjugacy. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant in the valuation scale. When a group law extends over the order we reconstruct planar evaluation tensors from line values. Their first loss weights the discriminant by the exterior angle. For uniformly branching root clusters one triangle recovers the contact tree.
+  *Abstract.* We study tensor functionals over a field with a real nonarchimedean valuation. For sites on a metric tree we construct the largest functional satisfying the local rules of arithmetic tensor geometry with subtree length as width. All such functionals agree on a line and on a shared label with one arbitrary leg on a tree. Its optimizing lattices are canonical up to homothety, and the operation of moving one input along an edge admits an explicit left inverse on functions of that input lattice. We use this inverse to identify a directional derivative with the coefficient valuation of a matrix semi-invariant. For algebra representations the derivative recovers the semisimplification. At a fixed placement and scale, varying the parameter and module lattices tests integral conjugacy. Regular multiplication detects the discriminant on a tripod. For monogenic orders with étale generic fiber its planar value is constant in the valuation scale. When a group law extends over the order we reconstruct planar evaluation tensors from line values. Their first loss weights the discriminant by the exterior angle. For uniformly branching root clusters one triangle recovers the contact tree.
 ]
 
 = Introduction <intro>
@@ -106,7 +106,7 @@ Here the same module lattice is used at the two ends. The limit is independent o
 
 For a commutative action let $chi_i$ be the distinct characters over a splitting extension and $mu_i$ their relative multiplicities. Write $Gamma$ for the image of $P$ under the joint character map. The formula is
 $ R_X (P;t)= min_y ( t log sum_j exp(-frac(alpha_j (Gamma,D(y)),t))-sum_i mu_i y_i ). $
-Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders. The formula in #result("E") passes directly from the original action to evaluations. It also specifies what is lost. The derivative depends on the multiplicities and the character lattice. The original finite-scale value can detect the failure of an integral splitting.
+Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders. For commuting operators #result("6.4") and #result("E") force this derivative even without assuming maximality on the tree. It also specifies what is lost. The derivative depends on the multiplicities and the character lattice. The original finite-scale value can detect the failure of an integral splitting.
 
 For a general square linear family a determinant with matrix variables takes the place of the characters. The inverse in #result("B") shows that all measurements at *one* ratio $t$, with the input lattice allowed to vary, are equivalent to the normalized valuation of that determinant on lattices. For algebra representations this identifies the semisimplification (#result("8.2")). At a single placement and scale the supremum of the discrepancy over all parameter and module lattices reduces to that of individual matrices. Its vanishing characterizes integral conjugacy on each prescribed lattice (#result("8.3")). For arbitrary linear families an enlargement of the parameter space gives a criterion for left-right orbit closure intersection up to a unit scalar (#result("8.4")).
 
@@ -563,6 +563,43 @@ For a noncollinear planar triple the strict triangle inequality gives
 $ b=frac(d(A,B)+d(B,C)-D,2)<delta. $
 The tripod with the same pairwise distances has distance $b$ from its middle leaf to the segment. The tensors $Z_N$ thus separate the two geometries at every fixed scale, even for trivial valuation. Compare the format capacities in #citekey("Zho"), Theorem 3.24. For a nontrivial valuation one fixed tensor suffices at large scale. Take the order of pairs congruent modulo $z^h$, $h>0$, acting on $O^2$ by coordinate multiplication. Its basis acts by $I,z^h E_(2 2)$. The two decay rates are $h\/b$ on the tree and $h\/delta$ in the plane.
 
+== A shared label and one arbitrary leg
+
+Uniqueness on a line also determines a class of values at branches. Put copies of the same label $i$ at all sites of a finite set $S$ of width $w>0$ in a tree. At a further site $B$ at distance $b>0$ from their hull allow arbitrary nonzero columns $u_i$ of one common size. Form
+$ T=sum_(i=1)^n (limits(⨂)_(x in S) [i]_x) ⊗ u_i, $
+where $[i]_x$ denotes the $i$th basis vector at $x$.
+
+#theorem("6.4", [Reduction to three collinear sites])[
+Every local functional on the tree gives the value on a line with $u_i$ first, followed by two copies of $i$ at successive gaps $b,w$. When $abs(S)=2$, the line value is a lower bound using only the local rules on the original triple with those same subset widths.
+
+In the $N$th power group the words by their letter counts. For a class $I$ let $U_I$ have columns $u_(i_1) ⊗ dots ⊗ u_(i_N)$ for the words in $I$. The line value is
+$ lim_(N arrow.r infinity) frac(1,N) max_I (w log abs(I)+ L_(b,s)(U_I)). $
+]
+#proof[
+Write $O_0$ for the nearest point in the hull. For each class supply the shared label also at $O_0$, at cost $w log abs(I)$ in all. Use $U_I$ between $O_0$ and $B$, contracting the matching indices at $O_0$. The number of classes is polynomial in $N$, giving the upper bound with an error $O(log(N+1))$ before division.
+
+Fix a class of size $m$. For any Smith order $alpha$ of $U_I$ let $r$ count the orders at most $alpha$. On some $r$ columns an integral map sends the columns to distinct basis vectors times a scalar $d$ of order $alpha$. Indeed keep the first $r$ Smith rows, equalize their orders to $alpha$, and select $r$ columns independent on reduction after dividing by $d$. Permutations of the slots act transitively on $I$ and permute rows of $U_I$. Thus every translate of the selected set has the same property.
+
+Set $l=ceil(m\/r)$. Some $l$ translates cover at least $m\/2$ words, since independent uniform translates leave an expected $m(1-r\/m)^l$ uncovered. Assign each covered word $i$ to one group $j=j(i)$ containing it, $0<=j<l$. Restrict to these words on the shared legs.
+
+Partition $S$ into two nonempty sets with hulls after adjoining $O_0$ meeting only at $O_0$. This is possible by grouping the branches there, using the singleton $O_0$ as one part if it is an endpoint. Let their lengths be $w_1,w_2$, so $w_1+w_2=w$. Supply one common label $0<=a<l$ on the first part and $B$, and another $0<=c<2l$ on the second part and $B$. Their costs total
+$ (b+w_1) log l+(b+w_2) log(2l). $
+
+#block(breakable: false)[Keep exactly $c=a+j(i)$. Indeed
+$ (c-a-j)^2=(2 a j+j^2) -2 c j+(c-a)^2 $
+is a sum of integer weights available on the first part, the second part and $B$, respectively. Extracting the minimum cannot increase value.] In each power project at each site to words of a fixed total local weight, then sum over the polynomially many tuples with total zero. Each surviving slot must have weight zero. Divide by the power and apply the sum bound.
+
+Now $B$ knows $j=c-a$ and uses the integral map for that group. Each site in the second part recovers $a=c-j(i)$, so all sites have the same label $(i,a)$. Thus we obtain a diagonal of size at least $l m\/2$ times $d$. After deducting the two auxiliary costs this gives
+$ N f_s (T)>=w log m+b log r-s alpha-O(1), $
+since $l<=2m\/r$. For two copies this lower bound has used only the three original sites.
+
+For any increasing list $alpha_j$ of length at most $m$,
+$ sum_j exp(-s alpha_j\/b) <= (1+log m) max_j j exp(-s alpha_j\/b). $
+The harmonic sum therefore costs only $O(log(N+1))$ in log value. Maximizing gives the reverse bound. The argument applies on the indicated line with one copy at the nearest point and the other at the far end, so all the values agree.
+]
+
+If $B$ belongs to the hull one may copy the shared label there for free. Its value as a function of the added site is convex along segments by #result("6.2"), unchanged at the original copies and bounded below by discarding the new copy. With the label available, the column $u_i$ is equivalent by integral maps to an entry of minimum order. Thus the value is $w log sum_i exp(-s nu(u_i)\/w)$.
+
 = Moving one input along an edge <inverse>
 
 From now on, when we vary all lattices, we work over an algebraically closed valued field with value group $RR$. One can first extend the original field as in Section 3. Invariance under extension applies separately to each tensor. Allowing lattice changes over that extension enlarges the family of tests.
@@ -816,12 +853,16 @@ $ Gamma={ (chi_i (u))_i : u in B } subset.eq O^r,
 The coordinates of $Gamma$ are integral by the monic equations for elements of $B$. Each coordinate projection is onto by the unit. On $A^0$ use the scalar action of $chi_i$ on block $i$. Let $D(y)$ be the coordinate lattice of orders $y_i$ in the character space.
 
 #prop("9.3", [Comparison with evaluation])[
-For $a,b,c,s>0$, $w=a+c$, the largest tree value of the original action on $A$ is at least the corresponding value of the action on $A^0$. The value for $A^0$ equals the line value of $B times A^0 arrow.r A^0$ in that order with gaps $b,w$. Their common formula is
+For $a,b,c,s>0$, $w=a+c$, the tripod value of the action on $A$ for any tree functional is at least the value on $A^0$ over a splitting extension. Every tree functional there gives the latter action its line value in the order $B times A^0 arrow.r A^0$ with gaps $b,w$, namely
 $ min_y (L_(b,s)(Gamma,D(y))+w log sum_i m_i exp(-s y_i\/w)). $
-Equality between the two tripod values at even one positive placement and scale holds precisely when $A$ splits after extension into lattices with these scalar actions.
+For the largest functional, equality at even one positive placement and scale holds precisely when $A$ splits after extension into lattices with these scalar actions.
 ]
 #proof[
-For a feasible triple $I,J,L$ of #result("9.1") let $y_i$ be the least order of $chi_i$ on $J$. Composing $B arrow.r J$ with the integral map from $J$ to $D(y)$ gives $L_b (B,J)>=L_b (Gamma,D(y))$. Next choose $u in J$ attaining the individual orders simultaneously by avoiding finitely many hyperplanes in the infinite residue field. Choose a lattice basis of $I$ adapted to a common invariant flag, by successive saturated intersections. The composite $I arrow.r L arrow.r A arrow.r I$, using $u$ first, is triangular in this basis with diagonal orders $y_i$ repeated $m_i$ times. Its cost is at most $L_a (A,I)+L_c (L,A)$ by #result("2.2") and at least the second term in the minimum by principal minors. This proves the bound.
+The diagonal action on $A^0$ has a shared label on the two module legs. Apply #result("6.4"). For the original action pass to a finite splitting extension of the completion. A basis of the lattice adapted to a common invariant flag makes the action triangular. Give the module indices opposite weights by their positions in this flag, with sign chosen so the minimum is zero. The diagonal part is the action on $A^0$.
+
+The lower bound in #result("6.4") descends even if these bases and characters require the extension. For fixed $N$, first extract the diagonal part and then apply the construction there, including the two auxiliary wires. On taking the $k$th power, both weights can be summed separately. The two extractions use only polynomially many integral restrictions in $k$. Their output after summation is a diagonal times $d^k$. Project to a coordinate as in #result("9.2"). The bounded cost of descent and the logarithmic cost of summation vanish after division by $k$. Now let $N$ grow. This proves the comparison without extending the given functional. It also proves it for a full parameter lattice in place of $B$, since triangularization uses only commutativity.
+
+To study equality for the largest functional, take a feasible triple $I,J,L$ of #result("9.1"). Let $y_i$ be the least order of $chi_i$ on $J$. Composing $B arrow.r J$ with the integral map from $J$ to $D(y)$ gives $L_b (B,J)>=L_b (Gamma,D(y))$. Next choose $u in J$ attaining the individual orders simultaneously by avoiding finitely many hyperplanes in the infinite residue field. Choose a lattice basis of $I$ adapted to a common invariant flag, by successive saturated intersections. The composite $I arrow.r L arrow.r A arrow.r I$, using $u$ first, is triangular in this basis with diagonal orders $y_i$ repeated $m_i$ times. Its cost is at most $L_a (A,I)+L_c (L,A)$ by #result("2.2") and at least the second term in the minimum by principal minors. This proves the bound.
 
 For the indicated line, if the first target lattice is $J'$ in the character space then its image on the module is the sum of blocks shifted by its coordinate minima $y_i$. Enlarging $J'$ to $D(y)$ preserves the image and cannot increase the first cost. This proves the line formula. For a split module with blocks $A_i$ take $J=D(y)$, with the acting algebra replaced by its faithful image. Shift $A_i$ by $-a y_i\/w$ for $I$ and by $c y_i\/w$ for $L$. This realizes the two bounds on the tripod.
 
@@ -837,13 +878,15 @@ $ d(S)=d("pr"_S Gamma), quad d(emptyset)=0 $
 using the determinant in the indicated coordinates. These are colengths in a discrete valuation ring with uniformizer order one, by Smith reduction. After extension they are measured in the original valuation units.
 
 #theorem("E", [Character formula and inversion])[
-For the commutative action above,
+For the commutative action above the mixed derivative is the same for every choice of tree functionals at the successive scales. In particular,
 $ R_X (B;t)=R_mu (t):=min_y (K_t (Gamma,D(y))-mu dot y). $
 For each nonempty labelled subset $S$ choose one copy of each of its characters, with any stable module lattice in that representation, and denote its derivative by $R_S (t)$. At any fixed $t>0$, for every cutoff $k$ the data
 $ (R_S (t))_(1<=abs(S)<=k) quad "and" quad (d(S))_(1<=abs(S)<=k) $
 determine one another. For $k=r$ they determine every $R_mu (t')$ at every positive ratio $t'$ for these characters.
 ]
 #proof[
+By #result("9.3") each value is bounded below by the evaluation value and above by the largest value of the original action. Both bounds have the same mixed derivative by #result("C") and #result("8.2"). This works for any full parameter lattice. Thus the two inversions in #result("C") still hold in this case.
+
 Simultaneous triangularization factors $D_g$ into a product of determinants of the character combinations of the auxiliary matrices. The factor for character $i$ has least coefficient order $g y_i$ in a basis of $J$, by taking only a matrix variable attaining the smallest character order. The Gauss valuation is multiplicative, so $kappa_X (J)=sum_i mu_i y_i$. Projection to the characters gives the lower bound in the proposed formula from #result("C"). For the upper bound split $B$ into its kernel under the character map and a lift of $Gamma$. Use the corresponding lift of $D(y)$, enlarging the kernel lattice by order $-M$. The extra Smith entries of order $M$ disappear as $M$ tends to infinity. A minimum exists since $K_t (Gamma,D(y))>=max_i y_i$ and subtracting a strictly positive weighted mean gives coercivity modulo common shifts. It is unique modulo constants by #result("2.3").
 
 The least order of a $j$-minor from $Gamma$ to $D(y)$ is
@@ -911,7 +954,7 @@ This includes monogenic orders over $RR[[z]]$. For special fibers that are abeli
 #proof[
 *Extraction.* For an ordinary plane functional $H$ we have $H(V)<=H(U)$ if $V^(⊠ m)$ is a sum of polynomially many restrictions of $U^(⊠ m)$, by subadditivity. The maps may be over a fixed finite extension when both tensors are over the base field. Expand each grouped map in an extension basis containing one and project the result to the coefficient of one. This adds a constant factor since the number of sites is fixed.
 
-In particular we may retain just the entries of minimum total weight for any integer weights on the coordinate indices at each site. In each power project at each site onto words of fixed weight and sum over the tuples attaining the minimum. There are polynomially many tuples. The argument works also for lexicographically ordered integer vectors of fixed length.
+Thus the minimum-weight extraction of #result("6.4") works also over a finite extension and for lexicographically ordered integer vectors of fixed length.
 
 *Truncated multiplication.* For a finite nonempty set of sites $S$ put
 $ U_d (S)=sum_(sum_(p in S) i_p=d-1) limits(⨂)_(p in S) e_(i_p), quad 0<=i_p<d. $

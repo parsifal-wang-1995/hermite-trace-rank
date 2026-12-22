@@ -34,23 +34,24 @@
   labeltext[#number #h(6pt) / #h(6pt) #area]
 }
 #let targets = (
-  "Theorem F": 32,
-  "Corollary 10.4": 35,
-  "Theorem B": 18,
-  "Theorem E": 27,
+  "Theorem F": 33,
+  "Corollary 10.4": 37,
+  "Theorem B": 19,
+  "Theorem E": 28,
   "Lemma 2.2": 4,
   "Lemma 2.3": 4,
   "Proposition 3.3": 7,
   "Proposition 4.3": 9,
-  "Corollary 11.6": 45,
-  "Theorem 11.7": 45,
-  "Theorem 11.1": 36,
-  "Theorem 10.2": 29,
+  "Corollary 11.6": 46,
+  "Theorem 11.7": 47,
+  "Theorem 11.1": 38,
+  "Theorem 10.2": 31,
   "Theorem 6.3": 16,
-  "Theorem 8.3": 22,
-  "Proposition 8.4": 24,
-  "Proposition 9.1": 24,
-  "Proposition 9.3": 26,
+  "Theorem 6.4": 18,
+  "Theorem 8.3": 23,
+  "Proposition 8.4": 25,
+  "Proposition 9.1": 26,
+  "Proposition 9.3": 27,
 )
 #show regex("(Theorem [A-F]|(Theorem|Corollary|Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
   link(paper + "#page=" + str(targets.at(it.text)), it)
@@ -298,7 +299,7 @@ The endpoints use continuous limits. By Theorem 11.1 the same integral applies o
 #topic("II", "ORDERS AND THEIR MEASUREMENTS")
 = The action and the scalar table <actions>
 
-Keep the three legs distinct. For two split orders of equal rank, an integral restriction from $C(B)$ to $C(B')$ exists exactly when $B' subset.eq B$ after a permutation. Thus the integral action determines the order up to relabelling.
+By Theorem 6.4 the value of $C(B)$ on any tripod is forced by its value on a line. Keep the three legs distinct. For two split orders of equal rank, an integral restriction from $C(B)$ to $C(B')$ exists exactly when $B' subset.eq B$ after a permutation. Thus the integral action determines the order up to relabelling.
 
 To see the converse to the immediate inclusion construction, write a restriction as three integral maps $P,Q,R$. All are invertible over the field because the three flattenings have full rank. Contraction of the first leg gives the full diagonal matrix space. Each $(Q e_i)(R e_i)^"T"$ must therefore be rank-one diagonal. The two maps are scaled permutations with the same permutation. After relabelling, $B' subset.eq u B$ for an integral coordinate vector $u$. The unit of $B'$ forces $u^(-1) in B subset.eq O^E$, so all $u_i$ are units. The polynomial $product_i (X-u_i^(-1))$ has unit constant term and implies $u in B$. Hence $u B=B$. Inclusions in both directions force equality by colength.
 
