@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We identify the largest local value in arithmetic tensor geometry on a tree with a lattice minimum, geodesic interpolation of matrix metrics and a dual formula in terms of partition rank. Interpolation respects tensor products precisely for noncrossing cuts. We compute the Monge–Ampère measure from the joint marginal spectra of a Haar-random complex tensor. A single Gauss evaluation tests feasibility of prescribed spectra and gives the minimum relative entropy in every residue characteristic. For finite algebras, derivatives detect semisimplification, the trace discriminant and projected minor orders. We obtain a two-term asymptotic for lengths of Tor groups and exhibit a discriminant visible on a tripod but invisible in the plane.
+  *Abstract.* We identify the largest local value in arithmetic tensor geometry on a tree with a lattice minimum, geodesic interpolation of matrix metrics and a dual formula in terms of partition rank. Interpolation respects tensor products precisely for noncrossing cuts. Over a nontrivially valued field, ideal products in split orders determine every local functional. Joint marginal spectra of a Haar-random complex tensor give the Monge–Ampère measure. A Gauss evaluation tests their feasibility in every residue characteristic. For finite algebras, derivatives detect semisimplification, the trace discriminant and projected minor orders. We obtain a two-term asymptotic for lengths of Tor groups and exhibit a discriminant visible on a tripod but invisible in the plane.
 ]
 
 = Introduction <intro>
@@ -99,23 +99,25 @@ With one cut all three lines give $log R_e (T)$. To use an arbitrary total lengt
 #pagebreak(weak: true)
 == Two actions of a finite algebra
 
-Let $B$ be a commutative order of rank $n$ over a discrete valuation ring. One can study a finite system of polynomial equations through the multiplication map of its coordinate algebra. Two closely related tensors arise when the generic points are distinct and split. Multiplication acts on $B$ itself, and it also acts on the normalization, where each point contributes a separate character. What operation on the first tensor gives the information in the second?
+A split order $B$ of rank $n$ is a full lattice of functions on $n$ points, closed under multiplication and containing the unit. Over a nontrivially valued field #result("6.15") recovers every tripod value from actions $B times I arrow.r I$ on ideals. To test equality with the largest functional, regular multiplication on $B$ itself suffices. Allow the rank and order to vary.
 
-Give the two module sites distance $w=a+c$, with $a,c>0$. Let the algebra input initially act at the point between them at distances $a,c$. Move this input a distance $b$ along a third arm. Write $Pi_(a,b,c;s)$ for the largest tree value at valuation scale $s>0$. For $T:B times B arrow.r B$ we prove
+The action on the normalization evaluates functions separately at each point. Two orders can agree on the scalar evaluation values for every labelled subset while their regular multiplication log values differ by an arbitrarily large amount (#result("9.13")). What part of evaluation is visible in regular multiplication?
+
+Now take a commutative order over a discrete valuation ring. Give the two module sites distance $w=a+c$, with $a,c>0$. Let the algebra input initially act at the point between them at distances $a,c$. Move this input a distance $b$ along a third arm. Write $Pi_(a,b,c;s)$ for the largest tree value at valuation scale $s>0$. For $T:B times B arrow.r B$ we prove
 $ Pi_(a,0,c;s)(T)=w log n, $
 whereas for fixed $b>0$ and étale generic fiber,
 $ Pi_(a,b,c;s)(T)=(w+b) log n-frac(s,2n) v(disc B)+O(s^2) quad (s arrow.r 0^+). $
 On a tree #result("D") forces the linear term for every local functional. For monogenic orders with étale generic fiber #result("10.2") gives zero loss in the plane. For evaluation on the normalization, the planar coefficient is the tripod coefficient times $1-beta\/pi$, where $beta$ is the angle at the parameter. This holds for split monogenic orders with arbitrary contacts (#result("11.8")) and under the group law hypothesis of #result("F").
 
 == What moving an index recovers
-A different answer emerges if the new arm shrinks with the valuation scale. For a representation $X$ of a unital algebra on an $n$-dimensional space, let $P$ be a full lattice in the algebra, viewed as a space of parameters. Our central measurement is
+A different answer emerges if the new arm shrinks with the valuation scale. For a representation $X$ of a unital algebra on a space of dimension $n$, vary a full parameter lattice $P$ in the algebra. We study
 $ R_X (P;t)=lim_(s arrow.r 0^+)
  frac(Pi_(a,s t,c;s)(X(P))-w log n,s), quad t>0. $ <derivative>
-Here the same module lattice is used at the two ends. The limit is independent of this lattice and of $a,c$. It is defined more generally for a square linear family of full noncommutative rank.
+The limit is independent of the common module lattice at the two ends and of $a,c$. It exists also for square linear families of full noncommutative rank.
 
 For a commutative action let $chi_i$ be the distinct characters over a splitting extension and $mu_i$ their relative multiplicities. Write $Gamma$ for the image of $P$ under the joint character map. The formula is
 $ R_X (P;t)= min_y ( t log sum_j exp(-frac(alpha_j (Gamma,D(y)),t))-sum_i mu_i y_i ). $
-Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders. For commuting operators #result("6.4") and #result("E") force this derivative even without assuming maximality on the tree. The derivative depends on the multiplicities and the character lattice. The original action at finite scale can detect a failure of integral splitting. A marked extra slice recovers membership in the character lattice by #result("6.5").
+Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders. For commuting operators #result("6.4") and #result("E") force this derivative even without assuming maximality on the tree. The action at finite scale also detects failures of integral splitting. A marked extra slice recovers membership in the character lattice by #result("6.5").
 
 For a general square linear family #result("C") replaces the characters by a determinant with matrix variables. By #result("B") the measurements at *one* ratio $t$, with varying input lattice, are equivalent to the normalized valuation of that determinant on lattices. For representations this identifies the semisimplification (#result("8.2")). Varying both lattices at one placement and scale reduces the conjugacy test to individual matrices (#result("8.3")).
 
@@ -147,7 +149,7 @@ The descriptions of marginal spectra by highest weights and of the average entro
 
 #table(columns: (23%, 77%), stroke: (x: none, y: 0.45pt + rgb("#cdd9d9")),
   inset: (x: 4pt, y: 4pt), align: (left, left),
-  [Sections 2–6], [#result("A"), polynomials (#result("3.3")) and rigidity (#result("6.13")).],
+  [Sections 2–6], [#result("A"), rigidity (#result("6.13")), split orders (#result("6.15")).],
   [Sections 7–9], [#result("B") through #result("E"), ideal products (#result("9.6")).],
   [Sections 10–12], [Plane values (#result("F"), #result("11.8")) and heights (#result("G")).],
   [Sections 13–14], [#result("H"), #result("I") and prescribed tensors (#result("14.1")).])
@@ -1245,6 +1247,45 @@ $ f(V)>=w_j log d_j+w_k log d_k+w_i (log d_j-log d_k)-o(N). $
 Interchange $j,k$ and use $N f(T)>=f(V)+a$ by projection. Divide by $N$ to get the claim. For the last bound use $min_i w_i h_i<=sum_i w_i h_i\/3$.
 ]
 
+== Recovering tensor values from finite orders
+
+Let a finite tree have $k=q+1>=3$ leaves, total length $W$ and shortest pendant length $delta>0$. Keep a fixed nontrivially valued field and scale. Put $F(T)=exp(f(T)\/W)$ for a local functional $f$. A *split order* is a unital subalgebra $B subset K^d$ which is a full $O$-lattice, with coordinatewise multiplication. It has split étale generic fiber. We use lattice bases in all multiplication tensors, with the output at the last leaf.
+
+#theorem("6.15", [Universality of split orders])[
++ The values of $f$ on the product maps $I_1 times dots times I_q arrow.r B$ for full ideals of split orders determine $f$ on the entire tree. On a tripod even the actions $B times I arrow.r I$ suffice.
++ For equality with the largest functional, the regular products $B^q arrow.r B$ alone suffice. That is, $f=Pi_s$ everywhere if and only if they agree on all these products. On a tripod this tests ordinary multiplication tables.
+
+The first assertion recovers the ordered inputs. For regular products the proof recovers the sum of log values over permutations of the inputs.
+]
+
+#proof[
+By #result("6.6") it suffices to test leaf arrays. Write such a nonzero array $T$ as a $q$-linear map with input dimensions $d_i$ and output dimension $r$. Normalize so its entries are integral. We construct the orders explicitly.
+
+*The lattice.* Take $m$ copies of the grid $product_i {0,dots,d_i}$, identifying their origins. Add $r$ distinct points to each copy. In each copy, for $a>0$ let $u_(i a)$ indicate that coordinate $i$ is $a$, extended by zero outside the grid of this copy. Denote the indicators of the added points by $y_c$. For $J$ a nonempty subset of $[q]$ take the functions $u_(J,b)=product_(i in J) u_(i b_i)$ with $1<=b_i<=d_i$. Together over the copies these functions, the $y_c$ and the common unit give an integral basis of all functions. After evaluation at the origin, ordering by size of the nonzero support gives a triangular matrix with ones on the diagonal.
+
+Take $z$ of positive order. Keep the unit and in every copy use the following basis vectors, writing $T_(b c)$ for the coefficient of output $c$ on the input tuple $b$,
+$ z^(2 abs(J))u_(J,b) quad (abs(J)<q), quad
+ z^(2q-1) (u_([q],b)-sum_c T_(b c)y_c), quad z^(2q)y_c. $ <grid-order>
+
+Their span $B$ is a split order. Indeed the unscaled change is integral invertible, and exponents on the basis are at most $2q$. Thus a product of exponent sum greater than $2q$ belongs to $z B$. Products on different copies vanish away from the unit. Two proper monomials multiply to zero for conflicting indices. Repeating a coordinate otherwise lowers the degree and gives a multiple of $z$ in this basis. Disjoint supports give the corresponding monomial, or at full support the linear combination of the last vectors with coefficients $T_(b c)$ plus $z$ times the middle vector.
+
+*Individual readings.* Call the first vectors with $J={i}$ the vectors of color $i$. Let $I_i$ be spanned by this color, all nonunit vectors without a color and $z B$. This is an ideal since any product of nonunit basis vectors has only uncolored components modulo $z B$. Use the basis obtained by multiplying the omitted vectors by $z$. With $m=1$, the product of the $I_i$ into $B$ is $T$ padded with zeros, up to an error in $z O$ entrywise. Indeed a surviving product needs a vector of its prescribed color at every slot by the exponent bound. Projection onto the colors and last outputs gives $T$ exactly. By the sum and entry bounds the values of $F$ converge to $F(T)$ as $v(z)$ tends to infinity.
+
+*Regular readings.* Let $S(T)$ be the map with each input the direct sum of the $q$ input spaces. It evaluates $T$ in its original order on tuples using each color once, and vanishes on the other blocks. Write $M$ for the regular product on $B$. We have
+$ 0<=frac(F(M),m)-F(S(T))<=C (m^(-delta\/W)+exp(-s v(z)\/W)), $ <split-estimate>
+where $C$ depends only on the format. Indeed project every input onto all colors and the output onto the $y_c$ block. This gives the full direct sum of $m$ copies of $S(T)$. Other terms with no unit input are divisible by $z$ by the same degree calculation. They are also a full sum of $m$ identical tensors of fixed format. For each pattern using at least one unit, the remaining inputs and output, if present, share the copy label. Such a label has width at most $W-delta$, giving a factor at most $m^(1-delta\/W)$ in $F$. The all-unit term is constant. Apply subadditivity.
+
+For $q=2$ take $B times I_2 arrow.r I_2$. The #link(<split-estimate>)[same estimate] holds with $S(T)$ replaced by $T$. Now the second input scales color one and the unit by $z$, and the output uses the same scaling. With no unit input the only contributions modulo $z$ are color one times color two into the last outputs. Indeed any output in color one comes from a repetition with at least two spare powers of $z$ before output scaling. Terms with the unit direction in either input again use only a proper subset of the leaves. This proves the first assertion.
+
+*Removing the permutation ambiguity for the maximum.* Write $T^pi$ for a permutation of the inputs. Projection and the sum bound give
+$ max_pi F(T^pi)<=F(S(T))<=q! max_pi F(T^pi). $
+Form $U=limits(⊠)_pi T^pi$. Permuting its inputs only reorders the grouped factors at each site by local isomorphisms. Apply these bounds to $U^(⊠ N)$ to obtain
+$ sum_pi f(T^pi)=lim_(N arrow.r infinity) frac(W,N) log F(S(U^(⊠ N))). $
+The #link(<split-estimate>)[estimate] determines each term on the right from regular products. If $f$ agrees with $Pi_s$ there, the sums on the left agree. Every individual difference has the same sign by #result("A"), so equality holds on $T$.
+]
+
+The orders and ranks in this theorem vary. For example their special fibers in the construction have nilpotent maximal ideal of index at most $q+1$. For ordinary fields one can first pass to a nontrivially valued extension using #result("2.4") and #result("A").
+
 = Moving one input along an edge <inverse>
 
 From now on, when we vary all lattices, we work over an algebraically closed valued field with value group $RR$. One can first extend the original field as in Section 3. Invariance under extension applies separately to each tensor. Allowing lattice changes over that extension enlarges the family of tests.
@@ -1865,6 +1906,29 @@ The last factors sum to one over the rows on that leg. Descend each rank-one sli
 $ log C_s (B_N)<= N sum_i D_i+O(1) $
 for bounded $s$. Divide after centering by $N s^2$, pass to the limit and take the infimum over these fixed trials, using continuity in the shifts. This proves the limit in the remaining range. Together with the bounded range it gives the uniform two-sided estimate, since any sequence with $N$ growing and $s$ decreasing to zero has a subsequence in one of these two regimes.
 ]
+
+== How far multiplication can depart from evaluation
+
+At fixed positive arm lengths $w_1,w_2,w_3$ put $W=sum_i w_i$. Use the third leaf for the output. The following comparison keeps the entire labelled table in #result("E") fixed within each pair. The ranks of the orders may grow.
+
+#theorem("9.13", [Unbounded separation])[
+Over $QQ[[t]]$, $v(t)=1$, at any prescribed scale $s>0$ there are pairs of split orders of the same rank with identical projected colengths on every subset, for which the difference of the regular multiplication log values is arbitrarily large, uniformly over all local functionals. The orders in each pair have identical Smith orders and discriminant valuation. For each pair the *largest* regular values agree at all sufficiently small scales.
+]
+#proof[
+Use the #link(<grid-order>)[orders] of #result("6.15") with two inputs of dimension $n$, one output coordinate and $z=t^l$. Choose the bilinear forms $T$ once of rank one and once of rank $n$. We can make the orders of *all* square minors of the two evaluation matrices identical, simultaneously for every $m,l$.
+
+Indeed, remove the fixed column powers of $z$. The entries depending on $T$ occur only in the row of the added point in each copy. In a square minor without the unit column the copies separate into blocks. For a nonzero determinant each block must be square. With the unit column included there must be exactly one block with one extra row, counting the common origin separately. Expansion in that column again factors the determinant, with the unit column assigned to that block. Every factor is therefore one of finitely many affine linear forms in the entries of $T$. None of the nonzero forms vanishes identically on rank-one matrices, by varying one entry at a time. Choose rational rank-one and invertible matrices avoiding all those zeros. This proves the assertion.
+
+In particular all projected colengths agree. The regular tensor has the diagonal decomposition of #result("9.9") with the transpose of the evaluation matrix on both inputs and its inverse on the output. Complementary minors of the inverse give identical orders there as well. Thus the minima in the #link(<tap-formula>)[formula near zero] agree, proving the small-scale assertion.
+
+The symmetrized map in #result("6.15") is the scalar form with matrix
+$ mat(0,T; T^"T",0). $
+Its rank is twice the rank of $T$ and all finite Smith orders are zero. As $m,l$ tend to infinity the #link(<split-estimate>)[estimate] gives the regular log values
+$ W log m+(w_1+w_2) log (2 "rank" T)+o(1). $
+Their difference tends to $(w_1+w_2)log n$, uniformly as claimed.
+]
+
+By #result("9.4") the valuation vector sets also agree. For each fixed pair the same construction works over $QQ_p$ for all sufficiently large primes by keeping the nonzero rational minors of the unscaled matrices units. In that case even the laws of the coordinate valuations agree.
 
 = Comparison with the plane <plane>
 

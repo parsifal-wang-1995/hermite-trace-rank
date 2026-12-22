@@ -34,33 +34,36 @@
   labeltext[#number #h(6pt) / #h(6pt) #area]
 }
 #let targets = (
-  "Theorem G": 86,
-  "Theorem F": 67,
-  "Corollary 10.4": 71,
-  "Theorem B": 43,
-  "Theorem E": 52,
+  "Theorem A": 5,
+  "Theorem 9.13": 66,
+  "Lemma 6.7": 33,
+  "Theorem G": 88,
+  "Theorem F": 70,
+  "Corollary 10.4": 73,
+  "Theorem B": 45,
+  "Theorem E": 54,
   "Lemma 2.2": 5,
   "Lemma 2.3": 5,
   "Proposition 3.3": 13,
   "Proposition 4.3": 18,
-  "Corollary 11.6": 80,
-  "Theorem 11.9": 84,
-  "Theorem 11.8": 82,
-  "Theorem 11.7": 81,
-  "Theorem 11.1": 72,
-  "Theorem 10.2": 65,
+  "Corollary 11.6": 83,
+  "Theorem 11.9": 87,
+  "Theorem 11.8": 84,
+  "Theorem 11.7": 83,
+  "Theorem 11.1": 74,
+  "Theorem 10.2": 68,
   "Theorem 6.3": 26,
   "Corollary 3.4": 14,
   "Theorem 6.5": 30,
   "Theorem 6.9": 34,
   "Theorem 6.4": 28,
-  "Theorem 8.3": 47,
-  "Proposition 8.4": 49,
-  "Theorem 9.6": 57,
-  "Theorem 9.5": 55,
-  "Proposition 9.1": 49,
-  "Proposition 9.4": 53,
-  "Proposition 9.3": 51,
+  "Theorem 8.3": 49,
+  "Proposition 8.4": 50,
+  "Theorem 9.6": 59,
+  "Theorem 9.5": 56,
+  "Proposition 9.1": 51,
+  "Proposition 9.4": 55,
+  "Proposition 9.3": 53,
 )
 #show regex("(Theorem [A-G]|(Theorem|Corollary|Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
   link(paper + "#page=" + str(targets.at(it.text)), it)
@@ -882,6 +885,34 @@ The determinant uses the product of two linear forms whose coefficient valuation
 For the converse take any integral representation in Smith coordinates. Write $r$ for the sum of the two minimum orders, and $X,Y$ for the spreads. By testing entries, endpoint minors and the determinant polynomial,
 $ r<=0, quad 2r+X<=L, quad 2r+Y<=R, quad 2r+X+Y<=D. $
 Put $p=1\/(1+exp(s x\/a))$, $q=1\/(1+exp(s y\/b))$. Then $r+p X+q Y<=p x+q y$. For $p=q$ use the last constraint. For $p>q$ we have $x=L$, so combine the first, second and fourth with coefficients $1-2p,p-q,q$. The remaining case is symmetric. The Gibbs inequality at these probabilities gives the claimed lower bound.
+
+#pagebreak()
+#labeltext[VII   /   MULTIPLICATION AND EVALUATION]
+= Four sheets with the same minor orders <four>
+
+Over $QQ[[z]]$ take $x=(1,2,3,4)$. For $epsilon=0,1$ form the lattice $B_epsilon$ with basis
+$ 1, quad u=z^2 x, quad b=z^3 (x^2+epsilon x^3), quad c=z^4 x^3. $
+Each is an order. Indeed $u^2=z b-epsilon c$, and the other products of two nonunit vectors belong to $z B_epsilon$ since the lattice contains $z^4 O^4$. Modulo $z$ the product $u^2=-epsilon c$ is the only possible difference.
+
+#panel[
+Both have Smith orders $0,2,3,4$ and discriminant valuation $18$. On every subset of size $0,1,2,3,4$ the projected colength is respectively $0,0,2,5,9$. For three rows the leading minor is the Vandermonde times $1+epsilon sum_i x_i$ on those rows. For four rows it is the Vandermonde, after removing the column powers of $z$.
+
+All the labelled evaluation values of Theorem E therefore agree. Regular multiplication on a tripod with three arms of length one distinguishes them. Theorem 9.13 gives arbitrarily large gaps in growing ranks.
+]
+
+== Measuring the difference
+
+Index the basis from zero. The two reduced supports are
+$ S_0={(0,i,i),(i,0,i):0<=i<=3}, quad S_1=S_0 union {(1,1,3)}. $
+For either support take a probability distribution with marginal entropies $h_i$. Every tree functional on the original multiplication tensor is at least $sum_i h_i$. Here is the argument.
+
+By Lemma 6.7 it suffices to work on the reduction. Both supports are tight with weights $0,1,3,2$ on each input and their negatives on the output. In power $N$ add a wire of size $ceil(exp(N h_i))$ between the two legs other than $i$, for each $i$. The product support stays tight by using separate digits for the weights. Give the new labels independent uniform laws. Every marginal now has entropy $N sum_i h_i+O(1)$. By #link("https://arxiv.org/pdf/1709.07851#page=32")[Strassen’s tight support theorem] the log asymptotic subrank is at least their minimum. Multiply by the width three and subtract the wire costs to get the bound after division by $N$.
+
+Put $r=(sqrt(153)-11)\/16$, $A=(1+r)\/2$ and $B=(1-r)\/6$. Use mass $r$ at $(0,0,0)$ and $B$ at each other entry of $S_0$. The input lists are $p=(A,B,B,B)$ and the output list is $q=(r,2B,2B,2B)$. Since $A r=2B^2$, the product $p_i p_j q_k$ equals $A^2 r$ throughout $S_0$. Thus the entropy sum is $M=-log(A^2 r)$.
+
+For $s>=log(A\/B)$ the value on $B_0$ equals $M$. For the upper bound in Theorem A take diagonal orders $-log p_i\/s$ on both inputs and $(-log q_k-M)\/s$ on the output. The center remains integral. The required extra order outside $S_0$ is at most one for nonzero output index and two for index zero, where all such coefficients are divisible by $z^4$.
+
+For $B_1$ mix in a small mass at $(1,1,3)$. The derivative of the entropy sum is $log(A^2 r\/(2 B^3))=log(A\/B)>0$. Hence its log value is strictly larger at every such scale.
 
 #pagebreak()
 #labeltext[VII   /   BOUNDARIES OF THE RESULTS]
