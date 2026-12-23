@@ -187,7 +187,7 @@ if and only if $d<=sum_j d^j$ on the pairs of sites. Here $d$ on the left can be
 
 == Scope and context
 
-In the #link(<central-formulas>)[main theorem] the error in the normalized log cost is $O(1\/sqrt(N))$. In characteristic zero and for stars in every characteristic, #result("8.6") improves it to $O(log(N+1)\/N)$. The arguments for unrestricted partition rank use characteristic zero for the representation theory and complex subspace estimates. The comparisons of tree values use Gauss differentiation and work in every characteristic.
+In the #link(<central-formulas>)[main theorem] the error in the normalized log cost is $O(1\/sqrt(N))$. In characteristic zero and for stars in every characteristic, #result("8.6") improves it to $O(log(N+1)\/N)$. The same bound holds for multiplicity-free cuts under the finite group hypothesis of #result("8.7"). The arguments for unrestricted partition rank use characteristic zero for the representation theory and complex subspace estimates. The comparisons of tree values use Gauss differentiation and work in every characteristic.
 
 The descriptions of marginal spectra by highest weights and of the average entropy of a subsystem are classical #citekey("CVZ") #citekey("BFG") #citekey("Page") #citekey("Sen"). The comparison here identifies their role in the measure and energy of a nonarchimedean metric. We use the theory of plurisubharmonic metrics and relative volumes of #citekey("BE"), #citekey("BGM") and #citekey("Reb").
 
@@ -1799,6 +1799,72 @@ Mix the vertices to give $p$. Round each allocation of copies down to the requir
 
 Each resulting leg covector multiplied by $pi_0$ belongs to the corresponding $U$ if the cut ranks violate the claim. Indeed suppose it pairs with a vector of $B$ to order less than $H-1$. As in #result("5.4"), fix the exceptional letters, project to the specified counts and alternate in the columns. The result is the product of alternating columns times that pairing. The projected module is stable under permutations of the ordinary slots. The resulting translates give length at least $M_e\/(N+1)^(O(1))$, a contradiction. Thus the final estimate at the root again contradicts the evaluation, proving the claim.
 ]
+
+== Finite symmetry on the tree
+
+For a class of tensors we can compute all three variational problems of Section 6 directly from one copy, with logarithmic error in every characteristic. We use the decomposition of symmetric tensors by representations on internal edges, familiar in tensor networks #citekey("SPV").
+
+Let a finite group $G$ act by integral automorphisms on each physical space, fixing $T!=0$ under the diagonal action. Assume $abs(G)$ is a unit and $K$ splits $G$. Root the tree. For a simple representation $rho$ write $d_rho=dim rho$. On the sites below edge $e$ let $P_(e rho)$ project to the $rho$-isotypic part. These projectors commute across edges. Indeed a projector on a smaller set commutes with the diagonal action on a larger set. They are integral, as are the matrix units for every simple block. Choose stable lattices in the simple representations by taking spans of finite orbits of bases. In the split group algebra the coefficient at $g$ of a tuple of matrices $A_rho$ is
+$ frac(1,abs(G)) sum_rho d_rho "tr"(rho(g^(-1)) A_rho), $
+by the trace in the regular representation. This proves integrality.
+
+For an assignment $lambda=(rho_e)_e$ put $T_lambda=(product_e P_(e rho_e)) T$. Keep just the assignments with nonzero result. Given a law $p$ on them, write $p_e$ for its marginal on edge $e$ and put
+$ c(p)=sum_lambda p_lambda nu(T_lambda), quad
+ h_e (p)=H(p_e)+sum_rho p_e (rho) log d_rho. $
+In particular $min_p c(p)=nu(T)$ by the integral projections.
+
+#theorem("8.7", [Multiplicity-free cuts])[
+Suppose on every edge the image of the flattening on the child side is multiplicity-free as a $G$-module. Then
+$ Pi_(w,s)(T)&=max_p (sum_e w_e h_e (p)-s c(p)), \
+ G_b (a)&=max_(c(p)<=b) min_e (a_e+h_e (p)\/xi_e), \
+ P_(s,xi)(T;a)&=max_p (min_e (a_e+h_e (p)\/xi_e)-s c(p)). $
+The logarithms of the costs at power $N$ in #result("6.2") and #result("6.5") differ from $N$ times their rates by $O(log(N+1))$, uniformly in the shifts and the admissible budget. Without multiplicity-freeness the right sides are still lower bounds.
+]
+
+#proof[
+*Upper bound at precision $b$.* At power $N$ the joint assignments are words. For each of empirical law $p$ with $c(p)<=b$ record its word of simple labels on one edge minimizing $a_e+h_e (p)\/xi_e$. Cover the assignments with these records. In any order of the records, take the projection for that word on that edge with all earlier projections removed, by multiplying by their complementary projectors. Apply these products to the tensor power. The residual has order greater than $N b$ since it is a sum of joint components of those orders.
+
+Each resulting term has rank on its assigned edge at most the product of the dimensions in its word. Before the exclusions this follows by multiplicity-freeness. A projector on another edge can act on just one side of this cut. For an ancestor use the projector to the dual representation on the complementary sites, which agrees on invariant tensors by duality. All intermediate tensors are invariant. Thus removing earlier projections does not increase the rank. For one empirical law the sum of these rank bounds on the selected edge is at most $exp(N h_e (p))$, by the multinomial bound. There are polynomially many empirical laws. Grouping terms gives the upper estimate.
+
+*One word forces a large rank.* Fix a word of joint assignments with empirical law $p$. Suppose
+$ T^(⊠ N)=E+sum_e Y_e, quad nu(E)>N c(p). $
+We claim that some $n_e (Y_e)$ is at least $exp(N h_e (p))\/(N+1)^L$ with $L$ independent of the word. No multiplicity hypothesis is needed here.
+
+Use the removal argument of #result("8.6") with the finite group generated by independent $G$-actions on the $N$ slots and the simultaneous slot permutations. On each edge retain the projector onto *all* words of marginal type $p_e$. This projector is central for that action on the child side. The projectors still commute, and all earlier restrictions are stable under the actions used at subsequent steps.
+
+Here are the precision and dimension details. Pass to a valued extension with a scalar $pi_0$ of order $1+N(c(p)-nu(T))$ and take $H=4$ in #result("8.4"). At a removal, on the current free covector module $V$, form the invariant obstruction $B subset.eq V^* \/ pi_0^4 V^*$ of length at most $8r+1$, where $r$ is the current assigned rank. Use $B=0$ for rank zero. This part of #result("8.4") uses only finiteness of the group. No division by $N!$ is involved. If $U$ is the inverse image of its annihilator, $pi_0 U$ lies in the sum of $O(log(2 "rank" V))$ translates of the kernel of the assigned summand modulo $pi_0^4 V$.
+
+On $V$ use the transpose of the desired type projector. If $pi_0$ times its image is not in $U$, the corresponding component of $B$ has an entry of order less than $3v(pi_0)$. Project further to a single word of that type and one diagonal matrix unit of the product representation with this property. Applying the matrix units that move this diagonal position to each position in its block gives copies of length greater than one, and permuting the slots gives them on every word of that type. These copies are independent by the orthogonal idempotents, and their number is
+$ frac(N!,product_rho (N p_e (rho))!) product_rho d_rho^(N p_e (rho))
+   >= exp(N h_e (p))\/(N+1)^(O(1)). $
+This contradicts the length bound if all original ranks violate the claim for sufficiently large $L$. As in #result("8.6") rank increases at the finitely many earlier steps are at most polynomial.
+
+Thus restrict to the projected module and multiply by $pi_0^2$ at each step. As in the removal argument, each translate kills the assigned summand after moving the inverse action to the remaining sites. After $j$ removals the error has order greater than $N c(p)+2j v(pi_0)$. Indeed a new remainder contributes at order at least $N nu(T)+(2j+4)v(pi_0)$ in going from $j$ to $j+1$. At the end cancel the scalings. The jointly projected tensor has order greater than $N c(p)$. Applying the integral projections to the original specified word gives a component of order exactly $N c(p)$, a contradiction.
+
+*Passing to the rates.* Round the optimizing masses times $N$ down and fill the bounded remainder with a label assignment of least order. The cost does not increase and each entropy changes by $O(log(N+1)\/N)$. This proves the precision lower bound. For the Smith cost truncate each summand at order $N c(p)$ for the rounded law. The same rank estimate for the retained terms gives the third lower bound with logarithmic error.
+
+The inverse formula of #result("6.5") now gives the first assertion. For a fixed law use $b=c(p)$ and $a_e=-h_e (p)\/xi_e$, normalizing $w dot xi=1$. The reverse bound follows by averaging with weights $w_e xi_e$ when the precision formula is exact. Similarly the supremum of $G_b (a)-s b$ over $b$ gives the Smith rate by #result("6.5") and its proof. The upper error for that rate is already in #result("6.2").
+]
+
+*Three representations on an internal edge.* Let $6$ be a unit and take the standard two-dimensional representation $V$ of $S_3$, with its sum-zero lattice. Its tensor square is the sum of the trivial, sign and standard representations. Use the invariant pairing, the alternating square and coordinatewise multiplication followed by projection to $V$. These three nonzero equivariant maps give the decomposition by dimensions.
+
+Let a map on $V ⊗ V$ act on these summands by nonzero scalars of orders $a,b,c$. Give the four legs separate leaves, with total pendant length $u$ and with an internal edge of length $w$ separating inputs from outputs. The four outer representations are simple. The integral projectors on the internal edge have minimum entry order zero by idempotence. Hence #result("8.7") gives
+$ Pi=u log 2+w log(exp(-s a\/w)+exp(-s b\/w)+2 exp(-s c\/w)). $
+
+*Graded arrays.* Give each physical coordinate a degree in $ZZ^d$ and require every supported entry to have total degree zero. Across each cut separate the rows and columns by opposite degrees. If every such block has rank at most one, use #result("8.7") with the edge labels equal to the degrees on the child sides and $d_rho=1$. Indeed reduce the degrees modulo a prime different from the residue characteristic and large enough to separate all these finite lists. Over an extension use the corresponding diagonal characters of a product of cyclic groups. The projections are just coordinate selections, so the upper bounds work over the ground field itself.
+
+In this case the exact cut ranks also have a description at every power. For stars with injective degrees compare the antichain bound of #citekey("TS"), Proposition 4.
+
+#cor("8.8", [Cover by degrees])[
+Under the graded block hypothesis, $T=sum_e Y_e$ with $n_e (Y_e)<=r_e$ is possible exactly when one can cover the supported entries of $T$ by selecting at most $r_e$ degrees on each edge. The assertion holds for every power, using words of degrees.
+]
+#proof[
+Selecting blocks and excluding earlier selections gives the decomposition by the upper-bound argument of #result("8.7"). For the converse root the tree and order the degrees lexicographically. Starting at the leaves, maintain covectors indexed by surviving physical tuples on a subtree. Each is its coordinate covector plus terms of strictly larger total degree on that subtree. It kills all assigned summands below, in the sense of partial contraction.
+
+At the next vertex take products of the child lists with the physical coordinate covectors. Evaluate them on a basis of the child-side image of the new assigned summand. Scan the resulting vectors in decreasing degree order, keeping independent pivots. Select all pivot degrees and discard their tuples. There are at most $r_e$ such degrees. For any remaining tuple subtract a combination of earlier pivots to kill the new image. All corrections have strictly larger degree and the earlier annihilations persist. At the root an uncovered supported tuple would give a covector killing the whole sum but reading the original nonzero entry, since all corrections have strictly positive total degree.
+]
+
+The condition on the group order in #result("8.7") cannot simply be dropped for finite gradings. Over $QQ_2$ consider the array on three bits supported on even parity with coefficient one at each such entry. The sign characters of the group of order two give two simple labels per edge. They would predict log rate $log 2$ on the star at budget zero, unit exponents and zero shifts. But on reduction, in the basis $u=e_0+e_1$, $v=e_0$, the tensor is the sum of the three placements of $v ⊗ u ⊗ u$. This has an integer grading by giving $v$ degree one, $u$ degree zero and subtracting one on one whole leg. The endpoint argument of #result("6.5") and the graded formula give $H(1\/3,2\/3)$, by symmetry of the three terms.
 
 = Moving one input along an edge <inverse>
 
@@ -4678,7 +4744,9 @@ Indeed rescale $T$ to be primitive. Subtract $s b$ at each budget and take supre
 #bib("SC")[S. Chen. _Tensor semistability from rectangular Specht lattices._ #link("https://hexagonmath.org/pdf/2611.00911v1")[Hexagon 2611.00911v1], Lemma 3.]
 #bib("SDW")[K. Sakabe, M. L. Doğan and M. Walter. _Strassen’s support functionals coincide with the quantum functionals._ #arxiv("2601.21553").]
 #bib("Sen")[S. Sen. _Average entropy of a subsystem._ #arxiv("hep-th/9601132").]
+#bib("SPV")[S. Singh, R. N. C. Pfeifer and G. Vidal. _Tensor network decompositions in the presence of a global symmetry._ #arxiv("0907.2994").]
 #bib("SW")[D. Speyer and L. K. Williams. _The tropical totally positive Grassmannian._ #arxiv("math/0312297"), Section 5.]
+#bib("TS")[T. Tao and W. Sawin. #link("https://terrytao.wordpress.com/2016/08/24/notes-on-the-slice-rank-of-tensors/")[_Notes on the “slice rank” of tensors._] 24 August 2016, Proposition 4.]
 #bib("Val")[The Stacks Project Authors. _Valuation rings._ #link("https://stacks.math.columbia.edu/tag/00IA")[Lemma 10.50.2, Tag 00IA].]
 #bib("VZ")[P. Vrana and J. Zuiddam. _The asymptotic spectrum of tensors is connected._ #arxiv("2611.34664"), Theorems 1.9 and 3.1.]
 #bib("Win")[J. Winters. #link("https://hexagonmath.org/pdf/2612.05054v1")[_Contractibility of the asymptotic spectrum of tensors over arbitrary fields._] Hexagon 2612.05054v1, Theorem 1 and Lemmas 2–4.]
