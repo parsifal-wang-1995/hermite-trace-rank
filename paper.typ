@@ -110,7 +110,7 @@ The main theorem identifies a lattice minimum with a polynomial expression and a
 
 *From a matrix to a tree.* A representation places integral tensors at the vertices and a matrix pairing on each edge. Its cost is a sum of logarithms of matrix values. #result("A") asserts that the minimum over representations obeys the local rules. We must allow the minimizing lattices to lie over a field extension. We must also rule out cheaper pairings that mix the two factors of a product.
 
-*Eliminating the internal coordinates.* #result("3.1") turns the simultaneous inequalities on minors into inequalities on invariant polynomials. The polynomial identities in #result("3.2") eliminate every auxiliary coordinate. The resulting compact polytope depends on the tensor through the orders of a finite list of polynomials. The entropy maximum in #result("3.3") gives both attainment and a description independent of the extension.
+*Eliminating the internal coordinates.* #result("3.1") turns the simultaneous inequalities on minors into inequalities on invariant polynomials. The polynomial identities in #result("3.2") eliminate every auxiliary coordinate. The resulting compact polytope depends on the tensor through the orders of a finite list of polynomials. The entropy maximum in #result("3.3") gives attainment and independence of the extension. A single form realizes the polynomial supremum precisely for rational optimal probabilities (#result("3.7")).
 
 *Multiplication.* The minimum determines one flag and one probability vector at each end of every edge. #result("4.3") tests optimality at each vertex using these data. The main step in #result("5.1") is to test the product even in bases mixing the two factors. We give a proof by determinants in all characteristics and a second proof from finite-place stars in #result("5.5").
 
@@ -326,6 +326,7 @@ These labels are over the base. The maximum bounds the power from below by proje
 Finally use compactness. The possible values on each nonzero tensor lie in a fixed closed bounded interval by the entry bounds. Every finite list of requirements, including agreement on base arrays, holds on the union of the sites involved. The rules are closed there, so all requirements hold simultaneously. A space with just one site uses the entry rule.
 ]
 
+#if not foundation [
 == A largest extension for the Gauss valuation
 
 Give $m$ independent variables $U_i$ orders $b_i in RR$. Extend $v$ to $K(U)$ by the Gauss rule
@@ -346,7 +347,9 @@ Use #result("2.4") in a valued extension with infinite residue field and element
 
 Take the ultralimit of the values on evaluated arrays. Entry bounds give finiteness for nonzero arrays and the rules pass to the limit since each uses finitely many valuation conditions. On a large set $T(c u)$ has value at most this limit plus $epsilon$. The residue tuples there are Zariski dense, so $M$ such evaluations interpolate all monomials of degree at most $N d$ by a matrix invertible on reduction. Apply its integral inverse to the powers to obtain $A_N<=N(f^G (T)+epsilon)+W log M$, denoting the limit by $f^G$. Send $epsilon$ to zero. Division by $N$ and passage to the limit give maximality, also on fractions by clearing denominators.
 ]
+]
 
+#if not foundation [
 == Specialization at a differentiable point
 
 #theorem("2.6", [Specialization of a polynomial tensor])[
@@ -374,13 +377,19 @@ Each has determinant one by subtracting successive columns from right to left an
 ]
 
 For the scalar polynomial $1+U$ the Gauss value has a corner at $b=0$, where $x=-1$ gives strict inequality.#if not foundation [ In #result("7.9") a smooth upper bound from a minimizing network will ensure differentiability.]
+]
 
+#if foundation [
+== Weights of projective metrics
+] else [
 == Polynomial approximation of local functionals
+]
 
 Set $abs(c)=exp(-v(c))$. A homogeneous weight $h$ satisfies $h(c X)=h(X)+log abs(c)$ for nonzero $c$. We use the convention that the section $P$ of degree $r$ has norm $abs(P(X))exp(-r h(X))$ at $[X]$. A Fubini–Study weight on projective space has the form
 $ frac(1,r) log max_i a_i abs(P_i (X)), $
 with $a_i>0$ and no common projective zero of the forms. Uniform limits give continuous plurisubharmonic metrics on $cal(O)(1)$ in the sense of #citekey("BE"). Indeed one can pass to a subsequence with summable errors and add decreasing constants tending to zero to make it decreasing. A projective analytic point can be evaluated using homogeneous coordinates over a valued extension, for example its completed residue field.
 
+#if not foundation [
 #theorem("2.7", [Analytic extension])[
 Let $K$ be algebraically closed, possibly trivially valued. Every local functional $f$ over $K$ has a pointwise largest extension $f^"an"$ to every valued extension. Its values are compatible under further extension of the field.
 
@@ -412,6 +421,7 @@ Consequently on every extension the $h_N$ are uniformly Cauchy, by transferring 
 ]
 
 Thus extension from an algebraically closed base is given by evaluation of one metric for each format. The estimate uses only the local rules and involves no choice of a network.
+]
 
 #if not foundation [
 == Extensions over an algebraic closure
@@ -537,7 +547,7 @@ Remove the countable exceptions for all truncations and pass to the limit. The o
 
 Fix a tree with at least one edge and its physical spaces. Let the nonnegative edge lengths $w_e$ vary independently. On the projective space of tensors over a complete nonarchimedean field, possibly trivially valued, use the weight
 $ phi_w (T)=F(T)\/s $
-from #result("3.3"), evaluated over valued extensions as in #result("2.7"). We include vanishing lengths by continuity. Put $cal(H)_w (q)=sum_e (w_e\/s) H(q_e)$ for a tuple of probability vectors. The variation of $phi_w$ with $w$ is uniformly Lipschitz by the entropy formula.
+from #result("3.3"), evaluated in homogeneous coordinates over valued extensions. We include vanishing lengths by continuity. Put $cal(H)_w (q)=sum_e (w_e\/s) H(q_e)$ for a tuple of probability vectors. The variation of $phi_w$ with $w$ is uniformly Lipschitz by the entropy formula.
 
 On a segment $0<=t<=1$, a *Fubini–Study segment* has the form of a Fubini–Study weight with each $log a_i$ affine in $t$. A *plurisubharmonic segment* is a decreasing limit of a net of such segments #citekey("Reb"). It is maximal between two endpoints if it joins them and dominates all such segments bounded above by them at the endpoints.
 
@@ -569,7 +579,7 @@ In #result("3.3") write a convex combination with coefficients $theta_l$. The ex
 $ cal(H)_w (sum_l theta_l p^l)+sum_l frac(theta_l,d_l) log abs(f_l (T)). $
 Use zero contribution for an unused polynomial. Restricting the coefficients to multiples of $1\/k$ gives a Fubini–Study segment by clearing denominators and taking products of forms. The included coordinates have no common projective zero.
 
-The approximation is uniform in $T$ and $t$. Indeed round $k theta_l$ to the adjacent integers with total $k$ and expectation $k theta_l$. Such rounding exists since the vertices of the box cut by the sum constraint are integral. No missing polynomial enters. Choose an outcome which does not decrease the linear term. The entropy error tends uniformly to zero by continuity on compact simplices. Passing to a subsequence and adding vanishing constants as in #result("2.7") makes the approximation decreasing.
+The approximation is uniform in $T$ and $t$. Indeed round $k theta_l$ to the adjacent integers with total $k$ and expectation $k theta_l$. Such rounding exists since the vertices of the box cut by the sum constraint are integral. No missing polynomial enters. Choose an outcome which does not decrease the linear term. The entropy error tends uniformly to zero by continuity on compact simplices. Passing to a subsequence and adding vanishing constants as in Section 2 makes the approximation decreasing.
 
 By the #link(<section-norm>)[norm formula] $log norm(P)_w$ is convex in $w$. Hence a Fubini–Study segment below the two endpoints is below $phi_((1-t)u+t v)$ throughout, by applying convexity to each section separately. For a decreasing net with limit below the endpoints there, the same bounds hold eventually up to any fixed positive error by compactness of analytic projective space and continuity of the endpoint weights. This proves maximality.
 
@@ -605,6 +615,83 @@ For either wire alone the corresponding bound without the gap is an equality, us
 ]
 
 The obstruction concerns the #link(<simplex-envelope>)[specified envelope]. It is separate from the restrictions on wire distances obtained by crossing decompositions in #citekey("EG").
+
+== When does one polynomial suffice?
+
+The lattice minimum is attained, but the supremum over forms in the #link(<central-formulas>)[main theorem] need not be. Fix positive tree lengths of sum one and $T!=0$. Let $S_N (T)$ be the supremum in degree $N$ alone, including the factor $s\/N$. Let $p$ be the optimal tuple in #result("3.3"). Write
+$ D(q||p)=sum_(q_j>0) q_j log(q_j\/p_j) $
+for relative entropy. Use the active letters only. A type of size $N$ is a probability vector $q$ with $N q$ integral.
+
+#prop("3.7", [Attainment in finite degree])[
+The supremum $S_N$ is a maximum over a finite list of forms over $ZZ$ depending only on the format, cuts and degree. Discard forms that become zero. For each $N$,
+$ F(T)-S_N (T)>= min_q sum_e w_e D(q_e||p_e) $
+over all tuples of types of size $N$. Equality $F(T)=S_N (T)$ for some $N$ holds exactly when every $p_e$ is rational.
+
+There is an integer $b>0$ depending only on the format and tree such that for $k>=1$
+$ F(T)-S_(b k)(T)<=frac(1,k) sum_e w_e (n_e (T)-1). $
+For fixed data the left side is $O(k^(-2))$.
+]
+#proof[
+*Fixed degree.* By the #link(<section-norm>)[norm formula] each endpoint norm is a maximum of weighted absolute values of integral linear forms on the coefficients. For a given form $P!=0$ combine the rows for the norm $max_e norm(dot)_e\/norm(P)_e$. Choose a basis of rows $L_i$ maximizing absolute determinant times the product of the new row weights $a_i$. Its dual forms $Q_i$ have combined norms $a_i$ by Cramer's rule. In $P=sum_i L_i (P)Q_i$ every term has each endpoint norm at most that of $P$. Some term has absolute value at $T$ at least that of $P$. Use this $Q_i$ up to scalar. The cofactors of all row bases give the finite list.
+
+*Lower bound.* Take $P(T)!=0$ and evaluate $P$ on an optimal network in Smith coordinates. Pick a nonzero term $C_m (P)(A) z^m$ of largest absolute value in the expansion of #result("3.5"), and set $q=m\/N$. For each cut the norm is at least $abs(C_m (P))_G exp(-N H(q_e)\/s)$. As the vertices are integral, the degree-$N$ score of $P$ is at most
+$ sum_e (w_e H(q_e)-s q_e dot alpha_e)=F(T)-sum_e w_e D(q_e||p_e), $
+by the Gibbs formula. This proves necessity.
+
+*Products attaining their type bounds.* Write the optimal pair in #result("3.3") as a convex combination of generators, retaining those with positive coefficients. For every retained form,
+$ v(f_l (T))=d_l sum_e p^l_e dot alpha_e. $
+Indeed each inequality holds with $>=$ by #result("3.2") and equality holds on average. For any product $P$ of retained forms let $N$ be its degree and $q$ their degree-weighted mean tuple. Then
+$ norm(P)_e=exp(-N H(q_e)\/s) quad "for every " e. $ <attained-norm>
+In the expansion on a network each exterior factor of height $h$ uses $h$ distinct diagonal letters. Thus every count list on edge $e$ is majorized by $N q_e$. All coefficients are integral. This gives $<=$ by Schur concavity. At the optimizer every height used is a positive gap of some retained $p^l_e$, hence of their mean $p_e$. This gives a strict Smith gap, counting the last position. Equality of orders forces the first $h$ letters in each factor. Thus $m=N q$ has a unit coefficient on evaluation at the vertices, giving equality by the norm formula. The score deficit of this product is exactly $sum_e w_e D(q_e||p_e)$.
+
+If $p$ is rational it is a rational convex combination of the retained tuples by linear algebra. Clearing denominators and degrees gives an attaining product. For comparison with rational weights in complex moment polytopes see #citekey("BFG"), Theorem 2.4.
+
+*Error.* Take $b$ a common multiple of the generator degrees. Raise each retained form to degree $b$. Draw $k$ of them independently with the chosen mixing probabilities. Their mean $q$ has expected value $p$ and entry variances at most $p_(e j)(1-p_(e j))\/k$. Apply
+$ D(q||p)<=sum_j (q_j-p_j)^2\/p_j $
+from $log x<=x-1$ and take expectations. For fixed data instead round the $k$ mixing counts to adjacent integers of sum $k$. This gives $q=p+O(1\/k)$, proving the last bound.
+]
+
+For instance the two-edge example after #result("4.2") has first probability $2-sqrt(2)$ on the binary cut. No polynomial in any degree attains the formula, even over a trivially valued field.
+
+== The binary diagonal in every degree
+
+Even when $N p$ is integral, equality in #result("3.7") can fail. Keep the lengths normalized to sum one. On the tree spanned by $m>=2$ labeled sites take
+$ T=e_(0 dots 0)+c e_(1 dots 1), quad a=v(c)>=0, quad c!=0. $
+For a tuple $eta$ summing to zero in an abelian group, let $eta(e)$ be the sum on one side of cut $e$. Its vanishing is independent of the side. Put
+$ tau=min_(eta in bb(F)_2^m, sum eta_i=0) sum_(e:eta(e)=0) w_e, quad h(x)=H(x,1-x). $
+
+#theorem("3.8", [Binary diagonal])[
+For $0<=j<=N\/2$ integral put $b_j=h(j\/N)-s a j\/N$. Then $S_N (T)=max_j b_j$ with just one adjustment. When $N=2k$ with $k$ odd, subtract from $b_k$ the quantity
+$ tau (log 2-h((k-1)\/N)-s v(2)\/N)_+. $
+Use $v(2)=+infinity$ in characteristic two. For $c=1$ the value $log 2$ is exact in degree four. On a tripod $tau=min_e w_e$, so degree two is exact precisely when $s v(2)>=2 log 2$.
+]
+
+For the classical quadratic and quartic invariants of binary tensors over $CC$ see Gour and Wallach #citekey("GoW"). Here one form must control every cut, including groups of sites, over the valuation ring.
+
+#proof[
+*Upper bound.* Write $P(X)$ for a degree $N$ form in binary word coordinates. Let $c_j$ be its coefficient on $X_(0 dots 0)^(N-j) X_(1 dots 1)^j$. Testing on two independent Gauss diagonal entries as in #result("3.5") gives
+$ norm(P)_e>=abs(c_j) exp(-N h(j\/N)\/s). $
+Thus each term contributes at most the score $b_j$, using $N-j$ instead for $j>N\/2$.
+
+Suppose $N=2k$ with $k$ odd and $c_k!=0$. For a word $x$ with complement $overline(x)$ let $C_x$ be the coefficient on $X_x^k X_(overline(x))^k$. Write $x+e$ for flipping one side of a cut. We claim
+$ abs(C_(x+e)+C_x)<=A_e:=norm(P)_e exp(N h((k-1)\/N)\/s). $
+
+In the flattening take the two rows indexed by the restrictions of $x,overline(x)$ to that side. Call them $Y,Z$, setting other rows to zero. Even after integral invertible row changes, all coefficients of bidegree different from $(k,k)$ have size at most $A_e$ by the #link(<section-norm>)[norm formula] on this cut, since their binary entropy is at most $h((k-1)\/N)$. Modulo coefficients of that size the polynomial is invariant under integral shears. Indeed a shear preserves the balanced component of a balanced form, and contributions from other components are bounded by $A_e$. Negating one row multiplies the balanced part by $-1$. A row swap is a product of shears and one such negation, proving the claim.
+
+The cuts with $A_e<abs(2 c_k)$ have no odd linear dependence among their side indicators modulo the all-ones vector over $bb(F)_2$. Following such flips would give $abs(2 c_k)<abs(2 c_k)$ since complementary words have the same coefficient. Thus a linear functional takes the value one on them all. Its coordinates sum to zero. On the remaining cuts, of total weight at least $tau$, the lower bound from $A_e>=abs(2 c_k)$ gives the stated penalty.
+
+*An integral quartic.* Choose $eta$ over $bb(F)_3$ with sum zero and $eta(e)!=0$ for every edge. Resolve the tree to a trivalent tree with the sites as leaves. Start with opposite nonzero totals across one edge. Split a nonzero total $r$ into $-r,-r$ at each fork.
+
+Sum over ordered quadruples of binary words with two ones at each site. The equal bits at site $i$ give one of the three pairings of the four slots, labeled $t_i in bb(F)_3$ using one fixed labeling. Weight the product of the four coordinates by $2$ if $sum_i eta_i t_i=0$, and by minus one otherwise. Divide the sum by twelve to obtain $Delta$. This is integral. Permuting the slots changes all labels by the same affine permutation. Four distinct words thus give coefficients $4$ or $-2$. Any repetition forces two copies of a word and two of its complement, with coefficient one. In particular $Delta(T)=c^2$. Also $R=frac(1,2) frac(partial Delta,partial X_(1 dots 1))$ is integral with $R(T)=c$. All divisions are performed over $ZZ$ before specialization.
+
+On each cut no diagonal letter occurs more than twice in the expansion of $Delta$. Indeed in the four slots take three equal rank-one matrices. Cycle the indices of just one side among these three slots. The product is unchanged but the labels on that side undergo a common nonzero translation. A three-cycle permutes the pairings cyclically, so the three weights sum to zero since $eta(e)!=0$. This proves vanishing of all coefficients with a count at least three, first over $QQ$ and hence integrally. Differentiation gives the same bound for $R$.
+
+*Attaining the scores.* For $j$ even take $Delta^(j\/2)$. For $j$ odd with $2j<N$ take $R Delta^((j-1)\/2)$. Fill to degree $N$ with $X_(0 dots 0)$. These forms give $c^j$ at $T$. Each count is at most $N-j$, giving entropy at least $h(j\/N)$ and thus the required norms.
+
+For $N=2k$ with $k$ odd choose a binary minimizer $eta$ for $tau$. Use
+$ Delta^((k-1)\/2) sum_({x,overline(x)}) (-1)^(eta dot x) X_x X_(overline(x)), $
+summing once per complementary pair. On a cut with $eta(e)!=0$ the quadratic is a sum of signed minors by pairing the terms exchanged by a flip. Each count is then at most $k$. Otherwise it is such a sum plus twice an integral quadratic, whose contribution to the product has counts at most $k+1$. The norm formula gives the stated score, including the factor $abs(2)$.
+]
 
 = Canonical lattices and the local optimality test <optimum>
 
@@ -5132,6 +5219,7 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 #bib("GAL")[D. Goyeneche, D. Alsina, J. I. Latorre, A. Riera and K. Życzkowski. _Absolutely maximally entangled states, combinatorial designs and multi-unitary matrices._ #arxiv("1506.08857"), equation (11).]
 #bib("Gill")[C. C. Gill. _Young module multiplicities and classifying the indecomposable Young permutation modules._ #arxiv("1203.6370"), Theorem 2(b).]
 #bib("GNW")[C. Greene, A. Nijenhuis and H. S. Wilf. #link("https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/greene.nijenhuis.wilf.pdf")[_A probabilistic proof of a formula for the number of Young tableaux of a given shape._] Advances in Mathematics *31* (1979), 104–109.]
+#bib("GoW")[G. Gour and N. R. Wallach. _Classification of multipartite entanglement in all dimensions._ #arxiv("1304.7259"), pp. 2–4 and 8.]
 #bib("GW")[D. Gross and M. Walter. _Stabilizer information inequalities from phase space distributions._ #arxiv("1302.6990").]
 #bib("Gr")[M. Grenfell. _Shared-label prices in the asymptotic spectrum of tensors._ #link("https://hexagonmath.org/pdf/2612.03435v1#page=21")[Hexagon 2612.03435v1], Theorem 10.1.]
 #bib("Hir")[H. Hirai. _Convex analysis on Hadamard spaces and scaling problems._ #arxiv("2203.03193").]
