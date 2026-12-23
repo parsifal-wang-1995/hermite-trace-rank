@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 130 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
+[**Paper** · 133 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
 
 The minors of a matrix determine its Smith orders. What is the corresponding measurement for a tensor? In [arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238) the indices have positions. Put them on a metric tree. Each edge then gives a matrix by grouping the indices on either side.
 
@@ -18,6 +18,8 @@ Over trivially valued $\mathbb C$, the normalized exponential agrees with the [u
 
 At tensor power $N$ the error in the normalized log cost is $O(\log(N+1)/N)$ over fields of characteristic zero, including $p$-adic fields, and for stars in every characteristic. [Proposition 6.20](paper.pdf#page=54)
 
+**Why use the whole tree?** On a three-site path two tensors have Smith orders $0,1$ on *both* cuts. Require the error on $N$ copies to have order greater than $N/2$. The least sum of cut ranks grows at different exponential rates, $\log 2$ and $H(3/4,1/4)$. [Theorem 6.21](paper.pdf#page=57) describes the simultaneous constraints. [Theorem 6.22](paper.pdf#page=58) recovers the precision curve and gives the calculation, extending the finite-place [slice rank formula of Yan and Gan](https://arxiv.org/abs/2612.27001) to tree cuts.
+
 On a line the rules force $\Pi$. **Uniqueness on branching trees is open.** [Theorem 6.17](paper.pdf#page=49) gives a continuous path from every functional to $\Pi$ at fixed field, tree and scale. [Corollary 6.19](paper.pdf#page=54) computes the interval of possible values.
 
 [Theorem 6.12](paper.pdf#page=39) tests reduction to the residue field. [Theorem 6.13](paper.pdf#page=42) reduces star uniqueness to semistable tensors. For an ordinary semistable $n\times n\times n$ tensor on a tripod with unit arms, [Corollary 6.14A](paper.pdf#page=45) gives
@@ -26,7 +28,7 @@ $$2\log n+\log\log n-O(1)\le f(T)\le\Pi(T)=3\log n.$$
 
 ## From the theorem to examples
 
-[Theorem E](paper.pdf#page=66) recovers the orders of projected minors from labelled evaluations. Over a nontrivially valued field, the actions of split orders on their ideals determine every tripod value. Regular multiplication alone tests equality with $\Pi$. [Theorem 6.15](paper.pdf#page=46)
+[Theorem E](paper.pdf#page=69) recovers the orders of projected minors from labelled evaluations. Over a nontrivially valued field, the actions of split orders on their ideals determine every tripod value. Regular multiplication alone tests equality with $\Pi$. [Theorem 6.15](paper.pdf#page=46)
 
 Start with [two roots, 0 and 2](notes.pdf#page=4). Normalize $v(2)=1$ and put the indices at pairwise distance one. The table gives the first loss $\lim_{s\downarrow0}((3/2)\log 2-f_s)/s$.
 
@@ -35,11 +37,11 @@ Start with [two roots, 0 and 2](notes.pdf#page=4). Normalize $v(2)=1$ and put th
 | Multiplication on the order | 1/2 | 0 |
 | Evaluation on the normalization | 1/2 | 1/3 |
 
-[Theorem D](paper.pdf#page=64) explains the tripod column through the trace discriminant. In the plane, see [Theorem 10.2](paper.pdf#page=90) for multiplication and [Theorem 11.8](paper.pdf#page=106) for the exterior angle.
+[Theorem D](paper.pdf#page=67) explains the tripod column through the trace discriminant. In the plane, see [Theorem 10.2](paper.pdf#page=93) for multiplication and [Theorem 11.8](paper.pdf#page=109) for the exterior angle.
 
-* **Reconstruction.** [One copy](notes.pdf#page=29) can miss an unbounded difference in multiplication values. [Theorem 9.14](paper.pdf#page=80) recovers the largest regular value at all scales from one finite power. [Theorem 9.16](paper.pdf#page=83) treats arbitrary labelled configurations.
-* **Real statistics.** In [one covariance model](notes.pdf#page=21), two positive sample paths have absolute alternating Morse counts **2 and 0**. The unsigned valuation vectors agree on [every power](notes.pdf#page=30). One signed test separates the paths. [Theorem 9.15](paper.pdf#page=83)
-* **Other links.** [Theorem C](paper.pdf#page=59) recovers semisimplification through matrix semi-invariants. [Theorem 9.6](paper.pdf#page=71) relates Tor lengths to the discriminant. [Theorem I](paper.pdf#page=119) identifies feasible joint marginal spectra with the support of a Monge–Ampère measure.
+* **Reconstruction.** [One copy](notes.pdf#page=29) can miss an unbounded difference in multiplication values. [Theorem 9.14](paper.pdf#page=83) recovers the largest regular value at all scales from one finite power. [Theorem 9.16](paper.pdf#page=86) treats arbitrary labelled configurations.
+* **Real statistics.** In [one covariance model](notes.pdf#page=21), two positive sample paths have absolute alternating Morse counts **2 and 0**. The unsigned valuation vectors agree on [every power](notes.pdf#page=30). One signed test separates the paths. [Theorem 9.15](paper.pdf#page=86)
+* **Other links.** [Theorem C](paper.pdf#page=62) recovers semisimplification through matrix semi-invariants. [Theorem 9.6](paper.pdf#page=74) relates Tor lengths to the discriminant. [Theorem I](paper.pdf#page=122) identifies feasible joint marginal spectra with the support of a Monge–Ampère measure.
 
 ## Sources and history
 

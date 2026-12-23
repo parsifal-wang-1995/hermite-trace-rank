@@ -152,6 +152,7 @@ Start with #result("A"). Follow the first three rows for the #link(<central-form
   [Polynomials], [Minimum (#result("3.3")) and interpolation (#result("3.5"), #result("3.6")).],
   [Local rules], [Sum and product laws (Sections 4–5), maximality (#result("6.1")).],
   [Tensor powers], [#result("6.10") bounds one decomposition. #result("6.9") gives duality.],
+  [Precision], [#result("6.21") and #result("6.22") prescribe the order of the error.],
   [Other values], [#result("6.13") tests uniqueness. #result("6.17") extends subtree values.],
   [Sections 7–9], [#result("B") through #result("E") and reconstruction (#result("9.14")).],
   [Sections 10–12], [Plane values (#result("F"), #result("11.8")) and heights (#result("G")).],
@@ -606,7 +607,7 @@ It suffices to treat rational probabilities. In fixed flag-adapted coordinates o
 A prefix determinant of height $h$ on $h$ vectors uses their first $h$ coordinates in prescribed flag order.
 
 #lemma("5.2", [Determinant evaluation])[
-Let $z$ satisfy the local test at rational probabilities. For all multiples $N$ of a fixed positive integer, $z^(⊗ N)$ has a nonzero evaluation by a product of forms, one for the passive space and one for each active space. Each active form is a product of prefix determinants on disjoint slots and a multilinear form on a bounded number of other slots. The number of determinant columns using row $j$ on that leg is $N p_j+O(1)$, uniformly in $N$.
+Let $z$ satisfy the local test at rational probabilities. For all multiples $N$ of a fixed positive integer, $z^(⊗ N)$ has a nonzero evaluation by a product of forms, one for the passive space and one for each active space. Each active form is a product of prefix determinants on disjoint slots and a multilinear form on a bounded number of other slots. In every word used on that leg the count of letter $j$ is exactly $N p_j$. The determinant columns alone use it $N p_j+O(1)$ times.
 ]
 
 We first prove the lifting step. In the next lemma the action on forms is by substitution $L(g u)$. A diagonal weight $lambda$ means multiplication by the monomial in the diagonal entries with those exponents.
@@ -648,7 +649,7 @@ For a nonzero such form the diagonal weights are its row degrees. They are weakl
 $ P(x+t y,y)=P(x+t y,-x\/t)=(-t)^(-b)P(x+t y,x). $
 If $a<b$ the last expression has only negative powers, which is impossible. Now filter the space of forms by requiring vanishing on $e_j$ in the last slot for $j>i$. Evaluation there at $e_i$ embeds the successive quotient into forms of character $mu-e_i$ on one fewer slot. Indeed a lower triangular matrix sends $e_i$ to a diagonal multiple plus later coordinates. Induction by removing a corner bounds the dimension by the number of standard tableaux of shape $mu$. Each such tableau gives a product of determinants by placing slots in its columns. The lexicographically first word of row indices has coefficient one and records the row of each entry. It determines the tableau because rows increase. These products therefore give a basis in every characteristic.
 
-Expand independently in these bases on each leg and in coordinates on the passive slots. Some product has nonzero evaluation. Each column meeting an auxiliary slot uses at most $dim V_i$ original slots on its leg, and there are only boundedly many such columns. This proves both assertions.
+Evaluate each auxiliary prefix determinant of $B_0$ on the corresponding first basis vectors. Thus $B_0=1$ and the auxiliary slots use exactly $lambda_j$ occurrences of letter $j$. Expand independently in the determinant bases on each leg and in coordinates on passive slots. Expand also the boundedly many columns meeting auxiliary slots, each of bounded height. Every surviving word now has counts $mu_j-lambda_j=N p_j$. Some product has nonzero evaluation.
 ]
 
 == A lower bound from permutations
@@ -1557,12 +1558,12 @@ The error on both sides of the partition formula in #result("6.9") is $O(log(N+1
 ]
 
 #proof[
-Use $T_N=T^(⊠ N)$. For $w>0$ with $w dot xi=1$ let $(p,c)$ maximize the #link(<entropy>)[entropy formula]. Write $M_e=exp(N H(p_e))$. We claim that for constants $C,L$ independent of $w$,
+Use $T_N=T^(⊠ N)$. For $w>0$ with $w dot xi=1$ let $(p,c)$ maximize the #link(<entropy>)[entropy formula]. Write $M_e=exp(N H(p_e))$. We claim that for constants $C,L$ independent of $w$ and $s$,
 $ T_N=E+sum_e Y_e, quad nu(E)>N c+C log(N+1) quad ==> quad
  n_e (Y_e)>= M_e\/(N+1)^L " on some edge". $ <sharp-target>
 This suffices. In the lower estimate of #result("6.9") truncate the Smith lists at $N c+C log(N+1)$ and use the same choice of lengths. This replaces the square-root error by the stated one.
 
-*Removing summands.* Pass to a valued extension realizing the optimum and containing $pi_0$ of order one, adjoining a Gauss variable if necessary. Use the ring and length of #result("6.18"). The number $c$ is bounded uniformly by the finite list in #result("3.3"). Choose $H$ a sufficiently large integral multiple of $N$ so that $N nu(T)+H>N c+C log(N+1)$.
+*Removing summands.* Pass to a valued extension realizing the optimum and containing $pi_0$ of order one, adjoining a Gauss variable if necessary. Use the ring and length of #result("6.18"). The order $c$ is bounded uniformly by the finite list in #result("3.3"). Choose $H$ a sufficiently large integral multiple of $N$ so that $N nu(T)+H>N c+C log(N+1)$.
 
 Work on the covectors, from the leaves toward a root. At each step merge a current leaf into its parent. Its covector module $V$ is free, stable under simultaneous slot permutations, and has rank at most exponential in $N$. The current tensor on the left is the restriction of $T_N$ multiplied by one $pi_0$ per previous step and remains invariant. The remaining ranks are at most the original ranks times a polynomial in $N$, and the error still has order greater than $N c+C log(N+1)$. These conditions hold initially.
 
@@ -1589,12 +1590,93 @@ For fixed $i$ the pairing matrix is scalar with entry $pi_0^(2b) y(E_(i i) x)$. 
 
 Apply these scaled projections to arbitrary physical covectors from the leaves inward. All prior restrictions are invariant under the slot permutations used at the next step. At the root the joint projection of $T_N$, including the scaling and one additional $pi_0$ per edge, has order greater than $N c+C log(N+1)$. The total scaling costs only $O(log(N+1))$, contradicting the choice of shapes for sufficiently large $C$.
 
-*Stars in arbitrary residue characteristic.* Root at the center. As in #result("6.8") remove the leaf maps by integral left inverses. The remaining tensor has the form $(limits(⨂)_e D_e) Z$, with a primitive center and Smith diagonals. We may keep the orders $alpha_(e j)$ uniformly bounded. Indeed the formula for $d_(e j)$ in the proof of #result("3.3") allows bounded additive constants, giving a uniform lower bound. The finite constraints and occurrence of each active coordinate then bound them above.
+*Stars in arbitrary residue characteristic.* Root at the center. As in #result("6.8") remove the leaf maps by integral left inverses. The remaining tensor has the form $(limits(⨂)_e D_e) Z$, with a primitive center and Smith diagonals. Write $alpha_e$ for the orders on edge $e$. We give a test of order *at most* $N c$ independent of the scale, even if the individual orders are unbounded.
 
-There are covectors on the $N$ copies of each leg made of prefix determinants on disjoint slots and coordinate covectors on boundedly many other slots, with row counts $N p_(e j)+O(1)$, whose product is nonzero on $overline(Z)^(⊗ N)$ after a physical contraction. To see uniformity, fix the flags and ties. The feasible lists of #result("4.3") with those ties, allowing extra ties and zeros, form a rational polytope from finitely many support inequalities. Only finitely many such polytopes occur. Apply #result("5.2") at its vertices, restricting to the positive prefix on each leg in case of zeros. The vertex test passes to those projections since one can give omitted coordinates arbitrarily large positive weights. The required multiples and exceptional slot bounds there depend only on the format and rational lists, by the finite invariant list in #result("3.1") and the construction in #result("5.3"). Round the allocation of $N$ copies among these vertices down to the required multiples. On the remaining bounded number of copies choose nonzero entries directly.
+Fix the flags and ties. The feasible lists of #result("4.3") with those ties, allowing extra ties and zeros, form a rational polytope from finitely many support inequalities. Only finitely many such polytopes occur. At each vertex $r$ of this polytope use #result("5.2") on $overline(Z)$, restricting to the positive prefix on each leg. Indeed every distribution realizing the lists gives zero mass to the omitted letters. The required multiples and exceptional slot bounds depend only on the format and rational lists by #result("3.1") and #result("5.3"). In each allowed degree $D$ lift the test by the same determinants and coordinates. Its evaluation on $T_D$ has order exactly
+$ D c_r=D sum_e r_e dot alpha_e, $
+since the complete letter counts are exact and the evaluation on the reduction of the center is nonzero. In particular $c_r>=nu(T)$.
 
-Lift the covectors with the same determinant formulas. Their evaluation on $T_N$ has order $N c+O(1)$ since all words used have the prescribed counts up to bounded errors, identical within each form. Each covector multiplied by $pi_0$ belongs to the corresponding $U$ if the cut ranks violate the claim. Indeed suppose it pairs with a vector of $B$ to order less than $H-1$. As in #result("5.4"), fix the exceptional letters, project to the specified counts and alternate in the columns. The result is the product of alternating columns times that pairing. The projected module is stable under permutations of the ordinary slots. The resulting translates give length at least $M_e\/(N+1)^(O(1))$, a contradiction. Thus the final estimate at the root again contradicts the evaluation, proving the claim.
+Mix the vertices to give $p$. Round each allocation of copies down to the required multiple and use a minimum-order coordinate on each remaining copy. The combined order is at most $N c$ since the average of $c_r$ is $c$. On each leg we used prefix determinants of row counts $N p_(e j)+O(1)$ and boundedly many exceptional letters.
+
+Each resulting leg covector multiplied by $pi_0$ belongs to the corresponding $U$ if the cut ranks violate the claim. Indeed suppose it pairs with a vector of $B$ to order less than $H-1$. As in #result("5.4"), fix the exceptional letters, project to the specified counts and alternate in the columns. The result is the product of alternating columns times that pairing. The projected module is stable under permutations of the ordinary slots. The resulting translates give length at least $M_e\/(N+1)^(O(1))$, a contradiction. Thus the final estimate at the root again contradicts the evaluation, proving the claim.
 ]
+
+== Common targets for all representations
+
+The tree formula also answers a question about simultaneous marginal bounds. We extend the finite-place common targets and precision curves of Yan and Gan #citekey("YG"), Theorems 1.1–1.2, from singleton cuts to tree cuts. Here the input field and its valuation are arbitrary.
+
+Fix $T!=0$ on a tree with at least one edge. On each edge let $p_e$ be a decreasing probability vector of length $n_e (T)$. For a probability vector $r_e$ write $r_e ≼ p_e$ if the sum of its largest $j$ entries never exceeds the corresponding prefix sum of $p_e$. Take *all* minimal representations $C=(C_x)$ of $T$ with identity pairings, over valued extensions. The vertex entries may have any orders. A law at $x$ is a probability distribution on the nonzero entries of $C_x$. Require the laws at neighboring vertices to have the same marginal $r_e$ on their common edge. Write $c_C$ for the sum of their expected entry orders.
+
+#theorem("6.21", [Common targets])[
+With the minimum of an empty set taken as $+infinity$,
+$ Gamma_T (p)&:=sup_C min_(r_e ≼ p_e) c_C \
+ &=min{c:(q,c) in cal(P)_T, q_e ≼ p_e " for all " e} \
+ &=sup_D sum_e p_e dot alpha(D_e), $ <common-cost>
+where the last supremum uses integral minimal representations with arbitrary pairings.
+
+Let $cal(D)_T$ consist of pairs $(h,b)$ such that for *every* $C$ there are matching laws with $H(r_e)>=h_e$ and $c_C<=b$. Then
+$ cal(D)_T&={(h,b):exists p, H(p_e)>=h_e " for all " e, Gamma_T (p)<=b}, \
+ Pi_(w,s)(T)&=max_((h,b) in cal(D)_T) (w dot h-s b), quad
+ cal(D)_(T ⊠ U)=cal(D)_T+cal(D)_U. $
+]
+
+#proof[
+*Entry orders.* For fixed $C$ minimize over vertex laws and edge marginals. Linear programming duality gives a supremum over real lists $a_(x e)$ on the incidences. On each nonzero entry at $x$, the sum of its incident prices $a_(x e,i_e)$ must be at most the entry order. The objective is
+$ sum_(e=x y) min_(r_e ≼ p_e) r_e dot (a_(x e)+a_(y e)). $
+Indeed use multipliers for equality of each incidence marginal with $r_e$. The vertex laws are automatically normalized by these equations. Here the vectors majorized by $p_e$ form a polytope by the inequalities on all subsets. The inner minimum pairs $p_e$ with the increasingly sorted price sum, by summation by parts.
+
+Divide out the prices at each vertex by diagonal changes, moving their sums onto the pairings. This produces an integral representation, hence gives the upper bound by the last supremum. Conversely put any such pairings in Smith form and absorb them into the vertices, one end per edge. Assign the orders as prices there and zero on the other end. This proves equality.
+
+*Polynomial description.* By #result("3.2") the last supremum equals the supremum of $sum_e p_e dot d_e$ over increasing trial lists with $sum_e p^l_e dot d_e<=c_l$ for each generator of #result("3.3"). Indeed domination of the trial prefixes suffices by summation by parts. Dualize in the initial entries and the nonnegative successive differences. The initial entries force the multipliers to sum to one. The differences require every tail of the average list $q_e$ to be at least the corresponding tail of $p_e$. This gives the middle minimum, including the infeasible case.
+
+*Entropy.* The claimed description by common $p$ gives a subset of $cal(D)_T$ by Schur concavity. By the middle minimum it is the downward closure in $h$ and upward closure in $b$ of the pairs $((H(q_e))_e,c)$ from $cal(P)_T$. This set is closed and convex and its displayed support numbers are #result("3.3"). Conversely evaluate the defining condition of $cal(D)_T$ after absorbing minimizing Smith pairings. Then $b>=sum_e r_e dot alpha(D_e)$, so Gibbs gives $w dot h-s b<=Pi_(w,s)(T)$. These inequalities cut out the proposed subset by separation. Indeed it is the sum of a compact set and the indicated orthant, so only these signs of coefficients are needed, with zeros allowed by continuity. This proves equality. The same argument and the product rule give the Minkowski sum formula.
+]
+
+On a star one may instead take the laws on the entries of $T$ itself after arbitrary integral invertible basis changes on the leaves. Pad the target lists with zeros. Indeed these representations, with identity leaf tensors, give the same upper bound by compression in #result("3.2"). Conversely in any integral minimal representation Smith reduction makes the leaf matrices coordinate inclusions, absorbing their integral factors into the pairings. No Smith prefix decreases. Diagonalize again, compensating the leaf changes on the physical spaces. Absorbing the pairings into the center yields the transformed tensor on its first coordinates. This gives the reverse bound, also for the entropy region by the same Gibbs argument. Over $QQ_l$ one may use just the algebraic closure in the supremum, by approximating the Smith thresholds from below as in #result("6.1").
+
+== Partition rank at prescribed precision
+
+Keep $xi,a$ as in #result("6.9"). Instead of charging for Smith orders, prescribe $b>=nu(T)$ and put
+$ A_N (b;a)=min_(T^(⊠ N)=E+sum_e Y_e, nu(E)>N b) sum_e exp(N a_e) n_e (Y_e)^(1\/xi_e). $
+For a primitive tensor over $QQ_l$ with $v(l)=1$, this requires agreement modulo $l^(floor(N b)+1)$. The individual summands may have denominators.
+
+#theorem("6.22", [Precision curve])[
+Over every valued field,
+$ G_b (a)&:=lim_(N arrow.r infinity) frac(1,N) log A_N (b;a) \
+ &=max_((h,b) in cal(D)_T) min_e (a_e+h_e\/xi_e)
+ =inf_(s>0) (P_(s,xi)(T;a)+s b). $
+The same limit holds for budgets $b_N>=nu(T)$ tending to $b$. For fixed parameters the error in the normalized log cost is $O(1\/sqrt(N))$. The sharper bound $O(log(N+1)\/N)$ holds for all stars. On a general tree it holds in characteristic zero for $b>nu(T)$ and in residue characteristic zero for $b=nu(T)$. Conversely, for $w>0$ with $w dot xi=1$,
+$ Pi_(w,s)(T)=max_(a,b) (G_b (a)-sum_e w_e xi_e a_e-s b). $
+]
+
+#proof[
+Write $g(b)$ for the maximum over $h$. By #result("6.21") this is a maximum over $(p,c) in cal(P)_T$ with $c<=b$, using $h_e=H(p_e)$. It is concave, nondecreasing and eventually constant, with right continuity at the left endpoint by compactness. By #result("6.9") the supremum of $g(b)-s b$ over $b$ is $P_(s,xi)(T;a)$. Supporting lines give the proposed infimum, with zero slope allowed by a limit. The inverse follows by averaging over edges with weights $w_e xi_e$, then taking $b=c$ and $a_e=-H(p_e)\/xi_e$ at the optimum of #result("3.3").
+
+*The endpoint.* Scale to $nu(T)=0$ and take $b=0$. The cost equals the exact rank cost of the reduced tensor over the residue field. One inequality follows by lifting rank-one terms on each cut. For the other, take any such decomposition. At a leaf restrict its covectors to the integral kernel of the summand assigned to that edge. This direct summand has codimension equal to the assigned rank. Merge it with the parent. The remaining ranks do not increase. Induct on the edges, starting with zero reduction if only the error remains. Extend the resulting decomposition back by a splitting on the leaf. The discrepancy then has rank on the removed edge at most the discarded codimension. This argument allows arbitrary cancellations before reduction. The face $c=0$ in #result("3.3") uses exactly the polynomials surviving reduction, so #result("6.9") and #result("6.20") over the trivially valued residue field give the assertion.
+
+*Upper bound in the interior.* Choose a finite supporting slope $s>=0$ at $b$. If positive, truncate the Smith terms of each summand of #result("6.9") to orders at most $N b$. This gives
+$ A_N (b;a)<=exp(s N b) C_(s,xi)(T^(⊠ N);N a). $
+If the slope is zero, use the exact rank cost with trivial valuation over the original field. Indeed ignoring $c$ is precisely the polynomial formula for that valuation. Both bounds give $N g(b)+O(log(N+1))$ on taking logs.
+
+*Lower bound in the interior.* For $nu(T)<b'<=b$ and $tau>0$, minimize
+$ Pi_(w,s)(T)+sum_e w_e xi_e a_e+s b'-tau log s $
+over $s>0$, $w dot xi=1$ and $w_e xi_e>=delta>0$ for small $delta$. A minimum exists since $Pi_(w,s)(T)>=-s nu(T)$ and the logarithmic term excludes zero. For the maximizing pair $(p,c)$ of #result("3.3"), differentiation gives
+$ s(b'-c)=tau, quad min_e (a_e+H(p_e)\/xi_e)>=g(b')-tau-O(delta). $
+Indeed the weighted mean of the latter scores differs from their minimum by $O(delta)$ as in #result("6.9"), and adding $s(b'-c)$ to that mean gives at least $g(b')$.
+
+First take $b'=b$ and $tau=u\/(N min_e xi_e)$ with $u$ from the #link(<decomposition>)[partition rank proof]. Then $N b>=N c+u sum_e w_e\/s$. This is the required error threshold in #result("6.10"). Thus some rank is at least $exp(N H(p_e)-u)\/(2m)$. Letting $delta$ decrease to zero proves the general lower estimate.
+
+For the sharper bound put $b'=b-C log(N+1)\/N$ for large $N$ and take $tau=1\/N$. The #link(<sharp-target>)[finite-power bound] applies because $c<=b'$ and its constants are independent of $s$. Now $g(b)-g(b')=O(log(N+1)\/N)$ by local Lipschitz continuity. This proves the stated error for a fixed budget. Finally monotonicity and continuity of $g$ give the varying-budget assertion.
+]
+
+*What separate cuts miss.* On a path of three sites use $v(t)=1$, with $i,j in {0,1}$. In the same format take
+$ X=sum_i t^i e_i ⊗ e_(i i) ⊗ e_i, quad
+  Y=sum_(i,j) t^(i+j) e_i ⊗ e_(i j) ⊗ e_j. $
+Each cut has Smith orders $0,1$ for both tensors. With $xi_e=1$, zero shifts and $b=1\/2$, their precision curves give $log 2$ and $H((3\/4,1\/4))$, respectively.
+
+One can check this directly. Write $B_N (r)=sum_(j<=r) binom(N,j)$. For $X$ the cost is $B_N (N\/2)$. Keep the words of weight at most $N\/2$ for the upper bound. For the lower bound sum all middle coordinates to get a diagonal matrix. An error of order greater than $N\/2$ preserves the rank on the indicated words, since dividing each selected row by its diagonal entry gives identity on reduction. Each summand contributes at most its assigned rank after contraction.
+
+For $Y$ the cost is between $B_N (N\/4)$ and $2 B_N (N\/4)$. Contract the middle index by equality of the two words for the lower bound. For the upper bound charge each retained pair to a word of weight at most $N\/4$ on one of its two sides. The rates follow by Stirling's formula.
 
 = Moving one input along an edge <inverse>
 
@@ -3572,6 +3654,6 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #bib("Val")[The Stacks Project Authors. _Valuation rings._ #link("https://stacks.math.columbia.edu/tag/00IA")[Lemma 10.50.2, Tag 00IA].]
 #bib("VZ")[P. Vrana and J. Zuiddam. _The asymptotic spectrum of tensors is connected._ #arxiv("2611.34664"), Theorems 1.9 and 3.1.]
 #bib("Win")[J. Winters. #link("https://hexagonmath.org/pdf/2612.05054v1")[_Contractibility of the asymptotic spectrum of tensors over arbitrary fields._] Hexagon 2612.05054v1, Theorem 1 and Lemmas 2–4.]
-#bib("YG")[R. Yan and T. Gan. _Approximate slice rank at finite and infinite places._ #arxiv("2612.27001"), Section 5.]
+#bib("YG")[R. Yan and T. Gan. _Approximate slice rank at finite and infinite places._ #arxiv("2612.27001"), Theorems 1.1, 1.2 and 5.1.]
 #bib("Zho")[H. Zhou. _Asymptotic spectral geometry and the complexity of tensors._ #arxiv("2611.38525"), Theorem 3.24 and Corollary 4.8.]
 #bib("Zui")[J. Zuiddam. #link("https://staff.fnwi.uva.nl/j.zuiddam/diss/diss_v2.pdf#page=40")[_Algebraic complexity, asymptotic spectra and entanglement polytopes._] PhD thesis, University of Amsterdam, 2020 revision, Theorem 2.13 and Corollaries 2.14, 2.18.]
