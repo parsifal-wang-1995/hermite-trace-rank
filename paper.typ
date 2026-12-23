@@ -1021,7 +1021,7 @@ $ Pi_(w,s)(T)=max_a (P_(s,xi)(T;a)-sum_e w_e xi_e a_e). $
 The logarithm of the cost at power $N$ is between $N P-O(sqrt(N))$ and $N P+O(log(N+1))$, uniformly in the shifts at fixed field, format, tree, $s$ and $xi$.
 ]
 
-For trivial valuation and singleton cuts this recovers the weighted slice rank formula of #citekey("Ba"), Theorem B. For the earlier relation between quantum functionals and partition rank see #link("https://arxiv.org/abs/2604.18283")[Botero, Christandl, Fraser, Leigh and Nieuwboer]. For general tree cuts the lower estimate must deal with subspaces of entire groups of indices. We prove an inequality for a single decomposition, including an error tensor of prescribed order.
+For residue characteristic zero, and for stars in every characteristic, #result("6.20") improves the lower error to $O(log(N+1))$. For trivial valuation and singleton cuts this recovers the weighted slice rank formula of #citekey("Ba"), Theorem B. For the earlier relation between quantum functionals and partition rank see #link("https://arxiv.org/abs/2604.18283")[Botero, Christandl, Fraser, Leigh and Nieuwboer]. For general tree cuts the lower estimate must deal with subspaces of entire groups of indices. We prove an inequality for a single decomposition, including an error tensor of prescribed order.
 
 #lemma("6.10", [A bound for one decomposition])[
 Use a minimizing representation in Smith coordinates with edge orders $alpha_(e j)$ and probabilities $p_(e j)$ from #result("3.3"). Suppose
@@ -1410,7 +1410,7 @@ In particular the space of local functionals on a tree contracts to $Pi_s$. For 
 
 Take $S$ to be one point for the last assertions. Compactness follows from the entry bounds. For a nonzero leaf tensor the endpoints are given by #result("6.11") and #result("A"), after normalizing total length. This leaves open whether the interval always has length zero.
 
-For ordinary tensor spectra see #citekey("VZ") on contractibility over $CC$, #citekey("Zho") on paths over arbitrary fields and #citekey("Win") on contractibility over arbitrary fields. We use Winters's codimension formula for a single index and his dimension estimate for permutations. We will need a version of his compression argument over valuation rings. The path above stays at the same scale and has the same values on the prescribed subtree.
+For ordinary tensor spectra see #citekey("VZ") on contractibility over $CC$, #citekey("Zho") on paths over arbitrary fields and #citekey("Win") on contractibility over arbitrary fields. We use Winters's codimension formula for a single index, sharpen the dimension estimate for permutations and extend the compression argument to valuation rings. The path above stays at the same scale and has the same values on the prescribed subtree.
 
 *An additional edge.* Start with finitely many vertices spanning a tree of length $W$, including the junctions. Let $f$ be the given log functional on these vertices. Attach an edge of length $b>0$ at $o$, with new endpoint $u$. Regard a tensor $T$ as a linear map on the coordinate lattice $V$ of covectors at $u$. Write $T|_D$ for the array on a basis of a direct summand $D subset.eq V$, moving that index to $o$ and keeping all old legs. With $r$ the rank at $u$, put for $T!=0$
 $ q_k (T)&=inf_{"codim" D<k} f(T|_D), quad 1<=k<=r, \
@@ -1429,9 +1429,39 @@ Indeed fix $k$. For $W>0$, after dividing each term by $exp((q_k+b log k)\/w)$ i
 
 Thus the #link(<edge-extension>)[limit] exists by subadditivity of $log B$ on powers and bounds all extensions from above. It is monotone since one can pull back $D$ by the integral map on covectors, without increasing codimension. The upper product inequality holds by $B$. We prove the reverse and continuity next.
 
+*Permutations of words.* Let $V$ have dimension $d$ over a field and let $cal(A)$ be the span of the slot permutations on $V^(⊗ N)$. We need the estimate of #citekey("Win"), Lemma 2. We sharpen its loss from $exp(O_d (sqrt(N) log(N+1)))$ to a polynomial. In particular the same improvement applies to the finite-power estimate in Section 5 of that paper.
+
+#lemma("6.17A", [A polynomial loss])[
+There is $Lambda=(N+1)^(O_d (1))$ such that
+$ (dim L)^2<=Lambda dim(cal(A)|_L) $
+for every subspace $L$. The same holds for the dual action.
+]
+
+#proof[
+First consider a nonzero vector supported on words using distinct letters in each of a given collection of disjoint columns partitioning the slots. If $lambda_i$ columns reach row $i$, the dimension of its permutation span is at least
+$ M_lambda\/(N+1)^(O_d (1)), quad M_lambda=N! \/ product_i lambda_i!. $ <word-orbit>
+No symmetry of the support is needed.
+
+Fix an internal order on every column. With $m_h$ columns remaining at height $h$, let $c_h$ be the lexicographically least column of that height still occurring in the support. Order the requests $(h,j)$ for $1<=j<=m_h$ by increasing $j\/m_h$, breaking ties arbitrarily. Each requests one column equal to $c_h$. Take the longest initial list simultaneously realizable in one support word. Fix such a word and fix the indicated columns to their requested contents. Keep only the support words respecting these choices. Repeat on the remaining columns.
+
+Each step fixes a nonempty set of columns. If the step leaves any, the least possible column at the height of the first unfulfilled request must strictly increase. Otherwise the list could have been extended. Since the possible columns form a fixed finite set and the minima can only increase, the number of steps is bounded in terms of $d$.
+
+Read the steps in order. Within a step interleave the selected columns arbitrarily, respecting each internal order. The fixed letters always give the lexicographically first support word in this reading order. Indeed at the first disagreement the competing column was available at the start of that step and has the same preceding letters, so its first differing letter must be larger.
+
+Suppose a step uses $l_h$ columns at height $h$ and $M=sum_h h l_h$ slots. Put $a_i=sum_(h>=i) l_h$. For each height use an array of $h$ rows and $l_h$ columns and require the reading order also to respect each row. Interleaving the standard tableaux for these arrays gives at least
+$ frac(M!,product_h (l_h !)^h) (N+1)^(-O_d (1)) $
+orders by the tableau bound in #result("5.4"). If $b_i$ occurrences of letter $i$ are used, any one resulting word has at most $(product_i b_i!)\/(product_h (l_h !)^h)$ such orders, by assigning occurrences to the constant rows. The sum of the largest $u$ counts is at most $sum_h l_h min(u,h)$ since letters in each column are distinct. Thus $a$ majorizes $b$ and $product_i b_i!<=product_i a_i!$. This step contributes at least $M!\/(product_i a_i!)$ distinct words up to a polynomial factor.
+
+At each step $l_h=t m_h+O(1)$ for one common $t$, by the request order. Thus each row count is the same fraction of the remaining row count up to bounded error. Since the number of steps is bounded, each step uses a common fraction of the original row counts up to bounded errors. Stirling's formula now gives $M_lambda$ up to polynomial factors on multiplying the multinomials. Distinct first words give independent translates by triangularity, proving the #link(<word-orbit>)[orbit bound].
+
+We recall how this changes the conclusion of #citekey("Win"), Lemma 2. Filter $L$ by the common kernels of the column alternators, processing one shape at a time in decreasing lexicographic order of column heights. At some shape the dimension drop is at least $dim L\/(N+1)^d$. On the space just before that drop the two straightening identities in the cited proof, equation (3), give the following facts. The alternators for increasing rows and columns suffice, at most $M_lambda$ maps. Each has rank polynomial in $N$ since its outputs are unchanged by exchanging equal-height columns and alternate internally.
+
+Select maps successively nonzero on the previous joint kernel until obtaining the full drop. Their number $l$ is at least $dim L\/(N+1)^(O_d (1))$ and at most $M_lambda$. At each step evaluate on a vector of the previous kernel with nonzero new image. The earlier maps and all their left translates vanish there. The new translates therefore contribute at least the #link(<word-orbit>)[orbit bound] to the dimension of the restrictions. Summing and using $l M_lambda>=l^2$ proves the estimate. The dual basis is permuted in the same way.
+]
+
 *Compression with a valuation.* Choose $pi_0 in O$ of positive order and $H>=1$ integral. Let $R=O\/(pi_0^H)$. For trivial valuation use $R=K$, $H=1$. In this case omit the error term and replace the scaling factors $pi_0$ by one.
 
-Let $X,Y$ be nonzero finite free $O$-modules with $Y=(O^d)^(⊗ N)$. Write $Lambda=exp(O_d (sqrt(N) log(N+1)))>=1$ for the bound of #citekey("Win"), Lemma 2. Over the residue field, for every subspace $L$ of the dual word space, the dimension of the space of restrictions to $L$ of linear combinations of position permutations is at least $(dim L)^2\/Lambda$.
+Let $X,Y$ be nonzero finite free $O$-modules with $Y=(O^d)^(⊗ N)$. Write $Lambda>=1$ for the polynomial bound of #result("6.17A"). Over the residue field, for every subspace $L$ of the dual word space, the dimension of the space of restrictions to $L$ of linear combinations of position permutations is at least $(dim L)^2\/Lambda$.
 
 #lemma("6.18", [Compression])[
 For $t>0$ there is a direct summand $Q$ of $Y$ of codimension at most $4H Lambda t$, independent of $D$ for fixed $X,Y,H,t$ and scalar. For any direct summand $D$ of $X ⊗ Y$ of codimension $c$, there is a direct summand $P$ of $X$ of codimension at most $4 H c\/t$, with
@@ -1468,14 +1498,14 @@ A permutation on $Y$ is realized on the tensor by permuting the corresponding co
 $ q_j (U_N)+q_k (T_N)<= f((U_N ⊠ T_N)|_D)+O(log(N+1)). $ <power-lower>
 Indeed the left terms are bounded below by minus $s N$ times the respective last Smith orders. The error has at most exponentially many entries of order at least $H v(pi_0)+N(nu(U)+nu(T))$. Its log value is therefore strictly below the expected lower bound even after the fixed scaling loss and the sum cost $W log(h+1)$, by the choice of $H$. This choice is uniform in $f$ and bounded lengths. There is no error in the trivial case.
 
-Since $log C_N=O(sqrt(N) log(N+1))$, we obtain
-$ A(U_N ⊠ T_N)>= A(U_N)+ A(T_N)-O(sqrt(N) log(N+1)). $
+Since $log C_N=O(log(N+1))$, we obtain
+$ A(U_N ⊠ T_N)>= A(U_N)+ A(T_N)-O(log(N+1)). $
 This proves multiplicativity in exponential form. Taking $U=T$ and summing the errors at $N,2N,4N,dots$ after division by the corresponding powers gives
-$ abs(g(T)-A(T_N)\/N)=O(log(N+1)\/sqrt(N)). $
+$ abs(g(T)-A(T_N)\/N)=O(log(N+1)\/N). $
 The other direction uses the upper bound by $B(T_N)$.
 
 To see joint continuity, replace the infima by finitely many evaluations, following #citekey("Win"), Section 5. Use $X=O$ and for each $2<=l<=r^N$ take $Q_l$ from #result("6.18") for $t=8H l$. Its codimension is at most $C_N l$. For any $D$ of codimension less than $l$ we have $P=X$. Take $Q_1=Y$. Then
-$ max_l ( f(T_N|_(Q_l))+b log l ) = A(T_N)+O(sqrt(N) log(N+1)). $
+$ max_l ( f(T_N|_(Q_l))+b log l ) = A(T_N)+O(log(N+1)). $
 Indeed the #link(<power-lower>)[same bound] gives $f(T_N|_(Q_l))<=q_l (T_N)+O(log(N+1))$, ignoring zero restrictions. Here too the error can be taken smaller than the uniform lower bound for $q_l$. In the other direction take $l=max(1,floor(k\/(2C_N)))$. The codimension of $Q_l$ is less than $k$, and $k\/l<=4 C_N$. These finite maxima divided by $N$ converge uniformly for bounded lengths, proving continuity in $f$ and $b$, including $b=0$.
 
 *The sum rule.* For the full diagonal of size $m$ the value is $w log m$. Indeed in power $N$ take $k=ceil(m^N\/2)$. On each allowed summand we have at least $k$ coordinates independent on reduction. Keep just these labels at the old sites and apply an integral inverse at the moved index. This gives the old diagonal of size $k$. Thus $A$ is at least $w log k$ on this power. The opposite rate is immediate.
@@ -1513,6 +1543,47 @@ $ product_i frac(4 u_i x_i,(u_i+x_i)^2) $
 is one on the fiber, at most one everywhere and uniformly below one off that neighborhood. Since $psi(T)>=1$, multiply $l$ by a sufficiently high power of this function to obtain a strict lower bound for $psi(T)$ everywhere. Approximate the positive constants in numerator and denominator by positive rationals and clear denominators. The bound still holds by compactness and has the form $psi(B)\/psi(A)$ with $a(B)\/a(A)$ arbitrarily close to $l$.
 
 By the comparison theorem used in #result("6.11"), $B^(⊠ N)$ restricts from $exp(o(N))$ copies of $(T ⊠ A)^(⊠ N)$ for large $N$. Absorb these copies into $A^(⊠ N)$ by a full direct sum. Taking roots proves the supremum formula. For a number above the maximum divide it by the same high power, using boundedness of $psi(T)$, and reverse the comparison.
+]
+
+== Logarithmic error in the partition formula
+
+The averaging step also improves the convergence in #result("6.9"). We give the argument separately since that theorem works for arbitrary trees and residue characteristics without any group representation estimates.
+
+#prop("6.20", [Finite powers])[
+The error on both sides of the partition formula in #result("6.9") is $O(log(N+1))$ before division by $N$ if the residue characteristic is zero. The same holds in every characteristic for a star, allowing an index at the center. The constants are uniform in the shifts.
+]
+
+#proof[
+Use $T_N=T^(⊠ N)$. For $w>0$ with $w dot xi=1$ let $(p,c)$ maximize the #link(<entropy>)[entropy formula]. Write $M_e=exp(N H(p_e))$. We claim that for constants $C,L$ independent of $w$,
+$ T_N=E+sum_e Y_e, quad nu(E)>N c+C quad ==> quad
+ n_e (Y_e)>= M_e\/(N+1)^L " on some edge". $ <sharp-target>
+This suffices. In the lower estimate of #result("6.9") truncate the Smith lists at $N c+C$ and use the same choice of lengths. This replaces the square-root error by the stated one.
+
+*Removing summands.* First pass to a valued extension as needed to realize the optimum. Use the ring, length and conventions of #result("6.18"), with $H$ a large integral multiple of $N$ if the extended valuation is nontrivial, and the field convention otherwise. The number $c$ is bounded uniformly by the finite list in #result("3.3"). Choose $H$ so that $N nu(T)+H v(pi_0)>N c+C$ in the nontrivial case.
+
+Work on the covectors, from the leaves toward a root. At each step merge a current leaf into its parent. Its covector module $V$ is free, stable under simultaneous slot permutations, and has rank at most exponential in $N$. The current tensor on the left is the restriction of $T_N$ multiplied by one $pi_0$ per previous step and remains invariant. The remaining ranks are at most the original ranks times a polynomial in $N$, and the error still has order greater than $N c+C$. These conditions hold initially.
+
+Let $D subset.eq V$ be the kernel at this leaf of its assigned summand on the right, of codimension $r$. By the invariant submodule argument of #result("6.18") there is an invariant $B subset.eq V^* \/ pi_0^H V^*$ of length at most $2H r+1$ containing $pi_0$ times the intersection of $O(log(2 H "rank" V))$ translates of the annihilator of $D$ modulo $pi_0^H$. Take $U subset.eq V$ to be the inverse image of $B^perp$. By double annihilation
+$ pi_0 U subset.eq sum_j sigma_j D + pi_0^H V. $
+In the field convention simply use dual spaces and omit the last summand.
+
+Restrict the tensor to $U$ and multiply by $pi_0$. Lift the displayed inclusion to maps on a basis of $U$. For a contribution landing in $sigma_j D$, move $sigma_j$ inversely to all remaining vertices by invariance of the left side, then use the current decomposition. This kills the assigned summand. The other summands have incurred only local maps, so their ranks on the remaining cuts increase at most by the number of translates on summing. The last term of the inclusion contributes an error of the allowed order. Merge $U$ with the parent's covector module. This proves the induction since the number of steps is fixed. At the root the entire restricted and scaled tensor has order greater than $N c+C$.
+
+*Residue characteristic zero.* Choose a product of the forms of #result("3.3") of total degree $N$ with average shape $p+O(1\/N)$ and order $N c+O(1)$ at $T$. Round each degree allocation down to a multiple of the degree of its form and fill the bounded remainder with a nonzero coordinate. View the product as an integral symmetric multilinear form on $N$ slots, since $N!$ is a unit.
+
+On every child side project to a symmetric group isotypic component of shape $lambda_e$. These rational central projections commute. The Schur–Weyl argument in #result("13.1") shows that a contributing tuple must have $lambda_e\/N$ majorized by the corresponding average shape. Indeed such a component gives a nonzero network coefficient with those counts, and each exterior factor uses distinct letters. All projections are integral, so there are contributing shapes whose joint projection of $T_N$ has order at most $N c+O(1)$. Their irreducible dimensions satisfy
+$ dim [lambda_e] >= M_e\/(N+1)^(O(1)) $
+by entropy concavity under majorization, the tableau bound of #result("5.4") and the $O(log(N+1)\/N)$ modulus for an $O(1\/N)$ change in the probabilities.
+
+Suppose all ranks violate the #link(<sharp-target>)[claim] with $L$ large. At each removal the length of $B$ is then strictly below $dim [lambda_e]$. Hence its projection to this shape is killed by $pi_0$. Otherwise a vector of order less than $H-1$ there, divided by its content and reduced, would generate a representation of dimension at least $dim [lambda_e]$. Indeed the matrix units of the corresponding rational symmetric group block are integral here. Independent translates on reduction would contribute at least that much length to $B$. In the field case this is simply the dimension bound.
+
+Thus $pi_0$ times the projection on covectors sends $V$ into $U$, since the central projections are self-adjoint for the pairing with the dual action. Starting with arbitrary physical covectors apply these projections from the leaves inward. They act by slot permutations on the current modules, since all previous restrictions were invariant. The final estimate at the root puts the order of the joint projection, after two factors of $pi_0$ per edge, above $N c+C$. This contradicts the choice of shapes for sufficiently large $C$.
+
+*Stars in arbitrary residue characteristic.* Root at the center. As in #result("6.8") remove the leaf maps by integral left inverses. The remaining tensor has the form $(limits(⨂)_e D_e) Z$, with a primitive center and Smith diagonals. We may keep the orders $alpha_(e j)$ uniformly bounded. Indeed the formula for $d_(e j)$ in the proof of #result("3.3") allows bounded additive constants, giving a uniform lower bound. The finite constraints and occurrence of each active coordinate then bound them above.
+
+There are covectors on the $N$ copies of each leg made of prefix determinants on disjoint slots and coordinate covectors on boundedly many other slots, with row counts $N p_(e j)+O(1)$, whose product is nonzero on $overline(Z)^(⊗ N)$ after a physical contraction. To see uniformity, fix the flags and ties. The feasible lists of #result("4.3") with those ties, allowing extra ties and zeros, form a rational polytope from finitely many support inequalities. Only finitely many such polytopes occur. Apply #result("5.2") at its vertices, restricting to the positive prefix on each leg in case of zeros. The vertex test passes to those projections since one can give omitted coordinates arbitrarily large positive weights. The required multiples and exceptional slot bounds there depend only on the format and rational lists, by the finite invariant list in #result("3.1") and the construction in #result("5.3"). Round the allocation of $N$ copies among these vertices down to the required multiples. On the remaining bounded number of copies choose nonzero entries directly.
+
+Lift the covectors with the same determinant formulas. Their evaluation on $T_N$ has order $N c+O(1)$ since all words used have the prescribed counts up to bounded errors, identical within each form. Each covector multiplied by $pi_0$ belongs to the corresponding $U$ if the cut ranks violate the claim. Indeed suppose it pairs with a vector of $B$ to order less than $H-1$, or nontrivially in the field case. As in #result("5.4"), fix the exceptional letters, project to the specified counts and alternate in the columns. The result is the product of alternating columns times that pairing. The projected module is stable under permutations of the ordinary slots. The resulting translates give length at least $M_e\/(N+1)^(O(1))$, a contradiction. Thus the final estimate at the root again contradicts the evaluation, proving the claim.
 ]
 
 = Moving one input along an edge <inverse>
