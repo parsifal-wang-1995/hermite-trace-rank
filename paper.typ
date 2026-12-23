@@ -139,7 +139,7 @@ The optimizer is read off from the minimizing edge lattices. Moreover, for the m
 == Relation to previous work
 We use the local rules in #citekey("ATG"). Our width agrees with those rules on a line and on each fixed planar triple. A general metric tree is a separate geometry. For the action of an order on its two generic points, #result("6.3") distinguishes these geometries by the large-scale decay of one tensor. Our adelic comparison concerns the largest functional on the tree.
 
-For three collinear sites with trivial valuation the normalized exponential of the value is an edge case of Strassen's upper support functional. Alman, Li and Pratt prove the corresponding extraction and rigidity results #citekey("ALP"). For complex tensors the quantum functionals of #citekey("CVZ") agree with the support functionals for singleton weights #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for noncrossing cuts with the upper quantum functional #citekey("VZ"). The tree formula specializes to their characterization. Using exterior interpolation #citekey("EG"), #result("6.2") gives a quantitative reconstruction from Koszul flattenings. The proof of the product rule extends a determinant and permutation argument of Barez #citekey("Ba") to prescribed flags. We give a proof of the coefficient step in positive characteristic.
+For three collinear sites with trivial valuation the normalized exponential of the value is an edge case of Strassen's upper support functional. Alman, Li and Pratt prove the corresponding extraction and rigidity results #citekey("ALP"). For complex tensors the quantum functionals of #citekey("CVZ") agree with the support functionals for singleton weights #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for noncrossing cuts with the upper quantum functional #citekey("VZ"). The tree formula specializes to their characterization. For extension from a subtree (#result("6.17")) we adapt the interpolation argument of Winters #citekey("Win") to valuation rings. Using exterior interpolation #citekey("EG"), #result("6.2") gives a quantitative reconstruction from Koszul flattenings. The proof of the product rule extends a determinant and permutation argument of Barez #citekey("Ba") to prescribed flags. We give a proof of the coefficient step in positive characteristic.
 
 The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey("DM2") and are related to lattice optimization for the Dieudonné determinant #citekey("HI"). The trace discriminant and semisimplification are classical. For the tropical entropy polynomial of #citekey("EM1") and #citekey("EM2"), #result("9.4") gives an exact comparison with tensor measurements over all scales.
 
@@ -149,7 +149,7 @@ The descriptions of marginal spectra by highest weights and of the average entro
 
 #table(columns: (23%, 77%), stroke: (x: none, y: 0.45pt + rgb("#cdd9d9")),
   inset: (x: 4pt, y: 4pt), align: (left, left),
-  [Sections 2–6], [#result("A"), rigidity (#result("6.13")), split orders (#result("6.15")).],
+  [Sections 2–6], [#result("A"), #result("6.13"), #result("6.15") and extension (#result("6.17")).],
   [Sections 7–9], [#result("B") through #result("E"), ideal products (#result("9.6")), recovery (#result("9.14")).],
   [Sections 10–12], [Plane values (#result("F"), #result("11.8")) and heights (#result("G")).],
   [Sections 13–14], [#result("H"), #result("I") and prescribed tensors (#result("14.1")).])
@@ -931,10 +931,10 @@ For fixed $s$ the limit of $-log Delta_s (t)\/(s t)$ is the reciprocal of the la
 
 == Which measurements on the leaves extend?
 
-Let $J$ be the leaves of a finite metric tree, $abs(J)>=2$, and $W$ its length. A *spectral point on the leaves* is a function $Phi$ on tensors with one leg per leaf. It is zero at zero, positive elsewhere, multiplicative, additive for the direct sum on all of $J$, monotone for integral maps, and $Phi(c)=exp(-s v(c)\/W)$ on scalars. There is no prescription here for a diagonal on a proper subset.
+Let $J$ be a finite set containing the leaves of a finite metric tree, $abs(J)>=2$, and $W$ its length. Use a subdivision containing $J$ and the junctions. A *spectral point on* $J$ is a function $Phi$ on tensors with one leg per site in $J$. It is zero at zero, positive elsewhere, multiplicative, additive for the direct sum on all of $J$, monotone for integral maps, and $Phi(c)=exp(-s v(c)\/W)$ on scalars. There is no prescription here for a diagonal on a proper subset.
 
 #theorem("6.6", [Extension from the leaves])[
-The map $f mapsto exp(f|_J \/W)$ is a bijection from local functionals on the whole tree to spectral points on the leaves satisfying
+The map $f mapsto exp(f|_J \/W)$ is a bijection from local functionals on the whole tree to spectral points on $J$ satisfying
 $ W log Phi(T)<=sum_e w_e log n_e (T)-s nu(T) quad (T!=0). $ <leaf-condition>
 Equivalently, $W log Phi<=Pi_s$. This is an order isomorphism for pointwise comparison.
 ]
@@ -942,24 +942,24 @@ Equivalently, $W log Phi<=Pi_s$. This is an order isomorphism for pointwise comp
 The proof uses the wire construction of #citekey("EG"), Section 3.1, for adding a party. We add all junctions at once. A common enlargement of the wires makes the bound sharp on each prescribed product separately.
 
 #proof[
-Necessity and equivalence follow from #result("6.1"). If two extensions are ordered on the leaves, eliminate each remaining occupied site by #result("6.2") along a path between leaves containing it. Every contraction in that formula uses only the other sites and the two leaves. Induction proves the same order everywhere. We prove existence on any finite subdivision $V$ containing the junctions. Compactness as in #result("2.4") then gives the whole tree.
+Necessity and equivalence follow from #result("6.1"). If two extensions are ordered on $J$, eliminate each occupied site outside $J$ by #result("6.2") along a path between leaves containing it. Every contraction in that formula uses only the other sites and the two leaves. Induction proves the same order everywhere. We prove existence on any finite subdivision $V$ containing the junctions. Compactness as in #result("2.4") then gives the whole tree.
 
 *Prescribing the wires.* On $V$ use the semiring from #result("2.4"), consisting of zero and integral arrays with a unit entry. Consider full direct sums of products
 $ M=X ⊠ limits(⊠)_e E_e (2)^(⊠ m_e), quad
  a(M)=Phi(X) 2^(sum_e w_e m_e\/W), $
-where $X$ is integral on the old leaves, $m_e>=0$ are integers and $E_e$ is the wire across edge $e$ in the subdivision. Allow individual products without unit entries as long as the whole sum belongs to the semiring. Sum the targets $a$ on each presentation. Products of presentations multiply targets.
+where $X$ is integral on $J$, $m_e>=0$ are integers and $E_e$ is the wire across edge $e$ in the subdivision. Allow individual products without unit entries as long as the whole sum belongs to the semiring. Sum the targets $a$ on each presentation. Products of presentations multiply targets.
 
-Contract each new site by an integral covector. On a product $M$ the result is $X$ times an integral tree contraction with ranks at most $2^(m_e)$. Its $Phi$ value is at most $a(M)$ by #link(<leaf-condition>)[the rank bound]. On a direct sum, contraction gives a direct sum at the old sites. If all $m_e$ in a product are equal, the bound is attained. At each new site require all incident labels to agree. This gives a diagonal on all leaves. The covectors may be chosen separately on the blocks.
+Contract each new site by an integral covector. On a product $M$ the result is $X$ times an integral tree contraction with ranks at most $2^(m_e)$. Its $Phi$ value is at most $a(M)$ by #link(<leaf-condition>)[the rank bound]. On a direct sum, contraction gives a direct sum at the old sites. If all $m_e$ in a product are equal, the bound is attained. At new sites require incident labels to agree. At old sites project the wire indices locally onto equal labels. This gives the full diagonal on $J$. The covectors may be chosen separately on the blocks.
 
 Suppose $Y$ is an integral restriction of $Z$, both presented as above. Take $N$th powers. Among classes of summand words in $Y^(⊠ N)$ with fixed letter counts, retain one with largest total target including multiplicity. Projection is local, and we lose at most a polynomial factor. All words retained have identical edge exponents. Multiply both sides by the same additional wires, raising each exponent in the retained class to the maximum over edges. Contract that class optimally at the new sites. Pull those covectors back through the restriction. The maps at old sites can only decrease $Phi$. On the right, the bound by the sum of targets applies even to covectors mixing the wire factors. Cancel the common positive target of the additional wires. This gives
 $ a(Y)^N<= "poly"(N) a(Z)^N. $
-Thus the prescription is monotone and independent of presentation. By the subsemiring theorem and the restoration step of #result("2.4") we get a log functional $f$ with the full sum law on $V$. Indeed $1 ⊕_V X$ was prescribed for every integral leaf array $X$, fixing the scalar scale and all the old values.
+Thus the prescription is monotone and independent of presentation. By the subsemiring theorem and the restoration step of #result("2.4") we get a log functional $f$ with the full sum law on $V$. Indeed $1 ⊕_V X$ was prescribed for every integral array on $J$ $X$, fixing the scalar scale and all the old values.
 
-*Distances.* For a nonempty set $S subset.eq V$ the shared label of size $q$ has log value $delta(S) log q$, by comparing powers with powers of two. Pair values of $delta$ satisfy the triangle inequality by composing wires. They therefore do not exceed tree distances. To see equality take a cyclic tour of the leaves traversing each edge twice. Two specified leaves can be made consecutive by following their path and visiting the attached subtrees on the return.
+*Distances.* For a nonempty set $S subset.eq V$ the shared label of size $q$ has log value $delta(S) log q$, by comparing powers with powers of two. Pair values of $delta$ satisfy the triangle inequality by composing wires. They therefore do not exceed tree distances. To see equality take a cyclic tour of $J$ of length at most $2W$. Any two specified sites can be made consecutive. Follow their path, visit all remaining branches on the return and omit repeated visits and vertices outside $J$.
 
 Take a size-$q$ wire between every cyclically consecutive pair. For $k=abs(J)$ write their labels as $x_1,dots,x_k in {0,dots,q-1}$. The sum of local weights
 $ (k-1)sum_(i=1)^(k-1) (x_(i+1)-x_i)^2-(x_k-x_1)^2 $
-is nonnegative. Extract its zero part by the power argument in #result("6.4"). This leaves the arithmetic progressions. There are at least $c_k q^2$ for a constant $c_k>0$ and each vertex sees two labels determining the whole progression. This gives a full leaf diagonal. Equivalently one can use the #link("https://arxiv.org/pdf/1603.03964#page=3")[graph distillation theorem of Vrana and Christandl]. Let $q$ grow. The sum of the pair distances along the tour is at least $2W$, so every term reaches its tree distance. Every path in $V$ lies on a path between leaves, proving all pair equalities.
+is nonnegative. Extract its zero part by the power argument in #result("6.4"). This leaves the arithmetic progressions. There are at least $c_k q^2$ for a constant $c_k>0$ and each vertex sees two labels determining the whole progression. This gives a full diagonal on $J$. Equivalently one can use the #link("https://arxiv.org/pdf/1603.03964#page=3")[graph distillation theorem of Vrana and Christandl]. Let $q$ grow. The sum of the pair distances along the tour is at least $2W$, so every term reaches its tree distance. Every path in $V$ lies on a path between leaves, proving all pair equalities.
 
 *Widths.* A label at $i,j$ may be copied for free at any $p in [i,j]$. For a label $x$ of size $q$ supply wires $a$ of size $L$ on $i,p$ and $b$ of size $L+q$ on $j,p$, counting from zero. Extract $b=a+x$ by the square identity in #result("6.4"). Now $p$ knows $x$, and the three sites share $a$. This last label is worth at least $delta({i,j}) log L$, paying for the wires up to $o(1)$ as $L$ grows.
 
@@ -1326,7 +1326,98 @@ $ sum_j F(U_j)^theta G(V_j)^(1-theta)
  &<=(sum_i exp(-s c_i\/a) F(P_i))^theta (sum_i exp(s c_i\/b) G(Q_i))^(1-theta). $
 Choose each $c_i$ to make the two corresponding terms equal. The right side is the prescribed target. This proves monotonicity and independence of presentation.
 
-Extend by the subsemiring theorem and restore all arrays as in #result("2.4"). Prescribing $1 ⊕ X$ for integral $X$ on either side fixes its log value. Every edge wire thus has its prescribed cost. The full diagonal costs the total length times the logarithm of its size. Apply the cyclic tour argument of #result("6.6") to *all* vertices. Any pair can be consecutive by first traversing their path, visiting other vertices on the return with excursions into all branches, then shortcutting repeated visits. The tour costs at most twice the total length, and the extracted full diagonal forces equality. Thus all pair distances agree. The copying argument there now gives every hull width. The binomial argument gives every local sum rule. Compactness removes the subdivisions. For a finite list of prescriptions on a subtree take the hull of its sites. Attach any further finite branches one at a time using #result("A") on each, then apply compactness again.
+Extend by the subsemiring theorem and restore all arrays as in #result("2.4"). Prescribing $1 ⊕ X$ for integral $X$ on either side fixes its log value. Every edge wire thus has its prescribed cost. Use #result("6.6") with all vertices marked. Its rank bound is automatic by #result("6.1"), so the values extend to the whole tree. They agree with the given functionals on each side by uniqueness from the leaves. For a finite list of prescriptions on a subtree take the hull of its sites. Attach any further finite branches one at a time using #result("A") on each, then apply compactness again.
+]
+
+== The largest extension of a prescribed functional
+
+There is also a relative version of the extremal property in #result("A"). Let $S$ be a nonempty closed subtree of a finite metric tree $J$. We give the sets of local functionals the topology of pointwise convergence, keeping $K$ and $s$ fixed.
+
+#theorem("6.17", [Extension from a subtree])[
+Every local functional on $S$ has a largest extension to $J$. This extension depends continuously on the functional. The space of extensions of a fixed functional admits a strong deformation retraction to its largest element. The deformation can be chosen pointwise nondecreasing.
+
+In particular the space of local functionals on a tree contracts to $Pi_s$. For any fixed tensor the possible log values fill the closed interval between the minimum and the maximum.
+]
+
+Take $S$ to be one point for the last assertions. Compactness follows from the entry bounds. For a nonzero leaf tensor the endpoints are given by #result("6.11") and #result("A"), after normalizing total length. This leaves open whether the interval always has length zero.
+
+For ordinary tensor spectra see #citekey("VZ") on contractibility over $CC$, #citekey("Zho") on paths over arbitrary fields and #citekey("Win") on contractibility over arbitrary fields. We use Winters's codimension formula for a single index and his dimension estimate for permutations. We will need a version of his compression argument over valuation rings. The path above stays at the same scale and has the same values on the prescribed subtree.
+
+*An additional edge.* Start with finitely many vertices spanning a tree of length $W$, including the junctions. Let $f$ be the given log functional on these vertices. Attach an edge of length $b>0$ at $o$, with new endpoint $u$. Regard a tensor $T$ as a linear map on the coordinate lattice $V$ of covectors at $u$. Write $T|_D$ for the array on a basis of a direct summand $D subset.eq V$, moving that index to $o$ and keeping all old legs. With $r$ the rank at $u$, put for $T!=0$
+$ q_k (T)&=inf_{"codim" D<k} f(T|_D), quad 1<=k<=r, \
+ A(T)&=max_k (q_k (T)+b log k). $ <edge-quantile>
+All summands here are over $O$. Every $q_k$ is finite since $D$ contains a vector with a unit among the first $r$ entries in Smith coordinates. In particular $q_k>=-s alpha_r$, with $alpha_r$ the largest finite Smith order of the map.
+
+We will prove that the largest extension on these vertices has log value
+$ g(T)=lim_(N arrow.r infinity) A(T^(⊠ N))\/N. $ <edge-extension>
+Assign $-infinity$ at zero. For $b=0$ the maximum occurs at $k=1$, giving the original value with the leg at $o$. When $W=0$, Smith reduction gives $q_k=-s alpha_k$. Indeed any allowed $D$ meets the first $k$ directions in a primitive vector, and the last directions starting at $k$ attain the bound. Thus $exp(A\/b)=max_k k exp(-s alpha_k\/b)$. This lies between the sum of the exponentials divided by the harmonic number and the sum itself, so powers recover the matrix formula.
+
+Write $w=W+b$. Define $B(T)$ to be the infimum over direct decompositions $V=limits(⊕)_i D_i$ into nonzero summands of
+$ sum_i exp((f(T|_(D_i))+b log "rank" D_i)\/w). $
+This upper bounds $exp(g'(T)\/w)$ for every extension $g'$ by supplying wires for the pieces and summing. It is submultiplicative by tensoring decompositions and subadditive for full direct sums by concatenation. As in #citekey("Win"), Section 4,
+$ exp(A(T)\/w)<=B(T)<=2(1+floor(log_2 r)) exp(A(T)\/w). $
+Indeed fix $k$. For $W>0$, after dividing each term by $exp((q_k+b log k)\/w)$ it dominates the minimum of $exp((f(T|_(D_i))-q_k)\/W)$ and $("rank" D_i)\/k$. Group by which ratio is smaller. If the total were less than one, the terms grouped by the rank ratio would have total rank less than $k$ and the others would have combined old value below $q_k$ by the sum bound. For $W=0$ the terms with value below $q_k$ still have combined value below it by the maximum rule, so the remaining terms have total rank at least $k$. Conversely choose near minimizers for $k=1,2,4,dots$ up to $r$. Take successive intersections starting with $V$ and ending by intersecting with the kernel. Split this flag integrally. The part at $k$ has rank at most $2k$ by the next codimension, and old log value at most $q_k$ up to the chosen error.
+
+Thus the #link(<edge-extension>)[limit] exists by subadditivity of $log B$ on powers and bounds all extensions from above. It is monotone since one can pull back $D$ by the integral map on covectors, without increasing codimension. The upper product inequality holds by $B$. We prove the reverse and continuity next.
+
+*Compression with a valuation.* Choose $pi_0 in O$ of positive order and $H>=1$ integral. Let $R=O\/(pi_0^H)$. For trivial valuation use $R=K$, $H=1$. In this case omit the error term and replace the scaling factors $pi_0$ by one.
+
+Let $X,Y$ be nonzero finite free $O$-modules with $Y=(O^d)^(⊗ N)$. Write $Lambda=exp(O_d (sqrt(N) log(N+1)))>=1$ for the bound of #citekey("Win"), Lemma 2. Over the residue field, for every subspace $L$ of the dual word space, the dimension of the space of restrictions to $L$ of linear combinations of position permutations is at least $(dim L)^2\/Lambda$.
+
+#lemma("6.18", [Compression])[
+For $t>0$ there is a direct summand $Q$ of $Y$ of codimension at most $4H Lambda t$, independent of $D$ for fixed $X,Y,H,t$ and scalar. For any direct summand $D$ of $X ⊗ Y$ of codimension $c$, there is a direct summand $P$ of $X$ of codimension at most $4 H c\/t$, with
+$ pi_0^3(P ⊗ Q) subset.eq sum_(i=1)^h sigma_i D + pi_0^H(X ⊗ Y), $
+for some permutations of the $N$ slots in $Y$, with $h=ceil(log_2 (4 H "rank"(X ⊗ Y)))$.
+]
+
+#proof[
+We adapt Lemmas 3 and 4 of #citekey("Win"). Work over $R$, retaining the module names. Use finitely generated submodules throughout. Kernels, images and intersections stay finitely generated by Smith reduction. Use the additive length $ell$ given by sums of Smith lengths in units of $v(pi_0)$, with $ell(R)=H$. A cyclic direction generated by an entry of order $y$ in these units has length $H-y$. For the field case use dimension. Indeed for a submodule of $R^a$ take its preimage lattice in $O^a$. Length is $a H$ minus its determinant order in these units. The difference for nested modules is the sum of the relative Smith lengths and depends only on the quotient, by the minor ideals of a presentation. This gives additivity and the dimension formula. Double annihilators recover the module, again by Smith reduction.
+
+Let $cal(A)$ be the $R$-span of the position permutations on $Y^*$, and let $m(L)$ be the length of its image on restriction to $L subset.eq Y^*$. We have
+$ ell(L)^2<=4 H Lambda m(L). $
+Indeed for $0<x<=H$ let $l_x$ count Smith lengths of $L$ at least $x$. In a Smith basis reduce the corresponding $l_x$ ambient basis vectors. By the dimension estimate we can choose at least $l_x^2\/Lambda$ actions independent there. Evaluation of their columns in these directions has a unit minor. Thus $m(L)>=x l_x^2\/Lambda$, since a combination vanishing on $L$ has every coefficient of order at least $x$ in the chosen units. Now integrate $l_x<=sqrt(Lambda m(L)\/x)$.
+
+Put $epsilon=1\/"rank"(X ⊗ Y)$. Choose $Z subset.eq Y^*$ within $epsilon$ of the supremum of $t ell(Z)-m(Z)$ and with nonnegative objective. Then $ell(Z)<=4 H Lambda t$. For $cal(A)_0$ the actions vanishing on $Z$ we have for every $L$
+$ ell(cal(A)_0|_L)=m(Z+L)-m(Z)>= t ell((Z+L)\/Z)-epsilon. $ <compression-ineq>
+By Smith reduction there is a direct summand $Q$ of the stated codimension with $pi_0 Q$ annihilated by $Z$. Discard directions of length at least one.
+
+For $c=0$ the claim is immediate. Otherwise let $L$ run uniformly over translates of the annihilator of $D$ in $X^* ⊗ Y^*$. There is an invariant submodule $B$ of length at most $2H c+1$ such that $pi_0$ times the intersection of $h$ translates lies in $B$. To see this, maximize up to arbitrarily small error
+$ J(B)=bold(E) ell(B inter L)-ell(B)\/2. $
+This is supermodular by the dimension formula. Summing all group translates of an approximate maximizer multiplies the error by at most the group order, by supermodularity. Thus choose an invariant $B$ within $1\/16$ of the supremum. Comparison with zero gives the length bound. For $d_B (U)=ell((B+U)\/B)$, comparison with $B+U$ gives
+$ bold(E) d_B (U inter L)<=d_B (U)\/2+1\/16 $
+by injecting into $((B+U) inter L)\/(B inter L)$. Starting at the whole module, choose the translates successively. After $h$ steps the remaining quotient has length less than one, proving the assertion.
+
+View generators $b_i$ of $B$ as maps $X arrow.r Y^*$. Start at $X_0=X$ and intersect successively with $b_i^(-1) Z$, obtaining $X_i$. In the increasing sum of the $cal(A)_0 b_i$ inside $B$, restriction to $X_(i-1)$ kills all earlier terms. Hence by the #link(<compression-ineq>)[inequality] the length increases by at least $t ell(X_(i-1)\/X_i)-epsilon$. Summing gives
+$ t ell(X\/X_"last") <= ell(B)+epsilon "rank"(X ⊗ Y), $
+using a Smith generating list. A direct summand $P$ with $pi_0 P subset.eq X_"last"$ then has the required codimension. All direct summands chosen by Smith bases lift to $O$ by lifting the bases. Now $pi_0^2(P ⊗ Q)$ annihilates $B$. Taking annihilators of the intersection gives the claim.
+]
+
+#proof(of: [#result("6.17")])[
+*Product and continuity.* Write $T_N=T^(⊠ N)$, and similarly for $U$. In #result("6.18") take $X,Y$ to be the covector lattices at $u$ of $U_N,T_N$. Put $C_N=32 H^2 Lambda$ with $H$ a sufficiently large constant times $N$ in the nontrivial case. Let $j,k$ realize the maxima for $U_N,T_N$. Apply the lemma with $t=k\/(8H Lambda)$ to any $D$ of codimension less than $ceil(j k\/C_N)$. Then $P,Q$ have codimensions less than $j,k$ respectively.
+
+A permutation on $Y$ is realized on the tensor by permuting the corresponding copies of every other leg of $T_N$. Therefore each translated restriction has the same old value. The inclusion of the lemma supplies the restriction to $P ⊗ Q$, scaled by $pi_0^3$, by an ordinary sum of $h$ such restrictions and an error divisible by $pi_0^H$ in the input maps. Hence
+$ q_j (U_N)+q_k (T_N)<= f((U_N ⊠ T_N)|_D)+O(log(N+1)). $ <power-lower>
+Indeed the left terms are bounded below by minus $s N$ times the respective last Smith orders. The error has at most exponentially many entries of order at least $H v(pi_0)+N(nu(U)+nu(T))$. Its log value is therefore strictly below the expected lower bound even after the fixed scaling loss and the sum cost $W log(h+1)$, by the choice of $H$. This choice is uniform in $f$ and bounded lengths. There is no error in the trivial case.
+
+Since $log C_N=O(sqrt(N) log(N+1))$, we obtain
+$ A(U_N ⊠ T_N)>= A(U_N)+ A(T_N)-O(sqrt(N) log(N+1)). $
+This proves multiplicativity in exponential form. Taking $U=T$ and summing the errors at $N,2N,4N,dots$ after division by the corresponding powers gives
+$ abs(g(T)-A(T_N)\/N)=O(log(N+1)\/sqrt(N)). $
+The other direction uses the upper bound by $B(T_N)$.
+
+To see joint continuity, replace the infima by finitely many evaluations, following #citekey("Win"), Section 5. Use $X=O$ and for each $2<=l<=r^N$ take $Q_l$ from #result("6.18") for $t=8H l$. Its codimension is at most $C_N l$. For any $D$ of codimension less than $l$ we have $P=X$. Take $Q_1=Y$. Then
+$ max_l ( f(T_N|_(Q_l))+b log l ) = A(T_N)+O(sqrt(N) log(N+1)). $
+Indeed the #link(<power-lower>)[same bound] gives $f(T_N|_(Q_l))<=q_l (T_N)+O(log(N+1))$, ignoring zero restrictions. Here too the error can be taken smaller than the uniform lower bound for $q_l$. In the other direction take $l=max(1,floor(k\/(2C_N)))$. The codimension of $Q_l$ is less than $k$, and $k\/l<=4 C_N$. These finite maxima divided by $N$ converge uniformly for bounded lengths, proving continuity in $f$ and $b$, including $b=0$.
+
+*The sum rule.* For the full diagonal of size $m$ the value is $w log m$. Indeed in power $N$ take $k=ceil(m^N\/2)$. On each allowed summand we have at least $k$ coordinates independent on reduction. Keep just these labels at the old sites and apply an integral inverse at the moved index. This gives the old diagonal of size $k$. Thus $A$ is at least $w log k$ on this power. The opposite rate is immediate.
+
+The upper sum inequality for $exp(g\/w)$ now follows by expanding the power of a full direct sum and using subadditivity and submultiplicativity of $B$. In detail, for every $epsilon>0$ one has $B(T_i)<=C (exp(g(T)\/w)+epsilon)^i$ uniformly in $i$, and similarly for $U$. Apply the binomial formula, take roots and send $epsilon$ to zero. Conversely project onto any one binomial class. The multiplicity is a full diagonal, so multiplicativity gives the largest binomial term as a lower bound, sufficient after taking roots.
+
+Old values are unchanged since the new leg is then trivial. A wire of size $m$ on the new edge costs $b log m$ since after moving the leg every restriction in the #link(<edge-quantile>)[formula] has a unit entry at the single occupied site. The rank bound follows from the edge wires by #result("6.1"). Thus #result("6.6") with all vertices marked gives all local rules. This finishes the proof of the #link(<edge-extension>)[formula].
+
+*The whole tree.* Attach the missing edges successively. The construction preserves order between old functionals by the infimum formula, so each successive largest extension is again largest over the initially prescribed values. Every resulting prescription extends to the whole metric tree, and two extensions agreeing on the original vertices agree everywhere by #result("6.6"). Consequently these largest extensions are compatible with subdivision. They define the largest extension over all sites. The value on each fixed array uses only finitely many steps. For zero lengths group coincident indices. The formula then agrees by the case $b=0$, and the finite evaluation bounds also hold at this boundary.
+
+Finally let $S_t$ consist of points at distance at most $t$ from $S$. Restrict a given extension to $S_t$, then take the largest extension back to $J$. As $t$ decreases from the maximum distance to zero, these maps go from the identity to the constant map at the largest extension. They fix that extension throughout, and are nondecreasing by inclusion of the prescribed subtrees. For a fixed tensor include its sites in a subdivision. Between successive distances of vertices the same edges are involved, with moving endpoints and varying lengths. Evaluations on the prescribed side vary continuously even as the functional varies, since moving an index of size $m$ changes its value by at most the distance times $log m$ by wires. The finite extension formula gives joint continuity on each interval and at its endpoints. The two descriptions at an endpoint coincide by deleting zero edges.
 ]
 
 = Moving one input along an edge <inverse>
@@ -3302,7 +3393,8 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #bib("SDW")[K. Sakabe, M. L. Doğan and M. Walter. _Strassen’s support functionals coincide with the quantum functionals._ #arxiv("2601.21553").]
 #bib("Sen")[S. Sen. _Average entropy of a subsystem._ #arxiv("hep-th/9601132").]
 #bib("Val")[The Stacks Project Authors. _Valuation rings._ #link("https://stacks.math.columbia.edu/tag/00IA")[Lemma 10.50.2, Tag 00IA].]
-#bib("VZ")[P. Vrana and J. Zuiddam. _The asymptotic spectrum of tensors is connected._ #arxiv("2611.34664"), Theorem 1.9.]
+#bib("VZ")[P. Vrana and J. Zuiddam. _The asymptotic spectrum of tensors is connected._ #arxiv("2611.34664"), Theorems 1.9 and 3.1.]
+#bib("Win")[J. Winters. #link("https://hexagonmath.org/pdf/2612.05054v1")[_Contractibility of the asymptotic spectrum of tensors over arbitrary fields._] Hexagon 2612.05054v1, Theorem 1 and Lemmas 2–4.]
 #bib("YG")[R. Yan and T. Gan. _Approximate slice rank at finite and infinite places._ #arxiv("2612.27001"), Section 5.]
-#bib("Zho")[H. Zhou. _Asymptotic spectral geometry and the complexity of tensors._ #arxiv("2611.38525"), Theorem 3.24.]
+#bib("Zho")[H. Zhou. _Asymptotic spectral geometry and the complexity of tensors._ #arxiv("2611.38525"), Theorem 3.24 and Corollary 4.8.]
 #bib("Zui")[J. Zuiddam. #link("https://staff.fnwi.uva.nl/j.zuiddam/diss/diss_v2.pdf#page=40")[_Algebraic complexity, asymptotic spectra and entanglement polytopes._] PhD thesis, University of Amsterdam, 2020 revision, Theorem 2.13 and Corollaries 2.14, 2.18.]
