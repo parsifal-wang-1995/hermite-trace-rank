@@ -114,7 +114,7 @@ The #link(<central-formulas>)[main theorem] identifies one lattice minimum with 
     [#link(<optimum>)[4–5]], [Why does the minimum satisfy the local rules? #result("4.3") tests one vertex. #result("5.1") handles products.], [#page-at(<optimum>)],
     [#link(<rigidity>)[6]], [Why is it largest? #result("6.1") descends the bound. #result("6.2") proves rank duality and completes the main theorem. #result("6.5") fixes the precision.], [#page-at(<rigidity>)],
     [#link(<uniqueness>)[7–8]], [What freedom remains? #result("7.10") tests uniqueness and #result("8.2") extends values from subtrees.], [#page-at(<uniqueness>)],
-    [#link(<inverse>)[9–11]], [Which algebraic data can one reconstruct? #result("B") through #result("E") treat actions, the discriminant and labelled evaluation.], [#page-at(<inverse>)],
+    [#link(<inverse>)[9–11]], [What do evaluations recover? #result("B") through #result("E") treat actions and the discriminant. #result("11.20") characterizes first-order tests.], [#page-at(<inverse>)],
     [#link(<plane>)[12–14]], [How do positions and places affect the answer? #result("F") and #result("13.8") treat planar collisions. #result("G") compares heights.], [#page-at(<plane>)],
     [#link(<energy>)[15–16]], [How do marginal spectra enter the metric? #result("H") and #result("I") identify a relative energy and a measure.], [#page-at(<energy>)],
     [#link(<unrestricted>)[17–18]], [What if all cuts are allowed? #result("J") gives the characteristic-zero rate. #result("K") selects one tree.], [#page-at(<unrestricted>)],
@@ -137,11 +137,11 @@ The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey
 #pagebreak(weak: true)
 == Two actions of a finite algebra
 
-A split order $B$ of rank $n$ is a full lattice of functions on $n$ points, closed under multiplication and containing the unit. Over a nontrivially valued field #result("7.15") recovers every tripod value from actions $B times I arrow.r I$ on ideals. To test equality with the largest functional, regular multiplication on $B$ itself suffices. Allow the rank and order to vary.
+A split order $B$ is a full lattice of functions on $n$ points forming a unital algebra. Over a nontrivially valued field its actions on ideals, varying $B$ and $n$, determine every tripod value. Regular multiplication alone tests maximality (#result("7.15")).
 
-The normalization evaluates functions separately at each point. Two orders can agree on all labelled subsets and still have arbitrarily different regular multiplication log values (#result("11.13")). For fixed rank, the labelled data on *one finite tensor power* recover the largest tripod value at every scale. Over $QQ_p$ all powers recover the entire labelled order (#result("11.14")).
+Labelled evaluation can miss unbounded gaps in regular multiplication values (#result("11.13")). One finite power recovers the largest regular value at every scale (#result("11.14")). Each first-order question on the split order over an algebraically closed valued extension reduces to comparisons of projected determinant orders in a finite power (#result("11.20")).
 
-Now take a commutative order over a discrete valuation ring. Give the two module sites distance $w=a+c$, with $a,c>0$. Let the algebra input initially act at the point between them at distances $a,c$. Move this input a distance $b$ along a third arm. Write $Pi_(a,b,c;s)$ for the largest tree value at valuation scale $s>0$. For $T:B times B arrow.r B$ we prove
+Now let $B$ be any commutative order of rank $n$ over a discrete valuation ring. Place the two module sites on arms of lengths $a,c>0$, with $w=a+c$. Move the algebra input out from their junction along a third arm of length $b$. For $T:B times B arrow.r B$ we prove
 $ Pi_(a,0,c;s)(T)=w log n, $
 whereas for fixed $b>0$ and étale generic fiber,
 $ Pi_(a,b,c;s)(T)=(w+b) log n-frac(s,2n) v(disc B)+O(s^2) quad (s arrow.r 0^+). $
@@ -157,7 +157,7 @@ For a commutative action let $chi_i$ be the distinct characters over a splitting
 $ R_X (P;t)= min_y ( t log sum_j exp(-frac(alpha_j (Gamma,D(y)),t))-sum_i mu_i y_i ). $
 Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders. For commuting operators #result("7.3") and #result("E") force this derivative even without assuming maximality on the tree. The action at finite scale also detects failures of integral splitting. A marked extra slice recovers membership in the character lattice by #result("7.4").
 
-For a general square linear family #result("C") replaces the characters by a determinant with matrix variables. By #result("B") the measurements at *one* ratio $t$, with varying input lattice, are equivalent to the normalized valuation of that determinant on lattices. For representations this identifies the semisimplification (#result("10.2")). Varying both lattices at one placement and scale reduces the conjugacy test to individual matrices (#result("10.3")).
+For square linear families #result("C") replaces characters by a determinant with matrix variables. By #result("B") measurements at *one* ratio $t$ recover its normalized valuation on lattices and conversely. For representations this identifies the semisimplification (#result("10.2")). Varying both lattices at one placement and scale reduces the conjugacy test to individual matrices (#result("10.3")).
 
 == Real critical points <real-application>
 
@@ -2791,6 +2791,52 @@ Transfer a scalar between two basis words differing in one place along a two-edg
 
 Even on the projective line the logarithmic order can be necessary. For the four columns after #result("11.16"), use the test $a^D=2$. At exponent $r$ the minors have degree at most $r 2^r$. Local constancy at $a=2^(1\/D)$ when $r 2^r<D$ gives the same lower bound as in #result("11.18").
 
+== Which formulas do the measurements decide? <definable-order>
+
+The flag is only one part of a split order. We now give an intrinsic description of the questions answered by finite measurements on the order itself. It allows quantification over field elements and does not require bounds on the orders of contact.
+
+Fix the nontrivially valued field $K$, the labels $E$ and their number $n$. Let the split order $B subset.eq O^E$ vary. Use the language of rings with the relation $v(x)<=v(y)$, and a predicate for membership of a labelled tuple in the order. In the ordered case also use $<$. A sentence has no additional parameters. Interpret it in an algebraically closed valued extension of $K$, with the order extended by scalars. In the ordered case take a real closed ordered valued extension with convex valuation ring instead.
+
+Lattices occur among the geometric sorts of Haskell, Hrushovski and Macpherson #citekey("HHM"). Their language uses relations evaluated on generic bases. For the real closed theory see also Mellor #citekey("Mel"). Our task for the sort of labelled split orders is to express these questions using only measurements on tensor powers.
+
+A *comparison* tests equality or inequality between integral linear combinations of the numbers $d_r (S)$ and the orders of nonzero prime-field constants. A *sign test* asks whether a vector in $B_r$ meets given coordinate conditions. We allow zeros, lower bounds on orders and exact orders with prescribed signs, using those same linear combinations as thresholds. Both tests use the original field.
+
+#theorem("11.20", [Finite measurements and definability])[
+A predicate on the labelled split orders is given by a sentence in the indicated algebraically closed valued extension if and only if it is a Boolean combination of comparisons. For ordered fields with convex valuation ring the analogous predicates in the real closed valued extension are exactly the Boolean combinations of comparisons and sign tests.
+
+In each case a single exponent $r$ suffices for the whole predicate, independently of $B$. Thus all order-dependent inputs for the unsigned comparisons are labelled scalar measurements of #result("E") at one placement and scale on that power.
+]
+
+For example one can ask whether there are $x,y$ in the extended order satisfying a given polynomial system in their entries with several specified differences of equal order. In the ordered version one can also require selected entries to be positive. Interpretation in the extension is essential. Existence of solutions over an arbitrary ground field is a different question.
+
+#proof[
+*From measurements to sentences.* The module $B_r$ is definable by sums of $n^r$ pure products, by expanding in a basis. Each $d_r (S)$ is the minimum order of the projected determinant of $abs(S)$ such vectors. The minimum is attained and unchanged by extension. Linear comparisons of orders use products after moving negative terms across. The sign tests descend by the linear elimination in #result("11.15"). Indeed impose zeros and bounds first and test signs on the scaled residue image. Thus these sentences give the measurements over $K$.
+
+*Eliminating the basis.* Choose a basis matrix $M$ of $B$, put $g=M^(-1)$ and write the membership predicate as $g x in O^n$. Quantifier elimination for algebraically closed valued fields and for real closed valued fields #citekey("Mar"), Theorems 4.4 and 4.35, shows independence of the extension. In particular we can take the indicated extension to contain the Gauss variables used below.
+
+For an invertible matrix $U$ set $L(U)={x:U x in O^n}$. Rewrite membership of $x$ as
+$ "diag"(x) L(U) subset.eq L(U). $
+This gives precisely the extended order when $U=Z g D$, with $Z$ integral invertible and $D$ diagonal invertible. Indeed $L(U)=D^(-1) B$ after extension. The multipliers of $B$ are exactly its elements, by the unit and multiplication. Apply quantifier elimination to the rewritten formula with $U$ free. It suffices to compare orders of finitely many polynomials in $U$ over the prime field and in the ordered case to know their signs.
+
+For the unsigned case take $D$ to be the identity and $Z$ a matrix of independent Gauss variables of order zero. The integral polarization in #result("11.14") expresses the order of each nonzero polynomial at $Z g$ using a finite list of entry orders $h_r (y)$, minima and the orders of prime-field constants. By the #link(<power-count>)[power bound] and the formula preceding it these are piecewise rational linear in finitely many projected determinant orders and constant orders. Comparing them uses just the stated comparisons after clearing denominators.
+
+*Uniformity in the ordered case.* Use the ordered Gauss matrices $Z,D$ of #result("11.15"). The calculation there recovers the polynomial orders and signs. We give the details needed to make the number of factors uniform. The issue is that the linear tests there use arbitrarily high precision for general modules.
+
+Take $b$ the maximum pair order, treating $B=O^E$ separately, and $v(z)=b>0$. For $A=B_r$ we have $z^(r(n-1)) O^(E^r) subset.eq A$. With $q$ additional pair factors of order $b$, the analogous inclusion holds with exponent $R=r(n-1)+q$. Consider the #link(<linear-membership>)[linear tests] with a fixed rational matrix and column multipliers of orders $c_j$ bounded in absolute value by $C b$. The image contains
+$ z^(R+C) (W inter O^m), $
+where $m$ is the number of outputs, $W$ the column space over $K$, and $C$ an integer. Indeed a rational column basis spans $W inter O^m$ integrally since nonzero rationals are units. Each such column can be supplied with any coefficient of order at least $(R+C)b$. The same reasoning applies with the auxiliary addition equations included.
+
+Thus one may take precision $(R+C+1)b$ in these tests. In a full image errors of this order are absorbed. In a kernel test the error belongs to $W$ and can be corrected by inputs in $z$ times the input lattices, preserving reductions. When reading signs at different bit strings the extra variable of #result("11.15") can have multiplier of order $-(R+C)b$, by the same lattice inclusion. Increase $C$ by $R$ before choosing the precision. In the binary expansion the common offset $a$ need only exceed this precision plus $sum_j abs(c_j)$, since after division every higher term contains at least one extra factor of order $a$.
+
+First apply this observation with no multipliers to the projected orders of the lattice $Q$ in the #link(<prefix-power>)[prefix calculation]. The full output and constraint images there have fixed rational matrices. Their determinant orders, and hence those of $Q$ by subtraction, are integral linear combinations of table entries of bounded powers. Indeed the binary factors need only a fixed multiple of $b$, and the #link(<increase-contact>)[contact formula] uses integer corrections. The possible prefix thresholds $b_j$ are among the Smith orders of $Q$, so are taken from a fixed finite list of such expressions. They are at most $r(n-1)b$ since $Q$ contains $z^(r(n-1)) O^Omega$. The diagonal orders in the residual sign test satisfy the same bound by the kernel rule.
+
+Finally each table entry of bounded power is a sum of boundedly many nonnegative conditional contacts, by the binary-factor argument in #result("11.15"). Each such contact in power $u$ is at most $u(n-1)b$, by the inclusion for $B_u$ even after imposing zeros. Thus all required multipliers for testing the candidate thresholds and the residual signs are differences of bounded sums of available contacts. Take the common offset to be the sum of the subtracted contacts plus a sufficiently large fixed multiple of $b$. The construction in #result("11.15") now uses boundedly many factors. It imposes only lower bounds, zeros and signed orders at integral linear combinations of table entries. All case distinctions, including the choices of minima and of the first attaining word, are finite. Fixing extra labels puts every test in a single power.
+]
+
+*Algebra maps in one more factor.* There is a short direct test for all unital $O$-algebra maps from $B_p$ to $B_q$, for $p,q>=1$. On generic fibers a map is pullback by a function $E^q arrow.r E^p$. For each component $f:E^q arrow.r E$ test
+$ d_(q+1)({(w,f(w)):w in E^q})=d_q (E^q). $
+Indeed the graph projection is the span of products of $B_q$ with $f^*B$. It contains $B_q$ and equality of determinant orders means equality of lattices. This is equivalent to $f^*B subset.eq B_q$. The components generate the source algebra, which proves the test independently of $p$. In particular the square determines every endomorphism of $B$. For the three labels after #result("11.17") it detects precisely when reversal preserves the order.
+
 = Comparison with the plane <plane>
 
 The upper bound in #result("D") uses the junction. We give a family where removing that hypothesis changes the first derivative for every simultaneous plane functional. Throughout this section $f_s$ is any one such functional. Its values at other scales need not have been specified.
@@ -4584,6 +4630,7 @@ Indeed rescale $T$ to be primitive. Subtract $s b$ at each budget and take supre
 #bib("GNW")[C. Greene, A. Nijenhuis and H. S. Wilf. #link("https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/greene.nijenhuis.wilf.pdf")[_A probabilistic proof of a formula for the number of Young tableaux of a given shape._] Advances in Mathematics *31* (1979), 104–109.]
 #bib("Gr")[M. Grenfell. _Shared-label prices in the asymptotic spectrum of tensors._ #link("https://hexagonmath.org/pdf/2612.03435v1#page=21")[Hexagon 2612.03435v1], Theorem 10.1.]
 #bib("Hir")[H. Hirai. _Convex analysis on Hadamard spaces and scaling problems._ #arxiv("2203.03193").]
+#bib("HHM")[D. Haskell, E. Hrushovski and D. Macpherson. #link("https://math.mcmaster.ca/~haskell/papers/ACVF-elimimag.pdf#page=37")[_Definable sets in algebraically closed valued fields. Elimination of imaginaries._] Journal für die reine und angewandte Mathematik *597* (2006), Section 3.1.]
 #bib("HHR")[T. He, V. E. Hubeny and M. Rota. _Inner bounding the quantum entropy cone with subadditivity and subsystem coarse grainings._ #arxiv("2312.04074"), p. 4.]
 #bib("HI")[H. Hirai and M. Ikeda. _A cost-scaling algorithm for computing the degree of determinants._ #arxiv("2008.11388"), Section 4.]
 #bib("HLWW")[Z. Huang, W. Liang, M. Wang and S. Wang. _Linking graphs and unique tensor factorization of matroids._ #arxiv("2612.07536"), Theorem 1.3.]
@@ -4597,6 +4644,7 @@ Indeed rescale $T$ to be primitive. Subtract $s b$ at each budget and take supre
 #bib("LaM")[A. Lampert and G. Moshkovitz. #link("https://drops.dagstuhl.de/storage/00lipics/lipics-vol362-itcs2026/html/LIPIcs.ITCS.2026.90/LIPIcs.ITCS.2026.90.html")[_Slice rank and partition rank of the determinant._] ITCS 2026, Article 90, Theorem 3.]
 #bib("LM")[J. M. Landsberg and M. Michałek. _A $2 n^2-log(n)-1$ lower bound for the border rank of matrix multiplication._ #arxiv("1608.07486").]
 #bib("Mar")[D. Marker. #link("https://homepages.math.uic.edu/~marker/valued_fields.pdf#page=40")[_Model Theory of Valued Fields._] University of Illinois at Chicago, 2018, Theorems 4.4, 4.35 and Corollary 4.11.]
+#bib("Mel")[T. Mellor. #link("https://doi.org/10.1016/j.apal.2005.05.014")[_Imaginaries in real closed valued fields._] Annals of Pure and Applied Logic *139* (2006), 230–279.]
 #bib("MM")[OpenAI. _The matrix multiplication exponent is nine fourths._ 24 Nov. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/prices.tex#L238-L270")[Lemma 5.2].]
 #bib("Nor")[The Stacks Project Authors. #link("https://stacks.math.columbia.edu/tag/0BXR")[Lemma 33.27.1, Tag 0BXR] and #link("https://stacks.math.columbia.edu/tag/031T")[Lemma 10.157.6, Tag 031T].]
 #bib("Page")[D. N. Page. _Average entropy of a subsystem._ #arxiv("gr-qc/9305007").]

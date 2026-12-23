@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 168 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
+[**Paper** · 170 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
 
 The minors of a matrix determine its Smith orders. What is the corresponding measurement for a tensor? In [arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238) the indices have positions. Put them on a metric tree. Each edge then gives a matrix by grouping the indices on either side.
 
@@ -29,18 +29,19 @@ For the roots $0,2$ normalize $v(2)=1$ and put the indices at pairwise distance 
 | Multiplication on the order | 1/2 | 0 |
 | Evaluation on the normalization | 1/2 | 1/3 |
 
-[Theorem D](paper.pdf#page=71) explains the tripod column through the trace discriminant. In the plane, see [Theorem 12.2](paper.pdf#page=102) for multiplication and [Theorem 13.8](paper.pdf#page=119) for the exterior angle.
+[Theorem D](paper.pdf#page=71) explains the tripod column through the trace discriminant. In the plane, see [Theorem 12.2](paper.pdf#page=104) for multiplication and [Theorem 13.8](paper.pdf#page=121) for the exterior angle.
 
 * **Reconstruction.** [One copy](notes.pdf#page=29) can miss an unbounded difference in multiplication values. [Theorem 11.14](paper.pdf#page=87) recovers the largest regular value at all scales from one finite power. [Theorem 11.16](paper.pdf#page=91) treats arbitrary labelled configurations.
-* **Real statistics.** In [one covariance model](notes.pdf#page=21), two positive sample paths have absolute alternating Morse counts **2 and 0**. The unsigned valuation vectors agree on [every power](notes.pdf#page=30). One signed test separates the paths. A finite signed power decides any fixed rational semialgebraic test on the residue flag of a split order. In this model the square gives fourteen classes. [Theorem 11.17](paper.pdf#page=97) · [Corollary 11.18](paper.pdf#page=99)
-* **Related results.** [Theorem C](paper.pdf#page=66) recovers semisimplification through matrix semi-invariants. [Theorem 11.6](paper.pdf#page=78) relates Tor lengths to the discriminant. [Theorem I](paper.pdf#page=132) identifies feasible joint marginal spectra with the support of a Monge–Ampère measure.
+* **Definability.** Over an algebraically closed valued extension, each first-order question about a labelled split order reduces to comparisons of projected determinant orders on a single finite power. Over a real closed valued extension one adds sign tests. [Theorem 11.20](paper.pdf#page=102)
+* **Real statistics.** In [one covariance model](notes.pdf#page=21), two positive sample paths have absolute alternating Morse counts **2 and 0**. Unsigned valuation vectors agree on [every power](notes.pdf#page=30). One sign test separates the paths. Finite powers decide rational semialgebraic tests on the residue flag. [Theorem 11.17](paper.pdf#page=97) · [Corollary 11.18](paper.pdf#page=99)
+* **Related results.** [Theorem C](paper.pdf#page=66) recovers semisimplification through matrix semi-invariants. [Theorem 11.6](paper.pdf#page=78) relates Tor lengths to the discriminant. [Theorem I](paper.pdf#page=134) identifies feasible joint marginal spectra with the support of a Monge–Ampère measure.
 
 ## Which tree, and which values?
 
-* **All cuts.** In characteristic zero [Theorem J](paper.pdf#page=142) computes the unrestricted partition rank and border partition rank growth rates in every order. [Theorem K](paper.pdf#page=150) identifies their common value with the minimum of tree rates. In fixed dimensions only finitely many rates occur.
-* **Precision.** One tree still attains the rate for prescribed valuation error in residue characteristic zero and for Frobenius error over $\mathbb C$. [Theorem 17.3](paper.pdf#page=147) · [Theorem 17.4](paper.pdf#page=149). [Theorem 19.2](paper.pdf#page=158) gives a strict improvement criterion over every valued field. The optimal split can change with precision even over $\mathbb Q_p$.
-* **Comparison.** On four sites, testing six identity matrices and a diagonal tensor decides whether one tree value is bounded by a sum of others on **every tensor**, with scales adding up. [Theorem L](paper.pdf#page=161). When the trees on the right admit a common cyclic order, pair distances alone suffice for any number of sites. [Theorem M](paper.pdf#page=162).
-* **Five sites.** [Theorem 19.6](paper.pdf#page=165) extends [Cohen’s Schmidt-rank cone](https://arxiv.org/abs/2612.33726) to arbitrary valued fields at fixed precision. It concerns the fifteen separate matrix rates.
+* **All cuts.** In characteristic zero [Theorem J](paper.pdf#page=144) computes the unrestricted partition rank and border partition rank growth rates in every order. [Theorem K](paper.pdf#page=152) identifies their common value with the minimum of tree rates. In fixed dimensions only finitely many rates occur.
+* **Precision.** One tree still attains the rate for prescribed valuation error in residue characteristic zero and for Frobenius error over $\mathbb C$. [Theorem 17.3](paper.pdf#page=149) · [Theorem 17.4](paper.pdf#page=151). [Theorem 19.2](paper.pdf#page=160) gives a strict improvement criterion over every valued field. The optimal split can change with precision even over $\mathbb Q_p$.
+* **Comparison.** On four sites, testing six identity matrices and a diagonal tensor decides whether one tree value is bounded by a sum of others on **every tensor**, with scales adding up. [Theorem L](paper.pdf#page=163). When the trees on the right admit a common cyclic order, pair distances alone suffice for any number of sites. [Theorem M](paper.pdf#page=164).
+* **Five sites.** [Theorem 19.6](paper.pdf#page=167) extends [Cohen’s Schmidt-rank cone](https://arxiv.org/abs/2612.33726) to arbitrary valued fields at fixed precision. It concerns the fifteen separate matrix rates.
 * **Uniqueness is open on branching trees.** The rules force $\Pi$ on a line. [Theorem 7.10](paper.pdf#page=46) reduces star uniqueness to semistable tensors. [Theorem 8.2](paper.pdf#page=56) connects each functional continuously to $\Pi$.
 
 For a trilinear tensor over any field, [Theorem 7.13](paper.pdf#page=50) bounds ordinary asymptotic subrank using the one-copy slice rank $S$ over the algebraic closure,
