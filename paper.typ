@@ -161,7 +161,7 @@ For a general square linear family #result("C") replaces the characters by a det
 
 == Real critical points <real-application>
 
-Two positive sample paths in one covariance model agree on all projected colengths in all powers. Their absolute alternating Morse counts are two and zero. The common field of #result("11.14") cannot have an ordered residue field. #result("11.15") and the application notes explain how retaining signs distinguishes the paths.
+Two positive sample paths in one covariance model agree on projected colengths in every power. Their absolute alternating Morse counts are two and zero. One sign test separates them (#result("11.15")). For two-step orders each rational semialgebraic test uses just one finite signed power (#result("11.17")).
 
 #pagebreak(weak: true)
 == From matrices to marginal spectra
@@ -2665,6 +2665,108 @@ To test a signed vector of the enlarged lattice in this power, discard negative 
 Apply the full-rank result to the enlarged lattices as $v(z)$ tends to infinity. In the sequence field of #result("3.1") take the resulting embeddings and coordinate units termwise, preserving positivity in the signed case by convexity. Each generator on one side is an integral combination of the other generators after scaling, up to errors of order at least $v(z)$. The errors disappear, giving inclusion both ways and proving the assertion. For trivial valuation reduce in the common field. Equal row spaces give equal kernels, hence the columns correspond by an isomorphism of their spans.
 ]
 
+== Which questions are answered by one finite power?
+
+The all-power statements classify individual objects. A different question asks for the power needed to decide a *fixed predicate* uniformly in a family. For split orders with two steps in their coefficient filtration there is a precise answer.
+
+Let $k$ be a field, $O=k[[tau]]$, $v(tau)=1$, and $bold(1) in V subset.eq k^E$ a linear subspace. Consider the order
+$ B(V)=O bold(1)+tau V[[tau]]+tau^2 O^E. $ <two-step-order>
+Here $V[[tau]]$ consists of series with coefficients in $V$. Choose a set of labels $I$ giving coordinates on $V$. Write $v_i=sum_(a in I) c_(a i) v_a$ for $v in V$. This fixes an affine chart on the Grassmannian. Use the unsigned tables of #result("11.14"), equivalently the labelled scalar evaluations of #result("E"). When $k$ is ordered take $tau$ positive infinitesimal and use the signed data of #result("11.15").
+
+#theorem("11.17", [Polynomial tests in a finite power])[
+For any integer polynomial $P$ in the $c_(a i)$ a single tensor power of $B(V)$ decides whether $P=0$ from the unsigned data. Over an ordered field the signed data give the sign of $P$. Suppose $P$ is computed from $1$ by $m$ steps of addition, negation and multiplication by an individual $c_(a i)$, with earlier results reusable. The required exponent is $O(log(m+2))$ with an absolute constant.
+
+For $k=RR$ the predicates on the chart determined by one finite power are exactly the Boolean combinations of rational polynomial equations in the unsigned case, and exactly the semialgebraic predicates over $QQ$ in the signed case.
+]
+
+The arithmetic here takes place in the labelled powers of a prescribed order. Compare the use of incidence constructions to encode arithmetic in matroid realization problems #citekey("KPY"). The exponent bounds the number of tensor factors. It does not bound the table size by that same number.
+
+#proof[
+*Coefficient spaces.* A lattice of the form $sum_j tau^j V_j [[tau]]$ with increasing subspaces $V_j$ eventually equal to the ambient space has independent coefficient spaces $V_j$ in orders $j>=0$. In a tensor product use the sums of products of spaces of total index at most $j$. This follows by choosing bases adapted to the filtrations. On any set of labels the projected rank of $V_j$ counts the Smith orders at most $j$, so is known from the unsigned table on its subsets. Signed data give all sign vectors of $V_j$. Require all coordinates to have order at least $j$, read signs at order $j$ and use zero for higher orders.
+
+Conversely these ranks recover the unsigned table. For signed data, prescribe a signed order at each label. At each distinct finite requested order $j>=0$ ask for a vector of $V_j$ with the requested signs on that group of labels and zeros at all higher ones, ignoring earlier labels. The sum of the corresponding terms realizes the request exactly. Negative orders are impossible. In any fixed power the coefficient spaces are row spans of matrices polynomial in the chart entries. Their ranks on subsets are determined by vanishing of minors, and their sign vectors by signs of minors, by the covector description of a represented oriented matroid #citekey("RZ"). Thus each fixed power has only finitely many possible data sets with the asserted kinds of defining conditions.
+
+*Reading sums of three values.* We will encode $M$ scalar variables by distinct subsets of $q=O(log(M+2))$ positions, of sizes $l$ and $l+1$. We may specify either size for each variable. Require that no subset be covered by the union of at most three others, and that any two subsets of size $l$ differ in at least four positions. This is a cover-free family #citekey("EFF"). To see existence, use independent random binary words of length $d$. For a specified word and at most three others, a position displaying one there and zero on the others has probability at least $1\/16$. Choose $d$ with $(M+1)^4 (15\/16)^d<1$. A union bound gives suitable words. Replace each zero by $1100$ and each one by $0011$, then add one extra position for the words intended to have size $l+1$, where $l=2d$. The required families can also be found by finite search.
+
+If $dim V=1$ the chart is constant. Otherwise two labels in $I$ give a projection of $B(V)$ onto $O(1,1)+tau O^2$. Use this projection on each of $q$ extra factors. On the binary labels it has basis $1,tau x$ with $x in {0,1}$. In the coefficient space of order $l+1$ of the resulting product, an entry at bit set $S$ is the vector
+$ sum_(J subset.eq S) X_J, quad X_J in V_(l+1-abs(J)), $
+where $V_j$ is zero for $j<0$, $k bold(1)$ for $j=0$, $V$ for $j=1$ and $k^E$ thereafter. All $X_J$ are independent.
+
+A scalar variable at a chosen $J$ of size $l$ is represented by $X_J in V$ with just one free basis entry at $a in I$, hence value $c_(a i)$ times that scalar at $i$. A variable of size $l+1$ is constant on all labels. We can impose this format, with all other $X_J$ zero, by coordinate zeros alone. Require zero on every set of size less than $l$ and on the unused sets of size $l$. This kills their coefficients by triangularity. Impose the desired basis zeros at each selected set of size $l$. A set of size $l+1$ contains at most one selected set of size $l$. If unselected, kill its constant by requiring zero at a basis entry where that smaller variable is zero. If selected, it contains no other selected set.
+
+Now taking the union of any one, two or three selected sets reads just the sum of their variables at any common label. A zero equation is therefore a single coordinate zero. Distinct copies and negatives can be introduced with equations of the same kind.
+
+*Arithmetic.* Store the starting variable $u$ and the intermediate results as constant variables. Negation and addition use sums of at most three distinct variables, introducing copies as needed. To multiply a result by $c_(a i)$, copy it into a variable of size $l$ at its basis entry $a$. Copy the value at $i$ back to a constant variable. This uses $M=O(m+1)$ variables and gives output $P u$. The input is free. Thus the output vanishes identically exactly when $P=0$. This is a rank test, adjoining the output coordinate to the prescribed zeros. For the sign require $u>0$ and read the output sign. All tests occur in exponent $1+q$. A higher power includes every lower one by fixing the extra labels, since each coordinate projection is onto $O$.
+
+Every rational polynomial after clearing denominators has such a finite calculation by summing monomials. Use a common exponent for a finite list. This proves the converse.
+]
+
+== A real four-sheet family
+
+The covariance calculation in the application notes, pages 21–22, produces the following instance of #link(<two-step-order>)[the order]. For $0<abs(t)<1\/2$ let
+$ V(t)=ker (2 t,2,-1-t,-1-t) subset RR^4. $
+Its basis labels $1,3,4$ give $c_(1 2)=-t$. In particular a coefficient vector of order one supported on the first two labels with both entries positive is possible exactly for $t<0$. In the model this is precisely the region of absolute alternating Morse count two. The count is zero on the other interval.
+
+#cor("11.18", [Sharp order of growth for a sign test])[
+For every $D>=2$ the least tensor exponent which determines the sign of
+$ (4t)^D-2 $
+on this family from the signed data has order $Theta(log D)$. The same bound holds for detecting equality to zero with the unsigned data.
+]
+#proof[
+Repeated multiplication by $t$ and two doublings per step use $O(D)$ operations in #result("11.17"). Conversely a basis matrix of the order has columns
+$ bold(1), quad tau(1,-t,0,0)^"T", quad tau(0,0,1,-1)^"T", quad tau^2 (0,1,0,0)^"T". $
+Indeed after removing the powers of $tau$ the determinant is a nonzero constant. In tensor exponent $r$ every coefficient space is generated by the columns of cost at most its index, with the powers of $tau$ removed. Every minor has degree at most $r 4^r$ in $t$. On a neighborhood avoiding the roots of the nonzero minors, all signed and unsigned data are constant by the coefficient-space argument.
+
+The point $t=2^(1\/D)\/4$ lies in the positive interval and has degree $D$ over $QQ$ by Eisenstein's criterion. If $r 4^r<D$ the entire table is therefore locally constant there, although the sign changes. This gives the lower bound.
+]
+
+Thus the full signed data determine the parameter by its rational cuts, and each fixed semialgebraic question over $QQ$ uses just one finite power. There is no uniform exponent for all such questions. In contrast all transcendental parameters have identical unsigned data in every power, since every minor above has rational coefficients.
+
+*A threshold in the square.* Write $v=(1,-t,0,0)$ and $w=(0,0,1,-1)$. On the labels $12,13,21,31,44$ the determinant of the columns
+$ 1, quad v_i, quad w_i, quad v_j, quad w_j $
+is $(1+t)(3t-1)$. Replacing the last column by $v_i v_j$ gives $-t(1+t)$. The costs of the original columns are $0,1,1,1,1$ and the new column costs two. Thus the projected colength is four except at $t=1\/3$, where it is five. Page 30 of the notes gives the corresponding sign test.
+
+*The whole square.* Put
+$ a=sqrt(5)-2, quad b=1\/3, quad c=sqrt(2)-1. $
+Unsigned data give seven classes. Each of $plus.minus a,plus.minus b,plus.minus c$ is a separate class and all other parameters give the same table. Signed data give fourteen classes. They retain the six individual points and separate the eight complementary open intervals in $0<abs(t)<1\/2$.
+
+To prove this, write $eta=(2t,2,-1-t,-1-t)$ and let $F_j$ be the coefficient spaces of the square. We have $F_0=RR bold(1)$ and
+$ F_1={ (u_i+v_j)_(i,j): u,v in ker eta }. $
+Under the nonsingular diagonal pairing with entries $eta_i eta_j$, one has $F_2=F_1^perp$ and $F_3=F_0^perp$. Indeed the pairings vanish by the product description in #result("11.17"), and the dimensions in degrees zero through four are $1,5,11,15,16$. Complementary minors therefore reduce all changes within either parameter interval to those of the five-column bases of $F_1$.
+
+Regard five selected labels $i j$ as edges in a bipartite graph on two copies of the four labels. A cycle gives a dependence by alternating signs. A forest has three components including isolated vertices. Form two triples by summing $eta$ on the left and on the right of each component. The five evaluations are independent exactly when the two triples are independent. In fact vanishing on the edges means $u$ and $-v$ are given by a common constant per component. The two triples impose the two equations on these constants, and common translation contributes the one-dimensional kernel. The signs of the basis determinants are also given, up to fixed signs and a common orientation, by the determinant of the first two columns of the two-row matrix of triples. To see this, fix one vertex value to zero and use edge differences and the other two component constants as coordinates. The resulting change has determinant $plus.minus 1$ by removing leaves. Append the two normal equations and expand along the edge differences.
+
+A triple with an empty part is zero or proportional to $(1,-1,0)$ up to permutation. It contributes no change, since no proper nonempty subset sum vanishes on the domain. With all parts nonempty the possibilities up to permutation and nonzero factors are
+$ (2,-1,-1), quad (-1-t,t,1), quad (t-1,2,-1-t), quad (1-t,2t,-1-t). $
+Every ordered pair of such partitions occurs by choosing a bipartite tree within each component. Taking the two-by-two determinants against the six permutations of the second triple gives, after discarding constant factors and factors without roots in the domain,
+$ 3t plus.minus 1, quad t^2 plus.minus 2t-1, quad t^2 plus.minus 4t-1. $
+Each root in the domain occurs simply in a determinant with no other root there. Pairing the first and last triples gives both linear factors, the second with the third or fourth gives the middle pair, and the third with the fourth gives the last pair. A nonvanishing determinant for comparison is given by two different placements of the first triple. Thus basis vanishing detects each of the six points, while the relative signs separate the complementary intervals on each side. The sign of $t$ itself was already detected in the first power.
+
+== The corresponding result for ordinary configurations
+
+For an ordinary labelled real vector configuration consider its matrix $U$ of columns, using the span as ambient space. Its matroid records which subsets are independent. Its oriented matroid records all sign vectors of the row space. Both conventions retain the labels. Tensor powers here are represented by the Kronecker powers of $U$.
+
+#cor("11.19", [Finite tests for projective predicates])[
+Fix the rank and number of labels. A predicate is determined by the matroid of one finite tensor power exactly when it satisfies two conditions. It is a Boolean combination of rational polynomial equations, and its truth is invariant under basis changes and nonzero column scalings. For the oriented matroid the corresponding class consists of rational semialgebraic predicates invariant under basis changes and positive column scalings.
+
+On a fixed normalized chart as below, arithmetic tests of size $m$ as in #result("11.17") use exponent $O(1+log(m+2))$, with constant allowed to depend on the format.
+]
+#proof[
+Necessity follows from the minors, as in #result("11.17"). For sufficiency choose basis columns, put them in identity form and join a basis label $a$ to a nonbasis label $i$ when the entry $c_(a i)$ is nonzero. The graph is known by basis exchanges. In the oriented case the signs are known by taking a row vector with just one positive basis entry and the others zero. Loops are detected on constant words. In positive rank the other first-power data are available in every power by fixing nonzero columns in the other slots.
+
+Choose a spanning forest. By successive column rescalings, compensating on the basis rows, put every forest entry equal to one, or to its sign in the oriented case. Only the remaining entries need to be tested. Work separately on each of the finitely many charts. If there is no cycle the normalized configuration is already given.
+
+Use one factor per component containing a cycle. Choose one basis label as root in each, giving a root word. In the row space on the product labels, store a scalar by setting every basis coordinate except the root word to zero. We need independent copies of such vectors, with the free entry also allowed at other basis words. At any common label word we must be able to set a sum of at most three evaluations to zero.
+
+These operations are available using $O(log(M+2))$ additional factors for $M$ copies. In one factor take two basis labels joined to the same nonbasis label by forest edges. Require zero on the other basis labels and keep these three labels. They give $(x,y,x+y)$ after correcting the known signs. In a product these restrictions are made on entire fibers, so they leave precisely the product of the restricted spaces. Prescribed sign changes on the remaining coordinates just change the corresponding output signs.
+
+Tensor with $q$ such factors. On their first two labels per factor the vectors at the binary words are independent. Set all but the $M$ selected words to zero, using distinct subsets of the same size as in #result("11.17"). In positions of a union of at most three selected sets read the third label, and elsewhere read the first label. This sums precisely the chosen vectors. Vanishing and implications of vanishing are matroid tests. Designated signs can be imposed by oriented matroid tests.
+
+Transfer a scalar between two basis words differing in one place along a two-edge forest path $a,i,a'$. Use a separate copy for each word. At the word with $i$ in that position, equality of the two values up to the known signs copies the scalar. To multiply by $c_(a i)$, transfer the input to $a$, use $i$ to compare with a copy at any forest neighbor of $i$, and transfer back to the root. This costs boundedly many copies. Negatives are supplied by zero sums at basis words. Thus all the arithmetic in #result("11.17") is available, proving sufficiency.
+]
+
+Even on the projective line the logarithmic order can be necessary. For the four columns after #result("11.16"), use the test $a^D=2$. At exponent $r$ the minors have degree at most $r 2^r$. Local constancy at $a=2^(1\/D)$ when $r 2^r<D$ gives the same lower bound as in #result("11.18").
+
 = Comparison with the plane <plane>
 
 The upper bound in #result("D") uses the junction. We give a family where removing that hypothesis changes the first derivative for every simultaneous plane functional. Throughout this section $f_s$ is any one such functional. Its values at other scales need not have been specified.
@@ -4448,6 +4550,7 @@ Indeed rescale $T$ to be primitive. Subtract $s b$ at each budget and take supre
 #bib("DF")[M. D’Anna and M. Fontana. #link("https://arxiv.org/abs/math/0605602")[_An amalgamated duplication of a ring along an ideal. The basic properties._] Section 2.]
 #bib("DM1")[H. Derksen and V. Makam. _Polynomial degree bounds for matrix semi-invariants._ #arxiv("1512.03393"), Theorem 1.8.]
 #bib("DM2")[H. Derksen and V. Makam. _Algorithms for orbit closure separation for invariants and semi-invariants of matrices._ #arxiv("1801.02043"), Section 2.2.]
+#bib("EFF")[P. Erdős, P. Frankl and Z. Füredi. #link("https://users.renyi.hu/~furedi/PUBS3/furedi_042_erdos_frankl_1985_r-cover.pdf")[_Families of finite sets in which no set is covered by the union of $r$ others._] Israel Journal of Mathematics *51* (1985).]
 #bib("EG")[OpenAI. _Euclidean geometry in the asymptotic spectrum of tensors._ 24 Nov. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L272-L493")[Sections 3.1–3.2], #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L237-L270")[Lemma 2.3] and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L14-L47")[shifted crossing].]
 #bib("EM1")[Y. El Maazouz. _The Gaussian entropy map in valued fields._ #arxiv("2101.00767"), Theorem 3.5.]
 #bib("EM2")[Y. Elmaazouz. _How to tropicalize a non-Archimedean lattice._ #arxiv("2512.12127"), Theorem 1.10.]
@@ -4464,6 +4567,7 @@ Indeed rescale $T$ to be primitive. Subtract $s b$ at each budget and take supre
 #bib("Kar")[T. Karam. _The interplay between bounded ranks of tensors arising from partitions._ #arxiv("2310.11356"), Theorem 1.9.]
 #bib("KLP")[D. Kazhdan, A. Lampert and A. Polishchuk. _Schmidt rank and singularities._ #arxiv("2104.10198"), Theorem A.1.]
 #bib("KMZ")[S. Kopparty, G. Moshkovitz and J. Zuiddam. _Geometric rank of tensors and subrank of matrix multiplication._ #arxiv("2002.09472"), Sections 3–4.]
+#bib("KPY")[L. Kühne, R. Pendavingh and G. Yashfe. _Von Staudt constructions for skew-linear and multilinear matroids._ #arxiv("2012.07361").]
 #bib("Kos")[G. Köstenberger. _Weingarten calculus._ #arxiv("2101.00921"), Theorem 26 and Section 3.]
 #bib("KW")[M. Keyl and R. F. Werner. _Estimating the spectrum of a density operator._ #arxiv("quant-ph/0102027").]
 #bib("LaM")[A. Lampert and G. Moshkovitz. #link("https://drops.dagstuhl.de/storage/00lipics/lipics-vol362-itcs2026/html/LIPIcs.ITCS.2026.90/LIPIcs.ITCS.2026.90.html")[_Slice rank and partition rank of the determinant._] ITCS 2026, Article 90, Theorem 3.]
@@ -4474,6 +4578,7 @@ Indeed rescale $T$ to be primitive. Subtract $s b$ at each budget and take supre
 #bib("Page")[D. N. Page. _Average entropy of a subsystem._ #arxiv("gr-qc/9305007").]
 #bib("Pip")[N. Pippenger. #link("https://scholarship.claremont.edu/hmc_fac_pub/237/")[_The inequalities of quantum information theory._] IEEE Transactions on Information Theory 49 (2003), 773–789.]
 #bib("Reb")[R. Reboulet. _Plurisubharmonic geodesics in spaces of non-Archimedean metrics of finite energy._ #arxiv("2012.07972"), Definitions 4.1.1 and 4.1.3, Section 5.1.]
+#bib("RZ")[J. Richter-Gebert and G. M. Ziegler. #link("https://page.math.tu-berlin.de/~felsner/Lehre/SemMatS/Literatur/RiGebertZiegler%3AOM-Handbook.pdf")[_Oriented matroids._] Handbook of Discrete and Computational Geometry, Chapter 6.]
 #bib("SC")[S. Chen. _Tensor semistability from rectangular Specht lattices._ #link("https://hexagonmath.org/pdf/2611.00911v1")[Hexagon 2611.00911v1], Lemma 3.]
 #bib("SDW")[K. Sakabe, M. L. Doğan and M. Walter. _Strassen’s support functionals coincide with the quantum functionals._ #arxiv("2601.21553").]
 #bib("Sen")[S. Sen. _Average entropy of a subsystem._ #arxiv("hep-th/9601132").]

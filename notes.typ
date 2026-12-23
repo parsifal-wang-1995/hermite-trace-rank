@@ -35,25 +35,27 @@
 }
 #let targets = (
   "Theorem A": 6,
+  "Theorem 11.17": 97,
+  "Corollary 11.18": 98,
   "Theorem 11.15": 90,
   "Theorem 11.14": 87,
   "Theorem 11.13": 86,
   "Lemma 7.6": 40,
-  "Theorem G": 118,
-  "Theorem F": 99,
-  "Corollary 12.4": 102,
+  "Theorem G": 122,
+  "Theorem F": 103,
+  "Corollary 12.4": 106,
   "Theorem B": 64,
   "Theorem E": 73,
   "Lemma 2.2": 6,
   "Lemma 2.3": 6,
   "Proposition 3.3": 14,
   "Proposition 4.3": 19,
-  "Corollary 13.6": 112,
-  "Theorem 13.9": 116,
-  "Theorem 13.8": 114,
-  "Theorem 13.7": 113,
-  "Theorem 13.1": 104,
-  "Theorem 12.2": 97,
+  "Corollary 13.6": 116,
+  "Theorem 13.9": 120,
+  "Theorem 13.8": 118,
+  "Theorem 13.7": 117,
+  "Theorem 13.1": 108,
+  "Theorem 12.2": 101,
   "Theorem 7.2": 33,
   "Corollary 3.4": 15,
   "Theorem 7.4": 37,
@@ -924,11 +926,12 @@ For $B_1$ mix in a small mass at $(1,1,3)$. The derivative of the entropy sum is
 == All tensor powers and the real signs
 For the orders on page 29, the tensor square gives projected colengths nine and eight on the labels $(i,5-i)$. Theorem 11.14 gives the general recovery result.
 
-Now take $t=plus.minus a$ on page 22 for any transcendental $0<a<1\/2$. The absolute alternating counts are two and zero. All projected colengths agree in *every* tensor power. The sheet coefficients are rational functions of $t$ over $QQ$, so each minor has the same order at both parameters.
+On page 22 take $t=plus.minus a$ with $0<a<1\/2$ transcendental. The absolute alternating counts are two and zero. Every projected colength in every power agrees, since each minor is polynomial in $tau$ with rational functions of $t$ as coefficients. In the common extension of Theorem 11.14 the residue field cannot be ordered. The ratio of the first two coefficients of the normal recovers a nonzero square on one path and a negative square on the other.
 
-Theorem 11.14 identifies the two labelled orders over a common valued extension. Its residue field cannot be ordered. Divide elements of order at least one by a scalar of order one and reduce. The hyperplane normal $(2t,2,-1-t,-1-t)$ recovers the residue of $t$ by its first two entries. The residue on one path is a nonzero square and on the other a negative square.
-
-With signs retained, a vector supported on the first two labels with both orders one and both signs positive exists exactly for $t<0$. On *all* powers the signed data recover $t$ itself. By Theorem 11.15 the common embeddings then preserve order, so the two residues of $t$ have the same rational cut.
+== Reading a threshold from signs
+Put $v=(1,-t,0,0)$, $w=(0,0,1,-1)$. The sign vector $(+, +, 0, 0)$ at order one occurs exactly for $t<0$ (Theorem 11.15). In the square take all orders at least one. The coefficients at order one are
+$ F_(i j)=A+B v_i+C w_i+D v_j+E w_j. $
+Require $F_(1 2)=F_(1 3)=F_(2 1)=F_(3 1)=0$ and $F_(2 2)>0$. The solutions are positive multiples of $(1-t,-1,t,-1,t)$. Hence $F_(4 4)$ gives the sign of $1-3t$. Any rational threshold can be tested in some power by Theorem 11.17. Each power has only finitely many outcomes. See Corollary 11.18 for a sharp bound.
 
 == A function with its critical scheme
 Write the gradient as a matrix times generators of a complete intersection ideal. For a minimal list of the same size, generation is equivalent to invertibility of the matrix at the closed point by Nakayama’s lemma. Real inertia can depend on this matrix.
