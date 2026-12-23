@@ -1394,37 +1394,43 @@ In characteristic zero it suffices to take $K=CC$. Use #result("7.5") on the equ
 
 == Tests with permutation symmetry
 
-Return to an ordinary functional on a $k$-leaf star over an algebraically closed field $K$. Put $Phi=exp(f\/(k b))$ on the equal-arm substar of #result("7.10"). Test all powers of two $d>=2$, taking limits for fixed $d$. The group $frak(S)_N$ permutes the slots of $V^(⊗ N)$, $V=K^d$, simultaneously on all $k$ legs.
+Keep the tree and residue tests of #result("7.10"). Let $k$ be the number of leaves, $m$ the number of edges and $Phi=exp(f\/W)$. Take $d>=2$ a power of two and $V=O^d$. The group $frak(S)_N$ permutes the slots of $V^(⊗ N)$ simultaneously at all leaves. Use lattice bases on direct summands.
 
 #cor("7.11", [Invariant tensors])[
-In characteristic zero, $f=Pi$ if and only if
-$ Phi(U)=dim S_lambda quad "for every" quad
- 0!=U in (S_lambda^(⊗ k))^(frak(S)_N), $
-where $lambda$ ranges over rectangles with $d$ rows of length $N\/d$ and $S_lambda$ is the Specht module. One can weaken the test to $log Phi(U)>=N log d-o_d (N)$ uniformly in $U$.
+For each $d,N$ fix any decomposition of $V^(⊗ N)$ into indecomposable $frak(S)_N$-stable direct summands over $O$. Then $f=Pi$ if and only if
+$ log Phi(U)>=N log d-o_d (N) $ <symmetric-test>
+uniformly over integral invariant tensors $U$ in products of $k$ chosen summands, allowing repetitions, with
+$ R_"tree"(overline(U))>=d^N\/(N+1)^(k d^2). $
+Here $R_"tree"$ is partition rank with the given tree cuts over an algebraic closure of the residue field.
 
-In any characteristic, for each $d,N$ fix any decomposition of $V^(⊗ N)$ into indecomposable $frak(S)_N$-modules. Then $f=Pi$ if and only if
-$ log Phi(U)>=N log d-o_d (N) $
-uniformly over invariant tensors $U$ in products of $k$ chosen summands, allowing repetitions, subject to $"slice rank"(U)>=d^N\/(N+1)^(k d^2)$.
+In residue characteristic zero there is an equivalent test. For $d$ dividing $N$ let $lambda$ be the rectangle with $d$ rows of length $N\/d$. Use just the rectangular Specht summand $S_lambda$ at all leaves. Test the #link(<symmetric-test>)[same inequality] on integral invariant tensors for which the reduction has nonzero joint projection onto shape $lambda$ on every internal cut. For a star this just requires nonzero reduction, and one may require $Phi(U)=dim S_lambda$ exactly.
 
-For fixed $d$ the invariant space in each test has dimension at most $binom(N+d^k-1,N)$.
+For fixed $d,k$ the invariant space in either test has dimension at most $binom(N+d^k-1,N)$.
 ]
+
 #proof[
-*Rectangles.* Use the Specht modules in Section 14. A nonzero invariant in the first test is semistable. Otherwise its unique destabilizing filtrations in #result("7.10") would be invariant on irreducible spaces, hence scalar. Thus $f=Pi$ implies the stated equality. By #result("5.4") one has $log dim S_lambda=N log d-O_d (log(N+1))$.
+First, for any primitive tensor $U$ on the leaves,
+$ R_"tree"(overline(U))<=m exp(Pi(U)\/W). $
+Put a minimizing representation in Smith coordinates over an extension. On edge $e$ mark every letter with $p_(e j)>=exp(-Pi(U)\/W)$, using #result("3.3"). In a tuple avoiding the marks the sum of the Smith orders is positive by the Gibbs formula. Remove the terms using marked letters, one edge at a time. Their total rank charged on that edge is at most the number marked, by factoring through the corresponding coordinates. The remaining array has strictly positive order since the vertices are integral. By the endpoint argument of #result("6.5") the same rank bound holds on reduction even if individual summands had denominators. It descends to the algebraic closure of the residue field by the weak Nullstellensatz. This proves necessity in the first test.
 
-Conversely take any semistable $T in V^(⊗ k)$. By #result("5.2") in characteristic zero, for all sufficiently divisible $N$ a product of determinant forms is nonzero on $T^(⊠ N)$. Each column has height $d$. On each leg map the word space to the dual of the span of all such determinant forms. This is equivariant. The span is the rectangular Specht module by the polytabloid description, and the invariant pairing identifies it with its dual. The resulting tensor $U$ is nonzero and invariant. The weakened test gives
-$ N log Phi(T)>=log Phi(U)>=N log d-o_d (N). $
-Use #result("7.10") after division by $N$.
+For sufficiency take a contraction $X$ of common dimension $d$ as in #result("7.10"). The tree partition rank of $overline(X)^(⊠ N)$ is $d^N$ by the uniform case of #result("6.3"), since the vertex powers remain semistable by #result("5.1"). Project $X^(⊠ N)$ on each leaf independently. There are at most $(N+1)^(d^2)$ summands per leaf, since the projections are linearly independent and equivariant endomorphisms are constant on simultaneous orbits of pairs of words. The projected arrays are invariant, and by subadditivity of partition rank some projection $U$ has the required rank on reduction. Thus
+$ N log Phi(X)>=log Phi(U)>=N log d-o_d (N). $
+Divide by $N$ to get full value. The dimension bound follows since the ambient invariant space has a basis of orbit sums indexed by counts on $d^k$ letters.
 
-*Arbitrary characteristic.* Write $Phi_max=exp(Pi\/(k b))$. For an ordinary tensor $U$ on the leaves its slice rank is at most $k Phi_max (U)$. Indeed put a minimizing representation over a valued extension in Smith coordinates. On leg $i$ mark every letter with $p_(i j)>=1\/Phi_max (U)$, using #result("3.3"). The sum of the Smith orders in every tuple avoiding the marks is positive by the Gibbs formula. On reduction only the marked slices are needed, at most $Phi_max (U)$ per leg. Integral leaf maps preserve this bound and the slice cover descends from the residue extension by algebraic closedness. This proves necessity.
+*Rectangles.* In residue characteristic zero take the rational isotypic projector for $lambda$ in the word basis. Its image is one copy of the Specht module. In Schur–Weyl duality #citekey("Kos") the other factor is the one-dimensional determinant power. The projector is self-adjoint and integral since every nonzero rational is a unit. The joint projection uses the same isotypic projector for slot permutations on the sites on one side of each cut. Orient these sides away from a root. The projectors commute by nesting or disjointness.
 
-For sufficiency again take semistable $T$. The slice rank of $T^(⊠ N)$ is $d^N$ by #result("5.1") and the uniform weight test, since a smaller slice cover would have total uniform mass below one. The number of summands on each leg is at most $(N+1)^(d^2)$, since their projections are linearly independent and equivariant endomorphisms are constant on simultaneous orbits of pairs of words. Project independently on every leg. All resulting tensors are invariant, and by subadditivity of slice rank some projection has at least the required rank. Apply the test to this projection and conclude as for rectangles.
+If the joint projection survives on reduction, #result("8.7") below, applied with $G=frak(S)_N$ and mass one on the all-rectangle assignment, gives
+$ Pi(U)>= W log dim S_lambda. $
+Only the lower bound is used. On a star the rank bound gives equality. By #result("5.4"), $log dim S_lambda=N log d-O_d (log(N+1))$, proving necessity.
 
-Finally the whole invariant space has a basis of orbit sums indexed by counts on $d^k$ letters. This gives the dimension bound, since the rectangular Specht module also embeds in the word space.
+Conversely take the same $X$ as above. For all sufficiently divisible $N$, at each reduced vertex a product of height-$d$ determinant forms is nonzero on the vertex power by #result("5.2") in characteristic zero. These forms belong to the rectangular Specht module by the polytabloid description in Section 14. Thus projecting every incidence at the vertex to shape $lambda$ gives a nonzero invariant tensor. Its flattening on each leg has full rank by irreducibility. The contraction of these projected vertex tensors is therefore nonzero, by induction from the leaves.
+
+This contraction is exactly the joint projection of the reduced leaf projection of $X^(⊠ N)$. Indeed the map from a cut index to its descendant physical indices intertwines slot permutations. Moving the projector through this map inserts it at the cut, where self-adjointness and idempotence allow it on both ends. Repeat from the root outward. Thus the projection $U$ on the leaves alone passes the hypothesis. Apply the #link(<symmetric-test>)[test] to it and use #result("7.10") after division by $N$.
 ]
 
-The rank hypothesis cannot simply be replaced by large dimensions of the summands. In characteristic two take the binary words of length $2m$ with exactly $m$ ones. Their span is an indecomposable summand by #citekey("Gill"), Theorem 2(b), applied to $(m,m)$. It has dimension $binom(2m,m)>=2^(2m)\/(2m+1)$. Yet the sum of its words is fixed, so taking it on each leg gives a fixed tensor of slice rank one.
+The rank hypothesis cannot simply be replaced by large dimensions of the summands. In characteristic two take the binary words of length $2m$ with exactly $m$ ones. Their span is an indecomposable summand by #citekey("Gill"), Theorem 2(b), applied to $(m,m)$. It has dimension $binom(2m,m)>=2^(2m)\/(2m+1)$. Yet the sum of its words is fixed, so taking it on each leg gives a fixed decomposable tensor.
 
-Whether the first test holds for every local functional over $CC$ remains open.
+Whether the rectangular test holds for every local functional over $CC$ remains open.
 
 For three leaves we can bound any possible discrepancy directly by the optimizing probabilities. The following estimate applies also at nontrivial valuations.
 
