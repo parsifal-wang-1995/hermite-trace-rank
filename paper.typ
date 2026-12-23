@@ -920,7 +920,7 @@ For $Y$ the cost is between $B_N (N\/4)$ and $2 B_N (N\/4)$. Contract the middle
 
 = Which values are forced by the local rules? <uniqueness>
 
-The #link(<central-formulas>)[three formulas] identify the largest functional. We now study the other possible values. Every functional agrees with the maximum on a line. For a star we reduce uniqueness to a test on ordinary semistable tensors of equal dimensions. Lower bounds for asymptotic subrank give partial results on this test.
+The #link(<central-formulas>)[three formulas] identify the largest functional. We now study the other possible values. Every functional agrees with the maximum on a line. On any finite tree we reduce uniqueness to a test with a common edge dimension and semistable reductions at the vertices. On a star, bounds for asymptotic subrank give partial results on this test.
 
 == Reconstruction along a segment
 
@@ -1306,39 +1306,29 @@ By the comparison theorem in #result("7.8"), a power of $overline(Y)$ with subex
 
 For a point satisfying all tests, the rank bound of #result("7.5") holds. A nonzero residue tensor admits a lift with the same cut ranks by lifting a minimal tree representation. Apply #result("6.1") to this lift. Thus $W log psi$ extends to the required $H$. Necessity follows by testing the diagonal.
 
-*Lifting maximality.* By #result("3.3") the largest functional always satisfies the inequality with $H=Pi_k$. All generators surviving on reduction have order zero. Conversely suppose this inequality holds. In equal characteristic it implies equality with $Pi$ on the trivially valued subfield above, so the extension assertion applies.
-
-In mixed characteristic pass to the completion by the continuity argument in #result("2.4"). The inequality persists by approximation with fixed reduction. Continue to write $K$ for the complete field. Take a nonzero leaf tensor $T$ over $K$. As above, use a minimizing network over a valued extension with residue field algebraic over $k$. The finitely many vertex residues lie in a finite extension $l\/k$.
-
-Lift these entries from a finite extension $E\/K$ of degree $[l:k]$, with integral basis $u_i$ reducing to a basis of $l\/k$. To construct it, take a tower adjoining one residue generator at a time. Lift each monic minimal polynomial and adjoin a root. Its reduction has full degree, so the powers below that degree give a basis with independent residues. They generate the valuation ring since a linear combination has the minimum order of its coefficients. Choose a root with the prescribed residue, possible by factoring the lift in the algebraic closure and reducing. This works also for inseparable residue generators. The field $E$ itself is separable over $K$. Use a common algebraically closed extension for these choices.
-
-Form the polynomial network $X(Z)$ with vertex lifts in $E$, using variables for all diagonal edge entries and separate variables for the nonzero vertex errors, as in the first proof. At orders $b$ given by the actual entries and errors, use the network over $l$ with the vertex reductions, setting the errors to zero and the edge entries to Gauss variables. It is minimizing and has value $Pi_K (T)$. Indeed the vertex tests of #result("4.3") are unchanged. They force full rank at each incidence by positivity of all probabilities, so the tree representation is minimal. Apply #result("2.5") to this residue network. Its largest Gauss value is given by #result("A"). For every $N$ some coefficient $C$ of $Z^m$ in $X^(⊠ N)$, using no error variables, satisfies
-$ Pi_l (overline(C))-s m dot b >= N Pi_K (T)-O(log(N+1)). $
-
-Extend $f$ to the valued algebraic closure of $K$. Expand $C=sum_i u_i C_i$ with integral $C_i$ over $K$. On reduction the sum bound and our hypothesis give
-$ Pi_l (overline(C))<=max_i f(C_i)+O(1)<=max_sigma f(sigma C)+O(1), $
-where $sigma$ runs through embeddings of $E$ over $K$. Indeed they are isometric by completeness, and inverting the fixed matrix $(sigma u_i)_(sigma,i)$ expresses each $C_i$ as a linear combination of conjugates with bounded denominators. The constants are independent of $N$.
-
-For each $sigma$ pull the extended functional back to $E$ along $sigma$. By #result("2.5") at least one of the finitely many resulting largest Gauss extensions gives $X(Z)$ value at least $Pi_K (T)$ at $b$. The differentiable upper bound of the first proof again gives equality and differentiability. Extend this chosen functional from $E$ to the field of the actual optimizer and apply #result("2.6") there. Its value on $T$ is $f(T)$ since $T$ is over $K$. Thus $f(T)=Pi_K (T)$. Use #result("7.5") to conclude.
+*Lifting maximality.* By #result("3.3") the largest functional satisfies the inequality with $H=Pi_k$. All generators surviving on reduction have order zero. Conversely apply the inequality to the networks in #result("7.10") below. Their reductions have full value by #result("4.3"), so the inequality forces all these tests. The proof of #result("7.10") uses only the field construction in the first proof above.
 ]
 
 For a product of edge wires the analogous lower bound always holds. Suppose an integral array on the vertices reduces to such a product. Root the tree at $r$. For each edge $x y$ directed away from $r$, supply a wire of the same size from $r$ to $x$ and contract its label with the original one at $x$. Leave edges starting at $r$ unchanged. On reduction the result is a product of wires from $r$ to the children. Its flattening at $r$ is invertible modulo the maximal ideal, so an integral map at $r$ gives the exact product. Subtracting the supplied costs leaves precisely the sum of the original edge costs.
 
-== A single family of tests for a star
+== Semistability at the vertices
 
-Use $k>=3$ leaves. Over an algebraically closed field call an array on the leaves *semistable* if the uniform probabilities satisfy the test in #result("4.3") with one block on each leg. This is the usual semistability under the product of the special linear groups by the weight criterion. We also use this definition with a passive space at the center.
+Take a finite tree with at least three leaves and length $W$. Suppress all vertices of degree two for the test. Over a field call a tensor with specified active legs *semistable* if, over an algebraic closure, the uniform probabilities pass #result("4.3") with one block on each active leg. This is the usual semistability for the product of the special linear groups by the weight criterion. One additional leg can be passive.
 
-#theorem("7.10", [Equal dimensions and equal lengths])[
-For an ordinary functional on a star over an algebraically closed field, equality with $Pi$ everywhere is equivalent to the following test on one fixed substar of equal positive arm lengths $b$, centered at the junction,
-$ f(T)=k b log n quad "for every semistable " T in (K^n)^(⊗ k), quad n>=1. $
-It suffices even to test powers of two for $n$.
+Choose a positive integer $n$. At each internal vertex take a tensor with one leg of dimension $n$ per incidence. Contract along the internal edges by identity pairings, leaving one index at each leaf. Equivalently put an identity at each leaf too. Call the result $X$. Require integral vertex entries and semistability of the reduction at *each* internal vertex. Write $k_0$ for the residue field in this section.
 
-Consequently uniqueness on all $k$-leaf stars over all valued fields of a given residue characteristic is equivalent to $Phi(T)=n$ in this test for every spectral point over algebraically closed fields of that characteristic satisfying
-$ Phi(X)<= (product_i n_i (X))^(1\/k). $
-In characteristic zero it suffices to take $K=CC$.
+#theorem("7.10", [A uniform dimension on the whole tree])[
+Over any valued field, a local functional $f$ equals $Pi$ everywhere on the tree if and only if
+$ f(X)=W log n $
+for all the contractions just described. It suffices to test powers of two for $n$ and one integral lift for each choice of residue tensors.
+
+For an ordinary functional on a star with $k>=3$ leaves it suffices to test on one fixed substar of equal positive arm lengths $b$ centered at the junction. Here the test reads
+$ f(T)=k b log n quad "for every semistable " T in (K^n)^(⊗ k). $
 ]
 
-The reduction uses repetition as in Barez #citekey("Ba"), Lemma 4.1. We need nested prefixes and a way to eliminate the passive space. We give the two constructions first.
+The distinction between an edge and a physical leg matters in this statement. Projecting an internal edge to a prefix of its coordinates need not be a local operation on the given tensor. We will realize sums of these projections as coefficients of a single polynomial network. The proof uses repetition as in Barez #citekey("Ba"), Lemma 4.1, at both ends of each edge.
+
+*Two constructions over an algebraically closed field.* Here write $K$ for this field.
 
 *Symmetries.* If a tensor fails the uniform test, choose weights with minimum support sum at least zero and sum of normalized traces at most $-1$, minimizing the sum of normalized squared norms. Here a normalized trace is the average of the weights on one leg, and the squared norm uses their squares. Such a witness exists by shifting and scaling a violating test, then using finitely many support patterns. It is unique as a tuple of filtrations. Indeed split two such filtrations simultaneously. The midpoint is feasible since the minimum support sum depends only on the filtrations, and strict convexity forces agreement. Thus any symmetry, including one acting invertibly on the passive space, preserves these filtrations.
 
@@ -1353,40 +1343,58 @@ Indeed a minimizing witness would be invariant under the independent $GL(M_(i h)
 $ nu_q (U)<=sum_i M_(p_i)(q_i)<=sum_(i,h) frac(m_(i h),D) "tr"(r_(i h)), $
 contradicting the witness.
 
-*Removing a passive space.* Let $X$ be semistable with passive dimension $l$. Choose a prime $q$ larger than $k,l$ and different from the characteristic. On $K^q$ use the cyclic shift on indices modulo $q$ and the diagonal map $e_j mapsto zeta^j e_j$ for a primitive $q$th root $zeta$. On the $k$ new factors act by the simultaneous shift and by simultaneous diagonal powers with exponents $1,dots,1,1-k$. There are $q^(k-2)$ independent fixed tensors. Use the orbit sums for translation on tuples with weighted index sum zero modulo $q$. Map the passive space injectively into their span, and group one new factor with each leaf to get $Y$. For every ordinary functional,
-$ f(Y)<= f(X)+W log q, $
-by supplying wires to the center.
+*Removing a passive space.* Let $X$ be semistable with $k>=3$ active legs and passive dimension $l$. Choose a prime $q$ larger than $k,l$ and different from the characteristic. On $K^q$ use the cyclic shift on indices modulo $q$ and the diagonal map $e_j mapsto zeta^j e_j$ for a primitive $q$th root $zeta$. On the $k$ new factors act by the simultaneous shift and by simultaneous diagonal powers with exponents $1,dots,1,1-k$. There are $q^(k-2)$ independent fixed tensors. Use the orbit sums for translation on tuples with weighted index sum zero modulo $q$. Map the passive space injectively into their span, and group one new factor with each active leg to get $Y$. The orbit sums are defined over the prime field.
 
 The tensor $Y$ is semistable. A minimizing witness would be invariant under both simultaneous operations. On each leg the shift and the indicated diagonal power generate the full matrix algebra, since the eigenvalues are distinct. The filtrations therefore come from the old active spaces, repeated $q$ times. Their minimum support sum is unchanged by the passive injection, contradicting semistability of $X$.
 
 #proof(of: [#result("7.10")])[
-By #result("4.3") the largest functional passes the test. If a semistable tensor of equal dimensions $n$ has smaller value, take its direct sum with a diagonal of size $2^a-n>=0$. This is again semistable, since the largest functional takes the full value by the sum rule and #result("4.3") applied to identity pairings. The strict gap persists. Thus testing powers of two suffices.
+*Necessity and padding.* Semistability forces full rank on every active leg, as in #result("5.1"). Contracting from the leaves therefore gives full cut ranks even on reduction. With all pairings equal to the identity, #result("4.3") gives the claimed value for $Pi$.
 
-Suppose the test holds. For semistable tensors of equal dimensions it holds also on the full star of lengths $w_i$. Indeed shortening arms from $b$ costs at most the total shortening times $log n$ by wires. This forces equality at lengths $t w_i$ for sufficiently small positive $t$. Convexity under radial scaling as in #result("7.6") then forces equality at $t=1$. By the passive construction we get $f(X)=W log D$ also for semistable tensors with active dimensions $D$ and any passive index.
+Pad every internal tensor by the same diagonal summand to reach a power of two. Each padded reduction is semistable. Indeed on a star with that one vertex the sum rule gives the full value for the largest functional, so the identity pairings are minimizing. Apply #result("4.3"). On contracting the padded network the internal block labels must all agree by connectedness. Hence the output is the full direct sum of $X$ and the additional diagonal. Any strict gap persists.
 
-Take an arbitrary nonzero leaf array $T$. Extend to an algebraically closed valued field with all real values and unchanged residue field $K$ as in #result("7.9"), extending $f$ by #result("2.4") and denoting the extension by $g$. For an integral array $X$ with semistable reduction of equal active dimensions $D$, we have
-$ g(X)>= W log D. $
-Indeed the ordinary functional of #result("7.6") agrees on this reduction with the limit of $f$ on its constant lift under radial scaling. The preceding equality holds throughout the scaling interval by the wire bound.
+*Changing lifts.* Use #result("2.4") to extend $f$ to an algebraically closed valued extension with all real values and residue field $overline(k_0)$, as in #result("7.9"). Continue to write $f$ for the extension. A test attaining $W log n$ keeps this value under every change of its vertex entries of strictly positive order. Indeed replace the nonzero changes by separate variables of the given orders. For all strictly positive variable orders the largest Gauss extension of $f$ gives value at most $W log n$ by the integral representation. It gives at least this value by the constant coefficient of every power in #result("2.5"). Apply #result("2.6") to specialize. This proves the assertion on choosing one lift, and allows arbitrary lifts in the extension for residue tests over $k_0$.
 
-As in #result("7.7") write the optimum for $T$ as a primitive central tensor $U$ with diagonal matrices of Smith orders $alpha_(i j)$, removing the leaf isometries. Put
-$ c_i=w_i log sum_j exp(-s alpha_(i j)\/w_i), quad
- p_(i j)=exp((-s alpha_(i j)-c_i)\/w_i). $
-The reduction of $U$ passes the test with these probabilities. Choose positive rational feasible lists $r_i$ with the same ties and $r_(i j)<=exp(epsilon)p_(i j)$ as in #result("5.1"). Use common denominator $D$.
+*Passive factors.* Whenever the tests hold for residue tensors in an intermediate field $l$ between $k_0$ and $overline(k_0)$, they also hold with passive spaces at the internal vertices. In fact choose one prime $q$ large enough for the passive construction at all vertices. The injections there use only zero and one, so are defined over $l$. Lift them and supply one wire of size $q$ on each edge. At each internal vertex contract the passive leg with the new incident indices by this injection. The result is a test of dimension $n q$, since the new vertex reductions are semistable. Its value is at most the old value plus $W log q$. The integral representation gives the matching upper bound $W log n$ for the old value.
 
-At power $N$ sort each leg by decreasing product probabilities $r_i^(⊗ N)$. These lists pass the flag test on the reduced power by #result("5.1"). Apply the prefix construction with denominator $D^N$ directly to $U^(⊠ N)$ over the valuation ring. The reduction is semistable, so the sum has value at least $N W log D$. There are only polynomially many tuples of heights because equal letter counts give equal products.
+*Descent of the residue tests.* For a finite Galois extension $l\/k_0$ take a test over $l$ without passive factors. Form the grouped tensor product of all its conjugate networks. The reductions at the vertices are semistable by #result("5.1"). The product descends to $k_0$. Indeed the Galois group permutes the factors semilinearly. Use invariant bases on each incidence by the orbit argument in #result("2.8"), taking dual bases at opposite ends of each internal edge. At leaves use the corresponding changes on the physical indices. These changes all lift to integral invertible changes, preserving the pairings and the value. Thus the product of arbitrary lifts of the conjugates has full value by the preceding test over $k_0$. Each factor has its own upper bound, so equality holds for each. This proves the tests over the separable closure, including the passive version.
 
-Fix one tuple, and let $a_i$ be the largest total Smith order among the words retained on leg $i$. Projection and diagonal inversion after clearing denominators bound the value of the projected central power by $N f(T)+s sum_i a_i$. In fact the diagonal map canceling the retained entries up to a common scalar of order $a_i$ is integral. Each multiplicity is at most $D^N$ times the smallest retained product of the $r_i$. Applying the comparison to the word attaining $a_i$ gives
-$ w_i log m_(i h_i)<=N w_i log D+N w_i epsilon-s a_i-N c_i. $
-Adding the wires, then summing over the polynomially many tuples at logarithmic cost, yields
-$ N W log D<=N(f(T)+W log D+W epsilon-Pi(T))+O(log(N+1)). $
-Let $N$ tend to infinity and $epsilon$ to zero. This proves equality on all leaf arrays and hence everywhere by #result("7.5").
+Now let $l$ be finite purely inseparable over the separable closure $k'$ of $k_0$. Fix a lift $X$ of a test over $l$. At each vertex with reduction $Z$ write
+$ Z^(⊠ N)=sum_i u_i Z_(i N) $
+in a fixed $k'$-basis $(u_i)$ of $l$. Use the list of $Z_(i N)$ as one tensor over $k'$ with a passive index $i$. It is semistable since a passive contraction over $l$ gives the semistable power. By the passive tests over $k'$ the network on these lists has value $N W log n$ for any lift.
 
-Finally use #result("7.5") on the equal-arm star, #result("2.4") for algebraic closure and #result("7.7") for passage to valued fields. The converse uses ordinary fields themselves.
+There is a lift of value at most $N f(X)+O(log(N+1))$. As in #result("2.8"), write $1⊗Z=Z⊗1+R$ in $l⊗_(k') l$. The entries of $R$ belong to the nilpotent kernel of multiplication. In the $N$th power only a bounded number of slots use $R$. Taking the coefficient of $u_i$ in the second factor expresses $Z_(i N)$ over $l$ by polynomially many terms with copies of $Z$ outside a bounded set of slots. Lift these expressions using the given vertex of $X$ in every untouched slot, lifting the remaining bounded arrays integrally. Expand the contraction. In each term take the union of the exceptional slots over all vertices. Outside it there are intact copies of $X$, while the remaining tensor has bounded format and integral entries. The sum bound proves the estimate. Divide by $N$. We have now proved the tests over $overline(k_0)$ for all lifts, also with passive factors.
+
+*From arbitrary edge probabilities to uniform ones.* It suffices to prove equality on the leaf tensors by #result("7.5"). Take a nonzero one, $T$, and use a minimizing representation over the extension in Smith coordinates as in #result("7.9"). By #result("4.1") the leaf matrices have integral left inverses. Replacing them by identities gives restrictions both ways. Write
+$ c_e=w_e log sum_j exp(-s alpha_(e j)\/w_e), quad
+ p_(e j)=exp((-s alpha_(e j)-c_e)\/w_e). $
+The vertex reductions pass their flag tests with these probabilities. As in #result("5.1") choose rational feasible lists $r_e$ with the same ties, $r_(e j)<=exp(epsilon)p_(e j)$ and common denominator $D$. Choose them simultaneously at both ends by intersecting the finitely many rational polyhedra.
+
+Replace each Smith entry by an independent variable $Z_(e j)$, giving a polynomial network $Y(Z)$. Let $g(b)$ be the value of this array in the largest Gauss extension of $f$ at variable orders $b$. The integral vertices give
+$ g(b)<=sum_e w_e log sum_j exp(-s b_(e j)\/w_e). $ <gauss-network-bound>
+We show equality at $b=alpha$.
+
+In power $N$ order the words on each edge by the products $r_e^(⊗ N)$, using the same order at both ends. By #result("5.1") these probabilities pass the flag tests. Apply the prefix construction to each internal vertex power with denominator $D^N$, using the same sizes
+$ m_(e h)=D^N Delta (r_e^(⊗ N))_h $
+at the two ends. Take identity leaves of dimension $D^N$. The new network has value $N W log D$ by the passive tests. On each edge only polynomially many heights occur, since equal letter counts give equal products.
+
+Expand by one choice of height on each edge. The two ends must use the same block. Contracting the multiplicity indices leaves a wire of size $m_(e h)$ between the ends, including on a pendant edge. Apart from these wires and coordinate embeddings the term is the original vertex power contracted with identities on the retained prefixes. This last tensor is a sum of coefficients of $Y(Z)^(⊠ N)$. Indeed a monomial specifies the letter counts on every edge, and each prefix used is a union of whole count classes.
+
+Let $a_e$ be the largest total Smith order in the retained prefix. By #result("2.5") each retained coefficient has value at most $N g(alpha)+s sum_e a_e+O(log(N+1))$. The multiplicity is at most $D^N$ times the smallest retained probability. Comparing with the word attaining $a_e$ gives
+$ w_e log m_(e h)<=N w_e log D+N w_e epsilon-s a_e-N c_e. $
+Add the wire costs and sum the polynomially many terms. This gives
+$ N W log D<=N(g(alpha)+W log D+W epsilon-Pi(T))+O(log(N+1)). $
+Sending $N$ to infinity and $epsilon$ to zero proves equality in the #link(<gauss-network-bound>)[Gauss bound]. The upper bound is differentiable and $g$ is convex. Hence #result("2.6") gives $f(T)=g(alpha)=Pi(T)$ on restoring the actual Smith entries.
+
+*Equal arms on a star.* For an ordinary functional suppose the test holds on the equal-arm substar. Shortening arms from $b$ costs at most the total shortening times $log n$ by wires. Thus the test holds for arm lengths $t w_i$ for every sufficiently small $t>0$. Convexity under radial scaling as in #result("7.6") forces equality at $t=1$. Apply the result for the full tree.
 ]
+
+Consequently uniqueness on all $k$-leaf stars over all valued fields of a given residue characteristic is equivalent to $Phi(T)=n$ in the equal-arm test for every spectral point over algebraically closed fields of that characteristic satisfying
+$ Phi(X)<= (product_i n_i (X))^(1\/k). $
+In characteristic zero it suffices to take $K=CC$. Use #result("7.5") on the equal-arm star, #result("2.4") for algebraic closure and #result("7.7") for passage to valued fields. The converse uses ordinary fields themselves.
 
 == Tests with permutation symmetry
 
-Keep the ordinary functional and algebraically closed field of #result("7.10"). Put $Phi=exp(f\/(k b))$ on the equal-arm substar. Test all powers of two $d>=2$, taking limits for fixed $d$. The group $frak(S)_N$ permutes the slots of $V^(⊗ N)$, $V=K^d$, simultaneously on all $k$ legs.
+Return to an ordinary functional on a $k$-leaf star over an algebraically closed field $K$. Put $Phi=exp(f\/(k b))$ on the equal-arm substar of #result("7.10"). Test all powers of two $d>=2$, taking limits for fixed $d$. The group $frak(S)_N$ permutes the slots of $V^(⊗ N)$, $V=K^d$, simultaneously on all $k$ legs.
 
 #cor("7.11", [Invariant tensors])[
 In characteristic zero, $f=Pi$ if and only if
