@@ -4460,6 +4460,43 @@ For $p=p_e$ a type $q$ has at most $exp(N H(q))$ words of individual probability
 
 For a shared label $T=sum_i sqrt(p_i)e_i^(⊗ k)$ with positive probabilities, the positive-budget rate of #result("17.4") is $max_(q:D(q||p)<=2a) H(q)$. For the upper bound retain the types with $D<=2a+eta$ and then decrease $eta$ to zero. For the lower bound project all legs to one common type with $D<2a$. The squared norm retained is $exp(-N D+o(N))$, so the relative error tends to zero. The normalized projection has uniform spectra of rank $exp(N H(q)+o(N))$ on every cut. Apply #result("17.2") as above and take limits.
 
+== All cuts separating two specified sites <terminal-cuts>
+
+Here is a crossing family accessible in every characteristic. Fix sites $A,C$ of a nonzero $k$-tensor $T$ and take *all* $2^(k-2)$ cuts separating them. For $k>=4$ this family contains crossing cuts. For $k>=5$ no orientation satisfies the #link(<cut-differences>)[difference condition]. Indeed choose three distinct sites $j$ outside the pair. Among the three cuts isolating ${A,j}$, two must be oriented toward the same terminal. Their chosen sides cross and their differences contain neither terminal.
+
+Write $Z=T^(⊠ N)$. Contract each of its other $k-2$ grouped legs with an independent vector of Gauss variables of order zero. Call the resulting matrix $M_N$, with Smith list $alpha^(N)$. Over the ground field use sums of ranks charged on the allowed cuts, for exact decomposition and for an error of order greater than $N b$, $b>=nu(T)$. For the Smith cost use a sum of $rho_s (Y)=sum_j exp(-s alpha_j (Y))$ on the respective cut matrices, in an exact decomposition.
+
+#theorem("17.5", [Contraction to two sites])[
+For infinite residue field each cost lies between the corresponding quantity below and $2^(k-2)$ times that quantity. For finite residue field allow a further factor $O_T (N+1)$ in the upper bound.
+$ "rank" M_N, quad
+ abs({j:alpha_j^(N)<=N b}), quad rho_s (M_N). $
+For the Smith cost take an infimum. The exact rank bounds include border rank over the algebraic closure.
+
+The three normalized log costs converge, independently of valued extension. For the first and third the limits are the suprema of the normalized logs of the corresponding matrix quantities. For the precision problem the limit is
+$ g(b)=sup_(N>=1) max_(p dot alpha^(N)<=N b) frac(H(p),N), $
+using probabilities on the finite Smith entries. The Smith rate is $sup_(b>=nu(T))(g(b)-s b)$.
+]
+
+#proof[
+*Lower bounds.* Every allowed cut places the two remaining sites on opposite sides, so contraction acts by integral maps on that matrix. Use subadditivity, or for precision use that an error of order greater than $N b$ leaves the Smith entries through $N b$ unchanged. In the border case the minors of every contraction vanish above the rank bound, a closed condition.
+
+*Mixed derivatives.* Factor $M_N=U D V$ by Smith elimination over the Gauss field, with $U,V$ integral and $D$ diagonal on the finite directions. For each of the contracted sites differentiate once, with respect to the variable of the desired coordinate. The combined derivative is that entry of $Z$, without factorials. Apply the product rule to $(U D)V$. A term where the derivatives on a subset $J$ hit $U D$ and the rest hit $V$ factors across the cut with $A$ and $J$ together. Column $j$ of the differentiated $U D$ has order at least $alpha_j^(N)$ and the other factor is integral. Indeed these derivations preserve every lower order bound, as in #result("8.11"). This proves all three upper bounds over the Gauss field, discarding terms of order above the budget for precision.
+
+*Descent.* The factors are obtained by pivoting at successive entries of minimum order. The product of the first $i$ pivots up to sign is an $i$-minor of $M_N$. The algorithm uses only divisions by these pivots. Hence the factors and their indicated derivatives are rational expressions with denominators products of these minors. Specialize the variables to integral scalars keeping the Gauss orders of the selected minors. All lower bounds persist since polynomial numerators cannot decrease in order.
+
+To do so avoid the zeros of the product of the reduced minors, each first divided by a coefficient of least order. The total degree is at most $(k-2) r(r+1)\/2$ with $r="rank" M_N$. For infinite residue field this is possible immediately. Otherwise pass to a residue extension of cardinality greater than this degree, of degree $O_T (N+1)$. Lift a monic irreducible polynomial defining it. On the resulting algebra the minimum coefficient order in the power basis is multiplicative by reduction of primitive factors, so this gives a valued field with the specified residue extension.
+
+Project each term to the coefficient of one in that basis. On each paired column and row expand the column in the basis and fold the corresponding multiplication coefficients into the row. They are integral. This repeats each direction at most the extension degree times without decreasing its lower order bound. It fixes $Z$ and preserves the error, proving descent.
+
+*Limits.* Specializing the covectors to products on separate groups of copies shows that every Smith prefix of $M_(N+L)$ is at most that of $M_N ⊗ M_L$, by the Gauss rule for minors. In particular rank and $rho_s$ are supermultiplicative by #result("2.2"). The first and third limits follow, with finite exponential bounds from the format and the least order $N nu(T)$.
+
+The uniform law on orders at most $N b$ proves the precision upper bound. For the reverse bound fix a block length $n$ and a law $p$ of mean order strictly below $n b$. Take $j$ such blocks and fewer than $n$ remaining copies. In the product Smith lists the words of counts $j p+O(1)$, using a minimum order on the remainder, give $exp(j H(p)+o(j))$ entries of orders at most $N(b-delta)$ for some $delta>0$, where $N$ is the total length. By the prefix comparison the average over that many first entries of $M_N$ is at most $N(b-delta)$. Since none is below $N nu(T)$, at least a fraction $delta\/(b-nu(T))$ lie at or below $N b$. Approach equality of the mean by mixing in a minimum entry. At $b=nu(T)$ use only minimum entries, whose entire multiplicity persists by the prefix inequality.
+
+Finally the Gibbs formula on each finite Smith list and interchange of suprema give the claimed transform.
+]
+
+Thus a single matrix sequence detects these three rates without a choice of tree. The conclusion assumes the whole family of separating cuts. For example the product rule for derivatives can put any subset of the differentiated sites on the same side as $A$.
+
 = An optimizing tree <optimizer>
 
 == Reduction to a single tree

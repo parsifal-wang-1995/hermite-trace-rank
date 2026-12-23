@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 184 pages](paper.pdf) · [**Application notes** · 32 pages](notes.pdf)
+[**Paper** · 185 pages](paper.pdf) · [**Application notes** · 32 pages](notes.pdf)
 
 **First reading.** The [31-page foundation edition](#sources-and-history) collects the main theorem and proof. In the full paper read Sections 2–6, then the [path argument](paper.pdf#page=31). Start the notes with [two roots, 0 and 2](notes.pdf#page=4).
 
@@ -50,10 +50,11 @@ For the roots $0,2$ normalize $v(2)=1$ and put the indices at pairwise distance 
 
 | Question | Result |
 | --- | --- |
-| Can crossing cuts improve asymptotic partition rank? | In characteristic zero one tree attains the unrestricted exact and border rates. [Theorem J](paper.pdf#page=154) · [Theorem K](paper.pdf#page=163) |
-| What changes with precision? | One tree still suffices for valuation error in residue characteristic zero and for Frobenius error over $\mathbb C$. The best split can change over $\mathbb Q_p$. [Theorem 17.3](paper.pdf#page=159) · [Theorem 17.4](paper.pdf#page=161) · [Theorem 19.2](paper.pdf#page=170) |
-| Which comparisons hold for every tensor? | With scales adding up, test six wires and one diagonal on four sites. A common cyclic order on the right reduces the test to distances. For compatible refinements in residue characteristic zero, shared labels suffice at degrees up to five. [Theorem L](paper.pdf#page=174) · [Theorem M](paper.pdf#page=175) · [Corollary 19.8](paper.pdf#page=180) |
-| What do separate matrix rates satisfy? | On five sites [Cohen’s Schmidt-rank cone](https://arxiv.org/abs/2612.33726) persists over any valued field at fixed precision. [Theorem 19.6](paper.pdf#page=177) |
+| Can crossing cuts improve asymptotic partition rank? | In characteristic zero one tree attains the unrestricted exact and border rates. [Theorem J](paper.pdf#page=154) · [Theorem K](paper.pdf#page=164) |
+| What if every term must separate two fixed sites? | In every characteristic a generic contraction to those sites determines the exact, border and precision rates. [Theorem 17.5](paper.pdf#page=163) |
+| What changes with precision? | One tree still suffices for valuation error in residue characteristic zero and for Frobenius error over $\mathbb C$. The best split can change over $\mathbb Q_p$. [Theorem 17.3](paper.pdf#page=159) · [Theorem 17.4](paper.pdf#page=161) · [Theorem 19.2](paper.pdf#page=171) |
+| Which comparisons hold for every tensor? | With scales adding up, test six wires and one diagonal on four sites. A common cyclic order on the right reduces the test to distances. For compatible refinements in residue characteristic zero, shared labels suffice at degrees up to five. [Theorem L](paper.pdf#page=175) · [Theorem M](paper.pdf#page=176) · [Corollary 19.8](paper.pdf#page=181) |
+| What do separate matrix rates satisfy? | On five sites [Cohen’s Schmidt-rank cone](https://arxiv.org/abs/2612.33726) persists over any valued field at fixed precision. [Theorem 19.6](paper.pdf#page=178) |
 
 ## Sources and history
 
