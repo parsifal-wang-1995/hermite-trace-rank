@@ -3772,17 +3772,22 @@ Let $cal(E)$ satisfy the #link(<cut-differences>)[difference condition]. Let $R$
 + Exact or border partition rank in characteristic zero (#result("J")).
 + Valuation error of order greater than $N b$ in residue characteristic zero, $b>=nu(T)$ (#result("13.6")).
 + Frobenius error over $CC$ with exponent $b$ as in #result("13.7").
++ In either precision problem, the transform
+  $ P_(s,cal(E))=sup_b (R_(cal(E))(b)-s b), quad s>0. $ <cost-transform>
+  In residue characteristic zero this is the growth rate for the sum of Smith costs.
 
 Then
 $ R_(cal(E))=min_(emptyset != cal(L) subset.eq cal(E), cal(L) " laminar") R_(cal(L)). $ <tree-min>
-In particular for unrestricted partition rank in characteristic zero it suffices to minimize over the finitely many tree topologies. In the exact formula of #result("J") some minimizing weight is supported on noncrossing cuts.
+In particular for unrestricted partition rank in characteristic zero it suffices to minimize over the finitely many tree topologies. Both for #result("J") and for the Smith costs of #result("13.6") some minimizing weight in the interpolation formula is supported on noncrossing cuts.
 ]
 
-For instance, in residue characteristic zero the entire precision curve is given by
+In residue characteristic zero this gives two explicit formulas. Allow edge lengths zero by continuity. With the same range of $cal(L)$ as above,
+$ P_(s,cal(E))=min_(cal(L)) min_(w_e>=0,sum_(e in cal(L))w_e=1) Pi_(w,s)(T), $
+so the unrestricted Smith cost is obtained by the lattice minimum of #result("A"). Furthermore
 $ G_(cal(E))(b)=min_(cal(L)) max_((p,c) in cal(P)_(T,cal(L)), c<=b) min_(e in cal(L)) H(p_e), $
 with the finitely many tree polytopes of #result("3.3"). It is eventually equal to the exact rate. The tree may depend on the tensor and the budget. Interpolation at a prescribed crossing weight still has the obstruction in #result("3.6").
 
-Two consequences for the exact rate follow at once. In a fixed format $rho$ takes only finitely many values determined by which of a finite list of integral polynomials vanish. Indeed apply #result("3.3") to each tree before minimizing in the lengths. Nonvanishing can only enlarge the polytope in that formula, so the sets where the rate exceeds a given bound are Zariski open. Also $exp(rho)$ is supermultiplicative and superadditive for full direct sums. It is a minimum of functions which are multiplicative and additive by #result("A"), using continuity at zero lengths.
+Two consequences for the exact rate follow at once. In a fixed format $rho$ takes only finitely many values determined by which of a finite list of integral polynomials vanish. Indeed apply #result("3.3") to each tree before minimizing in the lengths. Nonvanishing can only enlarge the polytope in that formula, so the sets where the rate exceeds a given bound are Zariski open. Also $exp(rho)$ is supermultiplicative and superadditive for full direct sums. This holds equally for $exp(P_s)$ in residue characteristic zero. Both are minima of functions which are multiplicative and additive by #result("A"), using continuity at zero lengths.
 
 *A change of tree.* Over $QQ((t))$ with $v(t)=1$, take the product of four matrices on the indicated pairs of sites,
 $ T=(I_2)_(12) ⊠ (I_2)_(34) ⊠ D_(13) ⊠ D_(24), quad D="diag"(1,t,t). $
@@ -3790,38 +3795,40 @@ Write $x=min(b\/2,2\/3)$ and $h=H((1-x,x\/2,x\/2))$. The unrestricted precision 
 $ G(b)=2 min(log 2,h). $
 Indeed on each tree use budget $x$ on each copy of $D$ and zero on the other factors. By #result("6.21") the entropy targets add. A matrix factor contributes its entropy on every edge separating its ends, by the matrix formula and the support description there. The singleton targets are $log 2+h$. The targets on $12|34$, $13|24$ and $14|23$ are respectively $2h$, $2 log 2$ and $2h+2 log 2$. This gives the lower bound by #result("6.22") and #result("K"). The first two pair cuts separately give the matching upper bounds by the matrix formula. If $h<log 2$ the first split is necessary, and if $h>log 2$ the second is necessary. They cross.
 
-*Proof strategy.* We use two complexes. The first resolves the sum of the low components on different cuts by intersections indexed by laminar families. The second assembles a polynomial test from different high components, one for each of these families. The key to keeping the prescribed precision is to control two norms in the second complex.
+*Proof strategy.* We use two complexes. The first resolves the sum of the low components on different cuts by intersections indexed by laminar families. The second assembles a polynomial test from different high components, one for each of these families. We prove the assertion for the transform itself. Passing from separate budgets to the transform requires care since a supremum over budgets need not commute with a minimum over trees.
 
 == Low components on many blocks
 
-For the valuation budget rescale to $nu(T)=0$, translating $b$ accordingly. This includes the exact case at trivial valuation and $b=0$. For the Frobenius problem take $norm(T)_"F"=1$. The case $b=0$ here follows directly from the minimum entropy in #result("13.7"), so take $b>0$ in this setting. Denote by $R(b)$ the relevant rate.
+Write $R(b)$ for either precision curve. Both are bounded, concave and continuous on their closed half-lines, so
+$ R(b)=inf_(s>0)(P_s+s b). $
+Thus the #link(<tree-min>)[tree formula] for the #link(<cost-transform>)[transform] implies it for both precision curves, since two infima commute. This includes the exact case at trivial valuation. Normalize $nu(T)=0$ or $norm(T)_"F"=1$. Fix $s>0$.
 
-One inequality in #link(<tree-min>)[the formula] is immediate by inclusion of the cuts. Suppose for a contradiction that
-$ R_(cal(E))(b+epsilon)<r<r'<min_(cal(L)) R_(cal(L))(b) $
-for some $epsilon>0$, possible by continuity if strict inequality holds. Choose $r<t_S<r'$ strictly decreasing under proper inclusion in $cal(E)$.
+One inequality is immediate by inclusion of the cuts. Suppose for a contradiction that
+$ P_(s,cal(E))<r<r'<min_(cal(L)) P_(s,cal(L)). $
+Choose $r<t_S<r'$ strictly decreasing under proper inclusion in $cal(E)$.
 
 Fix a large block size $m$. Write $V=limits(⨂)_(i in I) H_i$ with $H_i$ now the $m$th power of the space at $i$. Set $u=T^(⊠ m)$ and $D=dim V$. At $S$ the isotypic components for permutations of the $m$ slots on $H_S$ give a decomposition of $V$, with identity on the other sites. The projections are rational, orthogonal over $CC$ and integral in residue characteristic zero. Give a component of irreducible dimension $f_lambda$ the weight
 $ w_S (lambda)=frac(1,m)log f_lambda. $
 
-For each laminar $cal(L)$ the projections commute. There is a simultaneous component with
-$ w_S (lambda_S)>r' quad (S in cal(L)), quad norm("projection of "u)>=exp(-m b)\/p(m), $ <high-anchor>
-where $p$ is a fixed polynomial, and the valued norm is the maximum absolute entry. Indeed, after discarding all such high components the rank on this family is at most $"poly"(m)exp(m r')$ by the multiplicity estimate of #result("J"). For all large $m$ the discarded part must therefore have norm at least $exp(-m b)$, by the definition of the rates (use error $exp(-m b)$ in #result("13.7")). There are only polynomially many simultaneous components in fixed format. Take $p$ to bound their number as well as the sum of multiplicities at any cut. In the valued case one can omit the factor $p$ in the norm bound.
+For each nonempty laminar $cal(L)$ the projections commute. There is a simultaneous component $U$ with $u_U!=0$ and
+$ w_S (lambda_S)>r'+s beta_U\/m quad (S in cal(L)), quad beta_U=-log norm(u_U), $ <high-anchor>
+using the maximum absolute entry in the valued case. Indeed choose a budget $b$ with $R_(cal(L))(b)>r'+s b$, taking $b>0$ in the complex case. Choose $a$ strictly between $r'+s b$ and this rate. Discard all simultaneous components with every weight above $a$. The remainder has rank on this family at most $"poly"(m) exp(m a)$ by the multiplicity bound of #result("J"). For all large $m$ the discarded part must therefore have norm at least $exp(-m b)$, by the definition of the rates (use error $exp(-m b)$ in #result("13.7")). Only polynomially many components occur. Thus one discarded component has $beta_U<=m b+O(log m)$, as required.
 
-Now use $n-q$ blocks with $0<=q<=D$ and add the weights. Write $E_S$ for the space of weight at most $n t_S+c$ at $S$, with $c$ a bounded constant independent of $n$. On the factors in $S$ alone this subspace has dimension at most
-$ p(m)^(n-q) exp(m(n t_S+c)). $
-Take $m$ so large that $log p(m)<m(t_R-t_S)$ for all $R subset.neq S$ in the family. The next lemma uses the complex Hilbert spaces. Its rational matrices also give exactness after base change in characteristic zero.
+Now use $n-q$ blocks with $0<=q<=D$ and add the weights. For $c in RR$ let $E_S (c)$ be the space where the total weight is at most $n t_S+s c\/m$. We often suppress $c$. On the factors in $S$ alone its dimension is at most
+$ p(m)^(n-q) exp(m n t_S+s c), $
+where $p$ bounds the sum of multiplicities at any cut and the number of simultaneous components for any laminar family. Take $m$ so large that $log p(m)<m(t_R-t_S)$ for all $R subset.neq S$ in the family. The next lemma uses complex Hilbert spaces. Its rational matrices also give exactness after base change in characteristic zero.
 
 #lemma("13.8", [Relations among cuts])[
-For all large $n$, the following augmented complex is exact. In degree $j>=0$ take
+For all large $n$ and every $c$ the following augmented complex is exact. In degree $j>=0$ take
 $ C_j=limits(⊕)_(cal(L) " laminar", abs(cal(L))=j+1) limits(⋂)_(S in cal(L)) E_S $
-over subfamilies of $cal(E)$. The differential is the alternating sum of inclusions on deleting one set, in any fixed ordering, with augmentation $C_0 arrow.r sum_S E_S$ by addition. Every boundary has a lift of norm at most a constant times its norm, uniformly in $n$ with the Hilbert norms. Both assertions persist on taking vectors symmetric in the blocks.
+over subfamilies of $cal(E)$. The differential is the alternating sum of inclusions on deleting one set, in any fixed ordering, with augmentation $C_0 arrow.r sum_S E_S$ by addition. Every boundary has a lift of norm at most a constant times its norm, uniformly in $n,c$ with the Hilbert norms. Both assertions persist on taking vectors symmetric in the blocks.
 ]
 #proof[
 Write $F_S=E_S inter (sum_(emptyset != R subset.neq S) E_R)^perp$. Use subsets $R in cal(E)$ throughout. As in #result("J"), the $F_S$ give the same sum on any subfamily closed under taking smaller members of $cal(E)$. Their projections are orthogonal for strictly nested sets and commute for disjoint sets. For overlapping incomparable $S,J$,
 $ norm(P_(F_S) P_(F_J))=o(1). $ <cross-angle>
 Indeed regard $F_S$ on its own sites, omitting the identity on the rest. For $R=S without J in cal(E)$ by the #link(<cut-differences>)[difference condition], its projector traced onto $R$ vanishes on the low space there and commutes with the product of the slot permutation groups. Its norm is thus at most
 $ p(m)^(n-q) exp(m n(t_S-t_R))=o(1) $
-by dividing the trace bound by the least dimension on the remaining components. The same holds on $J without S$. Apply the Cauchy–Schwarz calculation of #result("13.4") to the common indices. As in that proof the sum of any subcollection of the $F_S$ projections is bounded below by $1\/2$ on the sum of their ranges.
+by dividing the trace bound by the least dimension on the remaining components. The factors $exp(s c)$ cancel. The same holds on $J without S$. Apply the Cauchy–Schwarz calculation of #result("13.4") to the common indices. As in that proof the sum of any subcollection of the $F_S$ projections is bounded below by $1\/2$ on the sum of their ranges.
 
 This proves the norm assertion at the augmentation. Indeed the addition map times its adjoint is the sum of the $E_S$ projections, which dominates that of the $F_S$ projections.
 
@@ -3833,33 +3840,51 @@ where compatible means nested or disjoint. To see this, project a vector on the 
 The members of $cal(B)$ compatible with $S$ are closed under taking smaller members of $cal(E)$, since $S$ was maximal. Thus they satisfy the same difference condition. By induction their complex is exact, also after applying $P_(E_S)$, which commutes with their projections. Thus the complex on the intersections $E_J inter E_S$ is exact with augmentation onto the #link(<intersection-equality>)[displayed intersection]. This gives the induction step. In degree zero cancel the coordinate at $S$ by boundaries from pairs using that equality. In higher degrees the terms of a cycle containing $S$, after deleting $S$, form a cycle in the intersection complex, including the augmentation condition in degree zero. Fill it there and reinsert $S$ to cancel these terms by a boundary, with the appropriate sign. The remaining cycle is filled by induction on $cal(B)$. The empty family starts the induction. All these lifts have a uniform norm bound by induction. The extra projections have norm at most one, the differentials are bounded by the number of faces, and the number of steps depends only on the family. Finally average preimages over block permutations.
 ]
 
-== Polynomial tests with a norm bound
+== Polynomial tests at all thresholds
 
-Put $A={ell in V^*:ell(u)=0}$. The degree-$n$ Koszul complex on $A$ has term
-$ "Sym"^(n-q)(V^*) ⊗ ⋀^q A $
-in chain degree $q$. The differential $d$ removes each exterior factor in turn and multiplies by that linear form, with alternating signs. For a laminar $cal(L)$ take the quotient $K_q (cal(L),c)$ by the forms annihilating
-$ "Sym"^(n-q) V inter limits(⋂)_(S in cal(L)) E_S $
-in the polynomial factor. Here we pair forms with symmetric tensors. In a simultaneous basis this discards precisely the monomials whose polynomial part has weight greater than $n t_S+c$ for *some* $S in cal(L)$. Call these high. They form a subcomplex because weights are nonnegative. For the empty family use the full complex.
+Let $A={ell in V^*:ell(u)=0}$. Use the degree-$n$ Koszul complex on $A$, with term
+$ K_q="Sym"^(n-q)(V^*) ⊗ ⋀^q A $
+in chain degree $q$. The differential $d$ removes each exterior factor in turn and multiplies by that linear form, with alternating signs. Place a copy of $K_q$ at each laminar family including the empty one. Take as horizontal differential $partial$ the alternating sum of identity maps to larger families obtained by adjoining one cut, starting at the empty family. It commutes with $d$. Horizontal degree is the size of the family.
 
-Let $partial$ be the alternating quotient maps to larger families obtained by adjoining a member, starting at the empty family. These are the dual maps of #result("13.8"), tensored with the exterior factor. They commute with $d$. They are exact at nonempty families, in the sense of taking the sum over each cardinality.
+For each $c$ take the quotient at $cal(L)$ by forms annihilating
+$ "Sym"^(n-q) V inter limits(⋂)_(S in cal(L)) E_S (c) $
+in the polynomial factor, pairing forms with symmetric tensors. Write $pi_c$ for passage to the quotient. At the empty family change nothing. In a simultaneous basis at a nonempty family this keeps exactly the monomials $x^alpha$ whose polynomial exponents satisfy
+$ Lambda(alpha):=max_(S in cal(L)) Lambda_S (alpha)<=c, quad
+  Lambda_S (alpha)=frac(m,s)(w_S dot alpha-n t_S). $ <monomial-level>
+Here each $w_S$ lists the weights in the basis. Both differentials descend, since multiplication by a variable cannot lower any weight and increasing the family only adds constraints. The quotient horizontal maps are dual to those in #result("13.8"), tensored with the exterior identity. Hence the quotient rows are exact in all positive horizontal degrees.
 
-*Two norms.* Use the symmetric Hilbert norm or the maximum coefficient norm in integral coordinates, with quotient norms and fixed norms on the exterior spaces. Call this norm $N_0$. For the valued norm, integral coordinates mean a basis over the valuation ring of the standard lattice. In both settings a basis adapted to the simultaneous components can be chosen isometrically. In residue characteristic zero use the rational projections, choosing rational bases of their images. All changes between rational bases preserve the lattice. In particular a horizontal cycle has a lift under $partial$ with $N_0$ increased by at most a constant independent of $n$. Over $CC$ use the same nonzero singular values for a map and its adjoint in #result("13.8"). In the valued case split the rational maps in rational bases, then tensor with the identity on the exterior space.
+*Norms.* Let $N_0$ be the symmetric Hilbert norm or the maximum coefficient norm in integral coordinates, using fixed norms on exterior spaces and quotient norms after applying $pi_c$. In either setting choose an isometric basis adapted to the simultaneous components. In residue characteristic zero we can use rational bases, since all rational changes preserve the lattice. A horizontal cycle at positive degree in the quotient has a lift with $N_0$ increased by a bounded factor independent of $n,c$. Over $CC$ use equality of the positive singular values for a map and its adjoint in #result("13.8"). In the valued case split the rational maps in rational bases. Tensor with the exterior identity.
 
-For each simultaneous component put $beta=-log norm(u_"component")$. For a zero projection use one common finite value greater than all finite $beta$ for these families. These numbers are nonnegative. On adjoining a cut the components split and $beta$ can only increase. Give each coordinate $x_i$ in the component the same $beta_i=beta$. Define $N_1$ as $N_0$ with the norm of each polynomial monomial $x^alpha$ multiplied by
-$ exp(-beta dot alpha). $
-This uses a weighted maximum in the valued case and a weighted orthogonal basis in the complex case. It is independent of the adapted isometric basis. Each horizontal quotient is contractive for both norms. Indeed refine the simultaneous basis before taking the quotient, and observe that the retained monomials can only have larger $beta dot alpha$.
+On nonempty families define
+$ M(y)=sup_(c in RR) exp(-c) N_0 (pi_c y). $
+For a vector supported on one polynomial monomial this multiplies $N_0$ by $exp(-Lambda(alpha))$. Use maxima over the finitely many families, or equivalently Hilbert sums in the complex case up to a bounded factor. Both $partial$ and $d$ are bounded for $M$ wherever defined. Indeed they are bounded on each quotient for $N_0$, since multiplication by a fixed linear form is bounded on symmetric powers. Constants may depend on the fixed $m$.
 
-Put $B=m b+log p(m)$ and $N_* = max(e^(-n B) N_0,N_1)$. Constants in the proof may depend on $m$, which is fixed as $n$ tends to infinity.
-
-#lemma("13.9", [Lifting a cycle at slightly lower thresholds])[
-For a nonempty laminar family there is a constant $C$ independent of $n,c$ such that for each fixed $c$ and large $n$ every $d$-cycle at $c$ becomes a boundary at $c-C$. A preimage can be taken with $N_*$ at most
-$ exp(n log p(m)+o(n)) $
-times the original $N_*$. This includes cycles of degree zero.
+#lemma("13.9", [A simultaneous estimate for the horizontal maps])[
+At every positive horizontal degree $j$, for each $y$ there is $v$ of degree $j-1$ such that
+$ M(y-partial v)<=C M(partial y) $
+with $C$ independent of $n$.
 ]
 #proof[
-Choose an adapted isometric basis with at most one nonzero coordinate of $u$ per component. Over the valuation ring do this by elimination using an entry of minimum order. Write $a_i=x_i (u)$, using as index zero the nonzero coordinate in the #link(<high-anchor>)[chosen high component]. Thus $beta_0<=B$. Use exterior generators $x_i$ for $a_i=0$ and $x_i\/a_i-x_0\/a_0$ for $a_i!=0$, $i>0$. Changes of exterior basis cost at most a constant.
+Put $B=M(partial y)$. In the quotient at $c$ the distance of $pi_c y$ from a boundary is at most $C_0 B exp(c)$ for some $C_0>=1$. Indeed lift its differential with the uniform bound and subtract. Moreover for $c'<c$ every boundary at $c'$ lifts to a boundary at $c$ with cost at most $C_0$ in norm, increasing $C_0$ if needed. Take a bounded preimage at $c'$, lift it isometrically at $c$ and take its differential.
 
-For $a_i=0$ the exponent plus exterior occurrence of $i$ is preserved by $d$. On any part with such a count positive, choose the first such $i$. Divide by $x_i$ and wedge its generator on the left, taking zero if already present. This homotopy has anticommutator with $d$ equal to the identity. It decreases weights by a bounded amount. Its norm cost is polynomial in $n$, since removing one variable changes the symmetric monomial norm by at most $sqrt(n)$ and the change of $beta dot alpha$ is bounded.
+Use thresholds separated by a fixed $L$ with $C_0 exp(-L)<=1\/2$, starting below all levels and ending above all levels in the row. Construct compatible boundaries approximating $pi_c y$ with errors at most $K B exp(c)$, where $K=2 C_0 (1+C_0)$. Given the preceding boundary, choose the first approximation at $c$ as above. Its discrepancy at $c-L$ from the preceding choice is a boundary of norm at most
+$ C_0 B exp(c)+K B exp(c-L). $
+Lift and subtract the discrepancy. The new error is at most $K B exp(c)$ by the choice of $L$. The final boundary has the form $partial v$ in the full row. Intermediate thresholds cost at most another factor $exp(L)$, proving the lemma.
+]
+
+== Contractions on a laminar family
+
+On each simultaneous component use $beta=-log norm(u_"component")$, replacing infinity by one common finite value above all finite values for the families. The $beta$ are nonnegative and can only increase under refinement. Give every coordinate in a component the same $beta_i=beta$. Define $N_1$ as $N_0$ with each polynomial monomial norm multiplied by $exp(-beta dot alpha)$. Use a weighted maximum in the valued case and a weighted orthogonal basis in the complex case. The norm is independent of the adapted isometric basis. At the empty family $N_1=N_0$. Both differentials are bounded for $N_1$. For $partial$ refine the simultaneous basis first and use the increase in $beta$. For $d$ use nonnegativity.
+
+#lemma("13.10", [Contraction with two norm estimates])[
+On every nonempty laminar family there are maps $H$ raising the chain degree by one and $Q$ supported in chain degree zero with $d H+H d=1-Q$ and
+$ N_1 (H y)&<=B_n N_1 (y), quad M(Q y)<=B_n N_1 (y), \
+ M(H y)&<=B_n max(M(y),N_1 (y)), quad B_n=exp(n log p(m)+o(n)). $
+]
+#proof[
+Choose an adapted isometric basis with at most one nonzero coordinate of $u$ per component. Over the valuation ring do this by elimination using an entry of minimum order. Write $a_i=x_i (u)$, using as index zero the nonzero coordinate in the #link(<high-anchor>)[chosen high component]. Thus $m(w_(S,0)-t_S)\/s>beta_0$ for every member of the family. Use exterior generators $x_i$ for $a_i=0$ and $x_i\/a_i-x_0\/a_0$ for $a_i!=0$, $i>0$. Changes of exterior basis cost at most a constant.
+
+For $a_i=0$ the exponent plus exterior occurrence of $i$ is preserved by $d$. On any part with such a count positive, choose the first such $i$. Divide by $x_i$ and wedge its generator on the left, taking zero if already present. This homotopy has anticommutator with $d$ equal to the identity. It decreases weights by a bounded amount. Put $Q=0$ here. The cost of this homotopy in each norm is polynomial in $n$, since removing one variable changes the symmetric monomial norm by at most $sqrt(n)$ and the change of $beta dot alpha$ is bounded.
 
 *The grid.* On the remaining part put $y_i=x_i\/a_i$, so every exterior generator is $y_i-y_0$. There are at most $p(m)$ variables. The full complex on this part is the cellular chain complex of all integer unit cubes contained in
 $ z_i>=0, quad sum_(i>0) z_i<=n, $
@@ -3867,36 +3892,52 @@ including their faces. Indeed $y^alpha$ with exterior index set $J$ corresponds 
 
 Contract the grid to the origin in $n$ stages. At stage $l$ send each original vertex $z$ to the coordinatewise floor of $(1-l\/n) z$, updating one coordinate at a time. Each map on chains takes the image cube, or zero for a collapsed direction. For each update sweep the image cube in the changed direction, taking zero if that direction is already present or the sweep is degenerate. Orient from the new to the old position with the changed direction first. This gives a chain homotopy from identity to projection to the origin. Indeed in one coordinate the boundary of the interval is the difference of the endpoints, and the difference on an edge is the difference of the two endpoint sweeps. Tensoring with the unchanged coordinate maps gives the assertion with the exterior signs. All cubes stay in the grid since coordinates only decrease.
 
-Every visited cube is within bounded coordinate distance of the segment from the original lower vertex to zero. For a one-block list $w$ use the affine function with counts $z_i$ and $z_0=n-sum z_i$. At a lower vertex it differs from the polynomial weight by at most $D max_i abs(w_i)$. Consequently on every output monomial of exponent $gamma$ we have
-$ w_S dot gamma &>= min(w_S dot alpha, n w_(S,0))-O(1), \
- beta dot gamma &<= max(beta dot alpha, n B)+O(1). $
-Here $w_(S,0)>r'>t_S$. Thus high input chains at $c$ go to high chains at $c-C$ for a fixed sufficiently large $C$, and the terminal origin is high there. The homotopy descends to the desired quotient map.
+Here $Q$ is the projection to the origin, taking every vertex to the vertex with monomial $y_0^n$. Every visited cube is within bounded coordinate distance of the segment from the original lower vertex to zero. At a lower vertex the count $n-sum z_i$ differs from $alpha_0$ by at most $D$. Thus if an output exponent $gamma$ occurs in the homotopy on $alpha$, for some $0<=t<=1$ we have
+$ gamma=(1-t) alpha+t n e_0+O(1). $
+Choose $S$ attaining $Lambda(alpha)$ in #link(<monomial-level>)[the level formula]. Since $Lambda_S (n e_0)>n beta_0$, we obtain
+$ Lambda(gamma)-beta dot gamma &>= Lambda_S (gamma)-beta dot gamma \
+ &>= min(Lambda(alpha)-beta dot alpha,0)-O(1). $ <prism-inequality>
 
-*Norm control.* In the $y$ coordinates a monomial has $N_*$ equal, up to a constant for the exterior factor, to
-$ exp(max(0,beta dot alpha-n B)) norm(x^alpha)_0. $
-The last factor is one in the valued case. Over $CC$ it is the inverse square root of a multinomial coefficient, between $p(m)^(-n\/2)$ and one. The second inequality on $gamma$ therefore bounds the ratio of the output to input monomial norms by $O(p(m)^(n\/2))$. The number of monomials and the number of updates are polynomial in $n$ for fixed $m$. The homotopy has integer coefficients of polynomial size. This proves the stated bound, also on passage to quotients.
+*Norm control.* In the $y$ coordinates, up to a constant for exterior factors,
+$ N_1 (y^alpha)=N_0 (x^alpha), quad M(y^alpha)=exp(beta dot alpha-Lambda(alpha)) N_0 (x^alpha). $
+The ordinary monomial norm is one in the valued case. Over $CC$ it is the inverse square root of a multinomial coefficient, between $p(m)^(-n\/2)$ and one, since only variables with nonzero evaluation occur here. The #link(<prism-inequality>)[inequality along the contraction] gives the asserted estimates term by term. For $Q$ use $Lambda(n e_0)>n beta_0$. There are polynomially many monomials and updates in $n$ for fixed $m$, the homotopy coefficients are integers of polynomial size, and each coordinate projection has norm at most one for both norms. Summation proves the bounds.
 ]
 
 == Assembling one test
 
 #proof(of: [#result("K")])[
-Choose $ell in V^*$ with $ell(u)=1$ and norm one. Start with $z=ell^n$ on the empty family at $c=0$. The aim is to subtract a polynomial vanishing at $u$ so that all the singleton restrictions of $z$ become zero. Write $h$ for the largest cardinality of a laminar subfamily.
+Choose $ell in V^*$ with $ell(u)=1$ and norm one. Start with $y_0=ell^n$ on the empty family. We subtract a polynomial vanishing at $u$ to make the restrictions to the single cuts small in the norm $M$. Write $h$ for the largest cardinality of a laminar subfamily.
 
-*Increasing the size of the family.* By #result("13.9") fill the cycle $partial z$ vertically, obtaining $y_1$ with $d y_1=partial z$ after decreasing $c$ by $C$. Use the same $C$ for all families. Then $partial y_1$ is a $d$-cycle since $partial^2=0$. Continue up to $y_h$, with
-$ d y_j=partial y_(j-1), quad y_0=z, $
-where $y_j$ uses families of size $j$ and exterior degree $j$. At each decrease project all earlier terms to the new threshold. We have $partial y_h=0$. The initial $N_*$ is one. Thus in the final quotients all these terms satisfy
-$ N_0 (y_j)<=exp(n B+h n log p(m)+o(n)), $
-by #result("13.9") and contractivity of each individual horizontal map.
+*Increasing the size of the family.* With #result("13.10") on each summand set
+$ y_j=H partial y_(j-1), quad e_j=d y_j-partial y_(j-1), quad 1<=j<=h. $
+Here $y_j$ has both horizontal and chain degree $j$. With $e_0=0$, we have
+$ e_j=-Q partial y_(j-1)-H partial e_(j-1), $
+by commutation and $partial^2=0$. Starting from $N_1 (y_0)=1$, these identities give
+$ N_1 (y_j)+N_1 (e_j)+M(e_j)<=exp(j n log p(m)+o(n)). $
+Indeed use boundedness of $partial,d$ for $N_1$ in the defining equations, then the two estimates for $M$ in the last identity. Each step uses the exponential factor only once.
 
-*Decreasing the size.* If $partial y_j=0$ for $j>=1$, use #result("13.8") in dual form to write $y_j=partial v_(j-1)$. Replace $y_(j-1)$ by $y_(j-1)-d v_(j-1)$. It now has zero horizontal differential and unchanged vertical boundary. The displayed norm bound persists, since the horizontal lifts have bounded $N_0$ cost and multiplication by a fixed linear form is bounded for both ordinary norms. At the end we have
-$ F=z-d v_0, quad partial F=0, quad F(u)=1, $
-the last equality because $A$ annihilates $u$.
+*Decreasing the size.* We have $partial y_h=0$. Descend from $j=h$ to one. By #result("13.9") choose $v_(j-1)$ with
+$ M(y_j-partial v_(j-1))<=C M(partial y_j). $
+Replace $y_(j-1)$ by $y_(j-1)-d v_(j-1)$. Its vertical boundary is unchanged, and its new horizontal differential is
+$ d(y_j-partial v_(j-1))-e_j. $
+Thus at the end, since $d$ is bounded for $M$, we have
+$ F=ell^n-d v_0, quad F(u)=1, quad M(partial F)<=exp(h n log p(m)+o(n)). $ <witness-estimate>
 
-*Returning to the original slots.* Set $P(X)=F(X^(⊠ m))$ in degree $m n$. This does not increase $N_0$, by symmetrization over $CC$ and integral substitution in the valued case. At every cut $S$ the form kills all components of entropy at most $r$. Indeed a shape of entropy at most $r$ has irreducible dimension at most $exp(m n r)$. Restrict to the product of $n$ copies of $frak(S)_m$. Each constituent has product of irreducible dimensions at most that bound, so has total weight at most $n r<n t_S-h C$ for large $n$. Thus the original symmetric component lies in $E_S$, on which $F$ vanishes by $partial F=0$.
+*Selecting one level.* In the symmetric tensors on $n$ blocks let $W_c$ be the sum of the symmetric parts of $E_S (c)$. By #result("13.8") at the augmentation, restriction of $F$ to $W_c$ has norm at most
+$ exp(c+h n log p(m)+o(n)), $
+uniformly in $c$, using #link(<witness-estimate>)[the singleton estimates]. Indeed a vector in the sum lifts with bounded norm, using rational splittings in the valued case.
 
-By the #link(<section-norm>)[coefficient description] in #result("J") the score of $P$ at trivial valuation divided by $m n$ is at least $r$. Its evaluation is one and
-$ frac(log N_0 (P),m n)<=b+frac((h+1) log p(m),m)+o(1). $
-Take $m$ large enough that the middle error is less than $epsilon\/2$, then take $n$ large. For Frobenius precision this contradicts #result("13.7"). In the valued case expand $P$ in a rational basis of the space of forms of score at least $m n r$, extending it to a rational basis of all forms. The expansion coefficients have absolute values at most $N_0 (P)$. Thus some rational basis form has evaluation order at most $m n(b+epsilon)$, contradicting the rational formula of #result("13.6"). This proves #link(<tree-min>)[the formula] in all three settings.
+Use integer levels from below the least to above the greatest, hence $O(n)$ levels for fixed $m$. Decompose $F$ into the successive differences of its projections onto the increasing $W_c$ in dual coordinates. Over $CC$ use orthogonal projections. Over the valued field use a rational basis adapted to this flag and keep the dual coordinates belonging to each initial segment. For some constant $C>0$ independent of $n$, some difference $F_c$ satisfies
+$ abs(F_c (u))>=1\/(C n), quad N_0 (F_c)<=exp(c+h n log p(m)+o(n)), quad F_c (W_(c-1))=0, $
+since $F(u)=1$.
+
+*Returning to the original slots.* Put $P(X)=F_c (X^(⊠ m))$ in degree $m n$. This does not increase $N_0$, by symmetrization over $CC$ and integral substitution in the valued case. At every cut $S$ the form kills all symmetric components with
+$ m n H(lambda\/(m n))<=m n r+s(c-1). $
+Indeed their irreducible dimension is at most $exp(m n r+s(c-1))$. Restrict to the product of $n$ copies of $frak(S)_m$. Each constituent has product of irreducible dimensions no greater than this bound, so has total weight at most $n r+s(c-1)\/m$. Thus the original symmetric component lies in $E_S (c-1)$ since $r<t_S$, and $F_c$ vanishes there.
+
+Write $h(P)$ for the least surviving entropy times the degree, over all cuts in $cal(E)$, using the trivial valuation. The #link(<section-norm>)[coefficient description] in #result("J") now gives
+$ frac(1,m n)(h(P)-s log frac(N_0 (P),abs(P(T))))>=r-frac(s h log p(m),m)-o(1). $
+The left side is bounded above by $P_(s,cal(E))$ by #result("13.7") in the complex case. In the valued case expand $P$ in a rational basis of the space of forms of score at least $h(P)$, extending it to a rational basis of all forms. Each coefficient has absolute value at most $N_0 (P)$. Hence some rational basis form has evaluation order at most $log(N_0 (P)\/abs(P(T)))$, giving the same upper bound by #result("13.6"). Take $n$ to infinity, then $m$ to infinity. This contradicts the choice of $r$ and proves #link(<tree-min>)[the formula].
 ]
 
 = Prescribed vertex tensors <prescribed>
