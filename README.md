@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 160 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
+[**Paper** · 163 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
 
 The minors of a matrix determine its Smith orders. What is the corresponding measurement for a tensor? In [arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238) the indices have positions. Put them on a metric tree. Each edge then gives a matrix by grouping the indices on either side.
 
@@ -12,15 +12,15 @@ The minors of a matrix determine its Smith orders. What is the corresponding mea
 | --- | --- |
 | Lattices | Minimize a sum of matrix costs over integral representations on the tree. The optimizing lattices are canonical up to rescaling. [Theorem A](paper.pdf#page=6) |
 | Polynomials | Interpolate the matrix metrics by maximal plurisubharmonic segments. This respects products exactly for noncrossing cuts. [Theorem 3.5](paper.pdf#page=16) · [Theorem 3.6](paper.pdf#page=17) |
-| Tensor powers | Measure growth rates of decompositions into summands, each charged on one cut. The converse recovers those rates from $\Pi$. [Theorem 6.2](paper.pdf#page=25) |
+| Tensor powers | Measure growth rates of decompositions into summands, each charged on one cut. The converse recovers those rates from $\Pi$. [Theorem 6.2](paper.pdf#page=26) |
 
 Over trivially valued $\mathbb C$, the normalized exponential agrees with the [upper quantum functional for noncrossing cuts](https://arxiv.org/abs/2611.34664). On a star with trivial valuation the third description recovers [weighted slice rank asymptotics](https://hexagonmath.org/pdf/2612.01299v1).
 
-**Why measure all cuts together?** On a three-site path two tensors have Smith orders $0,1$ on each cut. Require error of order greater than $N/2$ on $N$ copies. The minimum sums of cut ranks have different log rates, $\log 2$ and $H(3/4,1/4)$. [Theorem 6.4](paper.pdf#page=28) and [Theorem 6.5](paper.pdf#page=29) give the precision curve and this calculation.
+**Why measure all cuts together?** On a three-site path two tensors have Smith orders $0,1$ on each cut. Require error of order greater than $N/2$ on $N$ copies. The minimum sums of cut ranks have different log rates, $\log 2$ and $H(3/4,1/4)$. [Theorem 6.4](paper.pdf#page=29) and [Theorem 6.5](paper.pdf#page=30) give the precision curve and this calculation.
 
 ## From a tensor to a finite algebra
 
-[Theorem E](paper.pdf#page=72) recovers the orders of projected minors from labelled evaluations. Over a nontrivially valued field, the actions of split orders on their ideals determine every tripod value. Regular multiplication alone tests equality with $\Pi$. [Theorem 7.15](paper.pdf#page=52)
+[Theorem E](paper.pdf#page=73) recovers the orders of projected minors from labelled evaluations. Over a nontrivially valued field, the actions of split orders on their ideals determine every tripod value. Regular multiplication alone tests equality with $\Pi$. [Theorem 7.15](paper.pdf#page=53)
 
 For the roots $0,2$ normalize $v(2)=1$ and put the indices at pairwise distance one. The table gives the first loss $\lim_{s\downarrow0}((3/2)\log 2-f_s)/s$.
 
@@ -29,18 +29,19 @@ For the roots $0,2$ normalize $v(2)=1$ and put the indices at pairwise distance 
 | Multiplication on the order | 1/2 | 0 |
 | Evaluation on the normalization | 1/2 | 1/3 |
 
-[Theorem D](paper.pdf#page=71) explains the tripod column through the trace discriminant. In the plane, see [Theorem 12.2](paper.pdf#page=96) for multiplication and [Theorem 13.8](paper.pdf#page=113) for the exterior angle.
+[Theorem D](paper.pdf#page=71) explains the tripod column through the trace discriminant. In the plane, see [Theorem 12.2](paper.pdf#page=97) for multiplication and [Theorem 13.8](paper.pdf#page=114) for the exterior angle.
 
-* **Reconstruction.** [One copy](notes.pdf#page=29) can miss an unbounded difference in multiplication values. [Theorem 11.14](paper.pdf#page=86) recovers the largest regular value at all scales from one finite power. [Theorem 11.16](paper.pdf#page=90) treats arbitrary labelled configurations.
+* **Reconstruction.** [One copy](notes.pdf#page=29) can miss an unbounded difference in multiplication values. [Theorem 11.14](paper.pdf#page=87) recovers the largest regular value at all scales from one finite power. [Theorem 11.16](paper.pdf#page=91) treats arbitrary labelled configurations.
 * **Real statistics.** In [one covariance model](notes.pdf#page=21), two positive sample paths have absolute alternating Morse counts **2 and 0**. The unsigned valuation vectors agree on [every power](notes.pdf#page=30). One signed test separates the paths. [Theorem 11.15](paper.pdf#page=90)
-* **Related results.** [Theorem C](paper.pdf#page=66) recovers semisimplification through matrix semi-invariants. [Theorem 11.6](paper.pdf#page=77) relates Tor lengths to the discriminant. [Theorem I](paper.pdf#page=126) identifies feasible joint marginal spectra with the support of a Monge–Ampère measure.
+* **Related results.** [Theorem C](paper.pdf#page=66) recovers semisimplification through matrix semi-invariants. [Theorem 11.6](paper.pdf#page=78) relates Tor lengths to the discriminant. [Theorem I](paper.pdf#page=127) identifies feasible joint marginal spectra with the support of a Monge–Ampère measure.
 
 ## Which tree, and which values?
 
-* **All cuts.** In characteristic zero [Theorem J](paper.pdf#page=136) computes the unrestricted partition rank and border partition rank growth rates in every order. [Theorem K](paper.pdf#page=145) identifies their common value with the minimum of tree rates. In fixed dimensions only finitely many rates occur.
-* **Precision.** One tree still attains the rate for prescribed valuation error in residue characteristic zero and for Frobenius error over $\mathbb C$. [Theorem 17.3](paper.pdf#page=141) · [Theorem 17.4](paper.pdf#page=143). [Theorem 19.2](paper.pdf#page=152) gives a strict improvement criterion over every valued field. The optimal split can change with precision even over $\mathbb Q_p$.
+* **All cuts.** In characteristic zero [Theorem J](paper.pdf#page=137) computes the unrestricted partition rank and border partition rank growth rates in every order. [Theorem K](paper.pdf#page=145) identifies their common value with the minimum of tree rates. In fixed dimensions only finitely many rates occur.
+* **Precision.** One tree still attains the rate for prescribed valuation error in residue characteristic zero and for Frobenius error over $\mathbb C$. [Theorem 17.3](paper.pdf#page=142) · [Theorem 17.4](paper.pdf#page=144). [Theorem 19.2](paper.pdf#page=153) gives a strict improvement criterion over every valued field. The optimal split can change with precision even over $\mathbb Q_p$.
 * **Comparison.** On four sites, testing six identity matrices and a diagonal tensor decides whether one tree value is bounded by a sum of others on **every tensor**, with scales adding up. [Theorem L](paper.pdf#page=156). When the trees on the right admit a common cyclic order, pair distances alone suffice for any number of sites. [Theorem M](paper.pdf#page=157).
-* **Uniqueness is open on branching trees.** The rules force $\Pi$ on a line. [Theorem 7.10](paper.pdf#page=46) reduces star uniqueness to semistable tensors. [Theorem 8.2](paper.pdf#page=55) connects each functional continuously to $\Pi$.
+* **Five sites.** [Theorem 19.6](paper.pdf#page=160) extends [Cohen’s Schmidt-rank cone](https://arxiv.org/abs/2612.33726) to arbitrary valued fields at fixed precision. It concerns the fifteen separate matrix rates.
+* **Uniqueness is open on branching trees.** The rules force $\Pi$ on a line. [Theorem 7.10](paper.pdf#page=46) reduces star uniqueness to semistable tensors. [Theorem 8.2](paper.pdf#page=56) connects each functional continuously to $\Pi$.
 
 For a trilinear tensor over any field, [Theorem 7.13](paper.pdf#page=50) bounds ordinary asymptotic subrank using the one-copy slice rank $S$ over the algebraic closure,
 
