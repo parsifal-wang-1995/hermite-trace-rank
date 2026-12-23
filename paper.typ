@@ -147,7 +147,7 @@ The #link(<central-formulas>)[main theorem] identifies one lattice minimum with 
     [#link(<tree>)[2–3]], [How are the lattices measured? #result("A") gives the minimum. #result("3.3") and #result("3.5") express it using polynomials.], [#page-at(<tree>)],
     [#link(<optimum>)[4–5]], [Why does the minimum satisfy the local rules? #result("4.3") tests one vertex. #result("5.1") handles products.], [#page-at(<optimum>)],
     [#link(<rigidity>)[6]], [Why is it largest? #result("6.1") descends the bound. #result("6.2") proves rank duality and completes the main theorem. #result("6.5") fixes the precision.], [#page-at(<rigidity>)],
-    [#link(<uniqueness>)[7–8]], [What freedom remains? #result("7.10") tests uniqueness and #result("8.2") extends values from subtrees.], [#page-at(<uniqueness>)],
+    [#link(<uniqueness>)[7–8]], [What freedom remains? #result("7.10") tests uniqueness. #result("8.2") extends values. #result("8.9") compares stable rank.], [#page-at(<uniqueness>)],
     [#link(<inverse>)[9–11]], [What do evaluations recover? #result("B") through #result("E") treat actions and the discriminant. #result("11.20") characterizes first-order tests.], [#page-at(<inverse>)],
     [#link(<plane>)[12–14]], [How do positions and places affect the answer? #result("F") and #result("13.8") treat planar collisions. #result("G") compares heights.], [#page-at(<plane>)],
     [#link(<energy>)[15–16]], [How do marginal spectra enter the metric? #result("H") and #result("I") identify a relative energy and a measure.], [#page-at(<energy>)],
@@ -1927,6 +1927,68 @@ At the next vertex take products of the child lists with the physical coordinate
 ]
 
 The condition on the group order in #result("8.7") cannot simply be dropped for finite gradings. Over $QQ_2$ consider the array on three bits supported on even parity with coefficient one at each such entry. The sign characters of the group of order two give two simple labels per edge. They would predict log rate $log 2$ on the star at budget zero, unit exponents and zero shifts. But on reduction, in the basis $u=e_0+e_1$, $v=e_0$, the tensor is the sum of the three placements of $v ⊗ u ⊗ u$. This has an integer grading by giving $v$ degree one, $u$ degree zero and subtracting one on one whole leg. The endpoint argument of #result("6.5") and the graded formula give $H(1\/3,2\/3)$, by symmetry of the three terms.
+
+== From integral covers to stable rank <stable-rank>
+
+We remove the grading by allowing the internal bases to vary. This gives a finite-power interpretation of the common targets of #result("6.4").
+
+Use a tree with $m>=2$ edges, $T!=0$, prices $l_e>0$ and a budget $b>=nu(T)$. In a minimal representation $C$ with identity pairings, a configuration chooses a physical coordinate at each vertex and one letter per edge, with all selected vertex entries nonzero. Its order is the sum of their orders. Marking a letter on edge $e$ costs $l_e$. A cover meets every configuration of order at most $b$.
+
+#theorem("8.9", [Covers at prescribed precision])[
+Over the given field there is a decomposition
+$ T=E+sum_e Y_e, quad nu(E)>b, quad n_e (Y_e)<=r_e $
+if and only if some $C$ admits a cover with at most $r_e$ marks on each edge. This holds also for exact decomposition by covering all configurations.
+
+Let $R$ be the least total price and $F$ the minimum fractional price, again minimizing over $C$. Fractional marks are nonnegative and must sum to at least one on each required configuration. Then
+$ F<=R<=frac(m,2) F. $
+At trivial valuation on a star with just the leaves occupied over a perfect field, $F$ is Derksen's weighted $G$-stable rank. The factor $m\/2$ is sharp even on such stars.
+]
+
+#proof[
+*From marks to ranks.* Group the configurations by the first marked edge they use, in a fixed ordering. Each mark contributes rank at most one on that edge. Excluding earlier marks just deletes letters on one side or the other. The remaining terms give the allowed error.
+
+*Selecting bases.* Root the tree and use any minimal representation over the field. Work from the leaves to the root. At each processed edge keep a list of outgoing basis vectors realized by integral physical covectors on the child subtree killing all assigned summands there, including the outgoing one. We require every nonzero configuration below avoiding the marks to end at a retained letter and to have nonnegative order.
+
+At a vertex other than the root take products of the retained child covectors and the physical coordinate covectors. Their integral combinations still kill the earlier summands. Contraction into the outgoing space has image a free module $L$, possibly of smaller rank. Requiring annihilation also of the column space of the new summand imposes at most $r_e$ linear equations on the coefficients. The integral kernel is a direct summand by Smith reduction. Writing $L'$ for its image, the quotient $L\/L'$ therefore has at most $r_e$ generators.
+
+Choose a Smith basis of $L$ for $L'$ and complete it to a field basis, changing the opposite incidence dually. Mark the basis vectors of $L$ missing from $L'$ and retain all others in $L$, with their realizing covectors. The entries of the vertex on retained child letters lie in $L$, so the requirement holds, including the exclusion of the extra coordinates outside its span. At the root each resulting entry is a contraction of $E$ by an integral covector. This proves the covering assertion and works with $E=0$ for exact decomposition.
+
+*Rounding.* Use the partite cover bound of Lovász, see #citekey("AHK") and #citekey("Der"), Proposition 4.9. Choose random thresholds of sum one, each uniform on $[0,2\/m]$. Before scaling by $2\/m$ take pairs $u,1-u$ with uniform $u$ on $[0,1]$. For odd $m$ use also a randomly permuted triple $v,v+1\/2,1-2v$ with $v$ uniform on $[0,1\/2]$. Mark letters meeting threshold. The expected price is at most $m F\/2$.
+
+*Stars.* In a minimal representation the leaf vectors are independent. Thus one covers precisely the support of the center in arbitrary bases of the leaf images. This gives the stable rank by #citekey("Der"), Sections 2 and 4, and #citekey("Ba"), formula (10), including removal of unused coordinates.
+
+For sharpness let $m>=3$, $n=m d$ and assign to the $n$ letters on each leg the scores $1,dots,2d$ and $n-2d$ zeros. Allow entries of total score at least $n$. Dividing scores by $n$ gives fractional cost $2d+1$ at unit prices. We show that tensors on this support can have slice rank $n-o(n)$ even over an algebraic closure.
+
+Over an algebraically closed field choose $h=o(n)$ integral with $h^m>m n^2$. For any subspaces on the legs of total dimension at most $n-m h$, project to the quotients. On leg $i$ of discarded dimension $r_i$ select $h$ independent images among the first $r_i+h$ letters in decreasing score order. Every selected tuple is allowed since its score is at least $sum_i (2d-r_i-h)>=n$. Thus vanishing on the quotient imposes at least $h^m$ independent linear conditions on the array. The subspaces have at most $m n^2$ parameters, so a generic array avoids vanishing by the dimension bound on this incidence variety. A slice decomposition of the indicated size would give such vanishing. Let $d$ grow. For $m=2$ the bounds coincide.
+]
+
+== Two fractional problems
+
+Work over the algebraic closure with extended valuation. In the dual program for $F$ one maximizes mass on configurations of order at most $b$, with load at most $l_e$ at each letter on $e$, then minimizes over $C$. Let $S$ denote the analogous value allowing all configurations with *average* order at most $b$, taking the infimum over $C$.
+
+#cor("8.10", [Common targets and fractional covers])[
+With $cal(P)_T$ from #result("3.3"),
+$ F<=S=max_((p,c) in cal(P)_T, c<=b) min_e frac(l_e,p_(e 1)). $
+At trivial valuation $F=S$. On $T^(⊠ N)$ take prices $exp(N a_e)$ and budget $N b$. For $xi_e=1$ both normalized log prices tend to $G_b (a)$ of #result("6.5"). For either price the limit is also the supremum over $N$.
+]
+#proof[
+At mass $u>0$ divide by $u$ to ask for probability laws with each edge probability bounded by $l_e\/u$. Compatible vertex laws glue to a configuration law by sampling at the root and then conditionally on each incoming letter. The cap on an edge means majorization by the list filled to the cap from the first coordinate on, with a possible final remainder. A cap below the reciprocal dimension is infeasible. Thus #result("6.4") gives the formula provided we may test the laws over the algebraic closure alone.
+
+For nontrivial valuation a failure of feasibility in #result("6.4") gives an integral representation with $sum_e p_e dot alpha(D_e)>b$ for the prescribed cap lists. Approximate the Smith prefixes from below in the divisible hull of the ground value group and use quantifier elimination as in #result("6.1"). This gives the same strict inequality over the algebraic closure.
+
+For trivial valuation start in fixed minimal coordinates over the ground field. Factor the incidence changes giving a violating integral representation into integral invertible, diagonal of orders $q$ and integral invertible factors. Discard the outer factors. Reduce the inner ones, obtaining new vertex tensors and perfect edge pairings over the residue field. At each vertex every supported entry has total $q$-weight nonnegative by integrality after scaling.
+
+On each edge split the two weight filtrations in paired dual bases, using annihilators for the opposite filtration. The vertex inequalities persist by filtration invariance. Write $z_j$ for the sums of paired weights. The sum of the largest $h$ values of $z$ is at most $-sigma_h (D_e)$. Indeed the corresponding paired wedge is nonzero on reduction, so some nonzero minor in the original reduced bases has row and column weight sum at least this large, by expanding the filtered wedges. In the lifted pairing its order after inverse diagonal scaling is the negative of that sum. Thus for any matching laws within the caps the total expected weight is at most $-sum_e p_e dot alpha(D_e)<0$, by summation by parts. This contradicts the vertex inequalities. The same support pattern with identity pairings is realized over the algebraic closure by the weak Nullstellensatz. Here the two fractional problems coincide.
+
+Finally $-log p_(e 1)<=H(p_e)$. Thus #result("6.4") and its sum formula bound $log S$ on the indicated power by $N G_b (a)$. The lower bound follows from #result("8.9") and #result("6.5") over the algebraic closure.
+
+]
+
+The difference at finite precision can be large. For a matrix with orders $0,1,dots,1$ of size $n$, subdivide its edge in two and use unit prices and $b=1-1\/n$. The rank cost is one so $F=1$, whereas the uniform lists give $S=n$.
+
+*Simultaneous min-entropies.* In particular #result("6.4") has the following equivalent formulation. Write $T_N=T^(⊠ N)$. Then $(h,b) in cal(D)_T$ exactly when for every $N$ there is $(p,c) in cal(P)_(T_N)$ with
+$ c<=N b, quad -log p_(e 1)>=N h_e-O(sqrt(N)) quad "on every edge". $
+Indeed take $a_e=-h_e$. The precision rate is nonnegative, so #result("6.5") and #result("8.9") give $log S>=-O(sqrt(N))$ at these prices on powers. Apply #result("8.10"). Conversely use the entropy upper bound on min-entropy and the sum formula. The same argument gives logarithmic loss whenever #result("6.5") does. Thus replacing all entropies in #result("3.3") by min-entropies and regularizing on powers recovers $Pi$.
 
 = Moving one input along an edge <inverse>
 
@@ -4896,6 +4958,7 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
 #set text(size: 10.15pt)
 #set par(justify: false, leading: 0.49em)
+#bib("AHK")[R. Aharoni, R. Holzman and M. Krivelevich. #link("https://doi.org/10.1007/BF01844843")[_On a theorem of Lovász on covers in $r$-partite hypergraphs._] Combinatorica *16* (1996), 149–174.]
 #bib("ALP")[J. Alman, B. Li and K. Pratt. _The edge of the asymptotic spectrum of tensors._ #arxiv("2604.01386"), Theorems 1.5–1.6.]
 #bib("Ami")[O. Amini. _Logarithmic tree factorials._ #arxiv("1611.02142"), Section 1.]
 #bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ 14 Dec. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L1208")[Sections A1–A4], #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[F6].]
@@ -4916,6 +4979,7 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 #bib("CVZ")[M. Christandl, P. Vrana and J. Zuiddam. _Universal points in the asymptotic spectrum of tensors._ #arxiv("1709.07851").]
 #bib("CY")[H. Chen and Y. Yuan. _On the tensor product of semistable Hermitian adelic vector bundles over an adelic curve._ #arxiv("2611.28474"), Proposition 5.1.]
 #bib("DF")[M. D’Anna and M. Fontana. #link("https://arxiv.org/abs/math/0605602")[_An amalgamated duplication of a ring along an ideal. The basic properties._] Section 2.]
+#bib("Der")[H. Derksen. _The $G$-stable rank for tensors._ #arxiv("2002.08435"), Sections 2 and 4.]
 #bib("DM1")[H. Derksen and V. Makam. _Polynomial degree bounds for matrix semi-invariants._ #arxiv("1512.03393"), Theorem 1.8.]
 #bib("DM2")[H. Derksen and V. Makam. _Algorithms for orbit closure separation for invariants and semi-invariants of matrices._ #arxiv("1801.02043"), Section 2.2.]
 #bib("EFF")[P. Erdős, P. Frankl and Z. Füredi. #link("https://users.renyi.hu/~furedi/PUBS3/furedi_042_erdos_frankl_1985_r-cover.pdf")[_Families of finite sets in which no set is covered by the union of $r$ others._] Israel Journal of Mathematics *51* (1985).]
