@@ -128,16 +128,14 @@ Two positive sample paths in one covariance model agree on all projected colengt
 #pagebreak(weak: true)
 == From matrices to marginal spectra
 
-On each edge prescribe a list $p_e$ of candidate squared singular values. Can these occur simultaneously for the cut matrices of a single complex unit tensor? Write $Sigma$ for the feasible tuples, with each list sorted in decreasing order.
-
-Make a tensor $Xi(p)$ by contracting independent Gauss variables of absolute value one at the vertices. On the edges use diagonal variables of absolute values $p_(e j)^(w_e\/s)$, with zero for a missing letter. Section 13 specifies the edge dimensions. With $D$ denoting relative entropy, #result("I") gives
+Which lists $p_e$ of squared singular values occur simultaneously on the cuts of one complex unit tensor? Write $Sigma$ for the feasible tuples in decreasing order. Contract independent Gauss variables of absolute value one at the vertices, using diagonal edge entries of absolute values $p_(e j)^(w_e\/s)$ as in Section 13. Call the result $Xi(p)$. With $D$ denoting relative entropy, #result("I") gives
 $ -Pi_(w,s)(Xi(p))=min_(q in Sigma) sum_e w_e D(q_e||p_e). $
-The optimizer is read off from the minimizing edge lattices. Moreover, for the metric of #result("3.5"), the support of its Monge–Ampère measure is a copy of $Sigma$. The probability law on that copy is obtained from a Haar-random complex unit tensor. The comparison holds over every complete nonarchimedean field.
+The minimizing lattices recover the optimizer. Over any complete nonarchimedean field, the Monge–Ampère measure of the metric in #result("3.5") has support homeomorphic to $Sigma$ and corresponds to the spectra of a Haar-random complex unit tensor.
 
-#result("14.1") allows prescribed vertex tensors. On a star, varying the probabilities recovers a convex function on the spectra. It determines the Smith orders for matrices and the moment polytope over trivially valued $CC$ (#result("14.3")). The restricted metric on the orbit closure also recovers the distribution of spectra (#result("14.4")).
+#result("14.1") allows prescribed vertex tensors. On a star these measurements recover a convex function on the spectra. It determines Smith orders for matrices and the moment polytope over trivially valued $CC$ (#result("14.3")). The restricted metric on an orbit closure recovers the distribution as well (#result("14.4")).
 
 == Relation to previous work
-We use the local rules in #citekey("ATG"). Our width agrees with those rules on a line and on each fixed planar triple. A general metric tree is a separate geometry. For the action of an order on its two generic points, #result("6.3") distinguishes these geometries by the large-scale decay of one tensor. Our adelic comparison concerns the largest functional on the tree.
+We use the local rules in #citekey("ATG"). The widths agree on a line and on a fixed planar triple. The ambient geometry still matters. For the action of an order on two generic points, #result("6.3") distinguishes the tree from the plane by the large-scale decay of one tensor.
 
 For three collinear sites with trivial valuation the normalized exponential of the value is an edge case of Strassen's upper support functional. Alman, Li and Pratt prove the corresponding extraction and rigidity results #citekey("ALP"). For complex tensors the quantum functionals of #citekey("CVZ") agree with the support functionals for singleton weights #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for noncrossing cuts with the upper quantum functional #citekey("VZ"). The tree formula specializes to their characterization. For extension from a subtree (#result("6.17")) we adapt the interpolation argument of Winters #citekey("Win") to valuation rings. Using exterior interpolation #citekey("EG"), #result("6.2") gives a quantitative reconstruction from Koszul flattenings. The proof of the product rule extends a determinant and permutation argument of Barez #citekey("Ba") to prescribed flags. We give a proof of the coefficient step in positive characteristic.
 
@@ -147,10 +145,15 @@ The descriptions of marginal spectra by highest weights and of the average entro
 
 == Proof guide
 
-#table(columns: (23%, 77%), stroke: (x: none, y: 0.45pt + rgb("#cdd9d9")),
-  inset: (x: 4pt, y: 4pt), align: (left, left),
-  [Sections 2–6], [Foundation (#result("A"), #result("3.5"), #result("6.9"), #result("6.17")).],
-  [Sections 7–9], [#result("B") through #result("E"), ideal products (#result("9.6")), recovery (#result("9.14")).],
+Start with #result("A"). Follow the first three rows for the #link(<central-formulas>)[main theorem] in every characteristic. In degree $N$ the normalized log cost differs from its limit by $O(1\/sqrt(N))$. For fields of characteristic zero and for stars over any field, #result("6.20") improves this to $O(log(N+1)\/N)$.
+
+#table(columns: (22%, 78%), stroke: (x: none, y: 0.45pt + rgb("#cdd9d9")),
+  inset: (x: 4pt, y: 3.2pt), align: (left, left),
+  [Polynomials], [Minimum (#result("3.3")) and interpolation (#result("3.5"), #result("3.6")).],
+  [Local rules], [Sum and product laws (Sections 4–5), maximality (#result("6.1")).],
+  [Tensor powers], [#result("6.10") bounds one decomposition. #result("6.9") gives duality.],
+  [Other values], [#result("6.13") tests uniqueness. #result("6.17") extends subtree values.],
+  [Sections 7–9], [#result("B") through #result("E") and reconstruction (#result("9.14")).],
   [Sections 10–12], [Plane values (#result("F"), #result("11.8")) and heights (#result("G")).],
   [Sections 13–14], [#result("H"), #result("I") and prescribed tensors (#result("14.1")).])
 
