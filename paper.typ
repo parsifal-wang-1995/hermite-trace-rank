@@ -3793,7 +3793,7 @@ Two consequences for the exact rate follow at once. In a fixed format $rho$ take
 $ T=(I_2)_(12) ⊠ (I_2)_(34) ⊠ D_(13) ⊠ D_(24), quad D="diag"(1,t,t). $
 Write $x=min(b\/2,2\/3)$ and $h=H((1-x,x\/2,x\/2))$. The unrestricted precision curve is
 $ G(b)=2 min(log 2,h). $
-Indeed on each tree use budget $x$ on each copy of $D$ and zero on the other factors. By #result("6.21") the entropy targets add. A matrix factor contributes its entropy on every edge separating its ends, by the matrix formula and the support description there. The singleton targets are $log 2+h$. The targets on $12|34$, $13|24$ and $14|23$ are respectively $2h$, $2 log 2$ and $2h+2 log 2$. This gives the lower bound by #result("6.22") and #result("K"). The first two pair cuts separately give the matching upper bounds by the matrix formula. If $h<log 2$ the first split is necessary, and if $h>log 2$ the second is necessary. They cross.
+Indeed on each tree use budget $x$ on each copy of $D$ and zero on the other factors. By #result("6.21") the entropy targets add. A matrix factor contributes its entropy on every edge separating its ends, by the matrix formula and the support description there. The singleton targets are $log 2+h$. The targets on $12|34$, $13|24$ and $14|23$ are respectively $2h$, $2 log 2$ and $2h+2 log 2$. This gives the lower bound by #result("6.22") and #result("K"). The first two pair cuts separately give the matching upper bounds by the matrix formula. If $h<log 2$ the first split is necessary, and if $h>log 2$ the second is necessary. They cross. The same example over arbitrary valued fields is treated after #result("13.12").
 
 *Proof strategy.* We use two complexes. The first resolves the sum of the low components on different cuts by intersections indexed by laminar families. The second assembles a polynomial test from different high components, one for each of these families. We prove the assertion for the transform itself. Passing from separate budgets to the transform requires care since a supremum over budgets need not commute with a minimum over trees.
 
@@ -3939,6 +3939,61 @@ Write $h(P)$ for the least surviving entropy times the degree, over all cuts in 
 $ frac(1,m n)(h(P)-s log frac(N_0 (P),abs(P(T))))>=r-frac(s h log p(m),m)-o(1). $
 The left side is bounded above by $P_(s,cal(E))$ by #result("13.7") in the complex case. In the valued case expand $P$ in a rational basis of the space of forms of score at least $h(P)$, extending it to a rational basis of all forms. Each coefficient has absolute value at most $N_0 (P)$. Hence some rational basis form has evaluation order at most $log(N_0 (P)\/abs(P(T)))$, giving the same upper bound by #result("13.6"). Take $n$ to infinity, then $m$ to infinity. This contradicts the choice of $r$ and proves #link(<tree-min>)[the formula].
 ]
+
+== Four sites in every characteristic
+
+Use all four singleton cuts and a subset $F$ of the three splits into pairs. Let $R_F (X;t)$ be the minimum sum of ranks with error of order greater than $t$. Write $R_F (N,b)=R_F (T^(⊠ N);N b)$, with subscript $0$ for no pair split and $i$ for just one. Thus $R_0$ is slice rank at the prescribed precision.
+
+#lemma("13.11", [Separating the three pair terms])[
+Suppose
+$ X_(12)+X_(13)+X_(14)+sum_(a=1)^4 Y_a=E, quad nu(E)>t, $
+where $X_(1 j)$ has rank $r_(1 j)$ on the split $1 j$ and $Y_a$ has rank $l_a$ on singleton $a$. After a Gauss extension each $X_(1 j)$ is a sum of slices up to error of order greater than $t$, with at most
+$ sum_a l_a + r_(12)+r_(13)+r_(14) $
+slices. For $X_(12)$ one can place the additional slices on sites $1,4,3$ in the respective numbers $r_(12),r_(13),r_(14)$.
+]
+#proof[
+Quotient each leg by the column space of the corresponding $Y_a$ on that leg. Use integral bases with integral inverses, possible by Smith reduction on any spanning matrix. Apply the same maps to the error. On lifting back, the discrepancy is covered by the discarded slices. Thus assume all $Y_a=0$.
+
+Contract site two against independent Gauss variables $z$ of order zero. Denote the resulting three tensors by $A(z),B(z),C(z)$ in the displayed order of splits. On sites $1,4,3$ respectively they have ranks at most $r_(12),r_(13),r_(14)$. Over the rational function field take integral quotient maps $P_1,P_4,P_3$ killing the respective column spaces. Then
+$ P_1 A(z)=0, quad P_3 P_4 A(z)=P_3 P_4 E(z). $
+
+Partial differentiation in a Gauss variable does not decrease order by the coefficient formula for the Gauss valuation and the quotient rule. Differentiate the second identity and then apply $P_1$. Both terms involving derivatives of $P_3$ or $P_4$ on the left vanish by the first identity. The right side still has order greater than $t$. The derivatives of $A(z)$ are the original slices of $X_(12)$ at site two. Thus
+$ nu(P_1 P_3 P_4 X_(12))>t. $
+Lift this last error by integral sections. The difference is covered by the three kernels. Permuting the sites proves the other assertions.
+]
+
+For any two families $F,H$ this gives, after valued extension,
+$ R_(F inter H)(X;t)<=4(R_F (X;t)+R_H (X;t)). $ <four-meet>
+Indeed subtract the decompositions and replace every pair term in the first with split outside $H$ by the lemma. Use a common extension. At trivial valuation this is a linear comparison in the setting of Karam #citekey("Kar"), Theorem 1.9, with all singleton cuts available. Two different pair splits have discrete common refinement, whose terms are already allowed as slices. Over an infinite field at trivial valuation one can specialize the rational functions away from their poles.
+
+Write $G_0 (b)$ and $G_i (b)$ for the tree log rates with no pair split and one pair split respectively. Use #result("6.22") with unit exponents and zero shifts.
+
+#theorem("13.12", [When a split is necessary])[
+For $T!=0$ over any valued field at any $b>=nu(T)$ at most one of the three $G_i (b)$ is strictly below $G_0 (b)$. If there is such an $i$, then for every $F$, including all splits,
+$ lim_N frac(log R_F (N,b),N)=cases(G_i (b) & i in F, G_0 (b) & i in.not F). $
+At fixed $b$ the error in the normalized log rate is $O(1\/sqrt(N))$, improving to $O(log(N+1)\/N)$ under the hypotheses for general trees in #result("6.22").
+
+The same dichotomy of limits holds for the Smith costs of #result("13.6") at fixed $s>0$, with the strict inequality now between the corresponding log costs of #result("6.9").
+]
+#proof[
+For incomparable families $F,H$ the intersection has at most one split. Thus #link(<four-meet>)[the comparison] and extension invariance for trees give
+$ lim_N frac(1,N) log max(R_F (N,b),R_H (N,b))=G_(F inter H)(b), $
+using $G_emptyset=G_0$. This proves uniqueness and the result for families omitting $i$ by comparison with the family having just $i$, with the empty family immediate. The finite estimates for these families follow by the strict gap and the same comparison.
+
+*Keeping the rank on the necessary split.* Suppose $i in F$. Write $A=R_F (N,b)$ and $B=R_i (N,b)$. In an optimal decomposition for $A$ replace each pair term other than $i$ by slices, using the difference from an optimal decomposition for $B$ in #result("13.11"). This keeps rank at most $A$ on split $i$ with total singleton rank at most $4(A+B)$. Charge the pair rank a factor $exp(N delta)$ for $delta>0$. The resulting cost on the tree with split $i$ is at most
+$ exp(N delta) A+4(A+B). $ <keep-pair>
+
+Put $g=G_i (b)$ and $g_0=G_0 (b)>g$. In the common targets of #result("6.21") at budget $b$ there is a vector with all five entropies at least $g$ and another with all four singleton entropies at least $g_0$ and pair entropy nonnegative. Indeed the projection forgetting the pair has the star support function, by setting the internal length to zero. Mixing the second vector into the first with proportion $delta\/g_0$ gives
+$ G_b (delta e_i)>=g+delta (1-g\/g_0), quad 0<delta<g_0. $
+Apply #result("6.22") to #link(<keep-pair>)[the cost]. Its lower bound before normalization is $N G_b (delta e_i)-O(u_N)$ in logs, where $u_N=sqrt(N)$ or $log(N+1)$ as in the statement. The estimates there are uniform in bounded shifts. In the interior the decrease of budget costs a uniformly bounded slope by concavity and the uniform bounds on shifted entropies. At the endpoint use #result("6.20") or #result("6.9"). We also have $log B<=N g+O(u_N)$. Taking $delta=C u_N\/N$ for a sufficiently large constant $C$ forces $log A>=N g-O(u_N)$. Since $A<=B$, this proves the precision assertion.
+
+*Smith costs.* Normalize $nu(T)=0$. Write $P_i,P_0$ for the tree log costs, the suprema of $G_i (b)-s b$ and $G_0 (b)-s b$. If $P_i<P_0$, there are budgets where $G_i<G_0$ and $G_i (b)-s b$ approaches $P_i$. Indeed at a maximizing budget with equality of the curves, move a little toward a maximizer for the star. Concavity makes the star expression strictly larger than $P_i$ there. At a maximizing budget for the star the gap is always strict. This also proves uniqueness of the improving split. Use the precision limits at these strict budgets and the lower bound on the cost by $exp(-s N b) R_F (N,b)$ from Smith truncation. The matching upper bounds follow by using the indicated trees.
+]
+
+If all three rates equal the star rate this argument alone gives no lower bound of that size for a combination of the splits. In residue characteristic zero #result("K") covers this case as well.
+
+
+*The change of split over a local field.* Take the four matrices after #result("K") over any valued field with $v(t)=1$, for instance $t=l$ over $QQ_l$. The common singleton target $log 2+h$ already exceeds the smaller pair bound whenever $h!=log 2$. The tree with the cheaper split attains the smaller bound by the same matrix calculation. Thus #result("13.12") gives $2 min(log 2,h)$ again for the unrestricted rate. At the unique budget where $h=log 2$, use monotonicity and continuity from the two sides.
 
 = Prescribed vertex tensors <prescribed>
 
@@ -4143,6 +4198,7 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #bib("HI")[H. Hirai and M. Ikeda. _A cost-scaling algorithm for computing the degree of determinants._ #arxiv("2008.11388"), Section 4.]
 #bib("HLWW")[Z. Huang, W. Liang, M. Wang and S. Wang. _Linking graphs and unique tensor factorization of matroids._ #arxiv("2612.07536"), Theorem 1.3.]
 #bib("IQS")[G. Ivanyos, Y. Qiao and K. V. Subrahmanyam. _Constructive noncommutative rank computation is in deterministic polynomial time._ #arxiv("1512.03531"), Section 1.]
+#bib("Kar")[T. Karam. _The interplay between bounded ranks of tensors arising from partitions._ #arxiv("2310.11356"), Theorem 1.9.]
 #bib("KLP")[D. Kazhdan, A. Lampert and A. Polishchuk. _Schmidt rank and singularities._ #arxiv("2104.10198"), Theorem A.1.]
 #bib("KMZ")[S. Kopparty, G. Moshkovitz and J. Zuiddam. _Geometric rank of tensors and subrank of matrix multiplication._ #arxiv("2002.09472"), Sections 3–4.]
 #bib("Kos")[G. Köstenberger. _Weingarten calculus._ #arxiv("2101.00921"), Theorem 26 and Section 3.]
