@@ -20,11 +20,11 @@ Over trivially valued $\mathbb C$, the normalized exponential agrees with the [u
 
 **Why measure cuts together?** Two tensors have Smith orders $0,1$ on each cut of a path. At error order greater than $N/2$ on $N$ copies, the minimum sums of cut ranks have different log rates, $\log 2$ and $H(3/4,1/4)$. [Theorem 6.4](paper.pdf#page=29) and [Theorem 6.5](paper.pdf#page=30) give the precision curve and this calculation.
 
-**Computing the line profile.** For three sites on a line, $O(m)$ generic slice matrices at power $m$ recover the value as the middle site moves, with uniform error $O(\log(m+1)/m)$. The matrices have at most singly exponential dimensions. [Theorem 8.11](paper.pdf#page=70)
+**Computing the line profile.** For three sites on a line, $O(m)$ generic slice matrices at power $m$ recover the value as the middle site moves, with uniform error $O(\log(m+1)/m)$. The matrices have at most singly exponential dimensions. [Theorem 8.11](paper.pdf#page=71)
 
 **Stable rank.** A choice of bases turns the decomposition problem at fixed precision into a cover of index tuples. Its fractional relaxation recovers [Derksen’s weighted $G$-stable rank](https://arxiv.org/abs/2002.08435) on ordinary stars over perfect fields. On powers, simultaneous min-entropy bounds recover the full entropy region on every tree. [Theorem 8.9](paper.pdf#page=68) · [Corollary 8.10](paper.pdf#page=69)
 
-**Uniqueness is open on branching trees.** [Theorem 7.10](paper.pdf#page=46) reduces the question to contractions with equal edge dimensions and semistable vertex reductions. [Corollary 7.11](paper.pdf#page=49) restricts the tests to invariant spaces of polynomial dimension. [Theorem 8.2](paper.pdf#page=57) connects each functional continuously to $\Pi$.
+**Uniqueness is open on branching trees.** [Theorem 7.10](paper.pdf#page=46) reduces the question to contractions with equal edge dimensions and semistable vertex reductions. [Corollary 7.11](paper.pdf#page=50) restricts the tests to invariant spaces of polynomial dimension. [Theorem 8.2](paper.pdf#page=57) connects each functional continuously to $\Pi$.
 
 ## From a tensor to a finite algebra
 
@@ -37,12 +37,12 @@ For the roots $0,2$ normalize $v(2)=1$ and put the indices at pairwise distance 
 | Multiplication on the order | 1/2 | 0 |
 | Evaluation on the normalization | 1/2 | 1/3 |
 
-[Theorem D](paper.pdf#page=79) explains the tripod column through the trace discriminant. In the plane, see [Theorem 12.2](paper.pdf#page=114) for multiplication and [Theorem 13.8](paper.pdf#page=131) for the exterior angle.
+[Theorem D](paper.pdf#page=80) explains the tripod column through the trace discriminant. In the plane, see [Theorem 12.2](paper.pdf#page=115) for multiplication and [Theorem 13.8](paper.pdf#page=131) for the exterior angle.
 
-* **Reconstruction.** [One copy](notes.pdf#page=31) can miss an unbounded difference in multiplication values. [Theorem 11.14](paper.pdf#page=95) recovers the largest regular value at all scales from one finite power. [Theorem 11.16](paper.pdf#page=98) treats arbitrary labelled configurations.
-* **Definability.** Over an algebraically closed valued extension, each first-order question about a labelled split order reduces to comparisons of projected determinant orders on a single finite power. Over a real closed valued extension one adds sign tests. One extra label extends the test to full integral lattices. [Theorem 11.20](paper.pdf#page=110) · [Corollary 11.21](paper.pdf#page=111)
-* **Recovery over $\mathbb Q_p$.** With $n\ge3$ labels and $p^H\mathbb Z_p^n\subseteq B$, the least tensor exponent for uniform recovery grows as $\Theta_{p,n}(\log(H+2))$. At that scale adaptivity reduces the number of projections from exponential to polynomial in $H$. [Theorem 11.22](paper.pdf#page=112) · [Corollary 11.23](paper.pdf#page=113)
-* **Real statistics.** In [one covariance model](notes.pdf#page=21), two positive sample paths have absolute alternating Morse counts **2 and 0**. Unsigned valuation vectors agree on [every power](notes.pdf#page=32). One sign test separates the paths. Finite powers decide rational semialgebraic tests on the residue flag. [Theorem 11.17](paper.pdf#page=104) · [Corollary 11.18](paper.pdf#page=107)
+* **Reconstruction.** [One copy](notes.pdf#page=31) can miss an unbounded difference in multiplication values. [Theorem 11.14](paper.pdf#page=95) recovers the largest regular value at all scales from one finite power. [Theorem 11.16](paper.pdf#page=99) treats arbitrary labelled configurations.
+* **Definability.** Over an algebraically closed valued extension, each first-order question about a labelled split order reduces to comparisons of projected determinant orders on a single finite power. Over a real closed valued extension one adds sign tests. One extra label extends the test to full integral lattices. [Theorem 11.20](paper.pdf#page=110) · [Corollary 11.21](paper.pdf#page=112)
+* **Recovery over $\mathbb Q_p$.** With $n\ge3$ labels and $p^H\mathbb Z_p^n\subseteq B$, the least tensor exponent for uniform recovery grows as $\Theta_{p,n}(\log(H+2))$. At that scale adaptivity reduces the number of projections from exponential to polynomial in $H$. [Theorem 11.22](paper.pdf#page=113) · [Corollary 11.23](paper.pdf#page=114)
+* **Real statistics.** In [one covariance model](notes.pdf#page=21), two positive sample paths have absolute alternating Morse counts **2 and 0**. Unsigned valuation vectors agree on [every power](notes.pdf#page=32). One sign test separates the paths. Finite powers decide rational semialgebraic tests on the residue flag. [Theorem 11.17](paper.pdf#page=105) · [Corollary 11.18](paper.pdf#page=107)
 * **Model construction.** For fixed $k$, matching all small profile jets of degree $d$ in fixed coordinates requires $\Theta_k(d^k)$ diagonal variances. [The construction](notes.pdf#page=23) uses classical moment methods. For $k=2$ the [exact minimum](notes.pdf#page=27) is $\binom{d+2}{2}$.
 * **Related results.** [Theorem C](paper.pdf#page=74) recovers semisimplification through matrix semi-invariants. [Theorem 11.6](paper.pdf#page=86) relates Tor lengths to the discriminant. [Theorem I](paper.pdf#page=144) identifies feasible joint marginal spectra with the support of a Monge–Ampère measure.
 

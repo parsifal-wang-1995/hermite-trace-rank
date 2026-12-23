@@ -24,7 +24,7 @@
     #align(center, counter(page).display())
   ])
 #set text(font: "Libertinus Serif", size: 11.1pt, fill: ink, lang: "en", hyphenate: true)
-#set par(leading: 0.602em, spacing: 0.92em, justify: true)
+#set par(leading: if foundation { 0.578em } else { 0.602em }, spacing: 0.92em, justify: true)
 #set heading(numbering: "1.1", supplement: [Section])
 #show heading.where(level: 1): it => block(above: 15pt, below: 8pt, sticky: true)[
   #set text(size: 16pt, fill: accent)
@@ -129,7 +129,7 @@ The local rules fix the value of a matrix. Nonlinear algebra enters when the int
 
 == Relation to previous work
 
-We use the local rules in #citekey("ATG"). At trivial valuation over $CC$, the normalized exponential gives the upper quantum functional for noncrossing cuts #citekey("VZ"). For singleton weights, quantum and support functionals agree #citekey("SDW"). Our product argument extends the method of Barez #citekey("Ba") from uniform marginals to prescribed flags. The comparison with weighted slice rank and the precision bounds of Yan and Gan #citekey("YG") appears in Section 6. The interpolation in #result("7.1") uses exterior contractions as in #citekey("EG").
+We use the local rules in #citekey("ATG"). At trivial valuation over $CC$, the normalized exponential gives the upper quantum functional for noncrossing cuts #citekey("VZ"). For singleton weights, quantum and support functionals agree #citekey("SDW"). The product step uses the method of Barez #citekey("Ba") and the prefix minors of Yan and Gan #citekey("YG"). Section 6 extends their slice rank comparisons to tree cuts. The interpolation in #result("7.1") uses exterior contractions as in #citekey("EG").
 ] else [
 == Proof guide <guide>
 
@@ -164,7 +164,7 @@ For the roots $0,2$ take $v(2)=1$ and sites at pairwise distance one. The coeffi
 == Relation to previous work
 We use the local rules in #citekey("ATG"). The large-scale decay for two characters distinguishes a tree from a plane (#result("7.2")).
 
-The three-site line at trivial valuation gives an edge case of Strassen's upper support functional #citekey("ALP"). For singleton weights the quantum functionals #citekey("CVZ") agree with support functionals over $CC$ #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for noncrossing cuts with the upper quantum functional #citekey("VZ"). For extension from a subtree (#result("8.2")) we adapt the interpolation argument of Winters #citekey("Win") to valuation rings. Using exterior interpolation #citekey("EG"), #result("7.1") gives a quantitative reconstruction from Koszul flattenings. The proof of the product rule extends a determinant and permutation argument of Barez #citekey("Ba") to prescribed flags. We give a proof of the coefficient step in positive characteristic.
+The three-site line at trivial valuation gives an edge case of Strassen's upper support functional #citekey("ALP"). For singleton weights the quantum functionals #citekey("CVZ") agree with support functionals over $CC$ #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for noncrossing cuts with the upper quantum functional #citekey("VZ"). For extension from a subtree (#result("8.2")) we adapt the interpolation argument of Winters #citekey("Win") to valuation rings. Using exterior interpolation #citekey("EG"), #result("7.1") gives a quantitative reconstruction from Koszul flattenings. For products we use the determinant and permutation method of Barez #citekey("Ba") and the prefix minors of Yan and Gan #citekey("YG"). We give a direct coefficient proof with exact letter counts.
 
 The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey("DM2") and are related to lattice optimization for the Dieudonné determinant #citekey("HI"). For the tropical entropy polynomial of #citekey("EM1") and #citekey("EM2"), #result("11.4") gives an exact comparison with tensor measurements over all scales.
 
@@ -682,7 +682,7 @@ Over $CC$ this follows from Borel scaling #citekey("BFG"), Section 2.5. For rati
 
 In arbitrary characteristic Barez #citekey("Ba"), Theorem A and Lemmas 4.1 and 5.2, proves the uniform case and treats block marginals and additional flags for balanced initial tensors. Here we require the support condition in *every* basis adapted to the prescribed dual flags. For example the matrix with rows $(1,1),(1,0)$ admits row and column probabilities $(2\/3,1\/3),(3\/4,1\/4)$ in all singleton block bases. Subtract the first row from the second and the first column from the second. These flag-preserving changes leave diagonal support, which requires equal marginals.
 
-We adapt the determinant and permutation argument of #citekey("Ba") to prescribed dual flags using nonrectangular diagrams and a weighted projection estimate. The lifting step below gives a direct coefficient proof of the bounded auxiliary construction used in #citekey("Ba"), Lemma 2.1.
+Yan and Gan #citekey("YG"), Section 3, use precisely these flags. Their Lemma 3.1 gives prefix minors with counts $N p_j+O(1)$. Their two-factor argument in Lemma 4.1 applies the column alternations separately. This suffices for the product proof below. Project to the word counts detected by the forms. The dimension bound there gives the required probability mass in #result("5.4") since all those words have the same probability. A passive factor just supplies coefficient vectors and one may take coordinates on its slots. We include the argument with exact counts on divisible powers, giving a direct coefficient proof of the bounded auxiliary construction in #citekey("Ba"), Lemma 2.1.
 
 It suffices to treat rational probabilities. In fixed flag-adapted coordinates only finitely many support patterns can occur as the bases vary. By the support formulation the feasible probabilities in the given chambers are cut out by rational polyhedra. Impose the existing ties and approximate by rational feasible tuples preserving the strict gaps. On the products pass to a subsequence with a fixed ordering. The extra flag steps at ties in the limit have coefficients tending to zero in every fixed test. The claimed inequality passes to the limit.
 
@@ -846,17 +846,21 @@ Indeed choose dual bases adapted to the prescribed flags and also to the $U_i$ a
 
 *Imposing the cut conditions.* For each edge $e$ choose $r_e$ physical vectors on the child side spanning the corresponding column space of $M_e (Y_e)$, with that side taken as rows. We construct integral covectors on the physical spaces of each descendant subtree. Require them to annihilate these vectors on its outgoing cut and to preserve the conditions already imposed below. Tensoring with further covectors and taking sums preserves the earlier annihilations, since a zero partial contraction remains zero.
 
-Track the outputs of these covectors on the network after division by a scalar of order $sum_f b_f$ over the edges already traversed. Retain a finite list of integral normalized outputs lifting a basis of their residue span. Initially there are no incoming conditions. At a vertex use products of the retained child lists and a physical dual basis. Their normalized outputs are integral with residue span $B$ as above. Impose the $r_e$ new equations on the coefficients of their linear combinations. The integral kernel is a direct summand of codimension at most $r_e$ by Smith reduction. Hence its outgoing image $Lambda$ has reduction $B' subset.eq B$ of codimension at most $r_e$. Since each prefix dimension drops by at most $min(h,r_e)$,
+Track the outputs of these covectors on the network after division by a scalar of order $sum_f b_f$ over the edges already traversed. Retain a finite list of integral normalized outputs lifting a basis of their residue span. Initially there are no incoming conditions. At a vertex use products of the retained child lists and a physical dual basis. Their normalized outputs are integral with residue span $B$ as above. Impose the $r_e$ new equations on the coefficients of their linear combinations. The integral kernel is a direct summand of codimension at most $r_e$ by Smith reduction. Reduce this direct summand and apply the reduced output map. This gives $B' subset.eq B$ of codimension at most $r_e$, since taking images cannot increase the codimension of an inclusion. Write $Lambda$ for the actual output module of the integral kernel, so it reduces to $B'$. Since each prefix dimension drops by at most $min(h,r_e)$,
 $ m^*(B')>=m^*(B)-sum_(j<=r_e)p_j. $
 
-*Across the pairing.* Suppress the edge subscript. Use the integral part of $z^(-b) D Lambda$, with $D$ the Smith diagonal. Let $U$ be its reduction in the parent dual space. We claim
+*Across the pairing.* Suppress the edge subscript. With $D$ the Smith diagonal use $(z^(-b) D Lambda) inter O^n$ in edge dimension $n$. We take the intersection before reduction. The scaled module itself may contain nonintegral vectors. Let $U$ be its reduction in the parent dual space. We claim
 $ m(U)>=m^*(B')-sum_(alpha_j>b) p_j. $
-For a flag step $h$ with $alpha_h<=b$ choose lifts in $Lambda$ with independent first $h$ coordinates on reduction spanning $"pr"_h B'$. In a combination of their scaled images with minimum coefficient order $u$, the minimum order in the first $h$ entries is at most $u+alpha_h-b$. Every later entry has strictly larger order since $p_h>p_(h+1)$ gives a strict Smith gap, unless $h$ is last. Thus every integral vector in their field span uses integral coefficients and reduces into $F_h$. The integral part of that span reduces with its full dimension by Smith reduction. Consequently $dim(U inter F_h)>=dim "pr"_h B'$.
+For a flag step $h$ with $alpha_h<=b$ choose lifts in $Lambda$ with independent first $h$ coordinates on reduction spanning $"pr"_h B'$. In a combination of their scaled images with minimum coefficient order $u$, the minimum order in the first $h$ entries is at most $u+alpha_h-b$. Every later entry has strictly larger order since $p_h>p_(h+1)$ gives a strict Smith gap, unless $h$ is last. Thus every integral vector in their field span uses integral coefficients and reduces into $F_h$. The integral part of that span is a direct summand by Smith reduction. Its reduction has the full dimension of the span and lies in $U$ by the coefficient bound. Consequently $dim(U inter F_h)>=dim "pr"_h B'$.
 
 If $l$ orders are at most $b$, the possible shortfall at any later prefix is at most $h-l$, using the inequality at $l$ when $l>0$. Sum against $Delta p_h$ to prove the claim. Choose finitely many realizing covectors lifting a basis of $U$. This completes the recursive step, including the additional division of order $b$.
 
 If the asserted sum were less than one, the root would give an integral physical covector with contraction of order exactly $sum_e b_e$. It kills every $Y_e$ and has contraction with $E$ of strictly larger order. This contradiction proves the lemma.
 ]
+
+*Cancellation across cuts.* Write $e_(i dots j)$ for a basis word. On a four-site path, for $v(t)>0$ and arbitrarily large $l$,
+$ e_1111+e_2222=e_1 ⊗ (e_111+t^(-l) e_122)+(e_22-t^(-l)e_11) ⊗ e_22. $
+Each term has rank one on its assigned cut. Both have poles. In #result("6.3") take identity pairings, $b_e=0$ and uniform binary lists. The two rank charges add to exactly one. The strict error inequality is also necessary. With one scalar of order zero as the entire error and all thresholds zero, the conclusion would fail at equality.
 
 #proof(of: [#result("6.2")])[
 *Upper estimate.* Fix $w>0$ with $w dot xi=1$. Take the polynomially many terms $Y$ from #result("6.1") for the power $N$. For each choose a cut minimizing
@@ -5132,6 +5136,6 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 #bib("Val")[The Stacks Project Authors. _Valuation rings._ #link("https://stacks.math.columbia.edu/tag/00IA")[Lemma 10.50.2, Tag 00IA].]
 #bib("VZ")[P. Vrana and J. Zuiddam. _The asymptotic spectrum of tensors is connected._ #arxiv("2611.34664"), Theorems 1.9 and 3.1.]
 #bib("Win")[J. Winters. #link("https://hexagonmath.org/pdf/2612.05054v1")[_Contractibility of the asymptotic spectrum of tensors over arbitrary fields._] Hexagon 2612.05054v1, Theorem 1 and Lemmas 2–4.]
-#bib("YG")[R. Yan and T. Gan. _Approximate slice rank at finite and infinite places._ #arxiv("2612.27001"), Theorems 1.1, 1.2 and 5.1.]
+#bib("YG")[R. Yan and T. Gan. _Approximate slice rank at finite and infinite places._ #arxiv("2612.27001"), Theorems 1.1, 1.2 and 5.1, Section 3 and Lemma 4.1.]
 #bib("Zho")[H. Zhou. _Asymptotic spectral geometry and the complexity of tensors._ #arxiv("2611.38525"), Theorem 3.24 and Corollary 4.8.]
 #bib("Zui")[J. Zuiddam. #link("https://staff.fnwi.uva.nl/j.zuiddam/diss/diss_v2.pdf#page=40")[_Algebraic complexity, asymptotic spectra and entanglement polytopes._] PhD thesis, University of Amsterdam, 2020 revision, Theorem 2.13 and Corollaries 2.14, 2.18.]
