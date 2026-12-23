@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 156 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
+[**Paper** · 158 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
 
 The minors of a matrix determine its Smith orders. What is the corresponding measurement for a tensor? In [arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238) the indices have positions. Put them on a metric tree. Each edge then gives a matrix by grouping the indices on either side.
 
@@ -17,6 +17,8 @@ The minors of a matrix determine its Smith orders. What is the corresponding mea
 Over trivially valued $\mathbb C$, the normalized exponential agrees with the [upper quantum functional for noncrossing cuts](https://arxiv.org/abs/2611.34664). On a star with trivial valuation the third description recovers [weighted slice rank asymptotics](https://hexagonmath.org/pdf/2612.01299v1).
 
 **How does the geometry affect all tensors at once?** On four labelled sites [Theorem L](paper.pdf#page=147) compares the value on one tree with the sum of values on several others, with the valuation scales adding up. The comparison holds for every tensor over any valued field exactly when it holds on **seven tensors**. Six identity matrices test the pair distances. A four-way diagonal tests total tree length. For two trees on the right the distance tests suffice.
+
+[Theorem M](paper.pdf#page=148) gives a distance test for **any number of sites** when the trees on the right admit a common cyclic order. The tree on the left can have any topology. The proof uses the distances on a polygon triangulation as coordinates in which $\Pi$ is convex.
 
 For tree cuts at power $N$ the error in the normalized log cost is $O(\log(N+1)/N)$ over fields of characteristic zero, including $p$-adic fields, and for stars in every characteristic. [Proposition 6.20](paper.pdf#page=57)
 

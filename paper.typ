@@ -156,7 +156,7 @@ Start with #result("A"). Follow the first three rows for the #link(<central-form
   [Other values], [#result("6.13") tests uniqueness. #result("6.17") extends subtree values.],
   [Sections 7–9], [#result("B") through #result("E") and reconstruction (#result("9.14")).],
   [Sections 10–12], [Plane values (#result("F"), #result("11.8")) and heights (#result("G")).],
-  [Sections 13–14], [Spectra, all cuts and comparison (#result("H") through #result("L")).])
+  [Sections 13–14], [Spectra, all cuts and comparison (#result("H") through #result("M")).])
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -4096,6 +4096,68 @@ Use a maximizer on the left as a trial on each term of the right to obtain suffi
 
 Three metrics already require the seventh test. Give the left star four unit arms and take on the right each of the three single splits of length one. Every pair distance is two on both sides, while the widths are four and three in total. Conversely to isolate a single distance test, prescribe a length-one split on the left separating a chosen pair. On the right put both chosen labels at the center of a star with two unit arms carrying the other two labels. Only the chosen distance fails.
 
+== Polygon coordinates for tree values
+
+For any number $k>=3$ of labelled sites fix a cyclic order. A tree fits the order if every edge separates cyclic intervals. Equivalently one can draw it in a disk with its leaves at the ordered labels, adding zero edges to make labels into leaves. Indeed one can root the tree at a label and order the descendant branches by their successive intervals. A chord below joins two *labels*. Nonintersecting chords may share endpoints.
+
+#theorem("M", [Comparison in a common cyclic order])[
+For every nonzero tensor $T$ over any valued field and any fixed cyclic order, there is a collection of pairs $(r,b)$, independent of lengths and scale, with $r$ nonnegative weights on nonintersecting chords, such that on all trees fitting the order
+$ Pi_(d,s)(T)=sup_((r,b)) (sum_(a<c) r_(a c)d_(a c)-s b). $ <polygon-support>
+
+Let $d^1,dots,d^l$ fit a common cyclic order, and let $d$ be *any* tree metric on the labels. At positive scales $s=sum_j s_j$ one has
+$ Pi_(d,s)(T)<=sum_j Pi_(d^j,s_j)(T) quad "for every " T $
+if and only if $d_(a c)<=sum_j d_(a c)^j$ for each pair.
+]
+
+For example, take a common tree and at any number of four-way vertices allow two chosen resolutions independently. These trees fit one cyclic order. At each vertex order the branches so the omitted split pairs opposite branches, then read the boundary order of the resulting drawing.
+
+The coordinates used in the proof are related to the planar trees and triangulations in the tropical positive Grassmannian of rank two #citekey("SW"), Section 5. We give the metric argument explicitly.
+
+#lemma("13.15", [Convexity in every triangulation])[
+Take a triangulation $D$ of the polygon of labels. The $2 k-3$ distances on its sides and diagonals are coordinates on the trees fitting the order. Their domain is the convex cone of nonnegative data satisfying the triangle inequalities on every face. In these coordinates and $s>0$, $Pi_(d,s)(T)$ is jointly convex.
+]
+#proof[
+*Coordinates.* Replace each triangle by its tripod. Glue along the full paths corresponding to the common sides, matching the endpoints. The dual graph of triangles is a tree, so each gluing is along a single path and gives a tree. A split off the gluing path still cuts off an interval. On that path the intervals containing one endpoint in the two polygons join into a single interval. This proves existence, with degenerate lengths also following by a limit.
+
+For four labels $a,b,c,p$ in this order the distances satisfy the tropical Ptolemy identity
+$ d_(a c)+d_(b p)=max(d_(a b)+d_(c p),d_(a p)+d_(b c)). $ <tropical-ptolemy>
+Indeed the split pairing opposite labels cannot occur. Thus changing the diagonal determines the new length. Triangulations are connected by flips, as one can successively increase the number of diagonals incident to a fixed vertex until obtaining a fan. Every chord occurs in a triangulation. This proves uniqueness and continuity of all distances.
+
+For each trivalent tree fitting the order the coordinate map on its lengths is linear and invertible. There are $2 k-3$ lengths and they are determined by the distances. For instance an internal length is half the difference of the larger and smaller four-point sums using one leaf in each branch at its ends. A pendant length follows from the three-point formula. The resulting cones meet along common contractions. Indeed after collapsing zero edges the spanned metric tree is determined by its labelled distances. One may recover it successively by attaching each new leaf to the span so far, at a distance given by the minimum of its three-point pendant lengths over pairs of old labels. The distances to the old labels determine the attachment point.
+
+*Changing a resolution.* Convexity within one cone follows from #result("6.21"). An interior wall between two maximal cones contracts one internal edge, giving four branches in cyclic order. The two resolutions are the two interval splits. Of the two pairs of opposite branches at most one pair can be joined by a chord of $D$, since chords joining both pairs would intersect.
+
+Add data from the two cones. Keep the difference of their internal lengths on the longer resolution. Add the smaller length to both edges of the opposite pair joined by a chord of $D$, choosing either pair if neither is joined. This is exactly the operation on the right in #result("13.13"). It preserves the sum of distances in $D$. Indeed, for the cancelled portions a path between adjacent branches crosses one of the splits, and a path between opposite branches crosses both. Only the distances across the unchosen opposite pair decrease. By uniqueness this gives the tree of the sum of the coordinates. The metric inequality of #result("13.13") gives subadditivity across the wall, hence convexity by joint homogeneity in distances and scale.
+
+It follows that the restriction to a segment crossing walls one at a time is locally convex, hence convex. Approximate arbitrary segments by such segments in the interior of the cone and use continuity.
+]
+
+== From entropy targets to chord weights
+
+#proof(of: [#result("M")])[
+*One supporting function.* First take a positive trivalent tree fitting the order. Choose a maximizing target $(h,b)$ in #result("6.21"). At each internal vertex the three entropies are side lengths of a triangle by the metric observation before #result("13.14"). Assign nonnegative weights to paths through the tree so that the load on edge $e$ is $h_e$, with no interleaving endpoints on the circle.
+
+To see this, first use rational entropies and multiply by a common even multiple of their denominators. Draw parallel strands along each edge in the required number. At a vertex with incident numbers $x,y,z$ connect $(x+y-z)\/2$ strands between the first two edges, and similarly for the other two pairs. Connect consecutive strands at the corresponding corners in the disk, with no intersections. No strand can close in a tree without turning back. Thus the resulting leaf paths give the required weights after division. Approximate real data by rational ones in the cone defined by the triangle inequalities, and take a convergent subsequence of the bounded path weights. The condition of no interleaving is closed.
+
+Call the resulting weights $r_(a c)$. Their chords extend to a triangulation. We have
+$ sum_e w_e h_e=sum_(a<c) r_(a c) d_(a c). $
+Thus the expression in #link(<polygon-support>)[the supremum] is linear in these polygon coordinates and the scale. It supports the value locally because the same target remains feasible as the lengths and scale vary within this topology. By #result("13.15") it supports the value on the entire cone. Take all such supports. At zero lengths approximate by positive trivalent trees of one topology. The chord weights are bounded by the singleton log dimensions and the maximizing budgets by #result("3.3"), so equality extends by taking limits.
+
+*An intermediate tree.* Put $D=sum_j d^j$ and suppose $d<=D$ entrywise. We claim that there is a tree fitting the common cyclic order with distances $d'$ satisfying
+$ d<=d'<=D. $
+Consider nonnegative combinations of interval split distances between these bounds, and minimize the sum of all pair distances. This is feasible using $D$ and compact since each split has a separated pair. Write $Z$ for a minimizer.
+
+Suppose two splits with positive coefficients cross, giving four nonempty successive intervals $A,B,C,E$. The splits are $A B|C E$ and $B C|E A$, writing adjacent letters for unions. Subtract the same small amount from both and add it on the two cuts separating $A$ and $C$ respectively from the rest. This lowers just the distances between $B$ and $E$, by twice that amount. The alternative change with $B,E$ lowers just those between $A$ and $C$. Thus there must be tight pairs $a,c$ and $b,e$ across both opposite pairs of intervals.
+
+Every interval split contributes to $Z_(a c)+Z_(b e)$ at least as much as to either other pairing. The two crossing splits together give strict inequality against both. Since the two terms on the left are tight and $Z>=d$, this gives
+$ d_(a c)+d_(b e)>max(d_(a b)+d_(c e),d_(a e)+d_(b c)), $
+contradicting the four-point condition for $d$. Hence the positive splits do not cross. Orient them away from one site to obtain a laminar family and use the corresponding tree for $d'$.
+
+Finally apply the nonexpansive comparison to $d<=d'$ and the nonnegative chord formula to $d'<=D$, splitting the scale as stated. Necessity follows from the wires.
+]
+
+The common order matters even for two trees on the right. On five sites take unit lengths on splits $12,34$ for the first tree and $13,24$ for the second, with all other lengths zero. In each tree label five is at the center. The sums of distances are at least two on every pair. They dominate those of the five-leaf star with unit arms, but the widths sum to four and the star has width five. Its diagonal violates the comparison.
+
 = Prescribed vertex tensors <prescribed>
 
 In #result("I") every vertex entry was a Gauss variable. We now keep the tensors at the vertices fixed, allowing any valuations on their entries. The quantities that replace the marginal constraints are convex functions attached to the individual tensors.
@@ -4317,6 +4379,7 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #bib("SC")[S. Chen. _Tensor semistability from rectangular Specht lattices._ #link("https://hexagonmath.org/pdf/2611.00911v1")[Hexagon 2611.00911v1], Lemma 3.]
 #bib("SDW")[K. Sakabe, M. L. Doğan and M. Walter. _Strassen’s support functionals coincide with the quantum functionals._ #arxiv("2601.21553").]
 #bib("Sen")[S. Sen. _Average entropy of a subsystem._ #arxiv("hep-th/9601132").]
+#bib("SW")[D. Speyer and L. K. Williams. _The tropical totally positive Grassmannian._ #arxiv("math/0312297"), Section 5.]
 #bib("Val")[The Stacks Project Authors. _Valuation rings._ #link("https://stacks.math.columbia.edu/tag/00IA")[Lemma 10.50.2, Tag 00IA].]
 #bib("VZ")[P. Vrana and J. Zuiddam. _The asymptotic spectrum of tensors is connected._ #arxiv("2611.34664"), Theorems 1.9 and 3.1.]
 #bib("Win")[J. Winters. #link("https://hexagonmath.org/pdf/2612.05054v1")[_Contractibility of the asymptotic spectrum of tensors over arbitrary fields._] Hexagon 2612.05054v1, Theorem 1 and Lemmas 2–4.]
