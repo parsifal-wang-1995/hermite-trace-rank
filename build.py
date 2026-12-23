@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["typst==0.15.2", "PyMuPDF==2.3"]
 # ///
-"""Build the two manuscripts or verify their exact reproduction with --check."""
+"""Build or verify the manuscripts, or export the foundation from the paper source."""
 
 import argparse
 import re
@@ -17,9 +17,11 @@ EPOCH = 1797897600  # 2026-12-22 00:00 UTC
 
 
 def render(stem: str) -> tuple[bytes, list[str]]:
-    path = ROOT / f"{stem}.typ"
+    foundation = stem == "foundation"
+    path = ROOT / ("paper.typ" if foundation else f"{stem}.typ")
     data, warnings = typst.compile_with_warnings(
-        str(path), root=str(ROOT), timestamp=EPOCH, ignore_system_fonts=True
+        str(path), root=str(ROOT), timestamp=EPOCH, ignore_system_fonts=True,
+        sys_inputs={"edition": "foundation"} if foundation else {},
     )
     if warnings:
         raise ValueError("\n".join(w.diagnostic for w in warnings))
@@ -77,11 +79,36 @@ def check_references(texts: dict[str, list[str]]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare without writing")
+    parser.add_argument(
+        "--foundation", metavar="PDF", type=Path,
+        help="export just the main theorem, proof and references to this path",
+    )
     args = parser.parse_args()
+    if args.foundation:
+        output = args.foundation.resolve()
+        if output.suffix.lower() != ".pdf" or output in (ROOT / "paper.pdf", ROOT / "notes.pdf"):
+            parser.error("Choose a separate PDF for the foundation edition")
+        data, _ = render("foundation")
+        if args.check:
+            if not output.is_file() or output.read_bytes() != data:
+                raise SystemExit(f"Foundation edition differs from {output}")
+            print("Foundation PDF matches the source.")
+        else:
+            output.write_bytes(data)
+            print(f"Wrote {output}")
+        return
 
     paper, pages = render("paper")
     notes, examples = render("notes")
     check_references({"paper": pages, "notes": examples})
+    if args.check:
+        _, short = render("foundation")
+        guide = (ROOT / "README.md").read_text(encoding="utf-8")
+        if f"{len(short)}-page foundation edition" not in guide:
+            raise ValueError("Check the foundation page count in README.md")
+        title = "1.1 Three equivalent formulas"
+        if title not in short[0] or short[0].split(title)[-1] != pages[0].split(title)[-1]:
+            raise ValueError("The two editions disagree on the main theorem")
     for stem, data in (("paper", paper), ("notes", notes)):
         path = ROOT / f"{stem}.pdf"
         if args.check:

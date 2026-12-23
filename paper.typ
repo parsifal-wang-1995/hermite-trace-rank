@@ -1,9 +1,12 @@
+#let edition = sys.inputs.at("edition", default: "full")
+#assert(edition in ("full", "foundation"), message: "Expected full or foundation")
+#let foundation = edition == "foundation"
 #let title = [Arithmetic tensor geometry and nonlinear algebra]
-#let subtitle = [Matrix metrics, finite algebras and marginal spectra]
+#let subtitle = if foundation [Matrix metrics, invariant polynomials and partition rank] else [Matrix metrics, finite algebras and marginal spectra]
 #set document(
   title: "Arithmetic tensor geometry and nonlinear algebra",
-  description: "Matrix metrics, finite algebras and marginal spectra.",
-  keywords: ("arithmetic tensor geometry", "nonlinear algebra", "finite algebras",
+  description: if foundation { "Matrix metrics, invariant polynomials and partition rank." } else { "Matrix metrics, finite algebras and marginal spectra." },
+  keywords: ("arithmetic tensor geometry", "nonlinear algebra", "partition rank",
              "matrix semi-invariants", "nonarchimedean valuations"))
 #let ink = rgb("#182331")
 #let accent = rgb("#075d62")
@@ -52,9 +55,12 @@
 }
 #let proof(body, of: none) = [
   #emph[Proof#if of != none [ of #of].] #body#h(1fr)#box[$square.stroked$]]
-#let citekey(k) = ref-to("ref-" + k, [\[#k\]])
-#let bib(k, text) = block(above: 4.8pt, below: 4.8pt, breakable: false)[
+#let citekey(k) = [#if foundation { metadata(("citation", k)) }#ref-to("ref-" + k, [\[#k\]])]
+#let entry(k, text) = block(above: 4.8pt, below: 4.8pt, breakable: false)[
   #metadata(k)#label("ref-" + k)#grid(columns: (44pt,1fr), [#strong[\[#k\]]], text)]
+#let bib(k, text) = if foundation {
+  context if query(metadata.where(value: ("citation", k))).len() > 0 { entry(k, text) }
+} else { entry(k, text) }
 #let GL = math.op("GL")
 #let SL = math.op("SL")
 #let Mat = math.op("Mat")
@@ -67,11 +73,11 @@
   #v(3pt)
   #text(size: 15pt, fill: accent, subtitle)
   #v(6pt)
-  #text(size: 10pt, fill: quiet)[Research preprint   ·   Revised 23 December 2026]
+  #text(size: 10pt, fill: quiet)[#if foundation [Foundation edition   ·   ]Research preprint   ·   Revised 23 December 2026]
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* The local rules of arithmetic tensor geometry admit a largest functional on each metric tree. We prove three equivalent descriptions by minimizing over lattices, interpolating matrix metrics and measuring the growth of partition rank. Interpolation preserves products precisely for noncrossing cuts. In characteristic zero one tree attains the unrestricted partition rank growth rate in every order. We obtain finite tests for comparing different trees from entropy inequalities valid in every characteristic. We recover invariants of finite algebras from multiplication tensors and identify a Monge–Ampère measure with the joint marginal law of a Haar-random complex tensor. In a real statistical model, signs distinguish two paths with identical valuation vectors on every power.
+  *Abstract.* The local rules of arithmetic tensor geometry admit a largest functional on each metric tree. We prove three equivalent descriptions by minimizing over lattices, interpolating matrix metrics and measuring the growth of partition rank. Interpolation preserves products precisely for noncrossing cuts. #if foundation [The lattice minimum is attained after valued extension. We express it by the valuations of finitely many invariant polynomials. Duality with the growth of partition rank holds over the ground field, in every characteristic, and determines the rates at prescribed precision. We prove uniqueness of the local functional on a line.] else [In characteristic zero one tree attains the unrestricted partition rank growth rate in every order. We obtain finite tests for comparing different trees from entropy inequalities valid in every characteristic. We recover invariants of finite algebras from multiplication tensors and identify a Monge–Ampère measure with the joint marginal law of a Haar-random complex tensor. In a real statistical model, signs distinguish two paths with identical valuation vectors on every power.]
 ]
 
 = Introduction <intro>
@@ -97,6 +103,34 @@ Minimize over valued extensions using integral vertex tensors and edge matrices 
 For total length $W$ divide lengths and scale by $W$ and multiply the result by $W$. On a line every local functional is forced to equal $Pi$. On branching trees uniqueness remains open.
 
 #pagebreak(weak: true)
+#if foundation [
+== Proof guide <guide>
+
+The main theorem identifies a lattice minimum with a polynomial expression and an asymptotic rank formula. The proof concludes just after #result("6.2"). The path assertion follows from #result("7.1"). Here are the steps on which the argument depends.
+
+*From a matrix to a tree.* A representation places integral tensors at the vertices and a matrix pairing on each edge. Its cost is a sum of logarithms of matrix values. #result("A") asserts that the minimum over representations obeys the local rules. We must allow the minimizing lattices to lie over a field extension. We must also rule out cheaper pairings that mix the two factors of a product.
+
+*Eliminating the internal coordinates.* #result("3.1") turns the simultaneous inequalities on minors into inequalities on invariant polynomials. The polynomial identities in #result("3.2") eliminate every auxiliary coordinate. The resulting compact polytope depends on the tensor through the orders of a finite list of polynomials. The entropy maximum in #result("3.3") gives both attainment and a description independent of the extension.
+
+*Multiplication.* The minimum determines one flag and one probability vector at each end of every edge. #result("4.3") tests optimality at each vertex using these data. The main step in #result("5.1") is to test the product even in bases mixing the two factors. A polynomial lifting argument and estimates on the dimensions of permutation orbits do this in arbitrary characteristic.
+
+*Returning to the ground field.* #result("6.1") groups the summands of a tensor power by letter counts and descends the resulting decomposition. #result("6.3") gives the reverse estimate by annihilating low-rank summands from the leaves toward a root. Varying the edge lengths and the charges on the cuts then gives the duality of #result("6.2").
+
+== What the joint measurement detects
+
+On a three-site path take $v(t)=1$ and $i,j in {0,1}$. The two tensors
+$ X=sum_i t^i e_i ⊗ e_(i i) ⊗ e_i, quad
+  Y=sum_(i,j) t^(i+j) e_i ⊗ e_(i j) ⊗ e_j $
+have Smith orders $0,1$ on both cuts. Allow an error of order greater than $N\/2$ on the $N$th power. The minimum sums of the two cut ranks have respective log rates $log 2$ and $H(3\/4,1\/4)$. The calculation follows #result("6.5"). In $X$ one word determines both endpoint indices in every power. In $Y$ they can be chosen independently. The two cut matrices, taken separately, lose this distinction.
+
+== From arithmetic tensor geometry to nonlinear algebra
+
+The local rules fix the value of a matrix. Nonlinear algebra enters when the internal bases of several matrices must be chosen together. Power reductivity #citekey("FK") produces polynomial inequalities for that simultaneous choice. Their multidegrees give the possible probability vectors in the entropy formula. This is also why the argument uses exterior minors of all sizes. The determinant alone would fix just the sum of the Smith orders.
+
+== Relation to previous work
+
+We use the local rules in #citekey("ATG"). At trivial valuation over $CC$, the normalized exponential gives the upper quantum functional for noncrossing cuts #citekey("VZ"). For singleton weights, quantum and support functionals agree #citekey("SDW"). Our product argument extends the method of Barez #citekey("Ba") from uniform marginals to prescribed flags. The comparison with weighted slice rank and the precision bounds of Yan and Gan #citekey("YG") appears in Section 6. The interpolation in #result("7.1") uses exterior contractions as in #citekey("EG").
+] else [
 == Proof guide <guide>
 
 The #link(<central-formulas>)[main theorem] identifies one lattice minimum with an intrinsic polynomial expression and a growth rate over the ground field. Its proof occupies Sections 2–6.
@@ -190,6 +224,8 @@ if and only if $d<=sum_j d^j$ on the pairs of sites. Here $d$ on the left can be
 In the #link(<central-formulas>)[main theorem] the error in the normalized log cost is $O(1\/sqrt(N))$. In characteristic zero and for stars in every characteristic, #result("8.6") improves it to $O(log(N+1)\/N)$. The same bound holds for multiplicity-free cuts under the finite group hypothesis of #result("8.7"). The arguments for unrestricted partition rank use characteristic zero for the representation theory and complex subspace estimates. Theorems L and M use Gauss differentiation in every characteristic. For refinements #result("19.7") uses residue characteristic zero.
 
 The descriptions of marginal spectra by highest weights and of the average entropy of a subsystem are classical #citekey("CVZ") #citekey("BFG") #citekey("Page") #citekey("Sen"). The comparison here identifies their role in the measure and energy of a nonarchimedean metric. We use the theory of plurisubharmonic metrics and relative volumes of #citekey("BE"), #citekey("BGM") and #citekey("Reb").
+
+]
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -335,7 +371,7 @@ $ (binom(l_i+u,j))_(0<=j,u<=r_i). $
 Each has determinant one by subtracting successive columns from right to left and using Pascal's identity. Hence inversion is integral in every characteristic. We get the same strict gap up to $O(log(N+1)\/N)$ for every remaining $A_e$, contradicting the maximum at $b$.
 ]
 
-For the scalar polynomial $1+U$ the Gauss value has a corner at $b=0$, where $x=-1$ gives strict inequality. In #result("7.9") a smooth upper bound from a minimizing network will ensure differentiability.
+For the scalar polynomial $1+U$ the Gauss value has a corner at $b=0$, where $x=-1$ gives strict inequality.#if not foundation [ In #result("7.9") a smooth upper bound from a minimizing network will ensure differentiability.]
 
 == Polynomial approximation of local functionals
 
@@ -775,7 +811,7 @@ $ Pi_(w,s)(T)=max_a (P_(s,xi)(T;a)-sum_e w_e xi_e a_e). $
 The logarithm of the cost at power $N$ is between $N P-O(sqrt(N))$ and $N P+O(log(N+1))$, uniformly in the shifts at fixed field, format, tree, $s$ and $xi$.
 ]
 
-For fields of characteristic zero, including mixed characteristic, and for stars over arbitrary fields, #result("8.6") improves the lower error to $O(log(N+1))$. For trivial valuation and singleton cuts this recovers the weighted slice rank formula of #citekey("Ba"), Theorem B. For the earlier relation between quantum functionals and partition rank see Botero, Christandl, Fraser, Leigh and Nieuwboer #citekey("BCF"). For crossing cuts see #result("J"). For general tree cuts the lower estimate must deal with subspaces of entire groups of indices. We prove an inequality for a single decomposition, including an error tensor of prescribed order.
+#if not foundation [For fields of characteristic zero, including mixed characteristic, and for stars over arbitrary fields, #result("8.6") improves the lower error to $O(log(N+1))$. ]For trivial valuation and singleton cuts this recovers the weighted slice rank formula of #citekey("Ba"), Theorem B. For the earlier relation between quantum functionals and partition rank see Botero, Christandl, Fraser, Leigh and Nieuwboer #citekey("BCF").#if not foundation [ For crossing cuts see #result("J").] For general tree cuts the lower estimate must deal with subspaces of entire groups of indices. We prove an inequality for a single decomposition, including an error tensor of prescribed order.
 
 #lemma("6.3", [A bound for one decomposition])[
 Use a minimizing representation in Smith coordinates with edge orders $alpha_(e j)$ and probabilities $p_(e j)$ from #result("3.3"). Suppose
@@ -885,14 +921,14 @@ Over every valued field and for $T!=0$,
 $ G_b (a)&:=lim_(N arrow.r infinity) frac(1,N) log A_N (b;a) \
  &=max_((h,b) in cal(D)_T) min_e (a_e+h_e\/xi_e)
  =inf_(s>0) (P_(s,xi)(T;a)+s b). $
-The same limit holds for budgets $b_N>=nu(T)$ tending to $b$. For fixed parameters the error in the normalized log cost is $O(1\/sqrt(N))$. The sharper bound $O(log(N+1)\/N)$ holds for all stars. On a general tree it holds in characteristic zero for $b>nu(T)$ and in residue characteristic zero for $b=nu(T)$. Conversely, for $w>0$ with $w dot xi=1$,
+The same limit holds for budgets $b_N>=nu(T)$ tending to $b$. For fixed parameters the error in the normalized log cost is $O(1\/sqrt(N))$.#if not foundation [ The sharper bound $O(log(N+1)\/N)$ holds for all stars. On a general tree it holds in characteristic zero for $b>nu(T)$ and in residue characteristic zero for $b=nu(T)$.] Conversely, for $w>0$ with $w dot xi=1$,
 $ Pi_(w,s)(T)=max_(a,b) (G_b (a)-sum_e w_e xi_e a_e-s b). $
 ]
 
 #proof[
 Write $g(b)$ for the maximum over $h$. By #result("6.4") this is a maximum over $(p,c) in cal(P)_T$ with $c<=b$, using $h_e=H(p_e)$. It is concave, nondecreasing and eventually constant, with right continuity at the left endpoint by compactness. By #result("6.2") the supremum of $g(b)-s b$ over $b$ is $P_(s,xi)(T;a)$. Supporting lines give the proposed infimum, with zero slope allowed by a limit. The inverse follows by averaging over edges with weights $w_e xi_e$, then taking $b=c$ and $a_e=-H(p_e)\/xi_e$ at the optimum of #result("3.3").
 
-*The endpoint.* Scale to $nu(T)=0$ and take $b=0$. The cost equals the exact rank cost of the reduced tensor over the residue field. One inequality follows by lifting rank-one terms on each cut. For the other, take any such decomposition. At a leaf restrict its covectors to the integral kernel of the summand assigned to that edge. This direct summand has codimension equal to the assigned rank. Merge it with the parent. The remaining ranks do not increase. Induct on the edges, starting with zero reduction if only the error remains. Extend the resulting decomposition back by a splitting on the leaf. The discrepancy then has rank on the removed edge at most the discarded codimension. This argument allows arbitrary cancellations before reduction. The face $c=0$ in #result("3.3") uses exactly the polynomials surviving reduction, so #result("6.2") and #result("8.6") over the trivially valued residue field give the assertion.
+*The endpoint.* Scale to $nu(T)=0$ and take $b=0$. The cost equals the exact rank cost of the reduced tensor over the residue field. One inequality follows by lifting rank-one terms on each cut. For the other, take any such decomposition. At a leaf restrict its covectors to the integral kernel of the summand assigned to that edge. This direct summand has codimension equal to the assigned rank. Merge it with the parent. The remaining ranks do not increase. Induct on the edges, starting with zero reduction if only the error remains. Extend the resulting decomposition back by a splitting on the leaf. The discrepancy then has rank on the removed edge at most the discarded codimension. This argument allows arbitrary cancellations before reduction. The face $c=0$ in #result("3.3") uses exactly the polynomials surviving reduction, so #if foundation [#result("6.2") over the trivially valued residue field gives the assertion.] else [#result("6.2") and #result("8.6") over the trivially valued residue field give the assertion.]
 
 *Upper bound in the interior.* Choose a finite supporting slope $s>=0$ at $b$. If positive, truncate the Smith terms of each summand of #result("6.2") to orders at most $N b$. This gives
 $ A_N (b;a)<=exp(s N b) C_(s,xi)(T^(⊠ N);N a). $
@@ -906,7 +942,7 @@ Indeed the weighted mean of the latter scores differs from their minimum by $O(d
 
 First take $b'=b$ and $tau=u\/(N min_e xi_e)$ with $u$ from the #link(<decomposition>)[partition rank proof]. Then $N b>=N c+u sum_e w_e\/s$. In the proof of #result("6.2") the right side is exactly the sum of the thresholds for #result("6.3"). Thus some rank is at least $exp(N H(p_e)-u)\/(2m)$. Letting $delta$ decrease to zero proves the general lower estimate.
 
-For the sharper bound put $b'=b-C log(N+1)\/N$ for large $N$ and take $tau=1\/N$. The #link(<sharp-target>)[finite-power bound] applies because $c<=b'$ and its constants are independent of $s$. Now $g(b)-g(b')=O(log(N+1)\/N)$ by local Lipschitz continuity of a finite concave function in the interior. This proves the stated error for a fixed budget. Finally monotonicity and continuity of $g$ give the varying-budget assertion.
+#if not foundation [For the sharper bound put $b'=b-C log(N+1)\/N$ for large $N$ and take $tau=1\/N$. The #link(<sharp-target>)[finite-power bound] applies because $c<=b'$ and its constants are independent of $s$. Now $g(b)-g(b')=O(log(N+1)\/N)$ by local Lipschitz continuity of a finite concave function in the interior. This proves the stated error for a fixed budget. ]Finally monotonicity and continuity of $g$ give the varying-budget assertion.
 ]
 
 *What separate cuts miss.* On a path of three sites use $v(t)=1$, with $i,j in {0,1}$. In the same format take
@@ -918,9 +954,14 @@ One can check this directly. Write $B_N (r)=sum_(j<=r) binom(N,j)$. For $X$ the 
 
 For $Y$ the cost is between $B_N (N\/4)$ and $2 B_N (N\/4)$. Contract the middle index by equality of the two words for the lower bound. For the upper bound charge each retained pair to a word of weight at most $N\/4$ on one of its two sides. The rates follow by Stirling's formula.
 
+#if foundation [
+= Uniqueness on a line <uniqueness>
+] else [
 = Which values are forced by the local rules? <uniqueness>
 
 The #link(<central-formulas>)[three formulas] identify the largest functional. We now study the other possible values. Every functional agrees with the maximum on a line. On any finite tree we reduce uniqueness to a test with a common edge dimension and semistable reductions at the vertices. On a star, bounds for asymptotic subrank give partial results on this test.
+
+]
 
 == Reconstruction along a segment
 
@@ -968,9 +1009,16 @@ $ e(x)<=frac(D epsilon,l)+frac(x(D-x),D)(s_+-s_-). $ <slope-error>
 If $e$ vanishes identically we are done. Otherwise let $E=max e$. Since $e$ vanishes at both ends and is $2Q$-Lipschitz, $E<=D Q$. On the interval of radius $rho=E\/(4 Q)$ centered at a maximizer, $e>=E\/2$ and each endpoint of the segment is at least $rho$ away. For $l<=rho$ the integral of $s_+-s_-$ over this interval is at most $2 Q l$. Indeed $s_+-s_-$ is the average for $0<=u<=l$ of $h'(x+u)-h'(x-u)$, whose integral is bounded by $4 Q u$ by cancellation and Lipschitz continuity. Average the last displayed estimate with $l=rho E\/(D Q)$. This gives $E\/2<=4 D^2 Q^2 epsilon\/E^2+E\/4$, proving the bound.
 ]
 
+#if foundation { pagebreak(weak: true) }
 #proof(of: [the path assertion of #result("A")])[
 The values at the two extreme sites alone are forced by Smith reduction. For any other site use #result("7.1") to eliminate one grouped interior leg. All tensors in the lower approximations have fewer sites. Induction determines the value. In particular for three sites $f(cal(K)_(m,k)(T))=L_(D,s)(cal(K)_(m,k)(T))$, so the computation involves only Smith orders of explicit matrices.
 ]
+
+#if foundation [
+== The remaining question
+
+On a path, successive elimination of interior indices leaves a single matrix problem. At a junction with three branches there is no segment containing all three outer sites. The rank and polynomial arguments still identify a largest functional. Do the local rules force every functional to take that value? This is open even for three equal arms. The full edition continues with a reduction to semistability tests at the vertices.
+] else [
 
 == Distance from an integral action
 
@@ -4761,6 +4809,7 @@ Here is the finite verification. The cone of symmetric submodular functions on f
 Apply this construction at each internal vertex to the vector of #result("19.7"). Across any internal edge the two lists of sets using the edge have equal total weight, the entropy on the edge. Match these lists by subdividing their weights. For each match join the two sets, removing the matched branch at each end. Equivalently contract the edge and use this list on the remaining incident branches, keeping also the sets that missed the edge. Each joined set uses at least one remaining branch on each side. Iterating gives a nonnegative sum $g$ of shared-label vectors on the leaves. On the original edges $g$ agrees with $h$. At a split of the branches at one vertex, the sets using that vertex contribute exactly its local cut sum. Every other set lies in one branch. Hence $g<=h$ on all compatible cuts, since each is an original cut or such a split. For the latter description, the spans of the two sides cannot share an edge and hence are disjoint or meet at one vertex.
 
 We conclude $D dot h=D dot g<=sum_j D^j dot g<=sum_j D^j dot h$. Use #result("19.7") with the same budget on every term.
+]
 ]
 
 #heading(numbering: none)[References]
