@@ -1011,7 +1011,7 @@ If $e$ vanishes identically we are done. Otherwise let $E=max e$. Since $e$ vani
 
 #if foundation { pagebreak(weak: true) }
 #proof(of: [the path assertion of #result("A")])[
-The values at the two extreme sites alone are forced by Smith reduction. For any other site use #result("7.1") to eliminate one grouped interior leg. All tensors in the lower approximations have fewer sites. Induction determines the value. In particular for three sites $f(cal(K)_(m,k)(T))=L_(D,s)(cal(K)_(m,k)(T))$, so the computation involves only Smith orders of explicit matrices.
+The values at the two extreme sites alone are forced by Smith reduction. For any other site use #result("7.1") to eliminate one grouped interior leg. All tensors in the lower approximations have fewer sites. Induction determines the value. In particular for three sites $f(cal(K)_(m,k)(T))=L_(D,s)(cal(K)_(m,k)(T))$, so the computation involves only Smith orders of explicit matrices.#if not foundation [ For these three sites #result("8.11") improves the error to $O(log(m+1)\/m)$ and gives an alternative using generic slices.]
 ]
 
 #if foundation [
@@ -1989,6 +1989,61 @@ The difference at finite precision can be large. For a matrix with orders $0,1,d
 *Simultaneous min-entropies.* In particular #result("6.4") has the following equivalent formulation. Write $T_N=T^(⊠ N)$. Then $(h,b) in cal(D)_T$ exactly when for every $N$ there is $(p,c) in cal(P)_(T_N)$ with
 $ c<=N b, quad -log p_(e 1)>=N h_e-O(sqrt(N)) quad "on every edge". $
 Indeed take $a_e=-h_e$. The precision rate is nonnegative, so #result("6.5") and #result("8.9") give $log S>=-O(sqrt(N))$ at these prices on powers. Apply #result("8.10"). Conversely use the entropy upper bound on min-entropy and the sum formula. The same argument gives logarithmic loss whenever #result("6.5") does. Thus replacing all entropies in #result("3.3") by min-entropies and regularizing on powers recovers $Pi$.
+
+== Generic slices and a single Koszul flattening <one-koszul>
+
+In #result("7.1") the maximum ranges over exponentially many exterior degrees. For three sites on a line each degree separately measures a prescribed rank problem. This also gives smaller matrices for computing the line profile.
+
+Use the notation $A,C,D,q,m,N,d_k,h,H_m,r_k$ of #result("7.1"), with all fixed legs at $A,C$. Put $Z=T^(⊠ m)$, $rho(M)=sum_j exp(-s alpha_j (M)\/D)$ and
+$ B_lambda (Z)=inf_(Z=Y+Y') (lambda rho(M_A (Y))+rho(M_C (Y'))), $
+using the cuts at the two ends. Allow valued extensions in this infimum.
+
+At trivial valuation $B_1$ is the noncommutative rank of the matrix of linear forms defined by the slices of $Z$, while the generic linear combination has the commutative rank. See Christandl, Lysikov and Zuiddam #citekey("CLZ"), Section 1.4, for the classical factor two and the asymptotic comparison. We use unequal prices and measure all Smith orders.
+
+Write the $N$ slices as matrices $Z_i$ from the dual at $A$ to the space at $C$. Over the rational function field in an $N$ by $N$ Gauss matrix $(z_(i j))$ of entry orders zero, use the horizontal concatenation
+$ L_l=[sum_i z_(i j) Z_i]_(j=1)^l, quad 1<=l<=N. $ Put
+$ P(r)=min_(0<=u<=1)(h(u D)\/D+u r). $
+
+#theorem("8.11", [Two matrix estimates])[
+For $1<=l<=N$,
+$ frac(1,2) B_l (Z)<=rho(L_l)<=B_l (Z). $
+
+For $0<=k<N$ set $lambda=d_(k+1)\/d_k$, so $r_k=(log lambda)\/m$. Then
+$ frac(1,4) B_lambda (Z)<= frac(rho(cal(K)_(m,k)(T)),d_k)<=B_lambda (Z). $
+Uniformly in $l,k$ over any valued field,
+$ frac(1,m) log rho(L_l)&=P((log l)\/m)+O(log(m+1)\/m), \
+frac(1,m) log frac(rho(cal(K)_(m,k)(T)),d_k)&=P(r_k)+O(log(m+1)\/m). $
+In particular $0<=h(x)-H_m (x)<=O(log(m+1)\/m)$ uniformly on this segment.
+]
+
+#proof[
+The upper bounds follow from subadditivity of $rho$ and integral contraction. We may adjoin the Gauss variables over any field of decomposition without changing the Smith orders of $L_l$. For $L_l$, a summand charged at $A$ needs at most $l$ copies of the flattening, and one charged at $C$ needs one. For a Koszul flattening, on the first summand supply the flattening on $A$ and an identity of size $d_(k+1)$, then perform the exterior contraction at $C$. On the second use $d_k$ and contract at $A$. By exterior duality exchanging the two ends transposes the matrix up to signed permutations and replaces $k$ by $N-1-k$, interchanging the two binomial coefficients. Both sides of the comparison scale by $1\/lambda$. Hence take $lambda>=1$.
+
+*Generic columns.* We claim $B_lambda (Z)<=(1+lambda\/l)rho(L_l)$ for every $lambda>0$, giving the lower bound for the slice matrix at $lambda=l$.
+
+Take an integral invertible basis $(v_a)$ of the source of $L_l$ giving Smith columns, of orders $b_a=nu(L_l v_a)$ including infinity. Partition the basis among the $l$ blocks so that in each block the projections of the assigned vectors are an integral basis. This is possible by expanding the unit determinant along the row blocks. Choose a block $j$ whose assigned set $J$ has
+$ sum_(a in J) exp(-s b_a\/D)<=rho(L_l)\/l. $
+For $a in J$ and projection $P_j$ onto that block,
+$ Z_i P_j v_a=partial_(z_(i j))(L_l v_a)-L_l partial_(z_(i j)) v_a. $
+Gauss differentiation cannot decrease order, by the quotient rule. The first terms give a tensor whose flattening at $A$ factors through the diagonal of orders $b_a$ for $a in J$, followed by integral maps, using zero at infinity. The second give one whose flattening at $C$ factors through $L_l$ by an integral map. The outer basis change at $A$ is integral invertible, proving the claim.
+
+*Triangular blocks.* Change the slices by the full Gauss matrix. This preserves all Smith orders of the Koszul matrix by functoriality of exterior powers. Index its row blocks by $k$-subsets $J$ of $[N]$ in lexicographic order. Assign each column block to the row obtained by deleting its smallest letter. All other incident rows are earlier. Thus the diagonal block at $J$ is $L_l$ up to signs, with $l=min J-1$ or $l=N$ for the empty set. Allow $L_0$ of cost zero.
+
+The total matrix has $rho$ at least the sum of these block costs. Indeed any collection of minors, one per diagonal block, multiplies to a minor of the full matrix by triangularity. Apply #result("2.2") to the merged Smith lists. For uniform $J$ the gap $l$ is the first part of a uniform weak composition of $N-k$ into $k+1$ parts. Thus
+$ bb(E) l=lambda, quad bb(E) l(l-1)=frac(2 (N-k)(N-k-1),(k+1)(k+2))<=2 lambda^2 $
+by differentiating the geometric series for the first part. Cauchy–Schwarz gives
+$ bb(E) frac(l,l+lambda)>= frac((bb(E) l)^2,bb(E) l^2+lambda bb(E) l)>=frac(1,4). $
+The claim on generic columns now gives the lower bound.
+
+*Taking powers.* Apply #result("6.2") and #result("8.6") to the two-edge star at scale $s\/D$ with $xi=(1,1)$ and shifts $(r,0)$ at the indicated values of $r$. For the lower estimate we may use one fixed field with countably many independent Gauss variables, since the constructions above use only such variables. For the upper estimate use the ground field. The rate is the same by scalar extension. The line value at lengths $u,1-u$ at scale $s\/D$ is $h(u D)\/D$.
+
+Finally $h(u D)\/D$ is convex with supporting slopes in $[-log q,log q]$ by #result("7.1"), taking one-sided slopes at the ends. The $r_k$ fill this interval to within $(log 4)\/m$ by the binomial ratios. Choose one approximating the negative of a supporting slope at $u=x\/D$ and use the formula for $H_m$.
+]
+
+
+*Reading the whole profile.* In the same way one may reconstruct
+$ h(u D)\/D=max_(abs(r)<=log q) (P(r)-u r) $
+using just $L_l$ with $l=1,2,4,dots$ up to $N$, including $N$, in both orientations. Exchanging the ends replaces $P(r)$ by $P(-r)+r$. The mesh is at most $(log 2)\/m$ and $P$ is one-Lipschitz. Thus $O(m)$ matrices suffice for the same uniform accuracy at fixed format. The largest matrix has at most exponentially many rows and columns in $m$. This is a bound on matrix sizes, with no assertion about the complexity of symbolic elimination. By the Gauss rule for minors each $rho(L_l)$ is the maximum over all integral slice combinations in valued extensions.
 
 = Moving one input along an edge <inverse>
 
@@ -4975,6 +5030,7 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 #bib("CM")[A. Cohen and G. Moshkovitz. _Structure vs. randomness for bilinear maps._ #arxiv("2102.04657"), Lemma 2.3 and Proposition 2.4.]
 #bib("Code")[OpenAI. _Arithmetic tensor geometry._ 11 Dec. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7056")[Appendix A].]
 #bib("Cro")[J. C. Álvarez Paiva and E. Fernandes. #link("https://ftp.gwdg.de/pub/misc/EMIS/journals/ERA-AMS/1998-01-013/1998-01-013.html")[_Crofton formulas in projective Finsler spaces._] Electronic Research Announcements of the AMS *4* (1998), 91–100.]
+#bib("CLZ")[M. Christandl, V. Lysikov and J. Zuiddam. _Weighted slice rank and a minimax correspondence to Strassen’s spectra._ #arxiv("2012.14412"), Section 1.4.]
 #bib("CSW")[M. Christandl, M. B. Şahinoğlu and M. Walter. _Recoupling coefficients and quantum entropies._ #arxiv("1210.0463"), Section 5.]
 #bib("CVZ")[M. Christandl, P. Vrana and J. Zuiddam. _Universal points in the asymptotic spectrum of tensors._ #arxiv("1709.07851").]
 #bib("CY")[H. Chen and Y. Yuan. _On the tensor product of semistable Hermitian adelic vector bundles over an adelic curve._ #arxiv("2611.28474"), Proposition 5.1.]
