@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* The local rules of arithmetic tensor geometry admit a largest functional on each metric tree. We prove three equivalent descriptions by minimizing over lattices, interpolating matrix metrics and measuring the growth of partition rank. The interpolation preserves products precisely for noncrossing cuts. Every local functional on a subtree has a largest extension, and the space of extensions contracts to it. We use the tree formula to recover information about finite algebras from their multiplication tensors and to identify a Monge–Ampère measure with the law of the joint marginal spectra of a Haar-random complex tensor. We also give a real statistical example in which signs distinguish two paths with identical valuation vectors on every tensor power.
+  *Abstract.* The local rules of arithmetic tensor geometry admit a largest functional on each metric tree. We prove three equivalent descriptions by minimizing over lattices, interpolating matrix metrics and measuring the growth of partition rank. Interpolation preserves products precisely for noncrossing cuts. In characteristic zero it also computes the growth rate of unrestricted partition rank on four or five sites. The space of extensions from a subtree contracts to its largest element. We recover invariants of finite algebras from multiplication tensors and identify a Monge–Ampère measure with the joint marginal law of a Haar-random complex tensor. In a real statistical model, signs distinguish two paths with identical valuation vectors on every power.
 ]
 
 = Introduction <intro>
@@ -156,7 +156,7 @@ Start with #result("A"). Follow the first three rows for the #link(<central-form
   [Other values], [#result("6.13") tests uniqueness. #result("6.17") extends subtree values.],
   [Sections 7–9], [#result("B") through #result("E") and reconstruction (#result("9.14")).],
   [Sections 10–12], [Plane values (#result("F"), #result("11.8")) and heights (#result("G")).],
-  [Sections 13–14], [#result("H"), #result("I") and prescribed tensors (#result("14.1")).])
+  [Sections 13–14], [#result("H"), #result("I"), crossing cuts (#result("J")) and #result("14.1").])
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -1025,7 +1025,7 @@ $ Pi_(w,s)(T)=max_a (P_(s,xi)(T;a)-sum_e w_e xi_e a_e). $
 The logarithm of the cost at power $N$ is between $N P-O(sqrt(N))$ and $N P+O(log(N+1))$, uniformly in the shifts at fixed field, format, tree, $s$ and $xi$.
 ]
 
-For fields of characteristic zero, including mixed characteristic, and for stars over arbitrary fields, #result("6.20") improves the lower error to $O(log(N+1))$. For trivial valuation and singleton cuts this recovers the weighted slice rank formula of #citekey("Ba"), Theorem B. For the earlier relation between quantum functionals and partition rank see #link("https://arxiv.org/abs/2604.18283")[Botero, Christandl, Fraser, Leigh and Nieuwboer]. For general tree cuts the lower estimate must deal with subspaces of entire groups of indices. We prove an inequality for a single decomposition, including an error tensor of prescribed order.
+For fields of characteristic zero, including mixed characteristic, and for stars over arbitrary fields, #result("6.20") improves the lower error to $O(log(N+1))$. For trivial valuation and singleton cuts this recovers the weighted slice rank formula of #citekey("Ba"), Theorem B. For the earlier relation between quantum functionals and partition rank see Botero, Christandl, Fraser, Leigh and Nieuwboer #citekey("BCF"). For crossing cuts see #result("J"). For general tree cuts the lower estimate must deal with subspaces of entire groups of indices. We prove an inequality for a single decomposition, including an error tensor of prescribed order.
 
 #lemma("6.10", [A bound for one decomposition])[
 Use a minimizing representation in Smith coordinates with edge orders $alpha_(e j)$ and probabilities $p_(e j)$ from #result("3.3"). Suppose
@@ -3518,6 +3518,118 @@ $ frac(1,3) sum_(i,j in bb(F)_3) e_i ⊗ e_j ⊗ e_(i+j) ⊗ e_(i+2j). $
 Any two labels determine both summation indices, so every two-against-two flattening is a permutation matrix divided by three. Each one-site marginal is uniform as well. Thus all the entropies attain $log a_e$ simultaneously. A neighborhood of positive Haar measure exceeds the strict upper bound, excluding the proposed limit.
 ]
 
+== Partition rank with crossing cuts
+
+The obstruction in #result("3.6") concerns multiplicativity. The same interpolation still computes a partition rank limit for a family which can include crossings.
+
+Take $k>=4$ sites. Let $cal(E)$ consist of all singleton cuts and any collection of cuts with a two-site side. Keep just one representative pair for each such cut. Write $R_(cal(E))$ for partition rank using these cuts. Work at trivial valuation in characteristic zero and take $s=1$. For a degree-$N$ form $P$ use the matrix section norms of #result("3.6") and set
+$ a_N (T)=max_(P(T)!=0) min_(e in cal(E)) (-log norm(P)_e). $
+Each negative log norm is the least entropy of the surviving counts for that cut, multiplied by $N$, by the #link(<section-norm>)[section norm formula]. In particular the maximum exists.
+
+#theorem("J", [Singleton and pair cuts])[
+For $T!=0$ in a fixed format,
+$ log R_(cal(E))(T^(⊠ N))=a_N (T)+O(log(N+1)). $ <cross-comparison>
+With $I_w$ the #link(<simplex-envelope>)[simultaneous interpolation], omitting cuts of weight zero,
+$ lim_(N arrow.r infinity) frac(1,N) log R_(cal(E))(T^(⊠ N))
+ =sup_(N>=1) frac(a_N (T),N)
+ =min_(w_e>=0,sum w_e=1) I_w (T). $
+The limit is invariant under field extension. In particular ordinary unrestricted partition rank has a growth rate on four and five sites in characteristic zero.
+]
+
+For noncrossing cuts the equality of rates follows from #result("6.9"). For crossing cuts the projections used in #result("13.1") need not commute. The issue is cancellation between summands of small ranks measured on different cuts. We first give an estimate over the complex numbers.
+
+== Scaling a family of pair subspaces
+
+Use complex Hilbert spaces $H_i$. For a subspace $E$ write $P_E$ for orthogonal projection. Extend a projection on a subset of the sites by the identity elsewhere. For a pair $e=i j$ and $E subset.eq H_i ⊗ H_j$ write $"Tr"_j P_E$ for the partial trace on $H_i$, taken before this extension.
+
+#lemma("13.4", [Simultaneous scaling])[
+Given subspaces $E_e subset.eq H_i ⊗ H_j$ on $m>=1$ pairs and $epsilon>0$, there are positive semidefinite contractions $D_i$ such that for $F_e=(D_i ⊗ D_j) E_e$,
+$ sum_i "rank"(I-D_i)<=frac(2,epsilon) sum_e dim E_e, quad
+ sum_(j:i j in cal(E)) "Tr"_j P_(F_(i j))<=epsilon I_(H_i). $ <scaled-pairs>
+For $epsilon=1\/(2 m)$ and $Z$ in the sum of the extended ranges,
+$ sum_e norm(P_(F_e) Z)^2 >= frac(1,2) norm(Z)^2. $ <angles-pairs>
+]
+#proof[
+For $0<t<1$ take isometries $B_e$ onto $E_e$ and minimize on $t I<=Q_i<=I$ the continuous function
+$ sum_(e=i j) log det(B_e^* (Q_i ⊗ Q_j) B_e) -epsilon sum_i log det Q_i. $
+Put $D_i=sqrt(Q_i)$ for the moment. Denote the sum of partial traces at $i$ by $A_i$. The derivative in $Q_i$ is represented under the trace pairing by
+$ D_i^(-1) (A_i-epsilon I) D_i^(-1). $
+Indeed with $B=(D_i ⊗ D_j) B_e$ the projector is $B(B^* B)^(-1) B^*$. Use the log determinant derivative and cycle the factors under the trace.
+
+Unitary conjugations preserve the constraints, so the derivative commutes with $Q_i$ and hence $A_i$ does too. Vary the eigenvalues of $Q_i$ one at a time in a common eigenbasis. When the eigenvalue of $Q_i$ is below one, the corresponding eigenvalue of $A_i$ is at least $epsilon$. When it exceeds $t$, the latter is at most $epsilon$. Since $sum_i "tr" A_i=2 sum_e dim E_e$, the rank estimate follows.
+
+Take a convergent subsequence of contractions and projectors as $t$ tends to zero. Each limiting projector contains in its range the image under the limiting contractions. Thus replacing it by the projection onto this image can only decrease the partial traces. On the positive eigenspace of the limiting $D_i$ the bound $epsilon I$ passes to the limit, and the new partial traces vanish on its kernel. This proves #link(<scaled-pairs>)[both bounds].
+
+For two pairs $i j,i l$ sharing a site let $u_a,v_b$ be orthonormal bases of the scaled subspaces. Regard these vectors as matrices from the other site to $i$ in orthonormal bases. For vectors $x_a$ at $l$ and $y_b$ at $j$, Cauchy–Schwarz in the common index and $a,b$ gives
+$ abs(⟨ sum_a u_a ⊗ x_a,sum_b v_b ⊗ y_b ⟩)
+ <= (sum_(a,b) norm(u_a overline(y_b))^2)^(1\/2) (sum_(a,b) norm(v_b overline(x_a))^2)^(1\/2). $
+Each sum is bounded by $epsilon$ times the squared norm of the corresponding list by the partial trace bounds on $j,l$. Thus the inner product of vectors in the two extended ranges is bounded by $epsilon$ times the product of norms, also with the other sites present.
+
+Set $A=sum_e P_(F_e)$. For incident pairs the cross term in $A^2$ is bounded below by $-epsilon$ times the sum of the two projections, by the inner product estimate. Projections on disjoint pairs commute and their cross term is nonnegative. Hence $A^2>=(1-(m-1)epsilon) A$. This proves the #link(<angles-pairs>)[estimate] on its range.
+]
+
+== From cut projections to the limit
+
+#proof(of: [#result("J")])[
+The conditions on counts are integer linear equations on the coefficients of forms. Thus $a_N$ is invariant under field extension, since evaluation on their common solution space is nonzero precisely when it is nonzero on some basis vector. Use complex spaces for the moment.
+
+Put $X=T^(⊠ N)$ and $H_i=V_i^(⊗ N)$ for the original leg spaces $V_i$. The same slot permutation acts at all sites. Fix a polynomial bound $p=p(N)>=1$ such that on each singleton or pair the sum of multiplicities of the irreducible modules is at most $p$, and a shape $lambda$ has dimension $f_lambda$ satisfying
+$ p^(-1) exp(N H(lambda\/N))<= f_lambda <= exp(N H(lambda\/N)). $
+Indeed the dimension of the commutant is polynomial by counting pairs of words up to permutation, and the dimension estimates are the tableau bounds of #result("5.4").
+
+*The upper bound.* For one cut, the proof of #result("13.1") identifies the forms with $-log norm(P)_e>=t$ with the annihilator of the components of the symmetric power whose shape on that cut satisfies $N H(lambda\/N)<t$. For $t>a_N$ the intersection of all these spaces of forms annihilates $X$. Hence $X$ is a sum over the cuts of tensors in the corresponding low components. Each has rank on its own cut at most $p exp(t)$ by the dimension bound. Let $t$ decrease to $a_N$. This upper bound holds over the original field as well. The component projections are rational matrices, and membership in the sum is a linear system over the ground field.
+
+*The high components.* Use dimension thresholds
+$ B=exp(a_N)\/p, quad L=B\/(p^2 (N+1)). $
+Project each $H_i$ onto the sum of its isotypic components of irreducible dimension at least $B$, retaining the notation $H_i$ for the resulting space. Denote the projected tensor by $X'$. This local operation cannot increase ranks on any cut. On each selected pair $e=i j$ let $W_e subset.eq H_i ⊗ H_j$ be the sum of the isotypic components of irreducible dimension below $L$. In particular $dim W_e<=p L$. Let $W$ be the sum of their extended ranges.
+
+The projection of $X'$ onto $W^perp$ is nonzero. Indeed a form attaining $a_N$ is supported on dimensions at least $B$ on every cut by the one-cut statement. Its representing vector belongs to the retained single-site spaces, is orthogonal to $W$, and pairs nontrivially with $X'$. Normalize the projection to a unit vector $Z$. It is invariant under simultaneous slot permutations since the spaces used in projection are invariant.
+
+Write $rho_S$ for the reduced density matrix of $Z$ on sites $S$, obtained by tracing out the complement. Then
+$ rho_i<=I\/B, quad rho_e<=(I-P_(W_e))\/L, quad
+ "Tr"_j P_(W_e)<= (p L\/B) I quad (e=i j). $ <density-bounds>
+Indeed each positive operator commutes with the slot permutations on its space. Every nonzero eigenspace thus has dimension at least the corresponding irreducible dimension threshold. The first two operators have trace one and the last has trace at most $p L$. The middle operator vanishes on $W_e$.
+
+*Excluding small ranks.* Suppose $R_(cal(E))(X)=r<L\/(N+1)$ for arbitrarily large $N$. By the cut decomposition of $X'$ and subtraction of its projection onto $W$, $Z$ lies in the sum of the extended ranges of
+$ U_i subset.eq H_i, quad U_e+W_e subset.eq H_i ⊗ H_j, quad dim U_i, dim U_e<=r. $
+Let $C_i$ be projection off $U_i$. On the remaining spaces apply #result("13.4") to $(C_i ⊗ C_j)(U_e+W_e)$ with $epsilon=1\/(2m)$, for $m$ pairs. Extend the contractions by zero on $U_i$, denoting them by $D_i$. Thus
+$ "rank"(I-D_i)=O(p L), quad
+ Z'=(limits(⨂)_i D_i) Z in sum_e "range"(P_(F_e)), quad
+ F_e=(D_i ⊗ D_j)(U_e+W_e). $
+Without pairs simply take $D_i=C_i$, so $Z'=0$. By the #link(<density-bounds>)[single-site bounds] and telescoping, $norm(Z-Z')=O(sqrt(p L\/B))=o(1)$.
+
+For a pair put $D=D_i ⊗ D_j$. We have
+$ "tr"(P_(F_e) (I-P_(W_e)))&<= r+"tr"(P_(W_e)(I-P_(F_e))) \
+ &<=r+norm((I-D)P_(W_e))_"HS"^2
+ <=r+O(p^2 L^2\/B). $
+The first line uses $dim F_e<=dim W_e+r$. For the second, $D W_e subset.eq F_e$, so orthogonal projection has no larger error. Finally $(I-D)^2$ is bounded by the sum of the extended projections onto the two ranges of $I-D_i,I-D_j$. Use their ranks and the partial traces in the #link(<density-bounds>)[last bound].
+
+Consequently $norm(P_(F_e) Z)^2<=r\/L+O(p^2 L\/B)=o(1)$ for each pair. The same holds for $Z'$, contradicting #link(<angles-pairs>)[the projection estimate] since $norm(Z') arrow.r 1$. This proves the #link(<cross-comparison>)[comparison]. For a general field of characteristic zero embed the finitely generated subfield of entries into $CC$. Rank decompositions over larger fields can only lower the minimum and descend to the algebraic closure of that subfield by the Nullstellensatz. Thus the lower bound holds over the original field.
+
+*The limit.* For $P(T)!=0$ consider the vectors $(-log norm(P)_e\/N)_e$ in all positive degrees. They lie in a fixed box, and products of forms dominate degree-weighted averages by submultiplicativity of the norms. In particular $a_N$ is superadditive. On the closed convex hull of the vectors, the maximum of the smallest coordinate is therefore $sup_N a_N\/N$, by approximating mixtures by products. By minimax this is the minimum over probability weights $w$ of the support function of the hull, which is $I_w (T)$ by #result("3.6"). This proves the formula.
+]
+
+== A lower bound by marginal entropies
+
+For $X$ a complex unit tensor let $h_e (X)$ be the entropy of the squared singular values at cut $e$. Now $e$ need not belong to a tree. Denote by $m$ the number of pair cuts in #result("J").
+
+#cor("13.5", [The lower quantum functionals])[
+For any nonzero complex tensor $T$ the log rate of #result("J") is at least
+$ min_w sup_g sum_(e in cal(E)) w_e h_e (g T\/norm(g T)_"F"), $
+where $w$ ranges over probability weights on the allowed cuts and $g$ over invertible changes on the individual legs. In particular the ordinary partition rank of the $N$th power of the determinant tensor on four or five sites is between $c k^N$ and $k^N$ for a constant $c>0$, where $k$ is the size of the determinant.
+]
+The inner supremum is the log of the lower quantum functional #citekey("BCF"), Definition 2.15, with natural logarithms. The case of the four-site determinant is discussed there in the introduction. Its one-copy partition rank is three by Lampert and Moshkovitz #citekey("LaM"), Theorem 3.
+
+#proof[
+*One tensor.* Let $r=R_(cal(E))(X)$, and let $mu$ be the largest mass in the first $(k+4m^2)r$ squared singular values on any allowed cut. We claim
+$ 1<= (sqrt(k)+sqrt(2m)(1+sqrt(k))) sqrt(mu). $
+Indeed use the contractions in the proof of #result("J") directly on a rank decomposition of $X$, omitting the $W_e$. They remove the singleton terms and satisfy $sum_i "rank"(I-D_i)<=(k+4m^2) r$. Write $Y=(limits(⨂)_i D_i)X$. Since the square of $I-limits(⨂)_i D_i$ is bounded by the sum of the extended projections onto the ranges of $I-D_i$, we have $norm(X-Y)<=sqrt(k mu)$. Each $norm(P_(F_e) X)<=sqrt(mu)$ by the dimension bound $dim F_e<=r$. The #link(<angles-pairs>)[projection estimate] on $Y$ now gives the claim, including the case $Y=0$ with no pairs.
+
+*Powers.* At each cut the squared singular values on the power are product probabilities. For fixed $eta>0$, sets of size at most $exp(N(h_e (X)-eta))$ have mass tending to zero, by the law of large numbers for the information of a random letter. Hence the log rate is at least $min_e h_e (X)$. This applies to every normalized $g T$. It also applies to rational mixtures of their entropy vectors by taking a product with the corresponding multiplicities. This product is equivalent under local basis changes to a power of $T$, and entropies add. Take the closed convex hull and apply minimax.
+
+For the determinant the nonzero squared singular values after normalization are equal at each cut, with counts $k$ and $binom(k,2)$ for singleton and pair cuts. Indeed the alternating sum splits across a cut by the subset of letters on one side, giving orthogonal rank-one blocks of equal norm. Apply the one-tensor estimate to the powers and use any singleton cut for the upper bound.
+]
+
 = Prescribed vertex tensors <prescribed>
 
 In #result("I") every vertex entry was a Gauss variable. We now keep the tensors at the vertices fixed, allowing any valuations on their entries. The quantities that replace the marginal constraints are convex functions attached to the individual tensors.
@@ -3694,6 +3806,7 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ 14 Dec. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L1208")[Sections A1–A4], #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[F6].]
 #bib("Ba")[S. Barez. _Tensor semistability and asymptotic slice rank over arbitrary fields._ #link("https://hexagonmath.org/pdf/2612.01299v1")[Hexagon 2612.01299v1], Theorems A and B.]
 #bib("BC")[J.-B. Bost and H. Chen. _Concerning the semistability of tensor products in Arakelov geometry._ #arxiv("1203.0216"), Proposition 4.2.]
+#bib("BCF")[A. Botero, M. Christandl, T. C. Fraser, I. Leigh and H. Nieuwboer. _On quantum functionals for higher-order tensors._ #arxiv("2604.18283"), Section 1 and Definition 2.15.]
 #bib("BCL")[J. Briët, M. Christandl, I. Leigh, A. Shpilka and J. Zuiddam. _Discreteness of asymptotic tensor ranks._ Discrete Analysis, 2025:15. #arxiv("2306.01718"), Problem 1.2 and Remark 6.11.]
 #bib("BE")[S. Boucksom and D. Eriksson. _Spaces of norms, determinant of cohomology and Fekete points in non-Archimedean geometry._ #arxiv("1805.01016"), Definitions 5.2, 7.2 and 9.6, Theorem A.]
 #bib("BFG")[P. Bürgisser, C. Franks, A. Garg, R. Oliveira, M. Walter and A. Wigderson. _Efficient algorithms for tensor scaling, quantum marginals and moment polytopes._ #arxiv("1804.04739"), Theorem 2.4 and Proposition 2.9.]
@@ -3724,6 +3837,7 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #bib("KMZ")[S. Kopparty, G. Moshkovitz and J. Zuiddam. _Geometric rank of tensors and subrank of matrix multiplication._ #arxiv("2002.09472"), Sections 3–4.]
 #bib("Kos")[G. Köstenberger. _Weingarten calculus._ #arxiv("2101.00921"), Theorem 26 and Section 3.]
 #bib("KW")[M. Keyl and R. F. Werner. _Estimating the spectrum of a density operator._ #arxiv("quant-ph/0102027").]
+#bib("LaM")[A. Lampert and G. Moshkovitz. #link("https://drops.dagstuhl.de/storage/00lipics/lipics-vol362-itcs2026/html/LIPIcs.ITCS.2026.90/LIPIcs.ITCS.2026.90.html")[_Slice rank and partition rank of the determinant._] ITCS 2026, Article 90, Theorem 3.]
 #bib("LM")[J. M. Landsberg and M. Michałek. _A $2 n^2-log(n)-1$ lower bound for the border rank of matrix multiplication._ #arxiv("1608.07486").]
 #bib("Mar")[D. Marker. #link("https://homepages.math.uic.edu/~marker/valued_fields.pdf#page=40")[_Model Theory of Valued Fields._] University of Illinois at Chicago, 2018, Theorems 4.4, 4.35 and Corollary 4.11.]
 #bib("MM")[OpenAI. _The matrix multiplication exponent is nine fourths._ 24 Nov. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/prices.tex#L238-L270")[Lemma 5.2].]
