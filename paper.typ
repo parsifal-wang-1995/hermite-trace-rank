@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* The local rules of arithmetic tensor geometry admit a largest functional on each metric tree. We prove three equivalent descriptions by minimizing over lattices, interpolating matrix metrics and measuring the growth of partition rank. Interpolation preserves products precisely for noncrossing cuts. In characteristic zero it also computes the growth rate of unrestricted partition rank on four or five sites. The space of extensions from a subtree contracts to its largest element. We recover invariants of finite algebras from multiplication tensors and identify a Monge–Ampère measure with the joint marginal law of a Haar-random complex tensor. In a real statistical model, signs distinguish two paths with identical valuation vectors on every power.
+  *Abstract.* The local rules of arithmetic tensor geometry admit a largest functional on each metric tree. We prove three equivalent descriptions by minimizing over lattices, interpolating matrix metrics and measuring the growth of partition rank. Interpolation preserves products precisely for noncrossing cuts. In characteristic zero it also computes the growth rate of unrestricted partition rank in every order. The space of extensions from a subtree contracts to its largest element. We recover invariants of finite algebras from multiplication tensors and identify a Monge–Ampère measure with the joint marginal law of a Haar-random complex tensor. In a real statistical model, signs distinguish two paths with identical valuation vectors on every power.
 ]
 
 = Introduction <intro>
@@ -3520,52 +3520,91 @@ Any two labels determine both summation indices, so every two-against-two flatte
 
 == Partition rank with crossing cuts
 
-The obstruction in #result("3.6") concerns multiplicativity. The same interpolation still computes a partition rank limit for a family which can include crossings.
+The obstruction in #result("3.6") concerns multiplicativity. The same interpolation still computes the growth rate of unrestricted partition rank in characteristic zero.
 
-Take $k>=4$ sites. Let $cal(E)$ consist of all singleton cuts and any collection of cuts with a two-site side. Keep just one representative pair for each such cut. Write $R_(cal(E))$ for partition rank using these cuts. Work at trivial valuation in characteristic zero and take $s=1$. For a degree-$N$ form $P$ use the matrix section norms of #result("3.6") and set
-$ a_N (T)=max_(P(T)!=0) min_(e in cal(E)) (-log norm(P)_e). $
+Take $k>=2$ sites indexed by $I$. Let $cal(E)$ be a nonempty family of nonempty proper subsets, closed under passage to nonempty subsets. Use the cuts $S | (I without S)$ with $S in cal(E)$ and write $R_(cal(E))$ for partition rank using these cuts. Repeating a cut has no effect. For unrestricted partition rank take all nonempty proper subsets. Other examples include the singletons together with any collection of pairs.
+
+Work at trivial valuation in characteristic zero and take $s=1$. For degree-$N$ forms use the matrix section norms of #result("3.6") and set
+$ a_N (T)=max_(P(T)!=0) min_(S in cal(E)) (-log norm(P)_S). $
 Each negative log norm is the least entropy of the surviving counts for that cut, multiplied by $N$, by the #link(<section-norm>)[section norm formula]. In particular the maximum exists.
 
-#theorem("J", [Singleton and pair cuts])[
+#theorem("J", [Partition rank and simultaneous interpolation])[
 For $T!=0$ in a fixed format,
 $ log R_(cal(E))(T^(⊠ N))=a_N (T)+O(log(N+1)). $ <cross-comparison>
 With $I_w$ the #link(<simplex-envelope>)[simultaneous interpolation], omitting cuts of weight zero,
 $ lim_(N arrow.r infinity) frac(1,N) log R_(cal(E))(T^(⊠ N))
  =sup_(N>=1) frac(a_N (T),N)
- =min_(w_e>=0,sum w_e=1) I_w (T). $
-The limit is invariant under field extension. In particular ordinary unrestricted partition rank has a growth rate on four and five sites in characteristic zero.
+ =min_(w_S>=0,sum w_S=1) I_w (T). $
+In particular the unrestricted limit exists in every order in characteristic zero. The rate is invariant under field extension.
 ]
 
-For noncrossing cuts the equality of rates follows from #result("6.9"). For crossing cuts the projections used in #result("13.1") need not commute. The issue is cancellation between summands of small ranks measured on different cuts. We first give an estimate over the complex numbers.
+For noncrossing cuts the equality of rates follows from #result("6.9"). For crossing cuts the projections in #result("13.1") need not commute. The issue is cancellation between summands of small ranks measured on different cuts. We first control such cancellations over the complex numbers.
 
-== Scaling a family of pair subspaces
+== Subspaces on overlapping sets of indices
 
-Use complex Hilbert spaces $H_i$. For a subspace $E$ write $P_E$ for orthogonal projection. Extend a projection on a subset of the sites by the identity elsewhere. For a pair $e=i j$ and $E subset.eq H_i ⊗ H_j$ write $"Tr"_j P_E$ for the partial trace on $H_i$, taken before this extension.
+Take finite-dimensional complex Hilbert spaces $H_i$ and write $H_S=limits(⨂)_(i in S) H_i$. For $R subset.eq S$ write $X_R^S$ for extension of an operator by the identity on $H_(S without R)$. Use $1$ for identity operators and $P_U$ for orthogonal projection onto $U$. Inequalities are in the positive semidefinite order.
 
-#lemma("13.4", [Simultaneous scaling])[
-Given subspaces $E_e subset.eq H_i ⊗ H_j$ on $m>=1$ pairs and $epsilon>0$, there are positive semidefinite contractions $D_i$ such that for $F_e=(D_i ⊗ D_j) E_e$,
-$ sum_i "rank"(I-D_i)<=frac(2,epsilon) sum_e dim E_e, quad
- sum_(j:i j in cal(E)) "Tr"_j P_(F_(i j))<=epsilon I_(H_i). $ <scaled-pairs>
-For $epsilon=1\/(2 m)$ and $Z$ in the sum of the extended ranges,
-$ sum_e norm(P_(F_e) Z)^2 >= frac(1,2) norm(Z)^2. $ <angles-pairs>
+#lemma("13.4", [A bound for a sum of subspaces])[
+For each nonempty proper subset $S$ fix $U_S subset.eq H_S$ of dimension $r_S$, possibly zero. There are operators $0<=X_S<=1$ on $H_S$ with
+$ "rank" X_S<=r_S+kappa_k sum_(S subset.neq J subset.neq I) r_J, $ <rank-certificate>
+where $kappa_k$ depends only on $k$. For every nonempty $S subset.eq I$, putting $X_I=0$, one has
+$ P_(U_S)<= X_S+2 sum_(emptyset != R subset.neq S) X_R^S, quad
+ U_I:=sum_(emptyset != J subset.neq I) U_J ⊗ H_(I without J). $ <subspace-certificate>
+All operators in the sum act on $H_S$.
 ]
 #proof[
-For $0<t<1$ take isometries $B_e$ onto $E_e$ and minimize on $t I<=Q_i<=I$ the continuous function
-$ sum_(e=i j) log det(B_e^* (Q_i ⊗ Q_j) B_e) -epsilon sum_i log det Q_i. $
-Put $D_i=sqrt(Q_i)$ for the moment. Denote the sum of partial traces at $i$ by $A_i$. The derivative in $Q_i$ is represented under the trace pairing by
-$ D_i^(-1) (A_i-epsilon I) D_i^(-1). $
-Indeed with $B=(D_i ⊗ D_j) B_e$ the projector is $B(B^* B)^(-1) B^*$. Use the log determinant derivative and cycle the factors under the trace.
+*The matrices.* Fix $t>0$. Choose positive semidefinite operators $C_S$ for nonempty proper $S$ with
+$ C_i>=1+t P_(U_i), quad C_S>=t P_(U_S) quad (abs(S)>=2), $
+using $i$ also for its singleton. Put $C_I=0$. For every $S$ set
+$ B_S=sum_(pi " partition of " S) limits(⨂)_(J in pi) C_J, quad B_emptyset=1. $
+For $abs(S)>=2$ put $A_S=B_S-C_S$ and set $A_i=1$. All $B_S,A_S$ dominate the identity by the partition into singletons. For every nonempty $R subset.neq S$,
+$ B_R ⊗ B_(S without R)<=A_S, $
+by retaining partitions respecting this split.
 
-Unitary conjugations preserve the constraints, so the derivative commutes with $Q_i$ and hence $A_i$ does too. Vary the eigenvalues of $Q_i$ one at a time in a common eigenbasis. When the eigenvalue of $Q_i$ is below one, the corresponding eigenvalue of $A_i$ is at least $epsilon$. When it exceeds $t$, the latter is at most $epsilon$. Since $sum_i "tr" A_i=2 sum_e dim E_e$, the rank estimate follows.
+Put $c_S=M^(abs(S))$ with $M=2^(k+1)$. Minimize
+$ sum_(emptyset != S subset.neq I) c_S (log det B_S-log det A_S). $
+The terms are nonnegative. On a sublevel set, $C_i$ is bounded by its determinant bound. Induct on size. Once $A_S$ is bounded so is $det B_S$, hence $B_S$ and $C_S$. This gives a minimum.
 
-Take a convergent subsequence of contractions and projectors as $t$ tends to zero. Each limiting projector contains in its range the image under the limiting contractions. Thus replacing it by the projection onto this image can only decrease the partial traces. On the positive eigenspace of the limiting $D_i$ the bound $epsilon I$ passes to the limit, and the new partial traces vanish on its kernel. This proves #link(<scaled-pairs>)[both bounds].
+For the moment set $X_S=A_S^(-1)-B_S^(-1)$. It is a positive contraction. For $R subset.neq S$ nonempty put
+$ Y_(S R)="Tr"_(S without R) ((1⊗ B_(S without R)) X_S), $
+where the partial trace is over the complementary factors in $S$. This operator is positive since we can split the factor $B_(S without R)$ into square roots on either side. The derivative in $C_R$ under the trace pairing is
+$ D_R=c_R B_R^(-1)-sum_(R subset.neq S) c_S Y_(S R)>=0. $ <partition-derivative>
+Indeed varying $C_R$ by $D$ varies both $A_S,B_S$ by $D ⊗ B_(S without R)$ for strict supersets. Every positive increment is allowed. Moreover $D_R$ annihilates the range of the excess of $C_R$ above its lower constraint, since this excess may also be subtracted.
 
-For two pairs $i j,i l$ sharing a site let $u_a,v_b$ be orthonormal bases of the scaled subspaces. Regard these vectors as matrices from the other site to $i$ in orthonormal bases. For vectors $x_a$ at $l$ and $y_b$ at $j$, Cauchy–Schwarz in the common index and $a,b$ gives
+*Ranks.* Conjugate #link(<partition-derivative>)[the derivative] by $sqrt(B_R)$. This preserves nullity. On its kernel the subtracted positive operator is $c_R$ times the identity, so the kernel dimension is at most
+$ sum_(R subset.neq S) frac(c_S,c_R) "tr"((B_R⊗ B_(S without R))X_S)
+ <= sum_(R subset.neq S) frac(c_S,c_R) "rank" X_S, $
+because $sqrt(A_S) X_S sqrt(A_S)<=1$. Thus the rank of the excess is bounded by this last sum. Since $"rank" X_R="rank"(B_R-A_R)$, downward induction proves the #link(<rank-certificate>)[rank bound], including the singletons.
+
+*Separate coordinates for the partitions.* For nonempty $S$ let $G_S$ be an orthogonal direct sum of copies of $H_S$, one per partition. Use $G_emptyset=CC$. Define $L_S:G_S arrow.r H_S$ by summing the maps $limits(⨂)_(J in pi) sqrt(C_J)$ from the respective copies. Then $L_S L_S^*=B_S$. We identify $G_R ⊗ G_(S without R)$ isometrically with the summands whose partitions respect that split. There $L_S$ acts as $L_R⊗ L_(S without R)$.
+
+For $abs(S)>=2$ remove the one-block summand to obtain $G_S^-$ and restrict the map to $L_S^-$. Thus $L_S^- (L_S^-)^*=A_S$. Consider the relation space
+$ W_S=ker L_S ⊖ ker L_S^- $
+with the smaller kernel embedded by zero. The compression of $P_(W_S)$ to $G_S^-$ is
+$ (L_S^-)^* X_S L_S^-, $ <kernel-difference>
+by subtracting the two kernel projections. On $G_R⊗ G_(S without R)$ for $emptyset != R subset.neq S$, the partial trace of the compression over the second space is therefore
+$ L_R^* Y_(S R) L_R <= frac(c_R,c_S) L_R^* B_R^(-1) L_R <= 1\/M. $ <partial-traces>
+Use #link(<partition-derivative>)[positivity of the derivative] and the fact that $L_R^* B_R^(-1)L_R$ is a projection.
+
+*Angles.* Inside $G_T$, for each proper $S subset.neq T$ with $abs(S)>=2$ let $P_S$ project onto $W_S⊗ G_(T without S)$, acting by zero on partitions not respecting the split. These ranges span $ker L_T^-$. Indeed they lie in that kernel. Modulo their sum one can replace any block $S$ of size at least two by proper refinements. The projection of $W_S$ onto its one-block coordinate is onto because $L_S^-$ is onto. This leaves only the all-singleton summand, where $L_T$ is invertible.
+
+For disjoint $S,J$ the projections commute. Altering a partition inside one set has no effect on compatibility with the other. For $S subset.neq J$ their ranges are orthogonal. On partitions respecting both splits one uses $W_S ⊗ G_(J without S) subset.eq ker L_J^-$.
+
+Suppose now $A=S inter J$, $B=S without J$, $C=J without S$ are all nonempty. Only partitions respecting the four parts $A,B,C,T without (S union J)$ contribute to the inner product. On the first three parts take orthonormal bases of $W_S,W_J$ and project them to $G_A⊗ G_B,G_A⊗ G_C$, obtaining lists $u_a,v_b$. Regard these vectors as matrices from their second index to their first. For coefficient vectors $x_a in G_C,y_b in G_B$,
 $ abs(⟨ sum_a u_a ⊗ x_a,sum_b v_b ⊗ y_b ⟩)
  <= (sum_(a,b) norm(u_a overline(y_b))^2)^(1\/2) (sum_(a,b) norm(v_b overline(x_a))^2)^(1\/2). $
-Each sum is bounded by $epsilon$ times the squared norm of the corresponding list by the partial trace bounds on $j,l$. Thus the inner product of vectors in the two extended ranges is bounded by $epsilon$ times the product of norms, also with the other sites present.
+This is Cauchy–Schwarz in $a,b$ and the common index. Each sum is at most $1\/M$ times the squared norm of the corresponding coefficient list by the #link(<partial-traces>)[partial trace bounds] on $G_B,G_C$. Projecting the coefficients to compatible partitions can only shorten them, and the fourth part carries identities. Hence $norm(P_S P_J)<=1\/M$.
 
-Set $A=sum_e P_(F_e)$. For incident pairs the cross term in $A^2$ is bounded below by $-epsilon$ times the sum of the two projections, by the inner product estimate. Projections on disjoint pairs commute and their cross term is nonnegative. Hence $A^2>=(1-(m-1)epsilon) A$. This proves the #link(<angles-pairs>)[estimate] on its range.
+Set $P=sum_S P_S$. For each overlapping incomparable pair the cross term in $P^2$ is bounded below by $-(P_S+P_J)\/M$ by the inner product estimate. All other cross terms are nonnegative. Since there are fewer than $M\/2$ projections, $P^2>=P\/2$. On the span of the ranges this gives $P>=1\/2$, or
+$ P_(ker L_T^-)<=2 sum_S P_S. $
+
+*Returning to the original spaces.* Lift $z in H_T$ to the all-singleton summand by $y=(limits(⨂)_(i in T) C_i^(-1\/2)) z$. For $abs(T)>=2$ the squared norm of the projection of $y$ off $ker L_T^-$ is $⟨z,A_T^(-1)z⟩$, by the formula for the minimum-norm lift $(L_T^-)^* A_T^(-1)z$. The difference $norm(z)^2-norm(y)^2$ is bounded by the sum of the single-site forms $1-C_i^(-1)=X_i$ on $z$. Moreover
+$ norm(P_S y)^2=⟨ z, (X_S ⊗ limits(⨂)_(i in T without S) C_i^(-1)) z ⟩<=⟨z,X_S^T z⟩ $
+by #link(<kernel-difference>)[the compression formula]. We conclude
+$ 1-A_T^(-1)<=2 sum_(emptyset != S subset.neq T) X_S^T, $
+also true for a singleton. Add $X_T$ to obtain the corresponding bound on $1-B_T^(-1)$.
+
+Finally let $t$ tend to infinity along a subsequence on which all the contractions $X_S$ and $B_S^(-1)$ converge. The rank bounds persist. For proper $T$ one has $B_T>=1$ and $B_T>=t P_(U_T)$. Thus $norm(B_T^(-1) P_(U_T))<=t^(-1\/2)$, by conjugating the second inequality by $B_T^(-1\/2)$. For $T=I$ the same holds on every $U_S ⊗ H_(I without S)$ by the partition with block $S$ and all other blocks singletons. It therefore holds on their sum. In each case the limit of $1-B_T^(-1)$ is a positive contraction acting as identity on $U_T$, so dominates $P_(U_T)$.
 ]
 
 == From cut projections to the limit
@@ -3573,61 +3612,63 @@ Set $A=sum_e P_(F_e)$. For incident pairs the cross term in $A^2$ is bounded bel
 #proof(of: [#result("J")])[
 The conditions on counts are integer linear equations on the coefficients of forms. Thus $a_N$ is invariant under field extension, since evaluation on their common solution space is nonzero precisely when it is nonzero on some basis vector. Use complex spaces for the moment.
 
-Put $X=T^(⊠ N)$ and $H_i=V_i^(⊗ N)$ for the original leg spaces $V_i$. The same slot permutation acts at all sites. Fix a polynomial bound $p=p(N)>=1$ such that on each singleton or pair the sum of multiplicities of the irreducible modules is at most $p$, and a shape $lambda$ has dimension $f_lambda$ satisfying
+Put $X=T^(⊠ N)$ and $H_i=V_i^(⊗ N)$ for the original leg spaces $V_i$. The same slot permutation acts at all sites. Fix a polynomial bound $p=p(N)>=1$ such that on each subset of sites the sum of multiplicities of the irreducible modules is at most $p$, and a shape $lambda$ has dimension $f_lambda$ satisfying
 $ p^(-1) exp(N H(lambda\/N))<= f_lambda <= exp(N H(lambda\/N)). $
 Indeed the dimension of the commutant is polynomial by counting pairs of words up to permutation, and the dimension estimates are the tableau bounds of #result("5.4").
 
 *The upper bound.* For one cut, the proof of #result("13.1") identifies the forms with $-log norm(P)_e>=t$ with the annihilator of the components of the symmetric power whose shape on that cut satisfies $N H(lambda\/N)<t$. For $t>a_N$ the intersection of all these spaces of forms annihilates $X$. Hence $X$ is a sum over the cuts of tensors in the corresponding low components. Each has rank on its own cut at most $p exp(t)$ by the dimension bound. Let $t$ decrease to $a_N$. This upper bound holds over the original field as well. The component projections are rational matrices, and membership in the sum is a linear system over the ground field.
 
-*The high components.* Use dimension thresholds
-$ B=exp(a_N)\/p, quad L=B\/(p^2 (N+1)). $
-Project each $H_i$ onto the sum of its isotypic components of irreducible dimension at least $B$, retaining the notation $H_i$ for the resulting space. Denote the projected tensor by $X'$. This local operation cannot increase ranks on any cut. On each selected pair $e=i j$ let $W_e subset.eq H_i ⊗ H_j$ be the sum of the isotypic components of irreducible dimension below $L$. In particular $dim W_e<=p L$. Let $W$ be the sum of their extended ranges.
+*The high components.* Put $D=p^(k+2) (N+1)$ and for $1<=j<=k$ choose dimension thresholds
+$ b_j=exp(a_N)\/(p D^(j-1)). $
+For each $S in cal(E)$ let $W_S subset.eq H_S$ be the sum of the isotypic components of irreducible dimension below $b_(abs(S))$. Thus $dim W_S<=p b_(abs(S))$. Let $W=sum_(S in cal(E)) W_S ⊗ H_(I without S)$. The orthogonal projection of $X$ onto $W^perp$ is nonzero. Indeed the representing vector of any form attaining $a_N$ lies in the high components on every cut by the one-cut statement, and pairs nontrivially with $X$. Normalize this projection to a unit vector $Z$. It is invariant under simultaneous slot permutations.
 
-The projection of $X'$ onto $W^perp$ is nonzero. Indeed a form attaining $a_N$ is supported on dimensions at least $B$ on every cut by the one-cut statement. Its representing vector belongs to the retained single-site spaces, is orthogonal to $W$, and pairs nontrivially with $X'$. Normalize the projection to a unit vector $Z$. It is invariant under simultaneous slot permutations since the spaces used in projection are invariant.
+Remove from $W_S$ the contributions already accounted for on smaller subsets. Put
+$ V'_S=W_S inter (sum_(emptyset != R subset.neq S) W_R ⊗ H_(S without R))^perp. $
+Here we use the subset hypothesis. These spaces yield the same sum $W$. Indeed the subspace in parentheses is invariant under simultaneous slot permutations on $S$, so its orthogonal projection preserves the isotypic sum $W_S$. Induct on subset size.
 
-Write $rho_S$ for the reduced density matrix of $Z$ on sites $S$, obtained by tracing out the complement. Then
-$ rho_i<=I\/B, quad rho_e<=(I-P_(W_e))\/L, quad
- "Tr"_j P_(W_e)<= (p L\/B) I quad (e=i j). $ <density-bounds>
-Indeed each positive operator commutes with the slot permutations on its space. Every nonzero eigenspace thus has dimension at least the corresponding irreducible dimension threshold. The first two operators have trace one and the last has trace at most $p L$. The middle operator vanishes on $W_e$.
+Write $rho_R$ for the reduced density matrix of $Z$ on $H_R$ and $"Tr"_(S without R)$ for partial trace over the indicated factors. For $emptyset != R subset.neq S$ in the family we have
+$ rho_R <= frac(1-P_(W_R),b_(abs(R))), quad
+ "Tr"_(S without R) P_(V'_S)<=frac(dim V'_S,b_(abs(R))) (1-P_(W_R)). $ <density-bounds>
+The first bound applies to every $R in cal(E)$. Both operators commute with the permutations and vanish on $W_R$, so each nonzero eigenspace has dimension at least $b_(abs(R))$. Use the traces, one and $dim V'_S$ respectively.
 
-*Excluding small ranks.* Suppose $R_(cal(E))(X)=r<L\/(N+1)$ for arbitrarily large $N$. By the cut decomposition of $X'$ and subtraction of its projection onto $W$, $Z$ lies in the sum of the extended ranges of
-$ U_i subset.eq H_i, quad U_e+W_e subset.eq H_i ⊗ H_j, quad dim U_i, dim U_e<=r. $
-Let $C_i$ be projection off $U_i$. On the remaining spaces apply #result("13.4") to $(C_i ⊗ C_j)(U_e+W_e)$ with $epsilon=1\/(2m)$, for $m$ pairs. Extend the contractions by zero on $U_i$, denoting them by $D_i$. Thus
-$ "rank"(I-D_i)=O(p L), quad
- Z'=(limits(⨂)_i D_i) Z in sum_e "range"(P_(F_e)), quad
- F_e=(D_i ⊗ D_j)(U_e+W_e). $
-Without pairs simply take $D_i=C_i$, so $Z'=0$. By the #link(<density-bounds>)[single-site bounds] and telescoping, $norm(Z-Z')=O(sqrt(p L\/B))=o(1)$.
+*Excluding small ranks.* Suppose $R_(cal(E))(X)=r<b_k$ for arbitrarily large $N$. By the cut decomposition and subtraction of the projection of $X$ onto $W$, one has
+$ Z in sum_(S in cal(E)) U_S ⊗ H_(I without S), quad V'_S subset.eq U_S, quad dim U_S<=dim V'_S+r. $
+Use zero spaces at all other proper subsets. Apply #result("13.4"), writing $X_S$ for its positive contractions. They vanish outside $cal(E)$ by the #link(<rank-certificate>)[rank estimate]. We claim that
+$ l_S:="tr"((1-P_(W_S))X_S)\/b_(abs(S))=o(1) $
+on every allowed subset.
 
-For a pair put $D=D_i ⊗ D_j$. We have
-$ "tr"(P_(F_e) (I-P_(W_e)))&<= r+"tr"(P_(W_e)(I-P_(F_e))) \
- &<=r+norm((I-D)P_(W_e))_"HS"^2
- <=r+O(p^2 L^2\/B). $
-The first line uses $dim F_e<=dim W_e+r$. For the second, $D W_e subset.eq F_e$, so orthogonal projection has no larger error. Finally $(I-D)^2$ is bounded by the sum of the extended projections onto the two ranges of $I-D_i,I-D_j$. Use their ranks and the partial traces in the #link(<density-bounds>)[last bound].
+Indeed, set $j=abs(S)$. By the rank bound,
+$ "tr" X_S<=dim V'_S+r+O_k (p b_(j+1)). $
+Compress the #link(<subspace-certificate>)[subspace inequality] to $V'_S$ and take traces. By the #link(<density-bounds>)[second partial trace bound],
+$ dim V'_S <= "tr"(P_(V'_S) X_S)+2 dim V'_S sum_(emptyset != R subset.neq S) l_R. $
+Since $V'_S subset.eq W_S$, subtraction gives
+$ l_S<=frac(r,b_j)+O_k (p\/D)+2 p sum_(emptyset != R subset.neq S) l_R. $
+As $r\/b_j<=1\/D$, induction gives $l_S=O_k (p^j\/D)=o(1)$. But applying the #link(<subspace-certificate>)[same inequality] on $Z$ gives
+$ 1<=2 sum_(S in cal(E)) "tr"(rho_S X_S)<=2 sum_(S in cal(E)) l_S, $
+a contradiction. This proves #link(<cross-comparison>)[the finite comparison] since the thresholds differ from $exp(a_N)$ by polynomial factors.
 
-Consequently $norm(P_(F_e) Z)^2<=r\/L+O(p^2 L\/B)=o(1)$ for each pair. The same holds for $Z'$, contradicting #link(<angles-pairs>)[the projection estimate] since $norm(Z') arrow.r 1$. This proves the #link(<cross-comparison>)[comparison]. For a general field of characteristic zero embed the finitely generated subfield of entries into $CC$. Rank decompositions over larger fields can only lower the minimum and descend to the algebraic closure of that subfield by the Nullstellensatz. Thus the lower bound holds over the original field.
+For a general field of characteristic zero, embed the finitely generated subfield of entries into $CC$. A rank decomposition over the original field descends to the algebraic closure of that subfield by the Nullstellensatz. Hence the complex lower bound applies. The upper bound already descends by linear algebra.
 
 *The limit.* For $P(T)!=0$ consider the vectors $(-log norm(P)_e\/N)_e$ in all positive degrees. They lie in a fixed box, and products of forms dominate degree-weighted averages by submultiplicativity of the norms. In particular $a_N$ is superadditive. On the closed convex hull of the vectors, the maximum of the smallest coordinate is therefore $sup_N a_N\/N$, by approximating mixtures by products. By minimax this is the minimum over probability weights $w$ of the support function of the hull, which is $I_w (T)$ by #result("3.6"). This proves the formula.
 ]
 
 == A lower bound by marginal entropies
 
-For $X$ a complex unit tensor let $h_e (X)$ be the entropy of the squared singular values at cut $e$. Now $e$ need not belong to a tree. Denote by $m$ the number of pair cuts in #result("J").
+For $X$ a complex unit tensor let $h_e (X)$ be the entropy of the squared singular values at cut $e$, which may belong to any family as in #result("J").
 
 #cor("13.5", [The lower quantum functionals])[
 For any nonzero complex tensor $T$ the log rate of #result("J") is at least
 $ min_w sup_g sum_(e in cal(E)) w_e h_e (g T\/norm(g T)_"F"), $
-where $w$ ranges over probability weights on the allowed cuts and $g$ over invertible changes on the individual legs. In particular the ordinary partition rank of the $N$th power of the determinant tensor on four or five sites is between $c k^N$ and $k^N$ for a constant $c>0$, where $k$ is the size of the determinant.
+where $w$ ranges over probability weights on the allowed cuts and $g$ over invertible changes on the individual legs. In particular the ordinary partition rank of the $N$th power of the determinant tensor on $k$ sites is between $c k^N$ and $k^N$ for a constant $c>0$, where $k$ is the size of the determinant.
 ]
 The inner supremum is the log of the lower quantum functional #citekey("BCF"), Definition 2.15, with natural logarithms. The case of the four-site determinant is discussed there in the introduction. Its one-copy partition rank is three by Lampert and Moshkovitz #citekey("LaM"), Theorem 3.
 
 #proof[
-*One tensor.* Let $r=R_(cal(E))(X)$, and let $mu$ be the largest mass in the first $(k+4m^2)r$ squared singular values on any allowed cut. We claim
-$ 1<= (sqrt(k)+sqrt(2m)(1+sqrt(k))) sqrt(mu). $
-Indeed use the contractions in the proof of #result("J") directly on a rank decomposition of $X$, omitting the $W_e$. They remove the singleton terms and satisfy $sum_i "rank"(I-D_i)<=(k+4m^2) r$. Write $Y=(limits(⨂)_i D_i)X$. Since the square of $I-limits(⨂)_i D_i$ is bounded by the sum of the extended projections onto the ranges of $I-D_i$, we have $norm(X-Y)<=sqrt(k mu)$. Each $norm(P_(F_e) X)<=sqrt(mu)$ by the dimension bound $dim F_e<=r$. The #link(<angles-pairs>)[projection estimate] on $Y$ now gives the claim, including the case $Y=0$ with no pairs.
+*One tensor.* There is a constant $C$ depending only on $k$ such that if $r=R_(cal(E))(X)$ then on some allowed cut the first $C r$ squared singular values have total mass at least $1\/C$. Indeed take the spaces $U_S$ of dimensions at most $r$ from a partition decomposition, using zero outside $cal(E)$. Apply #result("13.4"). The operators have ranks $O_k (r)$, are zero outside the family and one has expectation at least $1\/(2 abs(cal(E)))$ on $X$. Use the variational characterization of sums of the largest eigenvalues of the reduced density matrix.
 
 *Powers.* At each cut the squared singular values on the power are product probabilities. For fixed $eta>0$, sets of size at most $exp(N(h_e (X)-eta))$ have mass tending to zero, by the law of large numbers for the information of a random letter. Hence the log rate is at least $min_e h_e (X)$. This applies to every normalized $g T$. It also applies to rational mixtures of their entropy vectors by taking a product with the corresponding multiplicities. This product is equivalent under local basis changes to a power of $T$, and entropies add. Take the closed convex hull and apply minimax.
 
-For the determinant the nonzero squared singular values after normalization are equal at each cut, with counts $k$ and $binom(k,2)$ for singleton and pair cuts. Indeed the alternating sum splits across a cut by the subset of letters on one side, giving orthogonal rank-one blocks of equal norm. Apply the one-tensor estimate to the powers and use any singleton cut for the upper bound.
+For the determinant the nonzero squared singular values after normalization are equal at each cut, with count $binom(k,j)$ on a cut with $j$ indices on one side. Indeed the alternating sum splits across a cut by the subset of letters on one side, giving orthogonal rank-one blocks of equal norm. Apply the one-tensor estimate to the powers and use any singleton cut for the upper bound.
 ]
 
 = Prescribed vertex tensors <prescribed>

@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 139 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
+[**Paper** · 140 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
 
 The minors of a matrix determine its Smith orders. What is the corresponding measurement for a tensor? In [arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238) the indices have positions. Put them on a metric tree. Each edge then gives a matrix by grouping the indices on either side.
 
@@ -34,7 +34,7 @@ $$2\log n+\log\log n-O(1)\le 3\log\widetilde Q(T)\le f(T)\le\Pi(T)=3\log n.$$
 
 [Corollary 6.14B](paper.pdf#page=47) treats higher orders and allows crossing cuts. It bounds the growth of unrestricted partition rank by asymptotic subrank without assuming the partition rank limit exists.
 
-**Four and five sites.** In characteristic zero, [Theorem J](paper.pdf#page=127) proves that the unrestricted partition rank limit exists. It is computed by the same interpolation of matrix metrics, even though the cuts can cross. For the four-site determinant one copy has partition rank three and the exponential growth rate is four. [Corollary 13.5](paper.pdf#page=130)
+**All cuts.** In characteristic zero, [Theorem J](paper.pdf#page=127) proves that the unrestricted partition rank limit exists for tensors of every order. It is computed by the same interpolation of matrix metrics, even though the cuts can cross. For the four-site determinant, one copy has partition rank three and the exponential growth rate is four. [Corollary 13.5](paper.pdf#page=131)
 
 ## From the theorem to examples
 
