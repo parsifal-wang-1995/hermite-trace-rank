@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* The local rules of arithmetic tensor geometry admit a largest functional on each metric tree. We prove three equivalent descriptions by minimizing over lattices, interpolating matrix metrics and measuring the growth of partition rank. Interpolation preserves products precisely for noncrossing cuts. In characteristic zero unrestricted partition rank has a growth rate in every order, attained on a single tree. The space of extensions from a subtree contracts to its largest element. We recover invariants of finite algebras from multiplication tensors and identify a Monge–Ampère measure with the joint marginal law of a Haar-random complex tensor. In a real statistical model, signs distinguish two paths with identical valuation vectors on every power.
+  *Abstract.* The local rules of arithmetic tensor geometry admit a largest functional on each metric tree. We prove three equivalent descriptions by minimizing over lattices, interpolating matrix metrics and measuring the growth of partition rank. Interpolation preserves products precisely for noncrossing cuts. In characteristic zero one tree attains the unrestricted partition rank growth rate in every order. On four sites seven tensors test a universal comparison of tree values over every valued field. We recover invariants of finite algebras from multiplication tensors and identify a Monge–Ampère measure with the joint marginal law of a Haar-random complex tensor. In a real statistical model, signs distinguish two paths with identical valuation vectors on every power.
 ]
 
 = Introduction <intro>
@@ -156,7 +156,7 @@ Start with #result("A"). Follow the first three rows for the #link(<central-form
   [Other values], [#result("6.13") tests uniqueness. #result("6.17") extends subtree values.],
   [Sections 7–9], [#result("B") through #result("E") and reconstruction (#result("9.14")).],
   [Sections 10–12], [Plane values (#result("F"), #result("11.8")) and heights (#result("G")).],
-  [Sections 13–14], [Spectra (#result("H"), #result("I")), crossing cuts (#result("J"), #result("K")).])
+  [Sections 13–14], [Spectra, all cuts and comparison (#result("H") through #result("L")).])
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -3940,9 +3940,9 @@ $ frac(1,m n)(h(P)-s log frac(N_0 (P),abs(P(T))))>=r-frac(s h log p(m),m)-o(1). 
 The left side is bounded above by $P_(s,cal(E))$ by #result("13.7") in the complex case. In the valued case expand $P$ in a rational basis of the space of forms of score at least $h(P)$, extending it to a rational basis of all forms. Each coefficient has absolute value at most $N_0 (P)$. Hence some rational basis form has evaluation order at most $log(N_0 (P)\/abs(P(T)))$, giving the same upper bound by #result("13.6"). Take $n$ to infinity, then $m$ to infinity. This contradicts the choice of $r$ and proves #link(<tree-min>)[the formula].
 ]
 
-== Four sites in every characteristic
+== Resolving a vertex with four branches
 
-Use all four singleton cuts and a subset $F$ of the three splits into pairs. Let $R_F (X;t)$ be the minimum sum of ranks with error of order greater than $t$. Write $R_F (N,b)=R_F (T^(⊠ N);N b)$, with subscript $0$ for no pair split and $i$ for just one. Thus $R_0$ is slice rank at the prescribed precision.
+First take four sites. Use all four singleton cuts and a subset $F$ of the three splits into pairs. Let $R_F (X;t)$ be the minimum sum of ranks with error of order greater than $t$. Write $R_F (N,b)=R_F (T^(⊠ N);N b)$, with subscript $0$ for no pair split and $i$ for just one. Thus $R_0$ is slice rank at the prescribed precision.
 
 #lemma("13.11", [Separating the three pair terms])[
 Suppose
@@ -3966,34 +3966,135 @@ For any two families $F,H$ this gives, after valued extension,
 $ R_(F inter H)(X;t)<=4(R_F (X;t)+R_H (X;t)). $ <four-meet>
 Indeed subtract the decompositions and replace every pair term in the first with split outside $H$ by the lemma. Use a common extension. At trivial valuation this is a linear comparison in the setting of Karam #citekey("Kar"), Theorem 1.9, with all singleton cuts available. Two different pair splits have discrete common refinement, whose terms are already allowed as slices. Over an infinite field at trivial valuation one can specialize the rational functions away from their poles.
 
-Write $G_0 (b)$ and $G_i (b)$ for the tree log rates with no pair split and one pair split respectively. Use #result("6.22") with unit exponents and zero shifts.
+*Four branches.* More generally take a tree with a vertex incident to four edges, with sites on all four branches and none at the vertex. Allow every cut of this tree and the additional splits in $F$ pairing the branches. Each single resolution is a tree. The same #link(<four-meet>)[comparison] holds, with all the original cuts retained.
+
+Indeed the original cuts each have a side $J$ within one branch $a$. To remove these terms group the indices by branch. On branch $a$ quotient by the sum, over its cuts, of the column space on $J$ tensored with the full space of the rest of the branch. This kills all the original terms from the two decompositions. Use #result("13.11") on the quotient spaces. Lift the new slices to the four incident cuts. Every discrepancy from the initial quotients is a sum of terms in the discarded spaces, so on each original cut its rank is at most the sum of the two original ranks there. All splittings used to lift errors are integral.
+
+The argument also allows charging the rank on each original cut $e$ a factor $exp(N a_e)$ for arbitrary real shifts $a_e$. For the extra splits use zero shifts. It suffices that three of the four incident edges have $a_e<=0$. Indeed contract the remaining branch in #result("13.11"), permuting the labels for each term to be separated. All the extra slices then go to edges where they cost at most one per rank. Repeated cuts, if any, use the least charge.
+
+Use $R_F$ also for the four branches and the shifts just described. Write $G_0 (b)$ and $G_i (b)$ for the tree log rates with no extra split and one extra split respectively, as in #result("6.22") with unit exponents.
 
 #theorem("13.12", [When a split is necessary])[
-For $T!=0$ over any valued field at any $b>=nu(T)$ at most one of the three $G_i (b)$ is strictly below $G_0 (b)$. If there is such an $i$, then for every $F$, including all splits,
+In either setting, for $T!=0$ over any valued field at $b>=nu(T)$ at most one of the three $G_i (b)$ is strictly below $G_0 (b)$. If there is such an $i$, then for every $F$, including all splits,
 $ lim_N frac(log R_F (N,b),N)=cases(G_i (b) & i in F, G_0 (b) & i in.not F). $
 At fixed $b$ the error in the normalized log rate is $O(1\/sqrt(N))$, improving to $O(log(N+1)\/N)$ under the hypotheses for general trees in #result("6.22").
 
-The same dichotomy of limits holds for the Smith costs of #result("13.6") at fixed $s>0$, with the strict inequality now between the corresponding log costs of #result("6.9").
+The same dichotomy of limits holds for the corresponding sums of Smith costs at fixed $s>0$, with the strict inequality now between the corresponding log costs of #result("6.9").
 ]
 #proof[
 For incomparable families $F,H$ the intersection has at most one split. Thus #link(<four-meet>)[the comparison] and extension invariance for trees give
 $ lim_N frac(1,N) log max(R_F (N,b),R_H (N,b))=G_(F inter H)(b), $
 using $G_emptyset=G_0$. This proves uniqueness and the result for families omitting $i$ by comparison with the family having just $i$, with the empty family immediate. The finite estimates for these families follow by the strict gap and the same comparison.
 
-*Keeping the rank on the necessary split.* Suppose $i in F$. Write $A=R_F (N,b)$ and $B=R_i (N,b)$. In an optimal decomposition for $A$ replace each pair term other than $i$ by slices, using the difference from an optimal decomposition for $B$ in #result("13.11"). This keeps rank at most $A$ on split $i$ with total singleton rank at most $4(A+B)$. Charge the pair rank a factor $exp(N delta)$ for $delta>0$. The resulting cost on the tree with split $i$ is at most
+*Keeping the rank on the necessary split.* Suppose $i in F$. Write $A=R_F (N,b)$ and $B=R_i (N,b)$. In an optimal decomposition for $A$ replace each pair term other than $i$ by terms on the original cuts, using the difference from an optimal decomposition for $B$ in #result("13.11"). This keeps rank at most $A$ on split $i$ with total charge on the original cuts at most $4(A+B)$. Charge the pair rank a factor $exp(N delta)$ for $delta>0$. The resulting cost on the tree with split $i$ is at most
 $ exp(N delta) A+4(A+B). $ <keep-pair>
 
-Put $g=G_i (b)$ and $g_0=G_0 (b)>g$. In the common targets of #result("6.21") at budget $b$ there is a vector with all five entropies at least $g$ and another with all four singleton entropies at least $g_0$ and pair entropy nonnegative. Indeed the projection forgetting the pair has the star support function, by setting the internal length to zero. Mixing the second vector into the first with proportion $delta\/g_0$ gives
-$ G_b (delta e_i)>=g+delta (1-g\/g_0), quad 0<delta<g_0. $
-Apply #result("6.22") to #link(<keep-pair>)[the cost]. Its lower bound before normalization is $N G_b (delta e_i)-O(u_N)$ in logs, where $u_N=sqrt(N)$ or $log(N+1)$ as in the statement. The estimates there are uniform in bounded shifts. In the interior the decrease of budget costs a uniformly bounded slope by concavity and the uniform bounds on shifted entropies. At the endpoint use #result("6.20") or #result("6.9"). We also have $log B<=N g+O(u_N)$. Taking $delta=C u_N\/N$ for a sufficiently large constant $C$ forces $log A>=N g-O(u_N)$. Since $A<=B$, this proves the precision assertion.
+Put $g=G_i (b)$ and $g_0=G_0 (b)>g$. We may assume $g>=0$. If $g<0$, the additional split cannot be used at any cost below one, giving $g=g_0$. In the common targets of #result("6.21") at budget $b$ there is a vector with all shifted entropies at least $g$ and another with all original shifted entropies at least $g_0$ and pair entropy nonnegative. Indeed the projection forgetting the pair has the original support function, by setting the internal length to zero. Mixing the second vector into the first with proportion $delta\/g_0$ gives, with $a_i=0$ initially,
+$ G_b (a+delta e_i)>=g+delta (1-g\/g_0), quad 0<delta<g_0. $
+Apply #result("6.22") to #link(<keep-pair>)[the cost]. Its lower bound before normalization is $N G_b (a+delta e_i)-O(u_N)$ in logs, where $u_N=sqrt(N)$ or $log(N+1)$ as in the statement. The estimates there are uniform in bounded shifts. In the interior the decrease of budget costs a uniformly bounded slope by concavity and the uniform bounds on shifted entropies. At the endpoint use #result("6.20") or #result("6.9"). We also have $log B<=N g+O(u_N)$. Taking $delta=C u_N\/N$ for a sufficiently large constant $C$ forces $log A>=N g-O(u_N)$. Since $A<=B$, this proves the precision assertion.
 
-*Smith costs.* Normalize $nu(T)=0$. Write $P_i,P_0$ for the tree log costs, the suprema of $G_i (b)-s b$ and $G_0 (b)-s b$. If $P_i<P_0$, there are budgets where $G_i<G_0$ and $G_i (b)-s b$ approaches $P_i$. Indeed at a maximizing budget with equality of the curves, move a little toward a maximizer for the star. Concavity makes the star expression strictly larger than $P_i$ there. At a maximizing budget for the star the gap is always strict. This also proves uniqueness of the improving split. Use the precision limits at these strict budgets and the lower bound on the cost by $exp(-s N b) R_F (N,b)$ from Smith truncation. The matching upper bounds follow by using the indicated trees.
+*Smith costs.* Normalize $nu(T)=0$. Write $P_i,P_0$ for the tree log costs, the suprema of $G_i (b)-s b$ and $G_0 (b)-s b$. If $P_i<P_0$, there are budgets where $G_i<G_0$ and $G_i (b)-s b$ approaches $P_i$. Indeed at a maximizing budget with equality of the curves, move a little toward a maximizer for the original tree. Concavity makes the original expression strictly larger than $P_i$ there. At a maximizing budget for the original tree the gap is always strict. This also proves uniqueness of the improving split. Use the precision limits at these strict budgets and the lower bound on the cost by $exp(-s N b) R_F (N,b)$ from Smith truncation. The matching upper bounds follow by using the indicated trees.
 ]
 
-If all three rates equal the star rate this argument alone gives no lower bound of that size for a combination of the splits. In residue characteristic zero #result("K") covers this case as well.
+If all three rates equal the original rate this argument alone gives no lower bound of that size for a combination of the splits. For four sites and zero shifts, #result("K") covers this case as well in residue characteristic zero.
 
 
 *The change of split over a local field.* Take the four matrices after #result("K") over any valued field with $v(t)=1$, for instance $t=l$ over $QQ_l$. The common singleton target $log 2+h$ already exceeds the smaller pair bound whenever $h!=log 2$. The tree with the cheaper split attains the smaller bound by the same matrix calculation. Thus #result("13.12") gives $2 min(log 2,h)$ again for the unrestricted rate. At the unique budget where $h=log 2$, use monotonicity and continuity from the two sides.
+
+== An entropy inequality for changing the tree
+
+Keep the unresolved vertex with four branches. Fix a common target $(h,b)$ on its tree in the sense of #result("6.21"). Write $h_a$ for the target on the edge incident to branch $a$. For each resolution $i$ define
+$ c_i (h,b)=max{u: ((h,u),b) in cal(D)_(T,i)}, $
+the largest entropy on the new edge consistent with the same targets and budget. The maximum exists by the projection property used in #result("13.12") and compactness in #result("3.3"). Let $i(p)$ denote the partner of $p$ in the split $i$.
+
+#theorem("13.13", [Weak monotonicity for tree resolutions])[
+For any valued field, distinct resolutions $i,j$ and any branch $p$, set $a=i(p)$ and $d=j(p)$. Then
+$ c_i (h,b)+c_j (h,b)>=h_a+h_d. $ <tree-weak>
+Equivalently, write $Pi_i (w,t;s)$ for the largest value with original lengths $w$, new length $t$ and scale $s$. For nonnegative lengths, $t>=u>=0$ and positive scales,
+$ Pi_i (w,t;s)+Pi_j (w',u;s') >= Pi_i (w+w'+u(e_a+e_d),t-u;s+s'). $ <tree-exchange>
+Here $e_a,e_d$ are the length coordinates at the vertex. At $t=u$ the tree on the right is unresolved.
+]
+
+For $i=12|34$, $j=13|24$ this bounds the sum of capacities below by both $h_2+h_3$ and $h_1+h_4$. Compare weak monotonicity and strong subadditivity of von Neumann entropy for the marginals of a single pure state #citekey("CSW"), Section 5. Here the two maxima are taken on different trees. The assertion does not require simultaneous realization by a single state.
+
+The metric inequality is sharp. For the size-$m$ diagonal on all sites the value is total tree length times $log m$. Both sides have the same total length. For general tensors take $t=u$ and $s=s'$. Dividing lengths and scale on the right by two gives a midpoint inequality. The new edge disappears and each of the two indicated incident lengths gains $t\/2$ above its average.
+
+#proof[
+*One of two inequalities.* We first prove
+$ c_i (h,b)>=h_a quad "or" quad c_j (h,b)>=h_d. $
+Otherwise charge the original cuts by shifts $-h_e$ and the extra edges by $-h_a,-h_d$ respectively. By #result("6.22") the original log rate is nonnegative, whereas each resolved rate is strictly negative. Subtract decompositions on these two resolutions. Use #result("13.11") as in #link(<four-meet>)[the comparison], contracting branch $p$. The pair ranks on $i,j$ go to the incident cuts $a,d$, respectively, at exactly their former charges. The third pair term is absent. This would give a strictly negative log rate on the original tree after extension, a contradiction.
+
+*Balancing the differences.* Write $D_i=h_a-c_i$ and $D_j=h_d-c_j$. If their sum is positive assume by symmetry $D_j>=D_i$. Take the $N$th power of the tensor with targets and budget multiplied by $N$. Tensor it with a wire of size $m$ between a site in branch $p$ and one in branch $a$. Add $log m$ to the targets along its original path. On the new edge this wire contributes zero in resolution $i$ and $log m$ in resolution $j$. These changes of the capacities are exact by the Minkowski formula in #result("6.21"). Indeed the wire translates the target region by its path vector, with zero budget, and the $N$-fold sum of a convex region is its dilation. The differences become
+$ N D_i+log m, quad N D_j-log m. $
+Choose $log m=N(D_j-D_i)\/2+O(1)$. Both are then positive, contradicting the first step.
+
+*Duality.* For fixed $h,b$ use the two maximizing extensions on the left in #link(<tree-exchange>)[the metric inequality]. The #link(<tree-weak>)[entropy inequality] gives
+$ t c_i+u c_j >= (t-u)c_i+u(h_a+h_d). $
+Maximizing over $h,b$ gives the assertion by #result("6.21"). Conversely the same support description and separation give
+$ c_i (h,b)=inf_(w>=0,s>0) (Pi_i (w,1;s)-w dot h+s b). $
+Indeed a separating functional at a larger new entropy must have positive coefficient there since the original target is feasible. Allow scale zero by a limit. Apply the metric inequality with $t=u=1$, evaluate its right side at the fixed target and take the two independent infima.
+]
+
+== A single entropy region for the three resolutions
+
+Keep a vertex with four branches and no site at the vertex. We now show that the three target sets of #result("6.21") are projections of one set, after downward closure. This will lead to a finite test for comparing the values of *all tensors* on four sites.
+
+We need a metric observation which holds for any number of sites. If one tree has no larger distances between the marked sites than a second tree, its value at a fixed scale is no larger either. Indeed the map from the marked sites of the second tree to those of the first extends nonexpansively to the remaining vertices. Add one vertex at a time. Its image must lie in closed balls centered at the previous images, of radii the original distances to the new vertex. These subtrees meet pairwise and hence have a common point. To see the latter fact, root the tree and take the furthest among the nearest points of these subtrees to the root.
+
+Evaluate an optimal representation on the second tree at the images in the first tree. The integral vertices have nonpositive values. The edge matrices have values at most their original costs since $L_(w,s)$ is nondecreasing in $w$, using $L_(0,s)=-s alpha_1$. The contractions at the images are integral. The assertion follows from #result("A") including invariance under valued extension.
+
+In particular for positive lengths, every maximizing target in #result("6.21") satisfies the triangle inequalities in the three entropies incident to any trivalent vertex with no site. Increase one length by $epsilon$ while decreasing the other two by $epsilon$. No distance increases. Evaluating at the old target gives the triangle inequality.
+
+*The four-party entropy cone.* Write $h_1,dots,h_4$ for the incident entropies and $x_i$ for the three pair entropies, with $x_(a b)=x_(c d)$ for complementary pairs. Use the nonnegative cone cut out by
+$ x_(a b)<=h_a+h_b, quad x_(p a)+x_(p d)>=h_a+h_d $ <four-entropy>
+for distinct indices. This is the familiar closed entropy cone for three quantum systems and a purifying fourth #citekey("Pip") #citekey("HHR"). We recall its elementary description to make the comparison independent of any realization theorem.
+
+The cone is generated by six Bell pairs, the four-party GHZ state and a four-party perfect tensor, using entropy vectors up to scale. A Bell pair on $a,b$ has one on the cuts separating its ends and zero elsewhere. The GHZ vector has every coordinate one. The perfect tensor has incident coordinates one and pair coordinates two, as for the state in #result("13.3"). Indeed put
+$ z=sum_a h_a-sum_i x_i. $
+Use coefficients $z_+$ on the GHZ vector, $(-z)_+\/2$ on the perfect tensor vector and
+$ (h_a+h_b-x_(a b)-z_+)\/2 $
+on the Bell pair $a,b$. These are nonnegative by #link(<four-entropy>)[the inequalities], using the second on the complementary pair when $z>0$. Summing recovers all seven coordinates.
+
+#prop("13.14", [Simultaneous extension of the entropy targets])[
+Form a region of $(h,x,b)$ using all original edge targets $h$, three additional coordinates $x_i$ and the budget $b$. Require
+$ ((h,x_i),b) in cal(D)_(T,i) quad "for each resolution " i $
+and #link(<four-entropy>)[the cone conditions] on the seven indicated coordinates. Use nonnegative entropy targets. For each resolution the support formula for $Pi_i$ in #result("6.21") is unchanged on restricting to this region.
+]
+#proof[
+Take positive lengths and scale on one resolution $i$, and choose a maximizing target. Its new coordinate is $x_i=c_i (h,b)$, and the two new vertices give the triangle inequalities just proved. Write the other coordinates initially as $c_j (h,b)$ and $c_k (h,b)$. All three satisfy the second inequalities of #link(<four-entropy>)[the cone] by #result("13.13"). Replace each by
+$ x_(a b)=min(c_(a b), h_a+h_b, h_c+h_d), $
+where $c_(a b)$ denotes the capacity for the split $a b|c d$. This does not change $x_i$.
+
+To verify the second inequalities survive, all three original capacities dominate $abs(h_a-h_b)$ for their indicated pairs. For $i$ this is the triangle inequality. If $i=12|34$, for instance, $c_(13)>=h_1+h_4-c_(12)>=h_1-h_3$, and likewise for the other differences. The four incident entropies themselves satisfy $h_a<=sum_(b!=a) h_b$ by the two triangles. Thus capping still leaves each pair coordinate at least the corresponding absolute differences. Now if $x_(12)$ was lowered to $h_1+h_2$, then $x_(13)>=h_3-h_1$ gives $x_(12)+x_(13)>=h_2+h_3$, and $x_(13)>=h_4-h_2$ gives the other required bound. Relabel for all other cases. Lowering a target preserves feasibility. This extends the optimizer. Take limits for zero lengths.
+]
+
+Equivalently, projecting the region onto any one resolution and allowing smaller entropies gives its entire nonnegative target region. This follows by separation as in #result("6.21"). The extension concerns entropy inequalities only. It imposes no common set of eigenvectors on the three resolutions.
+
+== Seven tests for all tensors on four sites
+
+For four labelled sites let $d$ denote the distances in a metric tree, allowing coincident sites, and $W(d)$ the length of their spanning subtree. Write $Pi_(d,s)$ for its largest local functional.
+
+#theorem("L", [Comparison of tree values])[
+For every nonzero four-site tensor $T$ over any valued field there is a closed convex set $cal(C)_T$ of tuples $(r,q,b)$, $r in RR_(>=0)^6$, $q>=0$, such that for all tree metrics $d$ and $s>0$,
+$ Pi_(d,s)(T)=max_((r,q,b) in cal(C)_T) (sum_(a<c) r_(a c) d_(a c)+q W(d)-s b). $ <distance-support>
+
+Consequently for tree metrics $d,d^1,dots,d^l$ and positive scales $s=sum_j s_j$, the comparison
+$ Pi_(d,s)(T)<=sum_j Pi_(d^j,s_j)(T) quad "for every " T $
+holds if and only if
+$ d_(a c)<= sum_j d_(a c)^j quad (a<c), quad W(d)<=sum_j W(d^j). $
+It suffices to test the six wires of size two and the size-two diagonal on all sites. For $l<=2$ the distance inequalities alone suffice.
+]
+#proof[
+Suppress unmarked vertices of degree two, represent marked vertices by leaves at distance zero if necessary and resolve any remaining four-way vertex by a zero length. Thus the three binary resolutions with nonnegative lengths exhaust the metrics.
+
+Use #result("13.14") on the four-leaf star. For the purpose of maximizing on any one resolution $i$, the perfect tensor generator in the #link(<four-entropy>)[entropy cone] can be dropped. Replace it by two disjoint Bell pairs, both crossing $i$. They give the same four singleton coordinates and the same value two on $i$. The other coordinates can only decrease, which preserves feasibility on the other resolutions.
+
+Define $cal(C)_T$ by requiring that the sum of the six Bell vectors with coefficients $r_(a c)$ and the GHZ vector with coefficient $q$, at budget $b$, belong to the simultaneous region. This is a closed convex condition. The contributing edge lengths for a Bell pair sum to the distance of its ends. The GHZ vector uses every edge. This proves #link(<distance-support>)[the support formula].
+
+Use a maximizer on the left as a trial on each term of the right to obtain sufficiency. Necessity follows by evaluating the wires and diagonal using #result("2.1"). For the last assertion, each of the three tours of the four labels has length at least $2W(d)$ since it crosses every edge at least twice. At least two tours give equality, since only one can cross the internal edge four times. For two metrics on the right take a common minimizing tour and apply the six distance inequalities along it.
+]
+
+Three metrics already require the seventh test. Give the left star four unit arms and take on the right each of the three single splits of length one. Every pair distance is two on both sides, while the widths are four and three in total. Conversely to isolate a single distance test, prescribe a length-one split on the left separating a chosen pair. On the right put both chosen labels at the center of a star with two unit arms carrying the other two labels. Only the chosen distance fails.
 
 = Prescribed vertex tensors <prescribed>
 
@@ -4164,8 +4265,8 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 
 #heading(numbering: none)[References]
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
-#set text(size: 10.3pt)
-#set par(justify: false, leading: 0.51em)
+#set text(size: 10.15pt)
+#set par(justify: false, leading: 0.49em)
 #bib("ALP")[J. Alman, B. Li and K. Pratt. _The edge of the asymptotic spectrum of tensors._ #arxiv("2604.01386"), Theorems 1.5–1.6.]
 #bib("Ami")[O. Amini. _Logarithmic tree factorials._ #arxiv("1611.02142"), Section 1.]
 #bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ 14 Dec. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L1208")[Sections A1–A4], #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[F6].]
@@ -4181,6 +4282,7 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #bib("CM")[A. Cohen and G. Moshkovitz. _Structure vs. randomness for bilinear maps._ #arxiv("2102.04657"), Lemma 2.3 and Proposition 2.4.]
 #bib("Code")[OpenAI. _Arithmetic tensor geometry._ 11 Dec. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7056")[Appendix A].]
 #bib("Cro")[J. C. Álvarez Paiva and E. Fernandes. #link("https://ftp.gwdg.de/pub/misc/EMIS/journals/ERA-AMS/1998-01-013/1998-01-013.html")[_Crofton formulas in projective Finsler spaces._] Electronic Research Announcements of the AMS *4* (1998), 91–100.]
+#bib("CSW")[M. Christandl, M. B. Şahinoğlu and M. Walter. _Recoupling coefficients and quantum entropies._ #arxiv("1210.0463"), Section 5.]
 #bib("CVZ")[M. Christandl, P. Vrana and J. Zuiddam. _Universal points in the asymptotic spectrum of tensors._ #arxiv("1709.07851").]
 #bib("CY")[H. Chen and Y. Yuan. _On the tensor product of semistable Hermitian adelic vector bundles over an adelic curve._ #arxiv("2611.28474"), Proposition 5.1.]
 #bib("DF")[M. D’Anna and M. Fontana. #link("https://arxiv.org/abs/math/0605602")[_An amalgamated duplication of a ring along an ideal. The basic properties._] Section 2.]
@@ -4195,6 +4297,7 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #bib("GNW")[C. Greene, A. Nijenhuis and H. S. Wilf. #link("https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/greene.nijenhuis.wilf.pdf")[_A probabilistic proof of a formula for the number of Young tableaux of a given shape._] Advances in Mathematics *31* (1979), 104–109.]
 #bib("Gr")[M. Grenfell. _Shared-label prices in the asymptotic spectrum of tensors._ #link("https://hexagonmath.org/pdf/2612.03435v1#page=21")[Hexagon 2612.03435v1], Theorem 10.1.]
 #bib("Hir")[H. Hirai. _Convex analysis on Hadamard spaces and scaling problems._ #arxiv("2203.03193").]
+#bib("HHR")[T. He, V. E. Hubeny and M. Rota. _Inner bounding the quantum entropy cone with subadditivity and subsystem coarse grainings._ #arxiv("2312.04074"), p. 4.]
 #bib("HI")[H. Hirai and M. Ikeda. _A cost-scaling algorithm for computing the degree of determinants._ #arxiv("2008.11388"), Section 4.]
 #bib("HLWW")[Z. Huang, W. Liang, M. Wang and S. Wang. _Linking graphs and unique tensor factorization of matroids._ #arxiv("2612.07536"), Theorem 1.3.]
 #bib("IQS")[G. Ivanyos, Y. Qiao and K. V. Subrahmanyam. _Constructive noncommutative rank computation is in deterministic polynomial time._ #arxiv("1512.03531"), Section 1.]
@@ -4209,6 +4312,7 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #bib("MM")[OpenAI. _The matrix multiplication exponent is nine fourths._ 24 Nov. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/prices.tex#L238-L270")[Lemma 5.2].]
 #bib("Nor")[The Stacks Project Authors. #link("https://stacks.math.columbia.edu/tag/0BXR")[Lemma 33.27.1, Tag 0BXR] and #link("https://stacks.math.columbia.edu/tag/031T")[Lemma 10.157.6, Tag 031T].]
 #bib("Page")[D. N. Page. _Average entropy of a subsystem._ #arxiv("gr-qc/9305007").]
+#bib("Pip")[N. Pippenger. #link("https://scholarship.claremont.edu/hmc_fac_pub/237/")[_The inequalities of quantum information theory._] IEEE Transactions on Information Theory 49 (2003), 773–789.]
 #bib("Reb")[R. Reboulet. _Plurisubharmonic geodesics in spaces of non-Archimedean metrics of finite energy._ #arxiv("2012.07972"), Definitions 4.1.1 and 4.1.3, Section 5.1.]
 #bib("SC")[S. Chen. _Tensor semistability from rectangular Specht lattices._ #link("https://hexagonmath.org/pdf/2611.00911v1")[Hexagon 2611.00911v1], Lemma 3.]
 #bib("SDW")[K. Sakabe, M. L. Doğan and M. Walter. _Strassen’s support functionals coincide with the quantum functionals._ #arxiv("2601.21553").]

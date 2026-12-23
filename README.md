@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 152 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
+[**Paper** · 156 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
 
 The minors of a matrix determine its Smith orders. What is the corresponding measurement for a tensor? In [arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238) the indices have positions. Put them on a metric tree. Each edge then gives a matrix by grouping the indices on either side.
 
@@ -15,6 +15,8 @@ The minors of a matrix determine its Smith orders. What is the corresponding mea
 | Tensor powers | Measure growth rates of decompositions into summands, each charged on one cut. The converse recovers those rates from $\Pi$. [Theorem 6.9](paper.pdf#page=34) |
 
 Over trivially valued $\mathbb C$, the normalized exponential agrees with the [upper quantum functional for noncrossing cuts](https://arxiv.org/abs/2611.34664). On a star with trivial valuation the third description recovers [weighted slice rank asymptotics](https://hexagonmath.org/pdf/2612.01299v1).
+
+**How does the geometry affect all tensors at once?** On four labelled sites [Theorem L](paper.pdf#page=147) compares the value on one tree with the sum of values on several others, with the valuation scales adding up. The comparison holds for every tensor over any valued field exactly when it holds on **seven tensors**. Six identity matrices test the pair distances. A four-way diagonal tests total tree length. For two trees on the right the distance tests suffice.
 
 For tree cuts at power $N$ the error in the normalized log cost is $O(\log(N+1)/N)$ over fields of characteristic zero, including $p$-adic fields, and for stars in every characteristic. [Proposition 6.20](paper.pdf#page=57)
 
@@ -38,7 +40,7 @@ $$2\log n+\log\log n-O(1)\le 3\log\widetilde Q(T)\le f(T)\le\Pi(T)=3\log n.$$
 
 When the *residue field* has characteristic zero, [Theorem 13.6](paper.pdf#page=132) also computes the growth rate at prescribed precision, allowing crossing cuts. [Theorem 13.7](paper.pdf#page=134) treats Frobenius error over $\mathbb C$ using the same constraints on polynomial coefficients. **At each precision, one tree still attains the rate** in both settings. The optimal split can change with precision, as the four-site example after Theorem K shows. In residue characteristic zero a single tree also attains the minimum at a fixed valuation scale. Thus the unrestricted Smith cost is computed directly by the lattice formula of Theorem A.
 
-**Four sites over any valued field.** If adding one pair split strictly improves the singleton rate, it is the unique improving split and gives the unrestricted rate. This holds at a fixed precision and at a fixed Smith scale. [Theorem 13.12](paper.pdf#page=143) includes a $p$-adic example where the necessary split changes with precision.
+**Changing a tree over any valued field.** At a vertex with four branches, at most one of the three resolutions strictly improves the rate. When it does, that resolution attains the rate even if all three are allowed. [Theorem 13.12](paper.pdf#page=143) includes a $p$-adic example where the necessary split changes with precision. [Theorem 13.13](paper.pdf#page=144) gives an entropy inequality for two resolutions and its equivalent form in terms of tree lengths.
 
 ## From the theorem to examples
 
