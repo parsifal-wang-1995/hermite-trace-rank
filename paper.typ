@@ -67,11 +67,11 @@
   #v(3pt)
   #text(size: 15pt, fill: accent, subtitle)
   #v(6pt)
-  #text(size: 10pt, fill: quiet)[Research preprint   ·   22 December 2026]
+  #text(size: 10pt, fill: quiet)[Research preprint   ·   Revised 23 December 2026]
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* We identify the largest local value in arithmetic tensor geometry on a tree with a lattice minimum, geodesic interpolation of matrix metrics and a dual formula in terms of partition rank. Interpolation respects tensor products precisely for noncrossing cuts. Over a nontrivially valued field, ideal products in split orders determine every local functional. Joint marginal spectra of a Haar-random complex tensor give the Monge–Ampère measure. A Gauss evaluation tests their feasibility in every residue characteristic. Labelled evaluation on one split order can miss an unbounded gap in regular multiplication values. One finite tensor power suffices to recover the largest regular value. We also exhibit a discriminant visible on a tripod but invisible in the plane.
+  *Abstract.* The local rules of arithmetic tensor geometry admit a largest functional on each metric tree. We prove three equivalent descriptions by minimizing over lattices, interpolating matrix metrics and measuring the growth of partition rank. The interpolation preserves products precisely for noncrossing cuts. Every local functional on a subtree has a largest extension, and the space of extensions contracts to it. We use the tree formula to recover information about finite algebras from their multiplication tensors and to identify a Monge–Ampère measure with the law of the joint marginal spectra of a Haar-random complex tensor. We also give a real statistical example in which signs distinguish two paths with identical valuation vectors on every tensor power.
 ]
 
 = Introduction <intro>
@@ -80,21 +80,21 @@ For a matrix over a valued field, the orders of its minors determine its Smith o
 
 In arithmetic tensor geometry the indices occupy sites. The cost of a shared summand label depends on the sites where it is read #citekey("ATG"). Place the indices on a metric tree. Each edge $e$ gives a cut and hence a matrix $M_e (T)$ by grouping indices on its two sides. A label of size $r$ costs the length of the subtree spanning its sites times $log r$.
 
-== Main theorem <roadmap>
+== Three equivalent formulas <roadmap>
 
 Fix a complete nonarchimedean field with $abs(a)=exp(-v(a))$. Take $T!=0$ and give its spanning tree positive lengths $w_e$ of sum one. Suppress degree-two vertices with no physical leg. Write
 $ R_e (Y)=sum_j exp(-s alpha_j (M_e (Y))), quad
   norm(P)_e=sup_(Y!=0) frac(abs(P(Y)),R_e (Y)^(N\/s)) $
 for a homogeneous polynomial $P$ of degree $N$, allowing valued extensions in the supremum. In a power we use the grouped legs.
 
-The pointwise largest local log value $Pi$ of #result("A") has three equivalent formulas,
+*Main theorem.* The local rules of #result("2.1") admit a pointwise largest log value $Pi$. It satisfies
 $ Pi(T)&=min sum_e w_e log sum_j exp(-s alpha_j (D_e)\/w_e) \
  &=sup_(N>=1,P!=0) frac(s,N) log frac(abs(P(T)), product_e norm(P)_e^(w_e)) \
  &=max_a (lim_(N arrow.r infinity) frac(1,N) log inf_(T^(⊠ N)=sum_e Y_e) sum_e exp(N a_e) R_e (Y_e) - w dot a). $ <central-formulas>
 
-The minimum uses integral vertex tensors contracted through edge matrices $D_e$, defined in Section 2. Its optimizing lattices are canonical up to rescaling. The polynomial formula is maximal plurisubharmonic interpolation of the matrix metrics (#result("3.5")). It respects tensor products in all formats exactly for noncrossing cuts (#result("3.6")). In the last formula $a$ ranges over real charges on the cuts. Each summand is measured on just one cut. #result("6.9") proves the limit and recovers the growth rates from the minima in turn.
+Minimize over valued extensions using integral vertex tensors and edge matrices $D_e$. The optimal lattices are canonical up to rescaling in a fixed minimal representation (#result("A")). The polynomial formula is maximal plurisubharmonic interpolation of the matrix metrics (#result("3.5")). It respects tensor products exactly for noncrossing cuts (#result("3.6")). In the last formula $a$ ranges over real charges on the cuts. Each summand is measured on just one cut. #result("6.9") proves the limit and recovers the growth rates from the minima in turn.
 
-With one cut all three lines give $log R_e (T)$. To use an arbitrary total length $W$, divide both the lengths and scale by $W$ and multiply the result by $W$.
+For total length $W$ divide lengths and scale by $W$ and multiply the result by $W$. On a line every local functional is forced to equal $Pi$. On branching trees uniqueness remains open.
 
 #pagebreak(weak: true)
 == Two actions of a finite algebra
@@ -149,7 +149,7 @@ The descriptions of marginal spectra by highest weights and of the average entro
 
 #table(columns: (23%, 77%), stroke: (x: none, y: 0.45pt + rgb("#cdd9d9")),
   inset: (x: 4pt, y: 4pt), align: (left, left),
-  [Sections 2–6], [#result("A"), #result("6.13"), #result("6.15") and extension (#result("6.17")).],
+  [Sections 2–6], [Foundation (#result("A"), #result("3.5"), #result("6.9"), #result("6.17")).],
   [Sections 7–9], [#result("B") through #result("E"), ideal products (#result("9.6")), recovery (#result("9.14")).],
   [Sections 10–12], [Plane values (#result("F"), #result("11.8")) and heights (#result("G")).],
   [Sections 13–14], [#result("H"), #result("I") and prescribed tensors (#result("14.1")).])
