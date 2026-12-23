@@ -1264,6 +1264,40 @@ Let $N$ tend to infinity and $epsilon$ to zero. This proves equality on all leaf
 Finally use #result("6.6") on the equal-arm star, #result("2.4") for algebraic closure and #result("6.8") for passage to valued fields. The converse uses ordinary fields themselves.
 ]
 
+== Tests with permutation symmetry
+
+Keep the ordinary functional and algebraically closed field of #result("6.13"). Put $Phi=exp(f\/(k b))$ on the equal-arm substar. Test all powers of two $d>=2$, taking limits for fixed $d$. The group $frak(S)_N$ permutes the slots of $V^(⊗ N)$, $V=K^d$, simultaneously on all $k$ legs.
+
+#cor("6.13A", [Invariant tensors])[
+In characteristic zero, $f=Pi$ if and only if
+$ Phi(U)=dim S_lambda quad "for every" quad
+ 0!=U in (S_lambda^(⊗ k))^(frak(S)_N), $
+where $lambda$ ranges over rectangles with $d$ rows of length $N\/d$ and $S_lambda$ is the Specht module. One can weaken the test to $log Phi(U)>=N log d-o_d (N)$ uniformly in $U$.
+
+In any characteristic, for each $d,N$ fix any decomposition of $V^(⊗ N)$ into indecomposable $frak(S)_N$-modules. Then $f=Pi$ if and only if
+$ log Phi(U)>=N log d-o_d (N) $
+uniformly over invariant tensors $U$ in products of $k$ chosen summands, allowing repetitions, subject to $"slice rank"(U)>=d^N\/(N+1)^(k d^2)$.
+
+For fixed $d$ the invariant space in each test has dimension at most $binom(N+d^k-1,N)$.
+]
+#proof[
+*Rectangles.* Use the Specht modules in Section 12. A nonzero invariant in the first test is semistable. Otherwise its unique destabilizing filtrations in #result("6.13") would be invariant on irreducible spaces, hence scalar. Thus $f=Pi$ implies the stated equality. By #result("5.4") one has $log dim S_lambda=N log d-O_d (log(N+1))$.
+
+Conversely take any semistable $T in V^(⊗ k)$. By #result("5.2") in characteristic zero, for all sufficiently divisible $N$ a product of determinant forms is nonzero on $T^(⊠ N)$. Each column has height $d$. On each leg map the word space to the dual of the span of all such determinant forms. This is equivariant. The span is the rectangular Specht module by the polytabloid description, and the invariant pairing identifies it with its dual. The resulting tensor $U$ is nonzero and invariant. The weakened test gives
+$ N log Phi(T)>=log Phi(U)>=N log d-o_d (N). $
+Use #result("6.13") after division by $N$.
+
+*Arbitrary characteristic.* Write $Phi_max=exp(Pi\/(k b))$. For an ordinary tensor $U$ on the leaves its slice rank is at most $k Phi_max (U)$. Indeed put a minimizing representation over a valued extension in Smith coordinates. On leg $i$ mark every letter with $p_(i j)>=1\/Phi_max (U)$, using #result("3.3"). The sum of the Smith orders in every tuple avoiding the marks is positive by the Gibbs formula. On reduction only the marked slices are needed, at most $Phi_max (U)$ per leg. Integral leaf maps preserve this bound and the slice cover descends from the residue extension by algebraic closedness. This proves necessity.
+
+For sufficiency again take semistable $T$. The slice rank of $T^(⊠ N)$ is $d^N$ by #result("5.1") and the uniform weight test, since a smaller slice cover would have total uniform mass below one. The number of summands on each leg is at most $(N+1)^(d^2)$, since their projections are linearly independent and equivariant endomorphisms are constant on simultaneous orbits of pairs of words. Project independently on every leg. All resulting tensors are invariant, and by subadditivity of slice rank some projection has at least the required rank. Apply the test to this projection and conclude as for rectangles.
+
+Finally the whole invariant space has a basis of orbit sums indexed by counts on $d^k$ letters. This gives the dimension bound, since the rectangular Specht module also embeds in the word space.
+]
+
+The rank hypothesis cannot simply be replaced by large dimensions of the summands. In characteristic two take the binary words of length $2m$ with exactly $m$ ones. Their span is an indecomposable summand by #citekey("Gill"), Theorem 2(b), applied to $(m,m)$. It has dimension $binom(2m,m)>=2^(2m)\/(2m+1)$. Yet the sum of its words is fixed, so taking it on each leg gives a fixed tensor of slice rank one.
+
+Whether the first test holds for every local functional over $CC$ remains open.
+
 For three leaves we can bound any possible discrepancy directly by the optimizing probabilities. The following estimate applies also at nontrivial valuations.
 
 #prop("6.14", [A bound for a tripod])[
@@ -3637,6 +3671,7 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #bib("EM2")[Y. Elmaazouz. _How to tropicalize a non-Archimedean lattice._ #arxiv("2512.12127"), Theorem 1.10.]
 #bib("FK")[V. Franjou and W. van der Kallen. _Power reductivity over an arbitrary base._ #arxiv("0806.0787"), Proposition 6 and Theorem 12.]
 #bib("GAL")[D. Goyeneche, D. Alsina, J. I. Latorre, A. Riera and K. Życzkowski. _Absolutely maximally entangled states, combinatorial designs and multi-unitary matrices._ #arxiv("1506.08857"), equation (11).]
+#bib("Gill")[C. C. Gill. _Young module multiplicities and classifying the indecomposable Young permutation modules._ #arxiv("1203.6370"), Theorem 2(b).]
 #bib("GNW")[C. Greene, A. Nijenhuis and H. S. Wilf. #link("https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/greene.nijenhuis.wilf.pdf")[_A probabilistic proof of a formula for the number of Young tableaux of a given shape._] Advances in Mathematics *31* (1979), 104–109.]
 #bib("Gr")[M. Grenfell. _Shared-label prices in the asymptotic spectrum of tensors._ #link("https://hexagonmath.org/pdf/2612.03435v1#page=21")[Hexagon 2612.03435v1], Theorem 10.1.]
 #bib("Hir")[H. Hirai. _Convex analysis on Hadamard spaces and scaling problems._ #arxiv("2203.03193").]
