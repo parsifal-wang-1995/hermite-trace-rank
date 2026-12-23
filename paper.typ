@@ -1373,6 +1373,28 @@ and $B<=log m+O(1)$.
 *Semistability.* Here $S=n$ by the uniform weight test and $exp(f\/3)$ is a spectral point. For the absolute improvement take the $40$th power, still semistable by #result("5.1"). Use $S=n^40$ and $x=log S>27$. Then $L>=S\/(x+4)$, $log L-3>=3x\/4$ and $x+4<=7x\/6$. Our lower bound on cubed subrank therefore exceeds $4 S^2$. Taking logs and dividing by $40$ gives the assertion. Apply #result("6.7") to pass to valued lifts.
 ]
 
+*More than three legs.* Here we allow all cuts, including crossings. For a nonzero $k$-tensor $T$, $k>=3$, let $R_N$ be the partition rank of $T^(⊠ N)$ over the algebraic closure. Write $g$ for the geometric rank of $T$, the codimension of the zero set of the multilinear map to one leg with the remaining legs as inputs. This is independent of the chosen output by #citekey("KMZ"), Section 3. For a triple $I$ let $q_I$ be the supremum of ordinary asymptotic subrank after contracting each leg outside $I$ by a covector over the algebraic closure.
+
+#cor("6.14B", [Contraction to triples])[
+One has
+$ tilde(Q)(T)^k >= min_I q_I^3 >= (1\/2-o(1)) g^2 log g $
+as $g$ grows. The first inequality holds without a size condition. In particular
+$ tilde(Q)(T)<= liminf_N R_N^(1\/N)<=limsup_N R_N^(1\/N)<=tilde(Q)(T)^(k\/2). $
+]
+#proof[
+Extend an arbitrary ordinary spectral point $Psi$ to the algebraic closure. For $J$ of size at least two let $delta(J)$ be the exponent of a shared label on $J$, so its value at size $m$ is $m^(delta(J))$, by comparison of powers. For $abs(J)>=3$,
+$ sum_(i in J) delta(J without {i}) >= (abs(J)-1) delta(J). $
+Indeed use independent labels $x_i in {0,dots,m-1}$ on the indicated subsets. Retain a most frequent sum $l$ by extracting weight zero for $(sum x_i-l)^2$. Each term in this square uses at most two labels, available together somewhere in $J$. Every site in $J$ now recovers the missing letter, giving a shared label of size at least $m^(abs(J))\/(1+abs(J)(m-1))$. Let $m$ grow. This is also a case of the #link("https://arxiv.org/pdf/1603.03964#page=3")[hypergraph distillation theorem].
+
+Starting at $delta({1,dots,k})=1$, delete one index at a time to obtain a triple with $delta(I)>=3\/k$. For each contraction to $I$, extract diagonals on powers of its output. The resulting labels have exponent $delta(I)$. Taking roots and then the supremum gives $Psi(T)>=q_I^(delta(I))$. Minimize over $Psi$ to prove the first bound.
+
+Choose the output inside any specified triple. A generic contraction of the other legs outside the triple gives a trilinear zero locus of codimension at least $g$, by the fiber dimension theorem applied to the original zero locus. Its slice rank is at least this codimension. Indeed, vanishing on the input slices costs at most one linear condition per slice. Each remaining output slice imposes one scalar equation, and the origin is a common zero. Apply #result("6.14A").
+
+Finally geometric rank bounds partition rank from below #citekey("KMZ"), and over the algebraic closure partition rank is at most $2^(k-1)-1$ times geometric rank by #citekey("KLP"), Theorem A.1. Apply the estimate to powers and take roots, allowing also bounded subsequences of geometric ranks. The other bound follows since subrank is at most partition rank, by monotonicity under restriction and the geometric rank of a full diagonal.
+]
+
+The exponent $3\/k$ in the comparison with triple contractions is sharp. Take a full direct sum over triples of a size-$m$ diagonal on that triple, with trivial legs elsewhere in each summand. Each triple can recover its diagonal. On the equal-arm star the normalized exponential is $binom(k,3)m^(3\/k)$ by the sum rule, bounding the asymptotic subrank from above.
+
 == Recovering tensor values from finite orders
 
 Let a finite tree have $k=q+1>=3$ leaves, total length $W$ and shortest pendant length $delta>0$. Keep a fixed nontrivially valued field and scale. Put $F(T)=exp(f(T)\/W)$ for a local functional $f$. A *split order* is a unital subalgebra $B subset K^d$ which is a full $O$-lattice, with coordinatewise multiplication. It has split étale generic fiber. We use lattice bases in all multiplication tensors, with the output at the last leaf.
@@ -3698,6 +3720,8 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #bib("HI")[H. Hirai and M. Ikeda. _A cost-scaling algorithm for computing the degree of determinants._ #arxiv("2008.11388"), Section 4.]
 #bib("HLWW")[Z. Huang, W. Liang, M. Wang and S. Wang. _Linking graphs and unique tensor factorization of matroids._ #arxiv("2612.07536"), Theorem 1.3.]
 #bib("IQS")[G. Ivanyos, Y. Qiao and K. V. Subrahmanyam. _Constructive noncommutative rank computation is in deterministic polynomial time._ #arxiv("1512.03531"), Section 1.]
+#bib("KLP")[D. Kazhdan, A. Lampert and A. Polishchuk. _Schmidt rank and singularities._ #arxiv("2104.10198"), Theorem A.1.]
+#bib("KMZ")[S. Kopparty, G. Moshkovitz and J. Zuiddam. _Geometric rank of tensors and subrank of matrix multiplication._ #arxiv("2002.09472"), Sections 3–4.]
 #bib("Kos")[G. Köstenberger. _Weingarten calculus._ #arxiv("2101.00921"), Theorem 26 and Section 3.]
 #bib("KW")[M. Keyl and R. F. Werner. _Estimating the spectrum of a density operator._ #arxiv("quant-ph/0102027").]
 #bib("LM")[J. M. Landsberg and M. Michałek. _A $2 n^2-log(n)-1$ lower bound for the border rank of matrix multiplication._ #arxiv("1608.07486").]
