@@ -1377,6 +1377,8 @@ Let two metric trees meet at a single point $o$ in their union, equipped with th
 In particular restriction to a subtree is onto. If uniqueness fails on a finite tree, it fails on every tree containing an isometric copy.
 ]
 
+For trivial valuation this follows from Grenfell's point gluing theorem #citekey("Gr"), Theorem 10.1. In that result the two shared-label prices add after collapsing the opposite space to the junction. For the widths used here these are exactly the lengths of the two parts of the spanning subtree. We give a direct proof that also keeps track of the scalar valuation.
+
 #proof[
 Take finite subdivisions with $o$ a vertex and fill in all sites. A side of length zero is immediate. Denote the positive lengths by $a,b$, put $theta=a\/(a+b)$ and write $F=exp(f\/a)$ and $G=exp(g\/b)$ for the two given functionals in exponential form.
 
@@ -1664,9 +1666,9 @@ over $s>0$, $w dot xi=1$ and $w_e xi_e>=delta>0$ for small $delta$. A minimum ex
 $ s(b'-c)=tau, quad min_e (a_e+H(p_e)\/xi_e)>=g(b')-tau-O(delta). $
 Indeed the weighted mean of the latter scores differs from their minimum by $O(delta)$ as in #result("6.9"), and adding $s(b'-c)$ to that mean gives at least $g(b')$.
 
-First take $b'=b$ and $tau=u\/(N min_e xi_e)$ with $u$ from the #link(<decomposition>)[partition rank proof]. Then $N b>=N c+u sum_e w_e\/s$. This is the required error threshold in #result("6.10"). Thus some rank is at least $exp(N H(p_e)-u)\/(2m)$. Letting $delta$ decrease to zero proves the general lower estimate.
+First take $b'=b$ and $tau=u\/(N min_e xi_e)$ with $u$ from the #link(<decomposition>)[partition rank proof]. Then $N b>=N c+u sum_e w_e\/s$. In the proof of #result("6.9") the right side is exactly the sum of the thresholds for #result("6.10"). Thus some rank is at least $exp(N H(p_e)-u)\/(2m)$. Letting $delta$ decrease to zero proves the general lower estimate.
 
-For the sharper bound put $b'=b-C log(N+1)\/N$ for large $N$ and take $tau=1\/N$. The #link(<sharp-target>)[finite-power bound] applies because $c<=b'$ and its constants are independent of $s$. Now $g(b)-g(b')=O(log(N+1)\/N)$ by local Lipschitz continuity. This proves the stated error for a fixed budget. Finally monotonicity and continuity of $g$ give the varying-budget assertion.
+For the sharper bound put $b'=b-C log(N+1)\/N$ for large $N$ and take $tau=1\/N$. The #link(<sharp-target>)[finite-power bound] applies because $c<=b'$ and its constants are independent of $s$. Now $g(b)-g(b')=O(log(N+1)\/N)$ by local Lipschitz continuity of a finite concave function in the interior. This proves the stated error for a fixed budget. Finally monotonicity and continuity of $g$ give the varying-budget assertion.
 ]
 
 *What separate cuts miss.* On a path of three sites use $v(t)=1$, with $i,j in {0,1}$. In the same format take
@@ -2922,7 +2924,7 @@ Put $b(x,y)=f_s (T)-D log q$ for the action on the separate points, with its par
 
 Put $Q(Z)=product_(xi in X)(Z-xi)$. Choose $M$ letters $w$ with distinct residues. Write $U(y)=((t y)^i)_(0<=i<q)$. Use the $q M$ letters
 $ y_(xi w)(u)=xi+u w\/Q'(xi). $
-Every $Q'(xi)$ is a unit. Differences between two letters have unit leading coefficient, at degree zero for different $xi$ and degree one otherwise. The Vandermonde matrix and its inverse thus have entries in $O_L ((u))$.
+Every $Q'(xi)$ is a unit. Differences between two letters have unit leading coefficient, at degree zero for different $xi$ and degree one otherwise. The Vandermonde matrix and its inverse thus have entries in $O((u))$ over the chosen extension.
 
 Apply the evaluation construction of #result("11.2") to $Z_(q M)$ truncated to the first $q k$ powers, for $1<=k<M$. At zero form both $U(y)$ and the first $k$ powers of $t^q Q(y)\/u$ on the letter $y=y_(xi w)(u)$. This uses allowed maps since $t^q Q(y)$ is integral polynomial in $t y$ and the combined degree is at most $q k-1$. The resulting array is polynomial in $u$, since $Q(y)$ vanishes at zero. Its constant term has the two independent tapped letters $xi,w$, with the readings $U(xi)$ and $((t^q w)^j)_(0<=j<k)$. Interpolation in $w$ gives the restriction $Z^-$ of #result("11.2") with multiplier $t^q$ and cutoff $k$. Subtract $D log(q M)$, take $k=floor(M^(1\/3))$ and let $M$ grow. This gives $b(x,y)<=g_a (x,y)-g_(q a)(x,y)$, which is $A_q (x,y)$ by #result("11.4").
 
@@ -3636,6 +3638,7 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #bib("FK")[V. Franjou and W. van der Kallen. _Power reductivity over an arbitrary base._ #arxiv("0806.0787"), Proposition 6 and Theorem 12.]
 #bib("GAL")[D. Goyeneche, D. Alsina, J. I. Latorre, A. Riera and K. Życzkowski. _Absolutely maximally entangled states, combinatorial designs and multi-unitary matrices._ #arxiv("1506.08857"), equation (11).]
 #bib("GNW")[C. Greene, A. Nijenhuis and H. S. Wilf. #link("https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/greene.nijenhuis.wilf.pdf")[_A probabilistic proof of a formula for the number of Young tableaux of a given shape._] Advances in Mathematics *31* (1979), 104–109.]
+#bib("Gr")[M. Grenfell. _Shared-label prices in the asymptotic spectrum of tensors._ #link("https://hexagonmath.org/pdf/2612.03435v1#page=21")[Hexagon 2612.03435v1], Theorem 10.1.]
 #bib("Hir")[H. Hirai. _Convex analysis on Hadamard spaces and scaling problems._ #arxiv("2203.03193").]
 #bib("HI")[H. Hirai and M. Ikeda. _A cost-scaling algorithm for computing the degree of determinants._ #arxiv("2008.11388"), Section 4.]
 #bib("HLWW")[Z. Huang, W. Liang, M. Wang and S. Wang. _Linking graphs and unique tensor factorization of matroids._ #arxiv("2612.07536"), Theorem 1.3.]
