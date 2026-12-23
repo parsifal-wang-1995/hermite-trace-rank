@@ -3631,13 +3631,11 @@ $ rho_R <= frac(1-P_(W_R),b_(abs(R))), quad
  "Tr"_(S without R) P_(V'_S)<=frac(dim V'_S,b_(abs(R))) (1-P_(W_R)). $ <density-bounds>
 The first bound applies to every $R in cal(E)$. Both operators commute with the permutations and vanish on $W_R$, so each nonzero eigenspace has dimension at least $b_(abs(R))$. Use the traces, one and $dim V'_S$ respectively.
 
-*Excluding small ranks.* We claim that for all large $N$, no such $Z$ lies in the closure of
-$ W + {Y:R_(cal(E))(Y)<=r} quad "when" quad r<b_k. $ <excluded-ranks>
-Here the Euclidean and Zariski closures agree. This set is a finite union of polynomial images, by fixing the allocation of ranks, and is constructible by Chevalley's theorem. A Zariski dense open subset of an irreducible complex variety is dense in its Euclidean topology.
-
-Suppose otherwise for arbitrarily large $N$. For each fixed $N$ we then have a sequence $Z_l arrow.r Z$ admitting decompositions
-$ Z_l in sum_(S in cal(E)) U_S ⊗ H_(I without S), quad V'_S subset.eq U_S, quad dim U_S<=dim V'_S+r. $
-The $U_S$ may depend on $l$. Use zero spaces at other proper subsets. Apply #result("13.4") and take a subsequential limit of its positive contractions $X_S$. The rank bounds and the inequalities tested on $V'_S$ and $Z_l$ pass to the limit. The $X_S$ vanish outside $cal(E)$ by the #link(<rank-certificate>)[rank estimate]. We claim that
+*Excluding small ranks.* We claim the uniform distance bound
+$ "dist"(Z,W + {Y:R_(cal(E))(Y)<=r})>=1-o(1) quad "for" quad r<b_k. $ <excluded-ranks>
+Take any point in this sum. It belongs to a subspace
+$ U_I=sum_(S in cal(E)) U_S ⊗ H_(I without S), quad V'_S subset.eq U_S, quad dim U_S<=dim V'_S+r. $
+Use zero spaces at other proper subsets. Apply #result("13.4"). Its positive contractions $X_S$ vanish outside $cal(E)$ by the #link(<rank-certificate>)[rank estimate]. We claim that
 $ l_S:="tr"((1-P_(W_S))X_S)\/b_(abs(S))=o(1) $
 on every allowed subset.
 
@@ -3647,9 +3645,11 @@ Compress the #link(<subspace-certificate>)[subspace inequality] to $V'_S$ and ta
 $ dim V'_S <= "tr"(P_(V'_S) X_S)+2 dim V'_S sum_(emptyset != R subset.neq S) l_R. $
 Since $V'_S subset.eq W_S$, subtraction gives
 $ l_S<=frac(r,b_j)+O_k (p\/D)+2 p sum_(emptyset != R subset.neq S) l_R. $
-As $r\/b_j<=1\/D$, induction gives $l_S=O_k (p^j\/D)=o(1)$. But applying the #link(<subspace-certificate>)[same inequality] on $Z$ gives
-$ 1<=2 sum_(S in cal(E)) "tr"(rho_S X_S)<=2 sum_(S in cal(E)) l_S, $
-a contradiction. Use $a=a_N$ and the normalized projection of $X$ off $W$. If $X$ had border partition rank below $b_k$, its normalized projection would belong to the #link(<excluded-ranks>)[excluded closure]. This proves #link(<cross-comparison>)[the comparison] since the thresholds differ from $exp(a_N)$ by polynomial factors.
+As $r\/b_j<=1\/D$, induction gives $l_S=O_k (p^j\/D)=o(1)$. Applying the #link(<subspace-certificate>)[same inequality] on $Z$ gives
+$ norm(P_(U_I) Z)^2<=2 sum_(S in cal(E)) "tr"(rho_S X_S)<=2 sum_(S in cal(E)) l_S=o(1), $
+proving the #link(<excluded-ranks>)[distance bound].
+
+Here the Euclidean and Zariski closures of the sum in that bound agree. It is a finite union of polynomial images by fixing the allocation of ranks, so is constructible by Chevalley's theorem. A Zariski dense open subset of an irreducible complex variety is dense in its Euclidean topology. Use $a=a_N$ and the normalized projection of $X$ off $W$. If $X$ had border partition rank below $b_k$, its normalized projection would belong to the #link(<excluded-ranks>)[excluded closure]. This proves #link(<cross-comparison>)[the comparison] since the thresholds differ from $exp(a_N)$ by polynomial factors.
 
 For any field of characteristic zero embed the finitely generated subfield of entries into $CC$. The closure conditions transfer, since the ideals of the images above are kernels of polynomial substitutions defined over $QQ$, and kernels commute with field extension. The upper bound already descends by linear algebra.
 
@@ -3668,7 +3668,7 @@ where $w$ ranges over probability weights on the allowed cuts and $g$ over inver
 The inner supremum is the log of the lower quantum functional #citekey("BCF"), Definition 2.15, with natural logarithms. The case of the four-site determinant is discussed there in the introduction. Its one-copy partition rank is three by Lampert and Moshkovitz #citekey("LaM"), Theorem 3.
 
 #proof[
-*One tensor.* There is a constant $C$ depending only on $k$ such that if $r=R_(cal(E))(X)$ then on some allowed cut the first $C r$ squared singular values have total mass at least $1\/C$. Indeed take the spaces $U_S$ of dimensions at most $r$ from a partition decomposition, using zero outside $cal(E)$. Apply #result("13.4"). The operators have ranks $O_k (r)$, are zero outside the family and one has expectation at least $1\/(2 abs(cal(E)))$ on $X$. Use the variational characterization of sums of the largest eigenvalues of the reduced density matrix.
+*One tensor.* There is a constant $C$ depending only on $k$ such that if a tensor of partition rank $r$ on the allowed cuts approximates $X$ within Frobenius error $delta<1$, on some allowed cut the first $C r$ squared singular values of $X$ have total mass at least $(1-delta^2)\/C$. Indeed take the spaces $U_S$ of dimensions at most $r$ from a decomposition of the approximant, using zero outside $cal(E)$. The squared norm of the projection of $X$ onto their extended sum is at least $1-delta^2$. By #result("13.4") the operators have ranks $O_k (r)$, are zero outside the family and one has expectation at least $(1-delta^2)\/(2 abs(cal(E)))$ on $X$. Use the variational characterization of sums of the largest eigenvalues of the reduced density matrix.
 
 *Powers.* At each cut the squared singular values on the power are product probabilities. For fixed $eta>0$, sets of size at most $exp(N(h_e (X)-eta))$ have mass tending to zero, by the law of large numbers for the information of a random letter. Hence the log rate is at least $min_e h_e (X)$. This applies to every normalized $g T$. It also applies to rational mixtures of their entropy vectors by taking a product with the corresponding multiplicities. This product is equivalent under local basis changes to a power of $T$, and entropies add. Take the closed convex hull and apply minimax.
 
@@ -3724,6 +3724,40 @@ After extension lift the field generated by the reduced entries to a trivially v
 $ h(Q)>=h(P)-N H((l\/N,1-l\/N))-l log dim V. $
 Indeed on each cut restriction to $N-l$ slots removes $l$ boxes from the possible diagrams by the branching argument in Section 12. A derivative contracts those slots and intertwines the remaining permutations. The entropy of the original list is at most the average of the retained and removed list entropies plus the entropy of the choice of list. Use the one-cut coefficient description from #result("13.1"). Consequently $h(Q)<=(N-l)G(0)$ gives right continuity as $b$ decreases to zero, concluding the proof.
 ]
+
+== The corresponding Frobenius error
+
+Over $CC$ normalize $norm(T)_"F"=1$. The same polynomial tests apply at the infinite place. For each nonzero form of degree $d>0$ $P$ put
+$ tau_e (P)= -frac(1,d) log norm(P)_e, quad
+ c_T (P)=frac(1,d) log frac(norm(P)_"sym",abs(P(T))). $
+The first norm is the matrix section norm with the *trivial* valuation and scale one, just as in #result("J"). The second is the ordinary Hilbert norm of the symmetric multilinear form polarizing $P$. In this formula absolute value is complex modulus. Omit forms vanishing at $T$. Write $tau(P)=min_e tau_e (P)$ in this subsection.
+
+#theorem("13.7", [Frobenius precision])[
+Take $0<delta_N<1$ with $-log(1-delta_N^2)=o(N)$ and $-log delta_N\/N arrow.r a in [0,infinity)$. Let $r_N$ be the minimum partition rank on the allowed cuts within Frobenius distance $delta_N$ of $T^(⊠ N)$. Then
+$ lim_N frac(log r_N,N) = lim_(b arrow.r a^+) sup_(d,P:c_T (P)<=b) tau(P). $
+At $a=0$ this equals $min_e h_e (T)$ in the entropy notation of #result("13.5"). At $a>0$ one can take $b=a$ directly. As $a$ increases to infinity the rate tends to the exact log rate of #result("J").
+]
+For singleton cuts this gives a polynomial description of the infinite-place precision curve in #citekey("YG"), Theorem 1.2.
+
+#proof[
+Write $g(b)$ for the supremum with budget $b$. It is nonnegative by using the linear form of inner product with $T$. The unnormalized scores are superadditive under products by the section norm inequality. The unnormalized cost is subadditive because the polarization of a product is an orthogonal symmetrization. Thus $g$ is nondecreasing and concave by rational mixing as in #result("13.6"), and continuous for $b>0$. Its supremum is the exact log rate by #result("J").
+
+For a number $u$, let $L_N (u)$ be the space of forms in degree $N$ having $tau(P)>=u$, together with zero. The norm of the projection of $T^(⊠ N)$ onto their representing vectors is
+$ max_(0!=P in L_N (u)) frac(abs(P(T)),norm(P)_"sym"), $
+with zero for an empty maximum. For $b>a$ and $u>g(b)$ it is at most $exp(-N b)$. The component left after removing this projection has partition rank at most $"poly"(N) exp(N u)$ by the low components in #result("J"). Thus the upper limit is at most the proposed value.
+
+For the lower bound when $a>0$, fix a form with $c_T (P)<a$. Write $N=m d+l$, $0<=l<d$. Multiply its $m$th power by $l$ copies of the unit linear form above. The product has score at least $u_N=m d tau(P)\/N$ and evaluation divided by symmetric norm at least $exp(-m d c_T (P))$. Take the subspace $W$ in #result("J") with threshold $N u_N$. The projection off $W$ therefore has norm at least this ratio, exponentially larger than $delta_N$. After subtracting the component in $W$ and normalizing, the #link(<excluded-ranks>)[distance bound] rules out any approximant of rank less than $exp(N u_N)\/"poly"(N)$. Take the supremum and use left continuity at $a$.
+
+Finally for $a=0$ use the one-tensor estimate of #result("13.5"). On cut $e$ the squared singular values are product probabilities. For every fixed $eta>0$, sets of at most $exp(N(h_e (T)-eta))$ words carry exponentially small mass, by exponential concentration of the bounded single-letter information on its support. This contradicts the estimate if the log rate drops below the minimum entropy. Conversely at a cut attaining this minimum, keeping the Schmidt terms with information at most $N(h_e (T)+eta)$ gives exponentially small squared error. This last construction also bounds $g(b)$ by the minimum entropy plus $eta$ for all sufficiently small $b>0$, by the positive-budget case. This identifies the right limit and finishes the proof.
+]
+
+*Exponentially small retained mass.* There is a complementary formula when $-log(1-delta_N^2)\/N arrow.r z>0$ is finite. Write $p_e$ for the squared singular values of $T$ on cut $e$. Then
+$ lim_N frac(log r_N,N)=min_e min_(q:D(q||p_e)<=z) H(q). $
+Indeed by the one-tensor estimate of #result("13.5"), on some cut $O_k (r_N)$ words capture mass at least $(1-delta_N^2)\/C$. Conversely retaining words on one cut suffices if they capture $1-delta_N^2$.
+
+For $p=p_e$ a type $q$ has at most $exp(N H(q))$ words of individual probability $exp(-N(H(q)+D(q||p)))$. Some type must supply the required exponent, since there are polynomially many. On a convergent subsequence with fixed cut this forces $D(q||p)<=z$ in the limit and gives the lower bound $H(q)+D(q||p)-z$ on the log rate, also bounded below by zero. Move $q$ toward a point mass on a most probable letter. The cross entropy $H+D$ cannot increase. Stop at $D=z$ or at the point mass. The resulting entropy is at most the larger of these lower bounds. For the reverse inequality take $D<z$ and use the full approximating type on that cut. Its probability is $exp(-N D+o(N))$ by Stirling. Mix with $p$ and take limits to include equality.
+
+For a shared label $T=sum_i sqrt(p_i)e_i^(⊗ k)$ with positive probabilities, the positive-budget rate of #result("13.7") is $max_(q:D(q||p)<=2a) H(q)$. For the upper bound retain the types with $D<=2a+eta$ and then decrease $eta$ to zero. For the lower bound project all legs to one common type with $D<2a$. The squared norm retained is $exp(-N D+o(N))$, so the relative error tends to zero. The normalized projection has uniform spectra of rank $exp(N H(q)+o(N))$ on every cut. Apply #result("13.5") as above and take limits.
 
 = Prescribed vertex tensors <prescribed>
 
