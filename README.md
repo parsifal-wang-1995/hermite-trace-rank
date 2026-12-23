@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 177 pages](paper.pdf) · [**Application notes** · 32 pages](notes.pdf)
+[**Paper** · 178 pages](paper.pdf) · [**Application notes** · 32 pages](notes.pdf)
 
 **First reading.** The [31-page foundation edition](#sources-and-history) collects the main theorem and proof. In the full paper read Sections 2–6, then the [path argument](paper.pdf#page=31). Start the notes with [two roots, 0 and 2](notes.pdf#page=4).
 

@@ -4810,6 +4810,41 @@ Apply this construction at each internal vertex to the vector of #result("19.7")
 
 We conclude $D dot h=D dot g<=sum_j D^j dot g<=sum_j D^j dot h$. Use #result("19.7") with the same budget on every term.
 ]
+
+== Shared labels from linear subspaces
+
+There is no restriction on the degree in the local step of #result("19.8") for the following class of set functions. Let $U_i$ be subspaces of a finite-dimensional vector space over any field, $U_S=sum_(i in S) U_i$, and write
+$ l(S)=dim(U_S inter U_(S^c)). $
+
+#lemma("19.9", [Preserving the singletons])[
+There are subsets $A_1,dots,A_r$ of size at least two, with repetitions allowed, such that
+$ g=sum_j delta_(A_j)<=l, quad g({i})=l({i}) " for every " i. $
+One can take $r<=dim U_I$ where $I$ is the full label set.
+]
+#proof[
+Replace $U_i$ by $U_i inter U_(I without {i})$. All the intersections in the formula for $l$ are unchanged. Indeed a vector common to the two sums gives a linear relation among the spaces and every component of the relation survives. Now each $U_i$ lies in the sum of the others.
+
+If the spaces are nonzero in total, take a relation $sum_(i in B) v_i=0$, $0!=v_i in U_i$, of smallest support size $m$. Their span $L$ has dimension $m-1$, since a second independent relation on these vectors would eliminate an index. Each $U_i$ meets $L$ in dimension at most one. For $i in B$ expand in the basis omitting $v_i$. A two-dimensional intersection would supply a nonzero vector with one further coefficient zero, giving a shorter relation. For $i$ outside $B$ omit any one vector first, then use the same argument.
+
+Take $A={i:U_i inter L!=0}$ and pass to the quotient by $L$. The drop of $l(S)$ is
+$ dim(U_S inter L)+dim(U_(S^c) inter L)-dim L. $
+The two intersections span $L$ since they contain the generating vectors between them. If $S$ splits $B$, the sum of the $v_i$ on one side is nonzero and belongs to both intersections. If $S$ splits $A$ but not $B$, one intersection is all of $L$ and the other is nonzero. Thus the drop is at least $delta_A (S)$ and is exactly this on singletons, since the images still lie in the sum of the other images. Induct in the quotient.
+]
+
+*Stabilizer tensors.* Fix a prime $p$ invertible in $O$. Over an algebraically closed valued extension choose a primitive $p$th root $zeta$. On site $i$ use the basis labelled by $x in FF_p^(n_i)$ and the operators
+$ W_i (a,b)e_x=zeta^(b dot x) e_(x+a). $
+In the direct sum of the local phase spaces take a maximal isotropic subspace $L$ for the sum of the forms $b dot c-d dot a$ on $(a,b),(c,d)$. A stabilizer tensor $T$ here is a primitive common eigenvector of the products of the $W_i$ specified by $L$. The products commute. Compare the entropy formula of Gross and Walter #citekey("GW").
+
+#cor("19.10", [Stabilizer tensors on arbitrary refinements])[
+For a tree $D$ of any degree and trees $D^j$ compatible with it, the comparison of #result("19.8") holds on all these stabilizer tensors exactly when its shared-label inequalities hold. Here $p$ need only be a unit.
+]
+#proof[
+For $S subset.eq I$ put $n_S=sum_(i in S) n_i$, $L_S$ the part of $L$ supported on $S$, and $h_S=n_S-dim L_S$. Then $2 h_S$ is the function in #result("19.9") for the images of the dual coordinate spaces in $L^*$. Indeed the projection of $L$ on $S$ is the symplectic orthogonal of $L_S$ there, and $dim L=n_I$.
+
+The image of the flattening on $S$ lies in the corresponding common eigenspace of $L_S$, of dimension $p^(h_S)$. There are $p^(dim L_S)$ possible eigenspaces, permuted transitively by the phase space operators. Indeed conjugation changes the eigenvalues on a basis by every list of $p$th roots. Each eigenspace is irreducible under the projection of $L$. To see this, the operators on $S$ labelled by all phase space vectors form a basis of the matrix algebra by Fourier inversion. The commutant of the projection is therefore spanned by those labelled by $L_S$, acting as scalars on each eigenspace. An endomorphism commuting on one eigenspace can be extended by zero on the others. Semisimplicity proves the assertion.
+
+Absorb the inverse eigenvalues at one site. The resulting tuples generate a finite group of order a power of $p$, since shifts and diagonal phases commute up to $p$th roots and all eigenvalues have order a power of $p$. This group fixes $T$ and acts irreducibly on each cut image. Thus #result("8.7") gives $Pi_(D,s)(T)=(log p) D dot h$ on every tree. Apply #result("19.9") at each vertex, using the sums of subspaces on the respective branches. Give each set weight one half and join the lists as in #result("19.8"). Conversely a shared label of size $p$ is a stabilizer tensor. Use common shifts on its sites, phases summing to zero there and fixed basis vectors elsewhere.
+]
 ]
 
 #heading(numbering: none)[References]
@@ -4846,6 +4881,7 @@ We conclude $D dot h=D dot g<=sum_j D^j dot g<=sum_j D^j dot h$. Use #result("19
 #bib("GAL")[D. Goyeneche, D. Alsina, J. I. Latorre, A. Riera and K. Życzkowski. _Absolutely maximally entangled states, combinatorial designs and multi-unitary matrices._ #arxiv("1506.08857"), equation (11).]
 #bib("Gill")[C. C. Gill. _Young module multiplicities and classifying the indecomposable Young permutation modules._ #arxiv("1203.6370"), Theorem 2(b).]
 #bib("GNW")[C. Greene, A. Nijenhuis and H. S. Wilf. #link("https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/greene.nijenhuis.wilf.pdf")[_A probabilistic proof of a formula for the number of Young tableaux of a given shape._] Advances in Mathematics *31* (1979), 104–109.]
+#bib("GW")[D. Gross and M. Walter. _Stabilizer information inequalities from phase space distributions._ #arxiv("1302.6990").]
 #bib("Gr")[M. Grenfell. _Shared-label prices in the asymptotic spectrum of tensors._ #link("https://hexagonmath.org/pdf/2612.03435v1#page=21")[Hexagon 2612.03435v1], Theorem 10.1.]
 #bib("Hir")[H. Hirai. _Convex analysis on Hadamard spaces and scaling problems._ #arxiv("2203.03193").]
 #bib("HHM")[D. Haskell, E. Hrushovski and D. Macpherson. #link("https://math.mcmaster.ca/~haskell/papers/ACVF-elimimag.pdf#page=37")[_Definable sets in algebraically closed valued fields. Elimination of imaginaries._] Journal für die reine und angewandte Mathematik *597* (2006), Section 3.1.]
