@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 140 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
+[**Paper** · 142 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
 
 The minors of a matrix determine its Smith orders. What is the corresponding measurement for a tensor? In [arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238) the indices have positions. Put them on a metric tree. Each edge then gives a matrix by grouping the indices on either side.
 
@@ -16,7 +16,7 @@ The minors of a matrix determine its Smith orders. What is the corresponding mea
 
 Over trivially valued $\mathbb C$, the normalized exponential agrees with the [upper quantum functional for noncrossing cuts](https://arxiv.org/abs/2611.34664). On a star with trivial valuation the third description recovers [weighted slice rank asymptotics](https://hexagonmath.org/pdf/2612.01299v1).
 
-At tensor power $N$ the error in the normalized log cost is $O(\log(N+1)/N)$ over fields of characteristic zero, including $p$-adic fields, and for stars in every characteristic. [Proposition 6.20](paper.pdf#page=57)
+For tree cuts at power $N$ the error in the normalized log cost is $O(\log(N+1)/N)$ over fields of characteristic zero, including $p$-adic fields, and for stars in every characteristic. [Proposition 6.20](paper.pdf#page=57)
 
 **Why use the whole tree?** On a three-site path two tensors have Smith orders $0,1$ on *both* cuts. Require the error on $N$ copies to have order greater than $N/2$. The least sum of cut ranks grows at different exponential rates, $\log 2$ and $H(3/4,1/4)$. [Theorem 6.21](paper.pdf#page=59) describes the simultaneous constraints. [Theorem 6.22](paper.pdf#page=61) recovers the precision curve and gives the calculation, extending the finite-place [slice rank formula of Yan and Gan](https://arxiv.org/abs/2612.27001) to tree cuts.
 
@@ -34,7 +34,9 @@ $$2\log n+\log\log n-O(1)\le 3\log\widetilde Q(T)\le f(T)\le\Pi(T)=3\log n.$$
 
 [Corollary 6.14B](paper.pdf#page=47) treats higher orders and allows crossing cuts. It bounds the growth of unrestricted partition rank by asymptotic subrank without assuming the partition rank limit exists.
 
-**All cuts.** In characteristic zero, [Theorem J](paper.pdf#page=127) proves that the unrestricted partition rank limit exists for tensors of every order. It is computed by the same interpolation of matrix metrics, even though the cuts can cross. For the four-site determinant, one copy has partition rank three and the exponential growth rate is four. [Corollary 13.5](paper.pdf#page=131)
+**All cuts.** Over a field of characteristic zero, [Theorem J](paper.pdf#page=127) computes the unrestricted partition rank limit in every tensor order by the same interpolation of matrix metrics. Border partition rank has the same limit. For the four-site determinant, one copy has partition rank three and the exponential growth rate is four. [Corollary 13.5](paper.pdf#page=131)
+
+When the *residue field* has characteristic zero, [Theorem 13.6](paper.pdf#page=132) also computes the growth rate at prescribed precision, allowing crossing cuts.
 
 ## From the theorem to examples
 

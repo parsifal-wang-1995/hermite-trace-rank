@@ -3526,7 +3526,7 @@ Take $k>=2$ sites indexed by $I$. Let $cal(E)$ be a nonempty family of nonempty 
 
 Work at trivial valuation in characteristic zero and take $s=1$. For degree-$N$ forms use the matrix section norms of #result("3.6") and set
 $ a_N (T)=max_(P(T)!=0) min_(S in cal(E)) (-log norm(P)_S). $
-Each negative log norm is the least entropy of the surviving counts for that cut, multiplied by $N$, by the #link(<section-norm>)[section norm formula]. In particular the maximum exists.
+By the #link(<section-norm>)[section norm formula] each negative log norm is $N$ times the least surviving entropy on that cut. The maximum thus exists. Border partition rank uses the Zariski closures of the rank bounds over the algebraic closure.
 
 #theorem("J", [Partition rank and simultaneous interpolation])[
 For $T!=0$ in a fixed format,
@@ -3535,7 +3535,7 @@ With $I_w$ the #link(<simplex-envelope>)[simultaneous interpolation], omitting c
 $ lim_(N arrow.r infinity) frac(1,N) log R_(cal(E))(T^(⊠ N))
  =sup_(N>=1) frac(a_N (T),N)
  =min_(w_S>=0,sum w_S=1) I_w (T). $
-In particular the unrestricted limit exists in every order in characteristic zero. The rate is invariant under field extension.
+In particular the unrestricted limit exists in every order in characteristic zero. The rate is invariant under field extension. The finite estimate and limit hold also for border partition rank.
 ]
 
 For noncrossing cuts the equality of rates follows from #result("6.9"). For crossing cuts the projections in #result("13.1") need not commute. The issue is cancellation between summands of small ranks measured on different cuts. We first control such cancellations over the complex numbers.
@@ -3618,9 +3618,9 @@ Indeed the dimension of the commutant is polynomial by counting pairs of words u
 
 *The upper bound.* For one cut, the proof of #result("13.1") identifies the forms with $-log norm(P)_e>=t$ with the annihilator of the components of the symmetric power whose shape on that cut satisfies $N H(lambda\/N)<t$. For $t>a_N$ the intersection of all these spaces of forms annihilates $X$. Hence $X$ is a sum over the cuts of tensors in the corresponding low components. Each has rank on its own cut at most $p exp(t)$ by the dimension bound. Let $t$ decrease to $a_N$. This upper bound holds over the original field as well. The component projections are rational matrices, and membership in the sum is a linear system over the ground field.
 
-*The high components.* Put $D=p^(k+2) (N+1)$ and for $1<=j<=k$ choose dimension thresholds
-$ b_j=exp(a_N)\/(p D^(j-1)). $
-For each $S in cal(E)$ let $W_S subset.eq H_S$ be the sum of the isotypic components of irreducible dimension below $b_(abs(S))$. Thus $dim W_S<=p b_(abs(S))$. Let $W=sum_(S in cal(E)) W_S ⊗ H_(I without S)$. The orthogonal projection of $X$ onto $W^perp$ is nonzero. Indeed the representing vector of any form attaining $a_N$ lies in the high components on every cut by the one-cut statement, and pairs nontrivially with $X$. Normalize this projection to a unit vector $Z$. It is invariant under simultaneous slot permutations.
+*The high components.* For a threshold $a$ put $D=p^(k+2) (N+1)$ and for $1<=j<=k$ set
+$ b_j=exp(a)\/(p D^(j-1)). $
+For each $S in cal(E)$ let $W_S subset.eq H_S$ be the sum of the isotypic components of irreducible dimension below $b_(abs(S))$. Thus $dim W_S<=p b_(abs(S))$. Let $W=sum_(S in cal(E)) W_S ⊗ H_(I without S)$. For $a=a_N$ the orthogonal projection of $X$ onto $W^perp$ is nonzero. Indeed the representing vector of any form attaining $a_N$ lies in the high components on every cut by the one-cut statement, and pairs nontrivially with $X$. It is invariant under simultaneous slot permutations. We will use a bound for *any* $a$ and any unit vector $Z in W^perp$ invariant under these permutations.
 
 Remove from $W_S$ the contributions already accounted for on smaller subsets. Put
 $ V'_S=W_S inter (sum_(emptyset != R subset.neq S) W_R ⊗ H_(S without R))^perp. $
@@ -3631,9 +3631,13 @@ $ rho_R <= frac(1-P_(W_R),b_(abs(R))), quad
  "Tr"_(S without R) P_(V'_S)<=frac(dim V'_S,b_(abs(R))) (1-P_(W_R)). $ <density-bounds>
 The first bound applies to every $R in cal(E)$. Both operators commute with the permutations and vanish on $W_R$, so each nonzero eigenspace has dimension at least $b_(abs(R))$. Use the traces, one and $dim V'_S$ respectively.
 
-*Excluding small ranks.* Suppose $R_(cal(E))(X)=r<b_k$ for arbitrarily large $N$. By the cut decomposition and subtraction of the projection of $X$ onto $W$, one has
-$ Z in sum_(S in cal(E)) U_S ⊗ H_(I without S), quad V'_S subset.eq U_S, quad dim U_S<=dim V'_S+r. $
-Use zero spaces at all other proper subsets. Apply #result("13.4"), writing $X_S$ for its positive contractions. They vanish outside $cal(E)$ by the #link(<rank-certificate>)[rank estimate]. We claim that
+*Excluding small ranks.* We claim that for all large $N$, no such $Z$ lies in the closure of
+$ W + {Y:R_(cal(E))(Y)<=r} quad "when" quad r<b_k. $ <excluded-ranks>
+Here the Euclidean and Zariski closures agree. This set is a finite union of polynomial images, by fixing the allocation of ranks, and is constructible by Chevalley's theorem. A Zariski dense open subset of an irreducible complex variety is dense in its Euclidean topology.
+
+Suppose otherwise for arbitrarily large $N$. For each fixed $N$ we then have a sequence $Z_l arrow.r Z$ admitting decompositions
+$ Z_l in sum_(S in cal(E)) U_S ⊗ H_(I without S), quad V'_S subset.eq U_S, quad dim U_S<=dim V'_S+r. $
+The $U_S$ may depend on $l$. Use zero spaces at other proper subsets. Apply #result("13.4") and take a subsequential limit of its positive contractions $X_S$. The rank bounds and the inequalities tested on $V'_S$ and $Z_l$ pass to the limit. The $X_S$ vanish outside $cal(E)$ by the #link(<rank-certificate>)[rank estimate]. We claim that
 $ l_S:="tr"((1-P_(W_S))X_S)\/b_(abs(S))=o(1) $
 on every allowed subset.
 
@@ -3645,9 +3649,9 @@ Since $V'_S subset.eq W_S$, subtraction gives
 $ l_S<=frac(r,b_j)+O_k (p\/D)+2 p sum_(emptyset != R subset.neq S) l_R. $
 As $r\/b_j<=1\/D$, induction gives $l_S=O_k (p^j\/D)=o(1)$. But applying the #link(<subspace-certificate>)[same inequality] on $Z$ gives
 $ 1<=2 sum_(S in cal(E)) "tr"(rho_S X_S)<=2 sum_(S in cal(E)) l_S, $
-a contradiction. This proves #link(<cross-comparison>)[the finite comparison] since the thresholds differ from $exp(a_N)$ by polynomial factors.
+a contradiction. Use $a=a_N$ and the normalized projection of $X$ off $W$. If $X$ had border partition rank below $b_k$, its normalized projection would belong to the #link(<excluded-ranks>)[excluded closure]. This proves #link(<cross-comparison>)[the comparison] since the thresholds differ from $exp(a_N)$ by polynomial factors.
 
-For a general field of characteristic zero, embed the finitely generated subfield of entries into $CC$. A rank decomposition over the original field descends to the algebraic closure of that subfield by the Nullstellensatz. Hence the complex lower bound applies. The upper bound already descends by linear algebra.
+For any field of characteristic zero embed the finitely generated subfield of entries into $CC$. The closure conditions transfer, since the ideals of the images above are kernels of polynomial substitutions defined over $QQ$, and kernels commute with field extension. The upper bound already descends by linear algebra.
 
 *The limit.* For $P(T)!=0$ consider the vectors $(-log norm(P)_e\/N)_e$ in all positive degrees. They lie in a fixed box, and products of forms dominate degree-weighted averages by submultiplicativity of the norms. In particular $a_N$ is superadditive. On the closed convex hull of the vectors, the maximum of the smallest coordinate is therefore $sup_N a_N\/N$, by approximating mixtures by products. By minimax this is the minimum over probability weights $w$ of the support function of the hull, which is $I_w (T)$ by #result("3.6"). This proves the formula.
 ]
@@ -3669,6 +3673,56 @@ The inner supremum is the log of the lower quantum functional #citekey("BCF"), D
 *Powers.* At each cut the squared singular values on the power are product probabilities. For fixed $eta>0$, sets of size at most $exp(N(h_e (X)-eta))$ have mass tending to zero, by the law of large numbers for the information of a random letter. Hence the log rate is at least $min_e h_e (X)$. This applies to every normalized $g T$. It also applies to rational mixtures of their entropy vectors by taking a product with the corresponding multiplicities. This product is equivalent under local basis changes to a power of $T$, and entropies add. Take the closed convex hull and apply minimax.
 
 For the determinant the nonzero squared singular values after normalization are equal at each cut, with count $binom(k,j)$ on a cut with $j$ indices on one side. Indeed the alternating sum splits across a cut by the subset of letters on one side, giving orthogonal rank-one blocks of equal norm. Apply the one-tensor estimate to the powers and use any singleton cut for the upper bound.
+]
+
+== Valued fields and crossing cuts
+
+Keep the family of #result("J"). Write $T_N=T^(⊠ N)$ and let $C_s (T_N)$ denote the cost in #result("6.9") using these cuts, with unit exponents $xi_e$ and zero shifts. Use the same definitions of the matrix norms and $I_w$ at scale $s>0$, allowing valued extensions in the sup norms. For $b>=nu(T)$ set
+$ R_N (b)=min_(nu(E)>N b) R_(cal(E))(T_N-E). $
+
+#theorem("13.6", [Precision for crossing cuts])[
+If the residue characteristic is zero, both limits
+$ G(b)=lim_N frac(log R_N (b),N), quad P_s=lim_N frac(log C_s (T_N),N) $
+exist for nonzero $T$. They are invariant under valued extension and satisfy
+$ P_s=min_w s I_w (T)=sup_(b>=nu(T))(G(b)-s b), quad
+ G(b)=inf_(s>0)(P_s+s b). $
+The function $G$ is continuous, and $G(nu(T))$ is the ordinary log rate of #result("J") for the reduction of a primitive rescaling. In every characteristic the upper limit of the normalized log cost is at most $min_w s I_w (T)$.
+]
+
+#proof[
+*Coefficient basis.* For any field take all the coefficient functionals on forms in the #link(<section-norm>)[section norm formula] for the individual cuts. These include the individual coefficients of the polynomials $C_m (P)$. Regard the functionals as vectors $B$ in the space of tensors fixed by simultaneous slot permutations. Indeed they are coefficients of the power of the matrix substitution. Attach to a vector coming from counts $m$ the number $h_B=N H(m\/N)$. These vectors span, since any one matrix substitution detects nonzero polynomials. They are integral and have rank at most $exp(h_B)$ on their indicated cut. For each edge word with the given counts, extraction of a coefficient in the two vertex arrays factors into one vector on each side. Sum over at most $exp(h_B)$ words.
+
+Write $P[B]$ for the pairing of a form with an invariant tensor, so $P[T_N]=P(T)$. Select a basis $B_i$ maximizing absolute determinant times $product_i exp(-h_(B_i)\/s)$. Write $h_i=h_(B_i)$ and let $P_i$ be the dual forms. By Cramer's rule and the norm formula,
+$ max_e norm(P)_e=max_i abs(P[B_i]) exp(-h_i\/s). $
+It follows that
+$ d_(N,s):=max_(P(T)!=0) min_e s log frac(abs(P(T)),norm(P)_e)
+ =max_i (h_i-s v(P_i (T))). $ <weighted-rows>
+Indeed expand $T_N=sum_i P_i (T) B_i$ and test the individual dual forms for equality. Charging each term to its indicated cut and using subadditivity of the matrix cost on that cut gives
+$ log C_s (T_N)<=d_(N,s)+O(log(N+1)), $
+since the basis size is polynomial in $N$.
+
+The argument at the end of #result("J") gives $lim_N d_(N,s)\/N=min_w s I_w (T)$. Here the score vectors in the #link(<weighted-rows>)[maximum], divided by $N$, are bounded above. Their coordinates differ by at most $log dim V$ for $V$ the full tensor space, since the matrix costs at any two cuts differ by at most this constant. Thus vectors sufficiently far below the score of a minimum-order coordinate power can be discarded before taking the convex hull. This proves the upper bound over every field.
+
+*Rational forms.* For the rest of the proof the residue characteristic is zero. All nonzero rationals are units. We can therefore take a rational basis by processing coefficient vectors in order of increasing $h_B$, keeping independent ones. It has the stated determinant property at every scale. For a nonzero rational form put $h(P)=min_(B:P[B]!=0) h_B$. Every vector of score less than $h_i$ is in the span of the earlier basis vectors. Thus $h(P_i)=h_i$. Set
+$ a_N (b)=max_(P " rational", v(P(T))<=N b) h(P)
+ =max_(i:v(P_i (T))<=N b) h_i. $
+Indeed expand $P$ in the dual basis. Every form used has $h_i>=h(P)$ and some term must have order at most $N b$. The coordinate power makes these sets nonempty. We claim uniformly in $b$ that
+$ log R_N (b)=a_N (b)+O(log(N+1)). $ <precision-comparison>
+For the upper bound keep only the corresponding basis terms in $T_N$.
+
+*Reduction of the projected tensor.* For the lower bound form $W$ as in #result("J") with threshold $a=a_N (b)$. All subspaces and orthogonal projections defining $W$ have rational matrices, using the word bases. We use those same matrices over the valued field. Put $Z=(1-P_W)T_N$. A maximizing rational form kills $W$, so $nu(Z)<=N b$. Divide $Z$ by an entry of minimum order and reduce. The result is a nonzero invariant vector orthogonal to $W$.
+
+If $R_N (b)=r$, the reduced vector belongs to the #link(<excluded-ranks>)[closure] of the sum of $W$ and the locus of partition rank at most $r$. Indeed before reduction the rescaled $Z$ differs from a point of this sum by an array of strictly positive order. That point is integral even if its summands have denominators. Every rational polynomial vanishing on the sum therefore vanishes on the reduced vector. These equations define the geometric closure over every field of characteristic zero by the polynomial substitution argument of #result("J"). Embed the finitely generated field of the reduced entries into $CC$. The exclusion proved there gives the lower bound in #link(<precision-comparison>)[the comparison].
+
+*Passage to rates.* Products of rational forms give superadditivity of $a_N (b)$. Hence $G(b)=sup_N a_N (b)\/N$. By the #link(<weighted-rows>)[basis formula],
+$ d_(N,s)=sup_(b>=nu(T))(a_N (b)-s N b). $
+Truncation of the Smith terms as in #result("6.22") gives $log C_s (T_N)>=log R_N (b)-s N b$ for every $b$. This proves the two identities for $P_s$, including existence. The rational formulas show extension invariance.
+
+Finally $G$ is nondecreasing, bounded and concave, by multiplying tests at different budgets and approximating mixing proportions by rational ones from the feasible side. Continuity at the left endpoint will give the last identity by supporting lines. Rescale to $nu(T)=0$, translating budgets accordingly. At zero, the rational tests are exactly those nonzero on reduction, giving the stated ordinary rate.
+
+After extension lift the field generated by the reduced entries to a trivially valued subfield. Lift a transcendence basis and use Hensel's lemma for the remaining finite separable extension. Thus $T=T_0+E$ with $T_0$ in this subfield and $nu(E)>=eta>0$. If $v(P(T))<=N b$ for $0<b<eta\/2$, the Taylor expansion gives a rational partial derivative $Q$ of order $l<=N b\/eta$ nonzero at $T_0$. We have
+$ h(Q)>=h(P)-N H((l\/N,1-l\/N))-l log dim V. $
+Indeed on each cut restriction to $N-l$ slots removes $l$ boxes from the possible diagrams by the branching argument in Section 12. A derivative contracts those slots and intertwines the remaining permutations. The entropy of the original list is at most the average of the retained and removed list entropies plus the entropy of the choice of list. Use the one-cut coefficient description from #result("13.1"). Consequently $h(Q)<=(N-l)G(0)$ gives right continuity as $b$ decreases to zero, concluding the proof.
 ]
 
 = Prescribed vertex tensors <prescribed>
