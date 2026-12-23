@@ -106,7 +106,7 @@ For total length $W$ divide lengths and scale by $W$ and multiply the result by 
 #if foundation [
 == Proof guide <guide>
 
-The main theorem identifies a lattice minimum with a polynomial expression and an asymptotic rank formula. The proof concludes just after #result("6.2"). The path assertion follows from #result("7.1"). Result numbers agree with the full paper. We omit 2.4–2.8 on scalar extension and 3.4 on real parameter lines.
+The main theorem identifies a lattice minimum with a polynomial expression and an asymptotic rank formula. The proof concludes just after #result("6.2"). The path assertion follows from #result("7.1"). Result numbers agree with the full paper. The full paper adds 2.4–2.8 on scalar extension, 3.4 on real parameter lines and a converse using polynomial coefficients in 6.7.
 
 *From a matrix to a tree.* A representation places integral tensors at the vertices and a matrix pairing on each edge. Its cost is a sum of logarithms of matrix values. #result("A") asserts that the minimum over representations obeys the local rules. We must allow the minimizing lattices to lie over a field extension. By #result("3.6") noncrossing also characterizes closedness of the loci with prescribed rank bounds on the individual cuts.
 
@@ -135,7 +135,7 @@ At finite places the star formula is the support function of Yan and Gan #citeke
 ] else [
 == Proof guide <guide>
 
-The #link(<central-formulas>)[main theorem] identifies one lattice minimum with an intrinsic polynomial expression and a growth rate over the ground field. Its proof occupies Sections 2–6.
+Sections 2–6 prove the #link(<central-formulas>)[main theorem]. A second derivation of the three equalities starts from a finite-place product law. See #result("6.7").
 
 #let page-at(loc) = context {
   let dest = query(loc).first().location()
@@ -164,9 +164,9 @@ Which classical invariants can be recovered from tensor values at specified plac
 For the roots $0,2$ take $v(2)=1$ and sites at pairwise distance one. The coefficient of $s$ in $(3\/2) log 2-f_s$ at zero for regular multiplication is $1\/2$ on a tripod and zero in the plane. For the action on the normalization the coefficients are $1\/2$ and $1\/3$. The application notes start here and include the calculations for #link(<real-application>)[real critical points].
 
 == Relation to previous work
-We use the local rules of #citekey("ATG") with subtree length in place of planar half-perimeter. The large-scale decay for two characters distinguishes a tree from a plane (#result("7.2")).
+We use subtree length in the local rules of #citekey("ATG"). Decay separates trees from planes (#result("7.2")).
 
-The three-site line at trivial valuation gives an edge case of Strassen's upper support functional #citekey("ALP"). For singleton weights the quantum functionals #citekey("CVZ") agree with support functionals over $CC$ #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for noncrossing cuts with the upper quantum functional #citekey("VZ"). For extension from a subtree (#result("8.2")) we adapt the interpolation argument of Winters #citekey("Win") to valuation rings. Using exterior interpolation #citekey("EG"), #result("7.1") gives a quantitative reconstruction from Koszul flattenings. For products we use the determinant and permutation method of Barez #citekey("Ba") and the prefix minors of Yan and Gan #citekey("YG"). We give a direct coefficient proof with exact letter counts. On stars at finite places the lattice minimum is the support function of Yan and Gan after normalization. Their product law also implies the prescribed-flag theorem in positive characteristic by #result("5.5").
+The three-site line at trivial valuation gives an edge case of Strassen's upper support functional #citekey("ALP"). For singleton weights the quantum functionals #citekey("CVZ") agree with support functionals over $CC$ #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for noncrossing cuts with the upper quantum functional #citekey("VZ"). For extension from a subtree (#result("8.2")) we adapt the interpolation argument of Winters #citekey("Win") to valuation rings. Using exterior interpolation #citekey("EG"), #result("7.1") gives a quantitative reconstruction from Koszul flattenings. For products we use the determinant and permutation method of Barez #citekey("Ba") and the prefix minors of Yan and Gan #citekey("YG"). We give a direct coefficient proof with exact letter counts. Their support function gives the finite-place star formula after normalization. Their product law implies the prescribed-flag theorem in positive characteristic (#result("5.5")).
 
 The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey("DM2") and are related to lattice optimization for the Dieudonné determinant #citekey("HI"). For the tropical entropy polynomial of #citekey("EM1") and #citekey("EM2"), #result("11.4") gives an exact comparison with tensor measurements over all scales.
 
@@ -728,6 +728,10 @@ summing once per complementary pair. On a cut with $eta(e)!=0$ the quadratic is 
 
 == Minimal coordinates and uniqueness
 
+#if not foundation [
+Ye and Lim #citekey("YL") identify minimal dimensions in a tree factorization with the flattening ranks of one tensor. The closed loci in #result("3.6") impose a separate bound on each summand of a decomposition. For canonical forms under complex gauge transformations compare the Euclidean norm minimization of #citekey("AMN"). Here the variables are lattices on the incidences and we minimize a sum of costs of the pairings.
+]
+
 Two minimal representations of the same nonzero tensor over one field differ by a change of basis at each incidence. Indeed, contracting the component on one side of an edge and leaving the cut index open produces a basis of the image of the corresponding flattening. An incidence change modifies this one basis and cancels in all the others. Match all these bases. The flattenings now force the pairings, and the contractions incident to each vertex have left inverses, forcing its vertex tensor.
 
 Fix such a representation. The variables are lattices $P_(x e) subset U_(x e)$. The constraints and costs are
@@ -957,6 +961,16 @@ In the nontrivial case approximate the scalars and vertices by elements of $K$ r
 
 In particular over $CC$ at trivial valuation $exp(F\/W)$ is the upper quantum functional of the weighted tree cuts by #citekey("VZ"), Theorem 1.9. Any pairwise non-crossing family of cuts can be used. Orient the far sides away from one fixed party. They are nested or disjoint. Adjoin the full set as root, attach each far side to its smallest strict superset and place each party at the smallest set containing it. Parties never separated may be grouped. The decomposition bound above uses only ordinary sums and therefore applies also to separate-party spectral points under the rank bound.
 
+#if not foundation [
+*An ordinary-field deduction.* The regularization in #result("6.1") for trivial valuation also follows from Winters #citekey("Win"), Theorem 1 and equations (4)–(5), as follows. Work on all vertices and normalize $W=1$. Put $V(T)=lim_N Z(T^(⊠ N))^(1\/N)$, which exists by submultiplicativity. It is subadditive by expanding powers of an ordinary sum and using the binomial theorem. Indeed for each $epsilon>0$ bound the costs of the individual powers of $T$ by $C_epsilon (V(T)+epsilon)^j$ in degree $j$, and likewise for the other summand.
+
+Induct on edges to see that $V$ is the largest spectral point bounded by $exp B$. For one edge this is matrix rank. Merge a leaf of length $1-t$ into its neighbor and divide the remaining lengths by $t$. The inductive point $chi$ pulled back by merging remains spectral, since a full direct sum acquires only zero blocks. Write $R$ for the removed rank. Then
+$ V<=chi^t R^(1-t). $
+Indeed take near-minimal ordinary decompositions of the merged powers. Project the leaf to its flattening image. This fixes the sum and cannot raise any remaining rank. Group terms by the dyadic intervals of all remaining ranks. There are polynomially many groups, and in each, rank subadditivity bounds the merged geometric mean of the sum by twice the sum of the merged means. Each leaf rank is at most $R(T)^N$. Taking $t$th powers before summing over groups costs at most a polynomial factor by concavity. Take roots.
+
+Now apply this bound and subadditivity to any direct decomposition of the leaf slice space, taking a slice basis adapted to the pieces. This bounds $V$ by the cost $B_t$ before equation (4) in #citekey("Win"). Apply equation (5) to powers. Thus $V$ is at most Winters's greatest spectral point under $chi^t R^(1-t)$. Conversely that point is bounded by $exp B$, so is at most $V$ by subadditivity and multiplicativity. This proves the induction. The geometric-mean bound follows from the elementary wire representation for every local functional on the tree. This argument by itself gives no formula for nontrivial valuations.
+]
+
 == Partition rank along tree cuts
 
 We now give a decomposition problem over the original field equivalent to the family of lattice minima. Keep the tree fixed and vary its positive lengths $w_e$. Write $Pi_(w,s)$ for #result("A") and $M_e (Y)$ for the matrix obtained by flattening $Y$ across edge $e$. Assume there are $m>=1$ edges.
@@ -1151,6 +1165,47 @@ The normalized maximizers are bounded by the dimension bound, $J>=N nu(T)$ and t
 ]
 
 To recover the lower limit in #result("6.2"), truncate any decomposition at the maximizing $J$. Some retained rank is at least $b_e$ on its own cut. The lower log rate is therefore at least $min_e (a_e+H(p_e)\/xi_e)-s c$. Choose the lengths as in that proof. This argument proves the limit. The direct estimate in #result("6.3") also controls the error at finite powers.
+
+#if not foundation [
+== Recovering polynomial interpolation from the charged ranks
+
+There is a converse to the use of polynomials in our proof. In one direction a fixed finite family of invariants gives the lattice minimum. In the other, the asymptotic decomposition problem recovers the polynomial supremum without constructing those invariants.
+
+Allow any family of cuts as in #result("3.6"), including crossing cuts. Use $S_N$ as in #result("3.7") with the weights of this family. Write $T_N=T^(⊠ N)$, let $d$ be the dimension of the original tensor space and put $M=binom(N+d-1,d-1)$. Take unit exponents in the #link(<decomposition>)[charged cost]. For a nonzero tensor set
+$ d_(N,s)(a)=max_(P(T)!=0) min_e (N a_e+s log frac(abs(P(T)),norm(P)_e)), $
+where $P$ has degree $N$.
+
+#prop("6.7", [From rank bounds to sections])[
+Over any valued field,
+$ log C_(s,1)(T_N;N a)<=log M+d_(N,s)(a)<=log M+N(S_N (T)+w dot a). $
+Consequently the rank duality in #result("6.2") implies the polynomial equality for trees in the #link(<central-formulas>)[main theorem].
+]
+#proof[
+On one cut substitute $Y=sum_j z_j u_j ⊗ v_j$ with all entries independent. The coefficients $B$ of $Y^(⊠ N)$ are integral vectors in the space fixed by simultaneous slot permutations. Its dimension is $M$ by the basis of orbit sums. The dual space consists of degree-$N$ forms with $P[T_N]=P(T)$, including in positive characteristic. The vectors $B$ span, since this substitution detects every nonzero polynomial.
+
+For a vector from counts $m$ on cut $e$ write $h_B=N H(m\/N)$ and $e(B)=e$. It has rank at most $exp(h_B)$ on that cut. For each word of the given counts, extraction in the two sets of vector variables factors into one vector on each side. There are at most $exp(h_B)$ such words. By the one-cut #link(<section-norm>)[norm formula], with $g_B=h_B+N a_(e(B))$,
+$ max_e exp(-N a_e\/s) norm(P)_e=max_B abs(P[B]) exp(-g_B\/s). $
+The single-cut calculation uses only Smith reduction and the Gauss rule.
+
+Choose a basis $B_i$ maximizing its absolute determinant times $product_i exp(-g_(B_i)\/s)$. Write $P_i$ for its dual forms. Cramer's rule makes the maximum unchanged on restricting it to these basis vectors. Thus
+$ d_(N,s)(a)=max_i (g_(B_i)-s v(P_i (T))). $ <weighted-rows>
+Indeed expand $T_N=sum_i P_i (T) B_i$ and test the dual forms for equality. Charge each term to its indicated cut. Its log cost is at most the corresponding score, proving the first bound by matrix subadditivity. The second follows by averaging with weights $w$.
+
+For a tree the inverse in #result("6.2") now gives $F(T)<=liminf_(N arrow.r infinity) S_N (T)$. The reverse bound follows by evaluating on any network in diagonal coordinates. In the expansion from #result("3.5") each coefficient satisfies
+$ abs(C_m (P))_G exp(-N H(m_e\/N)\/s)<=norm(P)_e. $
+Indeed give all vertex entries and all other edge variables order zero in the Gauss rule. The physical flattening is obtained from the indicated diagonal by integral maps. Optimize its magnitudes as for the single-cut formula. Now use the term of largest absolute value and Gibbs as in #result("3.7").
+]
+
+*An alternative proof of the three equalities.* We record the remaining dependencies to specify what is contributed by the uniform invariant list. Take the finite-place product theorem of #citekey("YG") as input. The following argument avoids both #result("3.1") and the construction in #result("5.3"), and uses #result("6.6") for the limit in place of #result("6.3").
+
++ *Common field.* Adjoin independent Gauss variables $z_r$ of orders $r in RR$ to the base and take an algebraic closure. Every feasible Smith list is realized over this field. Indeed adjoin the same independent variables to any field realizing the lists. The common Gauss field has the same valuation, so transfer the minor comparisons by quantifier elimination #citekey("Mar"). The same argument works from any larger base. To realize the lists in any algebraically closed extension with all real values, transfer first with fresh variables, then use elements of the same orders in that extension and descend by quantifier elimination.
++ *Attainment.* For a near optimizer of cost $L$ write $beta=sum_e alpha_(e 1)$. Then $-s beta<=L$ and $beta<=nu(T)$. By incidence rescalings put the total least order on one edge, with least order zero on the others. In Smith bases all coordinates are now bounded in absolute value. Use the sequence field after #result("3.1"). The limit still contracts to $T$, so minimal dimensions force full pairing ranks. It attains the infimum.
++ *Differentiability.* This compactness works locally in positive lengths and scale. Indeed $alpha_(e j)-alpha_(e 1)<=alpha_j (M_e (T))-beta$ by absorbing the other normalized pairings into integral side matrices. By #result("4.1") all minimizers have the same Gibbs vectors $p_e$ and the same $c=sum_e p_e dot alpha_e$. The derivatives of each trial in the lengths and scale are $((H(p_e))_e,-c)$ at that trial. Bound difference quotients using the minimizers at the two endpoints and take limits to get the same derivative for $F$.
++ *Local rules.* Sections 4 and #result("5.5") now apply. The bound on adding a short arm follows from the length derivative of any trial and zero-edge contraction. The positive characteristic tests also imply the characteristic-zero test by transfer of the finitely many support patterns to sufficiently large characteristics.
++ *Descent and recovery.* In #result("6.1") use the integral wire construction for $F<=B$. Use the common-field argument above to obtain an optimizer after extending the auxiliary field and then round down its orders. The rest of the descent is unchanged. Apply #result("6.6") with the derivative just proved. The limit of the maxima there is convex in the parameters. Thus the supporting shifts give the inverse as before, and #result("6.7") yields the third description.
+
+This route uses coefficient lists of growing degree. The uniform description by one finite list over $ZZ$ and the degree bounds in #result("3.7") are stronger conclusions. The direct proof in #result("6.3") also measures cancellation at a single power.
+]
 
 #if foundation [
 = Uniqueness on a line <uniqueness>
@@ -4588,16 +4643,7 @@ The function $G$ is continuous, and $G(nu(T))$ is the ordinary log rate of #resu
 ]
 
 #proof[
-*Coefficient basis.* For any field take all the coefficient functionals on forms in the #link(<section-norm>)[section norm formula] for the individual cuts. These include the individual coefficients of the polynomials $C_m (P)$. Regard the functionals as vectors $B$ in the space of tensors fixed by simultaneous slot permutations. Indeed they are coefficients of the power of the matrix substitution. Attach to a vector coming from counts $m$ the number $h_B=N H(m\/N)$. These vectors span, since any one matrix substitution detects nonzero polynomials. They are integral and have rank at most $exp(h_B)$ on their indicated cut. For each edge word with the given counts, extraction of a coefficient in the two vertex arrays factors into one vector on each side. Sum over at most $exp(h_B)$ words.
-
-Write $P[B]$ for the pairing of a form with an invariant tensor, so $P[T_N]=P(T)$. Select a basis $B_i$ maximizing absolute determinant times $product_i exp(-h_(B_i)\/s)$. Write $h_i=h_(B_i)$ and let $P_i$ be the dual forms. By Cramer's rule and the norm formula,
-$ max_e norm(P)_e=max_i abs(P[B_i]) exp(-h_i\/s). $
-It follows that
-$ d_(N,s):=max_(P(T)!=0) min_e s log frac(abs(P(T)),norm(P)_e)
- =max_i (h_i-s v(P_i (T))). $ <weighted-rows>
-Indeed expand $T_N=sum_i P_i (T) B_i$ and test the individual dual forms for equality. Charging each term to its indicated cut and using subadditivity of the matrix cost on that cut gives
-$ log C_s (T_N)<=d_(N,s)+O(log(N+1)), $
-since the basis size is polynomial in $N$.
+*Coefficient basis.* Use #result("6.7") at zero shifts. Write $d_(N,s)=d_(N,s)(0)$ for its #link(<weighted-rows>)[maximum] and $h_i=h_(B_i)$ for the log rank bounds of the chosen coefficient basis. Thus $log C_s (T_N)<=d_(N,s)+O(log(N+1))$ over every field.
 
 The argument at the end of #result("J") gives $lim_N d_(N,s)\/N=min_w s I_w (T)$. Here the score vectors in the #link(<weighted-rows>)[maximum], divided by $N$, are bounded above. Their coordinates differ by at most $log dim V$ for $V$ the full tensor space, since the matrix costs at any two cuts differ by at most this constant. Thus vectors sufficiently far below the score of a minimum-order coordinate power can be discarded before taking the convex hull. This proves the upper bound over every field.
 
@@ -5250,6 +5296,7 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 #bib("AHK")[R. Aharoni, R. Holzman and M. Krivelevich. #link("https://doi.org/10.1007/BF01844843")[_On a theorem of Lovász on covers in $r$-partite hypergraphs._] Combinatorica *16* (1996), 149–174.]
 #bib("ALP")[J. Alman, B. Li and K. Pratt. _The edge of the asymptotic spectrum of tensors._ #arxiv("2604.01386"), Theorems 1.5–1.6.]
 #bib("Alp")[J. Alper. _Adequate moduli spaces and geometrically reductive group schemes._ #arxiv("1005.2398"), Theorems 5.3.1 and 9.1.4.]
+#bib("AMN")[A. Acuaviva, V. Makam, H. Nieuwboer, D. Pérez-García, F. Sittner, M. Walter and F. Witteveen. _The minimal canonical form of a tensor network._ #arxiv("2209.14358"), Theorems 3.9–3.10 and 4.11.]
 #bib("Ami")[O. Amini. _Logarithmic tree factorials._ #arxiv("1611.02142"), Section 1.]
 #bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ 14 Dec. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L1208")[Sections A1–A4], #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[F6].]
 #bib("Ba")[S. Barez. _Tensor semistability and asymptotic slice rank over arbitrary fields._ #link("https://hexagonmath.org/pdf/2612.01299v1")[Hexagon 2612.01299v1], Theorems A and B and Lemmas 2.1, 4.1 and 5.2.]
@@ -5320,4 +5367,5 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 #bib("Win")[J. Winters. #link("https://hexagonmath.org/pdf/2612.05054v1")[_Contractibility of the asymptotic spectrum of tensors over arbitrary fields._] Hexagon 2612.05054v1, Theorem 1 and Lemmas 2–4.]
 #bib("YG")[R. Yan and T. Gan. _Approximate slice rank at finite and infinite places._ #arxiv("2612.27001"), Theorems 1.1, 1.2 and 5.1, Section 3, Lemma 4.1 and Section 4.2.]
 #bib("Zho")[H. Zhou. _Asymptotic spectral geometry and the complexity of tensors._ #arxiv("2611.38525"), Theorem 3.24 and Corollary 4.8.]
+#bib("YL")[K. Ye and L.-H. Lim. _Tensor network ranks._ #arxiv("1801.02662"), Theorems 8.3, 8.5 and 8.8.]
 #bib("Zui")[J. Zuiddam. #link("https://staff.fnwi.uva.nl/j.zuiddam/diss/diss_v2.pdf#page=40")[_Algebraic complexity, asymptotic spectra and entanglement polytopes._] PhD thesis, University of Amsterdam, 2020 revision, Theorem 2.13 and Corollaries 2.14, 2.18.]
