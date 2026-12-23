@@ -2229,7 +2229,7 @@ Their difference tends to $(w_1+w_2)log n$, uniformly as claimed.
 
 To impose the Gorenstein condition apply the #link(<duplication>)[duplication] of #result("6.15") with the same $u$ for both orders. Let $E$ be the old label set. Write $d_B (S)$ for the projected colength and $d_(C_u)(P,Q)$ for the projection on $P$ in the first copy and $Q$ in the second. For sufficiently large $v(u)$, with $R=P inter Q$,
 $ d_(C_u)(P,Q)=d_B (P union Q)+abs(R) v(u)+d_B (E without R)-d_B (E). $
-Indeed take differences on the overlaps and retain one of each remaining coordinate. The projected lattice becomes the product of the projection of $B$ on $P union Q$ and the projection of $u B^∨$ on $R$. Corrections on $Q without P$ can be subtracted independently since all coordinate truncations of $u B^∨$ lie in $B$ for large $v(u)$. Complementary minors give the last two terms.
+Indeed take differences on the overlaps and retain one of each remaining coordinate. The projected lattice becomes the product of the projection of $B$ on $P union Q$ and the projection of $u B^∨$ on $R$. Corrections on $Q without P$ can be subtracted independently since all coordinate truncations of $u B^∨$ lie in $B$ for large $v(u)$. Complementary minors give the last two terms. Thus the small-scale argument still works. The column minima use projected colengths on the inputs and complementary ones less the full colength on the output.
 
 On duplication the limiting log value as $v(u) arrow.r infinity$ lies between the largest of the three output placements and that number plus $W log 3$. By the preceding estimate the difference of the two maxima tends as $m,l$ grow to $(max_(i<j)(w_i+w_j)) log n$. Thus the separation remains unbounded. All approximations are uniform in the functional at the fixed scale by the entry bounds.
 ]
@@ -2238,7 +2238,7 @@ By #result("9.4") the valuation vector sets also agree. For each fixed pair the 
 
 == What the tensor powers restore
 
-Let $B subset O^E$ be a split order over any valued field of Section 2. Fix the $n$ labels in $E$. Write $M$ for its evaluation matrix, with rows indexed by $E$ and columns by a lattice basis, and $g=M^(-1)$. For $r>=1$ let $B_r=B^(⊗ r)$ and $d_r (S)$ be the least order of a maximal minor of the rows $S subset.eq E^r$ of $M^(⊗ r)$. Use order zero on the empty set.
+Fix a valued field $K$ and $n$ labels $E$. For a split order $B subset O^E$ write $M$ for its evaluation matrix in a lattice basis, with rows indexed by $E$, and $g=M^(-1)$. For $r>=1$ let $B_r=B^(⊗ r)$ and $d_r (S)$ be the least order of a maximal minor of the rows $S subset.eq E^r$ of $M^(⊗ r)$. Use order zero on the empty set.
 
 #theorem("9.14", [Recovery from the powers])[
 The following three sets of data determine one another.
@@ -2248,10 +2248,10 @@ The following three sets of data determine one another.
 
 Two orders in $O^E$ have identical data exactly when two isometric embeddings of $K$ into a common valued field make their extended labelled orders coincide. The embeddings may differ on $K$.
 
-Thus evaluation on all powers at one fixed tripod and scale determines the largest regular multiplication values at *all* placements on trees and all scales. For fixed rank and tree shape a *single finite power table* suffices for regular multiplication, uniformly in the field, order, lengths and scale. Over $QQ_p$ the tables determine the labelled lattice $B$ itself.
+Thus evaluation at one tripod and scale recovers the largest regular multiplication values for a fixed tree shape at all lengths and scales. A *single finite power table* suffices, with exponent depending only on rank and tree shape. Over $QQ_p$ the tables determine the labelled lattice $B$ itself.
 ]
 
-Here the evaluation tables refer to subsets on the normalization as in #result("E"). By that theorem and #result("9.4") the first data can equally be given by the valuation vector sets of all powers. The theorem uses only the original order and its powers. In particular it does not require adjoining a prescribed vector as in #result("6.5").
+The field is given. Even all tables of $O^E$ cannot identify the characteristic. By #result("E") and #result("9.4") we may use either labelled evaluations on the normalization or valuation vector sets. No additional vector as in #result("6.5") is needed.
 
 *Increasing a contact.* For any full lattice $L$ of functions on a finite set write $d_L (P)$ for its projected determinant order on $P$ and $d(L)$ for the order on the entire set. If all pairs of labels in $E$ have projected order zero then $B=O^E$. Indeed for any label one can separate it from each other label by a function taking values one and zero on that pair, then multiply these functions. Otherwise let $b>0$ be the largest pair order. The projection on a maximizing pair is
 $ D_1=O(1,1)+O(0,z), quad v(z)=b. $
@@ -2330,7 +2330,7 @@ For split orders the extended labelled orders then coincide.
 #theorem("9.16", [Projective equivalence])[
 Over any valued field the tables of two such modules coincide in all powers exactly when, after isometric embeddings into a common valued field, the modules agree up to separate coordinate scalings by units.
 
-In particular the labelled matroids of all represented tensor powers over any field determine the configuration up to projective equivalence after field embeddings, taking the spans as ambient spaces. For ordered fields the sign vectors of the row spaces give the version with positive scalings and ordered embeddings.
+In particular the labelled matroids of all represented tensor powers over a fixed field determine the configuration up to projective equivalence after field embeddings, taking the spans as ambient spaces. For ordered fields the sign vectors of the row spaces give the version with positive scalings and ordered embeddings.
 ]
 
 For factorization of represented matroids see #citekey("HLWW"). Here we fix the labels and ask how much of a representation its powers determine. For example, take columns $(1,0),(0,1),(1,1),(1,a)$ over $QQ$, with $a!=0,1$. The matroid is constant. In the square, columns $11,23,32,44$ have determinant $a(2-a)$.
