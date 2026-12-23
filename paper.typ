@@ -2837,6 +2837,30 @@ Finally each table entry of bounded power is a sum of boundedly many nonnegative
 $ d_(q+1)({(w,f(w)):w in E^q})=d_q (E^q). $
 Indeed the graph projection is the span of products of $B_q$ with $f^*B$. It contains $B_q$ and equality of determinant orders means equality of lattices. This is equivalent to $f^*B subset.eq B_q$. The components generate the source algebra, which proves the test independently of $p$. In particular the square determines every endomorphism of $B$. For the three labels after #result("11.17") it detects precisely when reversal preserves the order.
 
+== Full integral lattices and coefficients
+
+Let $L subset.eq O^n$ be a full lattice. Write $h$ for its largest Smith order and choose $v(u)=h$. Use one additional label and form
+$ B(L)=O bold(1)+({0} times u L) subset.eq O^(n+1). $ <lattice-order>
+
+#cor("11.21", [One extra label])[
+For sentences about any fixed finite list of full integral lattices, #result("11.20") holds using the product of their orders #link(<lattice-order>)[$B(L)$] on disjoint sets of labels. Equivalently one can measure mixed tensor products of these orders.
+]
+#proof[
+The construction is independent of the choice of $u$. Products lie in the displayed module since $u^2 O^n subset.eq u L$. Subtracting the first row from the others shows that its Smith list is zero followed by that of $L$ shifted by $h$. Thus $2h$ is the last order, and
+$ x in L quad <==> quad (0,u x) in B(L). $
+Both conversions are definable. For instance $h$ is the least order of a nonzero scalar taking $O^n$ into $L$. Recover $u$ up to a unit from the last order of $B(L)$ by requiring its square to have that order. The formulas still hold over the extensions. Finally a tensor power of a product is the product of the mixed powers on the corresponding blocks of words. Projected determinant orders add across these blocks, and sign conditions separate.
+]
+
+The extra label matters. Over an ordered field take $v(z)>0$ and the lattice of pairs congruent modulo $z$. Scaling the second entry by two removes $(1,1)$ from the lattice and preserves every signed valuation vector set in every power.
+
+*Fixed coefficients in the ground field.* One can allow parameters from $K$ by including explicit two- and three-point orders. We describe how much precision is sufficient. After the preceding conversion let $B$ have $n$ labels and maximum pair order $b>0$, treating the unique order with all pair orders zero separately. Write $g$ for the inverse basis matrix. Eliminate quantifiers with $U$ free in the formula using $L(U)=B$ as in #result("11.20"). Divide each nonzero polynomial by a coefficient of minimum order $a$. Use a pair of contact $abs(a)$ and record the sign of $a$. In the ordered case also retain the sign of the divisor. Discard identically zero polynomials after evaluating the fixed parameters.
+
+For maximum degree $d$ take $v(t)=(d(n-1)+1)b$. For each normalized coefficient $c in O$ use the reference order
+$ O bold(1)+t O(0,1,c)+t^2 O^3. $
+It specifies $c$ modulo $t$. Indeed take the ratio $(x_3-x_1)\/(x_2-x_1)$ on vectors of the order with denominator of order $v(t)$. These are exactly the permitted lifts. The contact $v(t)$ is read on the first two labels.
+
+Now ask for some $U$ with $L(U)=B$ and some such lifts for which all these polynomial values have order at most zero and the eliminated formula holds with the recorded shifts and signs. This is a sentence about the product of the orders. For every eligible $U$ its entries have orders at least $-(n-1)b$ by the inclusion in #result("11.14"). Changing lifts therefore changes polynomial values only by terms of strictly positive order. At the prescribed bound all orders and signs are correct. Conversely $U=Z g$ with $Z$ a Gauss matrix meets the bound simultaneously. Substituting $Z=U g^(-1)$ back into each transformed polynomial is integral, so its coefficient order cannot exceed the original coefficient order zero. Thus the new sentence is equivalent to the original one. The reverse translation is definable with the fixed parameters, since the reference orders use only the indicated contacts and coefficients.
+
 = Comparison with the plane <plane>
 
 The upper bound in #result("D") uses the junction. We give a family where removing that hypothesis changes the first derivative for every simultaneous plane functional. Throughout this section $f_s$ is any one such functional. Its values at other scales need not have been specified.
