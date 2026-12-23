@@ -1141,12 +1141,19 @@ For example take a four-leaf star with trivial valuation. Let $T$ consist of siz
 
 == Rigidity and the residue field
 
-#theorem("6.12", [Algebraic residue extension])[
+#theorem("6.12", [Residue fields and the diagonal test])[
 Let $L\/K$ be a valued extension inducing an algebraic extension of residue fields. Fix a metric tree and $s>0$. The largest local functional over $K$ has exactly one extension to $L$. It is the largest functional over $L$. In particular, uniqueness of the local functional is equivalent over these two fields.
 
 In equal characteristic, uniqueness on the tree over a valued field is equivalent to uniqueness over its residue field with the trivial valuation.
+
+Write $k$ for the residue field, $W>0$ for the total length, and put all indices at the leaves. For a local functional $f$ over $K$, consider the inequality
+$ f(X)>=H(overline(X)) quad "for every primitive " X $ <residue-comparison>
+with an ordinary local functional $H$ on the same tree over $k$.
+
++ Such an $H$ exists if and only if $f(X)>=W log n$ whenever $X$ reduces to the full diagonal $Delta_n$. It suffices to test powers of two.
++ The #link(<residue-comparison>)[inequality] holds with $H=Pi_k$ if and only if $f=Pi_K$, including in mixed characteristic.
 ]
-#proof[
+#proof(of: [the extension assertions])[
 Write $f$ for an extension of the largest functional and $Pi$ for the largest functional over any current field. We have $f<=Pi$ and may extend $f$ further by #result("2.4"). All values of $Pi$ are preserved by #result("A").
 
 On the algebraic closure of $K$ the restrictions of $f$ and $Pi$ agree by #result("2.8"). Indeed #result("3.3") is invariant under every valuation-preserving automorphism.
@@ -1163,6 +1170,35 @@ where the displayed variables are the edge orders. By #result("2.6") applied to 
 ]
 
 In mixed characteristic $(0,p)$ the same lifts generate a Gauss extension of $QQ$ with variable orders zero and the prescribed $v(p)$. Indeed, divide a polynomial over $QQ$ by a coefficient of least order before reduction. This reduces the uniqueness question to that valued subfield. For stars #result("6.8") also gives a quantitative comparison across fields.
+
+Thus if the ordinary functional is unique, the only remaining test for uniqueness is stability of the diagonal under changes of strictly positive order. On stars #result("6.7") gives this stability.
+
+#proof(of: [the two tests])[
+*Finding a residue functional.* Powers of two suffice. Take large powers of a lift of $Delta_n$ and keep the largest power of two not exceeding $n^N$. The loss in the lower bound before division by $N$ is at most $W log 2$.
+
+Suppose the diagonal bound holds. Put $F=exp(f\/W)$. On the compact ordinary spectrum of the leaves seek a point $psi$ with $psi(overline(X))<=F(X)$ for all primitive $X$. Otherwise finitely many $X_i$ suffice so that at each point at least one ratio $psi(overline(X_i))\/F(X_i)$ exceeds $1+epsilon$ for a fixed $epsilon>0$. For large $N$ take the full sum $Y$ of $ceil(M\/F(X_i)^N)$ copies of $X_i^(⊠ N)$ for every $i$, with $M>=max_i F(X_i)^N$. If there are $l$ tests, then
+$ F(Y)<=2l M, quad psi(overline(Y))>M(1+epsilon)^N. $
+By the comparison theorem in #result("6.11"), a power of $overline(Y)$ with subexponentially many copies supplies a full diagonal beating the corresponding bound from $F(Y)$. Indeed choose an integer between the two displayed bounds and apply asymptotic comparison to its diagonal. Lift the linear maps integrally. The resulting tensor violates the assumed inequality.
+
+For a point satisfying all tests, the rank bound of #result("6.6") holds. A nonzero residue tensor admits a lift with the same cut ranks by lifting a minimal tree representation. Apply #result("6.1") to this lift. Thus $W log psi$ extends to the required $H$. Necessity follows by testing the diagonal.
+
+*Lifting maximality.* By #result("3.3") the largest functional always satisfies the inequality with $H=Pi_k$. All generators surviving on reduction have order zero. Conversely suppose this inequality holds. In equal characteristic it implies equality with $Pi$ on the trivially valued subfield above, so the extension assertion applies.
+
+In mixed characteristic pass to the completion by the continuity argument in #result("2.4"). The inequality persists by approximation with fixed reduction. Continue to write $K$ for the complete field. Take a nonzero leaf tensor $T$ over $K$. As above, use a minimizing network over a valued extension with residue field algebraic over $k$. The finitely many vertex residues lie in a finite extension $l\/k$.
+
+Lift these entries from a finite extension $E\/K$ of degree $[l:k]$, with integral basis $u_i$ reducing to a basis of $l\/k$. To construct it, take a tower adjoining one residue generator at a time. Lift each monic minimal polynomial and adjoin a root. Its reduction has full degree, so the powers below that degree give a basis with independent residues. They generate the valuation ring since a linear combination has the minimum order of its coefficients. Choose a root with the prescribed residue, possible by factoring the lift in the algebraic closure and reducing. This works also for inseparable residue generators. The field $E$ itself is separable over $K$. Use a common algebraically closed extension for these choices.
+
+Form the polynomial network $X(Z)$ with vertex lifts in $E$, using variables for all diagonal edge entries and separate variables for the nonzero vertex errors, as in the first proof. At orders $b$ given by the actual entries and errors, use the network over $l$ with the vertex reductions, setting the errors to zero and the edge entries to Gauss variables. It is minimizing and has value $Pi_K (T)$. Indeed the vertex tests of #result("4.3") are unchanged. They force full rank at each incidence by positivity of all probabilities, so the tree representation is minimal. Apply #result("2.5") to this residue network. Its largest Gauss value is given by #result("A"). For every $N$ some coefficient $C$ of $Z^m$ in $X^(⊠ N)$, using no error variables, satisfies
+$ Pi_l (overline(C))-s m dot b >= N Pi_K (T)-O(log(N+1)). $
+
+Extend $f$ to the valued algebraic closure of $K$. Expand $C=sum_i u_i C_i$ with integral $C_i$ over $K$. On reduction the sum bound and our hypothesis give
+$ Pi_l (overline(C))<=max_i f(C_i)+O(1)<=max_sigma f(sigma C)+O(1), $
+where $sigma$ runs through embeddings of $E$ over $K$. Indeed they are isometric by completeness, and inverting the fixed matrix $(sigma u_i)_(sigma,i)$ expresses each $C_i$ as a linear combination of conjugates with bounded denominators. The constants are independent of $N$.
+
+For each $sigma$ pull the extended functional back to $E$ along $sigma$. By #result("2.5") at least one of the finitely many resulting largest Gauss extensions gives $X(Z)$ value at least $Pi_K (T)$ at $b$. The differentiable upper bound of the first proof again gives equality and differentiability. Extend this chosen functional from $E$ to the field of the actual optimizer and apply #result("2.6") there. Its value on $T$ is $f(T)$ since $T$ is over $K$. Thus $f(T)=Pi_K (T)$. Use #result("6.6") to conclude.
+]
+
+For a product of edge wires the analogous lower bound always holds. Suppose an integral array on the vertices reduces to such a product. Root the tree at $r$. For each edge $x y$ directed away from $r$, supply a wire of the same size from $r$ to $x$ and contract its label with the original one at $x$. Leave edges starting at $r$ unchanged. On reduction the result is a product of wires from $r$ to the children. Its flattening at $r$ is invertible modulo the maximal ideal, so an integral map at $r$ gives the exact product. Subtracting the supplied costs leaves precisely the sum of the original edge costs.
 
 == A single family of tests for a star
 
