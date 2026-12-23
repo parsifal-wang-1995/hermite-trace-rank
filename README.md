@@ -14,11 +14,11 @@ Matrix minors determine the Smith orders. What measures a tensor? In [arithmetic
 | --- | --- |
 | Lattices | Minimize a sum of matrix costs over integral representations on the tree. Optimizing lattices are canonical up to rescaling. [Theorem A](paper.pdf#page=6) |
 | Polynomials | Interpolate the matrix metrics by maximal plurisubharmonic segments. This respects products exactly for noncrossing cuts. [Theorem 3.5](paper.pdf#page=15) · [Theorem 3.6](paper.pdf#page=17) |
-| Tensor powers | Measure decomposition growth with each term charged on one cut. $\Pi$ recovers those rates in turn. [Theorem 6.2](paper.pdf#page=25) |
+| Tensor powers | Measure decomposition growth with each term charged on one cut. $\Pi$ recovers those rates in turn. [Theorem 6.2](paper.pdf#page=26) |
 
 Over trivially valued $\mathbb C$, the normalized exponential agrees with the [upper quantum functional for noncrossing cuts](https://arxiv.org/abs/2611.34664). On a star with trivial valuation the third description recovers [weighted slice rank asymptotics](https://hexagonmath.org/pdf/2612.01299v1).
 
-**Why measure cuts together?** Two tensors have Smith orders $0,1$ on each cut of a path. At error order greater than $N/2$ on $N$ copies, the minimum sums of cut ranks have different log rates, $\log 2$ and $H(3/4,1/4)$. [Theorem 6.4](paper.pdf#page=28) and [Theorem 6.5](paper.pdf#page=30) give the precision curve and this calculation.
+**Why measure cuts together?** Two tensors have Smith orders $0,1$ on each cut of a path. At error order greater than $N/2$ on $N$ copies, the minimum sums of cut ranks have different log rates, $\log 2$ and $H(3/4,1/4)$. [Theorem 6.4](paper.pdf#page=29) and [Theorem 6.5](paper.pdf#page=30) give the precision curve and this calculation.
 
 **Computing the line profile.** For three sites on a line, $O(m)$ generic slice matrices at power $m$ recover the value as the middle site moves, with uniform error $O(\log(m+1)/m)$. The matrices have at most singly exponential dimensions. [Theorem 8.11](paper.pdf#page=70)
 

@@ -59,7 +59,7 @@
   "Theorem 7.2": 33,
   "Corollary 3.4": 15,
   "Theorem 7.4": 37,
-  "Theorem 6.2": 25,
+  "Theorem 6.2": 26,
   "Theorem 7.3": 35,
   "Theorem 10.3": 76,
   "Proposition 10.4": 77,
