@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 143 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
+[**Paper** · 147 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
 
 The minors of a matrix determine its Smith orders. What is the corresponding measurement for a tensor? In [arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238) the indices have positions. Put them on a metric tree. Each edge then gives a matrix by grouping the indices on either side.
 
@@ -34,9 +34,9 @@ $$2\log n+\log\log n-O(1)\le 3\log\widetilde Q(T)\le f(T)\le\Pi(T)=3\log n.$$
 
 [Corollary 6.14B](paper.pdf#page=47) treats higher orders and allows crossing cuts. It bounds the growth of unrestricted partition rank by asymptotic subrank without assuming the partition rank limit exists.
 
-**All cuts.** Over a field of characteristic zero, [Theorem J](paper.pdf#page=127) computes the unrestricted partition rank limit in every tensor order by the same interpolation of matrix metrics. Border partition rank has the same limit. For the four-site determinant, one copy has partition rank three and the exponential growth rate is four. [Corollary 13.5](paper.pdf#page=131)
+**All cuts.** Over a field of characteristic zero, [Theorem J](paper.pdf#page=127) computes the unrestricted partition rank limit in every tensor order by the same interpolation of matrix metrics. Border partition rank has the same limit. [Theorem K](paper.pdf#page=131) reduces the answer to the minimum of tree rates, so a single tree attains it. In fixed dimensions there are only finitely many possible rates. For the four-site determinant, one copy has partition rank three and the exponential growth rate is four. [Corollary 13.5](paper.pdf#page=135)
 
-When the *residue field* has characteristic zero, [Theorem 13.6](paper.pdf#page=132) also computes the growth rate at prescribed precision, allowing crossing cuts. [Theorem 13.7](paper.pdf#page=134) treats Frobenius error over $\mathbb C$ using the same constraints on polynomial coefficients.
+When the *residue field* has characteristic zero, [Theorem 13.6](paper.pdf#page=135) also computes the growth rate at prescribed precision, allowing crossing cuts. [Theorem 13.7](paper.pdf#page=137) treats Frobenius error over $\mathbb C$ using the same constraints on polynomial coefficients.
 
 ## From the theorem to examples
 

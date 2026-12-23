@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* The local rules of arithmetic tensor geometry admit a largest functional on each metric tree. We prove three equivalent descriptions by minimizing over lattices, interpolating matrix metrics and measuring the growth of partition rank. Interpolation preserves products precisely for noncrossing cuts. In characteristic zero it also computes the growth rate of unrestricted partition rank in every order. The space of extensions from a subtree contracts to its largest element. We recover invariants of finite algebras from multiplication tensors and identify a Monge–Ampère measure with the joint marginal law of a Haar-random complex tensor. In a real statistical model, signs distinguish two paths with identical valuation vectors on every power.
+  *Abstract.* The local rules of arithmetic tensor geometry admit a largest functional on each metric tree. We prove three equivalent descriptions by minimizing over lattices, interpolating matrix metrics and measuring the growth of partition rank. Interpolation preserves products precisely for noncrossing cuts. In characteristic zero unrestricted partition rank has a growth rate in every order, attained on a single tree. The space of extensions from a subtree contracts to its largest element. We recover invariants of finite algebras from multiplication tensors and identify a Monge–Ampère measure with the joint marginal law of a Haar-random complex tensor. In a real statistical model, signs distinguish two paths with identical valuation vectors on every power.
 ]
 
 = Introduction <intro>
@@ -156,7 +156,7 @@ Start with #result("A"). Follow the first three rows for the #link(<central-form
   [Other values], [#result("6.13") tests uniqueness. #result("6.17") extends subtree values.],
   [Sections 7–9], [#result("B") through #result("E") and reconstruction (#result("9.14")).],
   [Sections 10–12], [Plane values (#result("F"), #result("11.8")) and heights (#result("G")).],
-  [Sections 13–14], [#result("H"), #result("I"), crossing cuts (#result("J")) and #result("14.1").])
+  [Sections 13–14], [Spectra (#result("H"), #result("I")), crossing cuts (#result("J"), #result("K")).])
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -3654,6 +3654,90 @@ Here the Euclidean and Zariski closures of the sum in that bound agree. It is a 
 For any field of characteristic zero embed the finitely generated subfield of entries into $CC$. The closure conditions transfer, since the ideals of the images above are kernels of polynomial substitutions defined over $QQ$, and kernels commute with field extension. The upper bound already descends by linear algebra.
 
 *The limit.* For $P(T)!=0$ consider the vectors $(-log norm(P)_e\/N)_e$ in all positive degrees. They lie in a fixed box, and products of forms dominate degree-weighted averages by submultiplicativity of the norms. In particular $a_N$ is superadditive. On the closed convex hull of the vectors, the maximum of the smallest coordinate is therefore $sup_N a_N\/N$, by approximating mixtures by products. By minimax this is the minimum over probability weights $w$ of the support function of the hull, which is $I_w (T)$ by #result("3.6"). This proves the formula.
+]
+
+== Reduction to a single tree
+
+Call a collection $cal(L)$ of subsets *laminar* if any two members are disjoint or nested. For each nonempty such collection let $rho_(cal(L))$ be the log rate obtained from #result("6.9") on the corresponding tree, with $xi_e=1$ and zero shifts. Repeated cuts can be merged. Thus $rho_(cal(L))$ is the minimum of the largest tree value over edge lengths of sum one, allowing zero lengths.
+
+#theorem("K", [A tree attaining the unrestricted rate])[
+Under the hypotheses of #result("J"), its log rate $rho$ satisfies
+$ rho=min_(emptyset != cal(L) subset.eq cal(E), cal(L) " laminar") rho_(cal(L)). $
+In particular for unrestricted partition rank in characteristic zero, one can minimize over the finitely many tree topologies on the sites. In the interpolation formula of #result("J") some minimizing weight is supported on noncrossing cuts.
+]
+
+The tree can depend on the tensor. Interpolation at a prescribed crossing weight still has the obstruction in #result("3.6").
+
+Two consequences follow at once. In a fixed format the unrestricted rate takes only finitely many values, determined by which of a finite list of integral polynomials vanish. Indeed apply #result("3.3") to each tree before minimizing in the lengths. Nonvanishing can only enlarge the polytope in that formula, so the sets where the rate exceeds a given bound are Zariski open. Also $exp(rho)$ is supermultiplicative and superadditive for full direct sums. It is a minimum of functions which are multiplicative and additive by #result("A"), using continuity at zero lengths.
+
+We use two complexes. The first records all linear relations between the low components on different cuts. Its terms are indexed by laminar families. The second uses contractions in one block at a time. Its purpose is to detect a pure power even if the high component used to detect it depends on the laminar family.
+
+== Low components on many blocks
+
+It suffices to work over $CC$ by the field invariance in #result("J") and #result("6.9"), using an embedding of the field generated by the entries. Suppose for a contradiction that $rho<r<r'$ and $r'<rho_(cal(L))$ for every nonempty laminar subfamily. The reverse inequality $rho<=rho_(cal(L))$ is immediate by inclusion of the cuts.
+
+Take a large fixed block size $m$. Write $V=limits(⨂)_(i in I) H_i$ with $H_i$ now the $m$th power of the space at $i$. Set $u=T^(⊠ m)$. At a set $S$ the isotypic components for permutations of the $m$ slots on $H_S$ give an orthogonal decomposition of $V$, with the identity on the other sites. Give a component of irreducible dimension $f_lambda$ the weight
+$ w_S (lambda)=frac(1,m)log f_lambda. $
+Extend the decompositions to many blocks by adding the weights. We use the following two facts.
+
++ For every laminar subfamily, in a simultaneous eigenbasis on one block, $u$ has a nonzero coordinate of weight greater than $r'$ for every member. Indeed the projections commute. Otherwise $u$ is a sum of low components on these cuts and its partition rank there is at most $"poly"(m)exp(m r')$ by the multiplicity bound of #result("J"). This is impossible for large $m$ by the choice of $r'$, simultaneously for the finitely many families.
++ On $n$ blocks the pure power $u^(⊗ n)$ belongs to the sum over $S in cal(E)$ of the spaces of weight at most $n r$ at $S$. Indeed $a_(m n)\/(m n)<=rho<r$. By the upper bound proof of #result("J") the power is a sum of components of irreducible dimension at most $exp(m n r)$ on the corresponding cuts. Restricting to the product of $n$ copies of $frak(S)_m$, each resulting tuple has product of irreducible dimensions no greater than the original dimension. This gives the assertion.
+
+Choose numbers $r<t_S<r'$ strictly decreasing under proper inclusion of sets. Put $D=dim V$. For $0<=q<=D$ use $n-q$ blocks and write $E_S$ for the space of weight at most $n t_S+c$ at $S$, for a bounded constant $c$ independent of $n$. These spaces depend on $n,q,c$. On the factors in $S$ alone the corresponding subspace has dimension at most
+$ p(m)^(n-q) exp(m(n t_S+c)), $
+where $p$ is the polynomial bounding the sum of multiplicities. Take $m$ large enough also that $log p(m)<m(t_R-t_S)$ for every nonempty $R subset.neq S$ in the family. We then let $n$ tend to infinity.
+
+#lemma("13.4A", [Relations among cuts])[
+For all large $n$, the following augmented complex is exact. In degree $j>=0$ take
+$ C_j=limits(⊕)_(cal(L) " laminar", abs(cal(L))=j+1) limits(⋂)_(S in cal(L)) E_S $
+over subfamilies of $cal(E)$. The differential is the alternating sum of inclusions on deleting one set, in any fixed ordering, with augmentation $C_0 arrow.r sum_S E_S$ by addition. Exactness persists on taking vectors symmetric in the blocks.
+]
+#proof[
+Write $F_S=E_S inter (sum_(emptyset != R subset.neq S) E_R)^perp$. As in #result("J"), the $F_S$ give the same sum on any downward closed subfamily. Their projections are orthogonal for strictly nested sets and commute for disjoint sets. For overlapping incomparable $S,J$,
+$ norm(P_(F_S) P_(F_J))=o(1). $ <cross-angle>
+Indeed regard $F_S$ on its own sites, omitting the identity on the rest. Its projector, traced onto $R=S without J$, vanishes on the low space there and commutes with the product of the slot permutation groups. Its norm is thus at most
+$ p(m)^(n-q) exp(m n(t_S-t_R))=o(1) $
+by dividing the trace bound by the least dimension on the remaining components. The same holds on $J without S$. Apply the Cauchy–Schwarz calculation of #result("13.4") to the common indices. As in that proof the sum of any subcollection of the $F_S$ projections is bounded below by $1\/2$ on the sum of their ranges.
+
+Induct on the number of sets, removing a maximal set $S$. Denote the remaining family by $cal(B)$. We have
+$ E_S inter sum_(J in cal(B)) E_J =
+ sum_(J in cal(B), J " compatible with " S) (E_S inter E_J), $ <intersection-equality>
+where compatible means nested or disjoint. To see this, project a vector on the left off the sum for the strict subsets of $S$. The removed part lies on the right because $P_(E_S)$ commutes with the projections for these subsets. The remainder is in $F_S inter sum_(J in cal(B)) F_J$. Subtract its orthogonal projection onto the sum of the intersections $F_S inter F_J$ for $J$ disjoint from $S$. The resulting vector is killed by each disjoint projection, since it commutes with $P_(F_S)$. It is killed also by those for strict subsets. All other projections are small by #link(<cross-angle>)[the overlap estimate], so the lower bound on their sum forces this vector to be zero.
+
+The members of $cal(B)$ compatible with $S$ form a downward closed family. By induction their complex is exact, also after applying $P_(E_S)$, which commutes with their projections. Thus the complex on the intersections $E_J inter E_S$ is exact with augmentation onto the #link(<intersection-equality>)[displayed intersection]. This gives the induction step. In degree zero cancel the coordinate at $S$ by boundaries from pairs using that equality. In higher degrees the terms of a cycle containing $S$, after deleting $S$, form a cycle in the intersection complex, including the augmentation condition in degree zero. Fill it there and reinsert $S$ to cancel these terms by a boundary, with the appropriate sign. The remaining cycle is filled by induction on $cal(B)$. The empty family starts the induction. Finally average preimages over block permutations.
+]
+
+== Contractions on a laminar family
+
+Put $A={ell in V^*:ell(u)=0}$. We use the degree-$n$ part of the Koszul complex on $A$. In chain degree $q$ this is
+$ "Sym"^(n-q)(V^*) ⊗ ⋀^q A. $
+The differential removes each exterior factor in turn and multiplies by that linear form, with alternating signs. Dually the cochain differential $delta$ contracts one block by a form vanishing at $u$. In particular $delta(u^(⊗ n))=0$. For a nonempty laminar family $cal(L)$ form the subcomplex of cochains
+$ K^q (c)=( "Sym"^(n-q) V inter limits(⋂)_(S in cal(L)) E_S ) ⊗ (⋀^q A)^*. $
+We identify symmetric powers here with the symmetric tensors. Contraction preserves the bounds on total weights, since the weights are nonnegative. The differentials commute with the alternating inclusions of #result("13.4A").
+
+#lemma("13.4B", [A bounded increase in the thresholds])[
+There is a constant $C$ depending on the one-block space and weights such that, for each fixed $c$ and all large $n$, inclusion $K^bullet (c) arrow.r K^bullet (c+C)$ induces zero on cohomology, including degree zero.
+]
+#proof[
+Choose a simultaneous basis for this family, and let $x_0,dots,x_(D-1)$ be its coordinate forms. Give $x_i$ the weights of the corresponding basis vector. We may assume $x_0 (u)=1$ with all its weights greater than $r'$. Rescale the other coordinates so that each $a_i=x_i (u)$ is zero or one. Use the basis $x_i-a_i x_0$ of $A$, $1<=i<D$.
+
+Dually we must show that the quotient map from threshold $c+C$ to threshold $c$ induces zero on homology. At threshold $c$ the quotient is by the span of the monomials whose polynomial part has weight greater than $n t_S+c$ for *some* $S in cal(L)$, with any exterior factor. Call these monomials high. This is a subcomplex.
+
+Let $B$ bound every one-block weight and take $C=D B+1$. For each $i$ with $a_i=0$, the polynomial exponent plus the exterior occurrence of $i$ is preserved by the differential. On a part with this count positive, the quotient map is null homotopic. Divide by $x_i$ and wedge its exterior generator on the left, taking zero if already present. The anticommutator with the differential is identity before passing to the quotients. The homotopy passes from the larger to the smaller threshold since it decreases weights by at most $B$.
+
+It remains to treat the part where all those counts are zero. Use only the remaining variables, so every differential factor is $x_i-x_0$. The full chain complex is the cellular complex of a grid of unit cubes in
+$ z_i>=0, quad sum_(i>0) z_i<=n. $
+Include all cubes with integer vertices contained in this simplex, in every dimension. Indeed the basis element with monomial $x^alpha$ and exterior index set $J$ of size $q$ corresponds to the cube with lower vertex $(alpha_i)_(i>0)$ and unit edges in directions $J$. The omitted exponent is $alpha_0=n-q-sum_(i>0)alpha_i$. Opposite faces multiply the polynomial part by $x_i$ and $x_0$, so their signed boundary is precisely the differential.
+
+For each $S$ put the affine weight on the simplex obtained by using counts $z_i$ and $z_0=n-sum_(i>0) z_i$. On any cube this weight lies between the weight of its polynomial part and that weight plus $D B$. The high cubes form the subcomplex used in the quotient, so its homology is relative cellular homology. The inclusion of pairs from threshold $c+C$ to $c$ contracts to the origin by $z mapsto (1-t) z$, $0<=t<=1$. The grid union is closed under coordinatewise decrease. For a point on a high cube at $c+C$, some affine weight stays greater than $n t_S+c+C$ throughout this contraction, by the strict weight bounds at the origin for large $n$. Thus every point of this path lies on a high cube at $c$. The origin itself is high. The map on relative homology is therefore zero. Dualizing proves the lemma.
+]
+
+#proof(of: [#result("K")])[
+Use the complexes of #result("13.4A") on symmetric tensors, in each cochain degree $q$ tensored with $(⋀^q A)^*$. Write $partial$ for their differential including augmentation. Begin at $c=0$. By the second block property choose $z_0$ in horizontal degree zero and cochain degree zero with $partial z_0=u^(⊗ n)$. Since $partial delta z_0=0$, horizontal exactness gives $z_1$ with $partial z_1=delta z_0$. Continue, choosing $z_j$ in bidegree $(j,j)$ with
+$ partial z_j=delta z_(j-1). $
+At the last possible horizontal degree the horizontal kernel is zero, so we stop at a vertical cycle $delta z_l=0$.
+
+After increasing $c$ by $C$, #result("13.4B") writes $z_l=delta y_l$ if $l>0$. Subtract $partial y_l$ from $z_(l-1)$. The result is a vertical cycle with unchanged horizontal boundary. Repeat down to degree zero. One last increase makes that cycle zero by the same lemma in degree zero. There are only finitely many increases independent of $n$, so we may take $n$ large enough for all the arguments. The augmentation still equals $u^(⊗ n)!=0$, a contradiction.
 ]
 
 == A lower bound by marginal entropies
