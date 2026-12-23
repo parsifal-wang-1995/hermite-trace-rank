@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 177 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
+[**Paper** · 177 pages](paper.pdf) · [**Application notes** · 32 pages](notes.pdf)
 
 **First reading.** The [31-page foundation edition](#sources-and-history) collects the main theorem and proof. In the full paper read Sections 2–6, then the [path argument](paper.pdf#page=31). Start the notes with [two roots, 0 and 2](notes.pdf#page=4).
 
@@ -35,9 +35,10 @@ For the roots $0,2$ normalize $v(2)=1$ and put the indices at pairwise distance 
 
 [Theorem D](paper.pdf#page=75) explains the tripod column through the trace discriminant. In the plane, see [Theorem 12.2](paper.pdf#page=109) for multiplication and [Theorem 13.8](paper.pdf#page=126) for the exterior angle.
 
-* **Reconstruction.** [One copy](notes.pdf#page=29) can miss an unbounded difference in multiplication values. [Theorem 11.14](paper.pdf#page=91) recovers the largest regular value at all scales from one finite power. [Theorem 11.16](paper.pdf#page=94) treats arbitrary labelled configurations.
+* **Reconstruction.** [One copy](notes.pdf#page=31) can miss an unbounded difference in multiplication values. [Theorem 11.14](paper.pdf#page=91) recovers the largest regular value at all scales from one finite power. [Theorem 11.16](paper.pdf#page=94) treats arbitrary labelled configurations.
 * **Definability.** Over an algebraically closed valued extension, each first-order question about a labelled split order reduces to comparisons of projected determinant orders on a single finite power. Over a real closed valued extension one adds sign tests. One extra label extends the test to full integral lattices. [Theorem 11.20](paper.pdf#page=106) · [Corollary 11.21](paper.pdf#page=107)
-* **Real statistics.** In [one covariance model](notes.pdf#page=21), two positive sample paths have absolute alternating Morse counts **2 and 0**. Unsigned valuation vectors agree on [every power](notes.pdf#page=30). One sign test separates the paths. Finite powers decide rational semialgebraic tests on the residue flag. [Theorem 11.17](paper.pdf#page=100) · [Corollary 11.18](paper.pdf#page=103)
+* **Real statistics.** In [one covariance model](notes.pdf#page=21), two positive sample paths have absolute alternating Morse counts **2 and 0**. Unsigned valuation vectors agree on [every power](notes.pdf#page=32). One sign test separates the paths. Finite powers decide rational semialgebraic tests on the residue flag. [Theorem 11.17](paper.pdf#page=100) · [Corollary 11.18](paper.pdf#page=103)
+* **Model construction.** For fixed $k$, matching all small profile jets of degree $d$ in fixed coordinates requires $\Theta_k(d^k)$ diagonal variances. [The construction](notes.pdf#page=23) uses classical moment methods. For $k=2$ the [exact minimum](notes.pdf#page=27) is $\binom{d+2}{2}$.
 * **Related results.** [Theorem C](paper.pdf#page=70) recovers semisimplification through matrix semi-invariants. [Theorem 11.6](paper.pdf#page=82) relates Tor lengths to the discriminant. [Theorem I](paper.pdf#page=139) identifies feasible joint marginal spectra with the support of a Monge–Ampère measure.
 
 ## Which tree?

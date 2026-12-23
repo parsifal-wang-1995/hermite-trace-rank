@@ -2655,7 +2655,7 @@ Now $(Z g)^(-1)=M Z^(-1)$ is a lattice basis since $Z$ is integral invertible. T
 
 *The number of powers.* Over $QQ((z))$ there is no fixed truncation capturing the entire equivalence even in rank three. Take $B=O[z x]$ with $x=(0,1,a)$ for rational $a!=0,1$. Up to any fixed tensor exponent, all projected orders are constant outside finitely many $a$ since the relevant matrices have polynomial entries in $a,z$. But $h_1 (x)=-1$ for its own order and $-2$ for any other parameter, by interpolation in $1,z x,z^2 x^2$. The single test vector here varies with the pair of orders.
 
-On page 29 of the notes, select $(i,5-i)$ in the square, so $y=5-x$. For orders below four we have $1,x,y,x^2+epsilon x^3,y^2+epsilon y^3$ of costs $0,2,2,3,3$. For $epsilon=0$ their rank is three and $x^3$ enters at order four, giving colength nine. For $epsilon=1$ the cubics are independent modulo $1,x$, giving eight.
+On page 31 of the notes, select $(i,5-i)$ in the square, so $y=5-x$. For orders below four we have $1,x,y,x^2+epsilon x^3,y^2+epsilon y^3$ of costs $0,2,2,3,3$. For $epsilon=0$ their rank is three and $x^3$ enters at order four, giving colength nine. For $epsilon=1$ the cubics are independent modulo $1,x$, giving eight.
 
 == Labelled configurations with and without signs
 
@@ -2876,7 +2876,7 @@ Thus the full signed data determine the parameter by its rational cuts, and each
 
 *A threshold in the square.* Write $v=(1,-t,0,0)$ and $w=(0,0,1,-1)$. On the labels $12,13,21,31,44$ the determinant of the columns
 $ 1, quad v_i, quad w_i, quad v_j, quad w_j $
-is $(1+t)(3t-1)$. Replacing the last column by $v_i v_j$ gives $-t(1+t)$. The costs of the original columns are $0,1,1,1,1$ and the new column costs two. Thus the projected colength is four except at $t=1\/3$, where it is five. Page 30 of the notes gives the corresponding sign test.
+is $(1+t)(3t-1)$. Replacing the last column by $v_i v_j$ gives $-t(1+t)$. The costs of the original columns are $0,1,1,1,1$ and the new column costs two. Thus the projected colength is four except at $t=1\/3$, where it is five. Page 32 of the notes gives the corresponding sign test.
 
 *The whole square.* Put
 $ a=sqrt(5)-2, quad b=1\/3, quad c=sqrt(2)-1. $

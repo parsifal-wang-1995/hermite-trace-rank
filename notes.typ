@@ -606,7 +606,7 @@ $ P=kerl(d\:A arrow.r Omega^1_(A\/O)). $
 Indeed a representative can be made stationary by subtracting a combination of the equations exactly when its relative differential vanishes in $A$. The conormal map $I\/I^2 arrow.r A^k$ is injective by generic invertibility and flatness. Thus the stationary lift is unique modulo $I^2$. A separate test is needed to see if the derivatives generate the whole ideal.
 
 == One signed test per pair
-In the split local real case take the test on page 15 supported only on $i,j$. A vector of orders $h_i-1,h_j-1$ there and zero elsewhere belongs to the order for some leading coefficients $a_i,a_j$ of the same sign exactly when $j_i,j_j$ have opposite signs. Indeed $a_i\/j_i+a_j\/j_j=0$. Thus signed valuation vectors of one copy determine all relative Hessian determinant signs and $abs(M(-1))$. Changing the trace-dual generator can only reverse every sign together, since a unit has the same nonzero constant on all sheets.
+After splitting as on page 15, impose zero on all nonreal sheets. For two real sheets $i,j$, seek a vector supported there with orders $h_i-1,h_j-1$ and both leading coefficients positive. It exists exactly when $j_i,j_j$ have opposite signs by $a_i\/j_i+a_j\/j_j=0$. The vector with just those two leading monomials is real. Given the orders from Part IV, $r-1$ such sign tests with a fixed reference sheet recover $abs(M(-1))$ for $r>=1$ real sheets. Changing the trace-dual generator can only reverse all signs together, since a unit has the same nonzero constant on all sheets.
 
 #topic("VI", "LINEAR COVARIANCE MODELS")
 = A collision at positive data <likelihood>
@@ -770,28 +770,83 @@ This claim concerns access through the stated scalar tests. The entries of the a
 = How general are these likelihood collisions? <realization>
 
 #panel[
-Fix $k,M>=1$. A single rational linear space of diagonal covariance matrices, of dimension $k+1$ and containing the identity, realizes every real analytic germ $f(x,u)$ in $k$ state variables with an isolated critical point of complex Milnor number at most $M$ at $(x,u)=(0,0)$. The realization is local at the identity by positive diagonal samples varying analytically in $u$. It permits an additive function of $u$, a positive constant factor and one extra positive square.
+Fix $k,M>=1$. A single rational linear space of diagonal covariances, of dimension $k+1$ and containing the identity, realizes every real analytic germ $f(x,u)$ in $k$ state variables with an isolated critical point of complex Milnor number at most $M$ at the origin of the central fiber. Use positive diagonal samples varying analytically with $u$. Allow analytic changes of state coordinates preserving $u$, an additive function of $u$, a positive constant factor and one extra positive square.
+
+We need only $O_k ((M+1)^k)$ variances. The construction matches all small jets of degree $d=M+1$ in fixed coordinates. For this stronger requirement the order of growth is optimal.
 ]
 
-Here is a derivation of the existence statement. It uses classical moments, finite determinacy and analytic deformation theory. The tensor comparison enters after realization, through the critical algebra over the parameter ring.
+The construction uses moments, finite determinacy and analytic deformations. The tensor comparison enters after realization, through the critical algebra over the parameter ring.
 
 == Remove the scale
-Take a fine rational grid of $n$ points $v_i$ in $[-1,1]^k$. Write $l_i=v_i dot x$ and $y_i=r(1+l_i)$. This is a linear covariance model in the coordinates $r,r x$. With samples $n w_i$, $w_i>0$ and $sum_i w_i=1$, define
-$ S_w (x)=sum_i frac(w_i,1+l_i), quad B(x)=product_i (1+l_i)^(-1\/n). $
-The normalized objective is $log r-log B+S_w\/r$. Its optimum over the scale is at $r=S_w$. The remaining term is $log h+1\/h-1$ with $h=r\/S_w$, which is a positive square in a local analytic coordinate since it has a double zero at one. The profile, up to a constant, is $F_w=log(S_w\/B)$.
+Choose $n$ rational points $v_i$ in $RR^k$. Write $l_i=v_i dot x$ and $y_i=r(1+l_i)$, linear in $r,r x$. For samples $n w_i$ with $w_i>0$, $sum_i w_i=1$, put
+$ S_w=sum_i frac(w_i,1+l_i), quad B=product_i (1+l_i)^(-1\/n). $
+The normalized objective $log r-log B+S_w\/r$ has scale minimum at $r=S_w$. The difference $log h+1\/h-1$, $h=r\/S_w$, is a positive square in a local analytic coordinate. Up to a constant the profile is $F_w=log(S_w\/B)$.
 
-== Match moments with positive data
-For Dirichlet weights $W$ with parameters $1\/n$ let $X=sum_i W_i v_i$. The Dirichlet integral and multinomial expansion give $B(x)=bb(E)(1+X dot x)^(-1)$. Indeed the moment of a product $product_i W_i^(a_i)$ of total degree $j$ is $product_i (1\/n)_(a_i) \/ j!$ with rising factorials.
+== Matching the moments
+For Dirichlet weights with parameters $1\/n$ let $X$ denote the weighted mean of the points. Then $B=bb(E)(1+X dot x)^(-1)$. Expand using the moments $product_i (1\/n)_(a_i) \/ j!$ of weight monomials of degree $j$, with rising factorials. We need strictly positive weights on the same points integrating the law of $X$ through degree $d$.
 
-For each fixed degree $d$, these moments through degree $d$ lie in the relative interior of the convex hull of the grid evaluations for all sufficiently fine grids. To see why, fix an open ball meeting the cube in its interior. The law of $X$ gives it a mass bounded below as the grid is refined. Choose a label with probabilities $W_i$ conditionally on $W$. It is uniform marginally. Given label $i$, $W_i$ has the increasing beta density with parameters $1+1\/n,1-1\/n$. Thus with uniformly positive probability the grid point lies in a smaller ball and its weight is sufficiently close to one.
+First use a product grid in the unit cube with coordinates $y=(1+cos theta)\/2$ at $theta=(j+1\/2)pi\/m$, $0<=j<m$, $m>d$. The uniform grid and independent arcsine coordinates have the same moments through degree $d$, by summing cosines. By taking logarithms of $B$, its coefficients through degree $d$ use only those uniform grid moments. We can therefore use the Dirichlet mean for the continuous base instead. On pages 24–26 we prove positivity for $m>=C_k d$. This gives $n=m^k$ points.
+
+One can find the grid without knowing $C_k$. Starting at $m=d+1$, test strict feasibility of the linear moment equations with the algebraic grid coordinates. After success, perturb to nearby rational points as on page 26.
+
+#pagebreak()
+#labeltext[VI   /   THE CONTINUOUS MEAN]
+= The density near the boundary <arc-density>
+
+#panel[
+Let $x_i=(1+cos theta_i)\/2$ with $0<=theta_i<=pi$. For the continuous mean below the density in $theta$ is bounded above and below by positive constants times
+$ delta=min_i min(x_i,1-x_i). $
+The constants depend on $k$. Even though the coordinate means are dependent, it is the nearest face that controls the density.
+]
+
+Starting with one, take masses $P$ by repeatedly breaking off an independent uniform fraction of what remains. For independent points with independent arcsine coordinates in $[0,1]$, let $X$ be their mean with these masses. Its #link("https://www.pdmi.ras.ru/~natalia/papers/mk.pdf")[Markov–Krein transform] is the one on page 23 with the uniform average of $log(1+l_i)$ replaced by the corresponding integral. Indeed approximate the base by increasingly fine grids. In a finite Dirichlet vector, choose an index with probabilities equal to its masses. Removing this size-biased choice leaves an independent renormalized Dirichlet vector with the remaining parameters. The selected mass has beta parameters $1+1\/n,1-1\/n$ by weighting its density. Any fixed number of successive fractions thus tend to independent uniforms, the selected labels tend to independent draws and the expected remaining mass tends to $2^(-j)$ after $j$ draws. Thus the size-biased lists converge in distribution in $ell^1$. Choosing one mass by size and sorting the renormalized remainder passes to this limit. Indeed truncate the choice to the first $j$ masses and then let $j$ tend to infinity. The chosen mass is uniform, independent of the sorted remainder, which has the law of sorted $P$.
+
+For one coordinate $Y$ this gives
+$ bb(E)(t+Y)^(-1)=exp(-integral_0^pi log(t+(1+cos theta)\/2) frac(dif theta,pi))
+ =frac(4,(sqrt(t)+sqrt(1+t))^2). $
+Differentiate the logarithm and match at infinity. This is the transform of the density $8 sqrt(y(1-y))\/pi$ on $[0,1]$, by the same integral of a reciprocal. In particular $bb(E)Y^(-4\/3)<infinity$.
+
+== Estimating the density
+For the lower bound let the first remaining mass be $u<delta\/2$. Conditional on the tail, $X=(1-u)V+u X'$ with $V$ an independent arcsine product. In each coordinate the two gaps to the endpoints change by at most a factor two. The conditional density at $x$ is at least a constant times that of $V$, uniform in angles. The event has probability $delta\/2$.
+
+For the upper bound select the largest mass. In the size-biased formula take the mass $a=1-u$ with $u$ uniform and independent tail masses $P'$. Keep $a>=u L$ and weight by $1\/a$, where $L>=J$ are the largest two tail masses after normalization. This counts the unique largest mass once. Here $a>=L\/2$. The variable $1\/L$ has all finite moments, since $L<r$ forces any fixed number of initial fractions to be below $2r$ for small $r$. Also $bb(E)J^(-t)<infinity$ for $t<1$ by retaining the first two masses.
+
+#pagebreak()
+#labeltext[VI   /   POSITIVE CUBATURE]
+= The grid size <grid-size>
+
+Condition on $u,P'$. The coordinates are independent. Write $Y'$ for one coordinate of the tail mean and $bb(E)'$ for conditional expectation. Uniformly in $r$,
+$ bb(E)' abs(r-Y')^(-1\/2) <= C L^(-1\/2) J^(-epsilon), quad epsilon=1\/(16 k). $
+Indeed convolve the two scaled arcsine densities with $abs(x)^(-1\/2)$ truncated at two, treating larger distances separately. Young’s inequality with reciprocal exponents $(1+epsilon)\/2,1-epsilon,(1+epsilon)\/2$ gives the bound by scaling. The remaining variables only translate the kernel.
+
+The density in the angle corresponding to $0<y<1$ is
+$ frac(sqrt(y(1-y)),pi) bb(E)' frac(1_(0<z<a),sqrt(z(a-z))), quad z=y-u Y'. $
+Read the integrand as zero outside the indicated interval. This density is at most $C L^(-1) J^(-epsilon)$. Split at $z=a\/2$. On the first half bound $sqrt(y\/z)$ directly for $y>=2u$ and use the convolution estimate at $r=y\/u$ otherwise. Reflect for the other half.
+
+For the coordinate nearest the boundary take $y=delta$ by reflection. If $a<2delta$ insert the factor $2delta\/a$ in the bound. Otherwise $a-z>=a\/2$ and integration in $u$ with the tail fixed uses
+$ integral_0^1 1_(u Y'<delta) sqrt(delta\/(delta-u Y')) dif u<=2delta\/Y'. $
+The product of all remaining factors, including $1\/a$, is bounded by $C_k L^(-k-3) J^(-k epsilon)$ with finite fourth moment. Hölder’s inequality with $bb(E)(Y')^(-4\/3)<infinity$ proves the upper bound.
+
+== Sampling on the angle grid
+Extend the density evenly to the torus. It is comparable to $w(theta)=min_i sin^2 theta_i$. For a trigonometric polynomial $P$ of degree at most $d$ per coordinate,
+$ integral abs(P) d^(-2)<= C_k integral abs(P) w. $
+Indeed delete strips of width $c_k\/d$ about the zeros of the sines. They carry at most half the unweighted integral for small $c_k$, by the one-variable bound of the supremum by $2d+1$ times the mean absolute value.
+
+Let $P_0$ sample $P$ at the nearest grid point on each cell. We have
+$ integral abs(P-P_0) w <= C_k d\/m integral abs(P) (w+d^(-2)). $
+To see this, reproduce $P$ by the Fourier multiplier $chi(j\/d)$ with $chi$ smooth, compactly supported and one on the unit cube and its reflections. The kernel gradient at displacement $z$ is bounded by $C_k d^(k+1)(1+d abs(z))^(-k-4)$ by finite differences of the coefficients. Indeed take $k+4$ differences in the largest coordinate, each gaining $1\/d$, and divide by the corresponding power of $abs(1-exp(i z_j))$. This bound persists up to constants within $O_k (1\/m)$ of $z$. Integrate using $w(y+z)<=2w(y)+2 abs(z)^2$.
 
 #pagebreak()
 #labeltext[VI   /   PRESERVING THE PARAMETERS]
-= From jets to equivalence
+= From positive weights to equivalence <jetproof>
 
-If the interior assertion failed along a sequence of finer grids, separation would give degree-at-most-$d$ polynomials nonnegative on the grids, with nonpositive expected value at $X$. Normalize their sup norms on the cube to one. By finite dimensionality a subsequence converges uniformly to a nonnegative polynomial of sup norm one. It is positive on some ball, contradicting the uniform mass estimate. For fine grids the monomial evaluation matrix has full row rank by interpolation in each variable.
+For $m$ a sufficiently large constant times $d$ we obtain, with $mu$ the angular law and $P$ a real polynomial in the cube coordinates of total degree at most $d$,
+$ integral abs(P-P_0) dif mu<=frac(1,3) integral abs(P) dif mu. $
+Thus the error $integral (P-P_0) dif mu$ is a linear functional of the sampled values of norm at most $1\/2$ in the discrete $L^1$ norm with cell masses. Extend it to all grid functions by Hahn–Banach. Add the correction to the cell masses. Each weight lies between one half and three halves of its cell mass. Fold the reflected cells back to the cube.
 
-Consequently there are strictly positive weights matching $B$ through degree $d$. A relative interior point admits a representation with all weights positive by subtracting a small fraction of the uniform barycenter before representing the remainder. Varying the weights at mass one now gives all small jets of $F_w$ with zero constant term, since the logarithm is invertible on these truncated series.
+Small rational perturbations of the grid preserve positive solvability. The moment matrix has full row rank by interpolation, so correct a small discrepancy on a fixed basis of columns. Both the matrix and the new target moments vary continuously. At rational points the equations are rational, hence admit positive rational weights.
+
+Varying the weights at mass one gives all small jets of $F_w$ with zero constant term by the geometric series and invertibility of the logarithm on jets. Conversely $n>=binom(d+k,k)$ by dimension. For $k=1$ even $m=d+1$ suffices. Use weights $2 sin^2 theta_j\/m$ by the density on page 24 and cosine exactness through degree $2m-1>=d+2$.
 
 == Central fiber
 Take $d=M+1$. Match the jet of $g=lambda(f(x,0)-f(0,0))$ for small $lambda>0$. With $J(g)$ the gradient ideal and $frak(m)$ the maximal ideal, length at most $M$ gives $frak(m)^M subset.eq J(g)$. The remainder $R=F_w-g$ belongs to $frak(m)^(M+2)$. Hence $R=b dot nabla g$ and $nabla R=C nabla g$, with $b$ vanishing to order two and $C$ to order one. Along $g+v R$, $0<=v<=1$, the analytic vector field $-(I+v C)^(-"T") b$ cancels the derivative in $v$. Its flow removes the remainder exactly.
@@ -821,7 +876,7 @@ Take the monic polynomial $P$ of degree $l-1$ orthogonal to lower degrees for $(
 These radii give Gauss–Radau quadrature. Interpolation at the $r_i$ integrates polynomials of degree at most $2 l-2$ exactly, by division by $(u-1)P(u)$. The weights are positive by applying exactness to squared cardinal polynomials. Spread each weight evenly on its circle. Writing $z=x+sqrt(-1)y$, both laws annihilate $z^a overline(z)^b$ for $a!=b$ and $a+b<=d$ by rotation. The remaining moments agree by quadrature.
 
 == Invertibility
-Group the same monomials by $a-b$ modulo $m$. Within a group all exponents $a+b$ are distinct by parity, since $m$ is odd and $d<m$. Residue zero gives $l$ powers. For $1<=j<m$, differences $j,j-m$ give $1+floor((d-j)\/2)$ and $1+floor((d-m+j)\/2)$ powers. Their sum is $l$ since $d=m-1$ or $m-2$. Angular Fourier inversion leaves a generalized Vandermonde matrix on the positive radii in each group, invertible by Descartes’ rule of signs. Small rational perturbations preserve invertibility and positivity of the unique moment solution, now rational by the expansion of $B$. The jet argument on page 24 finishes the construction.
+Group the same monomials by $a-b$ modulo $m$. Within a group all exponents $a+b$ are distinct by parity, since $m$ is odd and $d<m$. Residue zero gives $l$ powers. For $1<=j<m$, differences $j,j-m$ give $1+floor((d-j)\/2)$ and $1+floor((d-m+j)\/2)$ powers. Their sum is $l$ since $d=m-1$ or $m-2$. Angular Fourier inversion leaves a generalized Vandermonde matrix on the positive radii in each group, invertible by Descartes’ rule of signs. Small rational perturbations preserve invertibility and positivity of the unique moment solution, now rational by the expansion of $B$. The jet argument on page 26 finishes the construction.
 
 #pagebreak()
 #labeltext[VI   /   SHARPNESS IN ALL DEGREES]
@@ -847,7 +902,7 @@ The determinant of the scaled Jacobian is $h''(a_i) X^(n-1) G_i'(X)$, by differe
 #labeltext[VI   /   SHARPNESS IN ALL DEGREES]
 = Passing the example to a covariance model <lift>
 
-Use page 25 with $d=n+1$. In $S_w$ match the jet of $B+epsilon F$ through this degree for a small positive rational $epsilon$. Then the profile $log(S_w\/B)$ has total jet $epsilon F$ in $x,y,tau$ since $B(0)=1$ and $F$ is homogeneous. The inverse evaluation matrix, with the multinomial factors from the geometric series, gives weights polynomial in $c,tau$ over $QQ$. They stay positive for bounded $c$ and small $tau$ by positivity at $epsilon=0$.
+Use page 27 with $d=n+1$. In $S_w$ match the jet of $B+epsilon F$ through this degree for a small positive rational $epsilon$. Then the profile $log(S_w\/B)$ has total jet $epsilon F$ in $x,y,tau$ since $B(0)=1$ and $F$ is homogeneous. The inverse evaluation matrix, with the multinomial factors from the geometric series, gives weights polynomial in $c,tau$ over $QQ$. They stay positive for bounded $c$ and small $tau$ by positivity at $epsilon=0$.
 
 Substitute $x=tau X,y=tau Y$ and divide the gradient by $epsilon tau^n$. We get the previous system up to terms of order at least one in $tau$. Thus the sheets lift analytically with the indicated signs. Their series coefficients are meromorphic near the whole closed parameter interval by successive implicit solution.
 
@@ -924,7 +979,7 @@ For $B_1$ mix in a small mass at $(1,1,3)$. The derivative of the entropy sum is
 = Choosing the observation <boundaries>
 
 == All tensor powers and the real signs
-For the orders on page 29, the tensor square gives projected colengths nine and eight on the labels $(i,5-i)$. Theorem 11.14 gives the general recovery result.
+For the orders on page 31, the tensor square gives projected colengths nine and eight on the labels $(i,5-i)$. Theorem 11.14 gives the general recovery result.
 
 On page 22 take $t=plus.minus a$ with $0<a<1\/2$ transcendental. The absolute alternating counts are two and zero. Every projected colength in every power agrees, since each minor is polynomial in $tau$ with rational functions of $t$ as coefficients. In the common extension of Theorem 11.14 the residue field cannot be ordered. The ratio of the first two coefficients of the normal recovers a nonzero square on one path and a negative square on the other.
 
