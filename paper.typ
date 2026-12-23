@@ -112,7 +112,7 @@ The main theorem identifies a lattice minimum with a polynomial expression and a
 
 *Eliminating the internal coordinates.* #result("3.1") turns the simultaneous inequalities on minors into inequalities on invariant polynomials. The polynomial identities in #result("3.2") eliminate every auxiliary coordinate. The resulting compact polytope depends on the tensor through the orders of a finite list of polynomials. The entropy maximum in #result("3.3") gives both attainment and a description independent of the extension.
 
-*Multiplication.* The minimum determines one flag and one probability vector at each end of every edge. #result("4.3") tests optimality at each vertex using these data. The main step in #result("5.1") is to test the product even in bases mixing the two factors. A polynomial lifting argument and estimates on the dimensions of permutation orbits do this in arbitrary characteristic.
+*Multiplication.* The minimum determines one flag and one probability vector at each end of every edge. #result("4.3") tests optimality at each vertex using these data. The main step in #result("5.1") is to test the product even in bases mixing the two factors. We give a proof by determinants in all characteristics and a second proof from finite-place stars in #result("5.5").
 
 *Returning to the ground field.* #result("6.1") groups the summands of a tensor power by letter counts and descends the resulting decomposition. #result("6.3") gives the reverse estimate by annihilating low-rank summands from the leaves toward a root. Varying the edge lengths and the charges on the cuts then gives the duality of #result("6.2").
 
@@ -129,7 +129,9 @@ The local rules fix the value of a matrix. Nonlinear algebra enters when the int
 
 == Relation to previous work
 
-We use the local rules in #citekey("ATG"). At trivial valuation over $CC$, the normalized exponential gives the upper quantum functional for noncrossing cuts #citekey("VZ"). For singleton weights, quantum and support functionals agree #citekey("SDW"). The product step uses the method of Barez #citekey("Ba") and the prefix minors of Yan and Gan #citekey("YG"). Section 6 extends their slice rank comparisons to tree cuts. The interpolation in #result("7.1") uses exterior contractions as in #citekey("EG").
+We use the local rules of #citekey("ATG") with subtree length in place of planar half-perimeter. At trivial valuation over $CC$, Vrana and Zuiddam #citekey("VZ") already identify the largest spectral point under the weighted rank bound for noncrossing cuts. It is the upper quantum functional. For singleton cuts it agrees with the support functional #citekey("SDW").
+
+At finite places the star formula is the support function of Yan and Gan #citekey("YG") after normalization. Our product proof uses their prefix minors and the method of Barez #citekey("Ba"). The question here is how the same value on an arbitrary valued tree can be computed from integral representations, polynomial norms and decompositions over the ground field. Internal cuts in #result("6.3") require simultaneous control of cancellations. #result("7.1") uses exterior interpolation as in #citekey("EG").
 ] else [
 == Proof guide <guide>
 
@@ -162,9 +164,9 @@ Which classical invariants can be recovered from tensor values at specified plac
 For the roots $0,2$ take $v(2)=1$ and sites at pairwise distance one. The coefficient of $s$ in $(3\/2) log 2-f_s$ at zero for regular multiplication is $1\/2$ on a tripod and zero in the plane. For the action on the normalization the coefficients are $1\/2$ and $1\/3$. The application notes start here and include the calculations for #link(<real-application>)[real critical points].
 
 == Relation to previous work
-We use the local rules in #citekey("ATG"). The large-scale decay for two characters distinguishes a tree from a plane (#result("7.2")).
+We use the local rules of #citekey("ATG") with subtree length in place of planar half-perimeter. The large-scale decay for two characters distinguishes a tree from a plane (#result("7.2")).
 
-The three-site line at trivial valuation gives an edge case of Strassen's upper support functional #citekey("ALP"). For singleton weights the quantum functionals #citekey("CVZ") agree with support functionals over $CC$ #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for noncrossing cuts with the upper quantum functional #citekey("VZ"). For extension from a subtree (#result("8.2")) we adapt the interpolation argument of Winters #citekey("Win") to valuation rings. Using exterior interpolation #citekey("EG"), #result("7.1") gives a quantitative reconstruction from Koszul flattenings. For products we use the determinant and permutation method of Barez #citekey("Ba") and the prefix minors of Yan and Gan #citekey("YG"). We give a direct coefficient proof with exact letter counts.
+The three-site line at trivial valuation gives an edge case of Strassen's upper support functional #citekey("ALP"). For singleton weights the quantum functionals #citekey("CVZ") agree with support functionals over $CC$ #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for noncrossing cuts with the upper quantum functional #citekey("VZ"). For extension from a subtree (#result("8.2")) we adapt the interpolation argument of Winters #citekey("Win") to valuation rings. Using exterior interpolation #citekey("EG"), #result("7.1") gives a quantitative reconstruction from Koszul flattenings. For products we use the determinant and permutation method of Barez #citekey("Ba") and the prefix minors of Yan and Gan #citekey("YG"). We give a direct coefficient proof with exact letter counts. On stars at finite places the lattice minimum is the support function of Yan and Gan after normalization. Their product law also implies the prescribed-flag theorem in positive characteristic by #result("5.5").
 
 The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey("DM2") and are related to lattice optimization for the Dieudonné determinant #citekey("HI"). For the tropical entropy polynomial of #citekey("EM1") and #citekey("EM2"), #result("11.4") gives an exact comparison with tensor measurements over all scales.
 
@@ -411,6 +413,7 @@ Consequently on every extension the $h_N$ are uniformly Cauchy, by transferring 
 
 Thus extension from an algebraically closed base is given by evaluation of one metric for each format. The estimate uses only the local rules and involves no choice of a network.
 
+#if not foundation [
 == Extensions over an algebraic closure
 
 #prop("2.8", [Conjugacy])[
@@ -436,6 +439,7 @@ Sum with the coefficients $u_j$, using $h(C_(j N))=f(C_(j N))$, to get $N h(T)<=
 ]
 
 If a valued extension contains a fixed algebraic closure, its pointwise maximal extensions of a given functional are exactly the analytic extensions of the conjugate choices there. Indeed every extension is dominated by the analytic extension of its restriction. Comparable conjugate choices coincide since every individual array has a finite orbit.
+]
 
 = Polynomial measurements and attainment <polynomials>
 
@@ -769,6 +773,34 @@ Every support entry has a nonnegative weight on some leg. Hence the tensor is a 
 
 Taking the product of two minimal minimizing representations now preserves optimality. Cut ranks multiply, the Smith orders on each pairing are pairwise sums, and their probabilities and flags are exactly the product ones. Apply #result("5.1") to the reductions and then #result("4.3"). Since matrix costs add under products, this completes the proof that $F$ is a local functional.
 
+== Reduction to one finite place
+
+There is a second proof of #result("5.1") in positive characteristic. It uses only Sections 2–4 and the product theorem of Yan and Gan #citekey("YG"), Theorem 1.1 and Section 4.2.
+
+#prop("5.5", [Squares on stars])[
+Fix a prime $ell$. The following are equivalent for the lattice minimum $F$.
++ #result("5.1") holds in characteristic $ell$.
++ $F$ adds on products on all trees in residue characteristic $ell$.
++ $F(X ⊠ X)=2 F(X)$ over $QQ_ell$, $v(ell)=1$, on stars with all indices at the leaves, one or more unit arms and one further arm of length $s^2$, for each scale $s=1\/n$ with $n$ a positive integer.
+]
+#proof[
+By #result("4.3") the first implies the second, which implies the third. Assume the third. By #result("4.2"), $G=exp(F\/W)$ adds on full direct sums. Expand the square of $X ⊕ Y$ to get multiplicativity of $G$ on these stars.
+
+This extends to finite unramified extensions $E$. Indeed the direct sum of all conjugates of $X$ descends integrally. On each leg take the basis on the summand labels with columns $(sigma u_j)_sigma$, over the Galois group, where $u_j$ lift a residue field basis. The matrix is invertible on reduction by separability and the columns are fixed by the semilinear permutation of labels. Apply multiplicativity to the descended sums for $X,Y$. Every term in the expansion satisfies the upper bound by tensoring representations. Equality of the sums forces equality term by term.
+
+A counterexample to #result("5.1") would exist in this characteristic over $overline(bb(F)_ell)$ by quantifier elimination for algebraically closed fields. Indeed with fixed probabilities only finitely many support patterns are tested. Lift both tensors integrally in adapted coordinates to such an $E$ with sufficiently large residue field. Use each lift as center, the passive space at the center, identity leaves and diagonal orders $-n log p_(i j)$ on the unit arms, allowing real orders. These representations have cost zero and are optimal by #result("4.3"). The active ranks are full by positivity.
+
+Along a subsequence all orders in both inputs are within $o(1)$ of integers. Take unbounded differences of indices along a subsequence on which the orders converge modulo one. Round, using powers of $ell$ over $E$. Changing orders by at most $epsilon$ costs at most $s epsilon$ per leg by integral restriction after scalar shifts in both directions. Moving the passive space of dimension $d$ to the extra leaf changes $F$ by at most $s^2 log d$ by #result("3.3") and zero-edge contraction. Apply the product law over $E$ and undo both changes on each input and on the product. Thus the original product has minimum $o(s)$.
+
+But failure gives adapted product coordinates and weights $q$ with nonnegative support sums and $sum_(i j) r_(i j) q_(i j)<0$ for the product probabilities $r$. Lift these changes $C$ over $E$ in block lower triangular form. For the corresponding diagonal $D$, $D C D^(-1)$ is integrally invertible since $C_(i j)!=0$ implies $v(D_i)>=v(D_j)$. Thus we may use the changed center keeping $D$. Coefficients vanishing on reduction have order at least one. Adding orders $u q$ at the center and subtracting them on the edges keeps the center integral for fixed sufficiently small $u>0$. This gives cost
+$ sum_i log sum_j r_(i j) exp(s u q_(i j))=s u sum_(i j) r_(i j) q_(i j)+O(s^2), $
+contradicting the minimum $o(s)$.
+]
+
+To apply #citekey("YG") take $theta=w\/W$, $lambda=s\/W$. On these stars $F=W L_v$ in their notation. Indeed Smith reduction makes the leaves coordinate identities in integral physical bases $B$ after absorbing integral factors into the edges and padding. A center is integral precisely when $sum_i d_(i j_i)<=v((B X)_j)$ for the diagonal orders $d$. For fixed $B$ the infimum of the sum of edge costs is
+$ max_P (sum_i w_i H(P_i)-s bb(E)_P v((B X)_j)) $
+over laws on the support of $B X$. Indeed in convex duality strict feasibility holds for sufficiently negative orders. The multipliers divided by $s$ must sum to one by translation on one leg, and log-sum-exp gives the marginal entropies. Take the infimum over $B$. Rounding orders down to rationals allows the algebraic closure by quantifier elimination as in #result("2.4"). Thus their product law supplies the third condition.
+
 = Maximality and partition rank on a tree <rigidity>
 
 == Descent of the upper bound
@@ -1026,7 +1058,6 @@ $ e(x)<=frac(D epsilon,l)+frac(x(D-x),D)(s_+-s_-). $ <slope-error>
 If $e$ vanishes identically we are done. Otherwise let $E=max e$. Since $e$ vanishes at both ends and is $2Q$-Lipschitz, $E<=D Q$. On the interval of radius $rho=E\/(4 Q)$ centered at a maximizer, $e>=E\/2$ and each endpoint of the segment is at least $rho$ away. For $l<=rho$ the integral of $s_+-s_-$ over this interval is at most $2 Q l$. Indeed $s_+-s_-$ is the average for $0<=u<=l$ of $h'(x+u)-h'(x-u)$, whose integral is bounded by $4 Q u$ by cancellation and Lipschitz continuity. Average the last displayed estimate with $l=rho E\/(D Q)$. This gives $E\/2<=4 D^2 Q^2 epsilon\/E^2+E\/4$, proving the bound.
 ]
 
-#if foundation { pagebreak(weak: true) }
 #proof(of: [the path assertion of #result("A")])[
 The values at the two extreme sites alone are forced by Smith reduction. For any other site use #result("7.1") to eliminate one grouped interior leg. All tensors in the lower approximations have fewer sites. Induction determines the value. In particular for three sites $f(cal(K)_(m,k)(T))=L_(D,s)(cal(K)_(m,k)(T))$, so the computation involves only Smith orders of explicit matrices.#if not foundation [ For these three sites #result("8.11") improves the error to $O(log(m+1)\/m)$ and gives an alternative using generic slices.]
 ]
@@ -5136,6 +5167,6 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 #bib("Val")[The Stacks Project Authors. _Valuation rings._ #link("https://stacks.math.columbia.edu/tag/00IA")[Lemma 10.50.2, Tag 00IA].]
 #bib("VZ")[P. Vrana and J. Zuiddam. _The asymptotic spectrum of tensors is connected._ #arxiv("2611.34664"), Theorems 1.9 and 3.1.]
 #bib("Win")[J. Winters. #link("https://hexagonmath.org/pdf/2612.05054v1")[_Contractibility of the asymptotic spectrum of tensors over arbitrary fields._] Hexagon 2612.05054v1, Theorem 1 and Lemmas 2–4.]
-#bib("YG")[R. Yan and T. Gan. _Approximate slice rank at finite and infinite places._ #arxiv("2612.27001"), Theorems 1.1, 1.2 and 5.1, Section 3 and Lemma 4.1.]
+#bib("YG")[R. Yan and T. Gan. _Approximate slice rank at finite and infinite places._ #arxiv("2612.27001"), Theorems 1.1, 1.2 and 5.1, Section 3, Lemma 4.1 and Section 4.2.]
 #bib("Zho")[H. Zhou. _Asymptotic spectral geometry and the complexity of tensors._ #arxiv("2611.38525"), Theorem 3.24 and Corollary 4.8.]
 #bib("Zui")[J. Zuiddam. #link("https://staff.fnwi.uva.nl/j.zuiddam/diss/diss_v2.pdf#page=40")[_Algebraic complexity, asymptotic spectra and entanglement polytopes._] PhD thesis, University of Amsterdam, 2020 revision, Theorem 2.13 and Corollaries 2.14, 2.18.]
