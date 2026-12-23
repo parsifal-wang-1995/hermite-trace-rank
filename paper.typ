@@ -1321,37 +1321,56 @@ $ f(V)>=w_j log d_j+w_k log d_k+w_i (log d_j-log d_k)-o(N). $
 Interchange $j,k$ and use $N f(T)>=f(V)+a$ by projection. Divide by $N$ to get the claim. For the last bound use $min_i w_i h_i<=sum_i w_i h_i\/3$.
 ]
 
-== An improvement for the equal-arm test
+== A lower bound for all trilinear spectral points
 
-We can strengthen the last estimate for the ordinary test in #result("6.13"). Use arms of length one and put $Phi=exp(f\/3)$. Let $s_0$ be the slice rank over the algebraic closure. For a trilinear array this is the least total number of coordinates, counted on the three legs, whose slices cover the support in some bases. Indeed the individual vector factors of a slice decomposition can be put into coordinate spans.
+We can strengthen the equal-arm estimate using ordinary asymptotic subrank $tilde(Q)$ itself. Recall that slice rank is the least total number of coordinates, counted over the legs, whose slices cover the support in some bases. Indeed the vector factors of a slice decomposition can be put into coordinate spans.
 
-#cor("6.14A", [Triangular blocks])[
-For an ordinary trilinear tensor $T$ over any field, and integers $h,D>=1$,
-$ s_0 (T)>= D h 3^h quad ==> quad Phi(T)^3>= D^2 h^3 3^(2h-2). $ <block-bound>
+#theorem("6.14A", [A logarithmic gain for asymptotic subrank])[
+Let $T$ be trilinear over any field and $S$ its slice rank over the algebraic closure. Uniformly as $S$ tends to infinity,
+$ tilde(Q)(T)^3 >= (1\/2-o(1)) S^2 log S. $
+More precisely take a nonempty set $P$ of pairs of positive integers closed under decreasing either index. Let $a,b$ be the numbers of rows and columns and $m=abs(P)$. For every probability law $p$ on $P$ with marginals $p_1,p_2$,
+$ m+a+b<=S quad ==> quad
+ 3 log tilde(Q)(T)>=H(p)+H(p_1)+H(p_2). $ <block-bound>
 
-For the semistable $n times n times n$ tensors of #result("6.13"), uniformly in the tensor, field and functional,
-$ (1\/(9 log 3)-o(1)) n^2 log n <= Phi(T)^3 <= n^3. $
-Moreover $f(T)-2 log n$ has an absolute lower bound $(log 3)\/64$ for $n>=2$. These lower bounds also hold for primitive valued tensors with such a reduction.
+For semistable $n times n times n$ tensors with $n>=2$ and any ordinary functional on a tripod with unit arms this gives
+$ 2 log n+log log n-O(1)<=3 log tilde(Q)(T)<=f(T)<=3 log n. $
+Moreover $f(T)-2 log n>= (log 2)\/20$, also for primitive valued lifts of such tensors.
 ]
 
+Compare Briët, Christandl, Leigh, Shpilka and Zuiddam #citekey("BCL"), Remark 6.11, for a constant times the two-thirds power of slice rank. Here $S$ measures *one copy* after extension to the algebraic closure. The logarithmic gain disappears on taking roots of increasing powers and thus leaves open their Problem 1.2 about equality of the two asymptotic ranks.
+
 #proof[
-*Independent entries.* Extend to an algebraically closed field by #result("2.4"). Write $T$ as a bilinear map $U times V arrow.r A$. Consider $m$ prescribed distinct pairs $(i,j)$ using $b$ first labels. If
-$ 2(m-1)+b<=s_0 (T), $
-then for generic choices of vectors $u_i,v_j$ the $m$ values $T(u_i,v_j)$ are independent.
+*Independent entries.* Work over the algebraic closure. Regard $T$ as a bilinear map $U times V arrow.r A$. Take $m$ different pairs of indices using $a$ first and $b$ second indices, with $m+a+b<=S$. We claim that the $m$ values $T(u_i,v_j)$ are independent for generic vectors $u_i,v_j$.
 
-First, the locus of $u$ with $"rank" T(u,-)<=r$ has codimension at least $s_0 (T)-2r$. This is the tangent-space argument of Cohen and Moshkovitz #citekey("CM"). On a largest component take a smooth point of maximal rank $r'<=r$. Along its tangent space all maps send the kernel at that point into the image there, by differentiating the $(r'+1)$-minors in adapted bases. Thus on the tangent space and kernel the values are in an $r'$-space. Covering the other coordinates costs the codimension of the component plus $r'$ slices, proving the bound.
+For $r>=1$ consider
+$ F(x,y)=sum_(i=1)^r T(x_i,y_i), quad x in U^r, quad y in V^r. $
+We show that the zero set has codimension at least $r S\/(r+1)$. Stratify $x$ by the rank $l$ of $F(x,-)$. On a component of codimension $c$ take a smooth point and write $P′$ for the tangent space there, $Q$ for the kernel of $F(x,-)$ and $L$ for its image. Then $F(P′,Q) subset.eq L$ by differentiating the $(l+1)$-minors in adapted bases, as in the tangent argument of Cohen and Moshkovitz #citekey("CM").
 
-Consequently the span of $b$ generic $u_i$ avoids the locus for $r=m-1$ except at zero, by projective dimension. Fix these independent $u_i$. Let $C$ have columns the $m$ selected values, choosing the $v_j$ to maximize its rank. If $C$ has a nonzero relation $(a_(i j))$, vary a single $v_j$ with a nonzero coefficient in this relation. The same tangent calculation sends the relation into the image of $C$. Hence
-$ T(sum_i a_(i j)u_i,V) subset.eq "im" C, $
-contradicting the choice of the first vectors. Use zero coefficients at unselected pairs.
+Take $P_i$ to be the $i$th coordinates of vectors of $P′$ zero before $i$, and $Q_i$ the analogous spaces for $Q$ with zeros after $i$. Only one coordinate contributes in the pairing, so $T(P_i,Q_i) subset.eq L$. Thus
+$ S<= "codim" P_i+"codim" Q_i+l. $
+Sum over $i$. The two codimension sums are $c,l$ by elimination. Hence $r S<=c+l+r l<=(r+1)(c+l)$, and $c+l$ is the codimension of this piece of the zero set by the fiber dimension.
 
-*The selection.* Use $h$ groups on each input. For $0<=i<h$ take group sizes $3^i$ and $D 3^(h-1-i)$ respectively. Select all pairs of groups $i<=j$. Then
-$ b=(3^h-1)\/2, quad m=D sum_(i<=j) 3^(h-1+i-j)=D ((2h-1)3^h+1)\/4. $
-Thus the #link(<block-bound>)[hypothesis] gives independence. Apply a map on the output sending selected values in equal groups to distinct basis vectors and the other selected values to zero. On input groups $i,j$ put weights $i,-j$. All remaining terms have nonnegative weight. Extract weight zero by the power argument of #result("6.4"). This gives a full direct sum of $h$ blocks. Each block is the product of wires of the two group sizes joining the output to the respective inputs, so each contributes $(D 3^(h-1))^(2\/3)$ to $Phi$. This proves the first assertion.
+A fixed nonzero relation on the $m$ pairs with coefficient matrix of rank $r$ imposes just such a condition after invertible changes of the two vector lists. The projective family of relations of this rank has dimension at most $min(m,r(a+b))-1$, by matrix factorization. This is strictly below $r S\/(r+1)$ since $m+a+b<=S$. The incidence variety therefore cannot dominate the space of vector lists. This proves the claim.
 
-*Semistability.* The slice rank is $n$. Indeed a smaller cover would violate the uniform weight test by putting one on its coordinates and zero elsewhere. Choose $h$ maximal with $h^2 3^h <=n$ and $D=floor(n\/(h 3^h))$. Then $h log 3\/log n arrow.r 1$ and $D h 3^h\/n arrow.r 1$, giving the asymptotic bound. For a uniform strict improvement apply the block estimate to the $64$th power, semistable by #result("5.1"). Use $h=32$ and $D=floor(n^64\/(h 3^h))>=32$ since $2^64>=32^2 3^32$. Thus
-$ exp(64(f(T)-2 log n))>=frac(32,9)(32\/33)^2>3. $
-Finally apply #result("6.7") to pass to valued lifts.
+*Three choices of output.* For the pairs in $P$ send the independent values on the output to distinct basis vectors $e_(i j)$. Let $d_i$ be the row lengths. Put weights $-d_i,j$ on the inputs and $d_i-j$ on output coordinate $(i,j)$. All output weights are nonnegative. On the selected pairs the total weight is zero, and on an unselected pair the input weights alone have positive sum. Thus the minimum-weight part is
+$ R_P=sum_((i,j) in P) e_i ⊗ e_j ⊗ e_(i j). $
+
+Use this construction in the three cyclic orders on three copies of $T$. For every ordinary spectral point $Psi$ on the three legs, $Psi(T)^3>=Psi(Y)$ where $Y$ is the grouped product of the three cyclic versions of $R_P$. Indeed $Psi$ extends to the algebraic closure by the ordinary scalar extension argument of #result("2.4"), and the extraction in #result("6.4") uses only restriction and ordinary subadditivity. Minimize by subrank duality #citekey("Zui") to get $tilde(Q)(T)^3>=tilde(Q)(Y)$.
+
+The support of $R_P$ is tight. The integer labels $(b+1)i$, $j$, $-(b+1)i-j$ are injective on their respective legs and sum to zero. Products retain tightness by using sufficiently separated digit places. The product law on the support of $Y$ from three copies of $p$ gives entropy $H(p)+H(p_1)+H(p_2)$ at every leg. Apply Strassen's theorem on tight three-tensors #citekey("CVZ"), Theorem 4.4 and Corollary 4.5, to prove the #link(<block-bound>)[finite bound].
+
+*Choice of pairs.* Put $x=log S$, $L=floor(S\/(x+3))$ and take $P$ given by $i j<=L$. Then $m+a+b<=L(log L+3)<=S$ for large $S$. Set $u_i=i-1\/2$ and
+$ p_(i j)=u_i u_j\/Z, quad Z=sum_((i,j) in P) u_i u_j
+ =frac(1,2) sum_(i=1)^L u_i floor(L\/i)^2 >= frac(L^2,2)(log L-3). $
+For the inequality use $floor(t)^2>=t^2-2t$ and $sum_(i>=1) i^(-2)<=2$. Each marginal mass at $i$ is at most $L^2\/(2 Z u_i)$. Thus on the support the product of the joint mass and the two marginal masses is at most $L^4\/(4 Z^3)$. Taking the expected negative logarithm gives
+$ tilde(Q)(T)^3>=4 Z^3\/L^4>=frac(L^2,2)(log L-3)^3. $
+This proves the claimed rate.
+
+The constant $1\/2$ is optimal for the #link(<block-bound>)[entropy estimate] alone. For any allowed $P$ put $B=sum_(j=1)^b 1\/u_j$. Bound the two marginal entropies by cross entropies against $d_i\/m$ and $1\/(B u_j)$ respectively. By Gibbs,
+$ exp(H(p)+H(p_1)+H(p_2))<=sum_((i,j) in P) frac(m B u_j,d_i)=frac(m^2 B,2), $
+and $B<=log m+O(1)$.
+
+*Semistability.* Here $S=n$ by the uniform weight test and $exp(f\/3)$ is a spectral point. For the absolute improvement take the $40$th power, still semistable by #result("5.1"). Use $S=n^40$ and $x=log S>27$. Then $L>=S\/(x+4)$, $log L-3>=3x\/4$ and $x+4<=7x\/6$. Our lower bound on cubed subrank therefore exceeds $4 S^2$. Taking logs and dividing by $40$ gives the assertion. Apply #result("6.7") to pass to valued lifts.
 ]
 
 == Recovering tensor values from finite orders
@@ -3653,6 +3672,7 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #bib("ATG")[OpenAI. _Simultaneous adelic comparison and arithmetic tensor geometry._ 14 Dec. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L1208")[Sections A1–A4], #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L3535-L3670")[D2], and #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5821-L5937")[F6].]
 #bib("Ba")[S. Barez. _Tensor semistability and asymptotic slice rank over arbitrary fields._ #link("https://hexagonmath.org/pdf/2612.01299v1")[Hexagon 2612.01299v1], Theorems A and B.]
 #bib("BC")[J.-B. Bost and H. Chen. _Concerning the semistability of tensor products in Arakelov geometry._ #arxiv("1203.0216"), Proposition 4.2.]
+#bib("BCL")[J. Briët, M. Christandl, I. Leigh, A. Shpilka and J. Zuiddam. _Discreteness of asymptotic tensor ranks._ Discrete Analysis, 2025:15. #arxiv("2306.01718"), Problem 1.2 and Remark 6.11.]
 #bib("BE")[S. Boucksom and D. Eriksson. _Spaces of norms, determinant of cohomology and Fekete points in non-Archimedean geometry._ #arxiv("1805.01016"), Definitions 5.2, 7.2 and 9.6, Theorem A.]
 #bib("BFG")[P. Bürgisser, C. Franks, A. Garg, R. Oliveira, M. Walter and A. Wigderson. _Efficient algorithms for tensor scaling, quantum marginals and moment polytopes._ #arxiv("1804.04739"), Theorem 2.4 and Proposition 2.9.]
 #bib("BGM")[S. Boucksom, W. Gubler and F. Martin. _Differentiability of relative volumes over an arbitrary non-Archimedean field._ #arxiv("2004.03847"), Theorem A.]

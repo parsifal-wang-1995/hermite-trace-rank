@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 134 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
+[**Paper** · 135 pages](paper.pdf) · [**Application notes** · 30 pages](notes.pdf)
 
 The minors of a matrix determine its Smith orders. What is the corresponding measurement for a tensor? In [arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L122-L238) the indices have positions. Put them on a metric tree. Each edge then gives a matrix by grouping the indices on either side.
 
@@ -16,15 +16,21 @@ The minors of a matrix determine its Smith orders. What is the corresponding mea
 
 Over trivially valued $\mathbb C$, the normalized exponential agrees with the [upper quantum functional for noncrossing cuts](https://arxiv.org/abs/2611.34664). On a star with trivial valuation the third description recovers [weighted slice rank asymptotics](https://hexagonmath.org/pdf/2612.01299v1).
 
-At tensor power $N$ the error in the normalized log cost is $O(\log(N+1)/N)$ over fields of characteristic zero, including $p$-adic fields, and for stars in every characteristic. [Proposition 6.20](paper.pdf#page=55)
+At tensor power $N$ the error in the normalized log cost is $O(\log(N+1)/N)$ over fields of characteristic zero, including $p$-adic fields, and for stars in every characteristic. [Proposition 6.20](paper.pdf#page=56)
 
-**Why use the whole tree?** On a three-site path two tensors have Smith orders $0,1$ on *both* cuts. Require the error on $N$ copies to have order greater than $N/2$. The least sum of cut ranks grows at different exponential rates, $\log 2$ and $H(3/4,1/4)$. [Theorem 6.21](paper.pdf#page=58) describes the simultaneous constraints. [Theorem 6.22](paper.pdf#page=59) recovers the precision curve and gives the calculation, extending the finite-place [slice rank formula of Yan and Gan](https://arxiv.org/abs/2612.27001) to tree cuts.
+**Why use the whole tree?** On a three-site path two tensors have Smith orders $0,1$ on *both* cuts. Require the error on $N$ copies to have order greater than $N/2$. The least sum of cut ranks grows at different exponential rates, $\log 2$ and $H(3/4,1/4)$. [Theorem 6.21](paper.pdf#page=59) describes the simultaneous constraints. [Theorem 6.22](paper.pdf#page=60) recovers the precision curve and gives the calculation, extending the finite-place [slice rank formula of Yan and Gan](https://arxiv.org/abs/2612.27001) to tree cuts.
 
 On a line the rules force $\Pi$. **Uniqueness on branching trees is open.** [Theorem 6.17](paper.pdf#page=50) gives a continuous path from every functional to $\Pi$ at fixed field, tree and scale. [Corollary 6.19](paper.pdf#page=55) computes the interval of possible values.
 
-[Theorem 6.12](paper.pdf#page=39) tests reduction to the residue field. [Theorem 6.13](paper.pdf#page=42) reduces star uniqueness to semistable tensors. In characteristic zero it suffices to test nonzero invariant tensors on rectangular Specht modules. [Corollary 6.13A](paper.pdf#page=44) For an ordinary semistable $n\times n\times n$ tensor on a tripod with unit arms, [Corollary 6.14A](paper.pdf#page=46) gives
+[Theorem 6.12](paper.pdf#page=39) tests reduction to the residue field. [Theorem 6.13](paper.pdf#page=42) reduces star uniqueness to semistable tensors. In characteristic zero it suffices to test nonzero invariant tensors on rectangular Specht modules. [Corollary 6.13A](paper.pdf#page=44)
 
-$$2\log n+\log\log n-O(1)\le f(T)\le\Pi(T)=3\log n.$$
+For a trilinear tensor over any field, let $S$ be the slice rank of one copy over the algebraic closure. [Theorem 6.14A](paper.pdf#page=46) gives a lower bound for ordinary asymptotic subrank with a logarithmic gain over [Briët et al., Remark 6.11](https://arxiv.org/pdf/2306.01718#page=45).
+
+$$\widetilde Q(T)^3\ge (1/2-o(1)) S^2\log S.$$
+
+For an ordinary semistable $n\times n\times n$ tensor on a tripod with unit arms, the resulting bounds are
+
+$$2\log n+\log\log n-O(1)\le 3\log\widetilde Q(T)\le f(T)\le\Pi(T)=3\log n.$$
 
 ## From the theorem to examples
 
@@ -37,11 +43,11 @@ Start with [two roots, 0 and 2](notes.pdf#page=4). Normalize $v(2)=1$ and put th
 | Multiplication on the order | 1/2 | 0 |
 | Evaluation on the normalization | 1/2 | 1/3 |
 
-[Theorem D](paper.pdf#page=68) explains the tripod column through the trace discriminant. In the plane, see [Theorem 10.2](paper.pdf#page=94) for multiplication and [Theorem 11.8](paper.pdf#page=110) for the exterior angle.
+[Theorem D](paper.pdf#page=69) explains the tripod column through the trace discriminant. In the plane, see [Theorem 10.2](paper.pdf#page=94) for multiplication and [Theorem 11.8](paper.pdf#page=111) for the exterior angle.
 
-* **Reconstruction.** [One copy](notes.pdf#page=29) can miss an unbounded difference in multiplication values. [Theorem 9.14](paper.pdf#page=84) recovers the largest regular value at all scales from one finite power. [Theorem 9.16](paper.pdf#page=87) treats arbitrary labelled configurations.
+* **Reconstruction.** [One copy](notes.pdf#page=29) can miss an unbounded difference in multiplication values. [Theorem 9.14](paper.pdf#page=84) recovers the largest regular value at all scales from one finite power. [Theorem 9.16](paper.pdf#page=88) treats arbitrary labelled configurations.
 * **Real statistics.** In [one covariance model](notes.pdf#page=21), two positive sample paths have absolute alternating Morse counts **2 and 0**. The unsigned valuation vectors agree on [every power](notes.pdf#page=30). One signed test separates the paths. [Theorem 9.15](paper.pdf#page=87)
-* **Other links.** [Theorem C](paper.pdf#page=63) recovers semisimplification through matrix semi-invariants. [Theorem 9.6](paper.pdf#page=75) relates Tor lengths to the discriminant. [Theorem I](paper.pdf#page=123) identifies feasible joint marginal spectra with the support of a Monge–Ampère measure.
+* **Other links.** [Theorem C](paper.pdf#page=63) recovers semisimplification through matrix semi-invariants. [Theorem 9.6](paper.pdf#page=75) relates Tor lengths to the discriminant. [Theorem I](paper.pdf#page=124) identifies feasible joint marginal spectra with the support of a Monge–Ampère measure.
 
 ## Sources and history
 
