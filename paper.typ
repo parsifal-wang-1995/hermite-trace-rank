@@ -12,7 +12,7 @@
 #set page(paper: "a4", margin: (top: 24mm, bottom: 23mm, x: 26mm),
   header: context if counter(page).get().first() > 1 [
     #set text(size: 9pt, fill: quiet)
-    #smallcaps(title) #h(1fr) #link(<roadmap>)[#smallcaps[Main results]]
+    #smallcaps(title) #h(1fr) #link(<guide>)[#smallcaps[Proof guide]]
     #v(-4pt)
     #line(length: 100%, stroke: rule)
   ],
@@ -71,7 +71,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* The local rules of arithmetic tensor geometry admit a largest functional on each metric tree. We prove three equivalent descriptions by minimizing over lattices, interpolating matrix metrics and measuring the growth of partition rank. Interpolation preserves products precisely for noncrossing cuts. In characteristic zero one tree attains the unrestricted partition rank growth rate in every order. On four sites seven tensors test a universal comparison of tree values over every valued field. We recover invariants of finite algebras from multiplication tensors and identify a Monge–Ampère measure with the joint marginal law of a Haar-random complex tensor. In a real statistical model, signs distinguish two paths with identical valuation vectors on every power.
+  *Abstract.* The local rules of arithmetic tensor geometry admit a largest functional on each metric tree. We prove three equivalent descriptions by minimizing over lattices, interpolating matrix metrics and measuring the growth of partition rank. Interpolation preserves products precisely for noncrossing cuts. In characteristic zero one tree attains the unrestricted partition rank growth rate in every order. We obtain finite tests for comparing different trees from entropy inequalities valid in every characteristic. We recover invariants of finite algebras from multiplication tensors and identify a Monge–Ampère measure with the joint marginal law of a Haar-random complex tensor. In a real statistical model, signs distinguish two paths with identical valuation vectors on every power.
 ]
 
 = Introduction <intro>
@@ -85,29 +85,67 @@ In arithmetic tensor geometry the indices occupy sites. The cost of a shared sum
 Fix a complete nonarchimedean field with $abs(a)=exp(-v(a))$. Take $T!=0$ and give its spanning tree positive lengths $w_e$ of sum one. Suppress degree-two vertices with no physical leg. Write
 $ R_e (Y)=sum_j exp(-s alpha_j (M_e (Y))), quad
   norm(P)_e=sup_(Y!=0) frac(abs(P(Y)),R_e (Y)^(N\/s)) $
-for a homogeneous polynomial $P$ of degree $N$, allowing valued extensions in the supremum. In a power we use the grouped legs.
+for a homogeneous polynomial $P$ of degree $N$, allowing valued extensions in the supremum. Group corresponding legs in tensor powers.
 
 *Main theorem.* The local rules of #result("2.1") admit a pointwise largest log value $Pi$. It satisfies
 $ Pi(T)&=min sum_e w_e log sum_j exp(-s alpha_j (D_e)\/w_e) \
  &=sup_(N>=1,P!=0) frac(s,N) log frac(abs(P(T)), product_e norm(P)_e^(w_e)) \
  &=max_a (lim_(N arrow.r infinity) frac(1,N) log inf_(T^(⊠ N)=sum_e Y_e) sum_e exp(N a_e) R_e (Y_e) - w dot a). $ <central-formulas>
 
-Minimize over valued extensions using integral vertex tensors and edge matrices $D_e$. The optimal lattices are canonical up to rescaling in a fixed minimal representation (#result("A")). The polynomial formula is maximal plurisubharmonic interpolation of the matrix metrics (#result("3.5")). It respects tensor products exactly for noncrossing cuts (#result("3.6")). In the last formula $a$ ranges over real charges on the cuts. Each summand is measured on just one cut. #result("6.9") proves the limit and recovers the growth rates from the minima in turn.
+Minimize over valued extensions using integral vertex tensors and edge matrices $D_e$. The optimal lattices are canonical up to rescaling in a fixed minimal representation (#result("A")). The polynomial formula is maximal plurisubharmonic interpolation of the matrix metrics (#result("3.5")). It respects tensor products exactly for noncrossing cuts (#result("3.6")). In the last formula $a$ ranges over real charges on the cuts. Each summand is measured on just one cut. #result("6.2") proves the limit and recovers the growth rates from the minima in turn.
 
 For total length $W$ divide lengths and scale by $W$ and multiply the result by $W$. On a line every local functional is forced to equal $Pi$. On branching trees uniqueness remains open.
 
 #pagebreak(weak: true)
+== Proof guide <guide>
+
+The #link(<central-formulas>)[main theorem] identifies one lattice minimum with an intrinsic polynomial expression and a growth rate over the ground field. Its proof occupies Sections 2–6.
+
+#let page-at(loc) = context {
+  let dest = query(loc).first().location()
+  link(dest, text(str(dest.page())))
+}
+#block(above: 9pt, below: 11pt)[
+  #set text(size: 10.6pt)
+  #table(columns: (18%, 73%,9%), stroke: (x: none, y: 0.45pt + rgb("#cdd9d9")),
+    inset: (x: 4pt, y: 4pt), align: (left, left, right),
+    table.header([*Sections*], [*Question and main result*], [*Page*]),
+    [#link(<tree>)[2–3]], [How are the lattices measured? #result("A") gives the minimum. #result("3.3") and #result("3.5") express it using polynomials.], [#page-at(<tree>)],
+    [#link(<optimum>)[4–5]], [Why does the minimum satisfy the local rules? #result("4.3") tests one vertex. #result("5.1") handles products.], [#page-at(<optimum>)],
+    [#link(<rigidity>)[6]], [Why is it largest? #result("6.1") descends the bound. #result("6.2") proves rank duality and completes the main theorem. #result("6.5") fixes the precision.], [#page-at(<rigidity>)],
+    [#link(<uniqueness>)[7–8]], [What freedom remains? #result("7.10") tests uniqueness and #result("8.2") extends values from subtrees.], [#page-at(<uniqueness>)],
+    [#link(<inverse>)[9–11]], [Which algebraic data can one reconstruct? #result("B") through #result("E") treat actions, the discriminant and labelled evaluation.], [#page-at(<inverse>)],
+    [#link(<plane>)[12–14]], [How do positions and places affect the answer? #result("F") and #result("13.8") treat planar collisions. #result("G") compares heights.], [#page-at(<plane>)],
+    [#link(<energy>)[15–16]], [How do marginal spectra enter the metric? #result("H") and #result("I") identify a relative energy and a measure.], [#page-at(<energy>)],
+    [#link(<unrestricted>)[17–18]], [What if all cuts are allowed? #result("J") gives the characteristic-zero rate. #result("K") selects one tree.], [#page-at(<unrestricted>)],
+    [#link(<comparisons>)[19]], [Which geometric comparisons hold for every tensor? #result("L") and #result("M") give finite tests.], [#page-at(<comparisons>)] )
+]
+
+== What the tensor measurement adds
+
+Which classical invariants can be recovered from tensor values at specified placements and scales? Conversely, when do the invariants determine every such value? These questions already differ for split commutative orders.
+
+For the roots $0,2$ take $v(2)=1$ and sites at pairwise distance one. The coefficient of $s$ in $(3\/2) log 2-f_s$ at zero for regular multiplication is $1\/2$ on a tripod and zero in the plane. For the action on the normalization the coefficients are $1\/2$ and $1\/3$. The application notes start here and include the calculations for #link(<real-application>)[real critical points].
+
+== Relation to previous work
+We use the local rules in #citekey("ATG"). The large-scale decay for two characters distinguishes a tree from a plane (#result("7.2")).
+
+The three-site line at trivial valuation gives an edge case of Strassen's upper support functional #citekey("ALP"). For singleton weights the quantum functionals #citekey("CVZ") agree with support functionals over $CC$ #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for noncrossing cuts with the upper quantum functional #citekey("VZ"). For extension from a subtree (#result("8.2")) we adapt the interpolation argument of Winters #citekey("Win") to valuation rings. Using exterior interpolation #citekey("EG"), #result("7.1") gives a quantitative reconstruction from Koszul flattenings. The proof of the product rule extends a determinant and permutation argument of Barez #citekey("Ba") to prescribed flags. We give a proof of the coefficient step in positive characteristic.
+
+The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey("DM2") and are related to lattice optimization for the Dieudonné determinant #citekey("HI"). For the tropical entropy polynomial of #citekey("EM1") and #citekey("EM2"), #result("11.4") gives an exact comparison with tensor measurements over all scales.
+
+#pagebreak(weak: true)
 == Two actions of a finite algebra
 
-A split order $B$ of rank $n$ is a full lattice of functions on $n$ points, closed under multiplication and containing the unit. Over a nontrivially valued field #result("6.15") recovers every tripod value from actions $B times I arrow.r I$ on ideals. To test equality with the largest functional, regular multiplication on $B$ itself suffices. Allow the rank and order to vary.
+A split order $B$ of rank $n$ is a full lattice of functions on $n$ points, closed under multiplication and containing the unit. Over a nontrivially valued field #result("7.15") recovers every tripod value from actions $B times I arrow.r I$ on ideals. To test equality with the largest functional, regular multiplication on $B$ itself suffices. Allow the rank and order to vary.
 
-The normalization evaluates functions separately at each point. Two orders can agree on all labelled subsets and still have arbitrarily different regular multiplication log values (#result("9.13")). For fixed rank, the labelled data on *one finite tensor power* recover the largest tripod value at every scale. Over $QQ_p$ all powers recover the entire labelled order (#result("9.14")).
+The normalization evaluates functions separately at each point. Two orders can agree on all labelled subsets and still have arbitrarily different regular multiplication log values (#result("11.13")). For fixed rank, the labelled data on *one finite tensor power* recover the largest tripod value at every scale. Over $QQ_p$ all powers recover the entire labelled order (#result("11.14")).
 
 Now take a commutative order over a discrete valuation ring. Give the two module sites distance $w=a+c$, with $a,c>0$. Let the algebra input initially act at the point between them at distances $a,c$. Move this input a distance $b$ along a third arm. Write $Pi_(a,b,c;s)$ for the largest tree value at valuation scale $s>0$. For $T:B times B arrow.r B$ we prove
 $ Pi_(a,0,c;s)(T)=w log n, $
 whereas for fixed $b>0$ and étale generic fiber,
 $ Pi_(a,b,c;s)(T)=(w+b) log n-frac(s,2n) v(disc B)+O(s^2) quad (s arrow.r 0^+). $
-On a tree #result("D") forces the linear term for every local functional. For monogenic orders with étale generic fiber #result("10.2") gives zero loss in the plane. For evaluation on the normalization, the planar coefficient is the tripod coefficient times $1-beta\/pi$, where $beta$ is the angle at the parameter. This holds for split monogenic orders with arbitrary contacts (#result("11.8")) and under the group law hypothesis of #result("F").
+On a tree #result("D") forces the linear term for every local functional. For monogenic orders with étale generic fiber #result("12.2") gives zero loss in the plane. For evaluation on the normalization, the planar coefficient is the tripod coefficient times $1-beta\/pi$, where $beta$ is the angle at the parameter. This holds for split monogenic orders with arbitrary contacts (#result("13.8")) and under the group law hypothesis of #result("F").
 
 == What moving an index recovers
 A different answer emerges if the new arm shrinks with the valuation scale. For a representation $X$ of a unital algebra on a space of dimension $n$, vary a full parameter lattice $P$ in the algebra. We study
@@ -117,46 +155,41 @@ The limit is independent of the common module lattice at the two ends and of $a,
 
 For a commutative action let $chi_i$ be the distinct characters over a splitting extension and $mu_i$ their relative multiplicities. Write $Gamma$ for the image of $P$ under the joint character map. The formula is
 $ R_X (P;t)= min_y ( t log sum_j exp(-frac(alpha_j (Gamma,D(y)),t))-sum_i mu_i y_i ). $
-Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders. For commuting operators #result("6.4") and #result("E") force this derivative even without assuming maximality on the tree. The action at finite scale also detects failures of integral splitting. A marked extra slice recovers membership in the character lattice by #result("6.5").
+Here $D(y)$ has coordinate orders $y_i$, and $alpha_j$ are relative Smith orders. For commuting operators #result("7.3") and #result("E") force this derivative even without assuming maximality on the tree. The action at finite scale also detects failures of integral splitting. A marked extra slice recovers membership in the character lattice by #result("7.4").
 
-For a general square linear family #result("C") replaces the characters by a determinant with matrix variables. By #result("B") the measurements at *one* ratio $t$, with varying input lattice, are equivalent to the normalized valuation of that determinant on lattices. For representations this identifies the semisimplification (#result("8.2")). Varying both lattices at one placement and scale reduces the conjugacy test to individual matrices (#result("8.3")).
+For a general square linear family #result("C") replaces the characters by a determinant with matrix variables. By #result("B") the measurements at *one* ratio $t$, with varying input lattice, are equivalent to the normalized valuation of that determinant on lattices. For representations this identifies the semisimplification (#result("10.2")). Varying both lattices at one placement and scale reduces the conjugacy test to individual matrices (#result("10.3")).
 
-== Real critical points
+== Real critical points <real-application>
 
-Two positive sample paths in one covariance model agree on all projected colengths in all powers. Their absolute alternating Morse counts are two and zero. The common field of #result("9.14") cannot have an ordered residue field. #result("9.15") and the application notes explain how retaining signs distinguishes the paths.
+Two positive sample paths in one covariance model agree on all projected colengths in all powers. Their absolute alternating Morse counts are two and zero. The common field of #result("11.14") cannot have an ordered residue field. #result("11.15") and the application notes explain how retaining signs distinguishes the paths.
 
 #pagebreak(weak: true)
 == From matrices to marginal spectra
 
-Which lists $p_e$ of squared singular values occur simultaneously on the cuts of one complex unit tensor? Write $Sigma$ for the feasible tuples in decreasing order. Contract independent Gauss variables of absolute value one at the vertices, using diagonal edge entries of absolute values $p_(e j)^(w_e\/s)$ as in Section 13. Call the result $Xi(p)$. With $D$ denoting relative entropy, #result("I") gives
+Which lists $p_e$ of squared singular values occur simultaneously on the cuts of one complex unit tensor? Write $Sigma$ for the feasible tuples in decreasing order. Contract independent Gauss variables of absolute value one at the vertices, using diagonal edge entries of absolute values $p_(e j)^(w_e\/s)$ as in Section 15. Call the result $Xi(p)$. With $D$ denoting relative entropy, #result("I") gives
 $ -Pi_(w,s)(Xi(p))=min_(q in Sigma) sum_e w_e D(q_e||p_e). $
 The minimizing lattices recover the optimizer. Over any complete nonarchimedean field, the Monge–Ampère measure of the metric in #result("3.5") has support homeomorphic to $Sigma$ and corresponds to the spectra of a Haar-random complex unit tensor.
 
-#result("14.1") allows prescribed vertex tensors. On a star these measurements recover a convex function on the spectra. It determines Smith orders for matrices and the moment polytope over trivially valued $CC$ (#result("14.3")). The restricted metric on an orbit closure recovers the distribution as well (#result("14.4")).
+#result("16.1") allows prescribed vertex tensors. On a star these measurements recover a convex function on the spectra. It determines Smith orders for matrices and the moment polytope over trivially valued $CC$ (#result("16.3")). The restricted metric on an orbit closure recovers the distribution as well (#result("16.4")).
 
-== Relation to previous work
-We use the local rules in #citekey("ATG"). The widths agree on a line and on a fixed planar triple. The ambient geometry still matters. For the action of an order on two generic points, #result("6.3") distinguishes the tree from the plane by the large-scale decay of one tensor.
+== Partition rank and changes of geometry
 
-For three collinear sites with trivial valuation the normalized exponential of the value is an edge case of Strassen's upper support functional. Alman, Li and Pratt prove the corresponding extraction and rigidity results #citekey("ALP"). For complex tensors the quantum functionals of #citekey("CVZ") agree with the support functionals for singleton weights #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for noncrossing cuts with the upper quantum functional #citekey("VZ"). The tree formula specializes to their characterization. For extension from a subtree (#result("6.17")) we adapt the interpolation argument of Winters #citekey("Win") to valuation rings. Using exterior interpolation #citekey("EG"), #result("6.2") gives a quantitative reconstruction from Koszul flattenings. The proof of the product rule extends a determinant and permutation argument of Barez #citekey("Ba") to prescribed flags. We give a proof of the coefficient step in positive characteristic.
+The cuts of one tree are noncrossing. For a general set of cuts the polynomial interpolation still makes sense, but the product law can fail (#result("3.6")). The unrestricted rank problem allows a separate choice of cut for each summand. In characteristic zero #result("J") and #result("K") give
+$ lim_N frac(1,N) log "pr"(T^(⊠ N))
+ = min_(cal(T),w) Pi_(w,1)(T) $
+at trivial valuation, with the minimum over tree topologies on the sites and nonnegative lengths of sum one. The same limit holds for border partition rank. In fixed format the set of possible limits is finite. For the four-site determinant the one-copy rank is three and the limit is $log 4$.
 
-The determinant calculations use matrix semi-invariants #citekey("DM1") #citekey("DM2") and are related to lattice optimization for the Dieudonné determinant #citekey("HI"). The trace discriminant and semisimplification are classical. For the tropical entropy polynomial of #citekey("EM1") and #citekey("EM2"), #result("9.4") gives an exact comparison with tensor measurements over all scales.
+In residue characteristic zero the same minimization at scale $s$ gives the growth of the sum of Smith costs. One tree also suffices at each prescribed precision. The minimizing tree can change with the precision. For four sites #result("19.2") proves the result over every valued field when one split strictly improves the star rate.
+
+Comparing different trees requires a separate argument. If the trees on the right admit a common cyclic order, then
+$ Pi_(d,sum_j s_j)(T)<=sum_j Pi_(d^j,s_j)(T) quad "for every " T $
+if and only if $d<=sum_j d^j$ on the pairs of sites. Here $d$ on the left can be any tree metric. The proof uses a weak monotonicity inequality for entropy targets on two resolutions of a four-way vertex (#result("19.3")).
+
+== Scope and context
+
+In the #link(<central-formulas>)[main theorem] the error in the normalized log cost is $O(1\/sqrt(N))$. In characteristic zero and for stars in every characteristic, #result("8.6") improves it to $O(log(N+1)\/N)$. The arguments for unrestricted partition rank use characteristic zero for the representation theory and complex subspace estimates. The comparisons of tree values use Gauss differentiation and work in every characteristic.
 
 The descriptions of marginal spectra by highest weights and of the average entropy of a subsystem are classical #citekey("CVZ") #citekey("BFG") #citekey("Page") #citekey("Sen"). The comparison here identifies their role in the measure and energy of a nonarchimedean metric. We use the theory of plurisubharmonic metrics and relative volumes of #citekey("BE"), #citekey("BGM") and #citekey("Reb").
-
-== Proof guide
-
-Start with #result("A"). Follow the first three rows for the #link(<central-formulas>)[main theorem] in every characteristic. In degree $N$ the normalized log cost differs from its limit by $O(1\/sqrt(N))$. For fields of characteristic zero and for stars over any field, #result("6.20") improves this to $O(log(N+1)\/N)$.
-
-#table(columns: (22%, 78%), stroke: (x: none, y: 0.45pt + rgb("#cdd9d9")),
-  inset: (x: 4pt, y: 3.2pt), align: (left, left),
-  [Polynomials], [Minimum (#result("3.3")) and interpolation (#result("3.5"), #result("3.6")).],
-  [Local rules], [Sum and product laws (Sections 4–5), maximality (#result("6.1")).],
-  [Tensor powers], [#result("6.10") bounds one decomposition. #result("6.9") gives duality.],
-  [Precision], [#result("6.21") and #result("6.22") prescribe the order of the error.],
-  [Other values], [#result("6.13") tests uniqueness. #result("6.17") extends subtree values.],
-  [Sections 7–9], [#result("B") through #result("E") and reconstruction (#result("9.14")).],
-  [Sections 10–12], [Plane values (#result("F"), #result("11.8")) and heights (#result("G")).],
-  [Sections 13–14], [Spectra, all cuts and comparison (#result("H") through #result("M")).])
 
 #pagebreak(weak: true)
 = Local rules and the tree formula <tree>
@@ -200,7 +233,7 @@ $ Pi_s (T)=min sum_e L_(w_e,s)(D_e), $ <tree-formula>
 over integral minimal representations after valued extension. It is invariant under any valued extension. In a fixed minimal representation the optimizing incidence lattices are unique up to rescalings whose orders sum to zero at each vertex. On a line every local functional is equal to $Pi_s$.
 ]
 
-Here and below a tree with no edge uses the one-site rule. Maximality compares with functionals over the original field, without any assumption about their behavior under extension. We prove the formula in Sections 3–6. Its polynomial description is #result("3.3"). The equivalent decomposition problem in #result("6.9") uses matrices over the original field, one for each tree cut.
+Here and below a tree with no edge uses the one-site rule. Maximality compares with functionals over the original field, without any assumption about their behavior under extension. We prove the formula in Sections 3–6 and the path assertion after #result("7.1"). Its polynomial description is #result("3.3"). The equivalent decomposition problem in #result("6.2") uses matrices over the original field, one for each tree cut.
 
 == Two matrix facts
 
@@ -302,7 +335,7 @@ $ (binom(l_i+u,j))_(0<=j,u<=r_i). $
 Each has determinant one by subtracting successive columns from right to left and using Pascal's identity. Hence inversion is integral in every characteristic. We get the same strict gap up to $O(log(N+1)\/N)$ for every remaining $A_e$, contradicting the maximum at $b$.
 ]
 
-For the scalar polynomial $1+U$ the Gauss value has a corner at $b=0$, where $x=-1$ gives strict inequality. In #result("6.12") a smooth upper bound from a minimizing network will ensure differentiability.
+For the scalar polynomial $1+U$ the Gauss value has a corner at $b=0$, where $x=-1$ gives strict inequality. In #result("7.9") a smooth upper bound from a minimizing network will ensure differentiability.
 
 == Polynomial approximation of local functionals
 
@@ -685,7 +718,7 @@ Every support entry has a nonnegative weight on some leg. Hence the tensor is a 
 
 Taking the product of two minimal minimizing representations now preserves optimality. Cut ranks multiply, the Smith orders on each pairing are pairwise sums, and their probabilities and flags are exactly the product ones. Apply #result("5.1") to the reductions and then #result("4.3"). Since matrix costs add under products, this completes the proof that $F$ is a local functional.
 
-= Maximality and rigidity <rigidity>
+= Maximality and partition rank on a tree <rigidity>
 
 == Descent of the upper bound
 
@@ -723,6 +756,170 @@ In the nontrivial case approximate the scalars and vertices by elements of $K$ r
 
 In particular over $CC$ at trivial valuation $exp(F\/W)$ is the upper quantum functional of the weighted tree cuts by #citekey("VZ"), Theorem 1.9. Any pairwise non-crossing family of cuts can be used. Orient the far sides away from one fixed party. They are nested or disjoint. Adjoin the full set as root, attach each far side to its smallest strict superset and place each party at the smallest set containing it. Parties never separated may be grouped. The decomposition bound above uses only ordinary sums and therefore applies also to separate-party spectral points under the rank bound.
 
+== Partition rank along tree cuts
+
+We now give a decomposition problem over the original field equivalent to the family of lattice minima. Keep the tree fixed and vary its positive lengths $w_e$. Write $Pi_(w,s)$ for #result("A") and $M_e (Y)$ for the matrix obtained by flattening $Y$ across edge $e$. Assume there are $m>=1$ edges.
+
+For $xi_e>0$ and real shifts $a_e$ define
+$ C_(s,xi)(T;a)=inf_(T=sum_e Y_e) sum_e exp(a_e) (sum_j exp(-s xi_e alpha_j (M_e (Y_e))))^(1\/xi_e). $ <decomposition>
+A zero summand costs zero. Each summand is charged on just one cut. With trivial valuation, $xi_e=1$ and $a_e=0$ the minimum is partition rank restricted to these cuts. Indeed a matrix of rank $r$ splits into $r$ terms of rank one across its cut. A star with just the leaves occupied gives ordinary slice rank. Any noncrossing family of bipartitions can be treated by the tree construction following #result("6.1").
+
+#theorem("6.2", [Partition rank and the tree functional])[
+Let $T!=0$. Over every valued field the following limit exists and is invariant under valued scalar extension.
+$ P_(s,xi)(T;a)&=lim_(N arrow.r infinity) frac(1,N) log C_(s,xi)(T^(⊠ N);N a) \
+ &=inf_(w>0, w dot xi=1) (Pi_(w,s)(T)+sum_e w_e xi_e a_e). $
+Conversely, at every such $w$,
+$ Pi_(w,s)(T)=max_a (P_(s,xi)(T;a)-sum_e w_e xi_e a_e). $
+The logarithm of the cost at power $N$ is between $N P-O(sqrt(N))$ and $N P+O(log(N+1))$, uniformly in the shifts at fixed field, format, tree, $s$ and $xi$.
+]
+
+For fields of characteristic zero, including mixed characteristic, and for stars over arbitrary fields, #result("8.6") improves the lower error to $O(log(N+1))$. For trivial valuation and singleton cuts this recovers the weighted slice rank formula of #citekey("Ba"), Theorem B. For the earlier relation between quantum functionals and partition rank see Botero, Christandl, Fraser, Leigh and Nieuwboer #citekey("BCF"). For crossing cuts see #result("J"). For general tree cuts the lower estimate must deal with subspaces of entire groups of indices. We prove an inequality for a single decomposition, including an error tensor of prescribed order.
+
+#lemma("6.3", [A bound for one decomposition])[
+Use a minimizing representation in Smith coordinates with edge orders $alpha_(e j)$ and probabilities $p_(e j)$ from #result("3.3"). Suppose
+$ T=E+sum_e Y_e, quad n_e (Y_e)=r_e, quad nu(E)>sum_e b_e $
+for real thresholds $b_e$. Then
+$ 1<=sum_e (sum_(j<=r_e) p_(e j)+sum_(alpha_(e j)>b_e) p_(e j)), $
+extending each probability list by zeros.
+]
+#proof[
+Work after extension, with scalars of all required orders. At each incidence use the dual flag $F_h$ of Section 4. For a residue subspace $U$ of dual vectors define
+$ m(U)=sum_h Delta p_h dim(U inter F_h). $
+For a subspace $B$ of primal vectors put
+$ m^*(B)=1-m(B^perp)=sum_h Delta p_h dim("pr"_h B), $
+where $"pr"_h$ retains the first $h$ coordinates. Only positive gaps occur in the sums.
+
+*At a vertex.* Root the tree. Suppose the incoming dual vectors on the child edges range in residue spaces $U_i$. Contract the reduced vertex tensor with these vectors and arbitrary physical covectors. Let $B$ be the span in the outgoing incidence space. Then
+$ 1-m^*(B)<=sum_i (1-m(U_i)). $
+Indeed choose dual bases adapted to the prescribed flags and also to the $U_i$ and the outgoing annihilator $B^perp$. Use the support distribution in #result("4.3"). Its probability of an index in each indicated subspace is its mass $m$. No support entry can use all the $U_i$ and $B^perp$ together. Apply the union bound. At the root a sum of incoming deficits less than one guarantees a nonzero contraction.
+
+*Imposing the cut conditions.* For each edge $e$ choose $r_e$ physical vectors on the child side spanning the corresponding column space of $M_e (Y_e)$, with that side taken as rows. We construct integral covectors on the physical spaces of each descendant subtree. Require them to annihilate these vectors on its outgoing cut and to preserve the conditions already imposed below. Tensoring with further covectors and taking sums preserves the earlier annihilations, since a zero partial contraction remains zero.
+
+Track the outputs of these covectors on the network after division by a scalar of order $sum_f b_f$ over the edges already traversed. Retain a finite list of integral normalized outputs lifting a basis of their residue span. Initially there are no incoming conditions. At a vertex use products of the retained child lists and a physical dual basis. Their normalized outputs are integral with residue span $B$ as above. Impose the $r_e$ new equations on the coefficients of their linear combinations. The integral kernel is a direct summand of codimension at most $r_e$ by Smith reduction. Hence its outgoing image $Lambda$ has reduction $B' subset.eq B$ of codimension at most $r_e$. Since each prefix dimension drops by at most $min(h,r_e)$,
+$ m^*(B')>=m^*(B)-sum_(j<=r_e)p_j. $
+
+*Across the pairing.* Suppress the edge subscript. Use the integral part of $z^(-b) D Lambda$, with $D$ the Smith diagonal. Let $U$ be its reduction in the parent dual space. We claim
+$ m(U)>=m^*(B')-sum_(alpha_j>b) p_j. $
+For a flag step $h$ with $alpha_h<=b$ choose lifts in $Lambda$ with independent first $h$ coordinates on reduction spanning $"pr"_h B'$. In a combination of their scaled images with minimum coefficient order $u$, the minimum order in the first $h$ entries is at most $u+alpha_h-b$. Every later entry has strictly larger order since $p_h>p_(h+1)$ gives a strict Smith gap, unless $h$ is last. Thus every integral vector in their field span uses integral coefficients and reduces into $F_h$. The integral part of that span reduces with its full dimension by Smith reduction. Consequently $dim(U inter F_h)>=dim "pr"_h B'$.
+
+If $l$ orders are at most $b$, the possible shortfall at any later prefix is at most $h-l$, using the inequality at $l$ when $l>0$. Sum against $Delta p_h$ to prove the claim. Choose finitely many realizing covectors lifting a basis of $U$. This completes the recursive step, including the additional division of order $b$.
+
+If the asserted sum were less than one, the root would give an integral physical covector with contraction of order exactly $sum_e b_e$. It kills every $Y_e$ and has contraction with $E$ of strictly larger order. This contradiction proves the lemma.
+]
+
+#proof(of: [#result("6.2")])[
+*Upper estimate.* Fix $w>0$ with $w dot xi=1$. Take the polynomially many terms $Y$ from #result("6.1") for the power $N$. For each choose a cut minimizing
+$ N a_e+xi_e^(-1) log n_e (Y)-s nu(Y). $
+By averaging with weights $w_e xi_e$, the minimum is at most
+$ N (Pi_(w,s)(T)+sum_e w_e xi_e a_e)+O(1). $
+This bounds the log cost of that term. Group all terms assigned to one cut using subadditivity of $exp(L_(1,s xi_e))$ before raising to $1\/xi_e$. This and summation over cuts add only $O(log(N+1))$ to the log cost. The constants are uniform since $sum_e w_e<=1\/min_e xi_e$. Take the infimum.
+
+*Lower estimate.* Write $h_e=H(p_e)$ and $c=sum_e p_e dot alpha_e$, so $Pi_(w,s)=sum_e w_e h_e-s c$. In the power the same minimizing representation tensored $N$ times has product probabilities by #result("A") and #result("3.3"). The information $-log p_(e j)$ of a random letter of law $p_e$ has variance at most $n_e (T)$ since $x log^2 x<=1$ on $(0,1]$. Hence in $N$ copies all but $1\/(8m)$ of its mass has information within
+$ u=sqrt(8m N max_e n_e (T)) $
+of $N h_e$, by Chebyshev's inequality. By the Gibbs formula, taking
+$ s b_e=N s p_e dot alpha_e+w_e u $
+makes the second mass in #result("6.3") at most $1\/(8m)$. The first mass is at most
+$ 1\/(8m)+r_e exp(-N h_e+u). $
+
+In any decomposition at power $N$, retain on each cut only the Smith terms with orders at most $sum_e b_e$. The rest form an error satisfying the lemma. Thus on some cut the retained rank is at least $exp(N h_e-u)\/(2m)$. Just this summand gives a lower bound on log cost of
+$ N (min_e (a_e+h_e\/xi_e)-s c)-frac(2u+log(2m),min_e xi_e). $
+
+*Choosing the lengths.* Minimize the expression in the proposed infimum subject to $w_e xi_e>=delta>0$, for small $delta$. By #result("3.3") its derivatives in coordinates $w_e xi_e$ are $a_e+h_e\/xi_e$, by uniqueness of the maximizing tuple. Every coordinate above $delta$ has minimum derivative by moving mass to any other coordinate. Thus the weighted mean of these derivatives differs from their minimum by $O(delta)$ for fixed $a$. Send $delta$ to zero in the lower bound. The remaining error is independent of $a$.
+
+For the inverse, take $a_e=-h_e\/xi_e$ at the requested lengths. The maximizing tuple in #result("3.3") gives a supporting affine function showing that these lengths minimize the shifted expression. The opposite bound holds for every shift by definition.
+]
+
+#proof(of: [the #link(<central-formulas>)[main theorem]])[
+The minimum in #result("3.3") satisfies the local rules by Sections 4–5 and is largest by #result("6.1"), proving the formula in #result("A"). Its polynomial expression follows from #result("3.6") since all tree cuts are noncrossing. For the last equality use #result("6.2") with $xi_e=1$ and $sum_e w_e=1$. Scaling lengths and $s$ by the same positive constant scales every log value by that constant.
+]
+
+There is also a direct entropy formula,
+$ P_(s,xi)(T;a)=max_((p,c) in cal(P)_T) ( min_e (a_e+H(p_e)\/xi_e)-s c ). $
+Indeed every tuple gives a lower bound on the infimum in #result("6.2") by #result("3.3"). The last minimization argument above gives the reverse inequality. If all cut ranks exceed one the inverse even works without shifts. For prescribed positive $w$ the maximum of $P_(s,xi)(T;0)$ over $xi>0$ with $w dot xi=1$ equals $Pi_(w,s)(T)$. Use $xi_e=h_e\/(w dot h)$ for the maximizing tuple of #result("3.3"), whose $h_e$ are then all positive.
+
+For example, under trivial valuation suppose the optimizer has uniform marginals. Even at one copy #result("6.3") with zero error gives $sum_e r_e\/n_e (T)>=1$ for any cut decomposition. Hence partition rank for these cuts is exactly the least flattening rank. This applies to products of shared labels, since their values are the sum of the log ranks times their respective lengths, attaining the full entropy bound.
+
+== Common targets for all representations
+
+The tree formula also answers a question about simultaneous marginal bounds. We extend the finite-place common targets and precision curves of Yan and Gan #citekey("YG"), Theorems 1.1–1.2, from singleton cuts to tree cuts. Here the input field and its valuation are arbitrary.
+
+Fix $T!=0$ on a tree with at least one edge. On each edge let $p_e$ be a decreasing probability vector of length $n_e (T)$. For a probability vector $r_e$ write $r_e ≼ p_e$ if the sum of its largest $j$ entries never exceeds the corresponding prefix sum of $p_e$. Take *all* minimal representations $C=(C_x)$ of $T$ with identity pairings, over valued extensions. The vertex entries may have any orders. A law at $x$ is a probability distribution on the nonzero entries of $C_x$. Require the laws at neighboring vertices to have the same marginal $r_e$ on their common edge. Write $c_C$ for the sum of their expected entry orders.
+
+#theorem("6.4", [Common targets])[
+With the minimum of an empty set taken as $+infinity$,
+$ Gamma_T (p)&:=sup_C min_(r_e ≼ p_e) c_C \
+ &=min{c:(q,c) in cal(P)_T, q_e ≼ p_e " for all " e} \
+ &=sup_D sum_e p_e dot alpha(D_e), $ <common-cost>
+where the last supremum uses integral minimal representations with arbitrary pairings.
+
+Let $cal(D)_T$ consist of pairs $(h,b)$ such that for *every* $C$ there are matching laws with $H(r_e)>=h_e$ and $c_C<=b$. Then
+$ cal(D)_T&={(h,b):exists p, H(p_e)>=h_e " for all " e, Gamma_T (p)<=b}, \
+ Pi_(w,s)(T)&=max_((h,b) in cal(D)_T) (w dot h-s b), quad
+ cal(D)_(T ⊠ U)=cal(D)_T+cal(D)_U. $
+]
+
+#proof[
+*Entry orders.* For fixed $C$ minimize over vertex laws and edge marginals. Linear programming duality gives a supremum over real lists $a_(x e)$ on the incidences. On each nonzero entry at $x$, the sum of its incident prices $a_(x e,i_e)$ must be at most the entry order. The objective is
+$ sum_(e=x y) min_(r_e ≼ p_e) r_e dot (a_(x e)+a_(y e)). $
+Indeed use multipliers for equality of each incidence marginal with $r_e$. The vertex laws are automatically normalized by these equations. Here the vectors majorized by $p_e$ form a polytope by the inequalities on all subsets. The inner minimum pairs $p_e$ with the increasingly sorted price sum, by summation by parts.
+
+Divide out the prices at each vertex by diagonal changes, moving their sums onto the pairings. This produces an integral representation, hence gives the upper bound by the last supremum. Conversely put any such pairings in Smith form and absorb them into the vertices, one end per edge. Assign the orders as prices there and zero on the other end. This proves equality.
+
+*Polynomial description.* By #result("3.2") the last supremum equals the supremum of $sum_e p_e dot d_e$ over increasing trial lists with $sum_e p^l_e dot d_e<=c_l$ for each generator of #result("3.3"). Indeed domination of the trial prefixes suffices by summation by parts. Dualize in the initial entries and the nonnegative successive differences. The initial entries force the multipliers to sum to one. The differences require every tail of the average list $q_e$ to be at least the corresponding tail of $p_e$. This gives the middle minimum, including the infeasible case.
+
+*Entropy.* The claimed description by common $p$ gives a subset of $cal(D)_T$ by Schur concavity. By the middle minimum it is the downward closure in $h$ and upward closure in $b$ of the pairs $((H(q_e))_e,c)$ from $cal(P)_T$. This set is closed and convex and its displayed support numbers are #result("3.3"). Conversely evaluate the defining condition of $cal(D)_T$ after absorbing minimizing Smith pairings. Then $b>=sum_e r_e dot alpha(D_e)$, so Gibbs gives $w dot h-s b<=Pi_(w,s)(T)$. These inequalities cut out the proposed subset by separation. Indeed it is the sum of a compact set and the indicated orthant, so only these signs of coefficients are needed, with zeros allowed by continuity. This proves equality. The same argument and the product rule give the Minkowski sum formula.
+]
+
+On a star one may instead take the laws on the entries of $T$ itself after arbitrary integral invertible basis changes on the leaves. Pad the target lists with zeros. Indeed these representations, with identity leaf tensors, give the same upper bound by compression in #result("3.2"). Conversely in any integral minimal representation Smith reduction makes the leaf matrices coordinate inclusions, absorbing their integral factors into the pairings. No Smith prefix decreases. Diagonalize again, compensating the leaf changes on the physical spaces. Absorbing the pairings into the center yields the transformed tensor on its first coordinates. This gives the reverse bound, also for the entropy region by the same Gibbs argument. Over $QQ_l$ one may use just the algebraic closure in the supremum, by approximating the Smith thresholds from below as in #result("6.1").
+
+== Partition rank at prescribed precision
+
+Keep $xi,a$ as in #result("6.2"). Instead of charging for Smith orders, prescribe $b>=nu(T)$ and put
+$ A_N (b;a)=min_(T^(⊠ N)=E+sum_e Y_e, nu(E)>N b) sum_e exp(N a_e) n_e (Y_e)^(1\/xi_e). $
+For a primitive tensor over $QQ_l$ with $v(l)=1$, this requires agreement modulo $l^(floor(N b)+1)$. The individual summands may have denominators.
+
+#theorem("6.5", [Precision curve])[
+Over every valued field and for $T!=0$,
+$ G_b (a)&:=lim_(N arrow.r infinity) frac(1,N) log A_N (b;a) \
+ &=max_((h,b) in cal(D)_T) min_e (a_e+h_e\/xi_e)
+ =inf_(s>0) (P_(s,xi)(T;a)+s b). $
+The same limit holds for budgets $b_N>=nu(T)$ tending to $b$. For fixed parameters the error in the normalized log cost is $O(1\/sqrt(N))$. The sharper bound $O(log(N+1)\/N)$ holds for all stars. On a general tree it holds in characteristic zero for $b>nu(T)$ and in residue characteristic zero for $b=nu(T)$. Conversely, for $w>0$ with $w dot xi=1$,
+$ Pi_(w,s)(T)=max_(a,b) (G_b (a)-sum_e w_e xi_e a_e-s b). $
+]
+
+#proof[
+Write $g(b)$ for the maximum over $h$. By #result("6.4") this is a maximum over $(p,c) in cal(P)_T$ with $c<=b$, using $h_e=H(p_e)$. It is concave, nondecreasing and eventually constant, with right continuity at the left endpoint by compactness. By #result("6.2") the supremum of $g(b)-s b$ over $b$ is $P_(s,xi)(T;a)$. Supporting lines give the proposed infimum, with zero slope allowed by a limit. The inverse follows by averaging over edges with weights $w_e xi_e$, then taking $b=c$ and $a_e=-H(p_e)\/xi_e$ at the optimum of #result("3.3").
+
+*The endpoint.* Scale to $nu(T)=0$ and take $b=0$. The cost equals the exact rank cost of the reduced tensor over the residue field. One inequality follows by lifting rank-one terms on each cut. For the other, take any such decomposition. At a leaf restrict its covectors to the integral kernel of the summand assigned to that edge. This direct summand has codimension equal to the assigned rank. Merge it with the parent. The remaining ranks do not increase. Induct on the edges, starting with zero reduction if only the error remains. Extend the resulting decomposition back by a splitting on the leaf. The discrepancy then has rank on the removed edge at most the discarded codimension. This argument allows arbitrary cancellations before reduction. The face $c=0$ in #result("3.3") uses exactly the polynomials surviving reduction, so #result("6.2") and #result("8.6") over the trivially valued residue field give the assertion.
+
+*Upper bound in the interior.* Choose a finite supporting slope $s>=0$ at $b$. If positive, truncate the Smith terms of each summand of #result("6.2") to orders at most $N b$. This gives
+$ A_N (b;a)<=exp(s N b) C_(s,xi)(T^(⊠ N);N a). $
+If the slope is zero, use the exact rank cost with trivial valuation over the original field. Indeed ignoring $c$ is precisely the polynomial formula for that valuation. Both bounds give $N g(b)+O(log(N+1))$ on taking logs.
+
+*Lower bound in the interior.* For $nu(T)<b'<=b$ and $tau>0$, minimize
+$ Pi_(w,s)(T)+sum_e w_e xi_e a_e+s b'-tau log s $
+over $s>0$, $w dot xi=1$ and $w_e xi_e>=delta>0$ for small $delta$. A minimum exists since $Pi_(w,s)(T)>=-s nu(T)$ and the logarithmic term excludes zero. For the maximizing pair $(p,c)$ of #result("3.3"), differentiation gives
+$ s(b'-c)=tau, quad min_e (a_e+H(p_e)\/xi_e)>=g(b')-tau-O(delta). $
+Indeed the weighted mean of the latter scores differs from their minimum by $O(delta)$ as in #result("6.2"), and adding $s(b'-c)$ to that mean gives at least $g(b')$.
+
+First take $b'=b$ and $tau=u\/(N min_e xi_e)$ with $u$ from the #link(<decomposition>)[partition rank proof]. Then $N b>=N c+u sum_e w_e\/s$. In the proof of #result("6.2") the right side is exactly the sum of the thresholds for #result("6.3"). Thus some rank is at least $exp(N H(p_e)-u)\/(2m)$. Letting $delta$ decrease to zero proves the general lower estimate.
+
+For the sharper bound put $b'=b-C log(N+1)\/N$ for large $N$ and take $tau=1\/N$. The #link(<sharp-target>)[finite-power bound] applies because $c<=b'$ and its constants are independent of $s$. Now $g(b)-g(b')=O(log(N+1)\/N)$ by local Lipschitz continuity of a finite concave function in the interior. This proves the stated error for a fixed budget. Finally monotonicity and continuity of $g$ give the varying-budget assertion.
+]
+
+*What separate cuts miss.* On a path of three sites use $v(t)=1$, with $i,j in {0,1}$. In the same format take
+$ X=sum_i t^i e_i ⊗ e_(i i) ⊗ e_i, quad
+  Y=sum_(i,j) t^(i+j) e_i ⊗ e_(i j) ⊗ e_j. $
+Each cut has Smith orders $0,1$ for both tensors. With $xi_e=1$, zero shifts and $b=1\/2$, their precision curves give $log 2$ and $H((3\/4,1\/4))$, respectively.
+
+One can check this directly. Write $B_N (r)=sum_(j<=r) binom(N,j)$. For $X$ the cost is $B_N (N\/2)$. Keep the words of weight at most $N\/2$ for the upper bound. For the lower bound sum all middle coordinates to get a diagonal matrix. An error of order greater than $N\/2$ preserves the rank on the indicated words, since dividing each selected row by its diagonal entry gives identity on reduction. Each summand contributes at most its assigned rank after contraction.
+
+For $Y$ the cost is between $B_N (N\/4)$ and $2 B_N (N\/4)$. Contract the middle index by equality of the two words for the lower bound. For the upper bound charge each retained pair to a word of weight at most $N\/4$ on one of its two sides. The rates follow by Stirling's formula.
+
+= Which values are forced by the local rules? <uniqueness>
+
+The #link(<central-formulas>)[three formulas] identify the largest functional. We now study the other possible values. Every functional agrees with the maximum on a line. For a star we reduce uniqueness to a test on ordinary semistable tensors of equal dimensions. Lower bounds for asymptotic subrank give partial results on this test.
+
 == Reconstruction along a segment
 
 We use the exterior algebra interpolation of #citekey("EG"), Section 3.2, and its integral version in #citekey("ATG"). We retain the individual exterior contractions as measurements. This gives a quantitative reconstruction using only tensors at the original sites. Compare the geodesic determination statement for ordinary prices in #citekey("MM"), Lemma 5.2.
@@ -733,7 +930,7 @@ Fix $m>=1$, set $N=q^m$, $d_k=binom(N,k)$, and write $T^(⊠ m)=sum_(i=1)^N T_i 
 $ cal(K)_(m,k)(T)=sum_i T_i ⊗ (D_i\: Λ^(k+1) K^N arrow.r Λ^k K^N), quad 0<=k<N, $
 putting the input index at $A$ and the output index at $C$. For a three-site tensor with the other sites $A,C$ these are ordinary Koszul flattenings of powers, up to exterior duality #citekey("LM").
 
-#theorem("6.2", [Endpoint reconstruction])[
+#theorem("7.1", [Endpoint reconstruction])[
 Set $Q=log q$ and
 $ H_m (x)=max_(0<=k<N) frac(f(cal(K)_(m,k)(T))-x log d_(k+1)-(D-x)log d_k,m). $
 Then $H_m$ is a uniform lower approximation with
@@ -770,7 +967,7 @@ If $e$ vanishes identically we are done. Otherwise let $E=max e$. Since $e$ vani
 ]
 
 #proof(of: [the path assertion of #result("A")])[
-The values at the two extreme sites alone are forced by Smith reduction. For any other site use #result("6.2") to eliminate one grouped interior leg. All tensors in the lower approximations have fewer sites. Induction determines the value. In particular for three sites $f(cal(K)_(m,k)(T))=L_(D,s)(cal(K)_(m,k)(T))$, so the computation involves only Smith orders of explicit matrices.
+The values at the two extreme sites alone are forced by Smith reduction. For any other site use #result("7.1") to eliminate one grouped interior leg. All tensors in the lower approximations have fewer sites. Induction determines the value. In particular for three sites $f(cal(K)_(m,k)(T))=L_(D,s)(cal(K)_(m,k)(T))$, so the computation involves only Smith orders of explicit matrices.
 ]
 
 == Distance from an integral action
@@ -783,7 +980,7 @@ Take an integral linear family $X:O^r arrow.r Mat_n (O)$ whose image contains th
 $ h=min_(u in O^r) nu(X(u)-X(u)_(1 1) I). $
 Thus $h$ is the largest order up to which every operator is scalar. This condition is invariant under integral changes of module basis.
 
-#theorem("6.3", [Decay and distance])[
+#theorem("7.2", [Decay and distance])[
 For any choice of local functionals $f_s$ on the ambient space let
 $ G_s=f_s (T)-D log n. $
 For a scalar family $G_s=0$. Otherwise $G_s>0$ and
@@ -809,7 +1006,7 @@ On the tree $W-D=delta$.
 
 *Plane.* Parametrize $[A,C]$ by $P_x$ at distance $x$ from $A$, put $d(x)=d(B,P_x)$ and let $x_0$ minimize $d$. We can assume $x_0<D$ by exchanging the ends and transposing $M$ if necessary. Put $R=E_(a b)$ and define $R^([j])$ as for $M^([i])$. Consider two tensors, with the new index $j$ at $P_x$, of coefficients
 $ Y_+ (x)_(i j)=M^([i]) R^([j]), quad Y_- (x)_(i j)=R^([j]) M^([i]). $
-Write $U_±(x)=f_s (Y_±(x))-D N log n$. They are finite and convex by #result("6.2"). As in the proof there, applying the two operators in order along the wire gives
+Write $U_±(x)=f_s (Y_±(x))-D N log n$. They are finite and convex by #result("7.1"). As in the proof there, applying the two operators in order along the wire gives
 $ U_+ (x)<=d(y)log N quad (y>=x), quad
  U_- (x)<=d(z)log N quad (z<=x). $
 Indeed apply $M^([i])$ at $P_y$ or $P_z$ using the label supplied from $B$. Also $U_+ (0)<=g_N$ by precomposition at $A$.
@@ -840,7 +1037,7 @@ For a probability vector $p$ on the labels define
 $ C_j (p)=inf_(y in RR^n) (L_(b_j,s)(U_j (y))-s p dot y), $
 where $U_j (y)$ scales column $i$ by order $-y_i$, after extension. Smith prefixes use just the original minor orders with these shifts.
 
-#theorem("6.4", [Evaluation on a tree])[
+#theorem("7.3", [Evaluation on a tree])[
 Every local functional on the tree gives
 $ f_s (T)=max_p (w H(p)+sum_j C_j (p)). $ <observation-price>
 For $w>0$ the maximizing distribution is unique. With one observation this is the value on a line with the observation first, followed by two copies of the label at gaps $b_1,w$. If $abs(S)=2$ and $k=1$, this line value is also a lower bound using only the rules on the original triple with its subset widths.
@@ -873,7 +1070,7 @@ $ L_(b_j,s)(U_j (y))=sup_(p " rational") (g_j (p)+s p dot y). $
 Thus $g_j<=C_j$, with equality in the interior by a supporting hyperplane. Such a hyperplane also majorizes the rational boundary values by concavity on segments to them. Each $C_j$ is finite, concave and upper semicontinuous. Finiteness follows by testing $y=0$ and by bounding the matrix value below by its largest entry value. For $w>0$ the entropy term makes the maximum unique and interior. Mixing with the uniform law at a missing coordinate gains order $-epsilon log epsilon$ against linear losses. For $w=0$ the same mixing still approximates any boundary maximum from the interior. Stirling's formula in the class estimate gives the upper bound. Taking common multiples at each rational interior $p$, then approximating the maximizer, gives the lower bound.
 ]
 
-An observation inside the hull can instead use a free copy of the label by #result("6.2"), since copying at an existing site is free and discarding is allowed. With the label available each column is equivalent by integral maps to an entry of minimum order. Its contribution inside the maximum is $-s sum_i p_i nu(u_i)$.
+An observation inside the hull can instead use a free copy of the label by #result("7.1"), since copying at an existing site is free and discarding is allowed. With the label available each column is equivalent by integral maps to an entry of minimum order. Its contribution inside the maximum is $-s sum_i p_i nu(u_i)$.
 
 == Adding one slice
 
@@ -894,7 +1091,7 @@ $ P_e (rho)=V_e^0+z^(rho w_e) Q_e (P(rho)), quad
  D(rho)=Q_x (P(rho)). $
 They have a common integral basis with exponents $rho l_i$, $l_i>=0$. Indeed at $y$ combine the bases of the children. Before adding $w_e$ the zero-length block contains $V_e^0$ as a direct summand by Smith reduction. Split it off and add $w_e$ to the lengths on the entire complement. At the root simply add the lengths. Thus each $l_i$ is the length of a connected subtree containing the root. Write $Y_i$ for the coordinates of $Y$ in this basis.
 
-#theorem("6.5", [One additional slice])[
+#theorem("7.4", [One additional slice])[
 For the largest functional the value of $T[Y]$ equals that of $T$ exactly when $Y in Q_x (P^*)$. At a leaf this is precisely the integral span of the original slices, also over the original field.
 
 For $Delta_s (t)=Pi_s (T[z^t Y])-Pi_s (T)$ put
@@ -931,13 +1128,13 @@ for a fixed $C'$. We may assume $u>=0$ by the upper bound.
 Hence $J_e subset.eq V_e^0+ z^(u w_e) Q_e (J)$, by separating the integral coordinates lying in $V_e$. Recursion puts $z^t Y$ in $z^a D(u)$. Thus $r(t)>=u-B\/(s w_*)$, proving the other bound. If $r(t)$ is finite the new slice lies outside the old root product space, so the gap is indeed positive.
 ]
 
-For fixed $s$ the limit of $-log Delta_s (t)\/(s t)$ is the reciprocal of the largest positive length present in $Y$, or infinity if there is none. For example take an identity wire with a trivial leg at $x$. On its segment $Q_x (P^*)$ consists of all integral matrices by the identity representation. Off the segment it consists of the integral scalar matrices by the leaf assertion. Every nonscalar addition then has largest length equal to the distance to the segment, as in #result("6.3").
+For fixed $s$ the limit of $-log Delta_s (t)\/(s t)$ is the reciprocal of the largest positive length present in $Y$, or infinity if there is none. For example take an identity wire with a trivial leg at $x$. On its segment $Q_x (P^*)$ consists of all integral matrices by the identity representation. Off the segment it consists of the integral scalar matrices by the leaf assertion. Every nonscalar addition then has largest length equal to the distance to the segment, as in #result("7.2").
 
 == Which measurements on the leaves extend?
 
 Let $J$ be a finite set containing the leaves of a finite metric tree, $abs(J)>=2$, and $W$ its length. Use a subdivision containing $J$ and the junctions. A *spectral point on* $J$ is a function $Phi$ on tensors with one leg per site in $J$. It is zero at zero, positive elsewhere, multiplicative, additive for the direct sum on all of $J$, monotone for integral maps, and $Phi(c)=exp(-s v(c)\/W)$ on scalars. There is no prescription here for a diagonal on a proper subset.
 
-#theorem("6.6", [Extension from the leaves])[
+#theorem("7.5", [Extension from the leaves])[
 The map $f mapsto exp(f|_J \/W)$ is a bijection from local functionals on the whole tree to spectral points on $J$ satisfying
 $ W log Phi(T)<=sum_e w_e log n_e (T)-s nu(T) quad (T!=0). $ <leaf-condition>
 Equivalently, $W log Phi<=Pi_s$. This is an order isomorphism for pointwise comparison.
@@ -946,7 +1143,7 @@ Equivalently, $W log Phi<=Pi_s$. This is an order isomorphism for pointwise comp
 The proof uses the wire construction of #citekey("EG"), Section 3.1, for adding a party. We add all junctions at once. A common enlargement of the wires makes the bound sharp on each prescribed product separately.
 
 #proof[
-Necessity and equivalence follow from #result("6.1"). If two extensions are ordered on $J$, eliminate each occupied site outside $J$ by #result("6.2") along a path between leaves containing it. Every contraction in that formula uses only the other sites and the two leaves. Induction proves the same order everywhere. We prove existence on any finite subdivision $V$ containing the junctions. Compactness as in #result("2.4") then gives the whole tree.
+Necessity and equivalence follow from #result("6.1"). If two extensions are ordered on $J$, eliminate each occupied site outside $J$ by #result("7.1") along a path between leaves containing it. Every contraction in that formula uses only the other sites and the two leaves. Induction proves the same order everywhere. We prove existence on any finite subdivision $V$ containing the junctions. Compactness as in #result("2.4") then gives the whole tree.
 
 *Prescribing the wires.* On $V$ use the semiring from #result("2.4"), consisting of zero and integral arrays with a unit entry. Consider full direct sums of products
 $ M=X ⊠ limits(⊠)_e E_e (2)^(⊠ m_e), quad
@@ -963,9 +1160,9 @@ Thus the prescription is monotone and independent of presentation. By the subsem
 
 Take a size-$q$ wire between every cyclically consecutive pair. For $k=abs(J)$ write their labels as $x_1,dots,x_k in {0,dots,q-1}$. The sum of local weights
 $ (k-1)sum_(i=1)^(k-1) (x_(i+1)-x_i)^2-(x_k-x_1)^2 $
-is nonnegative. Extract its zero part by the power argument in #result("6.4"). This leaves the arithmetic progressions. There are at least $c_k q^2$ for a constant $c_k>0$ and each vertex sees two labels determining the whole progression. This gives a full diagonal on $J$. Equivalently one can use the #link("https://arxiv.org/pdf/1603.03964#page=3")[graph distillation theorem of Vrana and Christandl]. Let $q$ grow. The sum of the pair distances along the tour is at least $2W$, so every term reaches its tree distance. Every path in $V$ lies on a path between leaves, proving all pair equalities.
+is nonnegative. Extract its zero part by the power argument in #result("7.3"). This leaves the arithmetic progressions. There are at least $c_k q^2$ for a constant $c_k>0$ and each vertex sees two labels determining the whole progression. This gives a full diagonal on $J$. Equivalently one can use the #link("https://arxiv.org/pdf/1603.03964#page=3")[graph distillation theorem of Vrana and Christandl]. Let $q$ grow. The sum of the pair distances along the tour is at least $2W$, so every term reaches its tree distance. Every path in $V$ lies on a path between leaves, proving all pair equalities.
 
-*Widths.* A label at $i,j$ may be copied for free at any $p in [i,j]$. For a label $x$ of size $q$ supply wires $a$ of size $L$ on $i,p$ and $b$ of size $L+q$ on $j,p$, counting from zero. Extract $b=a+x$ by the square identity in #result("6.4"). Now $p$ knows $x$, and the three sites share $a$. This last label is worth at least $delta({i,j}) log L$, paying for the wires up to $o(1)$ as $L$ grows.
+*Widths.* A label at $i,j$ may be copied for free at any $p in [i,j]$. For a label $x$ of size $q$ supply wires $a$ of size $L$ on $i,p$ and $b$ of size $L+q$ on $j,p$, counting from zero. Extract $b=a+x$ by the square identity in #result("7.3"). Now $p$ knows $x$, and the three sites share $a$. This last label is worth at least $delta({i,j}) log L$, paying for the wires up to $o(1)$ as $L$ grows.
 
 Thus a shared label may be supplied throughout its hull. Wires on the remaining edges then suffice for the full diagonal on $V$, of width $W$. Conversely wires inside the hull suffice for the label. Hence $delta(S)=W(S)$ on every subset. The binomial argument of #result("2.4") restores the full local rules.
 ]
@@ -974,13 +1171,13 @@ Thus a shared label may be supplied throughout its hull. Wires on the remaining 
 
 Call an integral array *primitive* if one entry is a unit. An ordinary functional uses the trivial valuation. In a star we scale positions about its center and in the plane about the origin.
 
-#lemma("6.7", [Weighted reduction])[
+#lemma("7.6", [Weighted reduction])[
 On a star or in the plane let $f_s$ be a local functional. There is an ordinary functional $H$ over the residue field such that $H(overline(U))<=f_s (U)$ for all primitive $U$. More generally, let $D$ act diagonally on each leg with nonzero diagonal entries. Replace these entries by monomials of the same orders in a common list of Gauss variables, giving $D'$. Then
 $ H^G (D' overline(U))<=f_s (D U), $
 where #result("2.5") uses scale $s$.
 ]
 #proof[
-The value is convex as the sites move along fixed segments affinely in one parameter. Induct on the number of moving legs. Use the two fixed endpoints of one moving leg in #result("6.2"). Each term involves fewer moving legs and an affine correction. Take a maximum and pass to the limit.
+The value is convex as the sites move along fixed segments affinely in one parameter. Induct on the number of moving legs. Use the two fixed endpoints of one moving leg in #result("7.1"). Each term involves fewer moving legs and an affine correction. Take a maximum and pass to the limit.
 
 For a list of sites $x$ consider $f_s (U;r x)\/r$ for $0<r<=1$. It is nondecreasing since the value at the collapsed placement is zero. Its limit is finite by the entry bounds. A difference of lifts of minimum order $a>0$ has value at most $-s a+O(r)$. Thus the ordinary sum bound in both directions shows that the limit depends only on the reduction. Lifting linear maps and passing to the limit gives the rules for $H$, since widths scale by $r$. The zero tensor has value $-infinity$.
 
@@ -991,7 +1188,7 @@ For a star with $k>=2$ leaves and lengths $w_i$ put $R(T)=sum_i w_i log n_i (T)$
 $ frac(Pi_s (T)-f_s (T),R(T)), $
 with value zero when $R(T)=0$. It belongs to $[0,1]$ by #result("6.1") and entry projection.
 
-#theorem("6.8", [No additional discrepancy from a valuation])[
+#theorem("7.7", [No additional discrepancy from a valuation])[
 Fix the star, a residue characteristic and $s>0$. The supremum of the discrepancy over all nontrivially valued fields of that residue characteristic, all local functionals and all leaf tensors equals the supremum for ordinary functionals over fields of that characteristic.
 
 In particular uniqueness on the star over all those valued fields is equivalent to uniqueness of the ordinary spectral point under the bound
@@ -1001,95 +1198,16 @@ In residue characteristic zero it suffices to test this condition over $CC$.
 #proof[
 An ordinary example persists over the Laurent series field by #result("2.4") and #result("A"). For the other direction write $eta$ for the ordinary supremum. Extend the given functional by #result("2.4") to a field where an optimum in #result("A") is realized. Use Smith coordinates. Each leaf matrix has full column rank on reduction. Otherwise weight its active support by one and its missing direction by zero. The minimum is one while the bound in #result("4.3") is strictly smaller since the last probability is positive. Thus the leaf maps have integral left inverses and may be removed.
 
-We are left with $D U$ for the primitive central array $U$ and the edge diagonal matrices $D$. On the residue field take $H$ from #result("6.7"). The representation $D' overline(U)$ over the Gauss field is still minimizing. The vertex tests see the same reduced tensors and flags, and the pairing orders are unchanged. The central reduction has full rank on each leg by the same weight test, so the representation is minimal.
+We are left with $D U$ for the primitive central array $U$ and the edge diagonal matrices $D$. On the residue field take $H$ from #result("7.6"). The representation $D' overline(U)$ over the Gauss field is still minimizing. The vertex tests see the same reduced tensors and flags, and the pairing orders are unchanged. The central reduction has full rank on each leg by the same weight test, so the representation is minimal.
 
-By #result("6.7") it suffices to compare the largest value on $D' overline(U)$ with $H^G$ there. The former is the Gauss extension of the largest ordinary functional by #result("A") and #result("2.5"). In the coefficient formula at power $N$ each nonzero coefficient is an ordinary tensor with $i$th rank at most $n_i (T)^N$. The two log values on it differ by at most $eta N R(T)$. Maximizing with the same scalar corrections, dividing by $N$ and passing to the limit proves the assertion.
+By #result("7.6") it suffices to compare the largest value on $D' overline(U)$ with $H^G$ there. The former is the Gauss extension of the largest ordinary functional by #result("A") and #result("2.5"). In the coefficient formula at power $N$ each nonzero coefficient is an ordinary tensor with $i$th rank at most $n_i (T)^N$. The two log values on it differ by at most $eta N R(T)$. Maximizing with the same scalar corrections, dividing by $N$ and passing to the limit proves the assertion.
 
-Apply #result("6.6") for the equivalence. In characteristic zero restrict any example to the finitely generated field of its entries. Embed it in $CC$ and extend the functional again. Both values are preserved.
+Apply #result("7.5") for the equivalence. In characteristic zero restrict any example to the finitely generated field of its entries. Embed it in $CC$ and extend the functional again. Both values are preserved.
 ]
-
-== Partition rank along tree cuts
-
-We now give a decomposition problem over the original field equivalent to the family of lattice minima. Keep the tree fixed and vary its positive lengths $w_e$. Write $Pi_(w,s)$ for #result("A") and $M_e (Y)$ for the matrix obtained by flattening $Y$ across edge $e$. Assume there are $m>=1$ edges.
-
-For $xi_e>0$ and real shifts $a_e$ define
-$ C_(s,xi)(T;a)=inf_(T=sum_e Y_e) sum_e exp(a_e) (sum_j exp(-s xi_e alpha_j (M_e (Y_e))))^(1\/xi_e). $ <decomposition>
-A zero summand costs zero. Each summand is charged on just one cut. With trivial valuation, $xi_e=1$ and $a_e=0$ the minimum is partition rank restricted to these cuts. Indeed a matrix of rank $r$ splits into $r$ terms of rank one across its cut. A star with just the leaves occupied gives ordinary slice rank. Any noncrossing family of bipartitions can be treated by the tree construction following #result("6.1").
-
-#theorem("6.9", [Partition rank and the tree functional])[
-Let $T!=0$. Over every valued field the following limit exists and is invariant under valued scalar extension.
-$ P_(s,xi)(T;a)&=lim_(N arrow.r infinity) frac(1,N) log C_(s,xi)(T^(⊠ N);N a) \
- &=inf_(w>0, w dot xi=1) (Pi_(w,s)(T)+sum_e w_e xi_e a_e). $
-Conversely, at every such $w$,
-$ Pi_(w,s)(T)=max_a (P_(s,xi)(T;a)-sum_e w_e xi_e a_e). $
-The logarithm of the cost at power $N$ is between $N P-O(sqrt(N))$ and $N P+O(log(N+1))$, uniformly in the shifts at fixed field, format, tree, $s$ and $xi$.
-]
-
-For fields of characteristic zero, including mixed characteristic, and for stars over arbitrary fields, #result("6.20") improves the lower error to $O(log(N+1))$. For trivial valuation and singleton cuts this recovers the weighted slice rank formula of #citekey("Ba"), Theorem B. For the earlier relation between quantum functionals and partition rank see Botero, Christandl, Fraser, Leigh and Nieuwboer #citekey("BCF"). For crossing cuts see #result("J"). For general tree cuts the lower estimate must deal with subspaces of entire groups of indices. We prove an inequality for a single decomposition, including an error tensor of prescribed order.
-
-#lemma("6.10", [A bound for one decomposition])[
-Use a minimizing representation in Smith coordinates with edge orders $alpha_(e j)$ and probabilities $p_(e j)$ from #result("3.3"). Suppose
-$ T=E+sum_e Y_e, quad n_e (Y_e)=r_e, quad nu(E)>sum_e b_e $
-for real thresholds $b_e$. Then
-$ 1<=sum_e (sum_(j<=r_e) p_(e j)+sum_(alpha_(e j)>b_e) p_(e j)), $
-extending each probability list by zeros.
-]
-#proof[
-Work after extension, with scalars of all required orders. At each incidence use the dual flag $F_h$ of Section 4. For a residue subspace $U$ of dual vectors define
-$ m(U)=sum_h Delta p_h dim(U inter F_h). $
-For a subspace $B$ of primal vectors put
-$ m^*(B)=1-m(B^perp)=sum_h Delta p_h dim("pr"_h B), $
-where $"pr"_h$ retains the first $h$ coordinates. Only positive gaps occur in the sums.
-
-*At a vertex.* Root the tree. Suppose the incoming dual vectors on the child edges range in residue spaces $U_i$. Contract the reduced vertex tensor with these vectors and arbitrary physical covectors. Let $B$ be the span in the outgoing incidence space. Then
-$ 1-m^*(B)<=sum_i (1-m(U_i)). $
-Indeed choose dual bases adapted to the prescribed flags and also to the $U_i$ and the outgoing annihilator $B^perp$. Use the support distribution in #result("4.3"). Its probability of an index in each indicated subspace is its mass $m$. No support entry can use all the $U_i$ and $B^perp$ together. Apply the union bound. At the root a sum of incoming deficits less than one guarantees a nonzero contraction.
-
-*Imposing the cut conditions.* For each edge $e$ choose $r_e$ physical vectors on the child side spanning the corresponding column space of $M_e (Y_e)$, with that side taken as rows. We construct integral covectors on the physical spaces of each descendant subtree. Require them to annihilate these vectors on its outgoing cut and to preserve the conditions already imposed below. Tensoring with further covectors and taking sums preserves the earlier annihilations, since a zero partial contraction remains zero.
-
-Track the outputs of these covectors on the network after division by a scalar of order $sum_f b_f$ over the edges already traversed. Retain a finite list of integral normalized outputs lifting a basis of their residue span. Initially there are no incoming conditions. At a vertex use products of the retained child lists and a physical dual basis. Their normalized outputs are integral with residue span $B$ as above. Impose the $r_e$ new equations on the coefficients of their linear combinations. The integral kernel is a direct summand of codimension at most $r_e$ by Smith reduction. Hence its outgoing image $Lambda$ has reduction $B' subset.eq B$ of codimension at most $r_e$. Since each prefix dimension drops by at most $min(h,r_e)$,
-$ m^*(B')>=m^*(B)-sum_(j<=r_e)p_j. $
-
-*Across the pairing.* Suppress the edge subscript. Use the integral part of $z^(-b) D Lambda$, with $D$ the Smith diagonal. Let $U$ be its reduction in the parent dual space. We claim
-$ m(U)>=m^*(B')-sum_(alpha_j>b) p_j. $
-For a flag step $h$ with $alpha_h<=b$ choose lifts in $Lambda$ with independent first $h$ coordinates on reduction spanning $"pr"_h B'$. In a combination of their scaled images with minimum coefficient order $u$, the minimum order in the first $h$ entries is at most $u+alpha_h-b$. Every later entry has strictly larger order since $p_h>p_(h+1)$ gives a strict Smith gap, unless $h$ is last. Thus every integral vector in their field span uses integral coefficients and reduces into $F_h$. The integral part of that span reduces with its full dimension by Smith reduction. Consequently $dim(U inter F_h)>=dim "pr"_h B'$.
-
-If $l$ orders are at most $b$, the possible shortfall at any later prefix is at most $h-l$, using the inequality at $l$ when $l>0$. Sum against $Delta p_h$ to prove the claim. Choose finitely many realizing covectors lifting a basis of $U$. This completes the recursive step, including the additional division of order $b$.
-
-If the asserted sum were less than one, the root would give an integral physical covector with contraction of order exactly $sum_e b_e$. It kills every $Y_e$ and has contraction with $E$ of strictly larger order. This contradiction proves the lemma.
-]
-
-#proof(of: [#result("6.9")])[
-*Upper estimate.* Fix $w>0$ with $w dot xi=1$. Take the polynomially many terms $Y$ from #result("6.1") for the power $N$. For each choose a cut minimizing
-$ N a_e+xi_e^(-1) log n_e (Y)-s nu(Y). $
-By averaging with weights $w_e xi_e$, the minimum is at most
-$ N (Pi_(w,s)(T)+sum_e w_e xi_e a_e)+O(1). $
-This bounds the log cost of that term. Group all terms assigned to one cut using subadditivity of $exp(L_(1,s xi_e))$ before raising to $1\/xi_e$. This and summation over cuts add only $O(log(N+1))$ to the log cost. The constants are uniform since $sum_e w_e<=1\/min_e xi_e$. Take the infimum.
-
-*Lower estimate.* Write $h_e=H(p_e)$ and $c=sum_e p_e dot alpha_e$, so $Pi_(w,s)=sum_e w_e h_e-s c$. In the power the same minimizing representation tensored $N$ times has product probabilities by #result("A") and #result("3.3"). The information $-log p_(e j)$ of a random letter of law $p_e$ has variance at most $n_e (T)$ since $x log^2 x<=1$ on $(0,1]$. Hence in $N$ copies all but $1\/(8m)$ of its mass has information within
-$ u=sqrt(8m N max_e n_e (T)) $
-of $N h_e$, by Chebyshev's inequality. By the Gibbs formula, taking
-$ s b_e=N s p_e dot alpha_e+w_e u $
-makes the second mass in #result("6.10") at most $1\/(8m)$. The first mass is at most
-$ 1\/(8m)+r_e exp(-N h_e+u). $
-
-In any decomposition at power $N$, retain on each cut only the Smith terms with orders at most $sum_e b_e$. The rest form an error satisfying the lemma. Thus on some cut the retained rank is at least $exp(N h_e-u)\/(2m)$. Just this summand gives a lower bound on log cost of
-$ N (min_e (a_e+h_e\/xi_e)-s c)-frac(2u+log(2m),min_e xi_e). $
-
-*Choosing the lengths.* Minimize the expression in the proposed infimum subject to $w_e xi_e>=delta>0$, for small $delta$. By #result("3.3") its derivatives in coordinates $w_e xi_e$ are $a_e+h_e\/xi_e$, by uniqueness of the maximizing tuple. Every coordinate above $delta$ has minimum derivative by moving mass to any other coordinate. Thus the weighted mean of these derivatives differs from their minimum by $O(delta)$ for fixed $a$. Send $delta$ to zero in the lower bound. The remaining error is independent of $a$.
-
-For the inverse, take $a_e=-h_e\/xi_e$ at the requested lengths. The maximizing tuple in #result("3.3") gives a supporting affine function showing that these lengths minimize the shifted expression. The opposite bound holds for every shift by definition.
-]
-
-There is also a direct entropy formula,
-$ P_(s,xi)(T;a)=max_((p,c) in cal(P)_T) ( min_e (a_e+H(p_e)\/xi_e)-s c ). $
-Indeed every tuple gives a lower bound on the infimum in #result("6.9") by #result("3.3"). The last minimization argument above gives the reverse inequality. If all cut ranks exceed one the inverse even works without shifts. For prescribed positive $w$ the maximum of $P_(s,xi)(T;0)$ over $xi>0$ with $w dot xi=1$ equals $Pi_(w,s)(T)$. Use $xi_e=h_e\/(w dot h)$ for the maximizing tuple of #result("3.3"), whose $h_e$ are then all positive.
-
-For example, under trivial valuation suppose the optimizer has uniform marginals. Even at one copy #result("6.10") with zero error gives $sum_e r_e\/n_e (T)>=1$ for any cut decomposition. Hence partition rank for these cuts is exactly the least flattening rank. This applies to products of shared labels, since their values are the sum of the log ranks times their respective lengths, attaining the full entropy bound.
 
 == Characterizing the least possible value
 
-Take a tree with at least three leaves and no vertices of degree two, and tensors on its leaves. Use lengths $w_e>=0$ of sum one. Write $cal(X)_w$ for the leaf spectral points under the rank bound of #result("6.6"). This notation includes the boundary of the simplex. Indeed the extension proof still works on a finite subdivision with wires of prescribed value zero. Such wires allow arbitrary transfers between sites of distance zero, so one can contract the zero edges and group the coincident legs.
+Take a tree with at least three leaves and no vertices of degree two, and tensors on its leaves. Use lengths $w_e>=0$ of sum one. Write $cal(X)_w$ for the leaf spectral points under the rank bound of #result("7.5"). This notation includes the boundary of the simplex. Indeed the extension proof still works on a finite subdivision with wires of prescribed value zero. Such wires allow arbitrary transfers between sites of distance zero, so one can contract the zero edges and group the coincident legs.
 
 Write $Pi_(w,s)$ also for the continuous limit on the boundary, given by #result("3.3"). It gives the largest log value there. A limit point of the largest points for positive lengths satisfies the boundary rank bound. Conversely, apply a boundary point to the polynomial-size decomposition in #result("6.1") for positive lengths tending to the boundary. Changing lengths by $delta$ changes each rank bound on the power by at most $N sum_e abs(delta_e) log d$, with $d$ the product of the local dimensions. Pass to rates and then to the boundary.
 
@@ -1099,11 +1217,11 @@ $ Q_s (T)&=sup {r exp(-s v(c)) : c Delta_r " is an integral restriction of " T},
 Use positive integers $r$ and nonzero $c$ and assign zero to the empty supremum. The limit exists by supermultiplicativity and the entry and rank bounds. This is ordinary asymptotic subrank at trivial valuation. Put $Z_w=Z$ from #result("6.1") and
 $ D_s (A)=max_e sum_j exp(-s alpha_j (M_e (A))). $
 
-#theorem("6.11", [Subrank with an auxiliary tensor])[
+#theorem("7.8", [Subrank with an auxiliary tensor])[
 Over the original field, with suprema over nonzero leaf tensors $A$ of arbitrary format,
 $ min_(Phi in cal(X)_w) Phi(T)&=sup_A frac(tilde(Q)_s (T ⊠ A),Z_w (A)), \
  min_(w, Phi in cal(X)_w) Phi(T)&=sup_A frac(tilde(Q)_s (T ⊠ A),D_s (A)). $
-In the first line one may also use $exp(Pi_(w,s)(A))$ in the denominator. In particular all the spaces $cal(X)_w$ are singletons if and only if, for every $T!=0$, the second supremum equals the exponential of the partition rank rate of #result("6.9") with $xi_e=1$ and $a_e=0$.
+In the first line one may also use $exp(Pi_(w,s)(A))$ in the denominator. In particular all the spaces $cal(X)_w$ are singletons if and only if, for every $T!=0$, the second supremum equals the exponential of the partition rank rate of #result("6.2") with $xi_e=1$ and $a_e=0$.
 ]
 #proof[
 *Bounds.* Denote either denominator by $D$. Every point in the corresponding minimum satisfies $Phi(A)<=D(A)$. For the first line use ordinary subadditivity and the rank bound. For the second, $Pi_(w,s)$ is convex in lengths. At a simplex vertex its value is the matrix value across the selected edge by contraction of all other edges. Thus $exp Pi_(w,s)<=D_s$. Each point dominates $tilde(Q)_s$ by multiplicativity. This proves the upper estimates for the suprema.
@@ -1118,7 +1236,7 @@ Take a power of the violating $X$ so that $psi(X)>m d$ with $m$ edges and $d=max
 
 Set $b=m d$. At each internal vertex take the copy tensor on $b$ labels, indexed by a color from the $m$ edges and an index of size $d$. Add the vertex tensor for $X$ supported where each incident wire has its own edge as color. Contract with identity wires, exposing the labels at the leaves, to obtain $B$. Projecting at each leaf to its own edge color gives the padded $X$. In the expansion any connected component of internal copy vertices would have at least two boundary edges of distinct prescribed colors, which is impossible. Also every cut rank of $B$ is at most $b$.
 
-We can extract the full diagonal of size $b$. Root at a leaf. For each color choose a directed path from the root to a leaf passing through the corresponding edge. Along this path put weights $+1,-1$ at the tail and head of each edge on labels of that color, zero elsewhere. At an internal vertex every copy entry has weight zero. Every added entry has weight equal to the degree of the vertex minus two, strictly positive. Therefore the sum of the negatives of the leaf weights is nonnegative on the support and selects exactly the copy contraction at zero. Use the extraction of #result("6.4"), or its power proof on the primitive semiring using the additive extension on integral arrays. In particular $B$ is primitive, as required.
+We can extract the full diagonal of size $b$. Root at a leaf. For each color choose a directed path from the root to a leaf passing through the corresponding edge. Along this path put weights $+1,-1$ at the tail and head of each edge on labels of that color, zero elsewhere. At an internal vertex every copy entry has weight zero. Every added entry has weight equal to the degree of the vertex minus two, strictly positive. Therefore the sum of the negatives of the leaf weights is nonnegative on the support and selects exactly the copy contraction at zero. Use the extraction of #result("7.3"), or its power proof on the primitive semiring using the additive extension on integral arrays. In particular $B$ is primitive, as required.
 
 *Selecting the lengths.* Scale $T$ to be primitive, the zero case being immediate. Fix $t>0$ strictly below the proposed minimum. For the first line let $K_e$ be the product of size-two diagonals on the two sides of cut $e$. Its value for every point in $cal(X)_u$ is $2^(1-u_e)$, since the two complementary hulls use all edges except $e$. Its ranks are two on exactly those edges. The function
 $ sum_e 2^(w_e) 2^(1-u_e) $
@@ -1141,11 +1259,11 @@ Compare $1 ⊕ pi_0^j Delta_r$ to $T ⊠ A ⊠ Delta_2 ⊠ L^(⊠ N)$. The latte
 *Testing equality.* The partition rate in the statement is $min_u Pi_(u,s)(T)$. If equality with its exponential holds for all inputs, it holds also after tensoring $T^(⊠ N)$ with the product over $e$ of the two complementary diagonals of sizes $ceil(exp(N h_e))$, where $h_e=H(p_e)$ for a maximizing tuple at $w$ in #result("3.3"). At lengths $u$ these factors add $N sum_e (1-u_e) h_e+O(1)$ to every log value. The supporting inequality of #result("3.3") makes $w$ a minimizer of the shifted largest value up to $O(1)$ before division by $N$. Consequently every $Phi in cal(X)_w$ has $log Phi(T)>=Pi_(w,s)(T)$ after passage to the limit. The converse is immediate.
 ]
 
-For example take a four-leaf star with trivial valuation. Let $T$ consist of size-$q$ wires on $12$ and $34$. It has asymptotic subrank one by separating $1,2$ from $3,4$. Take $A$ to be the two wires on $13$ and $24$. Now $T ⊠ A$ is a cycle of asymptotic subrank $q^2$ by the progression argument in #result("6.6"). The largest one-leg rank of $A$ is $q$. Thus the second supremum recovers the slice rank rate $q$ in exponential units. The auxiliary tensor can be essential.
+For example take a four-leaf star with trivial valuation. Let $T$ consist of size-$q$ wires on $12$ and $34$. It has asymptotic subrank one by separating $1,2$ from $3,4$. Take $A$ to be the two wires on $13$ and $24$. Now $T ⊠ A$ is a cycle of asymptotic subrank $q^2$ by the progression argument in #result("7.5"). The largest one-leg rank of $A$ is $q$. Thus the second supremum recovers the slice rank rate $q$ in exponential units. The auxiliary tensor can be essential.
 
 == Rigidity and the residue field
 
-#theorem("6.12", [Residue fields and the diagonal test])[
+#theorem("7.9", [Residue fields and the diagonal test])[
 Let $L\/K$ be a valued extension inducing an algebraic extension of residue fields. Fix a metric tree and $s>0$. The largest local functional over $K$ has exactly one extension to $L$. It is the largest functional over $L$. In particular, uniqueness of the local functional is equivalent over these two fields.
 
 In equal characteristic, uniqueness on the tree over a valued field is equivalent to uniqueness over its residue field with the trivial valuation.
@@ -1173,18 +1291,18 @@ where the displayed variables are the edge orders. By #result("2.6") applied to 
 *Uniqueness.* If the extension field has only one functional, #result("2.4") gives uniqueness on the base. The converse follows from what we proved. In equal characteristic lift a transcendence basis of the residue field over its prime field. The subfield generated by these lifts over the prime field has trivial valuation and reduces isomorphically onto a subfield over which the residue field is algebraic. Apply the equivalence twice.
 ]
 
-In mixed characteristic $(0,p)$ the same lifts generate a Gauss extension of $QQ$ with variable orders zero and the prescribed $v(p)$. Indeed, divide a polynomial over $QQ$ by a coefficient of least order before reduction. This reduces the uniqueness question to that valued subfield. For stars #result("6.8") also gives a quantitative comparison across fields.
+In mixed characteristic $(0,p)$ the same lifts generate a Gauss extension of $QQ$ with variable orders zero and the prescribed $v(p)$. Indeed, divide a polynomial over $QQ$ by a coefficient of least order before reduction. This reduces the uniqueness question to that valued subfield. For stars #result("7.7") also gives a quantitative comparison across fields.
 
-Thus if the ordinary functional is unique, the only remaining test for uniqueness is stability of the diagonal under changes of strictly positive order. On stars #result("6.7") gives this stability.
+Thus if the ordinary functional is unique, the only remaining test for uniqueness is stability of the diagonal under changes of strictly positive order. On stars #result("7.6") gives this stability.
 
 #proof(of: [the two tests])[
 *Finding a residue functional.* Powers of two suffice. Take large powers of a lift of $Delta_n$ and keep the largest power of two not exceeding $n^N$. The loss in the lower bound before division by $N$ is at most $W log 2$.
 
 Suppose the diagonal bound holds. Put $F=exp(f\/W)$. On the compact ordinary spectrum of the leaves seek a point $psi$ with $psi(overline(X))<=F(X)$ for all primitive $X$. Otherwise finitely many $X_i$ suffice so that at each point at least one ratio $psi(overline(X_i))\/F(X_i)$ exceeds $1+epsilon$ for a fixed $epsilon>0$. For large $N$ take the full sum $Y$ of $ceil(M\/F(X_i)^N)$ copies of $X_i^(⊠ N)$ for every $i$, with $M>=max_i F(X_i)^N$. If there are $l$ tests, then
 $ F(Y)<=2l M, quad psi(overline(Y))>M(1+epsilon)^N. $
-By the comparison theorem in #result("6.11"), a power of $overline(Y)$ with subexponentially many copies supplies a full diagonal beating the corresponding bound from $F(Y)$. Indeed choose an integer between the two displayed bounds and apply asymptotic comparison to its diagonal. Lift the linear maps integrally. The resulting tensor violates the assumed inequality.
+By the comparison theorem in #result("7.8"), a power of $overline(Y)$ with subexponentially many copies supplies a full diagonal beating the corresponding bound from $F(Y)$. Indeed choose an integer between the two displayed bounds and apply asymptotic comparison to its diagonal. Lift the linear maps integrally. The resulting tensor violates the assumed inequality.
 
-For a point satisfying all tests, the rank bound of #result("6.6") holds. A nonzero residue tensor admits a lift with the same cut ranks by lifting a minimal tree representation. Apply #result("6.1") to this lift. Thus $W log psi$ extends to the required $H$. Necessity follows by testing the diagonal.
+For a point satisfying all tests, the rank bound of #result("7.5") holds. A nonzero residue tensor admits a lift with the same cut ranks by lifting a minimal tree representation. Apply #result("6.1") to this lift. Thus $W log psi$ extends to the required $H$. Necessity follows by testing the diagonal.
 
 *Lifting maximality.* By #result("3.3") the largest functional always satisfies the inequality with $H=Pi_k$. All generators surviving on reduction have order zero. Conversely suppose this inequality holds. In equal characteristic it implies equality with $Pi$ on the trivially valued subfield above, so the extension assertion applies.
 
@@ -1199,7 +1317,7 @@ Extend $f$ to the valued algebraic closure of $K$. Expand $C=sum_i u_i C_i$ with
 $ Pi_l (overline(C))<=max_i f(C_i)+O(1)<=max_sigma f(sigma C)+O(1), $
 where $sigma$ runs through embeddings of $E$ over $K$. Indeed they are isometric by completeness, and inverting the fixed matrix $(sigma u_i)_(sigma,i)$ expresses each $C_i$ as a linear combination of conjugates with bounded denominators. The constants are independent of $N$.
 
-For each $sigma$ pull the extended functional back to $E$ along $sigma$. By #result("2.5") at least one of the finitely many resulting largest Gauss extensions gives $X(Z)$ value at least $Pi_K (T)$ at $b$. The differentiable upper bound of the first proof again gives equality and differentiability. Extend this chosen functional from $E$ to the field of the actual optimizer and apply #result("2.6") there. Its value on $T$ is $f(T)$ since $T$ is over $K$. Thus $f(T)=Pi_K (T)$. Use #result("6.6") to conclude.
+For each $sigma$ pull the extended functional back to $E$ along $sigma$. By #result("2.5") at least one of the finitely many resulting largest Gauss extensions gives $X(Z)$ value at least $Pi_K (T)$ at $b$. The differentiable upper bound of the first proof again gives equality and differentiability. Extend this chosen functional from $E$ to the field of the actual optimizer and apply #result("2.6") there. Its value on $T$ is $f(T)$ since $T$ is over $K$. Thus $f(T)=Pi_K (T)$. Use #result("7.5") to conclude.
 ]
 
 For a product of edge wires the analogous lower bound always holds. Suppose an integral array on the vertices reduces to such a product. Root the tree at $r$. For each edge $x y$ directed away from $r$, supply a wire of the same size from $r$ to $x$ and contract its label with the original one at $x$. Leave edges starting at $r$ unchanged. On reduction the result is a product of wires from $r$ to the children. Its flattening at $r$ is invertible modulo the maximal ideal, so an integral map at $r$ gives the exact product. Subtracting the supplied costs leaves precisely the sum of the original edge costs.
@@ -1208,7 +1326,7 @@ For a product of edge wires the analogous lower bound always holds. Suppose an i
 
 Use $k>=3$ leaves. Over an algebraically closed field call an array on the leaves *semistable* if the uniform probabilities satisfy the test in #result("4.3") with one block on each leg. This is the usual semistability under the product of the special linear groups by the weight criterion. We also use this definition with a passive space at the center.
 
-#theorem("6.13", [Equal dimensions and equal lengths])[
+#theorem("7.10", [Equal dimensions and equal lengths])[
 For an ordinary functional on a star over an algebraically closed field, equality with $Pi$ everywhere is equivalent to the following test on one fixed substar of equal positive arm lengths $b$, centered at the junction,
 $ f(T)=k b log n quad "for every semistable " T in (K^n)^(⊗ k), quad n>=1. $
 It suffices even to test powers of two for $n$.
@@ -1239,16 +1357,16 @@ by supplying wires to the center.
 
 The tensor $Y$ is semistable. A minimizing witness would be invariant under both simultaneous operations. On each leg the shift and the indicated diagonal power generate the full matrix algebra, since the eigenvalues are distinct. The filtrations therefore come from the old active spaces, repeated $q$ times. Their minimum support sum is unchanged by the passive injection, contradicting semistability of $X$.
 
-#proof(of: [#result("6.13")])[
+#proof(of: [#result("7.10")])[
 By #result("4.3") the largest functional passes the test. If a semistable tensor of equal dimensions $n$ has smaller value, take its direct sum with a diagonal of size $2^a-n>=0$. This is again semistable, since the largest functional takes the full value by the sum rule and #result("4.3") applied to identity pairings. The strict gap persists. Thus testing powers of two suffices.
 
-Suppose the test holds. For semistable tensors of equal dimensions it holds also on the full star of lengths $w_i$. Indeed shortening arms from $b$ costs at most the total shortening times $log n$ by wires. This forces equality at lengths $t w_i$ for sufficiently small positive $t$. Convexity under radial scaling as in #result("6.7") then forces equality at $t=1$. By the passive construction we get $f(X)=W log D$ also for semistable tensors with active dimensions $D$ and any passive index.
+Suppose the test holds. For semistable tensors of equal dimensions it holds also on the full star of lengths $w_i$. Indeed shortening arms from $b$ costs at most the total shortening times $log n$ by wires. This forces equality at lengths $t w_i$ for sufficiently small positive $t$. Convexity under radial scaling as in #result("7.6") then forces equality at $t=1$. By the passive construction we get $f(X)=W log D$ also for semistable tensors with active dimensions $D$ and any passive index.
 
-Take an arbitrary nonzero leaf array $T$. Extend to an algebraically closed valued field with all real values and unchanged residue field $K$ as in #result("6.12"), extending $f$ by #result("2.4") and denoting the extension by $g$. For an integral array $X$ with semistable reduction of equal active dimensions $D$, we have
+Take an arbitrary nonzero leaf array $T$. Extend to an algebraically closed valued field with all real values and unchanged residue field $K$ as in #result("7.9"), extending $f$ by #result("2.4") and denoting the extension by $g$. For an integral array $X$ with semistable reduction of equal active dimensions $D$, we have
 $ g(X)>= W log D. $
-Indeed the ordinary functional of #result("6.7") agrees on this reduction with the limit of $f$ on its constant lift under radial scaling. The preceding equality holds throughout the scaling interval by the wire bound.
+Indeed the ordinary functional of #result("7.6") agrees on this reduction with the limit of $f$ on its constant lift under radial scaling. The preceding equality holds throughout the scaling interval by the wire bound.
 
-As in #result("6.8") write the optimum for $T$ as a primitive central tensor $U$ with diagonal matrices of Smith orders $alpha_(i j)$, removing the leaf isometries. Put
+As in #result("7.7") write the optimum for $T$ as a primitive central tensor $U$ with diagonal matrices of Smith orders $alpha_(i j)$, removing the leaf isometries. Put
 $ c_i=w_i log sum_j exp(-s alpha_(i j)\/w_i), quad
  p_(i j)=exp((-s alpha_(i j)-c_i)\/w_i). $
 The reduction of $U$ passes the test with these probabilities. Choose positive rational feasible lists $r_i$ with the same ties and $r_(i j)<=exp(epsilon)p_(i j)$ as in #result("5.1"). Use common denominator $D$.
@@ -1259,16 +1377,16 @@ Fix one tuple, and let $a_i$ be the largest total Smith order among the words re
 $ w_i log m_(i h_i)<=N w_i log D+N w_i epsilon-s a_i-N c_i. $
 Adding the wires, then summing over the polynomially many tuples at logarithmic cost, yields
 $ N W log D<=N(f(T)+W log D+W epsilon-Pi(T))+O(log(N+1)). $
-Let $N$ tend to infinity and $epsilon$ to zero. This proves equality on all leaf arrays and hence everywhere by #result("6.6").
+Let $N$ tend to infinity and $epsilon$ to zero. This proves equality on all leaf arrays and hence everywhere by #result("7.5").
 
-Finally use #result("6.6") on the equal-arm star, #result("2.4") for algebraic closure and #result("6.8") for passage to valued fields. The converse uses ordinary fields themselves.
+Finally use #result("7.5") on the equal-arm star, #result("2.4") for algebraic closure and #result("7.7") for passage to valued fields. The converse uses ordinary fields themselves.
 ]
 
 == Tests with permutation symmetry
 
-Keep the ordinary functional and algebraically closed field of #result("6.13"). Put $Phi=exp(f\/(k b))$ on the equal-arm substar. Test all powers of two $d>=2$, taking limits for fixed $d$. The group $frak(S)_N$ permutes the slots of $V^(⊗ N)$, $V=K^d$, simultaneously on all $k$ legs.
+Keep the ordinary functional and algebraically closed field of #result("7.10"). Put $Phi=exp(f\/(k b))$ on the equal-arm substar. Test all powers of two $d>=2$, taking limits for fixed $d$. The group $frak(S)_N$ permutes the slots of $V^(⊗ N)$, $V=K^d$, simultaneously on all $k$ legs.
 
-#cor("6.13A", [Invariant tensors])[
+#cor("7.11", [Invariant tensors])[
 In characteristic zero, $f=Pi$ if and only if
 $ Phi(U)=dim S_lambda quad "for every" quad
  0!=U in (S_lambda^(⊗ k))^(frak(S)_N), $
@@ -1281,11 +1399,11 @@ uniformly over invariant tensors $U$ in products of $k$ chosen summands, allowin
 For fixed $d$ the invariant space in each test has dimension at most $binom(N+d^k-1,N)$.
 ]
 #proof[
-*Rectangles.* Use the Specht modules in Section 12. A nonzero invariant in the first test is semistable. Otherwise its unique destabilizing filtrations in #result("6.13") would be invariant on irreducible spaces, hence scalar. Thus $f=Pi$ implies the stated equality. By #result("5.4") one has $log dim S_lambda=N log d-O_d (log(N+1))$.
+*Rectangles.* Use the Specht modules in Section 14. A nonzero invariant in the first test is semistable. Otherwise its unique destabilizing filtrations in #result("7.10") would be invariant on irreducible spaces, hence scalar. Thus $f=Pi$ implies the stated equality. By #result("5.4") one has $log dim S_lambda=N log d-O_d (log(N+1))$.
 
 Conversely take any semistable $T in V^(⊗ k)$. By #result("5.2") in characteristic zero, for all sufficiently divisible $N$ a product of determinant forms is nonzero on $T^(⊠ N)$. Each column has height $d$. On each leg map the word space to the dual of the span of all such determinant forms. This is equivariant. The span is the rectangular Specht module by the polytabloid description, and the invariant pairing identifies it with its dual. The resulting tensor $U$ is nonzero and invariant. The weakened test gives
 $ N log Phi(T)>=log Phi(U)>=N log d-o_d (N). $
-Use #result("6.13") after division by $N$.
+Use #result("7.10") after division by $N$.
 
 *Arbitrary characteristic.* Write $Phi_max=exp(Pi\/(k b))$. For an ordinary tensor $U$ on the leaves its slice rank is at most $k Phi_max (U)$. Indeed put a minimizing representation over a valued extension in Smith coordinates. On leg $i$ mark every letter with $p_(i j)>=1\/Phi_max (U)$, using #result("3.3"). The sum of the Smith orders in every tuple avoiding the marks is positive by the Gibbs formula. On reduction only the marked slices are needed, at most $Phi_max (U)$ per leg. Integral leaf maps preserve this bound and the slice cover descends from the residue extension by algebraic closedness. This proves necessity.
 
@@ -1300,13 +1418,13 @@ Whether the first test holds for every local functional over $CC$ remains open.
 
 For three leaves we can bound any possible discrepancy directly by the optimizing probabilities. The following estimate applies also at nontrivial valuations.
 
-#prop("6.14", [A bound for a tripod])[
+#prop("7.12", [A bound for a tripod])[
 Let $T$ be nonzero on the three leaves of a tripod of arm lengths $w_i>0$. Write $h_i=H(p_i)$ for the entropies in #result("3.3"). For every local functional,
 $ 0<=Pi(T)-f(T)<=min_({i,j,k}={1,2,3}) w_i (h_i-abs(h_j-h_k)). $
 In particular, if one entropy is the sum of the other two, every functional takes the largest value. In general the loss is at most one third of $sum_i w_i h_i$.
 ]
 #proof[
-As in #result("6.8") extend and use Smith coordinates $T=D U$. Normalize by a scalar to have $Pi(T)=0$, rescaling the three edge matrices by scalars of product one so that $abs(D_(i j))=p_(i j)^(w_i\/s)$ for their diagonal entries. The center $U$ is integral.
+As in #result("7.7") extend and use Smith coordinates $T=D U$. Normalize by a scalar to have $Pi(T)=0$, rescaling the three edge matrices by scalars of product one so that $abs(D_(i j))=p_(i j)^(w_i\/s)$ for their diagonal entries. The center $U$ is integral.
 
 In the $N$th power partition the words on each leg by letter counts. In one tuple of classes with frequency lists $r_i$, let $V$ be the corresponding projection of $U^(⊠ N)$ and $d_i$ the class sizes. The log value of this piece of the original power is that of $V$ plus
 $ a=N sum_i w_i r_i dot log p_i. $
@@ -1316,7 +1434,7 @@ by the ordinary sum bound, the rank bound and the multinomial estimate. Here $D(
 
 For this $V$, the optimizer in #result("3.3") has cost $o(N)$ and entropies $log d_i-o(N)$, since its cost and each individual entropy deficit are nonnegative. Use the same trial with arm $i$ collapsed. The resulting line value, forced for $f$ by #result("A"), is at least
 $ w_j log d_j+w_k log d_k-o(N). $
-With leg $i$ moved all the way to $j$ the value is at most $(w_j+w_k)log d_k$ by integrality. Convexity along the path from $j$ through the center to $i$ by #result("6.2") gives
+With leg $i$ moved all the way to $j$ the value is at most $(w_j+w_k)log d_k$ by integrality. Convexity along the path from $j$ through the center to $i$ by #result("7.1") gives
 $ f(V)>=w_j log d_j+w_k log d_k+w_i (log d_j-log d_k)-o(N). $
 Interchange $j,k$ and use $N f(T)>=f(V)+a$ by projection. Divide by $N$ to get the claim. For the last bound use $min_i w_i h_i<=sum_i w_i h_i\/3$.
 ]
@@ -1325,7 +1443,7 @@ Interchange $j,k$ and use $N f(T)>=f(V)+a$ by projection. Divide by $N$ to get t
 
 We can strengthen the equal-arm estimate using ordinary asymptotic subrank $tilde(Q)$ itself. Recall that slice rank is the least total number of coordinates, counted over the legs, whose slices cover the support in some bases. Indeed the vector factors of a slice decomposition can be put into coordinate spans.
 
-#theorem("6.14A", [A logarithmic gain for asymptotic subrank])[
+#theorem("7.13", [A logarithmic gain for asymptotic subrank])[
 Let $T$ be trilinear over any field and $S$ its slice rank over the algebraic closure. Uniformly as $S$ tends to infinity,
 $ tilde(Q)(T)^3 >= (1\/2-o(1)) S^2 log S. $
 More precisely take a nonempty set $P$ of pairs of positive integers closed under decreasing either index. Let $a,b$ be the numbers of rows and columns and $m=abs(P)$. For every probability law $p$ on $P$ with marginals $p_1,p_2$,
@@ -1355,7 +1473,7 @@ A fixed nonzero relation on the $m$ pairs with coefficient matrix of rank $r$ im
 *Three choices of output.* For the pairs in $P$ send the independent values on the output to distinct basis vectors $e_(i j)$. Let $d_i$ be the row lengths. Put weights $-d_i,j$ on the inputs and $d_i-j$ on output coordinate $(i,j)$. All output weights are nonnegative. On the selected pairs the total weight is zero, and on an unselected pair the input weights alone have positive sum. Thus the minimum-weight part is
 $ R_P=sum_((i,j) in P) e_i ⊗ e_j ⊗ e_(i j). $
 
-Use this construction in the three cyclic orders on three copies of $T$. For every ordinary spectral point $Psi$ on the three legs, $Psi(T)^3>=Psi(Y)$ where $Y$ is the grouped product of the three cyclic versions of $R_P$. Indeed $Psi$ extends to the algebraic closure by the ordinary scalar extension argument of #result("2.4"), and the extraction in #result("6.4") uses only restriction and ordinary subadditivity. Minimize by subrank duality #citekey("Zui") to get $tilde(Q)(T)^3>=tilde(Q)(Y)$.
+Use this construction in the three cyclic orders on three copies of $T$. For every ordinary spectral point $Psi$ on the three legs, $Psi(T)^3>=Psi(Y)$ where $Y$ is the grouped product of the three cyclic versions of $R_P$. Indeed $Psi$ extends to the algebraic closure by the ordinary scalar extension argument of #result("2.4"), and the extraction in #result("7.3") uses only restriction and ordinary subadditivity. Minimize by subrank duality #citekey("Zui") to get $tilde(Q)(T)^3>=tilde(Q)(Y)$.
 
 The support of $R_P$ is tight. The integer labels $(b+1)i$, $j$, $-(b+1)i-j$ are injective on their respective legs and sum to zero. Products retain tightness by using sufficiently separated digit places. The product law on the support of $Y$ from three copies of $p$ gives entropy $H(p)+H(p_1)+H(p_2)$ at every leg. Apply Strassen's theorem on tight three-tensors #citekey("CVZ"), Theorem 4.4 and Corollary 4.5, to prove the #link(<block-bound>)[finite bound].
 
@@ -1370,12 +1488,12 @@ The constant $1\/2$ is optimal for the #link(<block-bound>)[entropy estimate] al
 $ exp(H(p)+H(p_1)+H(p_2))<=sum_((i,j) in P) frac(m B u_j,d_i)=frac(m^2 B,2), $
 and $B<=log m+O(1)$.
 
-*Semistability.* Here $S=n$ by the uniform weight test and $exp(f\/3)$ is a spectral point. For the absolute improvement take the $40$th power, still semistable by #result("5.1"). Use $S=n^40$ and $x=log S>27$. Then $L>=S\/(x+4)$, $log L-3>=3x\/4$ and $x+4<=7x\/6$. Our lower bound on cubed subrank therefore exceeds $4 S^2$. Taking logs and dividing by $40$ gives the assertion. Apply #result("6.7") to pass to valued lifts.
+*Semistability.* Here $S=n$ by the uniform weight test and $exp(f\/3)$ is a spectral point. For the absolute improvement take the $40$th power, still semistable by #result("5.1"). Use $S=n^40$ and $x=log S>27$. Then $L>=S\/(x+4)$, $log L-3>=3x\/4$ and $x+4<=7x\/6$. Our lower bound on cubed subrank therefore exceeds $4 S^2$. Taking logs and dividing by $40$ gives the assertion. Apply #result("7.6") to pass to valued lifts.
 ]
 
 *More than three legs.* Here we allow all cuts, including crossings. For a nonzero $k$-tensor $T$, $k>=3$, let $R_N$ be the partition rank of $T^(⊠ N)$ over the algebraic closure. Write $g$ for the geometric rank of $T$, the codimension of the zero set of the multilinear map to one leg with the remaining legs as inputs. This is independent of the chosen output by #citekey("KMZ"), Section 3. For a triple $I$ let $q_I$ be the supremum of ordinary asymptotic subrank after contracting each leg outside $I$ by a covector over the algebraic closure.
 
-#cor("6.14B", [Contraction to triples])[
+#cor("7.14", [Contraction to triples])[
 One has
 $ tilde(Q)(T)^k >= min_I q_I^3 >= (1\/2-o(1)) g^2 log g $
 as $g$ grows. The first inequality holds without a size condition. In particular
@@ -1388,7 +1506,7 @@ Indeed use independent labels $x_i in {0,dots,m-1}$ on the indicated subsets. Re
 
 Starting at $delta({1,dots,k})=1$, delete one index at a time to obtain a triple with $delta(I)>=3\/k$. For each contraction to $I$, extract diagonals on powers of its output. The resulting labels have exponent $delta(I)$. Taking roots and then the supremum gives $Psi(T)>=q_I^(delta(I))$. Minimize over $Psi$ to prove the first bound.
 
-Choose the output inside any specified triple. A generic contraction of the other legs outside the triple gives a trilinear zero locus of codimension at least $g$, by the fiber dimension theorem applied to the original zero locus. Its slice rank is at least this codimension. Indeed, vanishing on the input slices costs at most one linear condition per slice. Each remaining output slice imposes one scalar equation, and the origin is a common zero. Apply #result("6.14A").
+Choose the output inside any specified triple. A generic contraction of the other legs outside the triple gives a trilinear zero locus of codimension at least $g$, by the fiber dimension theorem applied to the original zero locus. Its slice rank is at least this codimension. Indeed, vanishing on the input slices costs at most one linear condition per slice. Each remaining output slice imposes one scalar equation, and the origin is a common zero. Apply #result("7.13").
 
 Finally geometric rank bounds partition rank from below #citekey("KMZ"), and over the algebraic closure partition rank is at most $2^(k-1)-1$ times geometric rank by #citekey("KLP"), Theorem A.1. Apply the estimate to powers and take roots, allowing also bounded subsequences of geometric ranks. The other bound follows since subrank is at most partition rank, by monotonicity under restriction and the geometric rank of a full diagonal.
 ]
@@ -1399,7 +1517,7 @@ The exponent $3\/k$ in the comparison with triple contractions is sharp. Take a 
 
 Let a finite tree have $k=q+1>=3$ leaves, total length $W$ and shortest pendant length $delta>0$. Keep a fixed nontrivially valued field and scale. Put $F(T)=exp(f(T)\/W)$ for a local functional $f$. A *split order* is a unital subalgebra $B subset K^d$ which is a full $O$-lattice, with coordinatewise multiplication. It has split étale generic fiber. We use lattice bases in all multiplication tensors, with the output at the last leaf.
 
-#theorem("6.15", [Universality of split orders])[
+#theorem("7.15", [Universality of split orders])[
 + The values of $f$ on the product maps $I_1 times dots times I_q arrow.r B$ for full ideals of split orders determine $f$ on the entire tree. On a tripod even the actions $B times I arrow.r I$ suffice.
 + For equality with the largest functional, the regular products $B^q arrow.r B$ alone suffice. That is, $f=Pi_s$ everywhere if and only if they agree on all these products. On a tripod this tests ordinary multiplication tables.
 
@@ -1407,7 +1525,7 @@ The tripod action test and the regular product test still suffice if one require
 ]
 
 #proof[
-By #result("6.6") it suffices to test leaf arrays. Write such a nonzero array $T$ as a $q$-linear map with input dimensions $d_i$ and output dimension $r$. Normalize so its entries are integral. We construct the orders explicitly.
+By #result("7.5") it suffices to test leaf arrays. Write such a nonzero array $T$ as a $q$-linear map with input dimensions $d_i$ and output dimension $r$. Normalize so its entries are integral. We construct the orders explicitly.
 
 *The lattice.* Take $m$ copies of the grid $product_i {0,dots,d_i}$, identifying their origins. Add $r$ distinct points to each copy. In each copy, for $a>0$ let $u_(i a)$ indicate that coordinate $i$ is $a$, extended by zero outside the grid of this copy. Denote the indicators of the added points by $y_c$. For $J$ a nonempty subset of $[q]$ take the functions $u_(J,b)=product_(i in J) u_(i b_i)$ with $1<=b_i<=d_i$. Together over the copies these functions, the $y_c$ and the common unit give an integral basis of all functions. After evaluation at the origin, ordering by size of the nonzero support gives a triangular matrix with ones on the diagonal.
 
@@ -1444,9 +1562,11 @@ Now take $U=limits(⊠)_(pi in frak(S)_k) T^pi$ using all permutations, includin
 
 The orders and ranks in this theorem vary. For ordinary fields one can first pass to a nontrivially valued extension using #result("2.4") and #result("A").
 
+= Extension from a subtree and finite powers <extension>
+
 == Gluing at a vertex
 
-#theorem("6.16", [Simultaneous extension on a tree])[
+#theorem("8.1", [Simultaneous extension on a tree])[
 Let two metric trees meet at a single point $o$ in their union, equipped with the path metric. Any pair of local functionals on the trees over the same field at the same scale extends to a local functional on the union.
 
 In particular restriction to a subtree is onto. If uniqueness fails on a finite tree, it fails on every tree containing an isometric copy.
@@ -1476,20 +1596,20 @@ $ sum_j F(U_j)^theta G(V_j)^(1-theta)
  &<=(sum_i exp(-s c_i\/a) F(P_i))^theta (sum_i exp(s c_i\/b) G(Q_i))^(1-theta). $
 Choose each $c_i$ to make the two corresponding terms equal. The right side is the prescribed target. This proves monotonicity and independence of presentation.
 
-Extend by the subsemiring theorem and restore all arrays as in #result("2.4"). Prescribing $1 ⊕ X$ for integral $X$ on either side fixes its log value. Every edge wire thus has its prescribed cost. Use #result("6.6") with all vertices marked. Its rank bound is automatic by #result("6.1"), so the values extend to the whole tree. They agree with the given functionals on each side by uniqueness from the leaves. For a finite list of prescriptions on a subtree take the hull of its sites. Attach any further finite branches one at a time using #result("A") on each, then apply compactness again.
+Extend by the subsemiring theorem and restore all arrays as in #result("2.4"). Prescribing $1 ⊕ X$ for integral $X$ on either side fixes its log value. Every edge wire thus has its prescribed cost. Use #result("7.5") with all vertices marked. Its rank bound is automatic by #result("6.1"), so the values extend to the whole tree. They agree with the given functionals on each side by uniqueness from the leaves. For a finite list of prescriptions on a subtree take the hull of its sites. Attach any further finite branches one at a time using #result("A") on each, then apply compactness again.
 ]
 
 == The largest extension of a prescribed functional
 
 There is also a relative version of the extremal property in #result("A"). Let $S$ be a nonempty closed subtree of a finite metric tree $J$. We give the sets of local functionals the topology of pointwise convergence, keeping $K$ and $s$ fixed.
 
-#theorem("6.17", [Extension from a subtree])[
+#theorem("8.2", [Extension from a subtree])[
 Every local functional on $S$ has a largest extension to $J$. This extension depends continuously on the functional. The space of extensions of a fixed functional admits a strong deformation retraction to its largest element. The deformation can be chosen pointwise nondecreasing.
 
 In particular the space of local functionals on a tree contracts to $Pi_s$. For any fixed tensor the possible log values fill the closed interval between the minimum and the maximum.
 ]
 
-Take $S$ to be one point for the last assertions. Compactness follows from the entry bounds. For a nonzero leaf tensor the endpoints are given by #result("6.11") and #result("A"), after normalizing total length. This leaves open whether the interval always has length zero.
+Take $S$ to be one point for the last assertions. Compactness follows from the entry bounds. For a nonzero leaf tensor the endpoints are given by #result("7.8") and #result("A"), after normalizing total length. This leaves open whether the interval always has length zero.
 
 For ordinary tensor spectra see #citekey("VZ") on contractibility over $CC$, #citekey("Zho") on paths over arbitrary fields and #citekey("Win") on contractibility over arbitrary fields. We use Winters's codimension formula for a single index, sharpen the dimension estimate for permutations and extend the compression argument to valuation rings. The path above stays at the same scale and has the same values on the prescribed subtree.
 
@@ -1512,7 +1632,7 @@ Thus the #link(<edge-extension>)[limit] exists by subadditivity of $log B$ on po
 
 *Permutations of words.* Let $V$ have dimension $d$ over a field and let $cal(A)$ be the span of the slot permutations on $V^(⊗ N)$. We need the estimate of #citekey("Win"), Lemma 2. We sharpen its loss from $exp(O_d (sqrt(N) log(N+1)))$ to a polynomial. In particular the same improvement applies to the finite-power estimate in Section 5 of that paper.
 
-#lemma("6.17A", [A polynomial loss])[
+#lemma("8.3", [A polynomial loss])[
 There is $Lambda=(N+1)^(O_d (1))$ such that
 $ (dim L)^2<=Lambda dim(cal(A)|_L) $
 for every subspace $L$. The same holds for the dual action.
@@ -1542,9 +1662,9 @@ Select maps successively nonzero on the previous joint kernel until obtaining th
 
 *Compression with a valuation.* Choose $pi_0 in O$ of positive order and $H>=1$ integral. Let $R=O\/(pi_0^H)$. For trivial valuation use $R=K$, $H=1$. In this case omit the error term and replace the scaling factors $pi_0$ by one.
 
-Let $X,Y$ be nonzero finite free $O$-modules with $Y=(O^d)^(⊗ N)$. Write $Lambda>=1$ for the polynomial bound of #result("6.17A"). Over the residue field, for every subspace $L$ of the dual word space, the dimension of the space of restrictions to $L$ of linear combinations of position permutations is at least $(dim L)^2\/Lambda$.
+Let $X,Y$ be nonzero finite free $O$-modules with $Y=(O^d)^(⊗ N)$. Write $Lambda>=1$ for the polynomial bound of #result("8.3"). Over the residue field, for every subspace $L$ of the dual word space, the dimension of the space of restrictions to $L$ of linear combinations of position permutations is at least $(dim L)^2\/Lambda$.
 
-#lemma("6.18", [Compression])[
+#lemma("8.4", [Compression])[
 For $t>0$ there is a direct summand $Q$ of $Y$ of codimension at most $4H Lambda t$, independent of $D$ for fixed $X,Y,H,t$ and scalar. For any direct summand $D$ of $X ⊗ Y$ of codimension $c$, there is a direct summand $P$ of $X$ of codimension at most $4 H c\/t$, with
 $ pi_0^3(P ⊗ Q) subset.eq sum_(i=1)^h sigma_i D + pi_0^H(X ⊗ Y), $
 for some permutations of the $N$ slots in $Y$, with $h=ceil(log_2 (4 H "rank"(X ⊗ Y)))$.
@@ -1572,8 +1692,8 @@ $ t ell(X\/X_"last") <= ell(B)+epsilon "rank"(X ⊗ Y), $
 using a Smith generating list. A direct summand $P$ with $pi_0 P subset.eq X_"last"$ then has the required codimension. All direct summands chosen by Smith bases lift to $O$ by lifting the bases. Now $pi_0^2(P ⊗ Q)$ annihilates $B$. Taking annihilators of the intersection gives the claim.
 ]
 
-#proof(of: [#result("6.17")])[
-*Product and continuity.* Write $T_N=T^(⊠ N)$, and similarly for $U$. In #result("6.18") take $X,Y$ to be the covector lattices at $u$ of $U_N,T_N$. Put $C_N=32 H^2 Lambda$ with $H$ a sufficiently large constant times $N$ in the nontrivial case. Let $j,k$ realize the maxima for $U_N,T_N$. Apply the lemma with $t=k\/(8H Lambda)$ to any $D$ of codimension less than $ceil(j k\/C_N)$. Then $P,Q$ have codimensions less than $j,k$ respectively.
+#proof(of: [#result("8.2")])[
+*Product and continuity.* Write $T_N=T^(⊠ N)$, and similarly for $U$. In #result("8.4") take $X,Y$ to be the covector lattices at $u$ of $U_N,T_N$. Put $C_N=32 H^2 Lambda$ with $H$ a sufficiently large constant times $N$ in the nontrivial case. Let $j,k$ realize the maxima for $U_N,T_N$. Apply the lemma with $t=k\/(8H Lambda)$ to any $D$ of codimension less than $ceil(j k\/C_N)$. Then $P,Q$ have codimensions less than $j,k$ respectively.
 
 A permutation on $Y$ is realized on the tensor by permuting the corresponding copies of every other leg of $T_N$. Therefore each translated restriction has the same old value. The inclusion of the lemma supplies the restriction to $P ⊗ Q$, scaled by $pi_0^3$, by an ordinary sum of $h$ such restrictions and an error divisible by $pi_0^H$ in the input maps. Hence
 $ q_j (U_N)+q_k (T_N)<= f((U_N ⊠ T_N)|_D)+O(log(N+1)). $ <power-lower>
@@ -1585,7 +1705,7 @@ This proves multiplicativity in exponential form. Taking $U=T$ and summing the e
 $ abs(g(T)-A(T_N)\/N)=O(log(N+1)\/N). $
 The other direction uses the upper bound by $B(T_N)$.
 
-To see joint continuity, replace the infima by finitely many evaluations, following #citekey("Win"), Section 5. Use $X=O$ and for each $2<=l<=r^N$ take $Q_l$ from #result("6.18") for $t=8H l$. Its codimension is at most $C_N l$. For any $D$ of codimension less than $l$ we have $P=X$. Take $Q_1=Y$. Then
+To see joint continuity, replace the infima by finitely many evaluations, following #citekey("Win"), Section 5. Use $X=O$ and for each $2<=l<=r^N$ take $Q_l$ from #result("8.4") for $t=8H l$. Its codimension is at most $C_N l$. For any $D$ of codimension less than $l$ we have $P=X$. Take $Q_1=Y$. Then
 $ max_l ( f(T_N|_(Q_l))+b log l ) = A(T_N)+O(log(N+1)). $
 Indeed the #link(<power-lower>)[same bound] gives $f(T_N|_(Q_l))<=q_l (T_N)+O(log(N+1))$, ignoring zero restrictions. Here too the error can be taken smaller than the uniform lower bound for $q_l$. In the other direction take $l=max(1,floor(k\/(2C_N)))$. The codimension of $Q_l$ is less than $k$, and $k\/l<=4 C_N$. These finite maxima divided by $N$ converge uniformly for bounded lengths, proving continuity in $f$ and $b$, including $b=0$.
 
@@ -1593,73 +1713,73 @@ Indeed the #link(<power-lower>)[same bound] gives $f(T_N|_(Q_l))<=q_l (T_N)+O(lo
 
 The upper sum inequality for $exp(g\/w)$ now follows by expanding the power of a full direct sum and using subadditivity and submultiplicativity of $B$. In detail, for every $epsilon>0$ one has $B(T_i)<=C (exp(g(T)\/w)+epsilon)^i$ uniformly in $i$, and similarly for $U$. Apply the binomial formula, take roots and send $epsilon$ to zero. Conversely project onto any one binomial class. The multiplicity is a full diagonal, so multiplicativity gives the largest binomial term as a lower bound, sufficient after taking roots.
 
-Old values are unchanged since the new leg is then trivial. A wire of size $m$ on the new edge costs $b log m$ since after moving the leg every restriction in the #link(<edge-quantile>)[formula] has a unit entry at the single occupied site. The rank bound follows from the edge wires by #result("6.1"). Thus #result("6.6") with all vertices marked gives all local rules. This finishes the proof of the #link(<edge-extension>)[formula].
+Old values are unchanged since the new leg is then trivial. A wire of size $m$ on the new edge costs $b log m$ since after moving the leg every restriction in the #link(<edge-quantile>)[formula] has a unit entry at the single occupied site. The rank bound follows from the edge wires by #result("6.1"). Thus #result("7.5") with all vertices marked gives all local rules. This finishes the proof of the #link(<edge-extension>)[formula].
 
-*The whole tree.* Attach the missing edges successively. The construction preserves order between old functionals by the infimum formula, so each successive largest extension is again largest over the initially prescribed values. Every resulting prescription extends to the whole metric tree, and two extensions agreeing on the original vertices agree everywhere by #result("6.6"). Consequently these largest extensions are compatible with subdivision. They define the largest extension over all sites. The value on each fixed array uses only finitely many steps. For zero lengths group coincident indices. The formula then agrees by the case $b=0$, and the finite evaluation bounds also hold at this boundary.
+*The whole tree.* Attach the missing edges successively. The construction preserves order between old functionals by the infimum formula, so each successive largest extension is again largest over the initially prescribed values. Every resulting prescription extends to the whole metric tree, and two extensions agreeing on the original vertices agree everywhere by #result("7.5"). Consequently these largest extensions are compatible with subdivision. They define the largest extension over all sites. The value on each fixed array uses only finitely many steps. For zero lengths group coincident indices. The formula then agrees by the case $b=0$, and the finite evaluation bounds also hold at this boundary.
 
 Finally let $S_t$ consist of points at distance at most $t$ from $S$. Restrict a given extension to $S_t$, then take the largest extension back to $J$. As $t$ decreases from the maximum distance to zero, these maps go from the identity to the constant map at the largest extension. They fix that extension throughout, and are nondecreasing by inclusion of the prescribed subtrees. For a fixed tensor include its sites in a subdivision. Between successive distances of vertices the same edges are involved, with moving endpoints and varying lengths. Evaluations on the prescribed side vary continuously even as the functional varies, since moving an index of size $m$ changes its value by at most the distance times $log m$ by wires. The finite extension formula gives joint continuity on each interval and at its endpoints. The two descriptions at an endpoint coincide by deleting zero edges.
 ]
 
 == Both endpoints by integral comparisons
 
-Take a finite subdivision with vertex set $V$, including a subdivision of the prescribed subtree $S$ in #result("6.17"). Write $f$ for the prescribed functional, $W>0$ for the total length and $F=exp(g\/W)$ for an extension $g$ in exponential form. Work with the primitive semiring of #result("2.4") on $V$. Write $A prec.eq B$ when $A$ is obtained from $B$ by integral maps.
+Take a finite subdivision with vertex set $V$, including a subdivision of the prescribed subtree $S$ in #result("8.2"). Write $f$ for the prescribed functional, $W>0$ for the total length and $F=exp(g\/W)$ for an extension $g$ in exponential form. Work with the primitive semiring of #result("2.4") on $V$. Write $A prec.eq B$ when $A$ is obtained from $B$ by integral maps.
 
 Use the unital subsemiring $cal(R)$ generated by
 + the size-two wires across the edges outside $S$, valued at $2^(w_e\/W)$,
 + $1 ⊕_V X$ for every integral array on $S$ at the given vertices, valued at $1+exp(f(X)\/W)$.
 
-Write $a$ for these values extended by addition and multiplication. They are well defined by #result("6.17"). If $S$ is a single point we need just the wires and, for nontrivial valuation, one $1 ⊕_V pi_0$ with $v(pi_0)>0$. Indeed the value of this last array determines the scalar rule by comparing powers as in #result("2.4").
+Write $a$ for these values extended by addition and multiplication. They are well defined by #result("8.2"). If $S$ is a single point we need just the wires and, for nontrivial valuation, one $1 ⊕_V pi_0$ with $v(pi_0)>0$. Indeed the value of this last array determines the scalar rule by comparing powers as in #result("2.4").
 
-#cor("6.19", [Comparison with wires])[
+#cor("8.5", [Comparison with wires])[
 For a primitive tensor $T$ on $V$, the possible $F(T)$ form exactly the interval with endpoints
 $ sup_(B prec.eq T^(⊠ N) ⊠ A) (a(B)\/a(A))^(1\/N), quad
  inf_(T^(⊠ N) ⊠ A prec.eq B) (a(B)\/a(A))^(1\/N), $
 where $A,B$ run over nonzero elements of $cal(R)$ and $N>=1$. For a general nonzero tensor divide off a scalar of least entry order and restore the scalar factor afterwards.
 ]
 #proof[
-The spectral points on the primitive semiring agreeing with $a$ on $cal(R)$ give precisely the extensions on $V$. Indeed restore integral and fractional arrays by #result("2.4"). The prescribed values fix the old functional and all edge wires, hence imply the rank bound of #result("6.1"). Apply #result("6.6") on all vertices. By #result("6.17") the range is an interval. Monotonicity gives one bound on each endpoint.
+The spectral points on the primitive semiring agreeing with $a$ on $cal(R)$ give precisely the extensions on $V$. Indeed restore integral and fractional arrays by #result("2.4"). The prescribed values fix the old functional and all edge wires, hence imply the rank bound of #result("6.1"). Apply #result("7.5") on all vertices. By #result("8.2") the range is an interval. Monotonicity gives one bound on each endpoint.
 
 Let $l$ be positive and strictly below the minimum. On the compact primitive spectrum take a neighborhood of the prescribed fiber where $psi(T)>l$, given by constraints on finitely many coordinates $x_i=psi(X_i)$ for nonzero $X_i in cal(R)$ with targets $u_i=a(X_i)$. The function
 $ product_i frac(4 u_i x_i,(u_i+x_i)^2) $
 is one on the fiber, at most one everywhere and uniformly below one off that neighborhood. Since $psi(T)>=1$, multiply $l$ by a sufficiently high power of this function to obtain a strict lower bound for $psi(T)$ everywhere. Approximate the positive constants in numerator and denominator by positive rationals and clear denominators. The bound still holds by compactness and has the form $psi(B)\/psi(A)$ with $a(B)\/a(A)$ arbitrarily close to $l$.
 
-By the comparison theorem used in #result("6.11"), $B^(⊠ N)$ restricts from $exp(o(N))$ copies of $(T ⊠ A)^(⊠ N)$ for large $N$. Absorb these copies into $A^(⊠ N)$ by a full direct sum. Taking roots proves the supremum formula. For a number above the maximum divide it by the same high power, using boundedness of $psi(T)$, and reverse the comparison.
+By the comparison theorem used in #result("7.8"), $B^(⊠ N)$ restricts from $exp(o(N))$ copies of $(T ⊠ A)^(⊠ N)$ for large $N$. Absorb these copies into $A^(⊠ N)$ by a full direct sum. Taking roots proves the supremum formula. For a number above the maximum divide it by the same high power, using boundedness of $psi(T)$, and reverse the comparison.
 ]
 
 == Logarithmic error in the partition formula
 
-The averaging step also improves the convergence in #result("6.9"). We give the argument separately since that theorem works for arbitrary trees and residue characteristics without any group representation estimates.
+The averaging step also improves the convergence in #result("6.2"). We give the argument separately since that theorem works for arbitrary trees and residue characteristics without any group representation estimates.
 
-#prop("6.20", [Finite powers])[
-The error on both sides of the partition formula in #result("6.9") is $O(log(N+1))$ before division by $N$ if the field has characteristic zero, with arbitrary residue characteristic. The same holds in every characteristic for a star, allowing an index at the center. The constants are uniform in the shifts.
+#prop("8.6", [Finite powers])[
+The error on both sides of the partition formula in #result("6.2") is $O(log(N+1))$ before division by $N$ if the field has characteristic zero, with arbitrary residue characteristic. The same holds in every characteristic for a star, allowing an index at the center. The constants are uniform in the shifts.
 ]
 
 #proof[
 Use $T_N=T^(⊠ N)$. For $w>0$ with $w dot xi=1$ let $(p,c)$ maximize the #link(<entropy>)[entropy formula]. Write $M_e=exp(N H(p_e))$. We claim that for constants $C,L$ independent of $w$ and $s$,
 $ T_N=E+sum_e Y_e, quad nu(E)>N c+C log(N+1) quad ==> quad
  n_e (Y_e)>= M_e\/(N+1)^L " on some edge". $ <sharp-target>
-This suffices. In the lower estimate of #result("6.9") truncate the Smith lists at $N c+C log(N+1)$ and use the same choice of lengths. This replaces the square-root error by the stated one.
+This suffices. In the lower estimate of #result("6.2") truncate the Smith lists at $N c+C log(N+1)$ and use the same choice of lengths. This replaces the square-root error by the stated one.
 
-*Removing summands.* Pass to a valued extension realizing the optimum and containing $pi_0$ of order one, adjoining a Gauss variable if necessary. Use the ring and length of #result("6.18"). The order $c$ is bounded uniformly by the finite list in #result("3.3"). Choose $H$ a sufficiently large integral multiple of $N$ so that $N nu(T)+H>N c+C log(N+1)$.
+*Removing summands.* Pass to a valued extension realizing the optimum and containing $pi_0$ of order one, adjoining a Gauss variable if necessary. Use the ring and length of #result("8.4"). The order $c$ is bounded uniformly by the finite list in #result("3.3"). Choose $H$ a sufficiently large integral multiple of $N$ so that $N nu(T)+H>N c+C log(N+1)$.
 
 Work on the covectors, from the leaves toward a root. At each step merge a current leaf into its parent. Its covector module $V$ is free, stable under simultaneous slot permutations, and has rank at most exponential in $N$. The current tensor on the left is the restriction of $T_N$ multiplied by one $pi_0$ per previous step and remains invariant. The remaining ranks are at most the original ranks times a polynomial in $N$, and the error still has order greater than $N c+C log(N+1)$. These conditions hold initially.
 
-Let $D subset.eq V$ be the kernel at this leaf of its assigned summand on the right, of codimension $r$. By the invariant submodule argument of #result("6.18") there is an invariant $B subset.eq V^* \/ pi_0^H V^*$ of length at most $2H r+1$ containing $pi_0$ times the intersection of $O(log(2 H "rank" V))$ translates of the annihilator of $D$ modulo $pi_0^H$. Use $B=0$ when $r=0$. Take $U subset.eq V$ to be the inverse image of $B^perp$. By double annihilation
+Let $D subset.eq V$ be the kernel at this leaf of its assigned summand on the right, of codimension $r$. By the invariant submodule argument of #result("8.4") there is an invariant $B subset.eq V^* \/ pi_0^H V^*$ of length at most $2H r+1$ containing $pi_0$ times the intersection of $O(log(2 H "rank" V))$ translates of the annihilator of $D$ modulo $pi_0^H$. Use $B=0$ when $r=0$. Take $U subset.eq V$ to be the inverse image of $B^perp$. By double annihilation
 $ pi_0 U subset.eq sum_j sigma_j D + pi_0^H V. $
 
 Restrict the tensor to $U$ and multiply by $pi_0$. Lift the displayed inclusion to maps on a basis of $U$. For a contribution landing in $sigma_j D$, move $sigma_j$ inversely to all remaining vertices by invariance of the left side, then use the current decomposition. This kills the assigned summand. The other summands have incurred only local maps, so their ranks on the remaining cuts increase at most by the number of translates on summing. The last term of the inclusion contributes an error of the allowed order. Merge $U$ with the parent's covector module. This proves the induction since the number of steps is fixed. At the root the entire restricted and scaled tensor has order greater than $N c+C log(N+1)$.
 
 *Characteristic zero.* Take a product of the forms of #result("3.3") of degree $N$ with average shape $p+O(1\/N)$ and order $N c+O(1)$ at $T$. Round each allocation down to a multiple of its degree and fill the bounded remainder with a nonzero coordinate. Polarization costs $O(log(N+1))$ in order. Indeed the denominators divide multinomial coefficients in a fixed number of letters, so this follows from the factorial digit formula.
 
-On the child side of each edge use the isotypic projections $R_lambda$ for the slot permutations. They commute. By the Schur–Weyl argument of #result("13.1"), a contributing tuple must have each $lambda_e\/N$ majorized by the corresponding average shape. Indeed such a component gives a nonzero network coefficient with those counts, and each exterior factor uses distinct letters. For some contributing tuple the joint projection of $T_N$ has order at most $N c+O(log(N+1))$, by summing the polarized evaluations. By #result("5.4") its irreducible dimensions satisfy
+On the child side of each edge use the isotypic projections $R_lambda$ for the slot permutations. They commute. By the Schur–Weyl argument of #result("15.1"), a contributing tuple must have each $lambda_e\/N$ majorized by the corresponding average shape. Indeed such a component gives a nonzero network coefficient with those counts, and each exterior factor uses distinct letters. For some contributing tuple the joint projection of $T_N$ has order at most $N c+O(log(N+1))$, by summing the polarized evaluations. By #result("5.4") its irreducible dimensions satisfy
 $ f_(lambda_e)>= M_e\/(N+1)^(O(1)), $
 using Schur concavity and the $O(log(N+1)\/N)$ modulus of entropy for an $O(1\/N)$ change in the probabilities.
 
-*Matrix units on invariant lattices.* For a full word space of fixed alphabet size $d$, the entries of $R_lambda$ have order at least $-O_d (log(N+1))$ by the unitary average in #result("14.2"), with the valuation fixed. We need this bound in the span of the permutations over $O$, since the lattices change as the leaves are removed.
+*Matrix units on invariant lattices.* For a full word space of fixed alphabet size $d$, the entries of $R_lambda$ have order at least $-O_d (log(N+1))$ by the unitary average in #result("16.2"), with the valuation fixed. We need this bound in the span of the permutations over $O$, since the lattices change as the leaves are removed.
 
-In fact that span is saturated in the endomorphisms. Use the notation of Section 12. For each shape $lambda$ with at most $d$ rows, take the $f_lambda^2$ two-sided translates of the signed column sum $C_lambda$ indexed by pairs of standard tableaux. On the words of counts $lambda$ their matrices are the outer products of the two corresponding polytabloids. They are independent after reduction by the unit triangular minor. Other shapes can act there only if they dominate $lambda$. Thus the whole list is independent after reduction, by testing the shapes in decreasing dominance order. Its size is the dimension of the permutation span in characteristic zero, by the decomposition into Specht modules. This proves saturation by a unit minor.
+In fact that span is saturated in the endomorphisms. Use the notation of Section 14. For each shape $lambda$ with at most $d$ rows, take the $f_lambda^2$ two-sided translates of the signed column sum $C_lambda$ indexed by pairs of standard tableaux. On the words of counts $lambda$ their matrices are the outer products of the two corresponding polytabloids. They are independent after reduction by the unit triangular minor. Other shapes can act there only if they dominate $lambda$. Thus the whole list is independent after reduction, by testing the shapes in decreasing dominance order. Its size is the dimension of the permutation span in characteristic zero, by the decomposition into Specht modules. This proves saturation by a unit minor.
 
-Let $P$ have columns the standard polytabloids on the words of counts $lambda$, and let $G=P^"T" P$. On these words $R_lambda=P G^(-1) P^"T"$ by the multiplicity-one assertion in #result("14.2"). An integral left inverse of $P$ therefore gives the same order bound for $G^(-1)$. Project the two-sided translates to the $lambda$ block by $R_lambda$. On the standard basis indexed by tableaux they are the matrix units times $G$ on the right. Taking combinations with $G^(-1)$ gives the matrix units $E_(i j)$ on that block, zero elsewhere. Thus for one integer $b=O(log(N+1))$ all $pi_0^b E_(i j)$ belong to the integral permutation span.
+Let $P$ have columns the standard polytabloids on the words of counts $lambda$, and let $G=P^"T" P$. On these words $R_lambda=P G^(-1) P^"T"$ by the multiplicity-one assertion in #result("16.2"). An integral left inverse of $P$ therefore gives the same order bound for $G^(-1)$. Project the two-sided translates to the $lambda$ block by $R_lambda$. On the standard basis indexed by tableaux they are the matrix units times $G$ on the right. Taking combinations with $G^(-1)$ gives the matrix units $E_(i j)$ on that block, zero elsewhere. Thus for one integer $b=O(log(N+1))$ all $pi_0^b E_(i j)$ belong to the integral permutation span.
 
 Suppose all ranks violate the #link(<sharp-target>)[claim] for sufficiently large $L$. Since $H$ and the rank increases are polynomially bounded, $ell(B)<f_lambda$ at each removal for the selected shape. The operators $pi_0^b E_(i j)$ act on $V$ since this is an invariant submodule of the full word lattice. For $x in V$ and a lift $y$ of an element of $B$, pair
 $ pi_0^b E_(j i) x quad "with" quad pi_0^b E_(i k)^"T" y quad (1<=j,k<=f_lambda). $
@@ -1667,7 +1787,7 @@ For fixed $i$ the pairing matrix is scalar with entry $pi_0^(2b) y(E_(i i) x)$. 
 
 Apply these scaled projections to arbitrary physical covectors from the leaves inward. All prior restrictions are invariant under the slot permutations used at the next step. At the root the joint projection of $T_N$, including the scaling and one additional $pi_0$ per edge, has order greater than $N c+C log(N+1)$. The total scaling costs only $O(log(N+1))$, contradicting the choice of shapes for sufficiently large $C$.
 
-*Stars in arbitrary residue characteristic.* Root at the center. As in #result("6.8") remove the leaf maps by integral left inverses. The remaining tensor has the form $(limits(⨂)_e D_e) Z$, with a primitive center and Smith diagonals. Write $alpha_e$ for the orders on edge $e$. We give a test of order *at most* $N c$ independent of the scale, even if the individual orders are unbounded.
+*Stars in arbitrary residue characteristic.* Root at the center. As in #result("7.7") remove the leaf maps by integral left inverses. The remaining tensor has the form $(limits(⨂)_e D_e) Z$, with a primitive center and Smith diagonals. Write $alpha_e$ for the orders on edge $e$. We give a test of order *at most* $N c$ independent of the scale, even if the individual orders are unbounded.
 
 Fix the flags and ties. The feasible lists of #result("4.3") with those ties, allowing extra ties and zeros, form a rational polytope from finitely many support inequalities. Only finitely many such polytopes occur. At each vertex $r$ of this polytope use #result("5.2") on $overline(Z)$, restricting to the positive prefix on each leg. Indeed every distribution realizing the lists gives zero mass to the omitted letters. The required multiples and exceptional slot bounds depend only on the format and rational lists by #result("3.1") and #result("5.3"). In each allowed degree $D$ lift the test by the same determinants and coordinates. Its evaluation on $T_D$ has order exactly
 $ D c_r=D sum_e r_e dot alpha_e, $
@@ -1677,83 +1797,6 @@ Mix the vertices to give $p$. Round each allocation of copies down to the requir
 
 Each resulting leg covector multiplied by $pi_0$ belongs to the corresponding $U$ if the cut ranks violate the claim. Indeed suppose it pairs with a vector of $B$ to order less than $H-1$. As in #result("5.4"), fix the exceptional letters, project to the specified counts and alternate in the columns. The result is the product of alternating columns times that pairing. The projected module is stable under permutations of the ordinary slots. The resulting translates give length at least $M_e\/(N+1)^(O(1))$, a contradiction. Thus the final estimate at the root again contradicts the evaluation, proving the claim.
 ]
-
-== Common targets for all representations
-
-The tree formula also answers a question about simultaneous marginal bounds. We extend the finite-place common targets and precision curves of Yan and Gan #citekey("YG"), Theorems 1.1–1.2, from singleton cuts to tree cuts. Here the input field and its valuation are arbitrary.
-
-Fix $T!=0$ on a tree with at least one edge. On each edge let $p_e$ be a decreasing probability vector of length $n_e (T)$. For a probability vector $r_e$ write $r_e ≼ p_e$ if the sum of its largest $j$ entries never exceeds the corresponding prefix sum of $p_e$. Take *all* minimal representations $C=(C_x)$ of $T$ with identity pairings, over valued extensions. The vertex entries may have any orders. A law at $x$ is a probability distribution on the nonzero entries of $C_x$. Require the laws at neighboring vertices to have the same marginal $r_e$ on their common edge. Write $c_C$ for the sum of their expected entry orders.
-
-#theorem("6.21", [Common targets])[
-With the minimum of an empty set taken as $+infinity$,
-$ Gamma_T (p)&:=sup_C min_(r_e ≼ p_e) c_C \
- &=min{c:(q,c) in cal(P)_T, q_e ≼ p_e " for all " e} \
- &=sup_D sum_e p_e dot alpha(D_e), $ <common-cost>
-where the last supremum uses integral minimal representations with arbitrary pairings.
-
-Let $cal(D)_T$ consist of pairs $(h,b)$ such that for *every* $C$ there are matching laws with $H(r_e)>=h_e$ and $c_C<=b$. Then
-$ cal(D)_T&={(h,b):exists p, H(p_e)>=h_e " for all " e, Gamma_T (p)<=b}, \
- Pi_(w,s)(T)&=max_((h,b) in cal(D)_T) (w dot h-s b), quad
- cal(D)_(T ⊠ U)=cal(D)_T+cal(D)_U. $
-]
-
-#proof[
-*Entry orders.* For fixed $C$ minimize over vertex laws and edge marginals. Linear programming duality gives a supremum over real lists $a_(x e)$ on the incidences. On each nonzero entry at $x$, the sum of its incident prices $a_(x e,i_e)$ must be at most the entry order. The objective is
-$ sum_(e=x y) min_(r_e ≼ p_e) r_e dot (a_(x e)+a_(y e)). $
-Indeed use multipliers for equality of each incidence marginal with $r_e$. The vertex laws are automatically normalized by these equations. Here the vectors majorized by $p_e$ form a polytope by the inequalities on all subsets. The inner minimum pairs $p_e$ with the increasingly sorted price sum, by summation by parts.
-
-Divide out the prices at each vertex by diagonal changes, moving their sums onto the pairings. This produces an integral representation, hence gives the upper bound by the last supremum. Conversely put any such pairings in Smith form and absorb them into the vertices, one end per edge. Assign the orders as prices there and zero on the other end. This proves equality.
-
-*Polynomial description.* By #result("3.2") the last supremum equals the supremum of $sum_e p_e dot d_e$ over increasing trial lists with $sum_e p^l_e dot d_e<=c_l$ for each generator of #result("3.3"). Indeed domination of the trial prefixes suffices by summation by parts. Dualize in the initial entries and the nonnegative successive differences. The initial entries force the multipliers to sum to one. The differences require every tail of the average list $q_e$ to be at least the corresponding tail of $p_e$. This gives the middle minimum, including the infeasible case.
-
-*Entropy.* The claimed description by common $p$ gives a subset of $cal(D)_T$ by Schur concavity. By the middle minimum it is the downward closure in $h$ and upward closure in $b$ of the pairs $((H(q_e))_e,c)$ from $cal(P)_T$. This set is closed and convex and its displayed support numbers are #result("3.3"). Conversely evaluate the defining condition of $cal(D)_T$ after absorbing minimizing Smith pairings. Then $b>=sum_e r_e dot alpha(D_e)$, so Gibbs gives $w dot h-s b<=Pi_(w,s)(T)$. These inequalities cut out the proposed subset by separation. Indeed it is the sum of a compact set and the indicated orthant, so only these signs of coefficients are needed, with zeros allowed by continuity. This proves equality. The same argument and the product rule give the Minkowski sum formula.
-]
-
-On a star one may instead take the laws on the entries of $T$ itself after arbitrary integral invertible basis changes on the leaves. Pad the target lists with zeros. Indeed these representations, with identity leaf tensors, give the same upper bound by compression in #result("3.2"). Conversely in any integral minimal representation Smith reduction makes the leaf matrices coordinate inclusions, absorbing their integral factors into the pairings. No Smith prefix decreases. Diagonalize again, compensating the leaf changes on the physical spaces. Absorbing the pairings into the center yields the transformed tensor on its first coordinates. This gives the reverse bound, also for the entropy region by the same Gibbs argument. Over $QQ_l$ one may use just the algebraic closure in the supremum, by approximating the Smith thresholds from below as in #result("6.1").
-
-== Partition rank at prescribed precision
-
-Keep $xi,a$ as in #result("6.9"). Instead of charging for Smith orders, prescribe $b>=nu(T)$ and put
-$ A_N (b;a)=min_(T^(⊠ N)=E+sum_e Y_e, nu(E)>N b) sum_e exp(N a_e) n_e (Y_e)^(1\/xi_e). $
-For a primitive tensor over $QQ_l$ with $v(l)=1$, this requires agreement modulo $l^(floor(N b)+1)$. The individual summands may have denominators.
-
-#theorem("6.22", [Precision curve])[
-Over every valued field,
-$ G_b (a)&:=lim_(N arrow.r infinity) frac(1,N) log A_N (b;a) \
- &=max_((h,b) in cal(D)_T) min_e (a_e+h_e\/xi_e)
- =inf_(s>0) (P_(s,xi)(T;a)+s b). $
-The same limit holds for budgets $b_N>=nu(T)$ tending to $b$. For fixed parameters the error in the normalized log cost is $O(1\/sqrt(N))$. The sharper bound $O(log(N+1)\/N)$ holds for all stars. On a general tree it holds in characteristic zero for $b>nu(T)$ and in residue characteristic zero for $b=nu(T)$. Conversely, for $w>0$ with $w dot xi=1$,
-$ Pi_(w,s)(T)=max_(a,b) (G_b (a)-sum_e w_e xi_e a_e-s b). $
-]
-
-#proof[
-Write $g(b)$ for the maximum over $h$. By #result("6.21") this is a maximum over $(p,c) in cal(P)_T$ with $c<=b$, using $h_e=H(p_e)$. It is concave, nondecreasing and eventually constant, with right continuity at the left endpoint by compactness. By #result("6.9") the supremum of $g(b)-s b$ over $b$ is $P_(s,xi)(T;a)$. Supporting lines give the proposed infimum, with zero slope allowed by a limit. The inverse follows by averaging over edges with weights $w_e xi_e$, then taking $b=c$ and $a_e=-H(p_e)\/xi_e$ at the optimum of #result("3.3").
-
-*The endpoint.* Scale to $nu(T)=0$ and take $b=0$. The cost equals the exact rank cost of the reduced tensor over the residue field. One inequality follows by lifting rank-one terms on each cut. For the other, take any such decomposition. At a leaf restrict its covectors to the integral kernel of the summand assigned to that edge. This direct summand has codimension equal to the assigned rank. Merge it with the parent. The remaining ranks do not increase. Induct on the edges, starting with zero reduction if only the error remains. Extend the resulting decomposition back by a splitting on the leaf. The discrepancy then has rank on the removed edge at most the discarded codimension. This argument allows arbitrary cancellations before reduction. The face $c=0$ in #result("3.3") uses exactly the polynomials surviving reduction, so #result("6.9") and #result("6.20") over the trivially valued residue field give the assertion.
-
-*Upper bound in the interior.* Choose a finite supporting slope $s>=0$ at $b$. If positive, truncate the Smith terms of each summand of #result("6.9") to orders at most $N b$. This gives
-$ A_N (b;a)<=exp(s N b) C_(s,xi)(T^(⊠ N);N a). $
-If the slope is zero, use the exact rank cost with trivial valuation over the original field. Indeed ignoring $c$ is precisely the polynomial formula for that valuation. Both bounds give $N g(b)+O(log(N+1))$ on taking logs.
-
-*Lower bound in the interior.* For $nu(T)<b'<=b$ and $tau>0$, minimize
-$ Pi_(w,s)(T)+sum_e w_e xi_e a_e+s b'-tau log s $
-over $s>0$, $w dot xi=1$ and $w_e xi_e>=delta>0$ for small $delta$. A minimum exists since $Pi_(w,s)(T)>=-s nu(T)$ and the logarithmic term excludes zero. For the maximizing pair $(p,c)$ of #result("3.3"), differentiation gives
-$ s(b'-c)=tau, quad min_e (a_e+H(p_e)\/xi_e)>=g(b')-tau-O(delta). $
-Indeed the weighted mean of the latter scores differs from their minimum by $O(delta)$ as in #result("6.9"), and adding $s(b'-c)$ to that mean gives at least $g(b')$.
-
-First take $b'=b$ and $tau=u\/(N min_e xi_e)$ with $u$ from the #link(<decomposition>)[partition rank proof]. Then $N b>=N c+u sum_e w_e\/s$. In the proof of #result("6.9") the right side is exactly the sum of the thresholds for #result("6.10"). Thus some rank is at least $exp(N H(p_e)-u)\/(2m)$. Letting $delta$ decrease to zero proves the general lower estimate.
-
-For the sharper bound put $b'=b-C log(N+1)\/N$ for large $N$ and take $tau=1\/N$. The #link(<sharp-target>)[finite-power bound] applies because $c<=b'$ and its constants are independent of $s$. Now $g(b)-g(b')=O(log(N+1)\/N)$ by local Lipschitz continuity of a finite concave function in the interior. This proves the stated error for a fixed budget. Finally monotonicity and continuity of $g$ give the varying-budget assertion.
-]
-
-*What separate cuts miss.* On a path of three sites use $v(t)=1$, with $i,j in {0,1}$. In the same format take
-$ X=sum_i t^i e_i ⊗ e_(i i) ⊗ e_i, quad
-  Y=sum_(i,j) t^(i+j) e_i ⊗ e_(i j) ⊗ e_j. $
-Each cut has Smith orders $0,1$ for both tensors. With $xi_e=1$, zero shifts and $b=1\/2$, their precision curves give $log 2$ and $H((3\/4,1\/4))$, respectively.
-
-One can check this directly. Write $B_N (r)=sum_(j<=r) binom(N,j)$. For $X$ the cost is $B_N (N\/2)$. Keep the words of weight at most $N\/2$ for the upper bound. For the lower bound sum all middle coordinates to get a diagonal matrix. An error of order greater than $N\/2$ preserves the rank on the indicated words, since dividing each selected row by its diagonal entry gives identity on reduction. Each summand contributes at most its assigned rank after contraction.
-
-For $Y$ the cost is between $B_N (N\/4)$ and $2 B_N (N\/4)$. Contract the middle index by equality of the two words for the lower bound. For the upper bound charge each retained pair to a word of weight at most $N\/4$ on one of its two sides. The rates follow by Stirling's formula.
 
 = Moving one input along an edge <inverse>
 
@@ -1786,7 +1829,7 @@ Two bases specifying the same filtration give the same lattice for all sufficien
 $ h(x)=-frac(d,d u) f(Q_x (u)) |_(u=0^+). $
 The order and scaling assumptions bound changes of $f$ in fixed coordinates by the maximum absolute change of the exponents. Thus this derivative exists by convexity and is finite. In each splitting basis $h$ is concave, positively homogeneous and superadditive, with the same Lipschitz bound. It satisfies $min_j x_j<=h(x)<=max_j x_j$ and $h(x+c bold(1))=h(x)+c$.
 
-#lemma("7.1", [Supporting flag])[
+#lemma("9.1", [Supporting flag])[
 There is a unique filtration $p$ maximizing $h(x)-sum_j x_j^2\/2$. In a common splitting with any test $x$ it satisfies $h(x)<=p dot x$, $p_j>=0$, $sum_j p_j=1$.
 ]
 #proof[
@@ -1803,7 +1846,7 @@ $ K_t (P_*,J)+f(J)>=f(Q) quad "for every full lattice " J. $ <support-inequality
 
 Follow the segment from $Q$ to $J$ with initial direction $x$. For a positive gap $p_i-p_(i+1)$ write $E_i$ for the corresponding subspace of the dual flag of $p$, and $G_i$ for the span of the first $i$ reduced primal vectors $overline(b)_j$. The pairing between these two spaces is perfect. In the segment basis the first $i$ source columns form the unique minimizing column set for the $i$-minors at $Q$. Their minimizing row sets are precisely the independent coordinate projections of $G_i$. Row orders change by $-u x_j$.
 
-As in #result("4.3"), the right derivative of $K_t$ is the sum over gaps of $p_i-p_(i+1)$ times the maximum $x$-weight of such a row set. For each level $X_l$ of the test filtration on $overline(Q)^*$, its restriction to $G_i$ has rank at least $dim(E_i ∩ X_l)$ by perfect pairing. Greedy selection therefore gives a sum at least the total $x$-weight in $E_i$ in a common splitting. This comparison holds also for negative weights since the two lists have equal size. Summing yields the lower bound $p dot x$ for the derivative. By #result("7.1") this is at least $h(x)$. Convexity now proves the claim. For a rectangular source the convexity proof of #result("2.3") is unchanged through the source rank.
+As in #result("4.3"), the right derivative of $K_t$ is the sum over gaps of $p_i-p_(i+1)$ times the maximum $x$-weight of such a row set. For each level $X_l$ of the test filtration on $overline(Q)^*$, its restriction to $G_i$ has rank at least $dim(E_i ∩ X_l)$ by perfect pairing. Greedy selection therefore gives a sum at least the total $x$-weight in $E_i$ in a common splitting. This comparison holds also for negative weights since the two lists have equal size. Summing yields the lower bound $p dot x$ for the derivative. By #result("9.1") this is at least $h(x)$. Convexity now proves the claim. For a rectangular source the convexity proof of #result("2.3") is unchanged through the source rank.
 
 Complete $P_*$ by including the remaining basis directions at order $M$, obtaining $P_M$. Projection to the chosen columns gives $K_t (P_M,J)>=K_t (P_*,J)$, so $f_t (P_M)>=f(Q)$ by the claim. But $K_t (P_M,Q)=t log(1+(r-k)exp(-M\/t))$ tends to zero. This gives the lower bound for the supremum, and the reverse follows from the infimum definition. Both functions are finite since $f(P)<=f_t (P)<=f(P)+t log r$ by the hypotheses. Monotonicity and translation by constants in the two identities give equality of the suprema of differences.
 ]
@@ -1812,7 +1855,7 @@ Successive moves add lengths. Indeed $K_(u+t)(P,Q)=min_J (K_u (P,J)+K_t (J,Q))$ 
 
 = Matrix families and representations <matrices>
 
-Let $X:V arrow.r Mat_n (K)$ be linear, with $r=dim V>0$. For a lattice $P$ in $V$, the array $X(P)$ represents $(x,u) mapsto X(u)x$ on $A times P$ in output coordinates $C$, with $A,C$ any fixed full lattices. Use a tripod in the order input, parameter, output. As in Section 7 the field is algebraically closed with all real values.
+Let $X:V arrow.r Mat_n (K)$ be linear, with $r=dim V>0$. For a lattice $P$ in $V$, the array $X(P)$ represents $(x,u) mapsto X(u)x$ on $A times P$ in output coordinates $C$, with $A,C$ any fixed full lattices. Use a tripod in the order input, parameter, output. As in Section 9 the field is algebraically closed with all real values.
 
 == The determinant and the derivative
 
@@ -1831,7 +1874,7 @@ $ R_X (P;t)&=inf_Q (K_t (P,Q)-kappa_X (Q)), \
 For general fixed endpoint lattices one adds $(d(C)-d(A))\/n$ to the first formula and uses the correspondingly centered derivative in the second. In particular the derivative for a representation with identical input and output lattice is independent of that lattice and of $a,c$.
 ]
 
-#lemma("8.1", [Determinant order])[
+#lemma("10.1", [Determinant order])[
 For every $d>=g$,
 $ frac(nu(D_d (X;Z)),n d)=sup_(X(Q)I subset.eq L) frac(d(L)-d(I),n)=kappa_X (Q), $
 where $I,L$ are full lattices in the source and target and $X(Q)I$ denotes the span of the images.
@@ -1849,19 +1892,19 @@ Indeed the leaf lattices are fixed by #result("4.1") and the middle vertex condi
 
 For each fixed feasible pair a matrix cost in dimension $n$ has the expansion
 $ L_(w,s)(I,L)=w log n-frac(s,n)(d(I)-d(L))+O(s^2). $
-Jensen's inequality bounds it from below by the first two terms for every $s>0$. Thus after division by $s$ the two endpoint costs, less their constant terms, are at least $(d(C)-d(A)-d(L)+d(I))\/n$, and converge to that bound for the fixed pair. This gives the lower bound by #result("8.1"). For the upper bound first fix $Q,I,L$, take the upper limit and then the infimum. Finally $-kappa_X$ has the three properties in #result("B"). Inclusion and scaling follow directly from #result("8.1"). Interpolating $Q,I,L$ simultaneously preserves the inclusion entrywise and makes determinant orders affine, proving concavity of $kappa_X$. This gives the inverse.
+Jensen's inequality bounds it from below by the first two terms for every $s>0$. Thus after division by $s$ the two endpoint costs, less their constant terms, are at least $(d(C)-d(A)-d(L)+d(I))\/n$, and converge to that bound for the fixed pair. This gives the lower bound by #result("10.1"). For the upper bound first fix $Q,I,L$, take the upper limit and then the infimum. Finally $-kappa_X$ has the three properties in #result("B"). Inclusion and scaling follow directly from #result("10.1"). Interpolating $Q,I,L$ simultaneously preserves the inclusion entrywise and makes determinant orders affine, proving concavity of $kappa_X$. This gives the inverse.
 ]
 
 In particular the line itself recovers the determinant. With standard endpoint lattices, the same fixed-trial argument at the junction gives
 $ kappa_X (P)=lim_(s arrow.r 0^+) frac((a+c)log n-Pi_(a,0,c;s)(X(P)),s). $
-This identity holds on every line in a simultaneous plane functional by #result("6.2"). On a tree the derivative with a moving parameter is the transform of its negative by #result("B").
+This identity holds on every line in a simultaneous plane functional by #result("7.1"). On a tree the derivative with a moving parameter is the transform of its negative by #result("B").
 
 In what follows use the centered derivative, or take $A=C=O^n$. For a fixed ratio the theorem gives
 $ sup_P (R_X (P;t)-R_Y (P;t))=sup_Q (kappa_Y (Q)-kappa_X (Q)). $ <difference>
 
 == Algebra representations
 
-#cor("8.2", [Semisimplification])[
+#cor("10.2", [Semisimplification])[
 Let $V$ be a fixed finite-dimensional associative algebra with identity and let $X,Y$ be unital representations of dimension $n$. At any fixed $t>0$ the functions $P mapsto R_X (P;t),R_Y (P;t)$ agree on all full lattices if and only if the semisimplifications are isomorphic. Otherwise the difference is unbounded in both directions.
 ]
 #proof[
@@ -1881,7 +1924,7 @@ $ R&=sup_u abs(log "rank" X(u)-log "rank" Y(u)), \
  E&=sup_(u,x,phi: phi x=0) abs(v(phi X(u)x)-v(phi Y(u)x)). $
 Take $log 0=-infinity$ and give identical infinities difference zero. For $S in GL_n (K)$ let $sigma_A (S)$ be the spread of its Smith orders in $A$.
 
-#theorem("8.3", [One placement and one scale])[
+#theorem("10.3", [One placement and one scale])[
 The full discrepancy reduces to individual matrices,
 $ sup_(A,P) abs(F_X (A,P)-F_Y (A,P))
  &=sup_(A,u) abs(L_D^A (X(u))-L_D^A (Y(u))) \
@@ -1921,9 +1964,9 @@ Supply $p$ copies of $Y$ by a wire of size $p$ between the module sites, keeping
 In the infinite case the supremum of the infima is infinite by the same denominator bound, which holds for every $A$.
 ]
 
-Combining #result("8.2") with #result("8.3") gives an alternative using limits,
+Combining #result("10.2") with #result("10.3") gives an alternative using limits,
 $ sup_A inf_(S X S^(-1)=Y) sigma_A (S)=max(E,sup_P abs(kappa_X (P)-kappa_Y (P))). $
-To measure $E$ use $eta_X (A,u)=max_lambda nu_A (X(u)-lambda I)$, with entry orders in $A$. The pencil $I,z^l X(u)$ made integral has decay rate $(l+eta_X (A,u))\/delta$ in #result("6.3"), with zero gap denoting infinity. We have $E=sup_(A,u) abs(eta_X (A,u)-eta_Y (A,u))$. Indeed $eta_X (A_t,u)+2t arrow.r v(phi X(u)x)$ as above. Conversely $eta_X$ is the minimum of this valuation for $x in A$, $phi in A^*$, $phi x=0$. Test off-diagonal entries and use $x=e_i+e_j$, $phi=e_i^*-e_j^*$ for diagonal differences.
+To measure $E$ use $eta_X (A,u)=max_lambda nu_A (X(u)-lambda I)$, with entry orders in $A$. The pencil $I,z^l X(u)$ made integral has decay rate $(l+eta_X (A,u))\/delta$ in #result("7.2"), with zero gap denoting infinity. We have $E=sup_(A,u) abs(eta_X (A,u)-eta_Y (A,u))$. Indeed $eta_X (A_t,u)+2t arrow.r v(phi X(u)x)$ as above. Conversely $eta_X$ is the minimum of this valuation for $x in A$, $phi in A^*$, $phi x=0$. Test off-diagonal entries and use $x=e_i+e_j$, $phi=e_i^*-e_j^*$ for diagonal differences.
 
 == General linear families
 
@@ -1931,13 +1974,13 @@ For general $V$ write $X^([d])$ for the linear family on $V ⊗ Mat_d (K)$ defin
 $ X^([d])(sum_j u_j ⊗ Z_j)=sum_j X(u_j) ⊗ Z_j. $
 Allow arbitrary lattices on this enlarged space, so all $r d^2$ directions can mix. Keep fixed the parameter labels in comparing two families. Write $X ∼ Y$ when the Zariski orbit closures for the action $(P,Q) X=P X Q^(-1)$ of $SL_n times SL_n$ intersect.
 
-#prop("8.4", [Left-right quotient])[
+#prop("10.4", [Left-right quotient])[
 Let $d>=max(r n^3,3g)+g$. At any one $t>0$, the difference $R_(Y^([d]))(P;t)-R_(X^([d]))(P;t)$ is constantly $-v(a)$ if $Y ∼ a X$ for some $a in K^times$. Otherwise it is unbounded above and below. Thus equality is equivalent to intersection after rescaling by a unit.
 ]
 #proof[
 By #citekey("DM2"), Theorems 2.5–2.7, the invariants for this action are spanned degree by degree by the specialized determinants $D_j$, of degree $n j$ in the original matrices. Degrees at most $r n^4$ suffice for generators. Equalities of all invariants characterize intersection of the orbit closures, since disjoint closed invariant sets are separated by lifting a power of the zero-one function as in #result("3.1").
 
-Suppose the derivative difference is bounded above. The one-vector limit of #result("8.2") for the enlarged parameters gives
+Suppose the derivative difference is bounded above. The one-vector limit of #result("10.2") for the enlarged parameters gives
 $ v(D_d (Y;Z))>=v(D_d (X;Z))-C $
 for some constant $C$ whenever both are nonzero. The polynomials are proportional. Indeed for any $Z_0,Z_1$ where both survive, restrict to $Z_0+x Z_1$. The polynomials in $x$ have the same degree $n d$ by homogeneity. At each root of the second the first must have at least the same multiplicity, by approaching that root. Thus the ratio is constant and the leading and constant coefficients give equal ratios at $Z_1,Z_0$. A lower bound gives the same conclusion by exchange.
 
@@ -1954,7 +1997,7 @@ Return to a discrete valuation ring $O$ with fraction field $K$. A commutative o
 
 == The constraint imposed by multiplication
 
-#prop("9.1", [Stable lattices and products])[
+#prop("11.1", [Stable lattices and products])[
 Let $B$ act unitally on a vector space of dimension $n$, with endpoint lattices $A,C$. On a line, in the order $A,B,C$ with gaps $a,c>0$,
 $ Pi_(a,0,c;s)(A times B arrow.r C)
  =min_(B I subset.eq I)(L_(a,s)(A,I)+L_(c,s)(I,C)). $
@@ -1973,7 +2016,7 @@ In particular, if $A=C$ is stable, the line value is $(a+c)log n$ by #result("2.
 
 Write $Delta_n=sum_(j=1)^n e_j ⊗ e_j ⊗ e_j$. In the next lemma only the local rules on a fixed triple of width $W>0$ are used.
 
-#lemma("9.2", [Diagonal restriction])[
+#lemma("11.2", [Diagonal restriction])[
 Suppose that over a valued extension of $K$,
 $ T=(G_1 ⊗ G_2 ⊗ G_3) Delta_n $
 with $G_i$ nonsingular. Every local functional $f_s$ on the triple satisfies
@@ -1993,10 +2036,10 @@ $ f_s (T)=W log n-frac(s,2 n) v(disc B)+O(s^2) quad (s arrow.r 0^+). $
 The error is uniform in the choice of functional at each scale.
 ]
 #proof[
-Over a splitting field let $M$ have as columns the split coordinates of the chosen basis elements. Multiplication gives the decomposition of #result("9.2") with matrices $M^"T",M^"T",M^(-1)$. The sum of their determinant orders is $v(det M)$. The trace pairing has matrix $M^"T" M$, so twice this sum is $v(disc B)$. For the upper bound use #result("A") and the trial with these three matrices on the arms, the diagonal at the center and integral identities at the leaves. The expansion in the proof of #result("C") agrees with the lower bound to first order.
+Over a splitting field let $M$ have as columns the split coordinates of the chosen basis elements. Multiplication gives the decomposition of #result("11.2") with matrices $M^"T",M^"T",M^(-1)$. The sum of their determinant orders is $v(det M)$. The trace pairing has matrix $M^"T" M$, so twice this sum is $v(disc B)$. For the upper bound use #result("A") and the trial with these three matrices on the arms, the diagonal at the center and integral identities at the leaves. The expansion in the proof of #result("C") agrees with the lower bound to first order.
 ]
 
-This result concerns all functionals defined on the tree, including its junction. The lower bound uses only the triple. The upper bound uses the tree or the rank bound of #result("6.1"). By #result("6.3") that rank bound fails on some tensors for every simultaneous plane functional at noncollinear sites.
+This result concerns all functionals defined on the tree, including its junction. The lower bound uses only the triple. The upper bound uses the tree or the rank bound of #result("6.1"). By #result("7.2") that rank bound fails on some tensors for every simultaneous plane functional at noncollinear sites.
 
 == Evaluation on the separate characters
 
@@ -2005,21 +2048,21 @@ $ Gamma={ (chi_i (u))_i : u in B } subset.eq O^r,
  quad A^0=limits(⊕)_i O^(m_i). $
 The coordinates of $Gamma$ are integral by the monic equations for elements of $B$. Each coordinate projection is onto by the unit. On $A^0$ use the scalar action of $chi_i$ on block $i$. Let $D(y)$ be the coordinate lattice of orders $y_i$ in the character space.
 
-#prop("9.3", [Comparison with evaluation])[
+#prop("11.3", [Comparison with evaluation])[
 For $a,b,c,s>0$, $w=a+c$, the tripod value of the action on $A$ for any tree functional is at least the value on $A^0$ over a splitting extension. Every tree functional there gives the latter action its line value in the order $B times A^0 arrow.r A^0$ with gaps $b,w$, namely
 $ min_y (L_(b,s)(Gamma,D(y))+w log sum_i m_i exp(-s y_i\/w)). $
 For the largest functional, equality at even one positive placement and scale holds precisely when $A$ splits after extension into lattices with these scalar actions.
 ]
 #proof[
-The diagonal action on $A^0$ has a shared label on the two module legs. Apply #result("6.4"). For the original action extend the functional to an algebraically closed valued field by #result("2.4"). A basis of the lattice adapted to a common invariant flag makes the action triangular. Give the module indices opposite weights by their positions in this flag, with sign chosen so the minimum is zero. The diagonal part is the action on $A^0$.
+The diagonal action on $A^0$ has a shared label on the two module legs. Apply #result("7.3"). For the original action extend the functional to an algebraically closed valued field by #result("2.4"). A basis of the lattice adapted to a common invariant flag makes the action triangular. Give the module indices opposite weights by their positions in this flag, with sign chosen so the minimum is zero. The diagonal part is the action on $A^0$.
 
-Extract this minimum as in #result("6.4"). This proves the comparison, also for a full parameter lattice in place of $B$ since triangularization uses only commutativity.
+Extract this minimum as in #result("7.3"). This proves the comparison, also for a full parameter lattice in place of $B$ since triangularization uses only commutativity.
 
-To study equality for the largest functional, take a feasible triple $I,J,L$ of #result("9.1"). Let $y_i$ be the least order of $chi_i$ on $J$. Composing $B arrow.r J$ with the integral map from $J$ to $D(y)$ gives $L_b (B,J)>=L_b (Gamma,D(y))$. Next choose $u in J$ attaining the individual orders simultaneously by avoiding finitely many hyperplanes in the infinite residue field. Choose a lattice basis of $I$ adapted to a common invariant flag, by successive saturated intersections. The composite $I arrow.r L arrow.r A arrow.r I$, using $u$ first, is triangular in this basis with diagonal orders $y_i$ repeated $m_i$ times. Its cost is at most $L_a (A,I)+L_c (L,A)$ by #result("2.2") and at least the second term in the minimum by principal minors. This proves the bound.
+To study equality for the largest functional, take a feasible triple $I,J,L$ of #result("11.1"). Let $y_i$ be the least order of $chi_i$ on $J$. Composing $B arrow.r J$ with the integral map from $J$ to $D(y)$ gives $L_b (B,J)>=L_b (Gamma,D(y))$. Next choose $u in J$ attaining the individual orders simultaneously by avoiding finitely many hyperplanes in the infinite residue field. Choose a lattice basis of $I$ adapted to a common invariant flag, by successive saturated intersections. The composite $I arrow.r L arrow.r A arrow.r I$, using $u$ first, is triangular in this basis with diagonal orders $y_i$ repeated $m_i$ times. Its cost is at most $L_a (A,I)+L_c (L,A)$ by #result("2.2") and at least the second term in the minimum by principal minors. This proves the bound.
 
-For the indicated line, if the first target lattice is $J'$ in the character space then its image on the module is the sum of blocks shifted by its coordinate minima $y_i$. Enlarging $J'$ to $D(y)$ preserves the image and cannot increase the first cost. This proves the line formula. This line value is attainable on the tripod for every split module by #result("6.4").
+For the indicated line, if the first target lattice is $J'$ in the character space then its image on the module is the sum of blocks shifted by its coordinate minima $y_i$. Enlarging $J'$ to $D(y)$ preserves the image and cannot increase the first cost. This proves the line formula. This line value is attainable on the tripod for every split module by #result("7.3").
 
-Conversely equality in the first bound forces the faithful acting algebra to have dimension $r$, since a drop of rank loses a finite Smith term strictly. Thus it is the character algebra. The determinant then forces $J=D(y)$. Tightness in #result("9.1") gives
+Conversely equality in the first bound forces the faithful acting algebra to have dimension $r$, since a drop of rank loses a finite Smith term strictly. Thus it is the character algebra. The determinant then forces $J=D(y)$. Tightness in #result("11.1") gives
 $ I=limits(⊕)_i I_i, quad L=limits(⊕)_i z^(y_i) I_i $
 with $I_i$ the projections of $I$, by using the scaled coordinate idempotents. For these fixed $I,L$ the second bound is attained when $A=limits(⊕)_i z^(a y_i\/w) I_i$. By #result("2.3") this intermediate lattice is unique up to homothety. Hence the original $A$ splits.
 ]
@@ -2030,12 +2073,12 @@ Let $U$ over any field of Section 2 have nonzero columns $u_i$ indexed by $E$. P
 $ d_U (S)=nu(limits(⋀)_(i in S) u_i), quad d_U (emptyset)=0. $
 This is the least order of a minor using all columns in $S$, infinite for dependent columns. For columns of character evaluations on a basis of $B$ it equals $d(S)=d("pr"_S Gamma)$, the projected colength in uniformizer units.
 
-Let $Z_U (S;b,w,s)$ be the log value with one observation $U$ restricted to $S$ in #result("6.4"), with observation length $b$ and shared length $w$. In its notation put
+Let $Z_U (S;b,w,s)$ be the log value with one observation $U$ restricted to $S$ in #result("7.3"), with observation length $b$ and shared length $w$. In its notation put
 $ R_p^U (t)=inf_y (L_(t,1)(U(y))-p dot y), quad R_S^U (t)=R_("unif"(S))^(U_S)(t), $
 where $U_S$ keeps the columns in $S$. For character evaluations omit the superscript.
 
 #theorem("E", [Character formula and labelled inversion])[
-For a commutative action as in #result("9.3"), every choice of tree functionals at successive scales gives the same mixed derivative,
+For a commutative action as in #result("11.3"), every choice of tree functionals at successive scales gives the same mixed derivative,
 $ R_X (B;t)=R_mu (t)=min_y (K_t (Gamma,D(y))-mu dot y). $
 In particular $R_S (t)$ uses one copy of each character in $S$ with any stable module lattice.
 
@@ -2044,7 +2087,7 @@ $ (Z_U (S;b,w,s))_S, quad (R_S^U (t))_S, quad (d_U (S))_S $
 determines the other two. With all subsets they determine every $R_p^U (t')$ for every $t'>0$.
 ]
 #proof[
-By #result("9.3") each action value lies between the evaluation value and the largest value of the original action. Both bounds have the same mixed derivative by #result("C") and #result("8.2"), also on varying the full parameter lattice. Thus both inversions in #result("C") hold here.
+By #result("11.3") each action value lies between the evaluation value and the largest value of the original action. Both bounds have the same mixed derivative by #result("C") and #result("10.2"), also on varying the full parameter lattice. Thus both inversions in #result("C") hold here.
 
 Triangularization factors the enlarged determinant into determinants for the characters. In a basis of a parameter lattice $J$ the factor for $i$ has coefficient order $g y_i$, where $y_i$ is the least order of $chi_i$ on $J$. Use only one matrix variable attaining this order. Hence $kappa_X (J)=sum_i mu_i y_i$ by the Gauss valuation. Projection to the characters gives the lower bound in the stated minimum from #result("C"). For the upper bound split $B$ into the kernel of evaluation and a lift of $Gamma$. Lift $D(y)$ and enlarge the kernel lattice by order $-M$. The extra Smith terms of order $M$ disappear as $M$ grows. The matrix for $Gamma$ in $D(y)$ is the transpose of $U(y)$ up to redundant source columns. The minimum exists since $K_t (Gamma,D(y))>=max_i y_i$ gives coercivity modulo constants. It is unique modulo constants by #result("2.3").
 
@@ -2052,7 +2095,7 @@ For $S$ of size $m$ write $y(I)=sum_(i in I)y_i$ and normalize $y(S)=0$. Both re
 $ A=min_y (L_(tau,1)(U_S (y))+B(y)). $
 For $R_S^U (t)$ take $tau=t,B=0$. For $Z_U (S;b,w,s)\/s$ take
 $ tau=b\/s, quad B(y)=(w\/s)log sum_(i in S) exp(-s y_i\/w). $
-Indeed the Gibbs maximum in #result("6.4") at fixed $y$ gives this upper bound. A minimum exists since the matrix term is at least $max_i y_i-max_i nu(u_i)$, and $B>=0$ on the given hyperplane. At a minimizer the Gibbs probabilities give a subgradient of the convex matrix term by cancellation with $nabla B$. Constant shifts leave this second objective unchanged. Thus the same $y$ minimizes at the fixed Gibbs probabilities, proving equality.
+Indeed the Gibbs maximum in #result("7.3") at fixed $y$ gives this upper bound. A minimum exists since the matrix term is at least $max_i y_i-max_i nu(u_i)$, and $B>=0$ on the given hyperplane. At a minimizer the Gibbs probabilities give a subgradient of the convex matrix term by cancellation with $nabla B$. Constant shifts leave this second objective unchanged. Thus the same $y$ minimizes at the fixed Gibbs probabilities, proving equality.
 
 The exponentials of the negative Smith prefixes divided by $tau$ are
 $ G_j (y)=max_(I subset.eq S,abs(I)=j) exp((y(I)-d_U (I))\/tau), quad G_0=1. $
@@ -2064,7 +2107,7 @@ $ exp(-d_U (S)\/tau)=max_y G_(m-1)(y)
 Indeed the last numerator $G_m$ is constant, possibly zero. The minimum formula bounds the right side above by it and gives equality at a minimizer. Induct on $m$.
 ]
 
-For a split action with multiplicities $m_i$, #result("6.4") gives the value in #result("9.3") as
+For a split action with multiplicities $m_i$, #result("7.3") gives the value in #result("11.3") as
 $ max_p (w H(p)+w sum_i p_i log m_i+s R_p (b\/s)). $ <reassemble>
 The $p_i$ are total probabilities on characters, shared equally by their copies by symmetry. In general, if observation $j$ uses the character $pi_j (i)$ for label $i$, push $p$ forward to $p^j$ by $pi_j$. Then $C_j (p)=s R_(p^j)(b_j\/s)$ for that order. Within identical columns only the largest shift affects any Smith order. Raising all shifts to this maximum minimizes the objective there. Missing coordinates can be sent to minus infinity. Thus the separate labelled tables and the maps $pi_j$ suffice for the joint value.
 
@@ -2074,7 +2117,7 @@ For $U$ with $l$ rows let $Lambda=U^"T" O^l$. Use the entropy polynomial of #cit
 $ Psi_U (y)=max_(I subset.eq E)(y(I)-d_U (I)), quad y in RR^E. $
 The following comparison includes rectangular matrices and finite residue fields. We keep the actual valuation vectors, with infinite coordinates allowed.
 
-#prop("9.4", [Valuation vectors and sharp comparison])[
+#prop("11.4", [Valuation vectors and sharp comparison])[
 The full tables in #result("E"), $Psi_U$, and the set $ {v(x):x in Lambda}$ of coordinatewise valuations determine one another. Over a nonarchimedean local field with normalized valuation they are also equivalent to the joint law of $v(U^"T" X)$ for $X$ Haar-uniform on $O^l$.
 
 For two matrices on the same labels put $delta=max_(I!=emptyset) abs(d_U (I)-d_V (I))\/abs(I)$, giving identical infinities difference zero. At fixed $b,w>0$,
@@ -2110,9 +2153,9 @@ For Gorenstein $B$ the trace dual is a free $B$-module of rank one since $B$ is 
 $ (I_S inter I_R)\/(I_S I_R) ≅ "Tor"_1^B (B\/I_S,B\/I_R). $
 The isomorphism follows by tensoring the inclusion $I_S arrow.r B$ with $B\/I_R$ and taking the kernel.
 
-Let $C_s (B)$ be the cost of #result("6.9") on regular multiplication for the three singleton cuts, $xi_i=1$ and zero shifts. Write $B_N=B^(⊗ N)$ over $O$. The two limits below refer to tensor powers and valuation scale.
+Let $C_s (B)$ be the cost of #result("6.2") on regular multiplication for the three singleton cuts, $xi_i=1$ and zero shifts. Write $B_N=B^(⊗ N)$ over $O$. The two limits below refer to tensor powers and valuation scale.
 
-#theorem("9.5", [Products, slice decompositions and the discriminant])[
+#theorem("11.5", [Products, slice decompositions and the discriminant])[
 The following first loss exists and satisfies
 $ delta(B)=lim_(s arrow.r 0^+) frac(log n-log C_s (B),s), quad
  0<=b(B)\/n<=delta(B)<=d\/n. $
@@ -2128,7 +2171,7 @@ If the generic algebra splits over $K$ and $B$ is local, $delta(B)=0$ exactly wh
 
 Put $l=beta_n$ and divide each coordinate $j$ on leg $i$, allowing valued extension, by a scalar of order
 $ u_(i j)=l\/3-(l-alpha_(i j))_+. $
-The result is integral since the sum of the three shifts is at most the minimum of the three orders. In the diagonal representation of #result("D") the total determinant order is now $d-sum_(i,j) u_(i j)$. It must be nonnegative by #result("9.2") and the upper bound $W log n$ for this integral tensor on a tripod. Hence
+The result is integral since the sum of the three shifts is at most the minimum of the three orders. In the diagonal representation of #result("D") the total determinant order is now $d-sum_(i,j) u_(i j)$. It must be nonnegative by #result("11.2") and the upper bound $W log n$ for this integral tensor on a tripod. Hence
 $ sum_(j<=n) beta_j=sum_(i,j)u_(i j)<=d, quad C_s (B)>=n exp(-s d\/n). $
 Here we used the arithmetic–geometric mean. One flattening gives $C_s (B)<=n$.
 
@@ -2154,7 +2197,7 @@ In either case, with $l=0$ in the split case, at most $2M\/N$ labels are exclude
 $ b(B_N)\/M >= N mu-2 u-l h-2 h. $
 This gives both individual limits since $v(disc B_N)\/2=M N mu$.
 
-If $d=0$ the two bounds for $C_s$ already coincide, also on all powers. For $d>0$ we prove the joint limit with a sharper error estimate in #result("9.11"). Its proof below uses only the preceding bounds, independently of that limit.
+If $d=0$ the two bounds for $C_s$ already coincide, also on all powers. For $d>0$ we prove the joint limit with a sharper error estimate in #result("11.11"). Its proof below uses only the preceding bounds, independently of that limit.
 
 *One local collision.* Suppose the points are split and the special fiber is local with maximal ideal $frak(m)$. For two distinct singleton sets, $I_S,I_R$ both reduce to $frak(m)$. Thus
 $ dim_k ((I_(S union R)\/(I_S I_R)) ⊗ k) = dim_k (frak(m)\/frak(m)^2)-1. $
@@ -2165,11 +2208,11 @@ Otherwise the special fiber is $k[X]\/X^n$ by Nakayama's lemma, since its residu
 
 == The second term and the distance to diagonal lattices
 
-Keep the notation of #result("9.5"). In split coordinates the evaluation lattice is denoted by $B$ again. For real $x=(x_i)_(i in E)$ with $sum x_i=d$ let $P(x)$ be this lattice with orders lowered by $x_i$ on the respective coordinates. We allow valued extension for these shifts. Define
+Keep the notation of #result("11.5"). In split coordinates the evaluation lattice is denoted by $B$ again. For real $x=(x_i)_(i in E)$ with $sum x_i=d$ let $P(x)$ be this lattice with orders lowered by $x_i$ on the respective coordinates. We allow valued extension for these shifts. Define
 $ sigma^2=min_(sum x_i=d) frac(1,n) sum_j alpha_j (P(x))^2. $
 Here the Smith orders are relative to the coordinate lattice. Equivalently, $sqrt(n) sigma$ is the Euclidean building distance from $B$ to the set of diagonal lattices. Subtracting the mean of any list of relative orders reduces its squared norm, giving the stated normalization. Here and below the distance is computed after extension to real value group. The minimum exists because the first Smith order is $-max x_i$ by the unit, and the prefix orders are continuous minima of affine functions.
 
-#theorem("9.6", [Second term for products of ideals])[
+#theorem("11.6", [Second term for products of ideals])[
 For the regular action the mixed derivative in #result("E") satisfies
 $ R_E (t)=t log n-mu+frac(sigma^2,2 t)+O(t^(-2)), quad mu=d\/n, quad t arrow.r infinity. $
 In every residue characteristic,
@@ -2179,7 +2222,7 @@ For Gorenstein orders this computes the second term in the maximum length of the
 
 *The mixed derivative.* The minimum in #result("E") is unchanged by common translation of the shifts. Impose $sum x_i=d$, so the relative orders sum to zero. Comparing to fixed shifts shows that on a minimizer
 $ sum_j (exp(-alpha_j\/t)-1+alpha_j\/t)=O(t^(-2)). $
-Each summand is nonnegative. Thus the lists are uniformly bounded as $t$ grows. Taylor expansion on bounded sets and comparison with a minimizer of the squared norm prove the first formula. If $sigma=0$, evaluation is diagonal as a lattice, hence surjective by the unit. Then $mu=0$ and the assertion follows from #result("9.5").
+Each summand is nonnegative. Thus the lists are uniformly bounded as $t$ grows. Taylor expansion on bounded sets and comparison with a minimizer of the squared norm prove the first formula. If $sigma=0$, evaluation is diagonal as a lattice, hence surjective by the unit. Then $mu=0$ and the assertion follows from #result("11.5").
 
 For Gorenstein $B$ write $B^♯=u B$ in split coordinates. A minimizing shift is $x_i=-v(u_i)\/2$. The determinant gives $sum x_i=d$. The dual of $P(x)$ equals $P(x)$ up to diagonal units. Thus the squared norm at $x+y$ equals that at $x-y$. This norm squared is convex by the prefix comparison in #result("2.3") and convexity of the sum of squares under majorization. Hence $y=0$ minimizes it.
 
@@ -2187,14 +2230,14 @@ For the second formula assume $sigma>0$. In particular $mu>0$. Write $M=n^N$ and
 
 == A diagonal tensor with prescribed flags
 
-We prove a sufficient condition for the local test. It will give both the estimate needed for #result("9.6") and a formula for the largest value of a diagonal tensor after arbitrary basis changes at small scale.
+We prove a sufficient condition for the local test. It will give both the estimate needed for #result("11.6") and a formula for the largest value of a diagonal tensor after arbitrary basis changes at small scale.
 
 On each of $k>=3$ copies of the argument space of
 $ (x_1,dots,x_k) mapsto sum_(a=1)^n product_i x_(i a) $
 take a decreasing probability list $p_i$ and a flag as in Section 4. Write $cal(I)_(i h)$ for the index sets of nonzero Plücker coordinates at step $h$. Define a polytope in the probability simplex by the weighted Minkowski sum
 $ cal(B)_i=sum_h Delta p_(i h) conv{bold(1)_S:S in cal(I)_(i h)}. $
 
-#lemma("9.7", [A common distribution])[
+#lemma("11.7", [A common distribution])[
 If $q in inter.big_i cal(B)_i$ and $sum_i p_(i n)>=2 max_a q_a$, then the diagonal form passes the test of #result("4.3").
 ]
 #proof[
@@ -2212,7 +2255,7 @@ Put $Q=max_a q_a$. Each $p_(i n)<=Q$, so choose $0<=b_i<=p_(i n)$ of sum $2 Q$. 
 
 For a lattice $Q$ write $V_b (Q)$ for the reduction of $(z^(-b) Q) inter O^M$, in the relevant coordinate space. Its dimension counts Smith orders at most $b$. Imposing vanishing on $s$ coordinates before reduction costs at most $s$ dimensions by saturation of the kernel. Coordinatewise products of two such reduced spaces at level $b$ lie in the space at level $2b$ for the product lattice.
 
-#lemma("9.8", [Products of filtered spaces])[
+#lemma("11.8", [Products of filtered spaces])[
 Fix $0<epsilon<1$ and put $b=-(1-epsilon)sigma L$. In each of
 $ V_b (P^(⊗ N)), quad V_b ((P^∨)^(⊗ N)) $
 take an arbitrary subspace of codimension $O(M L\/N)$. The coordinatewise products span a space of dimension $M-o(M)$.
@@ -2224,30 +2267,30 @@ Indeed the index sets attaining the prefix order of size $j$ at $x$ are exactly 
 
 Use the flags for $P$ and $P^∨$ on the first two arguments of the diagonal trilinear form. Write $a'_j=-a_(n+1-j)$ for the ordered dual weights. For sufficiently small $lambda>0$ set
 $ p_j=(1-lambda a_j)\/n, quad p'_j=(1-lambda a'_j)\/n, quad p''_j=1\/n. $
-The uniform distribution belongs to the three polytopes of #result("9.7"). On the first leg its supporting inequality is precisely the #link(<balance-flag>)[shift inequality] multiplied by $lambda\/n$ and augmented by $p_n sum_i z_i$. The dual argument is the same and the third polytope is a singleton. The sum of the three smallest probabilities is at least $2\/n$ for $lambda(a_n-a_1)<=1$, so the test holds.
+The uniform distribution belongs to the three polytopes of #result("11.7"). On the first leg its supporting inequality is precisely the #link(<balance-flag>)[shift inequality] multiplied by $lambda\/n$ and augmented by $p_n sum_i z_i$. The dual argument is the same and the third polytope is a singleton. The sum of the three smallest probabilities is at least $2\/n$ for $lambda(a_n-a_1)<=1$, so the test holds.
 
 *Powers.* Use #result("5.1") with
 $ lambda=frac(1-epsilon\/2,sigma) sqrt(log N\/N). $
-For the first leg, under $N$ independent letters of law $p$ the expected sum of the $a_j$ is $-(1-epsilon\/2)sigma L$, with variance $O(N)$. Consequently $V_b (P^(⊗ N))$ has mass $1-o(1)$ in the sense of #result("6.10"). Indeed it is a coordinate span in the tensor product of the adapted bases, selected by total weight at most $b$. Its mass is the probability of those words, even if their order by probability differs from the order by total weight.
+For the first leg, under $N$ independent letters of law $p$ the expected sum of the $a_j$ is $-(1-epsilon\/2)sigma L$, with variance $O(N)$. Consequently $V_b (P^(⊗ N))$ has mass $1-o(1)$ in the sense of #result("6.3"). Indeed it is a coordinate span in the tensor product of the adapted bases, selected by total weight at most $b$. Its mass is the probability of those words, even if their order by probability differs from the order by total weight.
 
 Passing to a subspace of codimension $r$ loses at most the sum of the $r$ largest word probabilities. This is $o(1)$ for $r=O(M L\/N)$. To see this, the log of $M$ times the word probability is a sum of independent variables $log(1-lambda a_j)$ sampled under $p$. Its expectation and variance satisfy
 $ bb(E)=N lambda^2 sigma^2\/2 + O(N lambda^3), quad "Var"=O(N lambda^2). $
 Take $(1-epsilon\/2)^2\/2<theta<1\/2$. By Chebyshev's inequality words of probability above $N^theta\/M$ have total probability $o(1)$, and $r N^theta\/M$ tends to zero. The dual leg has the same estimates.
 
-At the third leg the mass is normalized dimension. The vertex argument of #result("6.10") applied to these two incoming spaces now gives dimension $M-o(M)$ for their products.
+At the third leg the mass is normalized dimension. The vertex argument of #result("6.3") applied to these two incoming spaces now gives dimension $M-o(M)$ for their products.
 ]
 
-#proof(of: [the second assertion of #result("9.6")])[
-*Lower estimate.* Repeat the suffix construction of #result("9.5") with the triangular basis of $P$ and the inverse transpose basis of its dual. Now the letter orders have mean zero and variance $sigma^2$. Use thresholds $plus.minus (1+epsilon)sigma L$ for their sums. For a uniform letter $A$ of the centered list, $log bb(E) exp(t A)=t^2 sigma^2\/2+O(abs(t)^3)$. Applying the exponential moment bound with $t=plus.minus(1+epsilon)L\/(N sigma)$ gives an excluded fraction at most $2N^(-(1+epsilon)^2\/2+o(1))$ on the suffixes. The prefix exceptions still have fraction at most $1\/N$. Although the shifts may depend on the labels, they cancel on each suffix coordinate in the product before transporting the sets by Galois conjugacy. Thus the product has orders at least $-2(1+epsilon)sigma L-O(log N)$ on all remaining coordinates. The excluded labels contribute $o(M L)$ to the determinant estimate. Hence
+#proof(of: [the second assertion of #result("11.6")])[
+*Lower estimate.* Repeat the suffix construction of #result("11.5") with the triangular basis of $P$ and the inverse transpose basis of its dual. Now the letter orders have mean zero and variance $sigma^2$. Use thresholds $plus.minus (1+epsilon)sigma L$ for their sums. For a uniform letter $A$ of the centered list, $log bb(E) exp(t A)=t^2 sigma^2\/2+O(abs(t)^3)$. Applying the exponential moment bound with $t=plus.minus(1+epsilon)L\/(N sigma)$ gives an excluded fraction at most $2N^(-(1+epsilon)^2\/2+o(1))$ on the suffixes. The prefix exceptions still have fraction at most $1\/N$. Although the shifts may depend on the labels, they cancel on each suffix coordinate in the product before transporting the sets by Galois conjugacy. Thus the product has orders at least $-2(1+epsilon)sigma L-O(log N)$ on all remaining coordinates. The excluded labels contribute $o(M L)$ to the determinant estimate. Hence
 $ b(B_N)\/M>=N mu-2(1+epsilon)sigma L-o(L). $
 
 *Upper estimate.* For maximizing $S,R$ write $C$ for the remaining labels, $c=abs(C)$ and $Y=I_S J_R$. The negative of the determinant order of $J_(S union R)$ on $C$ equals the determinant order of the projection of $B_N$ to $C$, by duality. It is at most
 $ c N mu+O(M sqrt(N)). $
 Indeed it is at most the sum of the largest $c$ original Smith orders, by a unit minor of the projected Smith basis. Their total absolute deviation from $N mu$ is $O(M sqrt(N))$ by the variance of the sum of independent uniform letters.
 
-At level $A L$ for a large fixed constant $A$, the two full filtered spaces have codimension $O(M\/N^2)$ by the exponential bound. Impose the two vanishing conditions. Their products have dimension at least $c-O(M\/N^2)$. In fact two spaces of dimensions $p,q$ in $M$ coordinates have product dimension at least $p+q-M$ by the generic vector argument of #result("9.5"). Thus all but $O(M\/N^2)$ Smith orders of $Y$ on $C$ are at most $2 A L$. Every order is at most $N h$, since the primal lattice contains all coordinate vectors times a scalar of that order and the dual contains the coordinate vectors.
+At level $A L$ for a large fixed constant $A$, the two full filtered spaces have codimension $O(M\/N^2)$ by the exponential bound. Impose the two vanishing conditions. Their products have dimension at least $c-O(M\/N^2)$. In fact two spaces of dimensions $p,q$ in $M$ coordinates have product dimension at least $p+q-M$ by the generic vector argument of #result("11.5"). Thus all but $O(M\/N^2)$ Smith orders of $Y$ on $C$ are at most $2 A L$. Every order is at most $N h$, since the primal lattice contains all coordinate vectors times a scalar of that order and the dual contains the coordinate vectors.
 
-Comparing to the lower estimate forces $M-c=O(M L\/N)$, since $mu>0$. Now apply #result("9.8") at its stated level. At least $M-o(M)$ Smith orders of $Y$ are at most $-2(1-epsilon)sigma L$. Of the remaining $o(M)$ orders, use $2 A L$ as a bound for all but $O(M\/N^2)$ and $N h$ for the exceptions. Adding the determinant estimate for the projection gives
+Comparing to the lower estimate forces $M-c=O(M L\/N)$, since $mu>0$. Now apply #result("11.8") at its stated level. At least $M-o(M)$ Smith orders of $Y$ are at most $-2(1-epsilon)sigma L$. Of the remaining $o(M)$ orders, use $2 A L$ as a bound for all but $O(M\/N^2)$ and $N h$ for the exceptions. Adding the determinant estimate for the projection gives
 $ b(B_N)\/M<=N mu-2(1-epsilon)sigma L+o(L). $
 Let $epsilon$ decrease to zero.
 ]
@@ -2258,21 +2301,21 @@ On a star with $k>=3$ leaves and positive lengths $w_i$ take a tensor
 $ T=sum_(a=1)^n limits(⨂)_i G_i e_a $
 with $G_i$ nonsingular, allowing valued extension. For a vector $y$ let $G_i (y)$ scale column $a$ by order $-y_a$. We compare $T$ with the tensor $T^+$ obtained by inserting one extra copy of the summand label $a$ at the center.
 
-#theorem("9.9", [A formula near zero scale])[
+#theorem("11.9", [A formula near zero scale])[
 For all sufficiently small $s>0$,
 $ Pi_(w,s)(T)=Pi_(w,s)(T^+)=min_(sum_i y_i=0) sum_i L_(w_i,s)(G_i (y_i)). $ <tap-formula>
 The second equality holds at every scale. At a given scale, choose a minimizer and use the Gibbs probabilities $p_i$ of the shifted matrices. A sufficient condition for the first equality is
 $ sum_i p_(i n)>=2 max_a q_a $
-for some common $q$ in the polytopes of #result("9.7"), using as index sets at step $h$ the $h$-column sets attaining the least minor order at that size.
+for some common $q$ in the polytopes of #result("11.7"), using as index sets at step $h$ the $h$-column sets attaining the least minor order at that size.
 ]
 #proof[
-Use the shifted matrices as the edge pairings, with the shared label tensor at the center. Choose scalars with product one on each label. This realizes either tensor with the stated cost. For the tapped tensor equality follows from #result("6.4") by convex duality, as we detail below.
+Use the shifted matrices as the edge pairings, with the shared label tensor at the center. Choose scalars with product one on each label. This realizes either tensor with the stated cost. For the tapped tensor equality follows from #result("7.3") by convex duality, as we detail below.
 
-Common shifts within the individual lists change their costs by constants that cancel. After imposing zero mean on each list the objective is coercive by the largest entry bound on each matrix. Each cost is convex by #result("6.4") and its matrix duality formula. At a minimizer the directional derivative in directions $z_i$ is
+Common shifts within the individual lists change their costs by constants that cancel. After imposing zero mean on each list the objective is coercive by the largest entry bound on each matrix. Each cost is convex by #result("7.3") and its matrix duality formula. At a minimizer the directional derivative in directions $z_i$ is
 $ s sum_i max_(q_i in cal(B)_i) q_i dot z_i. $
-Indeed each prefix derivative is minus the largest $z_i (S)$ over its minimizing column sets, and the cost derivative in the individual Smith orders is $-s p_i$. Nonnegativity for $sum_i z_i=0$ implies that the product of the polytopes meets the diagonal, by separation. Any common $q$ makes each $y_i$ minimize the corresponding $L_(w_i,s)(G_i (y_i))-s q dot y_i$. This proves the second equality by #result("6.4").
+Indeed each prefix derivative is minus the largest $z_i (S)$ over its minimizing column sets, and the cost derivative in the individual Smith orders is $-s p_i$. Nonnegativity for $sum_i z_i=0$ implies that the product of the polytopes meets the diagonal, by separation. Any common $q$ makes each $y_i$ minimize the corresponding $L_(w_i,s)(G_i (y_i))-s q dot y_i$. This proves the second equality by #result("7.3").
 
-Write $G_i (y_i)=U_i D_i V_i$ in Smith form with integral invertible outer factors. Absorbing $V_i$ at the center pulls each step of the dual flag back to the span of its first rows in the label space. Its nonzero Plücker coordinates at each jump are precisely the minimizing column sets, by Cauchy–Binet. Thus #result("9.7") gives the central test under the stated condition. Each leaf has full residue rank, so #result("4.3") gives equality for $T$.
+Write $G_i (y_i)=U_i D_i V_i$ in Smith form with integral invertible outer factors. Absorbing $V_i$ at the center pulls each step of the dual flag back to the span of its first rows in the label space. Its nonzero Plücker coordinates at each jump are precisely the minimizing column sets, by Cauchy–Binet. Thus #result("11.7") gives the central test under the stated condition. Each leaf has full residue rank, so #result("4.3") gives equality for $T$.
 
 To see that the condition holds near zero, subtract from the cost
 $ sum_i (w_i log n-s v(det G_i)\/n). $
@@ -2281,35 +2324,35 @@ The difference is $sum_i w_i sum_j (1\/n) log(1\/(n p_(i j)))$ by the Gibbs form
 
 In particular the entire germ of the largest value for regular multiplication in #result("D") is determined by the labelled projected colengths of evaluation. Indeed the two input matrices are transposed evaluations. For the output, complementary minors give the order on column set $S$ as the colength on its complement minus the total colength.
 
-#cor("9.10", [The one-third shift])[
-Suppose $B$ in #result("9.5") is Gorenstein and $B^♯=u B$. In split coordinates let $gamma_j$ be the Smith orders of evaluation with coordinate $a$ shifted by adding $v(u_a)\/3$. Then, for every $s>0$ with $3s(gamma_n-gamma_1)<=log(3\/2)$,
+#cor("11.10", [The one-third shift])[
+Suppose $B$ in #result("11.5") is Gorenstein and $B^♯=u B$. In split coordinates let $gamma_j$ be the Smith orders of evaluation with coordinate $a$ shifted by adding $v(u_a)\/3$. Then, for every $s>0$ with $3s(gamma_n-gamma_1)<=log(3\/2)$,
 $ lim_(N arrow.r infinity) C_s (B_N)^(1\/N)=sum_j exp(-3s gamma_j). $
 Thus the rate on any interval immediately to the right of zero determines this list.
 ]
 #proof[
-Pair the output by $tr_(A\/K)(u x y)$, a perfect integral pairing. The resulting tensor is symmetric, so the infimum of #result("6.9") is at equal lengths $1\/3$ by convexity. Distribute each $u_a$ equally among the three evaluation columns after extension. The convex minimum in #result("9.9") then has a zero-shift minimizer by permutation symmetry. The ratio of largest to smallest probability is $exp(3s(gamma_n-gamma_1))$. Thus three times the smallest is at least twice the largest, which bounds $2 max_a q_a$ from above. This gives the formula. The exponential sum determines the multiset by linear independence.
+Pair the output by $tr_(A\/K)(u x y)$, a perfect integral pairing. The resulting tensor is symmetric, so the infimum of #result("6.2") is at equal lengths $1\/3$ by convexity. Distribute each $u_a$ equally among the three evaluation columns after extension. The convex minimum in #result("11.9") then has a zero-shift minimizer by permutation symmetry. The ratio of largest to smallest probability is $exp(3s(gamma_n-gamma_1))$. Thus three times the smallest is at least twice the largest, which bounds $2 max_a q_a$ from above. This gives the formula. The exponential sum determines the multiset by linear independence.
 ]
 
 == Two rates of convergence to the discriminant
 
-Retain the setting of #result("9.5") and put $M=n^N$, $mu=d\/n$. For the three matrices $G_i$ in the diagonal representation of #result("D") let $r_i (y)$ be the standard deviation of the Smith orders of $G_i (y)$ from #result("9.9"), with equal mass on all $n$ orders. Define
+Retain the setting of #result("11.5") and put $M=n^N$, $mu=d\/n$. For the three matrices $G_i$ in the diagonal representation of #result("D") let $r_i (y)$ be the standard deviation of the Smith orders of $G_i (y)$ from #result("11.9"), with equal mass on all $n$ orders. Define
 $ kappa=inf_(sum_i y_i=0) sum_i r_i (y_i), quad
  E_N (s)=log C_s (B_N)-N(log n-s mu). $
 
-#theorem("9.11", [Uniform estimate in the two parameters])[
+#theorem("11.11", [Uniform estimate in the two parameters])[
 Suppose $d>0$. There are constants $c,C>0$ depending only on the order such that, for all sufficiently large $N$ and all sufficiently small $s>0$,
 $ c(s sqrt(N)+N s^2)<= E_N (s)<= C(s sqrt(N)+N s^2). $
-Thus $E_N (s)\/(N s)=O(1\/sqrt(N)+s)$, giving the joint limit in #result("9.5"). In particular $N mu-delta(B_N)$ is of order $sqrt(N)$, whereas $N mu-b(B_N)\/M$ is asymptotic to $2 sigma sqrt(N log N)$. If $s arrow.r 0$ and $s sqrt(N) arrow.r infinity$, then
+Thus $E_N (s)\/(N s)=O(1\/sqrt(N)+s)$, giving the joint limit in #result("11.5"). In particular $N mu-delta(B_N)$ is of order $sqrt(N)$, whereas $N mu-b(B_N)\/M$ is asymptotic to $2 sigma sqrt(N log N)$. If $s arrow.r 0$ and $s sqrt(N) arrow.r infinity$, then
 $ E_N (s)\/(N s^2) arrow.r kappa^2\/2. $
-In the Gorenstein case $kappa$ is three times the standard deviation of the list in #result("9.10").
+In the Gorenstein case $kappa$ is three times the standard deviation of the list in #result("11.10").
 ]
 
-We first prepare two facts about the centered lattice $P$ of #result("9.6"). Choose the shift $x$ invariant under the Galois group by averaging minimizers. This is possible by convexity of the squared norm and invariance of the valuation. Write $a$ for the centered Smith list as before.
+We first prepare two facts about the centered lattice $P$ of #result("11.6"). Choose the shift $x$ invariant under the Galois group by averaging minimizers. This is possible by convexity of the squared norm and invariance of the valuation. Write $a$ for the centered Smith list as before.
 
-#lemma("9.12", [Coordinate projections])[
+#lemma("11.12", [Coordinate projections])[
 For $Q=P$ or $P^∨$, the following assertions hold over a splitting extension, allowing real orders.
 + Independently rescale the $M$ coordinates of $Q^(⊗ N)$ by arbitrary nonzero scalars. At most $(1-rho+o(1))M$ of the resulting Smith orders lie in any open interval of radius $sigma sqrt(N)\/5$, where $rho=bb(P)(Z<=-1\/5)>1\/3$ for a standard normal variable $Z$. The estimate is uniform in the scalars and interval.
-+ Take three spaces at level $-K sqrt(N)$ from #result("9.8"), two from $P$ and one from $P^∨$, for a sufficiently large fixed $K$. There are three pairwise disjoint sets of coordinates such that projection onto the respective set is injective on each space.
++ Take three spaces at level $-K sqrt(N)$ from #result("11.8"), two from $P$ and one from $P^∨$, for a sufficiently large fixed $K$. There are three pairwise disjoint sets of coordinates such that projection onto the respective set is injective on each space.
 ]
 #proof[
 *Random pivot sets.* For $P$ assign the weights $a_j$ bijectively to coordinates so that at every jump the coordinates assigned the first $j$ weights form a row basis for the flag step $F_j$. There is a probability distribution on these assignments under which the weight at every coordinate has mean zero. Indeed, for any vector $z$, process the rows by decreasing $z_i$, selecting an independent set greedily at each step of the flag. These sets are nested because independence of a row from preceding rows persists on the larger space. Thus all the maxima in the #link(<balance-flag>)[shift inequality] are realized simultaneously. Summation by parts gives an assignment whose scalar product with $z$ is nonpositive. Apply separation. The same argument applies to the dual.
@@ -2325,8 +2368,8 @@ For an interval centered at $q$ use $S$ consisting of the coordinates whose resc
 This is the #link("https://www.maths.nottingham.ac.uk/plp/pmadw/PG/matroid.ch3.pdf#page=8")[Rado–Hall condition]. In the direct sum of the three duals, of dimension $l$, give each coordinate a choice of its three evaluations in separate summands, or one of $M-l$ extra basis vectors in a complementary space. The union of the choices at any nonempty set of coordinates has rank at least its size, by applying the supported dimension bound to the complement. Independent representatives therefore exist. The chosen evaluations in each dual form a basis.
 ]
 
-#proof(of: [#result("9.11")])[
-*Lower bound of order $s sqrt(N)$.* Apply the first step of #result("9.5") to a decomposition in the power, using the first $M$ orders $beta_j$ and shifts $u_(i j)$ there. After the three divisions the tensor is integral. Its diagonal representation matrices $A_i$ have total determinant order
+#proof(of: [#result("11.11")])[
+*Lower bound of order $s sqrt(N)$.* Apply the first step of #result("11.5") to a decomposition in the power, using the first $M$ orders $beta_j$ and shifts $u_(i j)$ there. After the three divisions the tensor is integral. Its diagonal representation matrices $A_i$ have total determinant order
 $ D=M N mu-sum_(j<=M) beta_j. $
 Let $l_i$ list the minimum column orders of $A_i$. Then
 $ c_i=v(det A_i)-sum_j l_(i j)<=D, $
@@ -2334,11 +2377,11 @@ by contracting leg $i$ with a generic integral covector and taking the determina
 
 The matrix obtained by normalizing these columns to order zero has determinant order $c_i$. Restore the row factors of orders $u_(i j)$ after this normalization. Its Smith list dominates the sorted shifts entrywise, with total excess $c_i$. On transposing, this matrix represents an independent coordinate rescaling of either $P^(⊗ N)$ or its dual, since the initial changes at the leaves were integral isomorphisms.
 
-On some leg at least $2M\/3$ shifts are equal to $beta_M\/3$, since at most $M$ orders are strictly below $beta_M$ across all three legs. By #result("9.12"), at least $(rho-1\/3-o(1))M$ of those entries increase by at least $sigma sqrt(N)\/5$. Here use the interval of the lemma starting just below the common shift so that it contains the entire first increment of length $sigma sqrt(N)\/5$. Thus $D>=c M sqrt(N)$ for some $c>0$. The arithmetic–geometric mean on the first $M$ terms gives the desired lower bound.
+On some leg at least $2M\/3$ shifts are equal to $beta_M\/3$, since at most $M$ orders are strictly below $beta_M$ across all three legs. By #result("11.12"), at least $(rho-1\/3-o(1))M$ of those entries increase by at least $sigma sqrt(N)\/5$. Here use the interval of the lemma starting just below the common shift so that it contains the entire first increment of length $sigma sqrt(N)\/5$. Thus $D>=c M sqrt(N)$ for some $c>0$. The arithmetic–geometric mean on the first $M$ terms gives the desired lower bound.
 
 *Upper bound for bounded $s sqrt(N)$.* Fix $H>0$ and suppose $s sqrt(N)<=H$. We construct a decomposition using exactly $M$ slices with controlled entry orders. Work with the three integral input lattices $B_N,B_N,B_N^♯$ in the trace form, with signs $epsilon_i=1,1,-1$ respectively. At a word $j$ let $x(j)$ be the sum of its shifts $x_a$. The centered coordinate order of a vector $v$ on leg $i$ is its order at $j$ minus $epsilon_i x(j)$.
 
-We partition the labels into invariant sets $S_i$ so that any integral input on leg $i$ vanishing on $S_i$ has centered orders at least $-C_0 sqrt(N)$ on all but a common exceptional set of size at most $M exp(-A sqrt(N))$. Here $A$ may be chosen as large as needed, and $C_0$ may depend on it. On split points use #result("9.12") and distribute the leftover labels arbitrarily. Otherwise take a prefix of length $O_A (sqrt(N))$ as in #result("9.5"), so prefixes with nontrivial stabilizer give at most the indicated exceptional count. Put those words in $S_1$. On each free orbit use the three disjoint projections on the suffixes at a representative, distribute leftovers and transport equivariantly. A vector vanishing on the assigned suffixes cannot have a centered order below the chosen level, since scaling to minimum order zero would give a nonzero residue vector killed by the indicated projection. Both the prefix evaluation costs and its centering shifts are $O_A (sqrt(N))$.
+We partition the labels into invariant sets $S_i$ so that any integral input on leg $i$ vanishing on $S_i$ has centered orders at least $-C_0 sqrt(N)$ on all but a common exceptional set of size at most $M exp(-A sqrt(N))$. Here $A$ may be chosen as large as needed, and $C_0$ may depend on it. On split points use #result("11.12") and distribute the leftover labels arbitrarily. Otherwise take a prefix of length $O_A (sqrt(N))$ as in #result("11.5"), so prefixes with nontrivial stabilizer give at most the indicated exceptional count. Put those words in $S_1$. On each free orbit use the three disjoint projections on the suffixes at a representative, distribute leftovers and transport equivariantly. A vector vanishing on the assigned suffixes cannot have a centered order below the chosen level, since scaling to minimum order zero would give a nonzero residue vector killed by the indicated projection. Both the prefix evaluation costs and its centering shifts are $O_A (sqrt(N))$.
 
 Start the following increasing filtration at $t_0=C_0 sqrt(N)$. On each input lattice require centered orders at least $-t$ at all nonexceptional words and require vanishing on those words in $S_i$ with $x(j)<N mu-t$, and on the exceptional words in $S_i$. Stop at $C_1 N$ by taking the full lattice there. Choose $C_1>mu$ independently of $A$. These spaces contain the entire vanishing submodule on $S_i$.
 
@@ -2354,16 +2397,16 @@ Assign each entry to a largest active level. By row addition the cost is at most
 $ frac(1,M) sum_"active" exp(4s t)<= exp(4s t_0)+O_H (s sqrt(N)). $
 Indeed substitute $t=u sqrt(N)$ in the Gaussian integral and take $A>4 H C_1+1$ in the exceptional term. This proves $E_N (s)=O_H (s sqrt(N))$.
 
-*The range $s sqrt(N) arrow.r infinity$.* Put $P(s)=inf_w Pi_(w,s)(T)$ over positive lengths of sum one. At fixed such lengths, #result("9.9") gives
+*The range $s sqrt(N) arrow.r infinity$.* Put $P(s)=inf_w Pi_(w,s)(T)$ over positive lengths of sum one. At fixed such lengths, #result("11.9") gives
 $ lim_(s arrow.r 0^+) frac(Pi_(w,s)(T)-log n+s mu,s^2)
    =min_(sum_i y_i=0) sum_i frac(r_i (y_i)^2,2 w_i). $
-Indeed compare to zero shifts and subtract the means of the individual Smith lists. The remaining log sums above their uniform bounds are nonnegative and total $O(s^2)$. As in #result("9.6") the centered lists are bounded, giving uniform Taylor expansion there. We can normalize each shift vector to mean zero. Bounded centered lists then bound all shifts by the minimum entry orders, since the matrices have no zero columns.
+Indeed compare to zero shifts and subtract the means of the individual Smith lists. The remaining log sums above their uniform bounds are nonnegative and total $O(s^2)$. As in #result("11.6") the centered lists are bounded, giving uniform Taylor expansion there. We can normalize each shift vector to mean zero. Bounded centered lists then bound all shifts by the minimum entry orders, since the matrices have no zero columns.
 
 The infima over $w$ converge to the infimum of this limit. To see this, the functions on the left before passage to the limit are convex and nonnegative. They converge locally uniformly on the open simplex by convexity. Mix any sequence of near minimizers with a fixed interior point in a fixed positive proportion to stay in a compact interior set. Convexity gives the lower limit inequality on sending this proportion to zero. The upper limit inequality follows by fixed trials. Optimizing the lengths for fixed shifts by Cauchy–Schwarz now gives
 $ P(s)=log n-s mu+s^2 kappa^2\/2+o(s^2). $
-Here $kappa>=3 sigma>0$ by the definition of $sigma$ on the primal and dual lattices. Comparison with #result("9.10") gives the stated Gorenstein formula.
+Here $kappa>=3 sigma>0$ by the definition of $sigma$ on the primal and dual lattices. Comparison with #result("11.10") gives the stated Gorenstein formula.
 
-The lower estimate of #result("6.9") sharpens here to
+The lower estimate of #result("6.2") sharpens here to
 $ log C_s (B_N)>=N P(s)-O(1+s sqrt(N)). $
 Indeed use the minimizing lengths with each coordinate at least $epsilon$ as in that proof. With $h=min_i H(p_i)$, we have $h-s c>=P(s)-O(epsilon)$ and $h-2s c<=P(2s)$ by the entropy formula. Thus $log n-h=O(s^2+epsilon)$. For $epsilon<=s^2$ all probabilities differ from uniform by $O(s)$ by the entropy Hessian at its strict maximum. The information variances are $O(s^2)$. Use $u=C s sqrt(N)$ in the same proof and send $epsilon$ to zero.
 
@@ -2380,36 +2423,36 @@ for bounded $s$. Divide after centering by $N s^2$, pass to the limit and take t
 
 At fixed positive arm lengths $w_1,w_2,w_3$ put $W=sum_i w_i$. Use the third leaf for the output. The following comparison keeps the entire labelled table in #result("E") fixed within each pair. The ranks of the orders may grow.
 
-#theorem("9.13", [Unbounded separation])[
+#theorem("11.13", [Unbounded separation])[
 Over $QQ[[t]]$, $v(t)=1$, at any prescribed scale $s>0$ there are pairs of split orders of the same rank with identical projected colengths on every subset, for which the difference of the regular multiplication log values is arbitrarily large, uniformly over all local functionals. The orders in each pair have identical Smith orders and discriminant valuation. For each pair the *largest* regular values agree at all sufficiently small scales. The orders may both be chosen Gorenstein.
 ]
 #proof[
-Use the #link(<grid-order>)[orders] of #result("6.15") with two inputs of dimension $n$, one output coordinate and $z=t^l$. Choose the bilinear forms $T$ once of rank one and once of rank $n$. We can make the orders of *all* square minors of the two evaluation matrices identical, simultaneously for every $m,l$.
+Use the #link(<grid-order>)[orders] of #result("7.15") with two inputs of dimension $n$, one output coordinate and $z=t^l$. Choose the bilinear forms $T$ once of rank one and once of rank $n$. We can make the orders of *all* square minors of the two evaluation matrices identical, simultaneously for every $m,l$.
 
 Indeed, remove the fixed column powers of $z$. The entries depending on $T$ occur only in the row of the added point in each copy. In a square minor without the unit column the copies separate into blocks. For a nonzero determinant each block must be square. With the unit column included there must be exactly one block with one extra row, counting the common origin separately. Expansion in that column again factors the determinant, with the unit column assigned to that block. Every factor is therefore one of finitely many affine linear forms in the entries of $T$. None of the nonzero forms vanishes identically on rank-one matrices, by varying one entry at a time. Choose rational rank-one and invertible matrices avoiding all those zeros. This proves the assertion.
 
-In particular all projected colengths agree. The regular tensor has the diagonal decomposition of #result("9.9") with the transpose of the evaluation matrix on both inputs and its inverse on the output. Complementary minors of the inverse give identical orders there as well. Thus the minima in the #link(<tap-formula>)[formula near zero] agree, proving the small-scale assertion.
+In particular all projected colengths agree. The regular tensor has the diagonal decomposition of #result("11.9") with the transpose of the evaluation matrix on both inputs and its inverse on the output. Complementary minors of the inverse give identical orders there as well. Thus the minima in the #link(<tap-formula>)[formula near zero] agree, proving the small-scale assertion.
 
-The symmetrized map in #result("6.15") is the scalar form with matrix
+The symmetrized map in #result("7.15") is the scalar form with matrix
 $ mat(0,T; T^"T",0). $
 Its rank is twice the rank of $T$ and all finite Smith orders are zero. As $m,l$ tend to infinity the #link(<split-estimate>)[estimate] gives the regular log values
 $ W log m+(w_1+w_2) log (2 "rank" T)+o(1). $
 Their difference tends to $(w_1+w_2)log n$, uniformly as claimed.
 
-To impose the Gorenstein condition apply the #link(<duplication>)[duplication] of #result("6.15") with the same $u$ for both orders. Let $E$ be the old label set. Write $d_B (S)$ for the projected colength and $d_(C_u)(P,Q)$ for the projection on $P$ in the first copy and $Q$ in the second. For sufficiently large $v(u)$, with $R=P inter Q$,
+To impose the Gorenstein condition apply the #link(<duplication>)[duplication] of #result("7.15") with the same $u$ for both orders. Let $E$ be the old label set. Write $d_B (S)$ for the projected colength and $d_(C_u)(P,Q)$ for the projection on $P$ in the first copy and $Q$ in the second. For sufficiently large $v(u)$, with $R=P inter Q$,
 $ d_(C_u)(P,Q)=d_B (P union Q)+abs(R) v(u)+d_B (E without R)-d_B (E). $
 Indeed take differences on the overlaps and retain one of each remaining coordinate. The projected lattice becomes the product of the projection of $B$ on $P union Q$ and the projection of $u B^∨$ on $R$. Corrections on $Q without P$ can be subtracted independently since all coordinate truncations of $u B^∨$ lie in $B$ for large $v(u)$. Complementary minors give the last two terms. Thus the small-scale argument still works. The column minima use projected colengths on the inputs and complementary ones less the full colength on the output.
 
 On duplication the limiting log value as $v(u) arrow.r infinity$ lies between the largest of the three output placements and that number plus $W log 3$. By the preceding estimate the difference of the two maxima tends as $m,l$ grow to $(max_(i<j)(w_i+w_j)) log n$. Thus the separation remains unbounded. All approximations are uniform in the functional at the fixed scale by the entry bounds.
 ]
 
-By #result("9.4") the valuation vector sets also agree. For each fixed pair the same construction works over $QQ_p$ for all sufficiently large primes by keeping the nonzero rational minors of the unscaled matrices units. In that case even the laws of the coordinate valuations agree.
+By #result("11.4") the valuation vector sets also agree. For each fixed pair the same construction works over $QQ_p$ for all sufficiently large primes by keeping the nonzero rational minors of the unscaled matrices units. In that case even the laws of the coordinate valuations agree.
 
 == What the tensor powers restore
 
 Fix a valued field $K$ and $n$ labels $E$. For a split order $B subset O^E$ write $M$ for its evaluation matrix in a lattice basis, with rows indexed by $E$, and $g=M^(-1)$. For $r>=1$ let $B_r=B^(⊗ r)$ and $d_r (S)$ be the least order of a maximal minor of the rows $S subset.eq E^r$ of $M^(⊗ r)$. Use order zero on the empty set.
 
-#theorem("9.14", [Recovery from the powers])[
+#theorem("11.14", [Recovery from the powers])[
 The following three sets of data determine one another.
 + The projected determinant orders $d_r (S)$ for all $r,S$.
 + The numbers $h_r (y)=nu(g^(⊗ r) y)$ for all $r$ and all vectors $y$ on $E^r$ with entries in the prime field.
@@ -2420,7 +2463,7 @@ Two orders in $O^E$ have identical data exactly when two isometric embeddings of
 Thus evaluation at one tripod and scale recovers the largest regular multiplication values for a fixed tree shape at all lengths and scales. A *single finite power table* suffices, with exponent depending only on rank and tree shape. Over $QQ_p$ the tables determine the labelled lattice $B$ itself.
 ]
 
-The field is given. Even all tables of $O^E$ cannot identify the characteristic. By #result("E") and #result("9.4") we may use either labelled evaluations on the normalization or valuation vector sets. No additional vector as in #result("6.5") is needed.
+The field is given. Even all tables of $O^E$ cannot identify the characteristic. By #result("E") and #result("11.4") we may use either labelled evaluations on the normalization or valuation vector sets. No additional vector as in #result("7.4") is needed.
 
 *Increasing a contact.* For any full lattice $L$ of functions on a finite set write $d_L (P)$ for its projected determinant order on $P$ and $d(L)$ for the order on the entire set. If all pairs of labels in $E$ have projected order zero then $B=O^E$. Indeed for any label one can separate it from each other label by a function taking values one and zero on that pair, then multiply these functions. Otherwise let $b>0$ be the largest pair order. The projection on a maximizing pair is
 $ D_1=O(1,1)+O(0,z), quad v(z)=b. $
@@ -2486,17 +2529,17 @@ On page 29 of the notes, select $(i,5-i)$ in the square, so $y=5-x$. For orders 
 
 == Labelled configurations with and without signs
 
-Let $L subset K^E$ be any finitely generated $O$-submodule. It is a lattice in its span. Use the tables $d_r (S)$ of #result("9.14"), with infinite values for rank deficiency. Equivalently, if $L$ is generated over $O$ by the rows of a matrix with labelled columns $v_i$, take orders of wedges of the columns $v_(i_1) ⊗ dots ⊗ v_(i_r)$.
+Let $L subset K^E$ be any finitely generated $O$-submodule. It is a lattice in its span. Use the tables $d_r (S)$ of #result("11.14"), with infinite values for rank deficiency. Equivalently, if $L$ is generated over $O$ by the rows of a matrix with labelled columns $v_i$, take orders of wedges of the columns $v_(i_1) ⊗ dots ⊗ v_(i_r)$.
 
 For $K$ ordered with convex valuation ring, the *signed valuation vector* of $x$ records $(v(x_i),"sgn"(x_i))$ at every label, including $(infinity,0)$ at zero. Over $RR((t))$ with $t$ positive infinitesimal we take the sign of the leading coefficient.
 
-#theorem("9.15", [Ordered extensions])[
+#theorem("11.15", [Ordered extensions])[
 Two such modules over an ordered valued field have equal sets of signed valuation vectors in all tensor powers exactly when, after order-preserving isometric embeddings into a common ordered valued field with convex valuation ring, they agree up to rescaling the coordinates by positive units.
 
 For split orders the extended labelled orders then coincide.
 ]
 
-#theorem("9.16", [Projective equivalence])[
+#theorem("11.16", [Projective equivalence])[
 Over any valued field the tables of two such modules coincide in all powers exactly when, after isometric embeddings into a common valued field, the modules agree up to separate coordinate scalings by units.
 
 In particular the labelled matroids of all represented tensor powers over a fixed field determine the configuration up to projective equivalence after field embeddings, taking the spans as ambient spaces. For ordered fields the sign vectors of the row spaces give the version with positive scalings and ordered embeddings.
@@ -2504,16 +2547,16 @@ In particular the labelled matroids of all represented tensor powers over a fixe
 
 For factorization of represented matroids see #citekey("HLWW"). Here we fix the labels and ask how much of a representation its powers determine. For example, take columns $(1,0),(0,1),(1,1),(1,a)$ over $QQ$, with $a!=0,1$. The matroid is constant. In the square, columns $11,23,32,44$ have determinant $a(2-a)$.
 
-#proof(of: [#result("9.15") and #result("9.16")])[
+#proof(of: [#result("11.15") and #result("11.16")])[
 For split orders, coordinate rescaling by a vector of units can be dropped. This vector belongs to the target order as the image of one, so multiplication by it preserves the target order, by the unit determinant.
 
 The indicated transformations preserve minor orders. In the signed case test a tuple of orders from the original value group, allowing infinity. Impose the required zeros, then the lower bounds on the remaining coordinates. These lattice operations commute with extension by Smith reduction. Divide each remaining coordinate by a positive scalar of the prescribed order. Strict sign inequalities on the residue image descend by linear elimination over ordered fields. Thus the signed data also agree.
 
 We prove both converses. The common step turns the tables into tests for linear equations. To use them without signs we pass to determinant ideals. With signs we will instead average positive solutions to read the signs of polynomial coefficients.
 
-*Binary factors.* Signed data give the tables by #result("9.4"). Delete the zero coordinates and normalize each coordinate projection to $O$ using the known singleton orders, with positive scalars in the ordered case. Undoing this after embedding introduces at most unit factors.
+*Binary factors.* Signed data give the tables by #result("11.4"). Delete the zero coordinates and normalize each coordinate projection to $O$ using the known singleton orders, with positive scalars in the ordered case. Undoing this after embedding introduces at most unit factors.
 
-In any power impose zero on labels $P$ and retain two labels $i,j$ with $P i j=P union {i,j}$ independent. Write $d$ for the table in this power. The two projection orders are $d(P i)-d(P)$ and $d(P j)-d(P)$, by the kernel rule of #result("9.4"). Up to coordinate scaling the pair gives the binary lattice
+In any power impose zero on labels $P$ and retain two labels $i,j$ with $P i j=P union {i,j}$ independent. Write $d$ for the table in this power. The two projection orders are $d(P i)-d(P)$ and $d(P j)-d(P)$, by the kernel rule of #result("11.4"). Up to coordinate scaling the pair gives the binary lattice
 $ O(1,1)+O(0,z), quad v(z)=d(P i j)+d(P)-d(P i)-d(P j). $
 Indeed after normalizing both projections take a lift of one in the first. If this *contact* is positive the second entry must be a unit. Its sign, when needed, is determined by the signed vectors. Contact zero gives $O^2$. These operations are available in any factor by imposing zeros on complete fibers, since kernels split off. For a dependent list of required zeros use an independent subset spanning it.
 
@@ -2525,7 +2568,7 @@ In the signed case we may further impose lower bounds on any entries and read si
 $ sum_j a_(w j) u_j X_j (w), $ <linear-membership>
 with coefficients in the prime field, varying also with the output. When $A$ is full we can read the determinant order of any full joint output image. Consequently we can impose some independent outputs equal to zero and read the projected orders of the others on the kernel whenever finite. For integer coefficients, or rational coefficients in an ordered field, these determinant orders lie in $G$.
 
-Indeed clear denominators on the outputs, correcting their determinant orders. As in #result("9.14") use auxiliary variables of the same weight as $X_j$ to form integer multiples by addition and negation. Supply a binary factor of contact $a+c_j$ for each variable, using the scalar $t u_j$ with $v(t)=a$. Select the zero string, the strings for all addition equations and a string for each desired output, using fresh copies to keep strings distinct. Subtract the zero values and divide by $t$. The linear terms give the outputs together with the auxiliary equations, which eliminate triangularly with known determinant contributions. Higher terms are absorbed for large $a$ since this fixed linear image is full. The eventual corrected determinant order therefore suffices.
+Indeed clear denominators on the outputs, correcting their determinant orders. As in #result("11.14") use auxiliary variables of the same weight as $X_j$ to form integer multiples by addition and negation. Supply a binary factor of contact $a+c_j$ for each variable, using the scalar $t u_j$ with $v(t)=a$. Select the zero string, the strings for all addition equations and a string for each desired output, using fresh copies to keep strings distinct. Subtract the zero values and divide by $t$. The linear terms give the outputs together with the auxiliary equations, which eliminate triangularly with known determinant contributions. Higher terms are absorbed for large $a$ since this fixed linear image is full. The eventual corrected determinant order therefore suffices.
 
 For signed data, even when $A$ has smaller rank, we can test whether the #link(<linear-membership>)[outputs] can all be zero while designated entries $X_j (w)$ are units of prescribed signs. Only lower bounds and signed orders in $G$ are needed, on arbitrary subsets of labels.
 
@@ -2599,7 +2642,7 @@ Repeat the tests on $sigma P_(j-1)$ with each $x_w$ positive of order $c$. For e
 
 For a rational polynomial $P$ evaluated at $Z g D$ split $P$ by its degrees in the columns and rows. Distinct pieces remain separate by $D$ and the row degrees in $Z$. In each piece polarize within rows. Its coefficients before inserting $D$ form a transformed rational tensor $g^(⊗ r)y$, symmetric within groups of slots from the same row, with the letter counts fixed by the column degrees. The multinomial factors are positive units. Thus the first word of minimum order, sorted within row groups, gives the leading monomial and its coefficient sign. Comparing these terms across the pieces recovers the order and sign of the polynomial.
 
-The common-field argument of #result("9.14") now matches the two matrices $Z g D$ by ordered embeddings. Adjoin a common positive Gauss variable and use real closures with convex valuation rings and quantifier elimination for real closed valued fields #citekey("Mar"), Theorem 4.35. Include signs in the finite lists. The limiting valuation ring and its ideal of elements of infinite limiting order are convex. Inversion gives equality of the two lattices up to positive unit factors.
+The common-field argument of #result("11.14") now matches the two matrices $Z g D$ by ordered embeddings. Adjoin a common positive Gauss variable and use real closures with convex valuation rings and quantifier elimination for real closed valued fields #citekey("Mar"), Theorem 4.35. Include signs in the finite lists. The limiting valuation ring and its ideal of elements of infinite limiting order are convex. Inversion gives equality of the two lattices up to positive unit factors.
 
 *Modules of smaller rank.* We recover the tables of $L+z O^E$ for scalars $z$ of arbitrarily large order. In power $r$ put $A=L^(⊗ r)$. The required lattice is
 $ sum_(J subset.eq [r]) z^(abs(J)) sum_b "diag"(1_(J,b)) A, $
@@ -2626,19 +2669,19 @@ The upper bound in #result("D") uses the junction. We give a family where removi
 
 == The generic and special fibers
 
-#prop("10.1", [Existence and specialization])[
-Plane functionals exist over every valued field at every scale. Given one, write $H_k$ for the ordinary residue functional in #result("6.7"). There is an ordinary plane functional $H_K$ over the original field such that for every primitive array $T$ at positions $x$,
+#prop("12.1", [Existence and specialization])[
+Plane functionals exist over every valued field at every scale. Given one, write $H_k$ for the ordinary residue functional in #result("7.6"). There is an ordinary plane functional $H_K$ over the original field such that for every primitive array $T$ at positions $x$,
 $ H_k (overline(T); x)<=f_s (T;x)<=H_K (T;x). $
 ]
 #proof[
-By the joint convexity in the proof of #result("6.7"), also in #citekey("ATG"), Section A2, common translation preserves value by boundedness on each translation line. At infinity take the limit of $f_s (T;r x)\/r$ for nonzero $T$. After removing a scalar it exists by convexity and the wire bound. This limit ignores scalar valuations, so arbitrary linear maps are allowed by clearing denominators. The remaining rules pass to the limit since widths scale by $r$. This gives $H_K$.
+By the joint convexity in the proof of #result("7.6"), also in #citekey("ATG"), Section A2, common translation preserves value by boundedness on each translation line. At infinity take the limit of $f_s (T;r x)\/r$ for nonzero $T$. After removing a scalar it exists by convexity and the wire bound. This limit ignores scalar valuations, so arbitrary linear maps are allowed by clearing denominators. The remaining rules pass to the limit since widths scale by $r$. This gives $H_K$.
 
 *Existence.* By #result("2.4") it suffices to give examples over prime fields. For each prime $p$ use #citekey("ATG"), Section A3, restricted to $QQ$ at $p$. Sending $f(T;x)$ to $c f(T;x\/c)$ multiplies the scalar scale by $c>0$, so this covers every nontrivial valuation on $QQ$. Applied to this example, the two limits above supply ordinary plane functionals over $FF_p$ and $QQ$.
 ]
 
 == Regular multiplication in the plane
 
-#theorem("10.2", [A discriminant invisible in the plane])[
+#theorem("12.2", [A discriminant invisible in the plane])[
 Let $B$ be an order of rank $n$ with étale generic fiber. Suppose its special fiber over an algebraic closure of the residue field is a product of algebras obtained by successive extensions $R_j=R_(j-1)[X_j]\/(g_j)$, with each $g_j$ monic of positive degree in the new variable. At any three planar sites of width $W$ the regular multiplication tensor $T$ satisfies
 $ f_s (T)=W log n quad "for every "s>0. $
 If $v(disc B)>0$ and the sites are noncollinear, every local functional on the matching tripod is strictly smaller at every positive scale.
@@ -2649,7 +2692,7 @@ This includes monogenic orders over $RR[[z]]$. For special fibers that are abeli
 #proof[
 *Extraction.* For an ordinary plane functional $H$ we have $H(V)<=H(U)$ if $V^(⊠ m)$ is a sum of polynomially many restrictions of $U^(⊠ m)$, by subadditivity. Extend the ordinary functional to an algebraically closed field by #result("2.4").
 
-The minimum-weight extraction of #result("6.4") also works for lexicographically ordered integer vectors of fixed length.
+The minimum-weight extraction of #result("7.3") also works for lexicographically ordered integer vectors of fixed length.
 
 *Truncated multiplication.* For a finite nonempty set of sites $S$ put
 $ U_d (S)=sum_(sum_(p in S) i_p=d-1) limits(⨂)_(p in S) e_(i_p), quad 0<=i_p<d. $
@@ -2698,7 +2741,7 @@ Setting all degrees away from the endpoints to zero gives a wire from zero to $m
 
 *The special fiber.* In one factor take the monomial basis with exponents strictly below the successive degrees $d_i$ of the defining equations. Order the exponents lexicographically with the last generator first and let $a=(d_i-1)_i$. Write $tau$ for extraction of the top coefficient. Monic reductions strictly decrease exponents. On a product of monomials $tau$ gives zero for total exponent below $a$ and one for total exponent $a$. Its pairing is therefore perfect by anti-triangularity. Use this pairing to identify the output with its dual.
 
-On all three sites give a monomial of exponent $b$ the weight $3b-a$, padding the different factors with zeros to a common length. All nonzero entries have nonnegative total weight. The part of weight zero is the direct sum over factors of the products of the tensors $U_(d_i)$ on the three sites. The extraction rule and the product and sum laws give $H_k (overline(T))>=W log n$. Extend $H_K$ to a splitting field by #result("2.4"). There the generic multiplication is the diagonal, so $H_K (T)<=W log n$ by the same rule. Apply #result("10.1").
+On all three sites give a monomial of exponent $b$ the weight $3b-a$, padding the different factors with zeros to a common length. All nonzero entries have nonnegative total weight. The part of weight zero is the direct sum over factors of the products of the tensors $U_(d_i)$ on the three sites. The extraction rule and the product and sum laws give $H_k (overline(T))>=W log n$. Extend $H_K$ to a splitting field by #result("2.4"). There the generic multiplication is the diagonal, so $H_K (T)<=W log n$ by the same rule. Apply #result("12.1").
 
 The largest tree value is strictly smaller for small $s$ by #result("D"). It is nonincreasing in $s$ by #result("3.3"), since the polynomials have integral coefficients and $T$ is integral.
 ]
@@ -2756,7 +2799,7 @@ We have $0<=D_I (F)<=(W_I (P)-W_I (K))log q$ by the same limit. Null arcs contri
 $ l_I (F)=lim_(R arrow.r infinity)(l(F ∨ J_R)- W({0}union {R v_j}_j)log q). $ <sector-limit>
 Indeed these remote taps give the same limiting loss. Compare them with the previous enlargements by the union bound just proved. For the fixed remote taps over a growing enlargement the surviving excess width on $I$ tends to zero as their own radius tends to infinity, since their supports tend to minus infinity in the interior of $I$. For a fixed enlargement over growing remote taps the excess tends to zero directly. The width difference in the last display converges to $W_I (P)$.
 
-#lemma("10.3", [Angular additivity])[
+#lemma("12.3", [Angular additivity])[
 Losses $D_I$ and values $l_I$ add under cutting the circle or any arc into subarcs. With $d_I$ defined as for $d$,
 $ d_I (F,F+v)=frac(log q,2) integral_I (u dot v)_+ dif theta. $
 ]
@@ -2773,7 +2816,7 @@ The remote tap formula passes decreasing increments, joint convexity and free co
 #proof(of: [#result("F")])[
 First fix $y_j>=0$ and place the evaluations at $y_j v$, keeping the tap at zero. Write $D_I (y v)$ for the loss on $I$. If $u dot v<=u dot v'$ throughout $I$, then
 $ D_I (y v)<=D_I (y v'). $
-Indeed split at the zeros of the two projections. Where the first is nonpositive the first loss vanishes. Where both are positive put $b=max y_j$. All new sites lie between their old locations and their translates by $b(v'-v)$. The old list and its translate thus supply the new list, by free copying on segments. By #result("10.3") the cost is at most $(b log q)\/2 integral_I u dot (v'-v) dif theta$, exactly the increase in the full tap value.
+Indeed split at the zeros of the two projections. Where the first is nonpositive the first loss vanishes. Where both are positive put $b=max y_j$. All new sites lie between their old locations and their translates by $b(v'-v)$. The old list and its translate thus supply the new list, by free copying on segments. By #result("12.3") the cost is at most $(b log q)\/2 integral_I u dot (v'-v) dif theta$, exactly the increase in the full tap value.
 
 Fix $0<alpha<1$ and put
 $ m_I (v)=integral_0^infinity D_I (r y v) r^(-1-alpha) dif r. $
@@ -2786,7 +2829,7 @@ Integrating the sum in the direction of $v$ gives bounded total weight, tending 
 $ a_j=integral_(-pi\/2)^(pi\/2) (cos theta)^alpha cos(j theta) dif theta $
 one has $a_0,a_1>0$ and $(alpha+j+2)a_(j+2)=(alpha-j)a_j$ by integrating the derivative of $(cos theta)^(alpha+1) sin((j+1)theta)$. Since $0<alpha<1$ none vanish. Density of trigonometric polynomials gives weak convergence to $(M_alpha (y)\/c_alpha)dif theta$. Using partitions respecting $I$ and summing the estimates over its subarcs proves the claim, since the endpoints have zero limiting mass.
 
-For arbitrary $X$ take a partition also cutting at changes of projection sign. In each $J$ replace $x_j$ by $(u_J dot x_j)_+ u_J$. A site projecting nonpositively throughout $J$ is free from the tap at zero by #result("10.3"). Moving one other site by $w$ changes $l_J$ by at most $(log q)\/2 integral_J abs(u dot w)dif theta$, by supplying a translated copy of the list in either direction. The same bound holds for the full tap value. Hence for $r X$ the sum of absolute errors in losses is $O(r epsilon)$, since the discarded transverse components have projections of order $epsilon$ on their respective arcs.
+For arbitrary $X$ take a partition also cutting at changes of projection sign. In each $J$ replace $x_j$ by $(u_J dot x_j)_+ u_J$. A site projecting nonpositively throughout $J$ is free from the tap at zero by #result("12.3"). Moving one other site by $w$ changes $l_J$ by at most $(log q)\/2 integral_J abs(u dot w)dif theta$, by supplying a translated copy of the list in either direction. The same bound holds for the full tap value. Hence for $r X$ the sum of absolute errors in losses is $O(r epsilon)$, since the discarded transverse components have projections of order $epsilon$ on their respective arcs.
 
 Integrate first up to any fixed radius $R$. The tails for the substituted lists are uniformly $O(R^(-alpha\/2))$ in total by the arc formula with exponent $alpha\/2$. Indeed $r^(-alpha)<=R^(-alpha\/2) r^(-alpha\/2)$ in the tail and $M_(alpha\/2)(y)$ is bounded for bounded $y$. The original tail is $O(R^(-alpha))$. Thus the errors tend to zero in the Mellin integral. The arc formula with $v=u_J$ now gives the asserted integral identity, by continuity of $M_alpha (y)$ from dominated convergence. Uniqueness follows since the Mellin integrals extend holomorphically to $0<"Re" alpha<1$ and on a vertical line are Fourier transforms after $r=exp(t)$. Losses are continuous, so equality holds at every radius.
 
@@ -2795,14 +2838,14 @@ Finally $D_s (r X)$ is nonnegative and concave in $r>=0$, hence nondecreasing an
 
 == The inverse on a single triangle
 
-#cor("10.4", [The complete list of Smith orders])[
+#cor("12.4", [The complete list of Smith orders])[
 Fix a noncollinear triangle with parameter site $B$ and module sites $A,C$. Let $Gamma subset.eq O^G$ be an order satisfying the group law condition of #result("F"). For its action on $O^G$, the values at these sites over all $s>0$ and the Smith orders $lambda_j$ of the inclusion $Gamma subset.eq O^G$ determine one another, with $q$ known.
 ]
 #proof[
 Use scale one and put
 $ p(u)&=(u dot B-max(u dot A,u dot C))_+, \
  L(t)&=t log q-t log sum_j exp(-lambda_j\/t), quad L(0)=0. $
-Translate $A$ to zero. On the projected ray the loss is $L(r p(u))$. Indeed a parameter short of the last tap is free. Otherwise the final gap is $r p(u)$. Right translations of the group preserve $Gamma$ by evaluating one argument of the group law. Thus in #result("9.3") the objective with equal multiplicities is invariant under a transitive permutation group. Averaging the shifts gives a constant minimizer by convexity. If the two taps coincide use the matrix rule.
+Translate $A$ to zero. On the projected ray the loss is $L(r p(u))$. Indeed a parameter short of the last tap is free. Otherwise the final gap is $r p(u)$. Right translations of the group preserve $Gamma$ by evaluating one argument of the group law. Thus in #result("11.3") the objective with equal multiplicities is invariant under a transitive permutation group. Averaging the shifts gives a constant minimizer by convexity. If the two taps coincide use the matrix rule.
 
 The Mellin integral of the plane loss is therefore the Mellin integral of $L$ times
 $ frac(1,c_alpha) integral_0^(2 pi) p(u)^alpha dif theta, $
@@ -2815,7 +2858,7 @@ with $J(0)=0$. The loss at scale $s$ is
 $ s integral_0^(2 pi) J(p(u)\/s) dif theta. $
 Indeed $L$ is nondecreasing, bounded and concave with $L(0)=0$, so $0<=a L'(a)<=L(a)$. Integration by parts shows that the Mellin integral of $J$ equals that of $L$ times $(1+alpha) c_(alpha+1)\/(2 pi)=1\/c_alpha$, using the beta integral. This gives precisely the multiplier in the proof.
 
-For example let $Gamma=O[H]$ for a finite abelian group $H$ of order $q$ in characteristic zero, over a field containing its character values. Here $G$ is the character group. Evaluation identifies the order with the span of the characters of $G$, which satisfy the group law condition. The trace matrix is $q$ times the permutation for inversion, so $v(disc Gamma)=q v(q)$. Regular multiplication has zero loss by #result("10.2"). On the normalization the first loss at parameter angle $beta$ is $s (pi-beta) v(q)\/(2 pi)$. When $v(q)>0$ the loss is strictly positive at every scale, by concavity and monotonicity in dilation of the scale-one loss.
+For example let $Gamma=O[H]$ for a finite abelian group $H$ of order $q$ in characteristic zero, over a field containing its character values. Here $G$ is the character group. Evaluation identifies the order with the span of the characters of $G$, which satisfy the group law condition. The trace matrix is $q$ times the permutation for inversion, so $v(disc Gamma)=q v(q)$. Regular multiplication has zero loss by #result("12.2"). On the normalization the first loss at parameter angle $beta$ is $s (pi-beta) v(q)\/(2 pi)$. When $v(q)>0$ the loss is strictly positive at every scale, by concavity and monotonicity in dilation of the scale-one loss.
 
 = Collisions without an integral group law <affine>
 
@@ -2825,15 +2868,15 @@ Let $X subset O$ consist of $q>=2$ points with pairwise distinct reductions. Cho
 $ Gamma=O[(t z)_(z in X)] subset O^X. $
 The evaluation columns are $(1,t z,dots,(t z)^(q-1))$ by the monic relation. The Smith orders are $0,h,dots,(q-1)h$ by Vandermonde inversion.
 
-#theorem("11.1", [A common contact order])[
+#theorem("13.1", [A common contact order])[
 For the action of $Gamma$ on $O^X$ at a noncollinear triangle, let $beta$ be the angle at the parameter. The first loss is
 $ frac(pi-beta,pi) frac(q-1,2) s h + o(s). $
-At every scale the value is given exactly by the integral in #result("10.4"), with the Smith orders above. In particular one observation determines $h$ when the angle, side lengths, scale and $q$ are fixed.
+At every scale the value is given exactly by the integral in #result("12.4"), with the Smith orders above. In particular one observation determines $h$ when the angle, side lengths, scale and $q$ are fixed.
 
 This covers the action on the normalization of every order of two split points. The case $h=0$ gives the ordinary shared label.
 ]
 
-We use power series as in #citekey("ATG"), Section F. The main step is an identity for two complementary weighted tensors (#result("11.4")). We will determine a two-endpoint function from its diagonal values. Polynomial substitution gives a stationarity identity for broken lines. A planar Crofton formula then recovers the function. All the comparisons are local and keep the original choice of $f_s$ fixed.
+We use power series as in #citekey("ATG"), Section F. The main step is an identity for two complementary weighted tensors (#result("13.4")). We will determine a two-endpoint function from its diagonal values. Polynomial substitution gives a stationarity identity for broken lines. A planar Crofton formula then recovers the function. All the comparisons are local and keep the original choice of $f_s$ fixed.
 
 == A limit of polynomial evaluations
 
@@ -2843,7 +2886,7 @@ Juxtaposition of basis vectors denotes their tensor product. Unless indicated ot
 
 When auxiliary scalars are needed, extend the functional to an algebraically closed valued field by #result("2.4"). This supplies alphabets of arbitrary finite size with distinct residues. All ensuing restrictions and products can be taken there.
 
-#lemma("11.2", [Truncation])[
+#lemma("13.2", [Truncation])[
 The limit $g_a (x,y)=lim_M G_M (x,y)$ exists, is symmetric, and is continuous for $x!=y$. The error is $O(M^(-delta))$ on any compact set off the diagonal, for some $delta>0$. The limit is unchanged if one takes $i+k$ modulo $M$, or replaces $Z_M$ by
 $ sum_(z in Y) [z]_x [z]_y H(z)_0, quad H(z)=((t z)^k)_(k>=0), $
 for any $M$ integral letters with distinct residues. For $x!=y$ take degree cutoffs first. These errors are also $o(1)$ when $D$ is of order $(log M)^2$ and $W=D+O(1)$.
@@ -2870,7 +2913,7 @@ In the reverse direction, if $o$ lies on the segment from $x$ to $y$, convexity 
 $ V_(N,M)(x,o,y)<= norm(x-o)log N+norm(y-o)log M+g(x,y)+o(1) $
 as both cutoffs grow. Indeed at $o=x$ the extra local index $i$ can be removed, leaving $Z_M$ with the endpoints reversed. For each $l=j+k$ the vectors $sum_i [i][i+l]$ have disjoint supports and admit an integral left inverse. At $o=y$ one obtains $Z_N$. If $x=y=o$ the value is $g(o,o)$ directly, also in the lower bound.
 
-The polynomial operation used twice below takes two lists on independent variables $z,w$ with their degrees recorded at the same $o$. At zero replace $H(z)H(w)$ by $H(z)H(w-z)$ using the binomial formula. A cutoff twice the desired degree suffices since $(t z)^i (t(w-z))^j$ has integral coefficients in $t z,t w$. Wherever two copies $P_M (z)P_M (w)$ are designated, retain $P_M (w-z)$ by the same argument. Substitute $w=z+u$ on the two degree indices at $o$, an integral map by binomial expansion. The remaining factors in $w$ now carry powers of $z+u$. Give each entry weight equal to its recorded $u$ degree less the sum of degrees on the factors now in $u$ alone. These weights are sums of local weights and are nonnegative on the support. Extraction of weight zero replaces every remaining $z+u$ by $z$. The projection argument of #result("10.2") uses integral maps here, so it applies at positive scale. The result is a product of two independent lists, one on $z$ and one on $u$.
+The polynomial operation used twice below takes two lists on independent variables $z,w$ with their degrees recorded at the same $o$. At zero replace $H(z)H(w)$ by $H(z)H(w-z)$ using the binomial formula. A cutoff twice the desired degree suffices since $(t z)^i (t(w-z))^j$ has integral coefficients in $t z,t w$. Wherever two copies $P_M (z)P_M (w)$ are designated, retain $P_M (w-z)$ by the same argument. Substitute $w=z+u$ on the two degree indices at $o$, an integral map by binomial expansion. The remaining factors in $w$ now carry powers of $z+u$. Give each entry weight equal to its recorded $u$ degree less the sum of degrees on the factors now in $u$ alone. These weights are sums of local weights and are nonnegative on the support. Extraction of weight zero replaces every remaining $z+u$ by $z$. The projection argument of #result("12.2") uses integral maps here, so it applies at positive scale. The result is a product of two independent lists, one on $z$ and one on $u$.
 
 First use one list with $P_M$ at $x$ and one with $P_M$ at $y$, without designated pairs. The resulting value is $V_(M,M)(x,o,y)+g(o,o)$. Comparing with the inputs gives
 $ g(x,y)+g(o,o)<=g(x,o)+g(o,y)
@@ -2890,7 +2933,7 @@ We will need a comparison for a finite alphabet $E$ on which a group acts freely
 Write $b_K (P)$ for the cost of adding the columns at $P$ to the taps, and $w_K (P)=(W(K union P)-W(K))log abs(E)$ for the cost with full taps instead. For two single sites $p,r$,
 $ b_K (p)+b_K (r)-b_K ({p,r})<=
  w_K (p)+w_K (r)-w_K ({p,r}). $ <interaction>
-Indeed the increment at $r$ can only decrease if the reading at $p$ is upgraded to a tap. Start with the list having both readings on letter $z$ times full taps on $K union{p}$ on an independent letter $y$. Substitute $z=u y$. The taps of $y$ permit undoing the shift on $K$ and at $p$. The reading at $r$ is still on $u y$. Translate the list on $u$, including its reading at $p$, with an extra nearby tap as in the mixing argument of Section 10. On an interval $u$ is available at $r$ and the reading there becomes one on $y$ alone. Convexity bounds the original value from below by that product value. Subtraction gives the assertion, which also works with a tap at $r$. Apply it twice, once for each upgrade, to get the inequality.
+Indeed the increment at $r$ can only decrease if the reading at $p$ is upgraded to a tap. Start with the list having both readings on letter $z$ times full taps on $K union{p}$ on an independent letter $y$. Substitute $z=u y$. The taps of $y$ permit undoing the shift on $K$ and at $p$. The reading at $r$ is still on $u y$. Translate the list on $u$, including its reading at $p$, with an extra nearby tap as in the mixing argument of Section 12. On an interval $u$ is available at $r$ and the reading there becomes one on $y$ alone. Convexity bounds the original value from below by that product value. Subtraction gives the assertion, which also works with a tap at $r$. Apply it twice, once for each upgrade, to get the inequality.
 
 Take $K={x,y}$, let $e$ point along $y-x$, and use any unit direction for $x=y$. Adjoin a translate by $R e$ of the whole list with one reading at zero. The increase is at most $R log abs(E)$. In fact the value is convex in $R$, agrees with the original at zero by duplication and has at most this slope at infinity by supplying full taps. The tap width on adjoining the translated endpoints increases by $R$. The reading at a translated site uses the same letter as the original. Thus the joint cost of the two readings over those taps is at most $b_K (0)$. By the last inequality the sum of their individual costs exceeds this bound by at most
 $ frac(log abs(E),2) integral_0^(2 pi)(-h_K (u)-R abs(u dot e))_+ dif theta=O(log abs(E)\/R). $
@@ -2899,7 +2942,7 @@ $ b(x,y+R e)+b(x-R e,y)<=b(x,y)+O(log abs(E)\/R). $ <two-ends>
 
 Apply this comparison to the $M$th roots of unity for $M$ prime to the residue characteristic, with $U(z)=((t z)^k)_(0<=k<M)$. Their reductions are distinct. Duplication uses $z^M=1$ and shifts are diagonal. Apply the Fourier matrix at each tap. The sum over the group vanishes unless the total exponent is zero modulo $M$, in which case it equals the unit $M$. With two taps the increment is precisely the cyclic version of $G_M$, up to the geometric tail.
 
-For fixed $x$ the increment decreases when the other endpoint moves farther out on a ray, by the copying bound for ordinary taps. Indeed the increment of adding a tap is at most its cost from the existing taps alone, proved by the same mixing argument with an independent list of *only* those taps, as in #citekey("ATG"), Section B2. The monotonicity passes to $g$. With $R=(log M)^2$ use #result("11.2") in the two-end bound. The reverse inequality in the limit follows from the nested interval inequality and $g>=0$. We obtain
+For fixed $x$ the increment decreases when the other endpoint moves farther out on a ray, by the copying bound for ordinary taps. Indeed the increment of adding a tap is at most its cost from the existing taps alone, proved by the same mixing argument with an independent list of *only* those taps, as in #citekey("ATG"), Section B2. The monotonicity passes to $g$. With $R=(log M)^2$ use #result("13.2") in the two-end bound. The reverse inequality in the limit follows from the nested interval inequality and $g>=0$. We obtain
 $ g(x,y)=lim_(R arrow.r infinity)(g(x,y+R e)+g(x-R e,y)). $ <ends>
 The limits on the right exist separately. On any oriented line this expresses the value on an interval as a sum of a function of each endpoint. Therefore
 $ g(x,y)+g(o,o)=g(x,o)+g(o,y) quad (o in [x,y]). $ <line-cocycle>
@@ -2910,7 +2953,7 @@ For nonintegral $rho>1$ set
 $ P(x,y)=integral_0^infinity g(r x,r y)r^(-1-rho) dif r, quad C=integral_0^infinity B_a (r) r^(-1-rho) dif r. $
 These converge locally uniformly in the positions by the bound $B_a (r W)$, exponentially small at zero and $O(r log r)$ at infinity. We have $P(x,x)=C norm(x)^rho$ and $P(x,0)=0$ by grouping the parameter with the endpoint.
 
-#lemma("11.3", [Angular measure])[
+#lemma("13.3", [Angular measure])[
 With $c_rho$ as in #result("F"),
 $ P(x,y)=frac(C,c_rho) integral_0^(2 pi) min((u dot x)_+,(u dot y)_+)^rho dif theta. $
 ]
@@ -2948,18 +2991,18 @@ Taking $y=0$ yields $C norm(x)^rho\/2$. The Fourier recurrence in the proof of #
 
 == Two complementary weighted tensors
 
-Let $U_q$ be the tensor of total degree $q-1$ used in #result("10.2"). At any designated site give degree $i$ the coefficient $t^i$. Put $A_q (x,y)$ equal to the value at $x,y,0$ with only zero weighted, less $D log q$. Let $C_q (p,r)$ be the value at $0,p,r$ with $p,r$ weighted. Define
+Let $U_q$ be the tensor of total degree $q-1$ used in #result("12.2"). At any designated site give degree $i$ the coefficient $t^i$. Put $A_q (x,y)$ equal to the value at $x,y,0$ with only zero weighted, less $D log q$. Let $C_q (p,r)$ be the value at $0,p,r$ with $p,r$ weighted. Define
 $ T_a (p,r)=f_s (sum_(j,k>=0) t^(j+k) [j+k]_0 [j]_p [k]_r), quad
  L_q (l)=B_a (l)-B_(q a)(l). $
 Thus $L_q (l)=l log sum_(j=0)^(q-1) exp(-a j\/l)$ for $l>0$ and $L_q (0)=0$.
 
-#lemma("11.4", [Complementary values])[
+#lemma("13.4", [Complementary values])[
 For a noncollinear triple $0,x,y$,
 $ A_q (x,y)&=g_a (x,y)-g_(q a)(x,y), \
  C_q (-y,-x)&=T_a (-y,-x)-T_(q a)(-y,-x). $
 ]
 #proof[
-*Lower bound for the sum.* The overlap inequality in #result("10.2") persists with these weights if the wire term is replaced by the weighted two-site value. We give the changes. All roots of $Z^q-1$ are units, including when the list has repetitions, so conditional cancellation of the multipliers is integral.
+*Lower bound for the sum.* The overlap inequality in #result("12.2") persists with these weights if the wire term is replaced by the weighted two-site value. We give the changes. All roots of $Z^q-1$ are units, including when the list has repetitions, so conditional cancellation of the multipliers is integral.
 
 In the common sites take $P$ unweighted and $Q$ weighted, the case needed here. The row $X^b B_j$ in the overlap proof is homogeneous of degree $b+q-1-j$. Thus after agreement of the two words the retained tensor has the desired weight $t^b$, with an extra factor $t^(q-1-j)$ in each slot. For a class $E$ of length $m$ and digit sum $l$ the shared label now contributes
 $ norm(P-Q)log abs(E)-a(m(q-1)-l). $
@@ -2970,18 +3013,18 @@ $ A_q (x,y)+C_q (-y,-x)>=L_q (norm(x))+L_q (norm(y)). $ <sum-strip>
 
 *Separate upper bounds.* In $Z_(q M)$ write the two summands of the sum index in base $q$, keeping one low digit. Take the quotient of the sum by $q$, rounded down, less the two input quotients as the local weight sum. It is the carry. Its zero part is the product of $Z_M$ with multiplier $t^q$ and the tensor defining $A_q$, reversing the low output digit. The same extraction in $T_a$ gives the tensors for $C_q$ and $T_(q a)$. These operations can first be performed with the unbounded indices cut off at multiples of $q$. The integral weight extraction and passage to limits give the two asserted equalities with $<=$ in place of equality.
 
-*Equality in the limit.* As $q$ grows, $A_q (x,y) arrow.r g_a (x,y)$ by #result("11.2"), since the only extra condition is that the sum index be less than $q$. Likewise $C_q (p,r) arrow.r T_a (p,r)$ by truncation. We claim
+*Equality in the limit.* As $q$ grows, $A_q (x,y) arrow.r g_a (x,y)$ by #result("13.2"), since the only extra condition is that the sum index be less than $q$. Likewise $C_q (p,r) arrow.r T_a (p,r)$ by truncation. We claim
 $ g_a (x,y)+T_a (-y,-x)=B_a (norm(x))+B_a (norm(y)). $ <infinite-strip>
 The lower bound follows from the finite strip inequality. For the reverse put $e=(y-x)\/D$, $p=-y$, $r=-x=p+D e$. Take $R>D$.
 
-Use two independent polynomial lists with degrees recorded at zero. Both have $H$ at $p$ and $r$. The first has $P_M$ at $R e$, the second $P_M$ at $-R e$. Apply the substitution of Section 11.2 at both common readings and extract the lowest weight as there. One resulting list is precisely the pair of readings defining $T_a (p,r)$. The other includes both $P_M$ factors. Keep their degrees summing to $M-1$ by projection at zero after setting both reading indices to zero. This gives a wire of size $M$ between $R e$ and $-R e$.
+Use two independent polynomial lists with degrees recorded at zero. Both have $H$ at $p$ and $r$. The first has $P_M$ at $R e$, the second $P_M$ at $-R e$. Apply the substitution of Section 13.2 at both common readings and extract the lowest weight as there. One resulting list is precisely the pair of readings defining $T_a (p,r)$. The other includes both $P_M$ factors. Keep their degrees summing to $M-1$ by projection at zero after setting both reading indices to zero. This gives a wire of size $M$ between $R e$ and $-R e$.
 
-For the first input, interpolate $r$ between $p$ and $p+R e$ with weight $D\/R$. At $p$ the duplicate power reading is free by adding degrees. At $p+R e$ the extra cost over a single reading at $p$ is at most $B_a (norm(p))+o(1)$ as $M$ tends to infinity for fixed $R$. To see this, reduce the sum index modulo $M$. The change costs $o(1)$ by #result("11.2") with two degree indices, since cutting both below $K$ removes a geometric tail and keeping $i<M-2 K$ avoids wraparound. In the cyclic array supply the extra degree by the geometric diagonal between $p+R e$ and $R e$. Subtract it from the $P_M$ index modulo $M$ at $R e$ and reindex the sum. This produces the desired second reading. The second input uses the same argument with $-e$ and $r$.
+For the first input, interpolate $r$ between $p$ and $p+R e$ with weight $D\/R$. At $p$ the duplicate power reading is free by adding degrees. At $p+R e$ the extra cost over a single reading at $p$ is at most $B_a (norm(p))+o(1)$ as $M$ tends to infinity for fixed $R$. To see this, reduce the sum index modulo $M$. The change costs $o(1)$ by #result("13.2") with two degree indices, since cutting both below $K$ removes a geometric tail and keeping $i<M-2 K$ avoids wraparound. In the cyclic array supply the extra degree by the geometric diagonal between $p+R e$ and $R e$. Subtract it from the $P_M$ index modulo $M$ at $R e$ and reindex the sum. This produces the desired second reading. The second input uses the same argument with $-e$ and $r$.
 
 The input values therefore sum to at most
 $ 2 R log M+G_M (y+R e,y)+G_M (x-R e,x)
  +frac(D,R)(B_a (norm(x))+B_a (norm(y)))+o(1). $
-Subtract the cost of the extracted wire. Let $M$ and then $R$ tend to infinity. By the separated endpoint formula in Section 11.3 the two remaining directional limits sum to
+Subtract the cost of the extracted wire. Let $M$ and then $R$ tend to infinity. By the separated endpoint formula in Section 13.3 the two remaining directional limits sum to
 $ g_a (y,y)+g_a (x,x)-g_a (x,y), $
 since they use the opposite ends of the same oriented line. This proves the claim.
 
@@ -2990,10 +3033,10 @@ Subtract this identity at $q a$ from the identity at $a$. The two separate upper
 
 == Evaluation at distinct residues
 
-#proof(of: [#result("11.1")])[
+#proof(of: [#result("13.1")])[
 Put $b(x,y)=f_s (T)-D log q$ for the action on the separate points, with its parameter at zero. We will prove $b(x,y)=A_q (x,y)$.
 
-*Lower bound.* Use the basis $1,z,dots,z^(q-1)$ on the module, where $z$ denotes the coordinate function on $X$. It is integral by the unit differences. Identify the output with its dual by top coefficient extraction as in #result("10.2"). The part of least total degree of the action tensor is exactly $U_q$ weighted at zero. Integral degree extraction gives $b(x,y)>=A_q (x,y)$.
+*Lower bound.* Use the basis $1,z,dots,z^(q-1)$ on the module, where $z$ denotes the coordinate function on $X$. It is integral by the unit differences. Identify the output with its dual by top coefficient extraction as in #result("12.2"). The part of least total degree of the action tensor is exactly $U_q$ weighted at zero. Integral degree extraction gives $b(x,y)>=A_q (x,y)$.
 
 *Specialization.* If local maps with entries in $O((u))$ produce an array with no negative powers of $u$, its constant term has value at most that of the input. Indeed in the $m$th power extract the constant term. Each grouped map has pole order $O(m)$, so only polynomially many tuples of exponents contribute. Each tuple uses integral maps and ordinary addition costs $O(log(m+1))$. Divide by $m$.
 
@@ -3001,20 +3044,20 @@ Put $Q(Z)=product_(xi in X)(Z-xi)$. Choose $M$ letters $w$ with distinct residue
 $ y_(xi w)(u)=xi+u w\/Q'(xi). $
 Every $Q'(xi)$ is a unit. Differences between two letters have unit leading coefficient, at degree zero for different $xi$ and degree one otherwise. The Vandermonde matrix and its inverse thus have entries in $O((u))$ over the chosen extension.
 
-Apply the evaluation construction of #result("11.2") to $Z_(q M)$ truncated to the first $q k$ powers, for $1<=k<M$. At zero form both $U(y)$ and the first $k$ powers of $t^q Q(y)\/u$ on the letter $y=y_(xi w)(u)$. This uses allowed maps since $t^q Q(y)$ is integral polynomial in $t y$ and the combined degree is at most $q k-1$. The resulting array is polynomial in $u$, since $Q(y)$ vanishes at zero. Its constant term has the two independent tapped letters $xi,w$, with the readings $U(xi)$ and $((t^q w)^j)_(0<=j<k)$. Interpolation in $w$ gives the restriction $Z^-$ of #result("11.2") with multiplier $t^q$ and cutoff $k$. Subtract $D log(q M)$, take $k=floor(M^(1\/3))$ and let $M$ grow. This gives $b(x,y)<=g_a (x,y)-g_(q a)(x,y)$, which is $A_q (x,y)$ by #result("11.4").
+Apply the evaluation construction of #result("13.2") to $Z_(q M)$ truncated to the first $q k$ powers, for $1<=k<M$. At zero form both $U(y)$ and the first $k$ powers of $t^q Q(y)\/u$ on the letter $y=y_(xi w)(u)$. This uses allowed maps since $t^q Q(y)$ is integral polynomial in $t y$ and the combined degree is at most $q k-1$. The resulting array is polynomial in $u$, since $Q(y)$ vanishes at zero. Its constant term has the two independent tapped letters $xi,w$, with the readings $U(xi)$ and $((t^q w)^j)_(0<=j<k)$. Interpolation in $w$ gives the restriction $Z^-$ of #result("13.2") with multiplier $t^q$ and cutoff $k$. Subtract $D log(q M)$, take $k=floor(M^(1\/3))$ and let $M$ grow. This gives $b(x,y)<=g_a (x,y)-g_(q a)(x,y)$, which is $A_q (x,y)$ by #result("13.4").
 
-*Inversion.* The difference in #result("11.4") has the angular Mellin formula in #result("11.3") with $B_a-B_(q a)$ in place of $B_a$. The integral operator $L mapsto J$ of Section 10.6 has multiplier $1\/c_rho$ also for these functions and $rho>1$, by the same integration by parts. At zero the functions and their scaled derivatives decay exponentially. Thus the increment is obtained by integrating this operator applied to $B_a-B_(q a)$ over directions, evaluated at $p(u)$ of Section 10.6. Indeed $p(u)$ is the projected minimum in #result("11.3") after negating the direction. Use Mellin uniqueness on $1<"Re" rho$.
+*Inversion.* The difference in #result("13.4") has the angular Mellin formula in #result("13.3") with $B_a-B_(q a)$ in place of $B_a$. The integral operator $L mapsto J$ of Section 12.6 has multiplier $1\/c_rho$ also for these functions and $rho>1$, by the same integration by parts. At zero the functions and their scaled derivatives decay exponentially. Thus the increment is obtained by integrating this operator applied to $B_a-B_(q a)$ over directions, evaluated at $p(u)$ of Section 12.6. Indeed $p(u)$ is the projected minimum in #result("13.3") after negating the direction. Use Mellin uniqueness on $1<"Re" rho$.
 
-The operator sends $r log q$ to $r(log q)\/2$, with directional integral $(W-D)log q$. Subtracting gives precisely the loss formula of #result("10.4"), with scale absorbed in $a$. Its first coefficient follows by bounded convergence since $J(r)$ for the scale-one matrix loss tends to the mean Smith order divided by $pi$ at infinity. The positive directions have angular measure $pi-beta$.
+The operator sends $r log q$ to $r(log q)\/2$, with directional integral $(W-D)log q$. Subtracting gives precisely the loss formula of #result("12.4"), with scale absorbed in $a$. Its first coefficient follows by bounded convergence since $J(r)$ for the scale-one matrix loss tends to the mean Smith order divided by $pi$ at infinity. The positive directions have angular measure $pi-beta$.
 
-To see strictness at a fixed scale, write the increment for $h=1$ under spatial dilation by $r$ as $G(r)$. It is convex, vanishes at zero, is positive for $r>0$ and has $G(r)\/r arrow.r 0$ as $r$ decreases to zero, by #result("6.3") and rescaling. Thus $G(r)\/r$ is strictly increasing. Equality at two positive radii would give linearity back to zero. Since the formula at contact $h$ is $h G(1\/h)$ for the increment, the value is strictly decreasing in $h$. For the reference value $h=1$ one may use a field with all real values by #result("10.1"), since the same formula holds there. Finally a split two-point order contains the constants and its ideal of differences is principal, giving the stated form.
+To see strictness at a fixed scale, write the increment for $h=1$ under spatial dilation by $r$ as $G(r)$. It is convex, vanishes at zero, is positive for $r>0$ and has $G(r)\/r arrow.r 0$ as $r$ decreases to zero, by #result("7.2") and rescaling. Thus $G(r)\/r$ is strictly increasing. Equality at two positive radii would give linearity back to zero. Since the formula at contact $h$ is $h G(1\/h)$ for the increment, the value is strictly decreasing in $h$. For the reference value $h=1$ one may use a field with all real values by #result("12.1"), since the same formula holds there. Finally a split two-point order contains the constants and its ideal of differences is principal, giving the stated form.
 ]
 
 == Several generators and four real points
 
 Take $q$ points $P$ in $O^m$ with pairwise distinct reductions and denote the coordinate functions on them by $z_i$. Write $Gamma=O[t_1 z_1,dots,t_m z_m] subset O^P$ where $a_i=s v(t_i)>0$ are finite. These generators are integral and separate the points. For vectors $u,v$ write $u v$ for coordinatewise multiplication and $t^alpha=product_i t_i^(alpha_i)$. Write $t^([d])=(t_i^(d_i))_i$.
 
-#prop("11.5", [Polynomial equations with weighted coefficients])[
+#prop("13.5", [Polynomial equations with weighted coefficients])[
 Let $d_i$ be positive integers with $product_i d_i=q$. Suppose that polynomials $Q_i (Z)$ over $O$ vanish on $P$ with unit Jacobian determinant there, and that every term $c Z^alpha$ of $Q_i$ satisfies
 $ c t_i^(d_i)\/t^alpha in O. $
 At noncollinear sites with the parameter at zero and module sites $x,y$, the action of $Gamma$ on $O^P$ satisfies
@@ -3029,11 +3072,11 @@ Then
 $ f_s (Z_R (l,t))=D log abs(E_R (l))+sum_i g_(a_i)(x,y)+o(1) $
 as $R$ grows. To see this, tile the nonnegative orthant by boxes of side $L$ in the integer grid. Use all boxes inside $E_R (l)$. At fixed $L$ the omitted strip has $O_L (R^(m-1))$ elements, whereas $abs(E_R (l)) tilde.op R^m\/(m! product_i l_i)$ by the volume of the simplex. For a set of $b$ omitted indices the sum bound gives at most
 $ b^(D\/W) product_i (1-exp(-a_i\/W))^(-1) $
-in exponential units, negligible compared with $abs(E_R (l))^(D\/W)$. The full boxes are supplied by a wire carrying the box index and a product of the one-variable arrays of cutoff $L$ with multipliers $t_i$. Add the box offset at the output. Conversely restrict to the interior ranges in #result("11.2") in each coordinate so there is no carry. The output then recovers the whole box index. Take $R$ and then $L$ to infinity. The same limit holds with $alpha+gamma in E_R (l)$. The interior lower bound is unchanged, and output projection gives the upper bound.
+in exponential units, negligible compared with $abs(E_R (l))^(D\/W)$. The full boxes are supplied by a wire carrying the box index and a product of the one-variable arrays of cutoff $L$ with multipliers $t_i$. Add the box offset at the output. Conversely restrict to the interior ranges in #result("13.2") in each coordinate so there is no carry. The output then recovers the whole box index. Take $R$ and then $L$ to infinity. The same limit holds with $alpha+gamma in E_R (l)$. The interior lower bound is unchanged, and output projection gives the upper bound.
 
 *Interpolation.* The surviving monomials in $overline(Q)_i$ satisfy $a dot alpha<=a_i d_i$. Choose positive integer weights $r$ satisfying the same inequalities. Indeed rational points are dense in this rational polyhedral cone and one can clear denominators. Set $l=r d$. For $alpha in E_R (l)$ take points $w_alpha$ on a product grid. In coordinate $i$ the value depends only on $alpha_i$ and distinct levels have distinct residues. Evaluation on this set of the monomials in $E_R (l)$ is invertible integrally. Indeed use the products of the one-variable Newton polynomials vanishing at all earlier levels in their coordinate. The set of exponents is closed under decreasing coordinates, so this is a triangular change of basis and the diagonal evaluations are units.
 
-At each point $p$ let $Y_p (V)$ be the formal inverse of $Q$ at zero with $Y_p (0)=p$. Its coefficients are integral by recursive solution with the unit Jacobian. In the variable $u$ of Section 11.6 take letters
+At each point $p$ let $Y_p (V)$ be the formal inverse of $Q$ at zero with $Y_p (0)=p$. Its coefficients are integral by recursive solution with the unit Jacobian. In the variable $u$ of Section 13.6 take letters
 $ Y_(p,alpha)=Y_p ((u^(l_i) w_(alpha i))_i). $
 Then $Q_i (Y_(p,alpha))\/u^(l_i)=w_(alpha i)$.
 
@@ -3045,26 +3088,26 @@ over the residue field. Their $r$-degrees are below $R+C$ for $C$ larger than al
 
 Start with $Z_(R+C)(r,t)$. At its output index evaluate the monomials on the letters $Y_(p,alpha)$, and at its input use the one-sided inverse. The two remaining labels agree, and the parameter now supplies all powers of the coordinates of $t Y_(p,alpha)$. From them form a basis of the order evaluated on those letters and the required powers of $t_i^(d_i) Q_i (Y_(p,alpha))\/u^(l_i)$. These operations use integral Laurent series by the coefficient condition. Only finitely many powers are needed for each fixed $R$.
 
-The constant term gives the desired action times the grid readings. Using grid interpolation in both endpoint bases as in #result("11.2") recovers $Z_R (l,t^([d]))$ with $alpha+gamma in E_R (l)$. More precisely, the coefficient vector interpolating the monomial of exponent $alpha+gamma$ agrees with its coordinate vector in that range. Outside this range each output exponent $eta$ satisfies $l dot eta<R<=l dot (alpha+gamma)$. Thus the local weight sum $l dot (alpha+gamma-eta)$ is nonnegative and picks out the required array at zero. First apply the specialization rule to the constant term, then extract weight zero by powering. This uses only finitely many $gamma$, since we can start with $l dot gamma<R$. Since $abs(E_(R+C)(r))\/abs(E_R (l)) arrow.r q$, subtraction gives the asserted bound.
+The constant term gives the desired action times the grid readings. Using grid interpolation in both endpoint bases as in #result("13.2") recovers $Z_R (l,t^([d]))$ with $alpha+gamma in E_R (l)$. More precisely, the coefficient vector interpolating the monomial of exponent $alpha+gamma$ agrees with its coordinate vector in that range. Outside this range each output exponent $eta$ satisfies $l dot eta<R<=l dot (alpha+gamma)$. Thus the local weight sum $l dot (alpha+gamma-eta)$ is nonnegative and picks out the required array at zero. First apply the specialization rule to the constant term, then extract weight zero by powering. This uses only finitely many $gamma$, since we can start with $l dot gamma<R$. Since $abs(E_(R+C)(r))\/abs(E_R (l)) arrow.r q$, subtraction gives the asserted bound.
 
-*Equality.* Restrict the parameter to the monomials $t^alpha z^alpha$ in the box $0<=alpha_i<d_i$. By #result("6.7") the value dominates that on the reduced points with the same diagonal weights, using formal multipliers of orders $v(t_i)$. On reduction, division by the given equations shows that the box spans all functions. It is a basis since its size is $q$.
+*Equality.* Restrict the parameter to the monomials $t^alpha z^alpha$ in the box $0<=alpha_i<d_i$. By #result("7.6") the value dominates that on the reduced points with the same diagonal weights, using formal multipliers of orders $v(t_i)$. On reduction, division by the given equations shows that the box spans all functions. It is a basis since its size is $q$.
 
-Use extraction of the top box coefficient to pair the two module legs, as in #result("10.2"). Indeed products of smaller total exponent in the monomial order have zero top coefficient and the pairing is anti-triangular. Extract the minimum total exponent in the three legs. The argument on powers works for any monomial order, since it respects addition and only polynomially many total exponent vectors occur. This gives exactly the product of the weighted tensors in #result("11.4") with one weighted site, proving the reverse bound.
+Use extraction of the top box coefficient to pair the two module legs, as in #result("12.2"). Indeed products of smaller total exponent in the monomial order have zero top coefficient and the pairing is anti-triangular. Extract the minimum total exponent in the three legs. The argument on powers works for any monomial order, since it respects addition and only polynomially many total exponent vectors occur. This gives exactly the product of the weighted tensors in #result("13.4") with one weighted site, proving the reverse bound.
 ]
 
-#cor("11.6", [Four points])[
+#cor("13.6", [Four points])[
 Let $m=2$, $q=4$ and $t_1=t_2$ of order $h$, with residue characteristic different from two. If no three reduced points are collinear, then the value equals twice that of the two-point action with contact $h$ at the same sites. Thus no planar placement or scale distinguishes two such quadrangles by this action.
 ]
 #proof[
-Use two quadrics, each a product of the lines through the two pairs in a different pairing. Their gradients are independent on reduction at each point. For equality let $U$ be the span of the constant and the two coordinates on the four points. Its annihilator has a generator $c$ with all entries units, by the condition on triples. On $U$ modulo constants the bilinear form $sum_i c_i x_i y_i$ is nonsingular on reduction. Indeed the orthogonal complement of $U$ for this diagonal pairing is exactly the constant line, also on reduction. After finite extension a binary nonsingular form has two independent isotropic directions, with integral representatives independent on reduction since the two roots are simple there. Use them as new coordinates. Their squares belong to $U$, so the hypothesis of #result("11.5") holds with degrees $2,2$. Apply #result("11.1") and extend to collinear sites by continuity.
+Use two quadrics, each a product of the lines through the two pairs in a different pairing. Their gradients are independent on reduction at each point. For equality let $U$ be the span of the constant and the two coordinates on the four points. Its annihilator has a generator $c$ with all entries units, by the condition on triples. On $U$ modulo constants the bilinear form $sum_i c_i x_i y_i$ is nonsingular on reduction. Indeed the orthogonal complement of $U$ for this diagonal pairing is exactly the constant line, also on reduction. After finite extension a binary nonsingular form has two independent isotropic directions, with integral representatives independent on reduction since the two roots are simple there. Use them as new coordinates. Their squares belong to $U$, so the hypothesis of #result("13.5") holds with degrees $2,2$. Apply #result("13.1") and extend to collinear sites by continuity.
 ]
 
 == Recovering the tree of contacts
 
 For a set $E subset O$ of $n>=2$ distinct roots, write $B=O[(z)_(z in E)] subset O^E$ and let $h_1<dots<h_m$ be the distinct orders of pairwise differences. At level $i$ the classes are defined by $v(z-z')>h_i$. Level zero is the single class $E$. The nested classes, marked by their splitting heights, are the contact tree. The relation between orders of polynomial evaluations and rooted trees is classical in the theory of $P$-orderings and tree factorials #citekey("Ami").
 
-#theorem("11.7", [Uniform branching at each height])[
-Suppose that all classes at any one level have the same size. On a fixed noncollinear triangle the values of the action of $B$ on $O^E$ over all positive scales and the contact tree up to relabelling determine one another. The formula is the one in #result("10.4") using the actual Smith orders of evaluation. In particular the first loss is
+#theorem("13.7", [Uniform branching at each height])[
+Suppose that all classes at any one level have the same size. On a fixed noncollinear triangle the values of the action of $B$ on $O^E$ over all positive scales and the contact tree up to relabelling determine one another. The formula is the one in #result("12.4") using the actual Smith orders of evaluation. In particular the first loss is
 $ frac(pi-beta,pi) frac(s,2 n) v(disc B)+o(s), $
 where $beta$ is the parameter angle.
 ]
@@ -3077,22 +3120,22 @@ On each such class the reductions of $z_i$ distinguish exactly the $d_i$ childre
 $ h_i+sum_(j<i) (r_i\/r_j-r_i\/r_(j+1)) h_j=w_i $
 by counting the first split. The outside factors divided by scalars of their respective orders reduce to nonzero constants on the class. The remaining factor, divided by a scalar of order $h_i$, distinguishes the children. Successive Vandermonde inversion, starting with the last split, therefore makes the monomials $z^alpha$ with $0<=alpha_i<d_i$ a basis of $O^E$.
 
-In this box the products $product_i P_i^(alpha_i)$ are monic of the distinct degrees $r dot alpha=0,dots,n-1$. They give an integral basis of $B$, which is thus generated by the $t_i z_i$. To expand $P_i^(d_i)$ use this monic basis, reducing first by the root polynomial in degree $n$. Only degrees at most $r_i d_i$ occur. For $i<m$ the only possible term of equal degree is $P_(i+1)$. For $i=m$ all degrees are smaller. After division by $t_i^(d_i)$ the expansion has integral coefficients in the $z^alpha$, since they form a lattice basis. Its scaled coefficients satisfy #result("11.5") by the original monic expansion. Order by $r$-degree and break ties by comparing the earlier variables first. These equations reduce every power to the box and present $O^E$ since its box basis is independent. In particular their Jacobian is invertible on reduction. Indeed any tangent vector in its kernel would give a derivation of a product of fields at a point.
+In this box the products $product_i P_i^(alpha_i)$ are monic of the distinct degrees $r dot alpha=0,dots,n-1$. They give an integral basis of $B$, which is thus generated by the $t_i z_i$. To expand $P_i^(d_i)$ use this monic basis, reducing first by the root polynomial in degree $n$. Only degrees at most $r_i d_i$ occur. For $i<m$ the only possible term of equal degree is $P_(i+1)$. For $i=m$ all degrees are smaller. After division by $t_i^(d_i)$ the expansion has integral coefficients in the $z^alpha$, since they form a lattice basis. Its scaled coefficients satisfy #result("13.5") by the original monic expansion. Order by $r$-degree and break ties by comparing the earlier variables first. These equations reduce every power to the box and present $O^E$ since its box basis is independent. In particular their Jacobian is invertible on reduction. Indeed any tangent vector in its kernel would give a derivation of a product of fields at a point.
 
-Equality in #result("11.5") gives the sum of the one-variable increments with parameters $(d_i,s w_i)$. The Smith orders are the weights $w dot alpha$. Their exponential sum factors, so the linear integral operator of Section 10.6 gives exactly the same formula from this list. If $h_1=0$, first split the order over the residue classes by the Chinese remainder theorem. All the resulting trees have identical remaining data. Direct sum adds $W log d_1$ and repeats their Smith list $d_1$ times. This agrees with the same rule taking $w_1=0$.
+Equality in #result("13.5") gives the sum of the one-variable increments with parameters $(d_i,s w_i)$. The Smith orders are the weights $w dot alpha$. Their exponential sum factors, so the linear integral operator of Section 12.6 gives exactly the same formula from this list. If $h_1=0$, first split the order over the residue classes by the Chinese remainder theorem. All the resulting trees have identical remaining data. Direct sum adds $W log d_1$ and repeats their Smith list $d_1$ times. This agrees with the same rule taking $w_1=0$.
 
 Finally read the box in increasing degree. Each increment of the degree adds one to some digit $i$ and resets the earlier digits to zero. The change in weight is
 $ w_i-sum_(j<i)(d_j-1) w_j=h_i. $
-These changes are nonnegative, so this is the ordered Smith list. In its successive differences $h_i$ occurs $n\/r_i-n\/r_(i+1)$ times. The inverse of #result("10.4") gives the list, and these counts recover all the branching numbers. This also proves the first loss formula by summing the orders.
+These changes are nonnegative, so this is the ordered Smith list. In its successive differences $h_i$ occurs $n\/r_i-n\/r_(i+1)$ times. The inverse of #result("12.4") gives the list, and these counts recover all the branching numbers. This also proves the first loss formula by summing the orders.
 ]
 
 == Arbitrary contacts
 
-Take any distinct integral roots $x_1,dots,x_n$, $n>=2$, and the monogenic order $B=O[(x_i)_i]$. Use the triangle of #result("11.1"), of width $W$, and put
+Take any distinct integral roots $x_1,dots,x_n$, $n>=2$, and the monogenic order $B=O[(x_i)_i]$. Use the triangle of #result("13.1"), of width $W$, and put
 $ T(x)=sum_i e_i ⊗ (1,x_i,dots,x_i^(n-1)) ⊗ e_i, quad D_s (x)=W log n-f_s (T(x)). $
-Write $ell_q (u)$ for the planar loss of #result("11.1") with $q$ roots of common contact $h$ and $u=s h$. Set $V(X)=product_(i<j)(X_i-X_j)$ and $c=(pi-beta)\/pi$.
+Write $ell_q (u)$ for the planar loss of #result("13.1") with $q$ roots of common contact $h$ and $u=s h$. Set $V(X)=product_(i<j)(X_i-X_j)$ and $c=(pi-beta)\/pi$.
 
-#theorem("11.8", [The angular discriminant for arbitrary clusters])[
+#theorem("13.8", [The angular discriminant for arbitrary clusters])[
 With $d=v(V(x))=v(disc B)\/2$, at every scale and for every simultaneous plane functional,
 $ W log frac(n,n-2+2 exp(-ell_2 (s d)\/W)) <= D_s (x) <= frac(c s d,n). $ <all-contacts>
 The lower bound is attained if only one pair has positive contact. Consequently
@@ -3101,7 +3144,7 @@ with a constant depending only on $n$ and the triangle.
 ]
 
 #proof[
-Extend by #result("2.4") to an algebraically closed field with all real values. Put $k=binom(n,2)$, $a=c\/n$, and denote the left side of #link(<all-contacts>)[the bounds] with $d=h$ by $B_s (h)$. When one pair has contact $h>0$ and all other contacts vanish, the Chinese remainder theorem splits the order into that pair and $n-2$ singletons. The direct sum rule gives exactly $B_s (h)$. By #result("11.1"),
+Extend by #result("2.4") to an algebraically closed field with all real values. Put $k=binom(n,2)$, $a=c\/n$, and denote the left side of #link(<all-contacts>)[the bounds] with $d=h$ by $B_s (h)$. When one pair has contact $h>0$ and all other contacts vanish, the Chinese remainder theorem splits the order into that pair and $n-2$ singletons. The direct sum rule gives exactly $B_s (h)$. By #result("13.1"),
 $ lim_(s arrow.r 0^+) B_s (h)\/s=a h, quad ell_n (u)=k a u+o(u). $
 At $d=0$ the order is already split, so assume $d>0$.
 
@@ -3129,9 +3172,9 @@ Perturb the original roots to $x'=x+z^L u$ with generic integral $u$. The determ
 $ N D_s (x)\/s<=v(P(x'))<=r d+b+L(l-r k)<M_0 N. $
 The last strict bound follows from $d<L$ and the estimate on $l$, so the error modulo $z^(M_0 N)$ cannot intervene. Divide by $N$, let $N$ tend to infinity, then let $epsilon$ decrease to zero. This proves the uniform upper limit $a d$.
 
-*All scales.* For a fixed functional dilate the triangle by $R$. The loss is nonnegative and concave in $R$ by the convexity in #result("6.7"), hence nondecreasing. Dividing the resulting functional by $R$ gives one at scale $s\/R$ on the original plane. The uniform limit just proved together with the lower bound shows that the loss on the dilated triangle tends to $s a d$. This gives the upper bound at $R=1$.
+*All scales.* For a fixed functional dilate the triangle by $R$. The loss is nonnegative and concave in $R$ by the convexity in #result("7.6"), hence nondecreasing. Dividing the resulting functional by $R$ gives one at scale $s\/R$ on the original plane. The uniform limit just proved together with the lower bound shows that the loss on the dilated triangle tends to $s a d$. This gives the upper bound at $R=1$.
 
-For the error estimate use #result("10.4") with orders $0,1$. There $L(t)+t L'(t)=1\/2+O(t^(-3))$ at infinity by Taylor expansion, and it is bounded. Splitting the integral at $sin phi=1\/t$ for $t>=1$ gives $J(t)=1\/(2 pi)+O((1+t)^(-2))$. On its positive arc the projection gap vanishes linearly at the two endpoints. Hence $ell_2 (u)=c u\/2+O(u^2)$. Expand the lower bound to conclude.
+For the error estimate use #result("12.4") with orders $0,1$. There $L(t)+t L'(t)=1\/2+O(t^(-3))$ at infinity by Taylor expansion, and it is bounded. Splitting the integral at $sin phi=1\/t$ for $t>=1$ gives $J(t)=1\/(2 pi)+O((1+t)^(-2))$. On its positive arc the projection gap vanishes linearly at the two endpoints. Hence $ell_2 (u)=c u\/2+O(u^2)$. Expand the lower bound to conclude.
 ]
 
 *A boundary of the formula.* A general split order can have strictly larger first loss. In a unit equilateral triangle take $n=512$ and the order $O bold(1)+z O^n$ with $v(z)=1$. Its determinant order is $n-1$. Use the constant and $z$ times $n-1$ coordinate indicators as a basis. The first term of the action is a wire and the rest give a scaled shared label. At scale $s_0=(3\/2)log 2$, ordinary addition gives
@@ -3144,11 +3187,11 @@ This example also has a transitive group of coordinate permutations.
 
 Over $RR[[z]]$ compare the roots
 $ (0,z^2,z,z+z^4) quad "and" quad (0,z^2,z^2+z^3,z). $
-Both have minimum colengths $0,1,4,10$ in sizes one through four, hence Smith list $0,1,3,6$. Yet their centered lists in #result("9.6") are respectively
+Both have minimum colengths $0,1,4,10$ in sizes one through four, hence Smith list $0,1,3,6$. Yet their centered lists in #result("11.6") are respectively
 $ (-3,-1,1,3) quad "and" quad (-3,-1\/2,1\/2,3). $
-Indeed take half the sum of contacts at each root as its shift, by the trace dual of a monogenic order. By Vandermonde, a centered prefix of size $j$ equals minus half the largest sum of contacts across a cut separating $j$ roots from the others. Thus $sigma^2$ is $5$ and $37\/8$ respectively. Even the second terms in the maximum Tor lengths differ. For regular multiplication the lists $3 gamma$ in #result("9.10") are $(-6,-1,5,12)$ and $(-6,0,4,12)$. Thus for $0<s<=log(3\/2)\/18$ the first exponential rate exceeds the second by $(exp(s)-1)(1-exp(-5s))$.
+Indeed take half the sum of contacts at each root as its shift, by the trace dual of a monogenic order. By Vandermonde, a centered prefix of size $j$ equals minus half the largest sum of contacts across a cut separating $j$ roots from the others. Thus $sigma^2$ is $5$ and $37\/8$ respectively. Even the second terms in the maximum Tor lengths differ. For regular multiplication the lists $3 gamma$ in #result("11.10") are $(-6,-1,5,12)$ and $(-6,0,4,12)$. Thus for $0<s<=log(3\/2)\/18$ the first exponential rate exceeds the second by $(exp(s)-1)(1-exp(-5s))$.
 
-For a comparison at a specified finite scale put the parameter at zero, the module sites at one and two, and $s=log 2$ in #result("9.3").
+For a comparison at a specified finite scale put the parameter at zero, the module sites at one and two, and $s=log 2$ in #result("11.3").
 
 Take one root of each pair in either order, then complete the pair of contact two. Each prefix minimizes colength. For either ordering $sigma$ the first cost is at least its unshifted value plus
 $ s sum_j p_j y_(sigma(j)), quad p=(64,32,8,1)\/105. $
@@ -3162,10 +3205,10 @@ Let $O=k[[z]]$, $v(z)=1$, and let $F_i (z,X)$, $1<=i<=m$, be formal series in $z
 $ h_i (X)=H_i (0,X) quad "form a regular sequence". $
 Assume $H_i (1,X)=0$ have $q=product_i d_i$ distinct common solutions over $k$ with invertible Jacobian. Each solution lifts uniquely by the implicit function theorem after putting $X=z Z$ and dividing equation $i$ by $z^(d_i)$.
 
-Let $B$ be the order of functions on the lifted sheets generated by $X$ and write $A=k[X]\/(h_1,dots,h_m)$. Denote regular multiplication by $mu$, and the action of $B$ on $O^q$ by $C(B)$. In a homogeneous basis let $mu_A [U]$ weight the parameter index of degree $j$ by $U^j$, where $U$ has Gauss order one. Let $P_d$ be the log value in #result("11.1") for $d$ points of contact one at the given scale and sites, allowing a residue field extension, with $P_1=0$.
+Let $B$ be the order of functions on the lifted sheets generated by $X$ and write $A=k[X]\/(h_1,dots,h_m)$. Denote regular multiplication by $mu$, and the action of $B$ on $O^q$ by $C(B)$. In a homogeneous basis let $mu_A [U]$ weight the parameter index of degree $j$ by $U^j$, where $U$ has Gauss order one. Let $P_d$ be the log value in #result("13.1") for $d$ points of contact one at the given scale and sites, allowing a residue field extension, with $P_1=0$.
 
-#theorem("11.9", [Comparison by the initial equations])[
-At noncollinear sites of width $W$, with $H_k$ from #result("10.1"),
+#theorem("13.9", [Comparison by the initial equations])[
+At noncollinear sites of width $W$, with $H_k$ from #result("12.1"),
 $ H_k (mu_A)&<= f_s (mu_B)<= W log q, \
  H_k^G (mu_A [U])&<= f_s (C(B))<=sum_i P_(d_i). $
 Both lines consist of equalities if the homogeneous ideal of the $h_i$ admits homogeneous generators with leading monomials $X_i^(d_i)$ in some linear coordinates and monomial order, possibly over an extension.
@@ -3177,11 +3220,11 @@ For $k=RR$ suppose the $h_i$ vary rationally in one real parameter and have this
 
 In $k[[z,X]]\/(F_i)$ set $z=0$ and filter by powers of the maximal ideal. Again the associated graded is a quotient of $A$. Thus any homogeneous monomial basis of $A$ spans this fiber. It generates the full quotient over $O$ by successive approximation modulo powers of $z$, using completeness at the origin. On the lifted points these $q$ monomials are independent, since removing $z^j$ in degree $j$ gives invertible evaluation on reduction by the preceding paragraph. Therefore the quotient identifies with $B$, is free, and the second associated graded is also $A$.
 
-*Lower estimates.* For regular multiplication use #result("10.1") and extract the associated graded multiplication by the minimum of output degree minus the two input degrees. For the normalized action first remove the parameter factors $z^j$ in the monomial basis and apply #result("6.7"). Over the residue field use the degree filtration of functions on the reduced points on both module legs. Now extract the minimum of the input degrees minus output degree, retaining the formal parameter weights. This gives the two stated lower bounds.
+*Lower estimates.* For regular multiplication use #result("12.1") and extract the associated graded multiplication by the minimum of output degree minus the two input degrees. For the normalized action first remove the parameter factors $z^j$ in the monomial basis and apply #result("7.6"). Over the residue field use the degree filtration of functions on the reduced points on both module legs. Now extract the minimum of the input degrees minus output degree, retaining the formal parameter weights. This gives the two stated lower bounds.
 
-*Upper estimates.* The first follows by generic splitting. For the second write $Q_i (Z)=z^(-d_i) F_i (z,z Z)$. The coefficient of $Z^alpha$ has order at least $abs(alpha)-d_i$, with $abs(alpha)=sum_j alpha_j$. Truncate modulo $z^N$ for $N>q$. Restore exact vanishing on the lifted $Z$ by subtracting the errors times integral point indicators of degree at most $q-1$. These exist by unit separation, and the corrections preserve the coefficient inequalities and the reduced Jacobian. Apply #result("11.5") with $t_i=z$.
+*Upper estimates.* The first follows by generic splitting. For the second write $Q_i (Z)=z^(-d_i) F_i (z,z Z)$. The coefficient of $Z^alpha$ has order at least $abs(alpha)-d_i$, with $abs(alpha)=sum_j alpha_j$. Truncate modulo $z^N$ for $N>q$. Restore exact vanishing on the lifted $Z$ by subtracting the errors times integral point indicators of degree at most $q-1$. These exist by unit separation, and the corrections preserve the coefficient inequalities and the reduced Jacobian. Apply #result("13.5") with $t_i=z$.
 
-*Equality.* Under the monomial hypothesis the top coefficient extraction of #result("11.5") applies to $A$, with and without the formal weights. The extractions give the products of the truncated multiplication tensors of sizes $d_i$ in #result("10.2") and #result("11.4"). Thus the lower bounds attain the upper bounds. Linear changes preserve the degrees, and #result("2.4") permits scalar extension.
+*Equality.* Under the monomial hypothesis the top coefficient extraction of #result("13.5") applies to $A$, with and without the formal weights. The extractions give the products of the truncated multiplication tensors of sizes $d_i$ in #result("12.2") and #result("13.4"). Thus the lower bounds attain the upper bounds. Linear changes preserve the degrees, and #result("2.4") permits scalar extension.
 
 Finally choose a homogeneous basis at the indicated specialization. In each relevant degree, complement this basis by multiples of the $h_i$ to a basis of the polynomial space. These bases work generically. Thus the multiplication entries are rational functions regular at the specialization. At fixed sites, outside a countable set each lower bound is at least its value at the specialization by the interpolation argument of #result("3.4"). For the second bound one may extend to $RR((U))$ by #result("2.4"). Apply this to a countable dense set of triples and use continuity in the sites. The upper bounds are independent of the parameter, proving the last assertion.
 ]
@@ -3220,7 +3263,7 @@ For a partition $lambda$ of $N$ with at most $m$ rows, take the orthonormal basi
 
 The standard tableaux give an integral basis. Indeed their vectors span over $QQ$ by the determinant argument in #result("5.2"), and the distinct first words give a triangular minor with diagonal one. The signed column sum $C_lambda$ in the group algebra sends a vector in this word space to its pairing with the chosen polytabloid times that polytabloid, as in the proof of #result("5.4"). This proves absolute irreducibility of $S_lambda$, since a nonzero submodule pairs nontrivially with some translate and must then contain its orbit. On words of counts $mu$ it acts by zero unless $mu$ rearranged decreasingly is dominated by $lambda$, meaning that each of its prefixes is at most the corresponding prefix of $lambda$. Indeed any $j$ letters can occupy at most the first $j$ rows' worth of slots if no column repeats a letter. This distinguishes the modules, which exhaust the complex irreducibles of $S_N$ since partitions count conjugacy classes.
 
-#lemma("12.1", [Covolume])[
+#lemma("14.1", [Covolume])[
 For fixed $m$, uniformly in $lambda$,
 $ gamma_lambda:=frac(log "vol"(L_lambda),f_lambda)=O_m (sqrt(N)). $
 ]
@@ -3261,7 +3304,7 @@ Here $bold(lambda)=(lambda_e)_e$ ranges over tuples of partitions of $N$, and $J
 
 Among nonzero components maximize $sum_e w_e H(lambda_e\/N)$. Denote this coefficient by $J$.
 
-#lemma("12.2", [Divisibility and entropy])[
+#lemma("14.2", [Divisibility and entropy])[
 Each selected diagram has at most $n_e$ rows at edge $e$. Let $a_v (J)$ be the minimum entry order on integral polytabloids at every incidence. For every integral minimal representation at $v$,
 $ a_v (J)>=sum_e lambda_e dot alpha(D_e). $ <divisibility>
 Along a sequence of degrees tending to infinity the selected $lambda_e\/N$ converge to $p_e$ on every edge.
@@ -3298,9 +3341,9 @@ At each vertex choose one incident edge of largest $f_(lambda_e)$. Regard $J$ as
 Compute the image height using the exterior product of images of an integral basis of $L$. Its order is at least $D a_v (J)$ at $v$. Its norm at each embedding is the source covolume times the common singular value to power $D$. Normalized log covolumes add under tensor products and change sign on taking duals. Hence
 $ sum_v n_v a_v (J) <= frac(1,d)sum_sigma log frac(norm(sigma(J))_"HS",sqrt(D))
     +2 sum_e gamma_(lambda_e). $ <volume-bound>
-The factor two counts the incidences. By #result("12.1") the last sum is $o(N)$. By the hook-length bounds of #result("5.4") and #result("12.2"), $log f_(lambda_e)\/N arrow.r h_e$ on the chosen sequence. Thus after division by $N$ the upper limit is at most the right side of #result("G").
+The factor two counts the incidences. By #result("14.1") the last sum is $o(N)$. By the hook-length bounds of #result("5.4") and #result("14.2"), $log f_(lambda_e)\/N arrow.r h_e$ on the chosen sequence. Thus after division by $N$ the upper limit is at most the right side of #result("G").
 
-For an integral $T$ all $a_v (J)$ are nonnegative by the alternating formula. Fix any finite set of places and at each choose any integral minimal representation. Use #result("12.2") and pass to the limit on this finite set. Taking the independent suprema in the local formula proves the assertion. Clearing denominators handles arbitrary $T$ by the product formula.
+For an integral $T$ all $a_v (J)$ are nonnegative by the alternating formula. Fix any finite set of places and at each choose any integral minimal representation. Use #result("14.2") and pass to the limit on this finite set. Taking the independent suprema in the local formula proves the assertion. Clearing denominators handles arbitrary $T$ by the product formula.
 
 *The stronger archimedean bound.* On the physical tensor power let $P_e$ project orthogonally to the isotypic subspace of shape $lambda_e$ under simultaneous slot permutation on the far side of $e$. These projections commute, since the sets are nested or disjoint. In fact for $Z=sigma(T)$,
 $ frac(norm(sigma(J))_"HS",sqrt(product_e f_(lambda_e))) =
@@ -3348,14 +3391,14 @@ Over any field $F$ use the polynomial substitution in #result("3.5"), with no va
 $ C_m (P)!=0 quad ==> quad g_j (m\/N)>=t_j quad "for every " j. $ <joint-tail>
 Here coefficient polynomials must vanish identically when required, even over finite fields.
 
-#lemma("13.1", [Joint dimensions])[
+#lemma("15.1", [Joint dimensions])[
 At continuity thresholds of the respective distributions of $g_j (Lambda(Z))$,
 $ frac(dim L_F (N,t),D_N) arrow.r bb(P) (g_j (Lambda(Z))>=t_j quad "for every " j). $
 ]
 
 *Characteristic zero.* The coefficient conditions are integer linear equations. Work over $CC$ and use the symmetric power of the tensor space, dual to the forms. At cut $e$ project the $N$ copies of the child side onto the isotypic component of shape $lambda_e$, a partition of $N$. Denote this operator by $R_(e,lambda_e)$ on the whole power, using the identity on the other side. These projections commute. For nested cuts, a permutation on the larger side conjugates the smaller projection to itself by centrality. They preserve the symmetric power by the same argument.
 
-We claim that $L_(CC)(N,t)$ is the direct sum of the dual joint components for the tuples $bold(lambda)$ satisfying #link(<joint-tail>)[the inequalities] with $m=bold(lambda)$. First consider a coefficient at counts $m_e$ across one edge. On the child side the contracted array is obtained by applying the same map in each slot to a word with these counts. This operation commutes with slot permutations. By the column alternation argument of Section 12, a contributing shape must dominate the decreasing rearrangement of $m_e$. Each $g_j$ can only increase on passing from the normalized shape to the normalized counts, by symmetry and concavity. This gives the inclusion for every allowed tuple.
+We claim that $L_(CC)(N,t)$ is the direct sum of the dual joint components for the tuples $bold(lambda)$ satisfying #link(<joint-tail>)[the inequalities] with $m=bold(lambda)$. First consider a coefficient at counts $m_e$ across one edge. On the child side the contracted array is obtained by applying the same map in each slot to a word with these counts. This operation commutes with slot permutations. By the column alternation argument of Section 14, a contributing shape must dominate the decreasing rearrangement of $m_e$. Each $g_j$ can only increase on passing from the normalized shape to the normalized counts, by symmetry and concavity. This gives the inclusion for every allowed tuple.
 
 Conversely, if $C_(bold(lambda))(P)=0$ for a tuple of shapes, then $P$ annihilates its joint component. To see this, start with the representation by identifications in #result("3.2") with an arbitrary tensor at the root. At each edge insert
 $ G_e "diag"(z_e) B_e $
@@ -3373,7 +3416,7 @@ The dimensions can increase on reduction. For a tripod with three two-dimensiona
 $ sum_(i,j in {0,1}) X_(0 i j) X_(1,1-i,1-j) $
 qualifies. Indeed under a shear on any leg the extra complementary products occur twice, and swaps preserve the form. A diagonal map contributes its determinant. These identities give the polynomial identity for arbitrary matrices by working over the algebraic closure. In characteristic zero the three required shapes are sign representations, whose product contains no invariant vector.
 
-*Proof of #result("13.1") in arbitrary characteristic.* The integer equations give $dim L_F (N,t)>=dim L_(QQ)(N,t)$. We prove that for every $epsilon>0$ there is a fixed $l>=0$ such that
+*Proof of #result("15.1") in arbitrary characteristic.* The integer equations give $dim L_F (N,t)>=dim L_(QQ)(N,t)$. We prove that for every $epsilon>0$ there is a fixed $l>=0$ such that
 $ dim L_F (N,t)<=dim L_(QQ)(N+l,t-epsilon bold(1)) $ <shifted-tails>
 for every $N>=1$. This suffices by the characteristic-zero result at continuity thresholds approaching $t$ from below.
 
@@ -3408,12 +3451,12 @@ In particular $B_(0,N)=norm(dot)_0$ is the coefficient norm and $B_(cal(H)_w,N)=
 $ {P:norm(P)_0<=1, B_(g,N)(P)<=exp(-N t)} $
 inside the reduction of the coefficient unit ball. Indeed use a common orthogonal basis scaled to have unit coefficient norm.
 
-This reduction contains the reduction of the integral elements of $L_K (N,t)$, by the #link(<section-norm>)[norm formula]. The dimension is preserved since the integral elements form a direct summand by elimination. The reduction is contained in $L_k (N,t)$, since every coefficient with $g(m\/N)<t$ must have strictly positive valuation. Thus #result("13.1") proves the limit for one norm. The relative weights lie between the extrema of $g$. In particular their mean satisfies
+This reduction contains the reduction of the integral elements of $L_K (N,t)$, by the #link(<section-norm>)[norm formula]. The dimension is preserved since the integral elements form a direct summand by elimination. The reduction is contained in $L_k (N,t)$, since every coefficient with $g(m\/N)<t$ must have strictly positive valuation. Thus #result("15.1") proves the limit for one norm. The relative weights lie between the extrema of $g$. In particular their mean satisfies
 $ V_N (g):=frac(1,N D_N) log frac(det B_(0,N),det B_(g,N)) arrow.r integral g dif sigma. $ <coefficient-volume>
 
 *Two norms.* Take $g=cal(H)_w,cal(H)_u$. Fix a finite grid for each of the two entropy variables, using continuity thresholds, starting below zero and ending above the possible values. Use meshes at most $eta$, with initial thresholds at least $-eta$. On the reduction of the coefficient unit ball take the two decreasing filtrations $A_i,B_j$ given by reducing the integral elements of $L_K$ for the single conditions at thresholds $t_i,r_j$ respectively.
 
-The intersection $A_i inter B_j$ contains the reduction of the integral elements satisfying both exact coefficient conditions over $K$, and is contained in the space satisfying both over $k$. By #result("13.1") its dimension divided by $D_N$ tends to the joint upper tail. The smaller subspace misses only $o(D_N)$ dimensions there.
+The intersection $A_i inter B_j$ contains the reduction of the integral elements satisfying both exact coefficient conditions over $K$, and is contained in the space satisfying both over $k$. By #result("15.1") its dimension divided by $D_N$ tends to the joint upper tail. The smaller subspace misses only $o(D_N)$ dimensions there.
 
 Use bases of the quotients
 $ (A_i inter B_j) \/ ((A_(i+1) inter B_j)+(A_i inter B_(j+1))). $
@@ -3457,14 +3500,14 @@ For a continuous real function $u$ on the analytic projective space, let $norm(d
 $ norm(P)_(phi_w+t u)>=B_(h+t u compose eta,N)(P). $
 Form log determinant ratios as in #link(<coefficient-volume>)[the volume limit], with the displayed norms as denominators. The left ratio is bounded above by the right one, with equality at zero. The derivative at zero of the limiting relative volume on the left is the integral of $u$ against the Monge–Ampère measure, by Boucksom, Gubler and Martin #citekey("BGM"). On the right use #link(<coefficient-derivative>)[the variation formula]. Taking both signs proves that this integral equals $integral (u compose eta) dif sigma$.
 
-*Joint shapes.* We need one further consequence of the characteristic-zero argument of #result("13.1"). The closed set $Sigma$ is the closure of the normalized tuples of shapes occurring in the joint decomposition of the symmetric powers, and it is convex.
+*Joint shapes.* We need one further consequence of the characteristic-zero argument of #result("15.1"). The closed set $Sigma$ is the closure of the normalized tuples of shapes occurring in the joint decomposition of the symmetric powers, and it is convex.
 
 Indeed the tuples form an additive semigroup across degrees. Choose forms supported in two nonzero joint components of shapes $bold(lambda),bold(gamma)$. In their product the coefficient at $bold(lambda)+bold(gamma)$ is the product of their nonzero coefficients at those shapes. Each list of counts in a summand is dominated by its own shape, so equality of all prefixes forces each list to agree with its shape. No larger joint shape can occur, since it would give its own nonzero coefficient. Conversely a nonzero coefficient requires a dominating shape. Thus the sum occurs. It follows that the closure of the normalized tuples is convex.
 
-The distribution of normalized tuples with multiplicities divided by $D_N$ converges to $sigma$ by #result("13.1") and its Schur–Weyl argument. Hence the closure contains $Sigma$. Conversely a tuple occurring in degree $N$ occurs stretched in every multiple $l N$, with probability at least $1\/D_(l N)$. Outside any fixed neighborhood of $Sigma$ the joint probability is exponentially small by that argument, while $D_(l N)$ grows only polynomially. This proves the assertion.
+The distribution of normalized tuples with multiplicities divided by $D_N$ converges to $sigma$ by #result("15.1") and its Schur–Weyl argument. Hence the closure contains $Sigma$. Conversely a tuple occurring in degree $N$ occurs stretched in every multiple $l N$, with probability at least $1\/D_(l N)$. Outside any fixed neighborhood of $Sigma$ the joint probability is exponentially small by that argument, while $D_(l N)$ grows only polynomially. This proves the assertion.
 
 #proof(of: [the relative entropy formula in #result("I")])[
-*Upper bound.* In #result("3.3") take any $f_i$ nonzero on $Xi(p)$. Choose a tuple of counts realizing its Gauss value. That coefficient polynomial is nonzero over $QQ$ since the construction is integral. In characteristic zero some joint component of $f_i$ dominates the counts. Its normalized shape $q^i$ lies in $Sigma$, and $p^i$ dominates $q^i$ by the exterior power argument in #result("13.1"), since the component gives its own nonzero coefficient.
+*Upper bound.* In #result("3.3") take any $f_i$ nonzero on $Xi(p)$. Choose a tuple of counts realizing its Gauss value. That coefficient polynomial is nonzero over $QQ$ since the construction is integral. In characteristic zero some joint component of $f_i$ dominates the counts. Its normalized shape $q^i$ lies in $Sigma$, and $p^i$ dominates $q^i$ by the exterior power argument in #result("15.1"), since the component gives its own nonzero coefficient.
 
 All integer coefficients have absolute value at most one. The lists $log p_e$ are decreasing, so
 $ frac(1,d_i) log abs(f_i (Xi(p)))<=sum_e frac(w_e,s) q_e^i dot log p_e. $
@@ -3490,7 +3533,7 @@ $ (a+b) log sum_j p_j^(a\/(a+b)) r_j^(b\/(a+b)). $
 
 Let $K$ now be algebraically closed and complete. Fix the tree, positive lengths, the scale and the physical dimensions. If $f$ is any local functional, write $psi=f^"an"\/s$ on this format as in #result("2.7"). For each degree use the sup norms defined by these weights.
 
-#cor("13.2", [The energy deficit])[
+#cor("15.2", [The energy deficit])[
 For the Haar vector of #result("H") one has
 $ frac(1,s) sum_e w_e bb(E) h_e (Z)- E(psi,phi_0) = d_1 (phi_w,psi)>=0. $
 Equality holds exactly when $f^"an"$ agrees with the largest tree functional on every array of this format over all valued extensions. For nontrivial valuation it suffices to compare their values on $K$ itself.
@@ -3505,7 +3548,7 @@ The criterion uses a single real number per format. The value on the right can v
 
 For a system of cuts as in #result("3.6") compare the section norms of its envelope $I_w$ with those of $phi_0$, using the same sup formula. We can use the min–max definition of the relative weights, with suprema and infima if necessary.
 
-#cor("13.3", [The upper end of the distribution])[
+#cor("15.3", [The upper end of the distribution])[
 The limit law of #result("H") with $u=0$ holds in every format for $I_w$ if and only if the cuts are pairwise noncrossing.
 ]
 #proof[
@@ -3517,6 +3560,175 @@ In the complex space use the four-qutrit state of #citekey("GAL"), equation (11)
 $ frac(1,3) sum_(i,j in bb(F)_3) e_i ⊗ e_j ⊗ e_(i+j) ⊗ e_(i+2j). $
 Any two labels determine both summation indices, so every two-against-two flattening is a permutation matrix divided by three. Each one-site marginal is uniform as well. Thus all the entropies attain $log a_e$ simultaneously. A neighborhood of positive Haar measure exceeds the strict upper bound, excluding the proposed limit.
 ]
+
+= Prescribed vertex tensors <prescribed>
+
+In #result("I") every vertex entry was a Gauss variable. We now keep the tensors at the vertices fixed, allowing any valuations on their entries. The quantities that replace the marginal constraints are convex functions attached to the individual tensors.
+
+== The local invariant polynomials
+
+At one vertex write $A!=0$ for its tensor in $H ⊗ limits(⨂)_i V_i$. The group $product_i GL(V_i)$ acts only on the incidence spaces $V_i$. As in #result("3.1") use this representation together with one copy of $(⋀^h V_i)^*$ for every $i$ and $1<=h<=dim V_i$. For each incidence use a matrix $G_i$ of independent variables. On the exterior summands take the wedges $L_(i h)$ of the first $h$ rows of $G_i$.
+
+Take the finite integral invariant list of #result("3.1"). For an invariant $P$ of degree $d>0$ on the tensor and degrees $m_(i h)$ on the exterior summands use
+$ q^P_(i j)=frac(1,d) sum_(h>=j) m_(i h), quad c^P=frac(nu(P(A,L)),d). $
+The order is the least coefficient order in the $G_i$. Scalar matrices give $sum_h h m_(i h)=d$, so each list is a decreasing probability vector. Omit infinite costs. Define $c_A (q)$ as the least average cost of mixtures with average tuple $q$, with value $+infinity$ outside the convex hull. This function is convex and lower semicontinuous. Its domain contains the tuple concentrated on the first letter of each leg, by contraction with the first rows and selection of a nonzero physical coordinate.
+
+In fact for every multihomogeneous invariant $P$ of positive degree over $ZZ$ we have $c_A (q^P)<=c^P$, whether listed or not. To see this, write $Delta q_(i h)=q_(i h)-q_(i,h+1)$, with a terminal zero. By linear programming duality
+$ c_A (q)=sup_(b, u) (b+sum_(i,h) Delta q_(i h) u_(i h)), $
+subject to $b+sum_(i,h) Delta q^P_(i h) u_(i h)<=c^P$ on the finite list. By #result("3.1") these constraints allow simultaneous translation of $A,L$ to entry orders at least $b,u$ up to arbitrary precision, working over the Gauss field with further valued extension. Evaluation there proves the assertion and independence from the list.
+
+For example, take the two active spaces of a square matrix family $X(Q)$ in Section 10, leaving the parameter passive. At the uniform lists of size $n$ only the determinant wedges contribute. Thus
+$ c_(X(Q))("unif","unif")=sup_(B,C) (nu(B X(Q) C)-frac(v(det B)+v(det C),n))=kappa_X (Q). $
+Indeed the last wedges initially have order zero and transform by inverse determinant. Move a common scalar into $B$ to make the entry order zero and use #result("10.1").
+
+== Joining the local functions
+
+Use the incidence sizes $N_e$ of #result("3.2"). At each vertex $x$ prescribe a nonzero $A_x$. Apply independent matrices $G_(x e)$ of Gauss variables of order zero on every incidence. Contract using diagonal pairings of independent variables with finite increasing orders $alpha_(e j)$. Write $Y(alpha)$ for the resulting tensor. It is nonzero since an arbitrary coordinate of each vertex can be selected in the polynomial before evaluation.
+
+#theorem("16.1", [Prescribed vertices])[
+For $w_e,s>0$ the largest value is
+$ Pi_(w,s)(Y(alpha))=max_q (sum_e w_e H(q_e)-s sum_e q_e dot alpha_e -s sum_x c_(A_x)(q_(partial x))). $
+Here $q_e$ is the *same* decreasing probability list at both ends of $e$, and $q_(partial x)$ collects the lists at $x$. The maximizing tuple is unique and is the tuple of #result("3.3").
+]
+
+The independence condition matters. With $D="diag"(1,t)$, $v(t)=1$, generic changes in $D G_1 G_2 D$ give Smith orders $0,2$. But for
+$ G_1=mat(1,1;0,1), quad G_2=mat(1,0;-1,1) $
+the orders are $1,1$, even though each leading principal minor of both matrices is a unit.
+
+== Orders of the Schur projections
+
+For the moment $K$ has characteristic zero. Over $V=K^r$ write $R_lambda$ for the slot-permutation isotypic projector of shape $lambda$ in degree $N$, as in #result("15.1"). Use the rational matrix in word bases.
+
+#lemma("16.2", [Coefficient orders])[
+At one vertex, for partitions $lambda_i$ of $N$ of the permitted heights and $q_i=lambda_i\/N$,
+$ nu((limits(⨂)_i R_(lambda_i)) A^(⊗ N))>=N c_A (q)-O(log(N+1)). $
+The implicit constant may depend on the format and the valuation. The estimate includes positive residue characteristic.
+]
+#proof[
+*Unitary averages.* We use Schur–Weyl duality #citekey("Kos"). In fixed dimension $r$ every Haar average over $U(r)$ of a monomial of total degree $O(N)$ in entries and their conjugates is rational of order at least $-O(log(N+1))$. To verify this, integrate columns from last to first. Given the preceding columns the current one $z$ is uniform on the unit sphere in their orthogonal complement of dimension $l$. Its projector $P$ is the identity minus the sum of the preceding column projectors. For multi-indices of equal size $m$ the conditional moment is
+$ bb(E) (z^a overline(z)^b)=frac(a! b!,l(l+1) dots (l+m-1)) sum_M frac(P^M,M!). $
+Here $M$ has row and column sums $a,b$, factorials are products over entries, and $P^M$ denotes the entry monomial. Unequal sizes give zero. Indeed a standard complex Gaussian on the complement gives the numerator sum by expanding the generating function $exp(x^"T" P y)$. Its squared radius has gamma law of shape $l$, giving the denominator.
+
+The factors $b!\/M!$ are integral. The remaining denominators divide a product of factorial ratios $binom(l+m-1,m) m!\/a!$. At any fixed prime their orders are $O_r (log(N+1))$ by the factorial digit formula. Substituting the entries of $P$ introduces no denominators and does not increase total degree. After $r$ steps this proves the assertion.
+
+Write $U_N=U^(⊗ N)$, let $W_lambda$ project onto words of counts $lambda$, and denote the unitary irreducible character and dimension by $chi_lambda,d_lambda$. Then
+$ R_lambda &=d_lambda integral overline(chi_lambda (U)) U_N dif U \
+ &=d_lambda integral U_N^* W_lambda R_lambda U_N dif U. $
+The first identity is character orthogonality. In the second, weight $lambda$ has multiplicity one in the unitary representation of that highest weight. The average on that factor is therefore the identity divided by $d_lambda$. The character is a Schur polynomial in the eigenvalues and hence an integral polynomial in matrix entries. The first identity bounds the denominators of the entries of $R_lambda$ as above.
+
+*Prefix determinants.* Each row of $W_lambda R_lambda$ is a combination of standard polytabloids. Indeed the projector is symmetric, preserves word counts and has just one Specht copy of that shape on those counts. In the standard polytabloid basis the same order bound holds for the coefficients by the unit triangular minor of Section 14.
+
+Use the second integral identity on all active legs. Before integration a tuple of such polytabloids on the transformed tensor power gives a product of prefix determinants in the slots, with physical coordinates selected. The resulting polynomial is an integral invariant evaluated at the generic row wedges. Indeed replace each prefix determinant of height $h$ by evaluation of the corresponding exterior covector on the indicated slots. Its shape is $q$, so the least coefficient order is at least $N c_A (q)$. Multiplying by the matrices $U_N^*$ and integrating loses only $O(log(N+1))$ by the preceding estimates. These identities are used as rational coefficient identities before substitution in $K$. This proves the bound.
+]
+
+== Matching the two bounds
+
+#proof(of: [#result("16.1")])[
+*Lower bound in characteristic zero.* Use rational mixtures of the local generators with matching averaged lists $q_e$ across each edge. Such mixtures are dense in the feasible set since the matching equations are rational. At each vertex multiply the corresponding invariant polynomials to common tensor degree $N$, using multiplicities $N theta_P\/d_P$ for local mixture weights $theta_P$ and degrees $d_P$. Take arbitrarily large common multiples to make these integers. The exterior degrees on both sides of an edge are then $N Delta q_(e h)$.
+
+Polarize in the exterior arguments separately. The denominators divide multinomial coefficients, since a monomial is replaced by the average over distinct assignments to the slots. The number of coordinates in each argument is fixed, so this loses only $O(log(N+1))$ in order. Pair the matching slots across each edge by inserting copies of the independent exterior pairing of #result("3.2"). The result is invariant under all incidence groups. After exterior substitution it is a polynomial in the contracted array alone by the argument of #result("3.2").
+
+In its evaluation at $Y(alpha)$ the coefficient of the edge monomial with counts $N q$ is the product of the local evaluations at the generic row wedges. Indeed each prefix sum is as large as possible. Thus every exterior pairing of height $h$ must use the first $h$ letters. Polarization on equal arguments recovers the original product. By the Gauss rule the order of the evaluation is at most
+$ N (sum_e q_e dot alpha_e +sum_x sum_P theta_(x P) c^(x P)), $
+where the second sum uses the local costs. In a minimizing representation with edge orders $beta_e$, pad with zero directions. The same evaluation has order at least
+$ N sum_e q_e dot beta_e-O(log(N+1)) $
+by integrality of the vertices and the order bounds on the minors. The nonzero evaluation excludes any required missing minor. Divide by $N$, pass to the limit and apply the Gibbs inequality to the lists $beta_e$. This gives the lower bound.
+
+*Upper bound in characteristic zero.* Consider a polynomial $f_i$ of #result("3.3") of degree $d_i$ which is nonzero at $Y(alpha)$. Take its $l$th power with $N=l d_i$. Polarize in the tensor entries to get a symmetric covector, again with at most logarithmic loss. Decompose against the joint projections of #result("15.1"). Every contributing tuple $lambda$ has normalized lists $q_e=lambda_e\/N$ dominated by $p_e^i$. In fact its coefficient in the network substitution is nonzero by the commutant argument there, and all counts in the power satisfy that dominance by the exterior degrees.
+
+On the power of the contracted tensor, the joint projection inserts $R_(lambda_e)$ at each end of every edge. To see this first use a permutation of the copies on each child subtree. Move simultaneous permutations of physical legs through the identical vertex copies, leaving the prescribed permutations on the edges as in Section 14. Equivalently, apply the subtree operators from the root outwards and move each across its child component. By linearity this inserts one projector per edge. Each can be inserted twice, since it is a symmetric idempotent intertwining the pairing powers.
+
+The incidence changes commute with these projections and are integral. Apply #result("16.2") to each vertex. On a pairing only words of counts dominated by $lambda_e$ can occur, so their orders are at least $N q_e dot alpha_e$. Thus for at least one contributing tuple
+$ frac(v(f_i (Y(alpha))),d_i)>= sum_x c_(A_x)(q_(partial x))+sum_e q_e dot alpha_e-O(log(N+1)\/N). $
+Pass to a convergent subsequence of tuples and use lower semicontinuity. This gives one tuple per surviving $f_i$. Mix them using an optimum in #result("3.3"). Convexity bounds the resulting costs by their averages. The old average probability lists dominate the new ones, so the entropy sum can only increase. This proves the upper bound, and equality forces identical average lists by strict Schur concavity.
+
+*Positive characteristic.* Both formulas depend on just the orders of finitely many integer polynomials in the vertex entries. Indeed #result("3.3") and the local invariant lists require only finitely many Gauss coefficient orders. The optimization on either side is over a fixed compact polytope of mixture weights, possibly with matching constraints. As finite orders converge and missing orders tend to infinity, the optimal values and unique probability tuples converge. Test the surviving mixtures for one direction. For the other take limits of optimizers, whose weights on missing coordinates must tend to zero and whose costs there are eventually nonnegative.
+
+We detail the approximation of these orders by characteristic-zero orders. Extend the given field in characteristic $p$ so that it has an element of order one. Lift to a field of characteristic zero with a valuation whose residue field contains the given field. For example extend the $p$-adic valuation by independent Gauss variables of order zero for a transcendence basis and pass to an algebraic closure. Extend the given valuation to that residue field. Compose the valuations, testing the residue order on units of the first ring. Lift all entries and the element of order one, denoting the latter lift by $t$. The prescribed order comparisons to rational multiples of $v(t)$ hold for the composite valuation, with a zero polynomial value downstairs satisfying every finite lower bound. Also $v(p)>M v(t)>0$ for all positive integers $M$.
+
+Each finite set of these comparisons is realized in an algebraic closure of $QQ_p$ by quantifier elimination #citekey("Mar") for algebraically closed valued fields of mixed characteristic $(0,p)$. Normalize by $v(t)=1$, and add independent Gauss variables for the fixed edge orders. This gives the required approximation with real valuations, concluding the proof.
+]
+
+== An inverse for a single tensor
+
+Take a nonzero $A in H ⊗ limits(⨂)_i V_i$. On a star put $A$ at its center, with $H$ passive, and use identities at the leaves. For decreasing probability lists $p_i$ use the edge moduli of #result("I"), and independent generic basis changes as in #result("16.1"). Call the result $Y_A (p;s)$. The leaf transformations may be omitted since they are integral isomorphisms.
+
+#cor("16.3", [Recovery of the local cost])[
+For any positive arm lengths,
+$ -Pi_(w,s)(Y_A (p;s)) &= min_q (sum_i w_i D(q_i||p_i)+s c_A (q)), \
+ c_A (p)&= lim_(s arrow.r 0^+) frac(-Pi_(w,s)(Y_A (p;s)),s). $
+Over the trivially valued complex field, $c_A$ vanishes on the moment polytope of the orbit closure and is infinite elsewhere. Thus these measurements recover precisely that polytope in this case.
+]
+#proof[
+The cost of an identity leaf is zero on the whole ordered simplex. Pair its minors with the corresponding exterior covectors to get the uniform distribution on each prefix at cost zero. These distributions span the ordered simplex and integrality prevents negative costs. This gives the first formula by #result("16.1"). Zero entries follow by a limit as in #result("I"), using compactness on the right and the Gauss formula on the left. There is always a finite trial at the tuple concentrated on first letters. The second identity follows by lower semicontinuity and compactness, since the relative entropy sum vanishes only at $p$. At finite cost use $q=p$ for the upper bound.
+
+For clarity the complex moment polytope consists of the ordered one-leg spectra on the active legs of unit tensors in the cone over the projective orbit closure under $product_i GL(V_i)$. By the highest weight criterion #citekey("BFG"), its rational points are the normalized highest weights of homogeneous polynomial tests nonzero on that orbit. Evaluating an invariant on the standard row wedges gives such a test, using the lower triangular convention. Nonzero generic evaluation means precisely that the test is nonzero somewhere on the orbit. Conversely the prefix determinant spanning formula in #citekey("BFG") supplies a nonzero product of prefix determinants with physical slots selected. Replacing each determinant by the pairing with the corresponding exterior covector gives an integral invariant of the required shape. Thus the cost domain is the moment polytope by closedness and rationality, and every surviving order is zero.
+]
+
+For instance, take a nonsingular matrix $A$ with Smith orders $beta_j$ and arms of lengths $a,b$. With positive lists $p,r$, the two-leg rule gives
+$ Pi_(w,s)(Y_A ((p,r);s))=(a+b) log sum_j p_j^(a\/(a+b)) r_j^(b\/(a+b)) exp(-s beta_j\/(a+b)). $
+Indeed the three ordered lists of Smith orders add entrywise. Cauchy–Binet gives the prefix bounds, attained by the generic changes since they can be specialized to match Smith bases. The same formula holds with zeros by continuity. Thus $c_A (p,r)$ is infinite unless $p=r$, by strictness in Hölder's inequality. On the diagonal it equals $sum_j p_j beta_j$. The domain remembers the equality of the two spectra and the values on it determine every Smith order, by taking uniform lists on successive prefixes.
+
+== Restriction to a projective variety
+
+Work over $CC$ with the trivial valuation. At each vertex choose a nonzero irreducible closed cone $X_x$ in its tensor space, stable under all incidence groups. Keep the sizes of #result("3.2"). Let $Y$ be the projective closure of the nonzero contractions of these cones, using identity pairings. On a star rooted at its center we can take a single orbit closure at the center and unrestricted matrices at the leaves. Then $Y$ is that projective orbit closure, including any passive index.
+
+Use two measures on $Y$. On the complex points take normalized Fubini–Study volume on the smooth locus. On the nonarchimedean analytification take the Monge–Ampère measure of the restricted metric, divided by $deg Y$. Let $eta_Y (p)$ be the point of #result("I") formed using independent generic points of the cones, their joint function field trivially valued, and the same independent diagonal variables. The leading entry bound in Section 15 still holds since the incidence changes can select nonzero coordinates. Write $Xi_Y (p)$ for its affine representative.
+
+#theorem("16.4", [Marginal law on a variety])[
+Let $Z$ represent a Fubini–Study random point of $Y$ by a unit vector. Its joint cut spectra have support
+$ Sigma_Y={q:q_(partial x) in Delta (X_x) " for every "x}, $
+where $Delta$ is the moment polytope for the active incidence groups. With positive lengths,
+$ -Pi_(w,s)(Xi_Y (p))=min_(q in Sigma_Y) sum_e w_e D(q_e||p_e). $
+The normalized Monge–Ampère measure is the law of $eta_Y (Lambda(Z))$. The map $eta_Y$ is a homeomorphism from $Sigma_Y$ onto the support. The relative spectrum in #result("H") on $Y$ uses this same $Z$ in place of the Haar vector.
+]
+
+#proof[
+*The restricted section norms.* The incidence groups may be replaced by all endomorphisms by density. For any vertex $x$ of a contracted tensor, apply arbitrary maps from the physical space of each complementary branch to the corresponding incidence space. The resulting tensor belongs to $X_x$. This closed condition persists on the affine cone of $Y$ and over extensions. In a minimal representation the branch maps out of the incidences have full column rank, so their left inverses recover the vertex, padded with zeros, in $X_x$. Thus the #link(<section-norm>)[section norm formula] holds on $Y$ with the coefficients restricted to $product_x X_x$. Their absolute values are one for nonzero restrictions and zero otherwise. For the upper bound a vanishing coefficient stays zero and an integral evaluation has absolute value at most one. Generic vertices give the reverse bound. In all sufficiently large degrees the restrictions of forms give all sections by Serre vanishing.
+
+*Dimensions in each degree.* For a cone $X_x$ let $m_x (bold(lambda)_(partial x))$ be the multiplicity of the indicated tuple of Schur modules in the span of the $N$th powers of its elements. In the span $S_N (Y)$ of the powers from $Y$, the joint component of #result("15.1") has dimension
+$ d_(bold(lambda))=product_x m_x (bold(lambda)_(partial x)). $ <network-multiplicity>
+
+Indeed the vertex span is invariant under the incidence groups. In Schur–Weyl coordinates its multiplicity space lies in
+$ (H_x^(⊗ N) ⊗ limits(⨂)_(e in partial x) [lambda_e])^(frak(S)_N), $
+where brackets denote the Specht module. The global span is the contraction of the tensor product of the vertex spans. Identity pairings match equal shapes and contract their Schur factors by perfect duality, leaving contraction of these multiplicity spaces along the Specht factors. Take real orthogonal models for the latter. Each resulting vector belongs to the stated joint component since the subtree map across each cut intertwines the slot permutations.
+
+For fixed shapes this last contraction is injective. In the inner product of two outputs, sum first over the physical slots at a leaf. The resulting operator on its Specht factor commutes with permutations, hence is scalar, with trace the inner product of the two leaf vectors. Remove that leaf and repeat. Thus inner products of pure inputs are multiplied by $product_e (dim [lambda_e])^(-1)$, giving the #link(<network-multiplicity>)[dimension formula].
+
+*Limit law.* Put $r=dim Y$, $D_N=dim S_N (Y) ∼ (deg Y) N^r\/r!$, and write $mu$ for the complex probability on $Y$. We claim that the mean projector onto $Z^(⊗ N)$ differs from $I_(S_N (Y))\/D_N$ by a quantity tending to zero in trace norm. First integrate only over a compact subset $K$ of the smooth locus, obtaining $A_N$. For unit representatives $z$ of points of $K$,
+$ integral_Y abs(⟨ z,y ⟩)^(2N) dif mu(y) ∼ frac(r!, (deg Y) N^r) $
+uniformly. In affine coordinates at $z$, write $Y$ locally as a graph over its orthonormal tangent coordinates $u$. The integrand is $(1+norm(u)^2+O(norm(u)^4))^(-N)$ and the volume density at zero is $r!\/((deg Y) pi^r)$ by the projective degree formula #citekey("BL"). Rescale by $sqrt(N)$ and integrate the limiting Gaussian. Compactness gives uniform graph bounds and exponential decay off these neighborhoods.
+
+Thus $D_N "tr"(A_N^2)<=mu(K)+o(1)$ by integrating the squared overlaps. Cauchy–Schwarz bounds the squared trace norm of $A_N-I\/D_N$ by $1-mu(K)+o(1)$. The omitted part has trace norm $1-mu(K)$. Exhaustion proves the claim. The Schur–Weyl concentration in #result("15.1") now gives
+$ sum_(bold(lambda)) frac(d_(bold(lambda)),D_N) delta_(bold(lambda)\/N) arrow.r "law"(Lambda(Z)). $
+
+Each occurring tuple lies after normalization in $Sigma_Y$ by #citekey("BFG"), Theorem 2.4, applied at every vertex. Conversely each rational point of that polytope occurs in some degree by the same criterion and the #link(<network-multiplicity>)[product formula]. Take a common multiple of the local degrees, raising the polynomial tests to powers. Every further multiple still works. Its probability there is at least $1\/D_N$, so the exponential concentration excludes points outside the compact image of the spectra on $Y$. That image is the support by density of the smooth locus. Rational density proves the equality.
+
+*The metrics.* At the generic vertices the cost functions of #result("16.1") are zero on the local moment polytopes and infinite elsewhere. The proof of #result("16.3") applies since a test survives precisely when nonzero somewhere on the cone, and generic incidence changes preserve genericity. This proves the relative entropy formula and identifies its optimizer with the tuple of #result("3.3"), including at zero entries by continuity. On $Sigma_Y$ the optimizer recovers the input, proving injectivity.
+
+Finally in the joint decomposition a component contributes only counts dominated by its shapes, and always contributes its own shapes for a nonzero dual vector. For the latter property vary the incidence changes on both sides of each diagonal pairing. The coefficient at the shape inserts the word projection of #result("15.1"), whose two-sided span contains the shape projection. Thus vanishing of this coefficient annihilates the component. Consequently for every symmetric concave $g$ the coefficient norm $B_(g,N)$ in a dual joint basis has diagonal entries $exp(-N g(bold(lambda)\/N))$ with multiplicities $d_(bold(lambda))$. The limit law proves the relative spectrum assertion. The #link(<coefficient-derivative>)[coefficient variation] and the two-sided volume comparison of #result("I") apply verbatim with these probabilities and $eta_Y$. In the derivative formula #citekey("BGM") the normalization $1\/(N D_N)$ divides the measure by $deg Y$, as required.
+]
+
+#cor("16.5", [Identical Gauss values and different energies])[
+Take two active spaces $CC^2$ and a passive space $CC^4$ with orthonormal basis $h_(i j)$, $i,j=1,2$. Consider the projective orbit closures of
+$ A=sum_(i,j) h_(i j) ⊗ e_i ⊗ e_j, quad B=sum_i h_(i i) ⊗ e_i ⊗ e_i $
+under the two active groups. All scalar values in #result("16.3") agree. Yet the energies of the two restricted metrics relative to $phi_0$, multiplied by $s\/((w_1+w_2) deg Y)$, are $1\/3$ and $127\/360$, respectively.
+]
+#proof[
+For $A$ the cone consists of products of two matrices of size two after grouping each active index with its matching passive index. For $B$ it consists of two independent slices of rank at most one, the other slices zero. In both cases all pairs of spectra occur. For $A$ take diagonal matrices. For $B$ use equal slice norms and vary independently the overlaps between the two left factors and between the two right factors. This proves agreement by #result("16.3").
+
+By #result("16.4") and #citekey("BE") it suffices to compute the mean entropy on either leg. For $A$ the Segre embedding gives product Fubini–Study probability since its form is the sum of the two pullbacks. Use the two-by-two mean in #result("H").
+
+For $B$ use the #link(<network-multiplicity>)[joint dimensions]. In degree $N$ split off degree $l$ on the first slice. Since the slices are independent rank-one cones, the span on each active leg is
+$ "Sym"^l CC^2 ⊗ "Sym"^(N-l) CC^2. $
+The two legs give a tensor product. The block therefore has dimension $(l+1)^2 (N-l+1)^2$. On either leg the two-row shapes $(N-k,k)$ for $0<=k<=min(l,N-l)$ occur once each, with dimension $N-2k+1$, by the Clebsch–Gordan rule. Indeed multiplying the two sums of monomials in the diagonal characters gives precisely this decomposition.
+
+Taking Riemann sums, $t=l\/N$ has limiting density $30 t^2 (1-t)^2$. Given $t$, the two smaller eigenvalues have independent limiting densities $(1-2x)\/(t(1-t))$ on $0<=x<=min(t,1-t)$. In particular the determinants $x(1-x)$ are positively correlated since their common conditional mean $t(1-t)\/2$ varies. Either smaller eigenvalue has density
+$ (1-2x) integral_x^(1-x) 30 t(1-t) dif t=frac(5,2)(3(1-2x)^2-(1-2x)^4). $
+Integrate the binary entropy against this density. By symmetry integrate $-x log x$ against the same polynomial from zero to one, giving $127\/360$.
+]
+
+= Unrestricted partition rank <unrestricted>
 
 == Partition rank with crossing cuts
 
@@ -3539,13 +3751,13 @@ $ lim_(N arrow.r infinity) frac(1,N) log R_(cal(E))(T^(⊠ N))
 In particular the unrestricted limit exists in every order in characteristic zero. The rate is invariant under field extension. The finite estimate and limit hold also for border partition rank.
 ]
 
-For noncrossing cuts the equality of rates follows from #result("6.9"). For crossing cuts the projections in #result("13.1") need not commute. The issue is cancellation between summands of small ranks measured on different cuts. We first control such cancellations over the complex numbers.
+For noncrossing cuts the equality of rates follows from #result("6.2"). For crossing cuts the projections in #result("15.1") need not commute. The issue is cancellation between summands of small ranks measured on different cuts. We first control such cancellations over the complex numbers.
 
 == Subspaces on overlapping sets of indices
 
 Take finite-dimensional complex Hilbert spaces $H_i$ and write $H_S=limits(⨂)_(i in S) H_i$. For $R subset.eq S$ write $X_R^S$ for extension of an operator by the identity on $H_(S without R)$. Use $1$ for identity operators and $P_U$ for orthogonal projection onto $U$. Inequalities are in the positive semidefinite order.
 
-#lemma("13.4", [A bound for a sum of subspaces])[
+#lemma("17.1", [A bound for a sum of subspaces])[
 For each nonempty proper subset $S$ fix $U_S subset.eq H_S$ of dimension $r_S$, zero for $S in.not cal(E)$. There are operators $0<=X_S<=1$ on $H_S$, also zero off $cal(E)$, with
 $ "rank" X_S<=r_S+kappa_k sum_(S subset.neq J subset.neq I) r_J, $ <rank-certificate>
 where $kappa_k$ depends only on $k$. For every nonempty $S subset.eq I$, putting $X_I=0$, one has
@@ -3617,7 +3829,7 @@ Put $X=T^(⊠ N)$ and $H_i=V_i^(⊗ N)$ for the original leg spaces $V_i$. The s
 $ p^(-1) exp(N H(lambda\/N))<= f_lambda <= exp(N H(lambda\/N)). $
 Indeed the dimension of the commutant is polynomial by counting pairs of words up to permutation, and the dimension estimates are the tableau bounds of #result("5.4").
 
-*The upper bound.* For one cut, the proof of #result("13.1") identifies the forms with $-log norm(P)_e>=t$ with the annihilator of the components of the symmetric power whose shape on that cut satisfies $N H(lambda\/N)<t$. For $t>a_N$ the intersection of all these spaces of forms annihilates $X$. Hence $X$ is a sum over the cuts of tensors in the corresponding low components. Each has rank on its own cut at most $p exp(t)$ by the dimension bound. Let $t$ decrease to $a_N$. This upper bound holds over the original field as well. The component projections are rational matrices, and membership in the sum is a linear system over the ground field.
+*The upper bound.* For one cut, the proof of #result("15.1") identifies the forms with $-log norm(P)_e>=t$ with the annihilator of the components of the symmetric power whose shape on that cut satisfies $N H(lambda\/N)<t$. For $t>a_N$ the intersection of all these spaces of forms annihilates $X$. Hence $X$ is a sum over the cuts of tensors in the corresponding low components. Each has rank on its own cut at most $p exp(t)$ by the dimension bound. Let $t$ decrease to $a_N$. This upper bound holds over the original field as well. The component projections are rational matrices, and membership in the sum is a linear system over the ground field.
 
 *The high components.* For a threshold $a$ put $D=p^(k+2) (N+1)$ and for $1<=j<=k$ set
 $ b_j=exp(a)\/(p D^(j-1)). $
@@ -3636,7 +3848,7 @@ The first bound applies to every $R in cal(E)$. Both operators commute with the 
 $ "dist"(Z,W + {Y:R_(cal(E))(Y)<=r})>=1-o(1) quad "for" quad r<b_k. $ <excluded-ranks>
 Take any point in this sum. It belongs to a subspace
 $ U_I=sum_(S in cal(E)) U_S ⊗ H_(I without S), quad V'_S subset.eq U_S, quad dim U_S<=dim V'_S+r. $
-Use zero spaces at other proper subsets. Apply #result("13.4"). Its positive contractions $X_S$ vanish outside $cal(E)$. We claim that
+Use zero spaces at other proper subsets. Apply #result("17.1"). Its positive contractions $X_S$ vanish outside $cal(E)$. We claim that
 $ l_S:="tr"((1-P_(W_S))X_S)\/b_(abs(S))=o(1) $
 on every allowed subset.
 
@@ -3661,7 +3873,7 @@ For any field of characteristic zero embed the finitely generated subfield of en
 
 For $X$ a complex unit tensor let $h_e (X)$ be the entropy of the squared singular values at cut $e$, which may belong to any family as in #result("J").
 
-#cor("13.5", [The lower quantum functionals])[
+#cor("17.2", [The lower quantum functionals])[
 For any nonzero complex tensor $T$ the log rate of #result("J") is at least
 $ min_w sup_g sum_(e in cal(E)) w_e h_e (g T\/norm(g T)_"F"), $
 where $w$ ranges over probability weights on the allowed cuts and $g$ over invertible changes on the individual legs. In particular the ordinary partition rank of the $N$th power of the determinant tensor on $k$ sites is between $c k^N$ and $k^N$ for a constant $c>0$, where $k$ is the size of the determinant.
@@ -3669,7 +3881,7 @@ where $w$ ranges over probability weights on the allowed cuts and $g$ over inver
 The inner supremum is the log of the lower quantum functional #citekey("BCF"), Definition 2.15, with natural logarithms. The case of the four-site determinant is discussed there in the introduction. Its one-copy partition rank is three by Lampert and Moshkovitz #citekey("LaM"), Theorem 3.
 
 #proof[
-*One tensor.* There is a constant $C$ depending only on $k$ such that if a tensor of partition rank $r$ on the allowed cuts approximates $X$ within Frobenius error $delta<1$, on some allowed cut the first $C r$ squared singular values of $X$ have total mass at least $(1-delta^2)\/C$. Indeed take the spaces $U_S$ of dimensions at most $r$ from a decomposition of the approximant, using zero outside $cal(E)$. The squared norm of the projection of $X$ onto their extended sum is at least $1-delta^2$. By #result("13.4") the operators have ranks $O_k (r)$, vanish outside the family and one has expectation at least $(1-delta^2)\/(2 abs(cal(E)))$ on $X$. Use the variational characterization of sums of the largest eigenvalues of the reduced density matrix.
+*One tensor.* There is a constant $C$ depending only on $k$ such that if a tensor of partition rank $r$ on the allowed cuts approximates $X$ within Frobenius error $delta<1$, on some allowed cut the first $C r$ squared singular values of $X$ have total mass at least $(1-delta^2)\/C$. Indeed take the spaces $U_S$ of dimensions at most $r$ from a decomposition of the approximant, using zero outside $cal(E)$. The squared norm of the projection of $X$ onto their extended sum is at least $1-delta^2$. By #result("17.1") the operators have ranks $O_k (r)$, vanish outside the family and one has expectation at least $(1-delta^2)\/(2 abs(cal(E)))$ on $X$. Use the variational characterization of sums of the largest eigenvalues of the reduced density matrix.
 
 *Powers.* At each cut the squared singular values on the power are product probabilities. For fixed $eta>0$, sets of size at most $exp(N(h_e (X)-eta))$ have mass tending to zero, by the law of large numbers for the information of a random letter. Hence the log rate is at least $min_e h_e (X)$. This applies to every normalized $g T$. It also applies to rational mixtures of their entropy vectors by taking a product with the corresponding multiplicities. This product is equivalent under local basis changes to a power of $T$, and entropies add. Take the closed convex hull and apply minimax.
 
@@ -3678,10 +3890,10 @@ For the determinant the nonzero squared singular values after normalization are 
 
 == Valued fields and crossing cuts
 
-Keep the family of #result("J"). Write $T_N=T^(⊠ N)$ and let $C_s (T_N)$ denote the cost in #result("6.9") using these cuts, with unit exponents $xi_e$ and zero shifts. Use the same definitions of the matrix norms and $I_w$ at scale $s>0$, allowing valued extensions in the sup norms. For $b>=nu(T)$ set
+Keep the family of #result("J"). Write $T_N=T^(⊠ N)$ and let $C_s (T_N)$ denote the cost in #result("6.2") using these cuts, with unit exponents $xi_e$ and zero shifts. Use the same definitions of the matrix norms and $I_w$ at scale $s>0$, allowing valued extensions in the sup norms. For $b>=nu(T)$ set
 $ R_N (b)=min_(nu(E)>N b) R_(cal(E))(T_N-E). $
 
-#theorem("13.6", [Precision for crossing cuts])[
+#theorem("17.3", [Precision for crossing cuts])[
 If the residue characteristic is zero, both limits
 $ G(b)=lim_N frac(log R_N (b),N), quad P_s=lim_N frac(log C_s (T_N),N) $
 exist for nonzero $T$. They are invariant under valued extension and satisfy
@@ -3717,13 +3929,13 @@ If $R_N (b)=r$, the reduced vector belongs to the #link(<excluded-ranks>)[closur
 
 *Passage to rates.* Products of rational forms give superadditivity of $a_N (b)$. Hence $G(b)=sup_N a_N (b)\/N$. By the #link(<weighted-rows>)[basis formula],
 $ d_(N,s)=sup_(b>=nu(T))(a_N (b)-s N b). $
-Truncation of the Smith terms as in #result("6.22") gives $log C_s (T_N)>=log R_N (b)-s N b$ for every $b$. This proves the two identities for $P_s$, including existence. The rational formulas show extension invariance.
+Truncation of the Smith terms as in #result("6.5") gives $log C_s (T_N)>=log R_N (b)-s N b$ for every $b$. This proves the two identities for $P_s$, including existence. The rational formulas show extension invariance.
 
 Finally $G$ is nondecreasing, bounded and concave, by multiplying tests at different budgets and approximating mixing proportions by rational ones from the feasible side. Continuity at the left endpoint will give the last identity by supporting lines. Rescale to $nu(T)=0$, translating budgets accordingly. At zero, the rational tests are exactly those nonzero on reduction, giving the stated ordinary rate.
 
 After extension lift the field generated by the reduced entries to a trivially valued subfield. Lift a transcendence basis and use Hensel's lemma for the remaining finite separable extension. Thus $T=T_0+E$ with $T_0$ in this subfield and $nu(E)>=eta>0$. If $v(P(T))<=N b$ for $0<b<eta\/2$, the Taylor expansion gives a rational partial derivative $Q$ of order $l<=N b\/eta$ nonzero at $T_0$. We have
 $ h(Q)>=h(P)-N H((l\/N,1-l\/N))-l log dim V. $
-Indeed on each cut restriction to $N-l$ slots removes $l$ boxes from the possible diagrams by the branching argument in Section 12. A derivative contracts those slots and intertwines the remaining permutations. The entropy of the original list is at most the average of the retained and removed list entropies plus the entropy of the choice of list. Use the one-cut coefficient description from #result("13.1"). Consequently $h(Q)<=(N-l)G(0)$ gives right continuity as $b$ decreases to zero, concluding the proof.
+Indeed on each cut restriction to $N-l$ slots removes $l$ boxes from the possible diagrams by the branching argument in Section 14. A derivative contracts those slots and intertwines the remaining permutations. The entropy of the original list is at most the average of the retained and removed list entropies plus the entropy of the choice of list. Use the one-cut coefficient description from #result("15.1"). Consequently $h(Q)<=(N-l)G(0)$ gives right continuity as $b$ decreases to zero, concluding the proof.
 ]
 
 == The corresponding Frobenius error
@@ -3733,15 +3945,15 @@ $ tau_e (P)= -frac(1,d) log norm(P)_e, quad
  c_T (P)=frac(1,d) log frac(norm(P)_"sym",abs(P(T))). $
 The first norm is the matrix section norm with the *trivial* valuation and scale one, just as in #result("J"). The second is the ordinary Hilbert norm of the symmetric multilinear form polarizing $P$. In this formula absolute value is complex modulus. Omit forms vanishing at $T$. Write $tau(P)=min_e tau_e (P)$ in this subsection.
 
-#theorem("13.7", [Frobenius precision])[
+#theorem("17.4", [Frobenius precision])[
 Take $0<delta_N<1$ with $-log(1-delta_N^2)=o(N)$ and $-log delta_N\/N arrow.r a in [0,infinity)$. Let $r_N$ be the minimum partition rank on the allowed cuts within Frobenius distance $delta_N$ of $T^(⊠ N)$. Then
 $ lim_N frac(log r_N,N) = lim_(b arrow.r a^+) sup_(d,P:c_T (P)<=b) tau(P). $
-At $a=0$ this equals $min_e h_e (T)$ in the entropy notation of #result("13.5"). At $a>0$ one can take $b=a$ directly. As $a$ increases to infinity the rate tends to the exact log rate of #result("J").
+At $a=0$ this equals $min_e h_e (T)$ in the entropy notation of #result("17.2"). At $a>0$ one can take $b=a$ directly. As $a$ increases to infinity the rate tends to the exact log rate of #result("J").
 ]
 For singleton cuts this gives a polynomial description of the infinite-place precision curve in #citekey("YG"), Theorem 1.2.
 
 #proof[
-Write $g(b)$ for the supremum with budget $b$. It is nonnegative by using the linear form of inner product with $T$. The unnormalized scores are superadditive under products by the section norm inequality. The unnormalized cost is subadditive because the polarization of a product is an orthogonal symmetrization. Thus $g$ is nondecreasing and concave by rational mixing as in #result("13.6"), and continuous for $b>0$. Its supremum is the exact log rate by #result("J").
+Write $g(b)$ for the supremum with budget $b$. It is nonnegative by using the linear form of inner product with $T$. The unnormalized scores are superadditive under products by the section norm inequality. The unnormalized cost is subadditive because the polarization of a product is an orthogonal symmetrization. Thus $g$ is nondecreasing and concave by rational mixing as in #result("17.3"), and continuous for $b>0$. Its supremum is the exact log rate by #result("J").
 
 For a number $u$, let $L_N (u)$ be the space of forms in degree $N$ having $tau(P)>=u$, together with zero. The norm of the projection of $T^(⊠ N)$ onto their representing vectors is
 $ max_(0!=P in L_N (u)) frac(abs(P(T)),norm(P)_"sym"), $
@@ -3749,36 +3961,38 @@ with zero for an empty maximum. For $b>a$ and $u>g(b)$ it is at most $exp(-N b)$
 
 For the lower bound when $a>0$, fix a form with $c_T (P)<a$. Write $N=m d+l$, $0<=l<d$. Multiply its $m$th power by $l$ copies of the unit linear form above. The product has score at least $u_N=m d tau(P)\/N$ and evaluation divided by symmetric norm at least $exp(-m d c_T (P))$. Take the subspace $W$ in #result("J") with threshold $N u_N$. The projection off $W$ therefore has norm at least this ratio, exponentially larger than $delta_N$. After subtracting the component in $W$ and normalizing, the #link(<excluded-ranks>)[distance bound] rules out any approximant of rank less than $exp(N u_N)\/"poly"(N)$. Take the supremum and use left continuity at $a$.
 
-Finally for $a=0$ use the one-tensor estimate of #result("13.5"). On cut $e$ the squared singular values are product probabilities. For every fixed $eta>0$, sets of at most $exp(N(h_e (T)-eta))$ words carry exponentially small mass, by exponential concentration of the bounded single-letter information on its support. This contradicts the estimate if the log rate drops below the minimum entropy. Conversely at a cut attaining this minimum, keeping the Schmidt terms with information at most $N(h_e (T)+eta)$ gives exponentially small squared error. This last construction also bounds $g(b)$ by the minimum entropy plus $eta$ for all sufficiently small $b>0$, by the positive-budget case. This identifies the right limit and finishes the proof.
+Finally for $a=0$ use the one-tensor estimate of #result("17.2"). On cut $e$ the squared singular values are product probabilities. For every fixed $eta>0$, sets of at most $exp(N(h_e (T)-eta))$ words carry exponentially small mass, by exponential concentration of the bounded single-letter information on its support. This contradicts the estimate if the log rate drops below the minimum entropy. Conversely at a cut attaining this minimum, keeping the Schmidt terms with information at most $N(h_e (T)+eta)$ gives exponentially small squared error. This last construction also bounds $g(b)$ by the minimum entropy plus $eta$ for all sufficiently small $b>0$, by the positive-budget case. This identifies the right limit and finishes the proof.
 ]
 
 *Exponentially small retained mass.* There is a complementary formula when $-log(1-delta_N^2)\/N arrow.r z>0$ is finite. Write $p_e$ for the squared singular values of $T$ on cut $e$. Then
 $ lim_N frac(log r_N,N)=min_e min_(q:D(q||p_e)<=z) H(q). $
-Indeed by the one-tensor estimate of #result("13.5"), on some cut $O_k (r_N)$ words capture mass at least $(1-delta_N^2)\/C$. Conversely retaining words on one cut suffices if they capture $1-delta_N^2$.
+Indeed by the one-tensor estimate of #result("17.2"), on some cut $O_k (r_N)$ words capture mass at least $(1-delta_N^2)\/C$. Conversely retaining words on one cut suffices if they capture $1-delta_N^2$.
 
 For $p=p_e$ a type $q$ has at most $exp(N H(q))$ words of individual probability $exp(-N(H(q)+D(q||p)))$. Some type must supply the required exponent, since there are polynomially many. On a convergent subsequence with fixed cut this forces $D(q||p)<=z$ in the limit and gives the lower bound $H(q)+D(q||p)-z$ on the log rate, also bounded below by zero. Move $q$ toward a point mass on a most probable letter. The cross entropy $H+D$ cannot increase. Stop at $D=z$ or at the point mass. The resulting entropy is at most the larger of these lower bounds. For the reverse inequality take $D<z$ and use the full approximating type on that cut. Its probability is $exp(-N D+o(N))$ by Stirling. Mix with $p$ and take limits to include equality.
 
-For a shared label $T=sum_i sqrt(p_i)e_i^(⊗ k)$ with positive probabilities, the positive-budget rate of #result("13.7") is $max_(q:D(q||p)<=2a) H(q)$. For the upper bound retain the types with $D<=2a+eta$ and then decrease $eta$ to zero. For the lower bound project all legs to one common type with $D<2a$. The squared norm retained is $exp(-N D+o(N))$, so the relative error tends to zero. The normalized projection has uniform spectra of rank $exp(N H(q)+o(N))$ on every cut. Apply #result("13.5") as above and take limits.
+For a shared label $T=sum_i sqrt(p_i)e_i^(⊗ k)$ with positive probabilities, the positive-budget rate of #result("17.4") is $max_(q:D(q||p)<=2a) H(q)$. For the upper bound retain the types with $D<=2a+eta$ and then decrease $eta$ to zero. For the lower bound project all legs to one common type with $D<2a$. The squared norm retained is $exp(-N D+o(N))$, so the relative error tends to zero. The normalized projection has uniform spectra of rank $exp(N H(q)+o(N))$ on every cut. Apply #result("17.2") as above and take limits.
+
+= An optimizing tree <optimizer>
 
 == Reduction to a single tree
 
 A family is *laminar* if any two members are disjoint or nested. Each such family of cuts is realized on a tree. Take a vertex for each member and one for $I$, join each proper member to the smallest strict superset and place each site at the smallest vertex set containing it.
 
-For a laminar family the exact and valued rates are computed by the largest tree functional via #result("6.9") and #result("6.22") with unit exponents and zero shifts. The question is whether combining summands from incompatible trees can lower the rate.
+For a laminar family the exact and valued rates are computed by the largest tree functional via #result("6.2") and #result("6.5") with unit exponents and zero shifts. The question is whether combining summands from incompatible trees can lower the rate.
 
 #theorem("K", [A tree attaining the unrestricted rate])[
 Let $cal(E)$ satisfy the #link(<cut-differences>)[difference condition]. Let $R$ denote any of the following log rates for a nonzero tensor, at a fixed budget when applicable.
 
 + Exact or border partition rank in characteristic zero (#result("J")).
-+ Valuation error of order greater than $N b$ in residue characteristic zero, $b>=nu(T)$ (#result("13.6")).
-+ Frobenius error over $CC$ with exponent $b$ as in #result("13.7").
++ Valuation error of order greater than $N b$ in residue characteristic zero, $b>=nu(T)$ (#result("17.3")).
++ Frobenius error over $CC$ with exponent $b$ as in #result("17.4").
 + In either precision problem, the transform
   $ P_(s,cal(E))=sup_b (R_(cal(E))(b)-s b), quad s>0. $ <cost-transform>
   In residue characteristic zero this is the growth rate for the sum of Smith costs.
 
 Then
 $ R_(cal(E))=min_(emptyset != cal(L) subset.eq cal(E), cal(L) " laminar") R_(cal(L)). $ <tree-min>
-In particular for unrestricted partition rank in characteristic zero it suffices to minimize over the finitely many tree topologies. Both for #result("J") and for the Smith costs of #result("13.6") some minimizing weight in the interpolation formula is supported on noncrossing cuts.
+In particular for unrestricted partition rank in characteristic zero it suffices to minimize over the finitely many tree topologies. Both for #result("J") and for the Smith costs of #result("17.3") some minimizing weight in the interpolation formula is supported on noncrossing cuts.
 ]
 
 In residue characteristic zero this gives two explicit formulas. Allow edge lengths zero by continuity. With the same range of $cal(L)$ as above,
@@ -3793,7 +4007,7 @@ Two consequences for the exact rate follow at once. In a fixed format $rho$ take
 $ T=(I_2)_(12) ⊠ (I_2)_(34) ⊠ D_(13) ⊠ D_(24), quad D="diag"(1,t,t). $
 Write $x=min(b\/2,2\/3)$ and $h=H((1-x,x\/2,x\/2))$. The unrestricted precision curve is
 $ G(b)=2 min(log 2,h). $
-Indeed on each tree use budget $x$ on each copy of $D$ and zero on the other factors. By #result("6.21") the entropy targets add. A matrix factor contributes its entropy on every edge separating its ends, by the matrix formula and the support description there. The singleton targets are $log 2+h$. The targets on $12|34$, $13|24$ and $14|23$ are respectively $2h$, $2 log 2$ and $2h+2 log 2$. This gives the lower bound by #result("6.22") and #result("K"). The first two pair cuts separately give the matching upper bounds by the matrix formula. If $h<log 2$ the first split is necessary, and if $h>log 2$ the second is necessary. They cross. The same example over arbitrary valued fields is treated after #result("13.12").
+Indeed on each tree use budget $x$ on each copy of $D$ and zero on the other factors. By #result("6.4") the entropy targets add. A matrix factor contributes its entropy on every edge separating its ends, by the matrix formula and the support description there. The singleton targets are $log 2+h$. The targets on $12|34$, $13|24$ and $14|23$ are respectively $2h$, $2 log 2$ and $2h+2 log 2$. This gives the lower bound by #result("6.5") and #result("K"). The first two pair cuts separately give the matching upper bounds by the matrix formula. If $h<log 2$ the first split is necessary, and if $h>log 2$ the second is necessary. They cross. The same example over arbitrary valued fields is treated after #result("19.2").
 
 *Proof strategy.* We use two complexes. The first resolves the sum of the low components on different cuts by intersections indexed by laminar families. The second assembles a polynomial test from different high components, one for each of these families. We prove the assertion for the transform itself. Passing from separate budgets to the transform requires care since a supremum over budgets need not commute with a minimum over trees.
 
@@ -3812,13 +4026,13 @@ $ w_S (lambda)=frac(1,m)log f_lambda. $
 
 For each nonempty laminar $cal(L)$ the projections commute. There is a simultaneous component $U$ with $u_U!=0$ and
 $ w_S (lambda_S)>r'+s beta_U\/m quad (S in cal(L)), quad beta_U=-log norm(u_U), $ <high-anchor>
-using the maximum absolute entry in the valued case. Indeed choose a budget $b$ with $R_(cal(L))(b)>r'+s b$, taking $b>0$ in the complex case. Choose $a$ strictly between $r'+s b$ and this rate. Discard all simultaneous components with every weight above $a$. The remainder has rank on this family at most $"poly"(m) exp(m a)$ by the multiplicity bound of #result("J"). For all large $m$ the discarded part must therefore have norm at least $exp(-m b)$, by the definition of the rates (use error $exp(-m b)$ in #result("13.7")). Only polynomially many components occur. Thus one discarded component has $beta_U<=m b+O(log m)$, as required.
+using the maximum absolute entry in the valued case. Indeed choose a budget $b$ with $R_(cal(L))(b)>r'+s b$, taking $b>0$ in the complex case. Choose $a$ strictly between $r'+s b$ and this rate. Discard all simultaneous components with every weight above $a$. The remainder has rank on this family at most $"poly"(m) exp(m a)$ by the multiplicity bound of #result("J"). For all large $m$ the discarded part must therefore have norm at least $exp(-m b)$, by the definition of the rates (use error $exp(-m b)$ in #result("17.4")). Only polynomially many components occur. Thus one discarded component has $beta_U<=m b+O(log m)$, as required.
 
 Now use $n-q$ blocks with $0<=q<=D$ and add the weights. For $c in RR$ let $E_S (c)$ be the space where the total weight is at most $n t_S+s c\/m$. We often suppress $c$. On the factors in $S$ alone its dimension is at most
 $ p(m)^(n-q) exp(m n t_S+s c), $
 where $p$ bounds the sum of multiplicities at any cut and the number of simultaneous components for any laminar family. Take $m$ so large that $log p(m)<m(t_R-t_S)$ for all $R subset.neq S$ in the family. The next lemma uses complex Hilbert spaces. Its rational matrices also give exactness after base change in characteristic zero.
 
-#lemma("13.8", [Relations among cuts])[
+#lemma("18.1", [Relations among cuts])[
 For all large $n$ and every $c$ the following augmented complex is exact. In degree $j>=0$ take
 $ C_j=limits(⊕)_(cal(L) " laminar", abs(cal(L))=j+1) limits(⋂)_(S in cal(L)) E_S $
 over subfamilies of $cal(E)$. The differential is the alternating sum of inclusions on deleting one set, in any fixed ordering, with augmentation $C_0 arrow.r sum_S E_S$ by addition. Every boundary has a lift of norm at most a constant times its norm, uniformly in $n,c$ with the Hilbert norms. Both assertions persist on taking vectors symmetric in the blocks.
@@ -3828,7 +4042,7 @@ Write $F_S=E_S inter (sum_(emptyset != R subset.neq S) E_R)^perp$. Use subsets $
 $ norm(P_(F_S) P_(F_J))=o(1). $ <cross-angle>
 Indeed regard $F_S$ on its own sites, omitting the identity on the rest. For $R=S without J in cal(E)$ by the #link(<cut-differences>)[difference condition], its projector traced onto $R$ vanishes on the low space there and commutes with the product of the slot permutation groups. Its norm is thus at most
 $ p(m)^(n-q) exp(m n(t_S-t_R))=o(1) $
-by dividing the trace bound by the least dimension on the remaining components. The factors $exp(s c)$ cancel. The same holds on $J without S$. Apply the Cauchy–Schwarz calculation of #result("13.4") to the common indices. As in that proof the sum of any subcollection of the $F_S$ projections is bounded below by $1\/2$ on the sum of their ranges.
+by dividing the trace bound by the least dimension on the remaining components. The factors $exp(s c)$ cancel. The same holds on $J without S$. Apply the Cauchy–Schwarz calculation of #result("17.1") to the common indices. As in that proof the sum of any subcollection of the $F_S$ projections is bounded below by $1\/2$ on the sum of their ranges.
 
 This proves the norm assertion at the augmentation. Indeed the addition map times its adjoint is the sum of the $E_S$ projections, which dominates that of the $F_S$ projections.
 
@@ -3851,15 +4065,15 @@ $ "Sym"^(n-q) V inter limits(⋂)_(S in cal(L)) E_S (c) $
 in the polynomial factor, pairing forms with symmetric tensors. Write $pi_c$ for passage to the quotient. At the empty family change nothing. In a simultaneous basis at a nonempty family this keeps exactly the monomials $x^alpha$ whose polynomial exponents satisfy
 $ Lambda(alpha):=max_(S in cal(L)) Lambda_S (alpha)<=c, quad
   Lambda_S (alpha)=frac(m,s)(w_S dot alpha-n t_S). $ <monomial-level>
-Here each $w_S$ lists the weights in the basis. Both differentials descend, since multiplication by a variable cannot lower any weight and increasing the family only adds constraints. The quotient horizontal maps are dual to those in #result("13.8"), tensored with the exterior identity. Hence the quotient rows are exact in all positive horizontal degrees.
+Here each $w_S$ lists the weights in the basis. Both differentials descend, since multiplication by a variable cannot lower any weight and increasing the family only adds constraints. The quotient horizontal maps are dual to those in #result("18.1"), tensored with the exterior identity. Hence the quotient rows are exact in all positive horizontal degrees.
 
-*Norms.* Let $N_0$ be the symmetric Hilbert norm or the maximum coefficient norm in integral coordinates, using fixed norms on exterior spaces and quotient norms after applying $pi_c$. In either setting choose an isometric basis adapted to the simultaneous components. In residue characteristic zero we can use rational bases, since all rational changes preserve the lattice. A horizontal cycle at positive degree in the quotient has a lift with $N_0$ increased by a bounded factor independent of $n,c$. Over $CC$ use equality of the positive singular values for a map and its adjoint in #result("13.8"). In the valued case split the rational maps in rational bases. Tensor with the exterior identity.
+*Norms.* Let $N_0$ be the symmetric Hilbert norm or the maximum coefficient norm in integral coordinates, using fixed norms on exterior spaces and quotient norms after applying $pi_c$. In either setting choose an isometric basis adapted to the simultaneous components. In residue characteristic zero we can use rational bases, since all rational changes preserve the lattice. A horizontal cycle at positive degree in the quotient has a lift with $N_0$ increased by a bounded factor independent of $n,c$. Over $CC$ use equality of the positive singular values for a map and its adjoint in #result("18.1"). In the valued case split the rational maps in rational bases. Tensor with the exterior identity.
 
 On nonempty families define
 $ M(y)=sup_(c in RR) exp(-c) N_0 (pi_c y). $
 For a vector supported on one polynomial monomial this multiplies $N_0$ by $exp(-Lambda(alpha))$. Use maxima over the finitely many families, or equivalently Hilbert sums in the complex case up to a bounded factor. Both $partial$ and $d$ are bounded for $M$ wherever defined. Indeed they are bounded on each quotient for $N_0$, since multiplication by a fixed linear form is bounded on symmetric powers. Constants may depend on the fixed $m$.
 
-#lemma("13.9", [A simultaneous estimate for the horizontal maps])[
+#lemma("18.2", [A simultaneous estimate for the horizontal maps])[
 At every positive horizontal degree $j$, for each $y$ there is $v$ of degree $j-1$ such that
 $ M(y-partial v)<=C M(partial y) $
 with $C$ independent of $n$.
@@ -3876,7 +4090,7 @@ Lift and subtract the discrepancy. The new error is at most $K B exp(c)$ by the 
 
 On each simultaneous component use $beta=-log norm(u_"component")$, replacing infinity by one common finite value above all finite values for the families. The $beta$ are nonnegative and can only increase under refinement. Give every coordinate in a component the same $beta_i=beta$. Define $N_1$ as $N_0$ with each polynomial monomial norm multiplied by $exp(-beta dot alpha)$. Use a weighted maximum in the valued case and a weighted orthogonal basis in the complex case. The norm is independent of the adapted isometric basis. At the empty family $N_1=N_0$. Both differentials are bounded for $N_1$. For $partial$ refine the simultaneous basis first and use the increase in $beta$. For $d$ use nonnegativity.
 
-#lemma("13.10", [Contraction with two norm estimates])[
+#lemma("18.3", [Contraction with two norm estimates])[
 On every nonempty laminar family there are maps $H$ raising the chain degree by one and $Q$ supported in chain degree zero with $d H+H d=1-Q$ and
 $ N_1 (H y)&<=B_n N_1 (y), quad M(Q y)<=B_n N_1 (y), \
  M(H y)&<=B_n max(M(y),N_1 (y)), quad B_n=exp(n log p(m)+o(n)). $
@@ -3908,7 +4122,7 @@ The ordinary monomial norm is one in the valued case. Over $CC$ it is the invers
 #proof(of: [#result("K")])[
 Choose $ell in V^*$ with $ell(u)=1$ and norm one. Start with $y_0=ell^n$ on the empty family. We subtract a polynomial vanishing at $u$ to make the restrictions to the single cuts small in the norm $M$. Write $h$ for the largest cardinality of a laminar subfamily.
 
-*Increasing the size of the family.* With #result("13.10") on each summand set
+*Increasing the size of the family.* With #result("18.3") on each summand set
 $ y_j=H partial y_(j-1), quad e_j=d y_j-partial y_(j-1), quad 1<=j<=h. $
 Here $y_j$ has both horizontal and chain degree $j$. With $e_0=0$, we have
 $ e_j=-Q partial y_(j-1)-H partial e_(j-1), $
@@ -3916,14 +4130,14 @@ by commutation and $partial^2=0$. Starting from $N_1 (y_0)=1$, these identities 
 $ N_1 (y_j)+N_1 (e_j)+M(e_j)<=exp(j n log p(m)+o(n)). $
 Indeed use boundedness of $partial,d$ for $N_1$ in the defining equations, then the two estimates for $M$ in the last identity. Each step uses the exponential factor only once.
 
-*Decreasing the size.* We have $partial y_h=0$. Descend from $j=h$ to one. By #result("13.9") choose $v_(j-1)$ with
+*Decreasing the size.* We have $partial y_h=0$. Descend from $j=h$ to one. By #result("18.2") choose $v_(j-1)$ with
 $ M(y_j-partial v_(j-1))<=C M(partial y_j). $
 Replace $y_(j-1)$ by $y_(j-1)-d v_(j-1)$. Its vertical boundary is unchanged, and its new horizontal differential is
 $ d(y_j-partial v_(j-1))-e_j. $
 Thus at the end, since $d$ is bounded for $M$, we have
 $ F=ell^n-d v_0, quad F(u)=1, quad M(partial F)<=exp(h n log p(m)+o(n)). $ <witness-estimate>
 
-*Selecting one level.* In the symmetric tensors on $n$ blocks let $W_c$ be the sum of the symmetric parts of $E_S (c)$. By #result("13.8") at the augmentation, restriction of $F$ to $W_c$ has norm at most
+*Selecting one level.* In the symmetric tensors on $n$ blocks let $W_c$ be the sum of the symmetric parts of $E_S (c)$. By #result("18.1") at the augmentation, restriction of $F$ to $W_c$ has norm at most
 $ exp(c+h n log p(m)+o(n)), $
 uniformly in $c$, using #link(<witness-estimate>)[the singleton estimates]. Indeed a vector in the sum lifts with bounded norm, using rational splittings in the valued case.
 
@@ -3937,14 +4151,16 @@ Indeed their irreducible dimension is at most $exp(m n r+s(c-1))$. Restrict to t
 
 Write $h(P)$ for the least surviving entropy times the degree, over all cuts in $cal(E)$, using the trivial valuation. The #link(<section-norm>)[coefficient description] in #result("J") now gives
 $ frac(1,m n)(h(P)-s log frac(N_0 (P),abs(P(T))))>=r-frac(s h log p(m),m)-o(1). $
-The left side is bounded above by $P_(s,cal(E))$ by #result("13.7") in the complex case. In the valued case expand $P$ in a rational basis of the space of forms of score at least $h(P)$, extending it to a rational basis of all forms. Each coefficient has absolute value at most $N_0 (P)$. Hence some rational basis form has evaluation order at most $log(N_0 (P)\/abs(P(T)))$, giving the same upper bound by #result("13.6"). Take $n$ to infinity, then $m$ to infinity. This contradicts the choice of $r$ and proves #link(<tree-min>)[the formula].
+The left side is bounded above by $P_(s,cal(E))$ by #result("17.4") in the complex case. In the valued case expand $P$ in a rational basis of the space of forms of score at least $h(P)$, extending it to a rational basis of all forms. Each coefficient has absolute value at most $N_0 (P)$. Hence some rational basis form has evaluation order at most $log(N_0 (P)\/abs(P(T)))$, giving the same upper bound by #result("17.3"). Take $n$ to infinity, then $m$ to infinity. This contradicts the choice of $r$ and proves #link(<tree-min>)[the formula].
 ]
+
+= Changing the tree <comparisons>
 
 == Resolving a vertex with four branches
 
 First take four sites. Use all four singleton cuts and a subset $F$ of the three splits into pairs. Let $R_F (X;t)$ be the minimum sum of ranks with error of order greater than $t$. Write $R_F (N,b)=R_F (T^(⊠ N);N b)$, with subscript $0$ for no pair split and $i$ for just one. Thus $R_0$ is slice rank at the prescribed precision.
 
-#lemma("13.11", [Separating the three pair terms])[
+#lemma("19.1", [Separating the three pair terms])[
 Suppose
 $ X_(12)+X_(13)+X_(14)+sum_(a=1)^4 Y_a=E, quad nu(E)>t, $
 where $X_(1 j)$ has rank $r_(1 j)$ on the split $1 j$ and $Y_a$ has rank $l_a$ on singleton $a$. After a Gauss extension each $X_(1 j)$ is a sum of slices up to error of order greater than $t$, with at most
@@ -3968,30 +4184,30 @@ Indeed subtract the decompositions and replace every pair term in the first with
 
 *Four branches.* More generally take a tree with a vertex incident to four edges, with sites on all four branches and none at the vertex. Allow every cut of this tree and the additional splits in $F$ pairing the branches. Each single resolution is a tree. The same #link(<four-meet>)[comparison] holds, with all the original cuts retained.
 
-Indeed the original cuts each have a side $J$ within one branch $a$. To remove these terms group the indices by branch. On branch $a$ quotient by the sum, over its cuts, of the column space on $J$ tensored with the full space of the rest of the branch. This kills all the original terms from the two decompositions. Use #result("13.11") on the quotient spaces. Lift the new slices to the four incident cuts. Every discrepancy from the initial quotients is a sum of terms in the discarded spaces, so on each original cut its rank is at most the sum of the two original ranks there. All splittings used to lift errors are integral.
+Indeed the original cuts each have a side $J$ within one branch $a$. To remove these terms group the indices by branch. On branch $a$ quotient by the sum, over its cuts, of the column space on $J$ tensored with the full space of the rest of the branch. This kills all the original terms from the two decompositions. Use #result("19.1") on the quotient spaces. Lift the new slices to the four incident cuts. Every discrepancy from the initial quotients is a sum of terms in the discarded spaces, so on each original cut its rank is at most the sum of the two original ranks there. All splittings used to lift errors are integral.
 
-The argument also allows charging the rank on each original cut $e$ a factor $exp(N a_e)$ for arbitrary real shifts $a_e$. For the extra splits use zero shifts. It suffices that three of the four incident edges have $a_e<=0$. Indeed contract the remaining branch in #result("13.11"), permuting the labels for each term to be separated. All the extra slices then go to edges where they cost at most one per rank. Repeated cuts, if any, use the least charge.
+The argument also allows charging the rank on each original cut $e$ a factor $exp(N a_e)$ for arbitrary real shifts $a_e$. For the extra splits use zero shifts. It suffices that three of the four incident edges have $a_e<=0$. Indeed contract the remaining branch in #result("19.1"), permuting the labels for each term to be separated. All the extra slices then go to edges where they cost at most one per rank. Repeated cuts, if any, use the least charge.
 
-Use $R_F$ also for the four branches and the shifts just described. Write $G_0 (b)$ and $G_i (b)$ for the tree log rates with no extra split and one extra split respectively, as in #result("6.22") with unit exponents.
+Use $R_F$ also for the four branches and the shifts just described. Write $G_0 (b)$ and $G_i (b)$ for the tree log rates with no extra split and one extra split respectively, as in #result("6.5") with unit exponents.
 
-#theorem("13.12", [When a split is necessary])[
+#theorem("19.2", [When a split is necessary])[
 In either setting, for $T!=0$ over any valued field at $b>=nu(T)$ at most one of the three $G_i (b)$ is strictly below $G_0 (b)$. If there is such an $i$, then for every $F$, including all splits,
 $ lim_N frac(log R_F (N,b),N)=cases(G_i (b) & i in F, G_0 (b) & i in.not F). $
-At fixed $b$ the error in the normalized log rate is $O(1\/sqrt(N))$, improving to $O(log(N+1)\/N)$ under the hypotheses for general trees in #result("6.22").
+At fixed $b$ the error in the normalized log rate is $O(1\/sqrt(N))$, improving to $O(log(N+1)\/N)$ under the hypotheses for general trees in #result("6.5").
 
-The same dichotomy of limits holds for the corresponding sums of Smith costs at fixed $s>0$, with the strict inequality now between the corresponding log costs of #result("6.9").
+The same dichotomy of limits holds for the corresponding sums of Smith costs at fixed $s>0$, with the strict inequality now between the corresponding log costs of #result("6.2").
 ]
 #proof[
 For incomparable families $F,H$ the intersection has at most one split. Thus #link(<four-meet>)[the comparison] and extension invariance for trees give
 $ lim_N frac(1,N) log max(R_F (N,b),R_H (N,b))=G_(F inter H)(b), $
 using $G_emptyset=G_0$. This proves uniqueness and the result for families omitting $i$ by comparison with the family having just $i$, with the empty family immediate. The finite estimates for these families follow by the strict gap and the same comparison.
 
-*Keeping the rank on the necessary split.* Suppose $i in F$. Write $A=R_F (N,b)$ and $B=R_i (N,b)$. In an optimal decomposition for $A$ replace each pair term other than $i$ by terms on the original cuts, using the difference from an optimal decomposition for $B$ in #result("13.11"). This keeps rank at most $A$ on split $i$ with total charge on the original cuts at most $4(A+B)$. Charge the pair rank a factor $exp(N delta)$ for $delta>0$. The resulting cost on the tree with split $i$ is at most
+*Keeping the rank on the necessary split.* Suppose $i in F$. Write $A=R_F (N,b)$ and $B=R_i (N,b)$. In an optimal decomposition for $A$ replace each pair term other than $i$ by terms on the original cuts, using the difference from an optimal decomposition for $B$ in #result("19.1"). This keeps rank at most $A$ on split $i$ with total charge on the original cuts at most $4(A+B)$. Charge the pair rank a factor $exp(N delta)$ for $delta>0$. The resulting cost on the tree with split $i$ is at most
 $ exp(N delta) A+4(A+B). $ <keep-pair>
 
-Put $g=G_i (b)$ and $g_0=G_0 (b)>g$. We may assume $g>=0$. If $g<0$, the additional split cannot be used at any cost below one, giving $g=g_0$. In the common targets of #result("6.21") at budget $b$ there is a vector with all shifted entropies at least $g$ and another with all original shifted entropies at least $g_0$ and pair entropy nonnegative. Indeed the projection forgetting the pair has the original support function, by setting the internal length to zero. Mixing the second vector into the first with proportion $delta\/g_0$ gives, with $a_i=0$ initially,
+Put $g=G_i (b)$ and $g_0=G_0 (b)>g$. We may assume $g>=0$. If $g<0$, the additional split cannot be used at any cost below one, giving $g=g_0$. In the common targets of #result("6.4") at budget $b$ there is a vector with all shifted entropies at least $g$ and another with all original shifted entropies at least $g_0$ and pair entropy nonnegative. Indeed the projection forgetting the pair has the original support function, by setting the internal length to zero. Mixing the second vector into the first with proportion $delta\/g_0$ gives, with $a_i=0$ initially,
 $ G_b (a+delta e_i)>=g+delta (1-g\/g_0), quad 0<delta<g_0. $
-Apply #result("6.22") to #link(<keep-pair>)[the cost]. Its lower bound before normalization is $N G_b (a+delta e_i)-O(u_N)$ in logs, where $u_N=sqrt(N)$ or $log(N+1)$ as in the statement. The estimates there are uniform in bounded shifts. In the interior the decrease of budget costs a uniformly bounded slope by concavity and the uniform bounds on shifted entropies. At the endpoint use #result("6.20") or #result("6.9"). We also have $log B<=N g+O(u_N)$. Taking $delta=C u_N\/N$ for a sufficiently large constant $C$ forces $log A>=N g-O(u_N)$. Since $A<=B$, this proves the precision assertion.
+Apply #result("6.5") to #link(<keep-pair>)[the cost]. Its lower bound before normalization is $N G_b (a+delta e_i)-O(u_N)$ in logs, where $u_N=sqrt(N)$ or $log(N+1)$ as in the statement. The estimates there are uniform in bounded shifts. In the interior the decrease of budget costs a uniformly bounded slope by concavity and the uniform bounds on shifted entropies. At the endpoint use #result("8.6") or #result("6.2"). We also have $log B<=N g+O(u_N)$. Taking $delta=C u_N\/N$ for a sufficiently large constant $C$ forces $log A>=N g-O(u_N)$. Since $A<=B$, this proves the precision assertion.
 
 *Smith costs.* Normalize $nu(T)=0$. Write $P_i,P_0$ for the tree log costs, the suprema of $G_i (b)-s b$ and $G_0 (b)-s b$. If $P_i<P_0$, there are budgets where $G_i<G_0$ and $G_i (b)-s b$ approaches $P_i$. Indeed at a maximizing budget with equality of the curves, move a little toward a maximizer for the original tree. Concavity makes the original expression strictly larger than $P_i$ there. At a maximizing budget for the original tree the gap is always strict. This also proves uniqueness of the improving split. Use the precision limits at these strict budgets and the lower bound on the cost by $exp(-s N b) R_F (N,b)$ from Smith truncation. The matching upper bounds follow by using the indicated trees.
 ]
@@ -3999,15 +4215,15 @@ Apply #result("6.22") to #link(<keep-pair>)[the cost]. Its lower bound before no
 If all three rates equal the original rate this argument alone gives no lower bound of that size for a combination of the splits. For four sites and zero shifts, #result("K") covers this case as well in residue characteristic zero.
 
 
-*The change of split over a local field.* Take the four matrices after #result("K") over any valued field with $v(t)=1$, for instance $t=l$ over $QQ_l$. The common singleton target $log 2+h$ already exceeds the smaller pair bound whenever $h!=log 2$. The tree with the cheaper split attains the smaller bound by the same matrix calculation. Thus #result("13.12") gives $2 min(log 2,h)$ again for the unrestricted rate. At the unique budget where $h=log 2$, use monotonicity and continuity from the two sides.
+*The change of split over a local field.* Take the four matrices after #result("K") over any valued field with $v(t)=1$, for instance $t=l$ over $QQ_l$. The common singleton target $log 2+h$ already exceeds the smaller pair bound whenever $h!=log 2$. The tree with the cheaper split attains the smaller bound by the same matrix calculation. Thus #result("19.2") gives $2 min(log 2,h)$ again for the unrestricted rate. At the unique budget where $h=log 2$, use monotonicity and continuity from the two sides.
 
 == An entropy inequality for changing the tree
 
-Keep the unresolved vertex with four branches. Fix a common target $(h,b)$ on its tree in the sense of #result("6.21"). Write $h_a$ for the target on the edge incident to branch $a$. For each resolution $i$ define
+Keep the unresolved vertex with four branches. Fix a common target $(h,b)$ on its tree in the sense of #result("6.4"). Write $h_a$ for the target on the edge incident to branch $a$. For each resolution $i$ define
 $ c_i (h,b)=max{u: ((h,u),b) in cal(D)_(T,i)}, $
-the largest entropy on the new edge consistent with the same targets and budget. The maximum exists by the projection property used in #result("13.12") and compactness in #result("3.3"). Let $i(p)$ denote the partner of $p$ in the split $i$.
+the largest entropy on the new edge consistent with the same targets and budget. The maximum exists by the projection property used in #result("19.2") and compactness in #result("3.3"). Let $i(p)$ denote the partner of $p$ in the split $i$.
 
-#theorem("13.13", [Weak monotonicity for tree resolutions])[
+#theorem("19.3", [Weak monotonicity for tree resolutions])[
 For any valued field, distinct resolutions $i,j$ and any branch $p$, set $a=i(p)$ and $d=j(p)$. Then
 $ c_i (h,b)+c_j (h,b)>=h_a+h_d. $ <tree-weak>
 Equivalently, write $Pi_i (w,t;s)$ for the largest value with original lengths $w$, new length $t$ and scale $s$. For nonnegative lengths, $t>=u>=0$ and positive scales,
@@ -4022,53 +4238,53 @@ The metric inequality is sharp. For the size-$m$ diagonal on all sites the value
 #proof[
 *One of two inequalities.* We first prove
 $ c_i (h,b)>=h_a quad "or" quad c_j (h,b)>=h_d. $
-Otherwise charge the original cuts by shifts $-h_e$ and the extra edges by $-h_a,-h_d$ respectively. By #result("6.22") the original log rate is nonnegative, whereas each resolved rate is strictly negative. Subtract decompositions on these two resolutions. Use #result("13.11") as in #link(<four-meet>)[the comparison], contracting branch $p$. The pair ranks on $i,j$ go to the incident cuts $a,d$, respectively, at exactly their former charges. The third pair term is absent. This would give a strictly negative log rate on the original tree after extension, a contradiction.
+Otherwise charge the original cuts by shifts $-h_e$ and the extra edges by $-h_a,-h_d$ respectively. By #result("6.5") the original log rate is nonnegative, whereas each resolved rate is strictly negative. Subtract decompositions on these two resolutions. Use #result("19.1") as in #link(<four-meet>)[the comparison], contracting branch $p$. The pair ranks on $i,j$ go to the incident cuts $a,d$, respectively, at exactly their former charges. The third pair term is absent. This would give a strictly negative log rate on the original tree after extension, a contradiction.
 
-*Balancing the differences.* Write $D_i=h_a-c_i$ and $D_j=h_d-c_j$. If their sum is positive assume by symmetry $D_j>=D_i$. Take the $N$th power of the tensor with targets and budget multiplied by $N$. Tensor it with a wire of size $m$ between a site in branch $p$ and one in branch $a$. Add $log m$ to the targets along its original path. On the new edge this wire contributes zero in resolution $i$ and $log m$ in resolution $j$. These changes of the capacities are exact by the Minkowski formula in #result("6.21"). Indeed the wire translates the target region by its path vector, with zero budget, and the $N$-fold sum of a convex region is its dilation. The differences become
+*Balancing the differences.* Write $D_i=h_a-c_i$ and $D_j=h_d-c_j$. If their sum is positive assume by symmetry $D_j>=D_i$. Take the $N$th power of the tensor with targets and budget multiplied by $N$. Tensor it with a wire of size $m$ between a site in branch $p$ and one in branch $a$. Add $log m$ to the targets along its original path. On the new edge this wire contributes zero in resolution $i$ and $log m$ in resolution $j$. These changes of the capacities are exact by the Minkowski formula in #result("6.4"). Indeed the wire translates the target region by its path vector, with zero budget, and the $N$-fold sum of a convex region is its dilation. The differences become
 $ N D_i+log m, quad N D_j-log m. $
 Choose $log m=N(D_j-D_i)\/2+O(1)$. Both are then positive, contradicting the first step.
 
 *Duality.* For fixed $h,b$ use the two maximizing extensions on the left in #link(<tree-exchange>)[the metric inequality]. The #link(<tree-weak>)[entropy inequality] gives
 $ t c_i+u c_j >= (t-u)c_i+u(h_a+h_d). $
-Maximizing over $h,b$ gives the assertion by #result("6.21"). Conversely the same support description and separation give
+Maximizing over $h,b$ gives the assertion by #result("6.4"). Conversely the same support description and separation give
 $ c_i (h,b)=inf_(w>=0,s>0) (Pi_i (w,1;s)-w dot h+s b). $
 Indeed a separating functional at a larger new entropy must have positive coefficient there since the original target is feasible. Allow scale zero by a limit. Apply the metric inequality with $t=u=1$, evaluate its right side at the fixed target and take the two independent infima.
 ]
 
 == A single entropy region for the three resolutions
 
-Keep a vertex with four branches and no site at the vertex. We now show that the three target sets of #result("6.21") are projections of one set, after downward closure. This will lead to a finite test for comparing the values of *all tensors* on four sites.
+Keep a vertex with four branches and no site at the vertex. We now show that the three target sets of #result("6.4") are projections of one set, after downward closure. This will lead to a finite test for comparing the values of *all tensors* on four sites.
 
 We need a metric observation which holds for any number of sites. If one tree has no larger distances between the marked sites than a second tree, its value at a fixed scale is no larger either. Indeed the map from the marked sites of the second tree to those of the first extends nonexpansively to the remaining vertices. Add one vertex at a time. Its image must lie in closed balls centered at the previous images, of radii the original distances to the new vertex. These subtrees meet pairwise and hence have a common point. To see the latter fact, root the tree and take the furthest among the nearest points of these subtrees to the root.
 
 Evaluate an optimal representation on the second tree at the images in the first tree. The integral vertices have nonpositive values. The edge matrices have values at most their original costs since $L_(w,s)$ is nondecreasing in $w$, using $L_(0,s)=-s alpha_1$. The contractions at the images are integral. The assertion follows from #result("A") including invariance under valued extension.
 
-In particular for positive lengths, every maximizing target in #result("6.21") satisfies the triangle inequalities in the three entropies incident to any trivalent vertex with no site. Increase one length by $epsilon$ while decreasing the other two by $epsilon$. No distance increases. Evaluating at the old target gives the triangle inequality.
+In particular for positive lengths, every maximizing target in #result("6.4") satisfies the triangle inequalities in the three entropies incident to any trivalent vertex with no site. Increase one length by $epsilon$ while decreasing the other two by $epsilon$. No distance increases. Evaluating at the old target gives the triangle inequality.
 
 *The four-party entropy cone.* Write $h_1,dots,h_4$ for the incident entropies and $x_i$ for the three pair entropies, with $x_(a b)=x_(c d)$ for complementary pairs. Use the nonnegative cone cut out by
 $ x_(a b)<=h_a+h_b, quad x_(p a)+x_(p d)>=h_a+h_d $ <four-entropy>
 for distinct indices. This is the familiar closed entropy cone for three quantum systems and a purifying fourth #citekey("Pip") #citekey("HHR"). We recall its elementary description to make the comparison independent of any realization theorem.
 
-The cone is generated by six Bell pairs, the four-party GHZ state and a four-party perfect tensor, using entropy vectors up to scale. A Bell pair on $a,b$ has one on the cuts separating its ends and zero elsewhere. The GHZ vector has every coordinate one. The perfect tensor has incident coordinates one and pair coordinates two, as for the state in #result("13.3"). Indeed put
+The cone is generated by six Bell pairs, the four-party GHZ state and a four-party perfect tensor, using entropy vectors up to scale. A Bell pair on $a,b$ has one on the cuts separating its ends and zero elsewhere. The GHZ vector has every coordinate one. The perfect tensor has incident coordinates one and pair coordinates two, as for the state in #result("15.3"). Indeed put
 $ z=sum_a h_a-sum_i x_i. $
 Use coefficients $z_+$ on the GHZ vector, $(-z)_+\/2$ on the perfect tensor vector and
 $ (h_a+h_b-x_(a b)-z_+)\/2 $
 on the Bell pair $a,b$. These are nonnegative by #link(<four-entropy>)[the inequalities], using the second on the complementary pair when $z>0$. Summing recovers all seven coordinates.
 
-#prop("13.14", [Simultaneous extension of the entropy targets])[
+#prop("19.4", [Simultaneous extension of the entropy targets])[
 Form a region of $(h,x,b)$ using all original edge targets $h$, three additional coordinates $x_i$ and the budget $b$. Require
 $ ((h,x_i),b) in cal(D)_(T,i) quad "for each resolution " i $
-and #link(<four-entropy>)[the cone conditions] on the seven indicated coordinates. Use nonnegative entropy targets. For each resolution the support formula for $Pi_i$ in #result("6.21") is unchanged on restricting to this region.
+and #link(<four-entropy>)[the cone conditions] on the seven indicated coordinates. Use nonnegative entropy targets. For each resolution the support formula for $Pi_i$ in #result("6.4") is unchanged on restricting to this region.
 ]
 #proof[
-Take positive lengths and scale on one resolution $i$, and choose a maximizing target. Its new coordinate is $x_i=c_i (h,b)$, and the two new vertices give the triangle inequalities just proved. Write the other coordinates initially as $c_j (h,b)$ and $c_k (h,b)$. All three satisfy the second inequalities of #link(<four-entropy>)[the cone] by #result("13.13"). Replace each by
+Take positive lengths and scale on one resolution $i$, and choose a maximizing target. Its new coordinate is $x_i=c_i (h,b)$, and the two new vertices give the triangle inequalities just proved. Write the other coordinates initially as $c_j (h,b)$ and $c_k (h,b)$. All three satisfy the second inequalities of #link(<four-entropy>)[the cone] by #result("19.3"). Replace each by
 $ x_(a b)=min(c_(a b), h_a+h_b, h_c+h_d), $
 where $c_(a b)$ denotes the capacity for the split $a b|c d$. This does not change $x_i$.
 
 To verify the second inequalities survive, all three original capacities dominate $abs(h_a-h_b)$ for their indicated pairs. For $i$ this is the triangle inequality. If $i=12|34$, for instance, $c_(13)>=h_1+h_4-c_(12)>=h_1-h_3$, and likewise for the other differences. The four incident entropies themselves satisfy $h_a<=sum_(b!=a) h_b$ by the two triangles. Thus capping still leaves each pair coordinate at least the corresponding absolute differences. Now if $x_(12)$ was lowered to $h_1+h_2$, then $x_(13)>=h_3-h_1$ gives $x_(12)+x_(13)>=h_2+h_3$, and $x_(13)>=h_4-h_2$ gives the other required bound. Relabel for all other cases. Lowering a target preserves feasibility. This extends the optimizer. Take limits for zero lengths.
 ]
 
-Equivalently, projecting the region onto any one resolution and allowing smaller entropies gives its entire nonnegative target region. This follows by separation as in #result("6.21"). The extension concerns entropy inequalities only. It imposes no common set of eigenvectors on the three resolutions.
+Equivalently, projecting the region onto any one resolution and allowing smaller entropies gives its entire nonnegative target region. This follows by separation as in #result("6.4"). The extension concerns entropy inequalities only. It imposes no common set of eigenvectors on the three resolutions.
 
 == Seven tests for all tensors on four sites
 
@@ -4087,7 +4303,7 @@ It suffices to test the six wires of size two and the size-two diagonal on all s
 #proof[
 Suppress unmarked vertices of degree two, represent marked vertices by leaves at distance zero if necessary and resolve any remaining four-way vertex by a zero length. Thus the three binary resolutions with nonnegative lengths exhaust the metrics.
 
-Use #result("13.14") on the four-leaf star. For the purpose of maximizing on any one resolution $i$, the perfect tensor generator in the #link(<four-entropy>)[entropy cone] can be dropped. Replace it by two disjoint Bell pairs, both crossing $i$. They give the same four singleton coordinates and the same value two on $i$. The other coordinates can only decrease, which preserves feasibility on the other resolutions.
+Use #result("19.4") on the four-leaf star. For the purpose of maximizing on any one resolution $i$, the perfect tensor generator in the #link(<four-entropy>)[entropy cone] can be dropped. Replace it by two disjoint Bell pairs, both crossing $i$. They give the same four singleton coordinates and the same value two on $i$. The other coordinates can only decrease, which preserves feasibility on the other resolutions.
 
 Define $cal(C)_T$ by requiring that the sum of the six Bell vectors with coefficients $r_(a c)$ and the GHZ vector with coefficient $q$, at budget $b$, belong to the simultaneous region. This is a closed convex condition. The contributing edge lengths for a Bell pair sum to the distance of its ends. The GHZ vector uses every edge. This proves #link(<distance-support>)[the support formula].
 
@@ -4113,7 +4329,7 @@ For example, take a common tree and at any number of four-way vertices allow two
 
 The coordinates used in the proof are related to the planar trees and triangulations in the tropical positive Grassmannian of rank two #citekey("SW"), Section 5. We give the metric argument explicitly.
 
-#lemma("13.15", [Convexity in every triangulation])[
+#lemma("19.5", [Convexity in every triangulation])[
 Take a triangulation $D$ of the polygon of labels. The $2 k-3$ distances on its sides and diagonals are coordinates on the trees fitting the order. Their domain is the convex cone of nonnegative data satisfying the triangle inequalities on every face. In these coordinates and $s>0$, $Pi_(d,s)(T)$ is jointly convex.
 ]
 #proof[
@@ -4125,9 +4341,9 @@ Indeed the split pairing opposite labels cannot occur. Thus changing the diagona
 
 For each trivalent tree fitting the order the coordinate map on its lengths is linear and invertible. There are $2 k-3$ lengths and they are determined by the distances. For instance an internal length is half the difference of the larger and smaller four-point sums using one leaf in each branch at its ends. A pendant length follows from the three-point formula. The resulting cones meet along common contractions. Indeed after collapsing zero edges the spanned metric tree is determined by its labelled distances. One may recover it successively by attaching each new leaf to the span so far, at a distance given by the minimum of its three-point pendant lengths over pairs of old labels. The distances to the old labels determine the attachment point.
 
-*Changing a resolution.* Convexity within one cone follows from #result("6.21"). An interior wall between two maximal cones contracts one internal edge, giving four branches in cyclic order. The two resolutions are the two interval splits. Of the two pairs of opposite branches at most one pair can be joined by a chord of $D$, since chords joining both pairs would intersect.
+*Changing a resolution.* Convexity within one cone follows from #result("6.4"). An interior wall between two maximal cones contracts one internal edge, giving four branches in cyclic order. The two resolutions are the two interval splits. Of the two pairs of opposite branches at most one pair can be joined by a chord of $D$, since chords joining both pairs would intersect.
 
-Add data from the two cones. Keep the difference of their internal lengths on the longer resolution. Add the smaller length to both edges of the opposite pair joined by a chord of $D$, choosing either pair if neither is joined. This is exactly the operation on the right in #result("13.13"). It preserves the sum of distances in $D$. Indeed, for the cancelled portions a path between adjacent branches crosses one of the splits, and a path between opposite branches crosses both. Only the distances across the unchosen opposite pair decrease. By uniqueness this gives the tree of the sum of the coordinates. The metric inequality of #result("13.13") gives subadditivity across the wall, hence convexity by joint homogeneity in distances and scale.
+Add data from the two cones. Keep the difference of their internal lengths on the longer resolution. Add the smaller length to both edges of the opposite pair joined by a chord of $D$, choosing either pair if neither is joined. This is exactly the operation on the right in #result("19.3"). It preserves the sum of distances in $D$. Indeed, for the cancelled portions a path between adjacent branches crosses one of the splits, and a path between opposite branches crosses both. Only the distances across the unchosen opposite pair decrease. By uniqueness this gives the tree of the sum of the coordinates. The metric inequality of #result("19.3") gives subadditivity across the wall, hence convexity by joint homogeneity in distances and scale.
 
 It follows that the restriction to a segment crossing walls one at a time is locally convex, hence convex. Approximate arbitrary segments by such segments in the interior of the cone and use continuity.
 ]
@@ -4135,13 +4351,13 @@ It follows that the restriction to a segment crossing walls one at a time is loc
 == From entropy targets to chord weights
 
 #proof(of: [#result("M")])[
-*One supporting function.* First take a positive trivalent tree fitting the order. Choose a maximizing target $(h,b)$ in #result("6.21"). At each internal vertex the three entropies are side lengths of a triangle by the metric observation before #result("13.14"). Assign nonnegative weights to paths through the tree so that the load on edge $e$ is $h_e$, with no interleaving endpoints on the circle.
+*One supporting function.* First take a positive trivalent tree fitting the order. Choose a maximizing target $(h,b)$ in #result("6.4"). At each internal vertex the three entropies are side lengths of a triangle by the metric observation before #result("19.4"). Assign nonnegative weights to paths through the tree so that the load on edge $e$ is $h_e$, with no interleaving endpoints on the circle.
 
 To see this, first use rational entropies and multiply by a common even multiple of their denominators. Draw parallel strands along each edge in the required number. At a vertex with incident numbers $x,y,z$ connect $(x+y-z)\/2$ strands between the first two edges, and similarly for the other two pairs. Connect consecutive strands at the corresponding corners in the disk, with no intersections. No strand can close in a tree without turning back. Thus the resulting leaf paths give the required weights after division. Approximate real data by rational ones in the cone defined by the triangle inequalities, and take a convergent subsequence of the bounded path weights. The condition of no interleaving is closed.
 
 Call the resulting weights $r_(a c)$. Their chords extend to a triangulation. We have
 $ sum_e w_e h_e=sum_(a<c) r_(a c) d_(a c). $
-Thus the expression in #link(<polygon-support>)[the supremum] is linear in these polygon coordinates and the scale. It supports the value locally because the same target remains feasible as the lengths and scale vary within this topology. By #result("13.15") it supports the value on the entire cone. Take all such supports. At zero lengths approximate by positive trivalent trees of one topology. The chord weights are bounded by the singleton log dimensions and the maximizing budgets by #result("3.3"), so equality extends by taking limits.
+Thus the expression in #link(<polygon-support>)[the supremum] is linear in these polygon coordinates and the scale. It supports the value locally because the same target remains feasible as the lengths and scale vary within this topology. By #result("19.5") it supports the value on the entire cone. Take all such supports. At zero lengths approximate by positive trivalent trees of one topology. The chord weights are bounded by the singleton log dimensions and the maximizing budgets by #result("3.3"), so equality extends by taking limits.
 
 *An intermediate tree.* Put $D=sum_j d^j$ and suppose $d<=D$ entrywise. We claim that there is a tree fitting the common cyclic order with distances $d'$ satisfying
 $ d<=d'<=D. $
@@ -4157,173 +4373,6 @@ Finally apply the nonexpansive comparison to $d<=d'$ and the nonnegative chord f
 ]
 
 The common order matters even for two trees on the right. On five sites take unit lengths on splits $12,34$ for the first tree and $13,24$ for the second, with all other lengths zero. In each tree label five is at the center. The sums of distances are at least two on every pair. They dominate those of the five-leaf star with unit arms, but the widths sum to four and the star has width five. Its diagonal violates the comparison.
-
-= Prescribed vertex tensors <prescribed>
-
-In #result("I") every vertex entry was a Gauss variable. We now keep the tensors at the vertices fixed, allowing any valuations on their entries. The quantities that replace the marginal constraints are convex functions attached to the individual tensors.
-
-== The local invariant polynomials
-
-At one vertex write $A!=0$ for its tensor in $H ⊗ limits(⨂)_i V_i$. The group $product_i GL(V_i)$ acts only on the incidence spaces $V_i$. As in #result("3.1") use this representation together with one copy of $(⋀^h V_i)^*$ for every $i$ and $1<=h<=dim V_i$. For each incidence use a matrix $G_i$ of independent variables. On the exterior summands take the wedges $L_(i h)$ of the first $h$ rows of $G_i$.
-
-Take the finite integral invariant list of #result("3.1"). For an invariant $P$ of degree $d>0$ on the tensor and degrees $m_(i h)$ on the exterior summands use
-$ q^P_(i j)=frac(1,d) sum_(h>=j) m_(i h), quad c^P=frac(nu(P(A,L)),d). $
-The order is the least coefficient order in the $G_i$. Scalar matrices give $sum_h h m_(i h)=d$, so each list is a decreasing probability vector. Omit infinite costs. Define $c_A (q)$ as the least average cost of mixtures with average tuple $q$, with value $+infinity$ outside the convex hull. This function is convex and lower semicontinuous. Its domain contains the tuple concentrated on the first letter of each leg, by contraction with the first rows and selection of a nonzero physical coordinate.
-
-In fact for every multihomogeneous invariant $P$ of positive degree over $ZZ$ we have $c_A (q^P)<=c^P$, whether listed or not. To see this, write $Delta q_(i h)=q_(i h)-q_(i,h+1)$, with a terminal zero. By linear programming duality
-$ c_A (q)=sup_(b, u) (b+sum_(i,h) Delta q_(i h) u_(i h)), $
-subject to $b+sum_(i,h) Delta q^P_(i h) u_(i h)<=c^P$ on the finite list. By #result("3.1") these constraints allow simultaneous translation of $A,L$ to entry orders at least $b,u$ up to arbitrary precision, working over the Gauss field with further valued extension. Evaluation there proves the assertion and independence from the list.
-
-For example, take the two active spaces of a square matrix family $X(Q)$ in Section 8, leaving the parameter passive. At the uniform lists of size $n$ only the determinant wedges contribute. Thus
-$ c_(X(Q))("unif","unif")=sup_(B,C) (nu(B X(Q) C)-frac(v(det B)+v(det C),n))=kappa_X (Q). $
-Indeed the last wedges initially have order zero and transform by inverse determinant. Move a common scalar into $B$ to make the entry order zero and use #result("8.1").
-
-== Joining the local functions
-
-Use the incidence sizes $N_e$ of #result("3.2"). At each vertex $x$ prescribe a nonzero $A_x$. Apply independent matrices $G_(x e)$ of Gauss variables of order zero on every incidence. Contract using diagonal pairings of independent variables with finite increasing orders $alpha_(e j)$. Write $Y(alpha)$ for the resulting tensor. It is nonzero since an arbitrary coordinate of each vertex can be selected in the polynomial before evaluation.
-
-#theorem("14.1", [Prescribed vertices])[
-For $w_e,s>0$ the largest value is
-$ Pi_(w,s)(Y(alpha))=max_q (sum_e w_e H(q_e)-s sum_e q_e dot alpha_e -s sum_x c_(A_x)(q_(partial x))). $
-Here $q_e$ is the *same* decreasing probability list at both ends of $e$, and $q_(partial x)$ collects the lists at $x$. The maximizing tuple is unique and is the tuple of #result("3.3").
-]
-
-The independence condition matters. With $D="diag"(1,t)$, $v(t)=1$, generic changes in $D G_1 G_2 D$ give Smith orders $0,2$. But for
-$ G_1=mat(1,1;0,1), quad G_2=mat(1,0;-1,1) $
-the orders are $1,1$, even though each leading principal minor of both matrices is a unit.
-
-== Orders of the Schur projections
-
-For the moment $K$ has characteristic zero. Over $V=K^r$ write $R_lambda$ for the slot-permutation isotypic projector of shape $lambda$ in degree $N$, as in #result("13.1"). Use the rational matrix in word bases.
-
-#lemma("14.2", [Coefficient orders])[
-At one vertex, for partitions $lambda_i$ of $N$ of the permitted heights and $q_i=lambda_i\/N$,
-$ nu((limits(⨂)_i R_(lambda_i)) A^(⊗ N))>=N c_A (q)-O(log(N+1)). $
-The implicit constant may depend on the format and the valuation. The estimate includes positive residue characteristic.
-]
-#proof[
-*Unitary averages.* We use Schur–Weyl duality #citekey("Kos"). In fixed dimension $r$ every Haar average over $U(r)$ of a monomial of total degree $O(N)$ in entries and their conjugates is rational of order at least $-O(log(N+1))$. To verify this, integrate columns from last to first. Given the preceding columns the current one $z$ is uniform on the unit sphere in their orthogonal complement of dimension $l$. Its projector $P$ is the identity minus the sum of the preceding column projectors. For multi-indices of equal size $m$ the conditional moment is
-$ bb(E) (z^a overline(z)^b)=frac(a! b!,l(l+1) dots (l+m-1)) sum_M frac(P^M,M!). $
-Here $M$ has row and column sums $a,b$, factorials are products over entries, and $P^M$ denotes the entry monomial. Unequal sizes give zero. Indeed a standard complex Gaussian on the complement gives the numerator sum by expanding the generating function $exp(x^"T" P y)$. Its squared radius has gamma law of shape $l$, giving the denominator.
-
-The factors $b!\/M!$ are integral. The remaining denominators divide a product of factorial ratios $binom(l+m-1,m) m!\/a!$. At any fixed prime their orders are $O_r (log(N+1))$ by the factorial digit formula. Substituting the entries of $P$ introduces no denominators and does not increase total degree. After $r$ steps this proves the assertion.
-
-Write $U_N=U^(⊗ N)$, let $W_lambda$ project onto words of counts $lambda$, and denote the unitary irreducible character and dimension by $chi_lambda,d_lambda$. Then
-$ R_lambda &=d_lambda integral overline(chi_lambda (U)) U_N dif U \
- &=d_lambda integral U_N^* W_lambda R_lambda U_N dif U. $
-The first identity is character orthogonality. In the second, weight $lambda$ has multiplicity one in the unitary representation of that highest weight. The average on that factor is therefore the identity divided by $d_lambda$. The character is a Schur polynomial in the eigenvalues and hence an integral polynomial in matrix entries. The first identity bounds the denominators of the entries of $R_lambda$ as above.
-
-*Prefix determinants.* Each row of $W_lambda R_lambda$ is a combination of standard polytabloids. Indeed the projector is symmetric, preserves word counts and has just one Specht copy of that shape on those counts. In the standard polytabloid basis the same order bound holds for the coefficients by the unit triangular minor of Section 12.
-
-Use the second integral identity on all active legs. Before integration a tuple of such polytabloids on the transformed tensor power gives a product of prefix determinants in the slots, with physical coordinates selected. The resulting polynomial is an integral invariant evaluated at the generic row wedges. Indeed replace each prefix determinant of height $h$ by evaluation of the corresponding exterior covector on the indicated slots. Its shape is $q$, so the least coefficient order is at least $N c_A (q)$. Multiplying by the matrices $U_N^*$ and integrating loses only $O(log(N+1))$ by the preceding estimates. These identities are used as rational coefficient identities before substitution in $K$. This proves the bound.
-]
-
-== Matching the two bounds
-
-#proof(of: [#result("14.1")])[
-*Lower bound in characteristic zero.* Use rational mixtures of the local generators with matching averaged lists $q_e$ across each edge. Such mixtures are dense in the feasible set since the matching equations are rational. At each vertex multiply the corresponding invariant polynomials to common tensor degree $N$, using multiplicities $N theta_P\/d_P$ for local mixture weights $theta_P$ and degrees $d_P$. Take arbitrarily large common multiples to make these integers. The exterior degrees on both sides of an edge are then $N Delta q_(e h)$.
-
-Polarize in the exterior arguments separately. The denominators divide multinomial coefficients, since a monomial is replaced by the average over distinct assignments to the slots. The number of coordinates in each argument is fixed, so this loses only $O(log(N+1))$ in order. Pair the matching slots across each edge by inserting copies of the independent exterior pairing of #result("3.2"). The result is invariant under all incidence groups. After exterior substitution it is a polynomial in the contracted array alone by the argument of #result("3.2").
-
-In its evaluation at $Y(alpha)$ the coefficient of the edge monomial with counts $N q$ is the product of the local evaluations at the generic row wedges. Indeed each prefix sum is as large as possible. Thus every exterior pairing of height $h$ must use the first $h$ letters. Polarization on equal arguments recovers the original product. By the Gauss rule the order of the evaluation is at most
-$ N (sum_e q_e dot alpha_e +sum_x sum_P theta_(x P) c^(x P)), $
-where the second sum uses the local costs. In a minimizing representation with edge orders $beta_e$, pad with zero directions. The same evaluation has order at least
-$ N sum_e q_e dot beta_e-O(log(N+1)) $
-by integrality of the vertices and the order bounds on the minors. The nonzero evaluation excludes any required missing minor. Divide by $N$, pass to the limit and apply the Gibbs inequality to the lists $beta_e$. This gives the lower bound.
-
-*Upper bound in characteristic zero.* Consider a polynomial $f_i$ of #result("3.3") of degree $d_i$ which is nonzero at $Y(alpha)$. Take its $l$th power with $N=l d_i$. Polarize in the tensor entries to get a symmetric covector, again with at most logarithmic loss. Decompose against the joint projections of #result("13.1"). Every contributing tuple $lambda$ has normalized lists $q_e=lambda_e\/N$ dominated by $p_e^i$. In fact its coefficient in the network substitution is nonzero by the commutant argument there, and all counts in the power satisfy that dominance by the exterior degrees.
-
-On the power of the contracted tensor, the joint projection inserts $R_(lambda_e)$ at each end of every edge. To see this first use a permutation of the copies on each child subtree. Move simultaneous permutations of physical legs through the identical vertex copies, leaving the prescribed permutations on the edges as in Section 12. Equivalently, apply the subtree operators from the root outwards and move each across its child component. By linearity this inserts one projector per edge. Each can be inserted twice, since it is a symmetric idempotent intertwining the pairing powers.
-
-The incidence changes commute with these projections and are integral. Apply #result("14.2") to each vertex. On a pairing only words of counts dominated by $lambda_e$ can occur, so their orders are at least $N q_e dot alpha_e$. Thus for at least one contributing tuple
-$ frac(v(f_i (Y(alpha))),d_i)>= sum_x c_(A_x)(q_(partial x))+sum_e q_e dot alpha_e-O(log(N+1)\/N). $
-Pass to a convergent subsequence of tuples and use lower semicontinuity. This gives one tuple per surviving $f_i$. Mix them using an optimum in #result("3.3"). Convexity bounds the resulting costs by their averages. The old average probability lists dominate the new ones, so the entropy sum can only increase. This proves the upper bound, and equality forces identical average lists by strict Schur concavity.
-
-*Positive characteristic.* Both formulas depend on just the orders of finitely many integer polynomials in the vertex entries. Indeed #result("3.3") and the local invariant lists require only finitely many Gauss coefficient orders. The optimization on either side is over a fixed compact polytope of mixture weights, possibly with matching constraints. As finite orders converge and missing orders tend to infinity, the optimal values and unique probability tuples converge. Test the surviving mixtures for one direction. For the other take limits of optimizers, whose weights on missing coordinates must tend to zero and whose costs there are eventually nonnegative.
-
-We detail the approximation of these orders by characteristic-zero orders. Extend the given field in characteristic $p$ so that it has an element of order one. Lift to a field of characteristic zero with a valuation whose residue field contains the given field. For example extend the $p$-adic valuation by independent Gauss variables of order zero for a transcendence basis and pass to an algebraic closure. Extend the given valuation to that residue field. Compose the valuations, testing the residue order on units of the first ring. Lift all entries and the element of order one, denoting the latter lift by $t$. The prescribed order comparisons to rational multiples of $v(t)$ hold for the composite valuation, with a zero polynomial value downstairs satisfying every finite lower bound. Also $v(p)>M v(t)>0$ for all positive integers $M$.
-
-Each finite set of these comparisons is realized in an algebraic closure of $QQ_p$ by quantifier elimination #citekey("Mar") for algebraically closed valued fields of mixed characteristic $(0,p)$. Normalize by $v(t)=1$, and add independent Gauss variables for the fixed edge orders. This gives the required approximation with real valuations, concluding the proof.
-]
-
-== An inverse for a single tensor
-
-Take a nonzero $A in H ⊗ limits(⨂)_i V_i$. On a star put $A$ at its center, with $H$ passive, and use identities at the leaves. For decreasing probability lists $p_i$ use the edge moduli of #result("I"), and independent generic basis changes as in #result("14.1"). Call the result $Y_A (p;s)$. The leaf transformations may be omitted since they are integral isomorphisms.
-
-#cor("14.3", [Recovery of the local cost])[
-For any positive arm lengths,
-$ -Pi_(w,s)(Y_A (p;s)) &= min_q (sum_i w_i D(q_i||p_i)+s c_A (q)), \
- c_A (p)&= lim_(s arrow.r 0^+) frac(-Pi_(w,s)(Y_A (p;s)),s). $
-Over the trivially valued complex field, $c_A$ vanishes on the moment polytope of the orbit closure and is infinite elsewhere. Thus these measurements recover precisely that polytope in this case.
-]
-#proof[
-The cost of an identity leaf is zero on the whole ordered simplex. Pair its minors with the corresponding exterior covectors to get the uniform distribution on each prefix at cost zero. These distributions span the ordered simplex and integrality prevents negative costs. This gives the first formula by #result("14.1"). Zero entries follow by a limit as in #result("I"), using compactness on the right and the Gauss formula on the left. There is always a finite trial at the tuple concentrated on first letters. The second identity follows by lower semicontinuity and compactness, since the relative entropy sum vanishes only at $p$. At finite cost use $q=p$ for the upper bound.
-
-For clarity the complex moment polytope consists of the ordered one-leg spectra on the active legs of unit tensors in the cone over the projective orbit closure under $product_i GL(V_i)$. By the highest weight criterion #citekey("BFG"), its rational points are the normalized highest weights of homogeneous polynomial tests nonzero on that orbit. Evaluating an invariant on the standard row wedges gives such a test, using the lower triangular convention. Nonzero generic evaluation means precisely that the test is nonzero somewhere on the orbit. Conversely the prefix determinant spanning formula in #citekey("BFG") supplies a nonzero product of prefix determinants with physical slots selected. Replacing each determinant by the pairing with the corresponding exterior covector gives an integral invariant of the required shape. Thus the cost domain is the moment polytope by closedness and rationality, and every surviving order is zero.
-]
-
-For instance, take a nonsingular matrix $A$ with Smith orders $beta_j$ and arms of lengths $a,b$. With positive lists $p,r$, the two-leg rule gives
-$ Pi_(w,s)(Y_A ((p,r);s))=(a+b) log sum_j p_j^(a\/(a+b)) r_j^(b\/(a+b)) exp(-s beta_j\/(a+b)). $
-Indeed the three ordered lists of Smith orders add entrywise. Cauchy–Binet gives the prefix bounds, attained by the generic changes since they can be specialized to match Smith bases. The same formula holds with zeros by continuity. Thus $c_A (p,r)$ is infinite unless $p=r$, by strictness in Hölder's inequality. On the diagonal it equals $sum_j p_j beta_j$. The domain remembers the equality of the two spectra and the values on it determine every Smith order, by taking uniform lists on successive prefixes.
-
-== Restriction to a projective variety
-
-Work over $CC$ with the trivial valuation. At each vertex choose a nonzero irreducible closed cone $X_x$ in its tensor space, stable under all incidence groups. Keep the sizes of #result("3.2"). Let $Y$ be the projective closure of the nonzero contractions of these cones, using identity pairings. On a star rooted at its center we can take a single orbit closure at the center and unrestricted matrices at the leaves. Then $Y$ is that projective orbit closure, including any passive index.
-
-Use two measures on $Y$. On the complex points take normalized Fubini–Study volume on the smooth locus. On the nonarchimedean analytification take the Monge–Ampère measure of the restricted metric, divided by $deg Y$. Let $eta_Y (p)$ be the point of #result("I") formed using independent generic points of the cones, their joint function field trivially valued, and the same independent diagonal variables. The leading entry bound in Section 13 still holds since the incidence changes can select nonzero coordinates. Write $Xi_Y (p)$ for its affine representative.
-
-#theorem("14.4", [Marginal law on a variety])[
-Let $Z$ represent a Fubini–Study random point of $Y$ by a unit vector. Its joint cut spectra have support
-$ Sigma_Y={q:q_(partial x) in Delta (X_x) " for every "x}, $
-where $Delta$ is the moment polytope for the active incidence groups. With positive lengths,
-$ -Pi_(w,s)(Xi_Y (p))=min_(q in Sigma_Y) sum_e w_e D(q_e||p_e). $
-The normalized Monge–Ampère measure is the law of $eta_Y (Lambda(Z))$. The map $eta_Y$ is a homeomorphism from $Sigma_Y$ onto the support. The relative spectrum in #result("H") on $Y$ uses this same $Z$ in place of the Haar vector.
-]
-
-#proof[
-*The restricted section norms.* The incidence groups may be replaced by all endomorphisms by density. For any vertex $x$ of a contracted tensor, apply arbitrary maps from the physical space of each complementary branch to the corresponding incidence space. The resulting tensor belongs to $X_x$. This closed condition persists on the affine cone of $Y$ and over extensions. In a minimal representation the branch maps out of the incidences have full column rank, so their left inverses recover the vertex, padded with zeros, in $X_x$. Thus the #link(<section-norm>)[section norm formula] holds on $Y$ with the coefficients restricted to $product_x X_x$. Their absolute values are one for nonzero restrictions and zero otherwise. For the upper bound a vanishing coefficient stays zero and an integral evaluation has absolute value at most one. Generic vertices give the reverse bound. In all sufficiently large degrees the restrictions of forms give all sections by Serre vanishing.
-
-*Dimensions in each degree.* For a cone $X_x$ let $m_x (bold(lambda)_(partial x))$ be the multiplicity of the indicated tuple of Schur modules in the span of the $N$th powers of its elements. In the span $S_N (Y)$ of the powers from $Y$, the joint component of #result("13.1") has dimension
-$ d_(bold(lambda))=product_x m_x (bold(lambda)_(partial x)). $ <network-multiplicity>
-
-Indeed the vertex span is invariant under the incidence groups. In Schur–Weyl coordinates its multiplicity space lies in
-$ (H_x^(⊗ N) ⊗ limits(⨂)_(e in partial x) [lambda_e])^(frak(S)_N), $
-where brackets denote the Specht module. The global span is the contraction of the tensor product of the vertex spans. Identity pairings match equal shapes and contract their Schur factors by perfect duality, leaving contraction of these multiplicity spaces along the Specht factors. Take real orthogonal models for the latter. Each resulting vector belongs to the stated joint component since the subtree map across each cut intertwines the slot permutations.
-
-For fixed shapes this last contraction is injective. In the inner product of two outputs, sum first over the physical slots at a leaf. The resulting operator on its Specht factor commutes with permutations, hence is scalar, with trace the inner product of the two leaf vectors. Remove that leaf and repeat. Thus inner products of pure inputs are multiplied by $product_e (dim [lambda_e])^(-1)$, giving the #link(<network-multiplicity>)[dimension formula].
-
-*Limit law.* Put $r=dim Y$, $D_N=dim S_N (Y) ∼ (deg Y) N^r\/r!$, and write $mu$ for the complex probability on $Y$. We claim that the mean projector onto $Z^(⊗ N)$ differs from $I_(S_N (Y))\/D_N$ by a quantity tending to zero in trace norm. First integrate only over a compact subset $K$ of the smooth locus, obtaining $A_N$. For unit representatives $z$ of points of $K$,
-$ integral_Y abs(⟨ z,y ⟩)^(2N) dif mu(y) ∼ frac(r!, (deg Y) N^r) $
-uniformly. In affine coordinates at $z$, write $Y$ locally as a graph over its orthonormal tangent coordinates $u$. The integrand is $(1+norm(u)^2+O(norm(u)^4))^(-N)$ and the volume density at zero is $r!\/((deg Y) pi^r)$ by the projective degree formula #citekey("BL"). Rescale by $sqrt(N)$ and integrate the limiting Gaussian. Compactness gives uniform graph bounds and exponential decay off these neighborhoods.
-
-Thus $D_N "tr"(A_N^2)<=mu(K)+o(1)$ by integrating the squared overlaps. Cauchy–Schwarz bounds the squared trace norm of $A_N-I\/D_N$ by $1-mu(K)+o(1)$. The omitted part has trace norm $1-mu(K)$. Exhaustion proves the claim. The Schur–Weyl concentration in #result("13.1") now gives
-$ sum_(bold(lambda)) frac(d_(bold(lambda)),D_N) delta_(bold(lambda)\/N) arrow.r "law"(Lambda(Z)). $
-
-Each occurring tuple lies after normalization in $Sigma_Y$ by #citekey("BFG"), Theorem 2.4, applied at every vertex. Conversely each rational point of that polytope occurs in some degree by the same criterion and the #link(<network-multiplicity>)[product formula]. Take a common multiple of the local degrees, raising the polynomial tests to powers. Every further multiple still works. Its probability there is at least $1\/D_N$, so the exponential concentration excludes points outside the compact image of the spectra on $Y$. That image is the support by density of the smooth locus. Rational density proves the equality.
-
-*The metrics.* At the generic vertices the cost functions of #result("14.1") are zero on the local moment polytopes and infinite elsewhere. The proof of #result("14.3") applies since a test survives precisely when nonzero somewhere on the cone, and generic incidence changes preserve genericity. This proves the relative entropy formula and identifies its optimizer with the tuple of #result("3.3"), including at zero entries by continuity. On $Sigma_Y$ the optimizer recovers the input, proving injectivity.
-
-Finally in the joint decomposition a component contributes only counts dominated by its shapes, and always contributes its own shapes for a nonzero dual vector. For the latter property vary the incidence changes on both sides of each diagonal pairing. The coefficient at the shape inserts the word projection of #result("13.1"), whose two-sided span contains the shape projection. Thus vanishing of this coefficient annihilates the component. Consequently for every symmetric concave $g$ the coefficient norm $B_(g,N)$ in a dual joint basis has diagonal entries $exp(-N g(bold(lambda)\/N))$ with multiplicities $d_(bold(lambda))$. The limit law proves the relative spectrum assertion. The #link(<coefficient-derivative>)[coefficient variation] and the two-sided volume comparison of #result("I") apply verbatim with these probabilities and $eta_Y$. In the derivative formula #citekey("BGM") the normalization $1\/(N D_N)$ divides the measure by $deg Y$, as required.
-]
-
-#cor("14.5", [Identical Gauss values and different energies])[
-Take two active spaces $CC^2$ and a passive space $CC^4$ with orthonormal basis $h_(i j)$, $i,j=1,2$. Consider the projective orbit closures of
-$ A=sum_(i,j) h_(i j) ⊗ e_i ⊗ e_j, quad B=sum_i h_(i i) ⊗ e_i ⊗ e_i $
-under the two active groups. All scalar values in #result("14.3") agree. Yet the energies of the two restricted metrics relative to $phi_0$, multiplied by $s\/((w_1+w_2) deg Y)$, are $1\/3$ and $127\/360$, respectively.
-]
-#proof[
-For $A$ the cone consists of products of two matrices of size two after grouping each active index with its matching passive index. For $B$ it consists of two independent slices of rank at most one, the other slices zero. In both cases all pairs of spectra occur. For $A$ take diagonal matrices. For $B$ use equal slice norms and vary independently the overlaps between the two left factors and between the two right factors. This proves agreement by #result("14.3").
-
-By #result("14.4") and #citekey("BE") it suffices to compute the mean entropy on either leg. For $A$ the Segre embedding gives product Fubini–Study probability since its form is the sum of the two pullbacks. Use the two-by-two mean in #result("H").
-
-For $B$ use the #link(<network-multiplicity>)[joint dimensions]. In degree $N$ split off degree $l$ on the first slice. Since the slices are independent rank-one cones, the span on each active leg is
-$ "Sym"^l CC^2 ⊗ "Sym"^(N-l) CC^2. $
-The two legs give a tensor product. The block therefore has dimension $(l+1)^2 (N-l+1)^2$. On either leg the two-row shapes $(N-k,k)$ for $0<=k<=min(l,N-l)$ occur once each, with dimension $N-2k+1$, by the Clebsch–Gordan rule. Indeed multiplying the two sums of monomials in the diagonal characters gives precisely this decomposition.
-
-Taking Riemann sums, $t=l\/N$ has limiting density $30 t^2 (1-t)^2$. Given $t$, the two smaller eigenvalues have independent limiting densities $(1-2x)\/(t(1-t))$ on $0<=x<=min(t,1-t)$. In particular the determinants $x(1-x)$ are positively correlated since their common conditional mean $t(1-t)\/2$ varies. Either smaller eigenvalue has density
-$ (1-2x) integral_x^(1-x) 30 t(1-t) dif t=frac(5,2)(3(1-2x)^2-(1-2x)^4). $
-Integrate the binary entropy against this density. By symmetry integrate $-x log x$ against the same polynomial from zero to one, giving $127\/360$.
-]
 
 #heading(numbering: none)[References]
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
