@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 178 pages](paper.pdf) · [**Application notes** · 32 pages](notes.pdf)
+[**Paper** · 180 pages](paper.pdf) · [**Application notes** · 32 pages](notes.pdf)
 
 **First reading.** The [31-page foundation edition](#sources-and-history) collects the main theorem and proof. In the full paper read Sections 2–6, then the [path argument](paper.pdf#page=31). Start the notes with [two roots, 0 and 2](notes.pdf#page=4).
 
@@ -33,22 +33,23 @@ For the roots $0,2$ normalize $v(2)=1$ and put the indices at pairwise distance 
 | Multiplication on the order | 1/2 | 0 |
 | Evaluation on the normalization | 1/2 | 1/3 |
 
-[Theorem D](paper.pdf#page=75) explains the tripod column through the trace discriminant. In the plane, see [Theorem 12.2](paper.pdf#page=109) for multiplication and [Theorem 13.8](paper.pdf#page=126) for the exterior angle.
+[Theorem D](paper.pdf#page=75) explains the tripod column through the trace discriminant. In the plane, see [Theorem 12.2](paper.pdf#page=110) for multiplication and [Theorem 13.8](paper.pdf#page=127) for the exterior angle.
 
 * **Reconstruction.** [One copy](notes.pdf#page=31) can miss an unbounded difference in multiplication values. [Theorem 11.14](paper.pdf#page=91) recovers the largest regular value at all scales from one finite power. [Theorem 11.16](paper.pdf#page=94) treats arbitrary labelled configurations.
 * **Definability.** Over an algebraically closed valued extension, each first-order question about a labelled split order reduces to comparisons of projected determinant orders on a single finite power. Over a real closed valued extension one adds sign tests. One extra label extends the test to full integral lattices. [Theorem 11.20](paper.pdf#page=106) · [Corollary 11.21](paper.pdf#page=107)
+* **Recovery over $\mathbb Q_p$.** With $n\ge3$ labels and $p^H\mathbb Z_p^n\subseteq B$, the least tensor exponent for uniform recovery grows as $\Theta_{p,n}(\log(H+2))$. At that scale adaptivity reduces the number of projections from exponential to polynomial in $H$. [Theorem 11.22](paper.pdf#page=108) · [Corollary 11.23](paper.pdf#page=109)
 * **Real statistics.** In [one covariance model](notes.pdf#page=21), two positive sample paths have absolute alternating Morse counts **2 and 0**. Unsigned valuation vectors agree on [every power](notes.pdf#page=32). One sign test separates the paths. Finite powers decide rational semialgebraic tests on the residue flag. [Theorem 11.17](paper.pdf#page=100) · [Corollary 11.18](paper.pdf#page=103)
 * **Model construction.** For fixed $k$, matching all small profile jets of degree $d$ in fixed coordinates requires $\Theta_k(d^k)$ diagonal variances. [The construction](notes.pdf#page=23) uses classical moment methods. For $k=2$ the [exact minimum](notes.pdf#page=27) is $\binom{d+2}{2}$.
-* **Related results.** [Theorem C](paper.pdf#page=70) recovers semisimplification through matrix semi-invariants. [Theorem 11.6](paper.pdf#page=82) relates Tor lengths to the discriminant. [Theorem I](paper.pdf#page=139) identifies feasible joint marginal spectra with the support of a Monge–Ampère measure.
+* **Related results.** [Theorem C](paper.pdf#page=70) recovers semisimplification through matrix semi-invariants. [Theorem 11.6](paper.pdf#page=82) relates Tor lengths to the discriminant. [Theorem I](paper.pdf#page=140) identifies feasible joint marginal spectra with the support of a Monge–Ampère measure.
 
 ## Which tree?
 
 | Question | Result |
 | --- | --- |
-| Can crossing cuts improve asymptotic partition rank? | In characteristic zero one tree attains the unrestricted exact and border rates. [Theorem J](paper.pdf#page=149) · [Theorem K](paper.pdf#page=157) |
-| What changes with precision? | One tree still suffices for valuation error in residue characteristic zero and for Frobenius error over $\mathbb C$. The best split can change over $\mathbb Q_p$. [Theorem 17.3](paper.pdf#page=154) · [Theorem 17.4](paper.pdf#page=156) · [Theorem 19.2](paper.pdf#page=165) |
-| Which comparisons hold for every tensor? | With scales adding up, test six wires and one diagonal on four sites. A common cyclic order on the right reduces the test to distances. For compatible refinements in residue characteristic zero, shared labels suffice at degrees up to five. [Theorem L](paper.pdf#page=168) · [Theorem M](paper.pdf#page=169) · [Corollary 19.8](paper.pdf#page=174) |
-| What do separate matrix rates satisfy? | On five sites [Cohen’s Schmidt-rank cone](https://arxiv.org/abs/2612.33726) persists over any valued field at fixed precision. [Theorem 19.6](paper.pdf#page=172) |
+| Can crossing cuts improve asymptotic partition rank? | In characteristic zero one tree attains the unrestricted exact and border rates. [Theorem J](paper.pdf#page=150) · [Theorem K](paper.pdf#page=159) |
+| What changes with precision? | One tree still suffices for valuation error in residue characteristic zero and for Frobenius error over $\mathbb C$. The best split can change over $\mathbb Q_p$. [Theorem 17.3](paper.pdf#page=155) · [Theorem 17.4](paper.pdf#page=157) · [Theorem 19.2](paper.pdf#page=166) |
+| Which comparisons hold for every tensor? | With scales adding up, test six wires and one diagonal on four sites. A common cyclic order on the right reduces the test to distances. For compatible refinements in residue characteristic zero, shared labels suffice at degrees up to five. [Theorem L](paper.pdf#page=170) · [Theorem M](paper.pdf#page=171) · [Corollary 19.8](paper.pdf#page=176) |
+| What do separate matrix rates satisfy? | On five sites [Cohen’s Schmidt-rank cone](https://arxiv.org/abs/2612.33726) persists over any valued field at fixed precision. [Theorem 19.6](paper.pdf#page=173) |
 
 ## Sources and history
 

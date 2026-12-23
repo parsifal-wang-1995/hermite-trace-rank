@@ -2989,6 +2989,51 @@ It specifies $c$ modulo $t$. Indeed take the ratio $(x_3-x_1)\/(x_2-x_1)$ on vec
 
 Now ask for some $U$ with $L(U)=B$ and some such lifts for which all these polynomial values have order at most zero and the eliminated formula holds with the recorded shifts and signs. This is a sentence about the product of the orders. For every eligible $U$ its entries have orders at least $-(n-1)b$ by the inclusion in #result("11.14"). Changing lifts therefore changes polynomial values only by terms of strictly positive order. At the prescribed bound all orders and signs are correct. Conversely $U=Z g$ with $Z$ a Gauss matrix meets the bound simultaneously. Substituting $Z=U g^(-1)$ back into each transformed polynomial is integral, so its coefficient order cannot exceed the original coefficient order zero. Thus the new sentence is equivalent to the original one. The reverse translation is definable with the fixed parameters, since the reference orders use only the indicated contacts and coefficients.
 
+== How many powers over the rational $p$-adic field?
+
+Over $QQ_p$ one can quantify the recovery assertion of #result("11.14"). Normalize $v(p)=1$. The observations are the integer determinant orders themselves. The field in which a sentence is interpreted in #result("11.20") also matters even for three labels.
+
+#theorem("11.22", [Logarithmic power for a bounded conductor])[
+Fix a prime $p$ and $n>=3$. For labelled orders
+$ p^H ZZ_p^n subset.eq B subset.eq ZZ_p^n $
+the least exponent whose table determines $B$ uniformly is $Theta_(p,n)(log(H+2))$ as $H$ tends to infinity. Polynomially many table entries in $H$ suffice, allowing adaptive choices. Even one fixed first-order sentence interpreted over $QQ_p$ itself requires this order of growth.
+]
+#proof[
+*Shorter tests for integer vectors.* For $y in ZZ^n$ membership in $B$ is equivalent to
+$ d(B+"diag"(y) B)=d(B) $
+by the unit and closure under multiplication. Use the #link(<membership-cost>)[linear construction] in #result("11.14"), with $L=B$, $a=n-1$ and $z$ of maximum pair order $b>0$, treating $O^n$ separately. For entries of at most $l$ binary digits we can use $M=O(n(l+1))$ variables, with each row selecting at most three. Compute all $y_i Y$ from $Y$ by doubling, addition and negation, making copies as necessary. On label $i$ select $X$ and the variable for $y_i Y$, omitting the latter for zero.
+
+Replace the separate binary factors by $q=O(log(M+2))$ copies of $D_a$. Assign the variables distinct bit sets of the same size $k$ with none covered by the union of three others, as in #result("11.17"). Impose zeros on all words of weight less than $k$ and on unused words of weight $k$, on every label. This operation is known by the kernel rule of #result("11.4"). In the subset expansion of #result("11.14") it kills precisely the corresponding coefficients by triangularity.
+
+For each selected row now take the union of its bit sets. Divide by $z^(a k)$. The weight-$k$ terms give the same linear test as before. All higher terms are divisible by $z^a$, hence absorbed since the linear image contains $z^a$ times the coordinate lattice. Thus the projected determinant order on this kernel, corrected for row division and the equation factors $B$, gives the desired test. The unions are distinct at each label since the variables in a selected row can be recovered by containment. Each kernel projection uses a difference of two table entries. The #link(<increase-contact>)[contact formula] replaces the $q$ binary factors by $a q$ copies of $B$ with at most $2^q$ terms per entry. This proves the logarithmic bound on factors for each membership query.
+
+*Recovering the lattice.* Put $L_j={x in ZZ_p^n:p^(H-j)x in B}$ for $0<=j<=H$. Start at $L_0=ZZ_p^n$. Since $p L_(j-1) subset.eq L_j subset.eq L_(j-1)$, testing $p^n$ representatives modulo $p L_(j-1)$ gives $L_j$. Reduce the actual membership queries modulo $p^H$, using $O_p (H+1)$ digits. Integer representatives and bases are available at every step by ordinary lattice operations. This gives the upper bound, since $L_H=B$ and a larger power includes every smaller table.
+
+*An obstruction over the ground field.* Ask whether for some $x in B$ minimizing $v(x_2-x_1)$, the ratio $(x_3-x_1)\/(x_2-x_1)$ is a square. For $m>=1$, $a=2m+3$, take
+$ B(c)=ZZ_p bold(1)+p^a ZZ_p (0,1,c)+p^(2a) ZZ_p^3. $
+Use $c=p^(2m)$ or $u p^(2m)$ with $u$ an integer nonsquare unit modulo $p$ for odd $p$ and $u=3$ at $p=2$. The orders contain $p^(2a) ZZ_p^3$. The possible ratios are $c+p^a ZZ_p$. The answers differ, by reduction of the unit after division by $p^(2m)$, using modulo four at two.
+
+Take the basis $bold(1), p^a (0,1,c), p^(2a) e_3$. In power $r$ every minor, after removing the column powers of $p$, is an integer polynomial in $c$ with coefficients of absolute value at most $(3^r)!$, by determinant expansion. If $log_p ((3^r)!)<2m$, its first nonzero term has strictly least order on both inputs. Thus even the complete tables agree, which forces $r=Omega(log m)$ for distinction. Use $m=floor((H-6)\/4)$ for large $H$. Adding independent factors $ZZ_p$ gives the same conclusion for every $n>=3$ by the product observation in #result("11.21").
+]
+
+Is adaptive choice useful? Even when the exponent is large enough for complete recovery, fixing all the projections in advance can cost exponentially many measurements. Count one projected order $d_r (S)$ as one query. In each round all queries are fixed before receiving any of their answers.
+
+#cor("11.23", [Rounds and projections])[
+Keep $p,n$ fixed as above. Allow exponents at most $C log(H+2)$ for any sufficiently large fixed $C$. For deterministic recovery in at most $s$ rounds, $1<=s<=H$, the minimum worst-case total number $Q$ of queries satisfies
+$ log(Q+1)=Theta_(p,n,C)(log(H+2)+H\/s). $
+]
+#proof[
+Advance the lattice chain in blocks of length $j<=ceil(H\/s)$. From $L_i$ test representatives modulo $p^j L_i$ for membership in $L_(i+j)$. There are $p^(n j)$ such tests. Each uses polynomially many queries fixed by the representative and a maximizing pair. One can request the one-copy data and the queries for every possible pair in the same round since the subsets in the construction do not use $b$. This gives the upper bound.
+
+For the lower bound let $a=floor(H\/2)$ in $B(c)$ and vary $c$ over $ZZ_p$. The ratio calculation gives $p^a$ distinct orders. Each reply is an integer between zero and $r H n^r$ by the conductor inclusion. This is polynomial in $H$, so counting transcripts gives $Q=Omega(H\/log H)$.
+
+Each query as a function of $c$ is the minimum order of finitely many polynomials of degree at most $D=max_r r n^r$. Indeed take the maximal minors, including any extra independent labels. Over a Gauss extension it is the order of *one* polynomial of degree at most $D$, by summing those minors with independent variables of order zero as coefficients. Factor over an algebraic closure.
+
+Begin with the unit ball. On receiving $q$ queries choose $d=ceil(log_p (1+q D))$. The current ball of integral depth $i$ has $p^d$ subballs of depth $i+d$ with centers in $ZZ_p$. Their extensions are disjoint, so at least one contains no root of any of the $q$ polynomials. All answers are constant there by the ultrametric inequality. Continue on this ball. Successful recovery requires total depth at least $a$, so
+$ a<=s(1+log_p (1+Q D)). $
+Since $D$ is polynomial in $H$, combining the two bounds proves the assertion.
+]
+
 = Comparison with the plane <plane>
 
 The upper bound in #result("D") uses the junction. We give a family where removing that hypothesis changes the first derivative for every simultaneous plane functional. Throughout this section $f_s$ is any one such functional. Its values at other scales need not have been specified.
