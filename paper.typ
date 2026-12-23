@@ -1283,6 +1283,39 @@ $ f(V)>=w_j log d_j+w_k log d_k+w_i (log d_j-log d_k)-o(N). $
 Interchange $j,k$ and use $N f(T)>=f(V)+a$ by projection. Divide by $N$ to get the claim. For the last bound use $min_i w_i h_i<=sum_i w_i h_i\/3$.
 ]
 
+== An improvement for the equal-arm test
+
+We can strengthen the last estimate for the ordinary test in #result("6.13"). Use arms of length one and put $Phi=exp(f\/3)$. Let $s_0$ be the slice rank over the algebraic closure. For a trilinear array this is the least total number of coordinates, counted on the three legs, whose slices cover the support in some bases. Indeed the individual vector factors of a slice decomposition can be put into coordinate spans.
+
+#cor("6.14A", [Triangular blocks])[
+For an ordinary trilinear tensor $T$ over any field, and integers $h,D>=1$,
+$ s_0 (T)>= D h 3^h quad ==> quad Phi(T)^3>= D^2 h^3 3^(2h-2). $ <block-bound>
+
+For the semistable $n times n times n$ tensors of #result("6.13"), uniformly in the tensor, field and functional,
+$ (1\/(9 log 3)-o(1)) n^2 log n <= Phi(T)^3 <= n^3. $
+Moreover $f(T)-2 log n$ has an absolute lower bound $(log 3)\/64$ for $n>=2$. These lower bounds also hold for primitive valued tensors with such a reduction.
+]
+
+#proof[
+*Independent entries.* Extend to an algebraically closed field by #result("2.4"). Write $T$ as a bilinear map $U times V arrow.r A$. Consider $m$ prescribed distinct pairs $(i,j)$ using $b$ first labels. If
+$ 2(m-1)+b<=s_0 (T), $
+then for generic choices of vectors $u_i,v_j$ the $m$ values $T(u_i,v_j)$ are independent.
+
+First, the locus of $u$ with $"rank" T(u,-)<=r$ has codimension at least $s_0 (T)-2r$. This is the tangent-space argument of Cohen and Moshkovitz #citekey("CM"). On a largest component take a smooth point of maximal rank $r'<=r$. Along its tangent space all maps send the kernel at that point into the image there, by differentiating the $(r'+1)$-minors in adapted bases. Thus on the tangent space and kernel the values are in an $r'$-space. Covering the other coordinates costs the codimension of the component plus $r'$ slices, proving the bound.
+
+Consequently the span of $b$ generic $u_i$ avoids the locus for $r=m-1$ except at zero, by projective dimension. Fix these independent $u_i$. Let $C$ have columns the $m$ selected values, choosing the $v_j$ to maximize its rank. If $C$ has a nonzero relation $(a_(i j))$, vary a single $v_j$ with a nonzero coefficient in this relation. The same tangent calculation sends the relation into the image of $C$. Hence
+$ T(sum_i a_(i j)u_i,V) subset.eq "im" C, $
+contradicting the choice of the first vectors. Use zero coefficients at unselected pairs.
+
+*The selection.* Use $h$ groups on each input. For $0<=i<h$ take group sizes $3^i$ and $D 3^(h-1-i)$ respectively. Select all pairs of groups $i<=j$. Then
+$ b=(3^h-1)\/2, quad m=D sum_(i<=j) 3^(h-1+i-j)=D ((2h-1)3^h+1)\/4. $
+Thus the #link(<block-bound>)[hypothesis] gives independence. Apply a map on the output sending selected values in equal groups to distinct basis vectors and the other selected values to zero. On input groups $i,j$ put weights $i,-j$. All remaining terms have nonnegative weight. Extract weight zero by the power argument of #result("6.4"). This gives a full direct sum of $h$ blocks. Each block is the product of wires of the two group sizes joining the output to the respective inputs, so each contributes $(D 3^(h-1))^(2\/3)$ to $Phi$. This proves the first assertion.
+
+*Semistability.* The slice rank is $n$. Indeed a smaller cover would violate the uniform weight test by putting one on its coordinates and zero elsewhere. Choose $h$ maximal with $h^2 3^h <=n$ and $D=floor(n\/(h 3^h))$. Then $h log 3\/log n arrow.r 1$ and $D h 3^h\/n arrow.r 1$, giving the asymptotic bound. For a uniform strict improvement apply the block estimate to the $64$th power, semistable by #result("5.1"). Use $h=32$ and $D=floor(n^64\/(h 3^h))>=32$ since $2^64>=32^2 3^32$. Thus
+$ exp(64(f(T)-2 log n))>=frac(32,9)(32\/33)^2>3. $
+Finally apply #result("6.7") to pass to valued lifts.
+]
+
 == Recovering tensor values from finite orders
 
 Let a finite tree have $k=q+1>=3$ leaves, total length $W$ and shortest pendant length $delta>0$. Keep a fixed nontrivially valued field and scale. Put $F(T)=exp(f(T)\/W)$ for a local functional $f$. A *split order* is a unital subalgebra $B subset K^d$ which is a full $O$-lattice, with coordinatewise multiplication. It has split étale generic fiber. We use lattice bases in all multiplication tensors, with the output at the last leaf.
@@ -3426,6 +3459,7 @@ Integrate the binary entropy against this density. By symmetry integrate $-x log
 #bib("BGM")[S. Boucksom, W. Gubler and F. Martin. _Differentiability of relative volumes over an arbitrary non-Archimedean field._ #arxiv("2004.03847"), Theorem A.]
 #bib("BL")[P. Breiding and A. Lerario. #link("https://pbrdng.github.io/rag.pdf#page=95")[_Random algebraic geometry._] Theorem 5.18.]
 #bib("Ch")[G. Chenevier. _The $p$-adic analytic space of pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings._ #arxiv("0809.0415"), Theorem 2.12.]
+#bib("CM")[A. Cohen and G. Moshkovitz. _Structure vs. randomness for bilinear maps._ #arxiv("2102.04657"), Lemma 2.3 and Proposition 2.4.]
 #bib("Code")[OpenAI. _Arithmetic tensor geometry._ 11 Dec. 2026. #link("https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7056")[Appendix A].]
 #bib("Cro")[J. C. Álvarez Paiva and E. Fernandes. #link("https://ftp.gwdg.de/pub/misc/EMIS/journals/ERA-AMS/1998-01-013/1998-01-013.html")[_Crofton formulas in projective Finsler spaces._] Electronic Research Announcements of the AMS *4* (1998), 91–100.]
 #bib("CVZ")[M. Christandl, P. Vrana and J. Zuiddam. _Universal points in the asymptotic spectrum of tensors._ #arxiv("1709.07851").]
