@@ -1296,6 +1296,39 @@ Now take $U=limits(⊠)_(pi in frak(S)_k) T^pi$ using all permutations, includin
 
 The orders and ranks in this theorem vary. For ordinary fields one can first pass to a nontrivially valued extension using #result("2.4") and #result("A").
 
+== Gluing at a vertex
+
+#theorem("6.16", [Simultaneous extension on a tree])[
+Let two metric trees meet at a single point $o$ in their union, equipped with the path metric. Any pair of local functionals on the trees over the same field at the same scale extends to a local functional on the union.
+
+In particular restriction to a subtree is onto. If uniqueness fails on a finite tree, it fails on every tree containing an isometric copy.
+]
+
+#proof[
+Take finite subdivisions with $o$ a vertex and fill in all sites. A side of length zero is immediate. Denote the positive lengths by $a,b$, put $theta=a\/(a+b)$ and write $F=exp(f\/a)$ and $G=exp(g\/b)$ for the two given functionals in exponential form.
+
+At $o$ regard a tensor on either side as a list of slices on the remaining vertices. Its value depends only on their $O$-span $P$, since any two generating lists are related by integral maps in both directions. We use $F(P)$ or $G(P)$ for this value. Inclusion implies monotonicity. The value of a sum of modules is at most the sum of their values, by folding a direct sum at all vertices except $o$.
+
+In the semiring of #result("2.4") prescribe on full direct sums of products of tensors from the two sides the target
+$ sum_i F(P_i)^theta G(Q_i)^(1-theta), $
+where $P_i,Q_i$ are their slice modules. The target is multiplicative on presentations. To check monotonicity we may extend both functionals to a field with all real orders by #result("2.4").
+
+Suppose a direct sum of products with modules $U_j,V_j$ is an integral restriction of the displayed sum. Apply the maps away from $o$ to obtain images $P'_i,Q'_i$ of the source modules. The map at $o$ gives
+$ limits(⊕)_j U_j ⊗ V_j subset.eq sum_i P'_i ⊗ Q'_i subset.eq R ⊗ S, quad
+ R=sum_i z^(c_i) P'_i, quad S=sum_i z^(-c_i) Q'_i $
+for arbitrary real $c_i$. Discard zero products. For each $j$ there is a real $d_j$ such that
+$ z^(d_j) U_j subset.eq R, quad z^(-d_j) V_j subset.eq S. $
+Indeed the two spans lie in the respective spans of $R,S$. The least orders of generators in bases of $R,S$ add on products, so their sum is nonnegative. The inclusions hold simultaneously, with direct sums on the left since the target blocks are disjoint on every vertex away from $o$.
+
+By Hölder's inequality and the scalar rule,
+$ sum_j F(U_j)^theta G(V_j)^(1-theta)
+ &<=F(R)^theta G(S)^(1-theta) \
+ &<=(sum_i exp(-s c_i\/a) F(P_i))^theta (sum_i exp(s c_i\/b) G(Q_i))^(1-theta). $
+Choose each $c_i$ to make the two corresponding terms equal. The right side is the prescribed target. This proves monotonicity and independence of presentation.
+
+Extend by the subsemiring theorem and restore all arrays as in #result("2.4"). Prescribing $1 ⊕ X$ for integral $X$ on either side fixes its log value. Every edge wire thus has its prescribed cost. The full diagonal costs the total length times the logarithm of its size. Apply the cyclic tour argument of #result("6.6") to *all* vertices. Any pair can be consecutive by first traversing their path, visiting other vertices on the return with excursions into all branches, then shortcutting repeated visits. The tour costs at most twice the total length, and the extracted full diagonal forces equality. Thus all pair distances agree. The copying argument there now gives every hull width. The binomial argument gives every local sum rule. Compactness removes the subdivisions. For a finite list of prescriptions on a subtree take the hull of its sites. Attach any further finite branches one at a time using #result("A") on each, then apply compactness again.
+]
+
 = Moving one input along an edge <inverse>
 
 From now on, when we vary all lattices, we work over an algebraically closed valued field with value group $RR$. One can first extend the original field as in Section 3. Invariance under extension applies separately to each tensor. Allowing lattice changes over that extension enlarges the family of tests.
