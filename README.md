@@ -41,7 +41,7 @@ Take $X(X-2)=0$ over the integers localized at $2$, with $v(2)=1$. Put the three
 
 ## Other consequences
 
-* For labelled vector configurations, [Theorem 9.16](paper.pdf#page=73) reconstructs projective equivalence after field embeddings from the linear dependencies in all tensor powers. It also treats arbitrary valued lattices in residue characteristic zero.
+* For labelled vector configurations, [Theorem 9.16](paper.pdf#page=73) reconstructs projective equivalence after field embeddings from the linear dependencies in all tensor powers. Over any valued field the projected minor orders of the powers recover a finitely generated lattice up to isometric field embeddings and rescaling the coordinates by units.
 * [Theorem C](paper.pdf#page=47) expresses the derivative from moving an input in terms of a determinant with matrix variables. The resulting function of the input lattice determines the semisimplification.
 * [Theorem 9.6](paper.pdf#page=59) relates the first two terms of a maximum of Tor lengths for Gorenstein orders to the discriminant and distance to diagonal lattices.
 * [Theorem I](paper.pdf#page=107) identifies the support of the Monge–Ampère measure with the feasible joint marginal spectra of a complex pure state. A Gauss evaluation gives the minimum weighted relative entropy to feasibility. On orbit closures over trivially valued $\mathbb C$, [Theorem 14.4](paper.pdf#page=114) gives the distribution of spectra. [Corollary 14.5](paper.pdf#page=116) gives two orbit closures with the same moment polytope and different normalized energies.
