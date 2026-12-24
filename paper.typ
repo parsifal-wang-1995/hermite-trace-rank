@@ -77,7 +77,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* A family of tensor flattenings defines two values. One interpolates norms on homogeneous polynomials. The other measures growth of decompositions with one charge per cut. We prove that they agree in every format exactly when the cuts are pairwise noncrossing. The same condition characterizes the tensor product law, closedness of sums of determinantal cones with prescribed ranks and integral lifting. On the resulting tree their common value is the largest local functional of arithmetic tensor geometry. For two cuts the rank value always equals the polynomial value per copy in the limit. For two binary wires the scales at which a polynomial attains the supremum determine the valuation of two.
+  *Abstract.* A family of tensor flattenings defines two values. One interpolates norms on homogeneous polynomials. The other measures growth of decompositions with one charge per cut. We prove that they agree in every format exactly when the cuts are pairwise noncrossing. The same condition characterizes the tensor product law, closedness of sums of determinantal cones with prescribed ranks and integral lifting. On the resulting tree their common value is the largest local functional of arithmetic tensor geometry. For two cuts the rank value always equals the polynomial value per copy in the limit. In a four-site family the one-copy decomposition cost and finite polynomial attainment measure the orders of $lambda-1$ and $lambda+1$ respectively.
 ]
 
 = Introduction <intro>
@@ -117,7 +117,7 @@ The minimum allows valued extensions. For total length different from one, norma
 
 *Why does a crossing obstruct equality?* On four sites take the cuts $12 "|" 34$ and $13 "|" 24$. Put binary identity matrices on $14$ and $23$, giving a tensor $W$. If the two cuts have equal weights, #result("3.7") and #result("3.8") give, in bits,
 $ frac(D_w (W),log 2)=sqrt(2)<1.5487<frac(S_w (W),log 2)<1.7925<2. $
-The last number is the sum of the wire values. #result("3.8A") recovers $min(s v(2),log 3)$ from $S_w (W)$. The one-copy value decreases from $1.7260288 dots$ bits at the odd primes to $1.6225562 dots$ bits once $s v(2)>=log 3$. The limit per copy stays fixed. At equal weights a single form attains the value precisely when $s v(2)>=log 3$. For unequal weights #result("3.8C") separates attainment from agreement with reduction.
+The last number is the sum of the wire values. #result("3.8A") recovers $min(s v(2),log 3)$ from $S_w (W)$. The one-copy value decreases from $1.7260288 dots$ bits at the odd primes to $1.6225562 dots$ bits once $s v(2)>=log 3$. The limit per copy stays fixed. At equal weights a single form attains the value precisely when $s v(2)>=log 3$. #result("3.8C") treats reduction. #result("3.8D") varies one coefficient while fixing every flattening minor order.
 
 The first equality uses plane functionals#if foundation [ (Section 12 of the full paper)] else [ (#result("12.1A"))]. The upper bound alone suffices for the criterion. The #link(<pencil>)[same pencil] that decomposes $W$ gives a three-term tensor witnessing nonclosedness and failure of integral lifting. Extra cuts and arbitrary positive weights preserve the obstruction.
 
@@ -1090,6 +1090,82 @@ On $A$ the new entropy bound is the smaller of the entropies of $(1-6t)lambda(x)
 ]
 
 *Uniformity in the weights.* For the fixed four-site example equality with the residue value holds for every choice of positive weights precisely when $rho>=log 3$. To see this, $2 eta\/(1-e)$ is at most the harmonic mean of $L(x),L(1-x)$ since $a+b<=1-e$. Even their geometric mean is at most $log 3$. Indeed put $f(t)=(1-t^2)op("arctanh") t$, extended continuously to $1$. Its third derivative is $-4\/(1-t^2)^2$. Hence $f(t)-f(1-t)$ is strictly convex on $(0,1\/2)$ with zero endpoint values. Consequently the logarithmic derivative $1\/f(t)-1\/f(1-t)$ of $L(t)L(1-t)$ is positive there. Symmetry gives the maximum at $1\/2$. The bound is sharp by concentrating total weight arbitrarily close to one equally on $A,B$.
+
+== Two orders on the crossing pencil <opposite-orders>
+
+What arithmetic can be detected while the matrix data stay fixed? Return to the #link(<pencil>)[four-site pencil] of #result("3.6"). Interchanging the basis vectors at sites 1 and 3 gives
+$ Y_lambda=e_(0000)+e_(0110)+e_(1001)+lambda e_(1111). $
+Here $lambda$ is any unit and $Y_1=W$. Use just the cuts $A,B$, with equal weights. The two signs below come from different parts of the same calculation.
+
+#theorem("3.8D", [Two arithmetic measurements])[
+For positive prices $p,q$ the one-copy decomposition cost is
+$ C(Y_lambda;(log p,log q))
+ = min(4p,4q,p+q+min(p,q)exp(-s v(lambda-1))). $ <minus-contact>
+The polynomial interpolation is
+$ S_w (Y_lambda)=sigma(s v(lambda+1)), $ <plus-contact>
+with $sigma$ as in #result("3.8A"). A form attains this value if and only if $s v(lambda+1)>=log 3$. In that case the attaining degrees are exactly the positive multiples of sixteen.
+]
+
+For example, on $QQ$ with $v(2)=1$ and $s=1\/2$, compare $lambda=3,7$. They have the same residue tensor and the same orders of *all minors of all seven flattenings*. The #link(<minus-contact>)[one-copy cost] agrees for all prices and scales. Yet only $7$ admits a finite polynomial certificate at the indicated scale. Conversely $5,9$ give the same polynomial values at every scale but different one-copy costs. We make no assertion here that the charged rates on powers agree for different parameters.
+
+More generally, in characteristic different from two choose $lambda=2x-1$ with $v(x)>0$. The nonzero minors, up to sign, are $1,lambda$ and $lambda-1$, as seen from the permutation supports and the remaining two-by-two block on $14 "|" 23$. Thus their orders are fixed, including $v(lambda-1)=v(2)$. If $s_0$ is the infimum of scales admitting an attaining form, then
+$ v(x)=frac(log 3,s_0)-v(2). $
+In characteristic two take $lambda=1+x$ to recover $v(x)$ directly. There the two signs coincide and the minor on $14 "|" 23$ also measures $v(x)$.
+
+#proof[
+*The minus sign.* On $A$ we have the swap matrix $S$ with its last nonzero entry $lambda$. Subtracting the identity, of rank one on $B$, leaves a unit Smith pivot from the $01,10$ block and one more entry $lambda-1$. Exchange sites 2 and 3 or take either direct choice. This proves the upper bound.
+
+If one summand has positive entry order the other has invertible reduction on its cut. Otherwise both have the same minimum order $-h<=0$. Retain the first Smith term of each. Viewed on $A$ the result is
+$ S'=P_1 ⊗ P_2+u L, $
+where $L$ is a primitive row and $nu(u)=-h$. Put $k=v(lambda-1)$. For finite $k$ we claim $nu(S'-S)<=k+h$.
+
+Suppose the error has larger order. For two binary column variables $x,y$ take the determinant of the two-by-two reshaping of $S'(x ⊗ y)$, divided by $lambda-1$. It differs from $x_0 x_1 y_0 y_1$ by coefficients of order greater than $h$. It is divisible by $L(x ⊗ y)$, since the first term has decomposable output. By the Gauss rule the quotient is integral and primitive. On reduction the linear factors therefore split into two complementary monomials $x_i y_j$ and $x_(1-i)y_(1-j)$, up to scalars.
+
+Set $x_i=0$ for the first monomial. The quotient keeps a unit coefficient, so the restricted $L$ has order greater than $h$. On these two columns $P_1 ⊗ P_2$ thus agrees with the weighted swap on reduction. This is impossible. Its two primitive outputs have a common first factor after normalizing that factor to order zero, whereas the two swapped outputs have independent first factors.
+
+It follows that some second Smith order is at most $k+h$. The cost is at least
+$ (p+q)exp(s h)+min(p,q)exp(-s(k+h))>=p+q+min(p,q)exp(-s k). $
+The bound holds also when $k$ is infinite by omitting the second pivot. This proves the #link(<minus-contact>)[first formula].
+
+*The plus sign.* Put $u=s v(1+lambda)$ and $rho=s v(2)$. The generator values on $Y_lambda$ are
+$ F=1+lambda, quad L=M=-lambda, quad Delta=lambda(1+lambda),
+  quad Z=-lambda^3 (1+lambda+lambda^2). $
+Thus $Z$ is a unit for $u>0$, and for $u=0$ it is unnecessary in the lower bound. The products in #result("3.8A") give $S_w>=sigma(u)$.
+
+The invariant reduction there still applies. Indeed the normalized residue evaluation is fixed by the two diagonal tori acting inversely on paired sites. It is also fixed by $J$ on all four sites followed at the first two by $op("diag")(t,t^(-1))$ with $t^2=lambda^(-1)$. These integral symmetries project to a group preserving no line at each site. An unstable nonzero vector has its stabilizer in a proper parabolic by Kempf #citekey("Kem"), Theorem 6, since the stabilizer normalizes the unique optimal parabolic. A proper parabolic in $SL_2^4$ preserves a line at some site, proving semistability. The exchange still fixes the tensor.
+
+If $u>=log 3$, the test at $l=log 3$, $m=2l$ works unchanged. When $rho>=l$ the evaluation orders for $F,U,Delta,P$ in units of $s v$ are $u,rho,u,0$. When $rho<l$ the values of $h,g,Q,Z$ are integral and the sextic pays $u$. Equality again forces counts $N lambda_0$ with $lambda_0=(9,3,3,1)\/16$ in the original degree $N$. The #link(<short-certificate>)[degree-sixteen form] has value $lambda^4$ and gives all these multiples.
+
+*The two supporting tests.* Assume $u<log 3$. Use the maximizing point in #result("3.8A") for argument $u$ and its tests $(l_-,m_-),(l_+,m_+)$. Put
+$ A_0=m_- -2l_- > 0, quad B_0=2l_+ -m_+>0, quad
+  c_±=(2l_±+m_±)\/8, \
+  d_-=l_- -3A_0\/4, quad d_+=l_+ -B_0\/4. $
+Thus $c_±$ is the order of $P$ per degree and $d_±$ is the order of $Delta$ minus $6c_±$ at the respective tests. There is $0<theta<1$ with
+$ theta d_-+(1-theta)d_+=u, quad theta A_0>=(1-theta)B_0. $
+Indeed on the curved part take $theta=B_0\/(A_0+B_0)$ by the gradient calculation. On the affine part the same weight gives $tau_*$, and $d_-<0$ by the positive boundary derivative. Increase the weight to give $u$. Also $m_+-l_+<=u<l_- < l_+$ by that calculation, with $m_+=l_+$ on the affine part.
+
+Write $Omega_±(R)=omega_±(R)-N c_±$ for the Gauss orders of an exchange invariant of degree $N$, normalized at these tests. We prove
+$ s v(R(Y_lambda))>=theta Omega_- (R)+(1-theta)Omega_+ (R). $ <pencil-geodesic>
+This suffices. By Gibbs, the weighted mean of $log(1+2exp(-l_±)+exp(-m_±))+c_±$ is $sigma(u)$. Indeed the determinant product contributes $8c_±$, the sextic $6c_±+d_±$, and $Z$ contributes $8l_±$ whose mean equals that of $16c_±$ whenever $Z$ is needed. Apply the #link(<dyadic-test>)[two norm bounds] and average. Equality requires both tests to realize the section norm. By Gibbs this forces rational optimizing lists, excluded in #result("3.8A").
+
+*If $rho<l_-$.* Use the common #link(<arithmetic-basis>)[monomial basis] of the two tests. The scaled evaluation orders of $h,g,Q,Z$ are at least $-rho,-2rho,-rho,0$. Consequently the order differences per degree for $h,g,Z$ are at most $l_±\/2$ at each test, whose weighted mean is at most that of $c_±$. For $Q$ the same estimate costs at most $rho$ extra in total since its exponent is at most one. The assertions on $P,Delta$ follow from the definitions of $c_±,d_±$. Picking a basis term of magnitude at least that of the evaluation proves the #link(<pencil-geodesic>)[inequality] up to this bounded error. Apply it to arbitrary powers of $R$ and divide, using multiplicativity of the Gauss norm.
+
+*If $rho>=l_-$.* At a test with $l<=rho$ we can use
+$ F^i U^j Delta^k P^a Z^b, quad j=0 " or " k<=1, $
+by eliminating $U Delta^2$. On the minus side the first four leading powers are $1100,4000,2220,5111$, with $Z$ leading like $U Delta^2$. On the plus side, when $l_+<=rho$, the five powers are $1100,4000,3111,5111,8440$, with the sole primitive relation identifying $P^2$ and $U Delta^2$. Thus the basis has no leading cancellation on either applicable side. At ties use continuity.
+
+We interpolate on the invariant coordinates. Use finite sums of real powers of a variable $w$, with Gauss orders at the two ends given by $s v(w)=-(1-theta),theta$. Minimum coefficient orders are concave functions of this parameter. Write $P_0,Delta_0,F_0,Z_0$ for values at $Y_lambda$. Substitute
+$ P&=P_0, quad Delta=Delta_0 w^(d_+ -d_-), quad Z=Z_0 w^(2B_0\/theta), \
+  H&=(F_0+2P_0\/Delta_0)w^(B_0\/(4theta)), \
+  F&=H-2P\/Delta, quad U=(Z+P^2-H P Delta)\/Delta^2. $
+These expressions satisfy the identity defining $Z$ and recover the specified values at $w=1$. They are finite sums since $Delta$ is a nonzero monomial. The prefactor of $H$ is integral since $u<=rho$.
+
+The two orders of $Delta$ are $d_-,d_+$. Those of $H$ are at least $-A_0\/4,B_0\/4$, and those of $Z$ at least $-2A_0,2B_0$. Thus at the first end $F,U$ have orders at least $-A_0\/4,-2l_- -A_0\/2$. These are exactly their normalized test orders. At the second end $F,U$ have orders at least $min(l_+,rho)-l_++B_0\/4,-2l_++B_0\/2$. This suffices when $l_+<=rho$. Otherwise use the #link(<arithmetic-basis>)[original basis] at that end. In addition,
+$ 4g=H^2-4Z\/Delta^2, quad 2Q=H Delta $
+have orders at least $B_0\/2,l_+$ respectively since $rho>=m_+-l_+$. Thus in both cases all basis terms meet their normalized bounds.
+
+The order of the substituted $R$ at each end is therefore at least $Omega_±(R)$ for its respective sign. By concavity the Gauss order at weight zero is at least the required weighted mean. Specializing $w=1$ can only increase the order. This proves the #link(<pencil-geodesic>)[inequality] and the theorem.
+]
 
 #if not foundation [
 == When does one polynomial suffice?
@@ -5832,6 +5908,7 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 #bib("Kar")[T. Karam. _The interplay between bounded ranks of tensors arising from partitions._ #arxiv("2310.11356"), Theorem 1.9.]
 #bib("KLP")[D. Kazhdan, A. Lampert and A. Polishchuk. _Schmidt rank and singularities._ #arxiv("2104.10198"), Theorem A.1.]
 #bib("KMZ")[S. Kopparty, G. Moshkovitz and J. Zuiddam. _Geometric rank of tensors and subrank of matrix multiplication._ #arxiv("2002.09472"), Sections 3–4.]
+#bib("Kem")[G. R. Kempf. _Instability in invariant theory._ #arxiv("1807.02890"), Theorem 6.]
 #bib("KPY")[L. Kühne, R. Pendavingh and G. Yashfe. _Von Staudt constructions for skew-linear and multilinear matroids._ #arxiv("2012.07361").]
 #bib("Kos")[G. Köstenberger. _Weingarten calculus._ #arxiv("2101.00921"), Theorem 26 and Section 3.]
 #bib("KW")[M. Keyl and R. F. Werner. _Estimating the spectrum of a density operator._ #arxiv("quant-ph/0102027").]
