@@ -117,7 +117,7 @@ The minimum allows valued extensions. For total length different from one, norma
 
 *Why does a crossing obstruct equality?* On four sites take the cuts $12 "|" 34$ and $13 "|" 24$. Put binary identity matrices on $14$ and $23$, giving a tensor $W$. If the two cuts have equal weights, #result("3.7") and #result("3.8") give, in bits,
 $ frac(D_w (W),log 2)=sqrt(2)<1.5487<frac(S_w (W),log 2)<1.7925<2. $
-The last number is the sum of the wire values. #result("3.8A") recovers $min(s v(2),log 3)$ from $S_w (W)$. The one-copy value decreases from $1.7260288 dots$ bits at the odd primes to $1.6225562 dots$ bits once $s v(2)>=log 3$. The limiting value per copy stays fixed. A single form attains the polynomial value exactly when $s v(2)>=log 3$.
+The last number is the sum of the wire values. #result("3.8A") recovers $min(s v(2),log 3)$ from $S_w (W)$. The one-copy value decreases from $1.7260288 dots$ bits at the odd primes to $1.6225562 dots$ bits once $s v(2)>=log 3$. The limit per copy stays fixed. At equal weights a single form attains the value precisely when $s v(2)>=log 3$. For unequal weights #result("3.8C") separates attainment from agreement with reduction.
 
 The first equality uses plane functionals#if foundation [ (Section 12 of the full paper)] else [ (#result("12.1A"))]. The upper bound alone suffices for the criterion. The #link(<pencil>)[same pencil] that decomposes $W$ gives a three-term tensor witnessing nonclosedness and failure of integral lifting. Extra cuts and arbitrary positive weights preserve the obstruction.
 
@@ -1049,6 +1049,47 @@ For an assignment to cells $1,4$ choose independent covectors $x,y$ killing the 
 
 In any proposed decomposition process the wires from first to last. At one endpoint contract by a covector killing the factor on that side of every summand whose cut separates the endpoints. Each such factor gives at most the number of equations counted by the remaining dimensions, since the opposite endpoint is on the other side. The chosen dimension permits a common nonzero covector. At the other endpoint contract to make the wire equal to one. This argument is over the field. If any term was killed we would have at most one term left. Every remaining cut keeps all cells whole, and the four-site tensor has rank at least three on every nontrivial cut since the marked pairs form a connected graph. Consequently both cuts kept all cells whole. We may now remove the wires by integral coordinate contractions. Both four-site obstructions therefore apply in the original formats.
 ]
+
+== When does reduction preserve the value? <dyadic-specialization>
+
+We now drop the equality of the two weights. The charged rate on the two wires survives every reduction. Polynomial interpolation has a threshold for agreement with the residue field, and finite attainment imposes a further condition.
+
+#theorem("3.8C", [Specialization at two])[
+Suppose the residue field $k$ has characteristic two. Keep the types in #result("3.8"), with $a,b>0$, and let $e$ be the total weight of the cut $14 "|" 23$ after restriction. Put $rho=s v(2)$. Use
+$ L(x)=log frac(2-x,x), quad h(x)=H(x,1-x) $
+and define $x,y in (0,1)$ uniquely by $x+y=1$ and $a L(x)=b L(y)=eta$. Then
+$ S_w^K (W)>=S_w^k (overline(W))=c log 2+2a h(x\/2)+2b h(y\/2), $
+with the trivial valuation on $k$. Equality holds if and only if
+$ (1-e)rho>=2 eta. $ <reduction-threshold>
+Whenever equality holds, a single form attains the value over $K$ if and only if $x$ is rational. For rational $a\/b$ this occurs exactly when $a=b$.
+]
+For instance, with just two cuts of weights $1\/3,2\/3$ the residue value is about $1.659229$ bits and the threshold in $rho$ is about $1.008410$. Above it the value agrees with the reduction, but every finite degree falls short.
+
+#proof[
+*Lower bound.* The function $L$ decreases from infinity to zero, giving existence and uniqueness. Use the generators of #result("3.8A"), writing $L_A,L_B$ for the two determinants. Take products of $L_A,L_B,Z$ with exponents divided by the total degree equal to
+$ x^2\/4, quad y^2\/4, quad x y\/8 $
+respectively. Use rational approximations if necessary. Their values at $W$ are units. On $A$ the three bounds on counts are $1111,4000,8440$, so the normalized counts are majorized by
+$ lambda(x) = (1-x\/2,x\/2)^(⊗ 2). $
+On $B$ they are majorized by $lambda(y)$. These probability vectors have entropies $2h(x\/2)$ and $2h(y\/2)$. Singletons are balanced and the other cuts have score zero.
+
+*Upper bound.* Use the reduction to invariants from #result("3.8A"), omitting the exchange of cuts. With $g=F^2-4(L_A+L_B)$ a basis is
+$ F^i g^j L_A^m L_B^n Delta^d, quad i in {0,1}. $
+Indeed replace $F^2$ by $g+4(L_A+L_B)$. For the Gauss test on $A$ at orders $(0,l,l,2l)$ in units of $s v$, let the last order approach from above after breaking ties. The leading exponents of $g,L_A,L_B,Delta$ are $2200,1111,4000,2220$. They are independent. The exponent of $F$ is half that of $g$ or half that of $L_B$ according as $l<rho$ or $l>rho$. Hence the exponents distinguish the basis monomials by parity. At equality take a limit. The same argument on $B$ interchanges the determinants.
+
+Take $l=L(x)$ on $A$ and $l=L(y)$ on $B$. Choose a term of the expansion with magnitude at least that of the form at $W$. Its coefficient has order at least the minimum coefficient order since the rewriting is integral. Use the direct bound on $14 "|" 23$ and include the evaluation loss on singleton and trivial cuts. The values of $F,g,L_A,L_B,Delta$ at $W$ are $2,12,-1,-1,2$. The weighted Gauss orders on $A,B$ minus $1-e$ times the scaled order at $W$ are bounded per generator by
+$ 2 eta, quad 4 eta, quad 4 eta, quad 4 eta, quad 8 eta-(1-e)rho, $
+respectively, omitting generators of zero value. Under the #link(<reduction-threshold>)[stated condition] every bound is at most $eta$ times the degree. Thus the score is at most
+$ c log 2+2a log(1+exp(-L(x)))+2b log(1+exp(-L(y)))+eta. $
+This gives the claimed expression by the binary Gibbs formula. The argument applies in particular over $k$.
+
+*Strictness below the threshold.* Allocate a fraction $6t$ of the degree to $Delta$, scaling the previous exponents by $1-6t$. The evaluation loss is $(1-e)rho t$ since $Delta$ costs nothing on $14 "|" 23$. Indeed here $rho<2 eta\/(1-e)<=2 log 3<6 h(1\/6)$, using $eta=(a+b)\/(1\/L(x)+1\/L(y))$ and $max(x,y)>=1\/2$. The single-letter calculation for #result("3.8A") therefore applies.
+
+On $A$ the new entropy bound is the smaller of the entropies of $(1-6t)lambda(x)+t u$ with $u=2220,3111$. Both derivatives at zero are $(4-6x)L(x)$ since both $u$ have dot product four with $(0,1,1,2)$. On $B$ use $y$. Thus the lower bound has right derivative $2 eta-(1-e)rho>0$. Approximate by rational exponents to get strict improvement.
+
+*Finite attainment.* Equality in the two tests forces the probabilities $lambda(x),lambda(y)$ by the Gibbs argument of #result("3.8A"). This implies rational $x$ by taking a marginal. The displayed products prove sufficiency. Finally, for rational ratio and rational $x$, the numbers $U=(2-x)\/x$ and $V=(2-y)\/y$ are powers $z^m,z^n$ of a positive rational $z>1$, by unique factorization. Since $(U-1)(V-1)=4$, $z$ satisfies a monic integral polynomial of constant term $-3$. Thus $z=3$ and $m=n=1$, forcing $x=y$ and $a=b$. The converse is immediate.
+]
+
+*Uniformity in the weights.* For the fixed four-site example equality with the residue value holds for every choice of positive weights precisely when $rho>=log 3$. To see this, $2 eta\/(1-e)$ is at most the harmonic mean of $L(x),L(1-x)$ since $a+b<=1-e$. Even their geometric mean is at most $log 3$. Indeed put $f(t)=(1-t^2)op("arctanh") t$, extended continuously to $1$. Its third derivative is $-4\/(1-t^2)^2$. Hence $f(t)-f(1-t)$ is strictly convex on $(0,1\/2)$ with zero endpoint values. Consequently the logarithmic derivative $1\/f(t)-1\/f(1-t)$ of $L(t)L(1-t)$ is positive there. Symmetry gives the maximum at $1\/2$. The bound is sharp by concentrating total weight arbitrarily close to one equally on $A,B$.
 
 #if not foundation [
 == When does one polynomial suffice?
