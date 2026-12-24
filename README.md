@@ -1,8 +1,8 @@
 # Arithmetic tensor geometry and nonlinear algebra
 
-[**Paper** · 233 pages](paper.pdf) · [**Application notes** · 32 pages](notes.pdf)
+[**Paper** · 236 pages](paper.pdf) · [**Application notes** · 32 pages](notes.pdf)
 
-**Start with [Theorem 3.6](paper.pdf#page=18).** The [61-page foundation edition](#sources-and-history) gives the criterion on page 9. The [proof guide](paper.pdf#page=2) maps out the argument in both editions. The notes start with [two roots, 0 and 2](notes.pdf#page=4).
+**Start with [Theorem 3.6](paper.pdf#page=18).** The [63-page foundation edition](#sources-and-history) gives the criterion on page 9. The [proof guide](paper.pdf#page=2) maps out the argument in both editions. The notes start with [two roots, 0 and 2](notes.pdf#page=4).
 
 For the arithmetic theory start with [Theorem 6.11A](paper.pdf#page=63) on stars and [Theorem 6.19](paper.pdf#page=76) on fixed trees. For the dyadic example see [Theorem 6.12](paper.pdf#page=66) and [Corollary 6.13](paper.pdf#page=68). The foundation gives the crossing calculation on pages 13–20 and 24–26.
 
@@ -25,7 +25,7 @@ $$
 \Pi_{w,s}(A)=\max_{q\in\Delta_A}\left(\sum_i w_i H(q_i)-s\,c_A(q)\right).
 $$
 
-Over the complex numbers the domain is the [entanglement polytope of the orbit closure](https://arxiv.org/pdf/1208.0365#page=14). Over a valued field the zero set for a primitive tensor is the polytope of its reduction. In each format one finite list of integral tests of one common degree suffices to describe the entire height function. Attainment of the entropy optimum by a single form is a separate question.
+Over the complex numbers the domain is the [entanglement polytope of the orbit closure](https://arxiv.org/pdf/1208.0365#page=9). Over a valued field the zero set for a primitive tensor is the polytope of its reduction. In each format one finite list of integral tests of one common degree suffices to describe the entire height function. Attainment of the entropy optimum by a single form is a separate question.
 
 **What do the values recover?** [Corollary 6.11B](paper.pdf#page=65) gives an inverse from generic diagonal filters. Only finitely many target spectra are needed for a fixed format, with a scale limit at each target. [Proposition 6.11C](paper.pdf#page=66) computes the same heights by lower triangular changes of bases.
 
@@ -43,9 +43,9 @@ $$
 
 in all formats exactly when the graph is a **forest**. Each internal edge uses the same probability list at both ends. On an arbitrary graph, or for fixed special pairings, the right side is always a lower bound. On a cycle the formula can predict zero while the actual height of an invertible output matrix is $v(z)/3$.
 
-The graph here records contractions. The noncrossing criterion in Theorem 3.6 concerns a family of flattenings. [Theorem 16.1](paper.pdf#page=196) connects the two results by placing the physical legs at the vertices of the same metric tree. Each internal spectrum then contributes its edge length times its entropy.
+The graph here records contractions. The noncrossing criterion in Theorem 3.6 concerns a family of flattenings. [Theorem 16.1](paper.pdf#page=199) connects the two results by placing the physical legs at the vertices of the same metric tree. Each internal spectrum then contributes its edge length times its entropy.
 
-[Proposition 6.18](paper.pdf#page=75) gives a sufficient residue-field size for realizing the full generic height by a single choice of pairings. The example over $\mathbb Q_2$ explains why a residue extension can be necessary even for one edge. In characteristic zero [Corollary 16.2A](paper.pdf#page=198) reads each rational height as an asymptotic valuation of Schur projections.
+[Proposition 6.18](paper.pdf#page=75) gives a sufficient residue-field size for realizing the full generic height by a single choice of pairings. The example over $\mathbb Q_2$ explains why a residue extension can be necessary even for one edge. In characteristic zero [Corollary 16.2A](paper.pdf#page=201) reads each rational height as an asymptotic valuation of Schur projections.
 
 ## How do fixed pairings enter?
 
@@ -55,11 +55,17 @@ When the tensor is given, changing an internal basis and applying the inverse tr
 
 The distinction already matters on a path. Put the same matrix $\operatorname{diag}(1,t)$ at both ends and use the identity or the swap in the middle. All vertex heights agree across the examples. The actual products have Smith orders $(0,2v(t))$ and $(v(t),v(t))$ for $v(t)>0$. On trees larger than stars the domain of the fixed height can exceed the convex hull of the simultaneous cut spectra of physical orbit states. The paper gives a two-wire example.
 
+## Is one scale enough?
+
+[Theorem 6.21](paper.pdf#page=80) describes the exact information at a fixed positive scale. Even on the binary tripod below, all generic filters and all positive weights of sum one together determine only $\min(v(1+\lambda),\log(2)/(3s))$. Scales approaching zero are necessary for universal recovery when the tensor is unknown and these filtered values are the only observations.
+
+[Theorem 6.22](paper.pdf#page=81) gives a stopping criterion. Given the polytope and a known discrete value group, a finite-scale reading bounds the true height in an explicit interval. Decrease the scale until a unique allowed value remains. The example at $s=1/64$ certifies the height $3/2$ and hence the contact order three.
+
 ## Does the valuation survive in the common value?
 
 **Yes, even when every flattening minor order agrees on every tensor power.** On a binary tripod, normalize a tensor by an entry of least order. Contract at each of the three sites and take the determinant on the other two. This gives [Bhargava’s three binary quadratics](https://annals.math.princeton.edu/wp-content/uploads/annals-v159-n1-p03.pdf#page=3). Their common discriminant is Cayley’s hyperdeterminant.
 
-[Theorem 6.12](paper.pdf#page=66) gives a formula and its inverse. Five orders determine the common value for all positive weights and scales, and those values recover the five orders. They are the order removed in normalization, the three minimum coefficient orders of the quadratics, and half the order of the discriminant. These give heights to the vertices of the [classical three-qubit polytopes](https://arxiv.org/pdf/1208.0365#page=14).
+[Theorem 6.12](paper.pdf#page=66) gives a formula and its inverse. Five orders determine the common value for all positive weights and scales, and those values recover the five orders. They are the order removed in normalization, the three minimum coefficient orders of the quadratics, and half the order of the discriminant. These give heights to the vertices of the [classical three-qubit polytopes](https://arxiv.org/pdf/1208.0365#page=9).
 
 [Corollary 6.13](paper.pdf#page=68) joins two sites of the crossing family below by a fixed integral map, giving
 $X_\lambda=e_{000}+e_{011}+e_{101}+\lambda e_{110}+(\lambda-1)e_{111}$.
@@ -93,7 +99,7 @@ The formula depends on the product $\rho=s\,v(2)$. The two dyadic rows illustrat
 
 **A single polynomial attains the supremum exactly when $s\,v(2)\geq\log 3$.** The possible degrees are then precisely the multiples of $16$. Requiring invariance under all four local $\mathrm{SL}_2$ actions restricts them to multiples of $32$. Thus even knowing only whether a finite certificate exists at each scale recovers $v(2)$. At the dyadic place with $\lvert 2\rvert=1/2$, the first such scale is $\log_2 3$. All odd places have the same answer at every scale.
 
-[Proposition 3.8](paper.pdf#page=20) proves strict separation even with extra cuts and unequal positive weights. [Proposition 12.1A](paper.pdf#page=163) computes the charged rate. The other endpoint of the same family gives a three-term tensor outside the sum for two prescribed rank-one cuts.
+[Proposition 3.8](paper.pdf#page=20) proves strict separation even with extra cuts and unequal positive weights. [Proposition 12.1A](paper.pdf#page=165) computes the charged rate. The other endpoint of the same family gives a three-term tensor outside the sum for two prescribed rank-one cuts.
 
 **Why the threshold?** [Theorem 6.11](paper.pdf#page=60) uses probability lists to bound every homogeneous polynomial at once. A tree uses one list per cut. The equal-weight crossing pair needs a unique mixture of two distinct lists before the threshold. They merge at the threshold, even though the rank limit remains strictly smaller.
 
@@ -127,15 +133,15 @@ At a finite place, the star formula equals the [support function of Yan and Gan]
 
 **Why measure cuts together?** Two tensors have Smith orders $0,1$ on each cut of a path. At error order greater than $N/2$ on $N$ copies, the minimum sums of cut ranks have different log rates, $\log 2$ and $H(3/4,1/4)$. [Theorem 6.4](paper.pdf#page=53) and [Theorem 6.5](paper.pdf#page=54) give the precision curve and this calculation.
 
-**Computing the line profile.** For three sites on a line, $O(m)$ generic slice matrices at power $m$ recover the value as the middle site moves, with uniform error $O(\log(m+1)/m)$. The matrices have at most singly exponential dimensions. [Theorem 8.11](paper.pdf#page=119)
+**Computing the line profile.** For three sites on a line, $O(m)$ generic slice matrices at power $m$ recover the value as the middle site moves, with uniform error $O(\log(m+1)/m)$. The matrices have at most singly exponential dimensions. [Theorem 8.11](paper.pdf#page=121)
 
-**Stable rank.** A choice of bases turns the decomposition problem at fixed precision into a cover of index tuples. Its fractional relaxation recovers [Derksen’s weighted $G$-stable rank](https://arxiv.org/abs/2002.08435) on ordinary stars over perfect fields. On powers, simultaneous min-entropy bounds recover the full entropy region on every tree. [Theorem 8.9](paper.pdf#page=116) · [Corollary 8.10](paper.pdf#page=117)
+**Stable rank.** A choice of bases turns the decomposition problem at fixed precision into a cover of index tuples. Its fractional relaxation recovers [Derksen’s weighted $G$-stable rank](https://arxiv.org/abs/2002.08435) on ordinary stars over perfect fields. On powers, simultaneous min-entropy bounds recover the full entropy region on every tree. [Theorem 8.9](paper.pdf#page=119) · [Corollary 8.10](paper.pdf#page=120)
 
-**Uniqueness is open on branching trees.** [Theorem 7.10](paper.pdf#page=94) reduces the question to contractions with equal edge dimensions and semistable vertex reductions. [Corollary 7.11](paper.pdf#page=98) restricts the tests to invariant spaces of polynomial dimension. [Theorem 8.2](paper.pdf#page=105) connects each functional continuously to $\Pi$.
+**Uniqueness is open on branching trees.** [Theorem 7.10](paper.pdf#page=97) reduces the question to contractions with equal edge dimensions and semistable vertex reductions. [Corollary 7.11](paper.pdf#page=100) restricts the tests to invariant spaces of polynomial dimension. [Theorem 8.2](paper.pdf#page=108) connects each functional continuously to $\Pi$.
 
 ## From a tensor to a finite algebra
 
-[Theorem E](paper.pdf#page=129) recovers the orders of projected minors from labelled evaluations. Over a nontrivially valued field, the actions of split orders on their ideals determine every tripod value. Regular multiplication alone tests equality with $\Pi$. [Theorem 7.15](paper.pdf#page=102)
+[Theorem E](paper.pdf#page=132) recovers the orders of projected minors from labelled evaluations. Over a nontrivially valued field, the actions of split orders on their ideals determine every tripod value. Regular multiplication alone tests equality with $\Pi$. [Theorem 7.15](paper.pdf#page=105)
 
 For the roots $0,2$ normalize $v(2)=1$ and put the indices at pairwise distance one. Compare the first loss $\lim_{s\downarrow0}((3/2)\log 2-f_s)/s$.
 
@@ -144,24 +150,24 @@ For the roots $0,2$ normalize $v(2)=1$ and put the indices at pairwise distance 
 | Multiplication on the order | 1/2 | 0 |
 | Evaluation on the normalization | 1/2 | 1/3 |
 
-[Theorem D](paper.pdf#page=128) explains the tripod column through the trace discriminant. In the plane, see [Theorem 12.2](paper.pdf#page=163) for multiplication and [Theorem 13.8](paper.pdf#page=180) for the exterior angle.
+[Theorem D](paper.pdf#page=130) explains the tripod column through the trace discriminant. In the plane, see [Theorem 12.2](paper.pdf#page=166) for multiplication and [Theorem 13.8](paper.pdf#page=183) for the exterior angle.
 
-* **Reconstruction.** [One copy](notes.pdf#page=31) can miss an unbounded difference in multiplication values. [Theorem 11.14](paper.pdf#page=143) recovers the largest regular value at all scales from one finite power. [Theorem 11.16](paper.pdf#page=147) treats arbitrary labelled configurations.
-* **Definability.** Over an algebraically closed valued extension, each first-order question about a labelled split order reduces to comparisons of projected determinant orders on a single finite power. Over a real closed valued extension one adds sign tests. One extra label extends the test to full integral lattices. [Theorem 11.20](paper.pdf#page=158) · [Corollary 11.21](paper.pdf#page=160)
-* **Recovery over $\mathbb Q_p$.** With $n\ge3$ labels and $p^H\mathbb Z_p^n\subseteq B$, the least tensor exponent for uniform recovery grows as $\Theta_{p,n}(\log(H+2))$. At that scale adaptivity reduces the number of projections from exponential to polynomial in $H$. [Theorem 11.22](paper.pdf#page=161) · [Corollary 11.23](paper.pdf#page=162)
-* **Real statistics.** In [one covariance model](notes.pdf#page=21), two positive sample paths have absolute alternating Morse counts **2 and 0**. Unsigned valuation vectors agree on [every power](notes.pdf#page=32). One sign test separates the paths. Finite powers decide rational semialgebraic tests on the residue flag. [Theorem 11.17](paper.pdf#page=153) · [Corollary 11.18](paper.pdf#page=155)
+* **Reconstruction.** [One copy](notes.pdf#page=31) can miss an unbounded difference in multiplication values. [Theorem 11.14](paper.pdf#page=146) recovers the largest regular value at all scales from one finite power. [Theorem 11.16](paper.pdf#page=149) treats arbitrary labelled configurations.
+* **Definability.** Over an algebraically closed valued extension, each first-order question about a labelled split order reduces to comparisons of projected determinant orders on a single finite power. Over a real closed valued extension one adds sign tests. One extra label extends the test to full integral lattices. [Theorem 11.20](paper.pdf#page=161) · [Corollary 11.21](paper.pdf#page=162)
+* **Recovery over $\mathbb Q_p$.** With $n\ge3$ labels and $p^H\mathbb Z_p^n\subseteq B$, the least tensor exponent for uniform recovery grows as $\Theta_{p,n}(\log(H+2))$. At that scale adaptivity reduces the number of projections from exponential to polynomial in $H$. [Theorem 11.22](paper.pdf#page=163) · [Corollary 11.23](paper.pdf#page=164)
+* **Real statistics.** In [one covariance model](notes.pdf#page=21), two positive sample paths have absolute alternating Morse counts **2 and 0**. Unsigned valuation vectors agree on [every power](notes.pdf#page=32). One sign test separates the paths. Finite powers decide rational semialgebraic tests on the residue flag. [Theorem 11.17](paper.pdf#page=155) · [Corollary 11.18](paper.pdf#page=158)
 * **Model construction.** For fixed $k$, matching all small profile jets of degree $d$ in fixed coordinates requires $\Theta_k(d^k)$ diagonal variances. [The construction](notes.pdf#page=23) uses classical moment methods. For $k=2$ the [exact minimum](notes.pdf#page=27) is $\binom{d+2}{2}$.
-* **Related results.** [Theorem C](paper.pdf#page=122) recovers semisimplification through matrix semi-invariants. [Theorem 11.6](paper.pdf#page=134) relates Tor lengths to the discriminant. [Theorem I](paper.pdf#page=193) identifies feasible joint marginal spectra with the support of a Monge–Ampère measure.
+* **Related results.** [Theorem C](paper.pdf#page=125) recovers semisimplification through matrix semi-invariants. [Theorem 11.6](paper.pdf#page=137) relates Tor lengths to the discriminant. [Theorem I](paper.pdf#page=196) identifies feasible joint marginal spectra with the support of a Monge–Ampère measure.
 
 ## Which tree?
 
 | Question | Result |
 | --- | --- |
-| Can crossing cuts improve asymptotic partition rank? | In characteristic zero one tree attains the unrestricted exact and border rates. [Theorem J](paper.pdf#page=202) · [Theorem K](paper.pdf#page=211) |
-| What if every term must separate two fixed sites? | In every characteristic a generic contraction to those sites determines the exact, border and precision rates. [Theorem 17.5](paper.pdf#page=210) |
-| What changes with precision? | One tree still suffices for valuation error in residue characteristic zero and for Frobenius error over $\mathbb C$. The best split can change over $\mathbb Q_p$. [Theorem 17.3](paper.pdf#page=207) · [Theorem 17.4](paper.pdf#page=208) · [Theorem 19.2](paper.pdf#page=219) |
-| Which comparisons hold for every tensor? | With scales adding up, test six wires and one diagonal on four sites. A common cyclic order on the right reduces the test to distances. For compatible refinements in residue characteristic zero, shared labels suffice at degrees up to five. [Theorem L](paper.pdf#page=222) · [Theorem M](paper.pdf#page=223) · [Corollary 19.8](paper.pdf#page=228) |
-| What do separate matrix rates satisfy? | On five sites [Cohen’s Schmidt-rank cone](https://arxiv.org/abs/2612.33726) persists over any valued field at fixed precision. [Theorem 19.6](paper.pdf#page=226) |
+| Can crossing cuts improve asymptotic partition rank? | In characteristic zero one tree attains the unrestricted exact and border rates. [Theorem J](paper.pdf#page=205) · [Theorem K](paper.pdf#page=214) |
+| What if every term must separate two fixed sites? | In every characteristic a generic contraction to those sites determines the exact, border and precision rates. [Theorem 17.5](paper.pdf#page=213) |
+| What changes with precision? | One tree still suffices for valuation error in residue characteristic zero and for Frobenius error over $\mathbb C$. The best split can change over $\mathbb Q_p$. [Theorem 17.3](paper.pdf#page=210) · [Theorem 17.4](paper.pdf#page=211) · [Theorem 19.2](paper.pdf#page=222) |
+| Which comparisons hold for every tensor? | With scales adding up, test six wires and one diagonal on four sites. A common cyclic order on the right reduces the test to distances. For compatible refinements in residue characteristic zero, shared labels suffice at degrees up to five. [Theorem L](paper.pdf#page=225) · [Theorem M](paper.pdf#page=226) · [Corollary 19.8](paper.pdf#page=231) |
+| What do separate matrix rates satisfy? | On five sites [Cohen’s Schmidt-rank cone](https://arxiv.org/abs/2612.33726) persists over any valued field at fixed precision. [Theorem 19.6](paper.pdf#page=229) |
 
 ## Sources and history
 

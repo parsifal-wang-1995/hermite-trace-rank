@@ -143,6 +143,8 @@ def main() -> None:
             ("Proposition 6.18", "of distinct residues."),
             ("Theorem 6.19", "both sides of Theorem 3.6."),
             ("Theorem 6.20", "recover the full height."),
+            ("Theorem 6.21", "height of an unknown tensor."),
+            ("Theorem 6.22", "includes the internal optimization."),
         ):
             if statement(short, label, end) != statement(pages, label, end):
                 raise ValueError(f"The statements of {label} differ")

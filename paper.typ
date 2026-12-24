@@ -2320,6 +2320,81 @@ More explicitly, let $g$ be the change on the middle edge at the left vertex. Af
 $ (nu(Q(g^t x))+nu(Q(g^(-1) x)))\/2, quad Q(x)=x_1 x_4-x_2 x_3. $
 Indeed the determinant of the first slice is a degree-two test with the two uniform lists and the pure list. The determinant of the polar matrix of $Q$ is a unit, so $4nu(Q(g^t x))<=2v(det g)$, and likewise for $g^(-1)$ with opposite determinant order. This gives the claimed upper bound zero for every change, also over extensions. Nonnegativity proves equality. The example concerns the joint lists on a fixed tree. The star assertion in #result("6.11A") uses only the active one-leg spectra.
 
+== How much can one scale detect? <one-scale>
+
+The inverse takes a limit in scale. We determine precisely what one scale sees and whether the limit is necessary. Keep the sum of the positive weights equal to one. Allowing arbitrary total length at fixed scale would already vary the effective scale. Use the generic filters of #result("6.11B") on a star or the optimized filters of #result("6.20") on a tree. In either case let $C$ denote the height and $F_(w,s)(a)$ the filtered log value for increasing orders $a$.
+
+#theorem("6.21", [Recovery at bounded scales])[
+1. For fixed $w,s$, the readings for all filters determine, and are determined by, the function
+$ J_(w,s)(p)=min_(q_i ≽ p_i " for all " i) (s C(q)-sum_i w_i H(q_i)). $ <visibility>
+Here $q_i$ majorizes $p_i$. This is the reverse direction from the first minimum in #result("6.19").
+2. On the binary tripod $X_lambda$ of #result("6.13"), the readings at scale $s$ for *all* weights and filters determine exactly
+$ min(v(1+lambda),log(2)\/(3s)). $ <visible-contact>
+3. A set of positive scales suffices for universal recovery by these measurements if and only if its infimum is zero. Even adaptive procedures using only finitely many such readings on every input cannot always recover the height of an unknown tensor.
+]
+
+#proof[
+Write $Psi(q)=s C(q)-sum_i w_i H(q_i)$. Then $-F_(w,s)(a)=min_q (Psi(q)+s q dot a)$, with the dot product summed over legs or edges. For finite orders one has
+$ J_(w,s)(p)=sup_(a " increasing") (-F_(w,s)(a)-s p dot a). $
+Indeed write each list in tail coordinates $sum_(j>h) p_j$. Majorization by $q$ says that the tails of $q$ are at most the prescribed tails. The epigraph in these coordinates is the epigraph of $Psi$ enlarged by nonnegative increments in all tails. It is closed and convex by compactness of the lists and lower semicontinuity. Separating a point strictly below it gives a lower support with nonpositive slopes. These slopes are exactly $-s(a_(h+1)-a_h)$. The vertical coefficient can be taken nonzero since the pure first lists are feasible. Conversely minimizing $J_(w,s)(p)+s p dot a$ gives $-F_(w,s)(a)$. Infinite orders follow by limits.
+
+For $X_lambda$ put $d=v(1+lambda)$ and let $x_i$ denote the smaller probabilities. The #link(<cube-cost>)[height formula] becomes
+$ C(x)=d (sum x_i-1)_+ $
+on the binary triangle inequalities with $0<=x_i<=1\/2$, restricting to $sum x_i<=1$ at cost zero if $d$ is infinite. Subtracting the first order on each leg leaves nonnegative gaps $a_i$. On the part $sum x_i>=1$ the objective is
+$ s d+sum_i (w_i h(x_i)-s(d+a_i)x_i). $
+Its unconstrained maximizer has entries $x_i^*=(1+exp(s(d+a_i)\/w_i))^(-1)$. If their sum is at most one, every point strictly above that plane is improved by moving toward $x^*$ up to the plane. The intersection is feasible since each coordinate is at most $1\/2$. Thus the maximum is already attained on the part independent of $d$.
+
+Set $b=log(2)\/3$. We claim $sum_i (1+exp(b\/w_i))^(-1)<=1$. For $f(t)=(1+exp(b\/t))^(-1)$, $f(0)=0$, the tangent at $1\/3$ majorizes $f$. Indeed $f''$ has the sign of $(b\/t) tanh(b\/(2t))-2$, changing once from positive to negative before $1\/3$. The tangent dominates on the concave interval and has positive intercept $1\/3-2 log(2)\/9$, hence dominates on the convex interval too. Sum the three tangent bounds. Consequently no filter or choice of weights distinguishes $s d>=b$ from infinite $d$. Below this threshold the equal-weight unfiltered value in #result("6.13") is strictly decreasing in $d$, proving the #link(<visible-contact>)[claim].
+
+The inverse formulas give sufficiency of scales accumulating at zero. Over $QQ_2$ with $v(2)=1$ compare $lambda=-1$ with $lambda=2^m-1$ for arbitrarily large $m$. The heights even have different domains, but all readings at scales bounded below by any prescribed positive number agree once $m$ is large enough. For an adaptive rule terminating on $lambda=-1$, apply this to its finite transcript. The same answers force the same queries and the same output on a distinct height.
+]
+
+#if not foundation [
+*One scale for an arbitrary binary cube.* The same argument gives a classification in the notation of #result("6.12"). The pure first lists recover $alpha$. Make leg $i$ pure and use zero orders elsewhere. Removing the scalar contribution gives
+$ (w_j+w_k) log(1+exp(-s q_i\/(w_j+w_k))). $
+Indeed the other two lists must coincide and the cost is $q_i$ times their smaller probability. Thus every $q_i$ is determined. If one is infinite so is $d$.
+
+Otherwise put $L=sum_i q_i\/2$. Once the other four orders are fixed, all readings at this scale determine precisely $min(d,d_*)$, where $d_*$ is the least $D>=L$ such that
+$ sum_i (1+exp(s(D-q_i)\/w_i))^(-1)<=1 $
+for all positive weights of sum one. The set is closed and contains $max_i q_i+log(2)\/(3s)$ by the tangent bound.
+
+To see this, normalize $alpha=0$ and first recover $min(d,L)$. At $p=(x,x,x)$ with $x>0$ sufficiently small, the #link(<visibility>)[minimum] is achieved at $p$ itself. Indeed in the cube formula the cost is piecewise linear with bounded slopes on the feasible region near zero, while $h'(x)$ tends to infinity. Decreasing any collection of the three coordinates from $x$ loses more entropy than the possible saving in cost. Here $C(p)=x min(d,L)$ by the #link(<cube-cost>)[mass formula].
+
+For $d>=L$ the height is
+$ sum_i (L-q_i)x_i+(d-L)(sum_i x_i-1)_+. $
+The preceding proof now has $d-q_i$ in place of $d$ in each logistic expression. If $L<=d<d_*$ choose weights violating the displayed condition at $d$ and set all gaps to zero. The maximizer for the affine continuation from $sum x_i>=1$ has sum strictly above one and is feasible. The true objective is bounded above by this continuation and coincides there. Increasing $d$ raises the cost at this unique maximizer and cannot lower it elsewhere, so strictly lowers this reading. At and above $d_*$ the same argument as in #result("6.21") proves indistinguishability.
+]
+
+== Certifying recovery from finite-scale readings <height-certificate>
+
+Take a primitive tensor. Pure first lists in #result("6.21") recover the removed scalar order. The pure local heights sum to at most the minimum entry order by contraction, with equality in the standard representation rooted at the tensor.
+
+Use a finite rational set $S$ of candidate lists for the lower hull, as in #result("6.11A") or #result("6.19"), including all candidates before discarding infinite costs. Fix $p in S$. Choose $delta>0$ at most the distance from $p$ to the convex hull of *each* nonempty subset of $S$ whose hull excludes $p$. Such a number exists by finiteness. Distances use the Euclidean norm on the tuple of lists.
+
+#theorem("6.22", [A finite certificate for a height])[
+Put $V=-L(p;s)\/s$ using the #link(<height-inverse>)[star inverse] or #result("6.20"), and $B=delta^2 min_i w_i\/(2s)$. If $V<B$, then $p$ belongs to the domain and
+$ V<=C(p)<=frac(2V,1+sqrt(1-V\/B)). $ <height-bracket>
+For points in the domain the width tends to zero as $s$ decreases to zero. Given the presentation and a discrete value group, exact recovery by finitely many adaptive readings is equivalent to finite identification of the domain. A tree reading includes the internal optimization.
+]
+
+#proof[
+For a trial $q$ put $r=norm(q-p)$. The relative entropy term divided by $s$ is at least $B(r\/delta)^2$. Indeed on a probability simplex the Hessian of negative entropy is at least the identity, and one restricts to the support of the target before passing to the boundary. The height is nonnegative, so $V<B$ forces every minimizer to have $r<delta$.
+
+Take such a minimizer $q$ and a simplex of a lower face containing it, with vertices among the finite candidates. By the distance choice it contains $p$ as well. Thus $C(p)$ is finite. If $q!=p$, continue the ray from $p$ through $q$ to the last point in that simplex. There some barycentric coordinate positive at $p$ vanishes. Hence the last point lies on a face excluding $p$, at distance at least $delta$. Affinity and nonnegativity give
+$ C(q)>=(1-r\/delta) C(p). $
+This holds also at $q=p$, so $V>=min_(0<=u<=1)((1-u) C(p)+B u^2)$.
+The minimum is $B$ if $C(p)>=2B$, and $C(p)-C(p)^2\/(4B)$ otherwise. Solving the latter inequality gives the #link(<height-bracket>)[upper bound]. For the reverse use $q=p$ as a trial. Since $V<=C(p)$ and $B$ tends to infinity as $s$ decreases, the width tends to zero.
+
+For discrete orders the finite candidate costs lie in a known lattice by their degree denominators. At a rational target a minimizing simplex uses rational barycentric coordinates drawn from a finite list, so all finite $C(p)$ lie in a common known lattice. Given the domain, apply the bound at each surviving candidate, decreasing the scale until the interval contains just one lattice point. The finite lower hull then gives $C$. The converse follows since the height determines its domain.
+]
+
+If instead all finite candidate costs have a known upper bound, take $B$ above it at every target. Then $V<B$ detects membership. With discrete orders, increasing $B$ further makes all intervals shorter than the lattice spacing. One sufficiently small scale then suffices.
+
+
+*Binary example.* For #result("6.13") use the five candidate shapes of #result("6.12") and the uniform target. Counting both entries per arm gives $delta^2=1\/6$. Take equal weights, $v(2)=1$, $lambda=7$ and $s=1\/64$. Here $B=16\/9$ and
+$ V=64(log 2-3\/64-log(1+exp(-9\/64)))=1.341927 dots $
+by #result("6.13"). The #link(<height-bracket>)[upper endpoint] is below $1.796$. Only one half-integer fits, $3\/2$, recovering contact order three over $QQ_2$.
+
 #if not foundation [
 = Which values are forced by the local rules? <uniqueness>
 
@@ -2376,9 +2451,7 @@ The values at the two extreme sites alone are forced by Smith reduction. For any
 ]
 ]
 
-#if foundation [
-*Scope.* The noncrossing criterion concerns agreement in all formats. Recovery of the full height from unfiltered values is a further property. Uniqueness of local functionals on general branching trees remains open.
-] else [
+#if not foundation [
 
 == Distance from an integral action
 
