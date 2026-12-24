@@ -74,15 +74,13 @@
   #pagebreak(weak:true)
   #heading(level:1,numbering:none)[S#i · #name]
 ]
-#let overline-title(body) = block(above:0pt,below:5pt,sticky:true)[
-  #text(size:9.4pt,fill:quiet,tracking:0.09em,weight:"semibold",upper(body))
-]
 #let GL = math.op("GL")
 #let SL = math.op("SL")
 #let Mat = math.op("Mat")
 #let disc = math.op("disc")
 #let conv = math.op("conv")
 
+// Foundation article. All pages through the conclusion are shared.
 // Foundation article
 #align(center)[
   #v(5pt)
@@ -199,6 +197,7 @@ The unfiltered values recover the entire height on a binary tripod (#result("6.1
    ..guide-row(<optimum>,[Lattices and flags],[How can one verify a minimizing representation?]),
    ..guide-row(<products>,[Tensor products],[Why does the test survive mixed bases?]),
    ..guide-row(<rigidity>,[Rank growth],[Why is the tree value largest?]),
+   ..guide-row(<one-edge-cost>,[One matrix],[How do minor orders determine a height?]),
    ..guide-row(<arithmetic-heights>,[Arithmetic heights],[Which valuations are attached to spectra?]),
    ..guide-row(<binary-cubes>,[Binary tripods],[Which five orders suffice?]),
    ..guide-row(<height-loss>,[Information loss],[What can unfiltered values miss?]),
@@ -213,7 +212,9 @@ The unfiltered values recover the entire height on a binary tripod (#result("6.1
 
 *The height formula.* On a star we lift a leading coefficient from the residue field. On a forest, matching spectra at the ends of generic pairings gives the output height (#result("6.17")). For fixed pairings, linear programming allows us to optimize over internal bases before taking the minimum under majorization (#result("6.19")). The filtered inverse follows by relative entropy.
 
-*Relation to earlier work.* We use the local rules of arithmetic tensor geometry #citekey("ATG"). Walter et al. #citekey("WDGC") describe entanglement polytopes by covariants. Vrana and Zuiddam #citekey("VZ") identify the largest spectral point for noncrossing cuts over trivially valued $CC$. Their Corollary 6.12 uses a geometric mean of ranks on each summand. Yan and Gan #citekey("YG") give the finite-place star formula. Our comparison charges each summand on one cut. The height formula then identifies which arithmetic data survive optimization over spectra.
+*Relation to earlier work.* The local rules come from arithmetic tensor geometry #citekey("ATG"). Over trivially valued $CC$, Vrana and Zuiddam #citekey("VZ"), Theorem 1.9, identify the largest spectral point bounded by the weighted product of ranks for noncrossing cuts. Their Corollary 6.12 charges a geometric mean of ranks on each summand. Our decomposition assigns each summand to one cut. #result("3.6") also gives a converse in all formats.
+
+Yan and Gan #citekey("YG") give the finite-place star formula after normalization. Walter et al. #citekey("WDGC") recover the complex entanglement polytope from covariants. Our height assigns the least normalized order to each mean shape. The #link(<height-majorization>)[cost under majorization] and the entropy maximum can both lose this information, even if we know them for all targets and weights (#result("6.15")).
 
 *Guide to the full edition.* The #extra("extended")[companion proofs and applications] follow the article. The four supplements retain the result numbers of the sections they extend.
 
@@ -1000,7 +1001,7 @@ where $P$ has degree $N$.
 #prop("6.7", [From rank bounds to sections])[
 Over any valued field,
 $ log C_(s,1)(T_N;N a)<=log M+d_(N,s)(a)<=log M+N(S_N (T)+w dot a). $
-Consequently the rank duality in #result("6.2") implies the polynomial equality for trees in the #link(<central-formulas>)[main theorem].
+Consequently the rank duality in #result("6.2") implies the polynomial equality for trees in #result("3.6").
 ]
 #proof[
 On one cut, with as many letters as the smaller side dimension, substitute $Y=sum_j z_j u_j ⊗ v_j$ with all entries independent. The coefficients $B$ of $Y^(⊠ N)$ are integral vectors in the space fixed by simultaneous slot permutations. Its dimension is $M$ by the basis of orbit sums. The dual space consists of degree-$N$ forms with $P[T_N]=P(T)$, including in positive characteristic. The vectors $B$ span, since this substitution detects every nonzero polynomial.
@@ -1018,6 +1019,23 @@ $ abs(C_m (P))_G exp(-N H(m_e\/N)\/s)<=norm(P)_e. $
 Indeed give all vertex entries and all other edge variables order zero in the Gauss rule. The physical flattening is obtained from the indicated diagonal by integral maps. Optimize its magnitudes as for the single-cut formula. Now use the term of largest absolute value and Gibbs to bound the score by $F(T)$.
 ]
 
+== From minor orders to a height <one-edge-cost>
+
+Before passing from the common targets of #result("6.4") to prescribed spectra, consider one matrix $M$ of rank $r>0$ on an edge of length $w$. Write $alpha_1<=dots<=alpha_r$ for its finite Smith orders. For $1<=h<=r$ let $u_h$ be uniform on the first $h$ letters and zero elsewhere. The smallest order of an $h$-minor gives the point
+$ (u_h, sigma_h (M)\/h), quad sigma_h (M)=sum_(j=1)^h alpha_j. $
+
+Every decreasing probability list $q$ of length $r$ has a unique expression as a convex combination of the $u_h$. With $q_(r+1)=0$, the coefficients are $theta_h=h(q_h-q_(h+1))$. Summation by parts gives
+$ q=sum_h theta_h u_h, quad
+ sum_h theta_h sigma_h (M)\/h=sum_j q_j alpha_j. $
+Thus the orders of the minors determine an affine cost on the simplex of ordered lists. The #link(<entropy-conventions>)[Gibbs inequality] gives
+$ L_(w,s)(M)=max_q (w H(q)-s sum_j q_j alpha_j). $
+The maximizer is already decreasing, since its entries are proportional to $exp(-s alpha_j\/w)$.
+
+For $M=op("diag")(1,z)$ with $0<v(z)<infinity$, put $q=(1-x,x)$. The cost is $x v(z)$ on $0<=x<=1\/2$, and the maximizing $x$ is $(1+exp(s v(z)\/w))^(-1)$. The reduced matrix has rank one, so its only list has $x=0$. The slope $v(z)$ of the cost distinguishes matrices with the same reduction.
+
+For a tensor, the separate lists of minor orders determine the cost on each cut. They do not express compatibility across cuts. In the #link(<root-contact>)[two-root example] all the individual costs agree, while the cost at the joint uniform spectrum changes. The next step is to replace the minors by polynomials that record a shape on every active leg at once.
+
+// Section 6, continued. Highest weights, contractions and the inverse.
 #set page(header: running([Arithmetic heights and entanglement polytopes]))
 #heading(level:1,numbering:none)[Arithmetic heights on entanglement polytopes] <arithmetic-heights>
 
@@ -1270,7 +1288,7 @@ $ (1,0,a,b), quad a=min(1,y_3\/t), quad b=a-(y_3-y_4)\/t. $
 Here $0<=b<=a<=1$ and $a+b>=1$ by $y_3+y_4>=t$. This point is a mixture of the three vertices of cost $h\/2$ with first two coordinates $1,0$. The remaining vector has its two pairs equal and all entries between zero and $1-t$. Thus the total cost is at most $t h\/2$. This proves the #link(<four-height>)[formula] and the assertion at $lambda=1$. The uniform tuple gives the unfiltered value.
 ]
 
-*Two failures of recovery.* Over $QQ_2$ with $v(2)=1$, parameters $5,9$ have the same domain, the same reduction and identical unfiltered values. Their heights differ since $h=2,3$ respectively. Parameters $3,7$ have the *same entire height function*, since $h=1$ in both cases. All filtered star measurements of #result("6.11B") agree. Yet the crossing values in #extra("res-3.8D")[Theorem 3.8D] of the full paper and the tripod values after the fixed map in #result("6.13") can distinguish them. In both comparisons the additional order is $v(lambda+1)$.
+*Two failures of recovery.* Over $QQ_2$ with $v(2)=1$, parameters $5,9$ have the same domain, the same reduction and identical unfiltered values. Their heights differ since $h=2,3$ respectively. Parameters $3,7$ have the *same entire height function*, since $h=1$ in both cases. All filtered star measurements of #result("6.11B") agree. Yet the crossing values in #extra("res-3.8D")[Theorem 3.8D] of the full edition and the tripod values after the fixed map in #result("6.13") can distinguish them. In both comparisons the additional order is $v(lambda+1)$.
 
 == Are heights at the ordinary vertices enough? <height-transport>
 
@@ -1651,12 +1669,13 @@ The #link(<criterion>)[noncrossing criterion] identifies the families of cuts fo
 
 *Where uniqueness enters.* These inverses use the largest local functional. Would arbitrary choices of local functional give the same recovery on a star? For a fixed number of leaves this is equivalent to uniqueness on stars, as #extra("res-7.10A")[Corollary 7.10A] in the full edition shows. The unfiltered recovery for binary tripods in #extra("res-6.14")[Theorem 6.14] uses the special form of their five tests.
 
+// Companion. Supplements S1 to S4 retain their original result numbers.
 #if not foundation [
 
 #set page(header: running([Companion proofs and applications],companion:true))
 #heading(level:1,numbering:none)[Proofs, extensions and applications] <extended>
 
-The #link(<guide>)[foundation article] proves the noncrossing criterion and the height formula. The four supplements below collect refinements of those proofs. Sections 7–19 apply the formulas to questions about uniqueness, algebraic invariants, spectra and rank. The result numbers are shared across both editions.
+The #link(<guide>)[foundation article] proves the noncrossing criterion and the height formula. The four supplements below collect refinements of those proofs. Sections 7–19 apply the formulas to questions about uniqueness, algebraic invariants, spectra and rank. The result numbers are shared across both editions. For the dependence of the central identity on earlier product theorems, see the #link(<alternative-route>)[second proof in S4].
 
 #block(above:12pt,below:12pt)[
  #set text(size:10.4pt)
@@ -2625,24 +2644,28 @@ The normalized maximizers are bounded by the dimension bound, $J>=N nu(T)$ and t
 
 To recover the lower limit in #result("6.2"), truncate any decomposition at the maximizing $J$. Some retained rank is at least $b_e$ on its own cut. The lower log rate is therefore at least $min_e (a_e+H(p_e)\/xi_e)-s c$. Choose the lengths as in that proof. This argument proves the limit. The direct estimate in #result("6.3") also controls the error at finite powers.
 
-== A second route to the three formulas
+#pagebreak(weak:true)
+== A second route to the three formulas <alternative-route>
 
-We record the remaining dependencies to specify what is contributed by the uniform invariant list. Take the finite-place product theorem of #citekey("YG") as input. The following argument avoids both #result("3.1") and the construction in #result("5.3"), and uses #result("6.6") for the limit in place of #result("6.3").
+How much of the numerical identity $Pi_(w,s)=D_w=S_w$ on a tree requires a finite list of integral invariants? There is a proof that starts with the finite-place product theorem of Yan and Gan #citekey("YG") on stars and the lattice minimum $F$ of #result("A"). The transfer in #result("5.5") supplies the product law. The following argument avoids both #result("3.1") and the construction in #result("5.3"), and uses #result("6.6") for the limit in place of #result("6.3").
 
 + *Common field.* Adjoin independent Gauss variables $z_r$ of orders $r in RR$ to the base and take an algebraic closure. Every feasible Smith list is realized over this field. Indeed adjoin the same independent variables to any field realizing the lists. The common Gauss field has the same valuation, so transfer the minor comparisons by quantifier elimination #citekey("Mar"). The same argument works from any larger base. To realize the lists in any algebraically closed extension with all real values, transfer first with fresh variables, then use elements of the same orders in that extension and descend by quantifier elimination.
 + *Attainment.* For a near optimizer of cost $L$ write $beta=sum_e alpha_(e 1)$. Then $-s beta<=L$ and $beta<=nu(T)$. By incidence rescalings put the total least order on one edge, with least order zero on the others. In Smith bases all coordinates are now bounded in absolute value. Use the #link(<sequence-field>)[sequence field] of Supplement S1. The limit still contracts to $T$, so minimal dimensions force full pairing ranks. It attains the infimum.
 + *Differentiability.* This compactness works locally in positive lengths and scale. Indeed $alpha_(e j)-alpha_(e 1)<=alpha_j (M_e (T))-beta$ by absorbing the other normalized pairings into integral side matrices. By #result("4.1") all minimizers have the same Gibbs vectors $p_e$ and the same $c=sum_e p_e dot alpha_e$. The derivatives of each trial in the lengths and scale are $((H(p_e))_e,-c)$ at that trial. Bound difference quotients using the minimizers at the two endpoints and take limits to get the same derivative for $F$.
-+ *Local rules.* Sections 4 and #result("5.5") now apply. The bound on adding a short arm follows from the length derivative of any trial and zero-edge contraction. The positive characteristic tests also imply the characteristic-zero test by transfer of the finitely many support patterns to sufficiently large characteristics.
++ *Local rules.* Apply the arguments of #link(<optimum>)[Section 4] and #result("5.5"). The bound on adding a short arm follows from the length derivative of any trial and zero-edge contraction. The positive characteristic tests also imply the characteristic-zero test by transfer of the finitely many support patterns to sufficiently large characteristics.
 + *Descent and recovery.* In #result("6.1") use the integral wire construction for $F<=B$. Use the common-field argument above to obtain an optimizer after extending the auxiliary field and then round down its orders. The rest of the descent is unchanged. Apply #result("6.6") with the derivative just proved. The limit of the maxima there is convex in the parameters. Thus the supporting shifts give the inverse as before, and #result("6.7") yields the third description.
 
-This route uses coefficient lists of growing degree. The uniform description by one finite list over $ZZ$ and the degree bounds in #result("3.9") are stronger conclusions. The direct proof in #result("6.3") also measures cancellation at a single power.
+*What this recovers.* The three values agree on a tree. The converse uses the four-site example in #result("3.8"). In particular, the product theorem on stars is an input to the numerical comparison through this argument. It does not by itself supply the crossing obstruction.
 
+*What the finite list adds.* The argument here uses coefficient lists of growing degree. The single list over $ZZ$ in #result("3.3") gives a common finite presentation across valued fields and enters the degree bounds of #result("3.9"). The direct argument of #result("6.3") also controls cancellation at a single power. The #link(<arithmetic-heights>)[height formula] asks a different question. It specifies the least cost at a prescribed mean shape, which #result("6.15") shows cannot in general be inferred from the numerical values on the original tensor.
+
+// Sections 7 and 8. Local uniqueness and estimates at finite powers.
 #set page(header: running([Uniqueness and finite powers],companion:true))
 = Which values are forced by the local rules? <uniqueness>
 
 The #link(<path-proof>)[path argument] shows that a local functional is unique on a line. What changes at a junction? On any finite tree we reduce uniqueness to a test with a common edge dimension and semistable reductions at the vertices. On a star, bounds for asymptotic subrank give partial results on this test. The decay estimate of #result("7.2") also distinguishes the local rules on a tree from those on the plane.
 
-*Related estimates.* The three-site line at trivial valuation gives an edge case of Strassen's upper support functional #citekey("ALP"). For singleton weights the quantum functionals #citekey("CVZ") agree with support functionals over $CC$ #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for noncrossing cuts with the upper quantum functional #citekey("VZ"). The direct argument in #link(<products>)[Section 5] uses the determinant and permutation method of Barez #citekey("Ba") and the prefix minors of Yan and Gan #citekey("YG"). Their product law also gives #result("5.5") in positive characteristic.
+*Related estimates.* The three-site line at trivial valuation gives an edge case of Strassen's upper support functional #citekey("ALP"). For singleton weights the quantum functionals #citekey("CVZ") agree with support functionals over $CC$ #citekey("SDW"). Vrana and Zuiddam identify the largest spectral point under a geometric mean bound for noncrossing cuts with the upper quantum functional #citekey("VZ"). The direct argument in #link(<products>)[Section 5] uses the determinant and permutation method of Barez #citekey("Ba") and the prefix minors of Yan and Gan #citekey("YG"). By #result("5.5"), their product law on stars supplies a second proof in positive characteristic.
 
 == An error bound for endpoint reconstruction
 
@@ -3709,6 +3732,7 @@ Finally $h(u D)\/D$ is convex with supporting slopes in $[-log q,log q]$ by #res
 $ h(u D)\/D=max_(abs(r)<=log q) (P(r)-u r) $
 using just $L_l$ with $l=1,2,4,dots$ up to $N$, including $N$, in both orientations. Exchanging the ends replaces $P(r)$ by $P(-r)+r$. The mesh is at most $(log 2)\/m$ and $P$ is one-Lipschitz. Thus $O(m)$ matrices suffice for the same uniform accuracy at fixed format. The largest matrix has at most exponentially many rows and columns in $m$. This is a bound on matrix sizes, with no assertion about the complexity of symbolic elimination. By the Gauss rule for minors each $rho(L_l)$ is the maximum over all integral slice combinations in valued extensions.
 
+// Sections 9 to 11. Moving an input, finite algebras and real signs.
 #set page(header: running([Matrix families and finite algebras],companion:true))
 = Moving one input along an edge <inverse>
 
@@ -4843,6 +4867,7 @@ $ a<=s(1+log_p (1+Q D)). $
 Since $D$ is polynomial in $H$, combining the two bounds proves the assertion.
 ]
 
+// Sections 12 to 14. Planar and adelic comparisons.
 #set page(header: running([Planar and adelic comparisons],companion:true))
 = Comparison with the plane <plane>
 
@@ -5569,6 +5594,7 @@ Indeed the trace matrix pairs the multiplication matrices by $tr(X Y)$. Cauchy�
 
 At infinity undo the split matrices at the junction to get the diagonal tensor. The corrections sum to $log abs(sigma(disc B))\/(2n)$, giving equality after optimization by the product formula.
 
+// Sections 15 and 16. Marginal spectra and measures.
 #set page(header: running([Marginal spectra and measures],companion:true))
 = Energy and Monge–Ampère measure <energy>
 
@@ -5937,6 +5963,7 @@ $ (1-2x) integral_x^(1-x) 30 t(1-t) dif t=frac(5,2)(3(1-2x)^2-(1-2x)^4). $
 Integrate the binary entropy against this density. By symmetry integrate $-x log x$ against the same polynomial from zero to one, giving $127\/360$.
 ]
 
+// Sections 17 to 19. Partition rank and changes of tree.
 #set page(header: running([Partition rank and tree comparisons],companion:true))
 = Unrestricted partition rank <unrestricted>
 
@@ -6770,8 +6797,29 @@ The image of the flattening on $S$ lies in the corresponding common eigenspace o
 Absorb the inverse eigenvalues at one site. The resulting tuples generate a finite group of order a power of $p$, since shifts and diagonal phases commute up to $p$th roots and all eigenvalues have order a power of $p$. This group fixes $T$ and acts irreducibly on each cut image. Thus #result("8.7") gives $Pi_(D,s)(T)=(log p) D dot h$ on every tree. Apply #result("19.9") at each vertex, using the sums of subspaces on the respective branches. Give each set weight one half and join the lists as in #result("19.8"). Conversely a shared label of size $p$ is a stabilizer tensor. Use common shifts on its sites, phases summing to zero there and fixed basis vectors elsewhere.
 ]
 
+#heading(level:1,numbering:none)[Questions left by the correspondence] <questions>
+
+The noncrossing criterion concerns equality in every format. The construction of a height concerns a single tensor. These two levels suggest different questions about which measurements are sufficient.
+
+== When do the local rules determine the height?
+
+The main open question is uniqueness at a junction. By #result("7.10") one can test it using a common edge dimension and semistable reductions at every internal vertex. On a star, one test uses only the domain of the height. Fix the number of leaves and the residue characteristic. For a semistable tensor of equal local dimension over a trivially valued field, the uniform tuple has height zero. Must every choice of local functional keep that point at finite cost in the limiting filtered experiment?
+
+#result("7.10A") makes this question precise. A positive answer even in the restricted test there would give uniqueness on those stars. The binary tripod calculation of #result("6.14") recovers the largest value from a family of measurements. It does not decide whether each individual measurement already equals that value.
+
+== What can be computed from finitely many tests?
+
+#result("6.19") gives a finite presentation for a fixed tree and format. An explicit list can be much harder to obtain than the formula for the value. For binary tripods the five orders in #result("6.12") suffice. A concrete next case is to exhibit a list for three ternary legs and to determine which orders are indispensable. Any such list must detect the variation in #result("6.15") even though the reduction and all unfiltered values stay fixed.
+
+There is a separate issue of access to the tensor. If only filtered values are available, #result("6.21") rules out a universal procedure using finitely many such values on every unknown input. If the domain and the discrete value group are known, #result("6.22") instead gives a stopping rule.
+
+== What survives a crossing at a fixed charge?
+
+For two cuts #result("3.7") identifies the regularized polynomial value with the charged rank expression after optimizing over charges. For the two-wire tensor #result("12.1A") proves convergence at *each* prescribed charge. Whether this last conclusion holds for every tensor on a crossing pair remains open here. A maximizing sequence of charges can depend on the power, so convergence of the optimized expression alone does not settle the question.
+
 ]
 
+// Both editions use the same bibliography entries.
 #set page(header: running([References],companion: not foundation))
 #heading(numbering: none)[References] <references>
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])

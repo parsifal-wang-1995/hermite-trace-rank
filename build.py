@@ -86,6 +86,22 @@ def check_results(source: str, paper: Edition) -> None:
     print(f"Found all {len(labels)} numbered statements in the paper.")
 
 
+def check_bibliographies(source: str, paper: Edition, short: Edition) -> None:
+    keys = re.findall(r'^#bib\("([^"]+)"', source, re.M)
+    cited = set(re.findall(r'#citekey\("([^"]+)"', source))
+    if len(keys) != len(set(keys)) or set(keys) != cited:
+        raise ValueError(f"Check duplicate, missing or unused references: {set(keys) ^ cited}")
+
+    markers = re.compile(r"\[(" + "|".join(map(re.escape, keys)) + r")\]")
+    for name, doc in (("paper", paper), ("foundation", short)):
+        start = doc.page_of("References") - 1
+        used = set(markers.findall(" ".join(doc.pages[:start])))
+        entries = markers.findall(" ".join(doc.pages[start:]))
+        if entries != [key for key in keys if key in used] or (name == "paper" and used != cited):
+            raise ValueError(f"{name}: bibliography and citations disagree")
+        print(f"{name}: {len(entries)} distinct references, all cited")
+
+
 def check_article(paper: Edition, short: Edition) -> None:
     # In the short edition the bibliography follows the article immediately.
     end = short.page_of("References") - 1
@@ -144,7 +160,9 @@ def main() -> None:
     else:
         paper = render("paper", source)
         check_results(source, paper)
-        check_article(paper, render("foundation", source))
+        short = render("foundation", source)
+        check_article(paper, short)
+        check_bibliographies(source, paper, short)
         notes_path, guide_path = ROOT / "notes.typ", ROOT / "README.md"
         text = notes_source(notes_path.read_text(encoding="utf-8"), paper)
         notes = render("notes", text)

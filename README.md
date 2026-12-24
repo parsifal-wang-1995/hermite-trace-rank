@@ -46,6 +46,16 @@ In these bases the labelled minor orders on each separate flattening agree on ev
 
 This inverse has limits. In larger formats a whole family of tensors can have identical unfiltered values and different heights. Generic diagonal filters restore recovery on a star. On a fixed tree one also optimizes over the internal bases. A finite set of targets suffices, but universal recovery requires access to scales approaching zero. Uniqueness of the local functional on general branching trees remains open.
 
+## Relation to prior work
+
+The proof uses the local rules of [arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex). Three comparisons explain the scope of the results.
+
+- **Rank growth.** Over trivially valued $\mathbb C$, [Vrana and Zuiddam, Theorem 1.9](https://arxiv.org/pdf/2611.34664#page=12), give the largest spectral point below a weighted product of ranks for noncrossing cuts. Their [Corollary 6.12](https://arxiv.org/pdf/2611.34664#page=52) charges the weighted product on each summand. Here a summand pays for one cut. The four-site obstruction gives the converse in [Theorem 3.6](paper.pdf#page=13).
+- **Valuations.** At a finite place, the formula on a star agrees after normalization with the support function of [Yan and Gan](https://arxiv.org/pdf/2612.27001#page=19). [A second route to the three formulas](paper.pdf#page=88) explains how their product theorem enters a derivation of the numerical identity on trees.
+- **Heights.** [Walter, Doran, Gross and Christandl](https://arxiv.org/abs/1208.0365) recover the complex entanglement polytope from covariants. The paper keeps the least normalized order at each mean shape. This connects the [highest weight semigroup](https://arxiv.org/pdf/1001.4830#page=10) and [filtered convex bodies](https://arxiv.org/pdf/0911.2923#page=9) with the entropy formula. [From minor orders to a height](paper.pdf#page=31) gives the one-matrix calculation.
+
+The paper closes with [Questions left by the correspondence](paper.pdf#page=241), including uniqueness, explicit tests in dimension three, and convergence at a fixed charge for crossing cuts.
+
 ## Applications
 
 The [notes](notes.pdf) follow the evaluation tensor of a finite flat family. The main paper contains the general statements and proofs.
@@ -69,6 +79,6 @@ python build.py --check
 python build.py --foundation ../foundation.pdf
 ~~~
 
-After editing, run `python build.py` to regenerate both PDFs and refresh the page references here and in the notes. The check runs without writing. It verifies the two PDFs against their sources, compares text and word positions throughout the common article, and checks bookmarks, internal destinations and numbered results. It does not verify the mathematical proofs.
+After editing, run `python build.py` to regenerate both PDFs and refresh the page references here and in the notes. The check runs without writing. It verifies the two PDFs against their sources, compares text and word positions throughout the common article, and checks bookmarks, internal destinations, numbered results and citations in both editions. It does not verify the mathematical proofs.
 
 These are research drafts. Earlier manuscripts, calculations and partial formalizations remain available in the [pre-consolidation revision](https://github.com/parsifal-wang-1995/hermite-trace-rank/tree/582d5fb57f743db55da4a3f7e14b3ecb0ef0dc10).
