@@ -117,7 +117,9 @@ The minimum allows valued extensions. For total length different from one, norma
 
 *Why does a crossing obstruct equality?* On four sites take the cuts $12 "|" 34$ and $13 "|" 24$. Put binary identity matrices on $14$ and $23$, giving a tensor $W$. If the two cuts have equal weights, #result("3.7") and #result("3.8") give, in bits,
 $ frac(D_w (W),log 2)=sqrt(2)<1.5487<frac(S_w (W),log 2)<1.7925<2. $
-The last number is the sum of the two individual wire values. The first equality uses plane functionals#if foundation [ (Section 12 of the full paper)] else [ (#result("12.1A"))]. The upper bound alone suffices for the criterion. The #link(<pencil>)[same pencil] that decomposes $W$ gives a three-term tensor witnessing nonclosedness and failure of integral lifting. Extra cuts and arbitrary positive weights preserve the obstruction.
+The last number is the sum of the two individual wire values. If $abs(2)=1$, the exact one-copy value in bits is $1.7260288 dots$. A sequence of products of flattening determinants and a sextic approaches it. No single form attains it#if foundation [ (Theorem 3.8A in the full paper)] else [ (#result("3.8A"))].
+
+The first equality uses plane functionals#if foundation [ (Section 12 of the full paper)] else [ (#result("12.1A"))]. The upper bound alone suffices for the criterion. The #link(<pencil>)[same pencil] that decomposes $W$ gives a three-term tensor witnessing nonclosedness and failure of integral lifting. Extra cuts and arbitrary positive weights preserve the obstruction.
 
 == Relation to previous results <prior-results>
 
@@ -720,6 +722,72 @@ This proves nonclosedness over $k$. Over $L$ take any nonzero $t$ of positive or
 ]
 
 Keeping the assigned cuts is essential. Baily and Danelon #citekey("BDa"), Theorem 4.6, prove closedness for partition rank at most two in characteristic zero, allowing the choice of cuts to vary. Here $T_0$ has rank at most two on each singleton cut.
+
+#if not foundation [
+== Exact interpolation on the two wires <bell-score>
+
+For a crossing pair we have computed the limiting value per copy. We next compute the one-copy value. This requires a different input from nonlinear algebra, the invariant theory of four qubits. We use the sextic of Luque and Thibon #citekey("LT"), equations (12)–(19), and the action on diagonal coordinates described by Chterental and Đoković #citekey("CD"), p. 18. We include the argument over the residue field since its characteristic can divide the order of the symmetry group.
+
+#theorem("3.8A", [The one-copy value])[
+Assume $abs(2)=1$. In #result("3.8") let $a=b>0$. For $0<=q<=1\/8$ put
+$ u(q)&=((1+7q)\/3,(1-5q)\/3,(1-5q)\/3,q), \
+ v(q)&=(1\/2+q,1\/6-q\/3,1\/6-q\/3,1\/6-q\/3). $
+Then $S_w (W)=c log 2+(a+b) sigma$, where
+$ sigma=max_(0<=q<=1\/8) min(H(u(q)),H(v(q)))=(1.7260288 dots) log 2. $
+The unique maximizer lies in $(1\/26,1\/25)$ and is irrational. No homogeneous form of finite degree attains the value.
+]
+
+#proof[
+We work first with just $A,B$ at weights $1\/2,1\/2$.
+
+*Two coordinate systems.* Use the lexicographic matrix $X=M_A (T)$ and let $G=J ⊗ J$, where $J$ has rows $(0,1),(-1,0)$. Let $C$ have as columns the vectorizations of
+$ I_2, quad op("diag")(1,-1), quad mat(0,1;1,0), quad J. $
+On the linear space $X=C op("diag")(x) C^t \/2$ the $B$ matrix has the same expression in
+$ y=tau x, quad tau=frac(1,2) mat(1,1,1,1;1,1,-1,-1;1,-1,1,-1;1,-1,-1,1). $
+This follows by exchanging sites 2 and 3. At $W$ we have $x=y=(1,1,1,-1)$. As $C^t C=2 I_4$, the matrix costs on this space are $sum_i abs(x_i)^s$ and $sum_i abs(y_i)^s$.
+
+Write $L=det M_A$, $M=det M_B$. Let $h,u_2,r$ denote the first three elementary symmetric functions of $X G X^t G$, read from its characteristic polynomial. Put
+$ d=r-h L, quad p=16 L M, quad g=h^2-16(L+M), quad z=p+h d. $
+In the diagonal coordinates, $h,u_2,r$ are the elementary symmetric functions of degrees $1,2,3$ in $x_i^2$ since $G$ is diagonal in this basis. Also $L=product x_i$, $M=product y_i$. Direct expansion gives
+$ 16M=h^2-4u_2+8L, quad h(y)=h(x), quad r(y)-h M=r(x)-h L. $ <triality>
+
+These are integer polynomial identities on the full tensor space when the $y$ expressions are read on $B$. It suffices to check over $CC$. All functions on either side are invariant under $SL_2^4$, since the two-leg actions preserve $G$. Translates of the diagonal space are dense. Indeed the infinitesimal action on each side gives all skew operators for $G$, by injectivity of $(A,B) mapsto A ⊗ I+I ⊗ B$ on traceless pairs and equality of dimensions. In the diagonal basis, for each $i<j$ the two actions yield a pair of columns on the off-diagonal positions $i j,j i$ with determinant $plus.minus (x_i^2-x_j^2)$. Together with the diagonal directions this gives a surjective differential. In the notation of #citekey("LT"), $d=4D_(x t)$, as one can also check on this space by taking the determinant of the coefficient matrix of the biquadratic obtained by contracting sites 1 and 4 and taking the remaining two-by-two determinant.
+
+*Attainable lower bounds.* Use $d^k p^l$ of degree $N=6k+8l$. At $W$ we have $d=8$ and $p=16$. Write four digits for a decreasing exponent vector. On $A$ the counts in a term of $d$ are majorized by $2220$ or $3111$. Indeed $r$ is a sum of products of two size-three minors by Cauchy–Binet, and $h L$ contains a determinant. By the #link(<triality>)[identities] the same holds on $B$. For $p$ the bound is $5111$ on either cut. Since sums of decreasing rearrangements majorize rearrangements of sums, the normalized lists are majorized by points of the segment from $u(l\/N)$ to $v(l\/N)$. Apply Schur concavity and concavity to the one-cut norm formula. These parameters are dense, giving the lower bound.
+
+*Reduction of an arbitrary form.* Take $P(W)!=0$ and restrict $P$ to the diagonal space. Divide by a coefficient of largest absolute value of this restriction. Its value at $W$ now has absolute value at most one. Reduce to a nonzero form $F$ in the residue field. For a nonzero form $Q$ of positive degree let $m(Q)=min_alpha H(alpha\/deg Q)$ over the exponent vectors of its nonzero monomials. The score of $P$ is at most
+$ (m(F)+m(F ∘ tau))\/2. $
+Indeed each surviving monomial has a unit coefficient. Use independent Gauss values with $abs(x_i)^s$ proportional to its exponents, taking a limit for zero exponents. The second bound uses $y$ in the same way, since $tau^2=I$ and both changes of basis are integral.
+
+Take the product of $F$ over all even sign changes and permutations and their compositions with $tau$. This is a nonzero invariant $Q$. The signed permutations in question are generated by reflections in $e_i plus.minus e_j$, and $tau$ permutes these roots up to sign, so it normalizes the group. Every monomial in the product comes from a sum of exponent vectors. Thus $m(Q)$ is at least the displayed average by concavity. No division by the group order occurs.
+
+*Two leading terms.* Invariants of the even sign changes and permutations form the polynomial ring in $h,u_2,r,L$. Indeed all exponents in a monomial have the same parity, and the remaining polynomial in the squares is symmetric, with last elementary function $L^2$. By the #link(<triality>)[identities] we may use $h,L,M,d$ instead. The involution $tau$ interchanges $L,M$ and fixes $h,d$. Thus the full invariant ring is polynomial in $h,g,d,p$, or equally in $h,g,d,z$.
+
+For a generic weight $t_1>t_2>t_3>t_4$ maximize the dot product with the exponent. Directly from $g=4u_2-24L$, $d=r-h L$ and $z=h r-4L u_2+8L^2$, the leading exponents are
+#align(center)[
+#table(columns: 6, align: center, inset: (x:8pt,y:4pt), stroke: (x: none, y: rule),
+  [Weight condition], $h$, $g$, $d$, $p$, $z$,
+  $t_1-t_2<t_3-t_4$, $2000$, $2200$, $2220$, $5111$, $4220$,
+  $t_1-t_2>t_3-t_4$, $2000$, $2200$, $3111$, $5111$, $4220$)
+]
+In the first row the exponent vectors of $h,g,d,p$ are linearly independent, and in the second those of $h,g,d,z$ are. Hence distinct monomials in the respective generators cannot cancel their leading terms.
+
+The Newton polytope is the convex hull of the exponent vectors. We show that for $Q$ it contains that of a single product of the five generators. In the first presentation collect terms with the same $i,b,j$ into blocks
+$ h^i g^j d^b f(p\/(h d)), quad deg f<=min(i,b). $
+Fix a nonzero block. Replacing $p$ by $z-h d$ preserves blocks and replaces $f(t)$ by $f(t-1)$. Let $l,n$ be the orders of $f$ at $0,-1$ respectively. Then $l+n<=min(i,b)$. Consider
+$ Q_0=h^(i-l-n) g^j d^(b-l-n) p^l z^n. $
+In the first row $p$ has lower weight than $h d$, so the leading weight of the block equals that of $Q_0$. In the second row $z$ has lower weight than $h d$, giving the same conclusion. Independence prevents cancellation with other blocks. By permutation symmetry and continuity the support function of the Newton polytope of $Q$ dominates that for $Q_0$ in every direction.
+
+*The entropy bound.* Each row of the table yields an exponent of $Q_0$ by adding the listed vectors with their multiplicities. Both points lie in the Newton polytope of $Q$, so their normalized entropies are at least $m(Q)$ by concavity. In each row replace $2000,2200,4220$ respectively by $1\/3,2\/3,4\/3$ times the exponent of $d$. These replacements preserve total degree and can only increase entropy by majorization. We obtain $u(l\/deg Q)$ and $v(l\/deg Q)$ after normalization. This proves the upper bound, with a rational parameter for each individual $P$.
+
+Other cuts contribute at most $c log 2$. The lower forms attain this contribution since their two singleton counts are equal by the determinant character on each site, and their values at $W$ are units.
+
+*Nonattainment.* The entropy of $v(q)$ decreases strictly. That of $u(q)$ increases up to at least $1\/25$, by concavity and its positive derivative there, using $20^10>27 dot 32^7$. Substitution gives $H(u)<H(v)$ at $1\/26$ and the reverse at $1\/25$. Hence the unique maximum of the minimum is at the intersection in that interval. For the decimal one may bisect to $0.03913571715<q<0.03913571716$. If $q=l\/(6k+8l)$ with coprime positive integers $k,l$, equality would require
+$ (2k+5l)^(2k+5l)(2k+l)^(4k+2l) l^l
+  =(3k+5l)^(3k+5l)(k+l)^(3k+3l). $
+Every prime of $k+l$ and of $l$ would divide three by comparison with the opposite side. Thus $3$ divides $k+l$ and $l=1$. Every prime of $2k+l$ would divide seven. This is impossible since $2k+l$ is then both $1$ and $-1$ modulo three.
+]
+]
 
 #if not foundation [
 == When does one polynomial suffice?
@@ -5422,6 +5490,7 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 #bib("BGM")[S. Boucksom, W. Gubler and F. Martin. _Differentiability of relative volumes over an arbitrary non-Archimedean field._ #arxiv("2004.03847"), Theorem A.]
 #bib("BL")[P. Breiding and A. Lerario. #link("https://pbrdng.github.io/rag.pdf#page=95")[_Random algebraic geometry._] Theorem 5.18.]
 #bib("Bun")[P. Buneman. _The recovery of trees from measures of dissimilarity._ Mathematics in the Archaeological and Historical Sciences, Edinburgh University Press (1971), 387–395.]
+#bib("CD")[O. Chterental and D. Ž. Đoković. _Normal forms and tensor ranks of pure states of four qubits._ #arxiv("quant-ph/0612184"), pp. 17–19.]
 #bib("Ch")[G. Chenevier. _The $p$-adic analytic space of pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings._ #arxiv("0809.0415"), Theorem 2.12.]
 #bib("Coh")[O. I. Cohen. _The five-party Schmidt-rank cone and four-party Rényi-0 inequalities._ #arxiv("2612.33726"), Theorem 1 and Table I.]
 #bib("CM")[A. Cohen and G. Moshkovitz. _Structure vs. randomness for bilinear maps._ #arxiv("2102.04657"), Lemma 2.3 and Proposition 2.4.]
@@ -5459,6 +5528,7 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 #bib("Kos")[G. Köstenberger. _Weingarten calculus._ #arxiv("2101.00921"), Theorem 26 and Section 3.]
 #bib("KW")[M. Keyl and R. F. Werner. _Estimating the spectrum of a density operator._ #arxiv("quant-ph/0102027").]
 #bib("LaM")[A. Lampert and G. Moshkovitz. #link("https://drops.dagstuhl.de/storage/00lipics/lipics-vol362-itcs2026/html/LIPIcs.ITCS.2026.90/LIPIcs.ITCS.2026.90.html")[_Slice rank and partition rank of the determinant._] ITCS 2026, Article 90, Theorem 3.]
+#bib("LT")[J.-G. Luque and J.-Y. Thibon. _The polynomial invariants of four qubits._ #arxiv("quant-ph/0212069"), equations (12)–(19).]
 #bib("LM")[J. M. Landsberg and M. Michałek. _A $2 n^2-log(n)-1$ lower bound for the border rank of matrix multiplication._ #arxiv("1608.07486").]
 #bib("LW")[N. Linden and A. Winter. _A new inequality for the von Neumann entropy._ #arxiv("quant-ph/0406162"), p. 6.]
 #bib("Mac")[M. Maculan. #link("https://webusers.imj-prg.fr/~marco.maculan/files/papers/roth_book#page=113")[_Diophantine applications of geometric invariant theory._] Chapter 3, Theorem 4.9.]
