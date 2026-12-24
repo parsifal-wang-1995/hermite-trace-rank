@@ -1946,7 +1946,7 @@ Map $e_(j i)$ on the last two sites to $e_0,e_0+e_1,e_1,e_0+e_1$ in order of $i 
 Each vertex obeys $s c>=r(sum p_i-1)$. The Gibbs bound gives the displayed answer. At $p_i=(1+exp(r\/w_i))^(-1)$ the sum of the probabilities is at least one. Assign masses $1-2p_i$ to the pairs and the remaining mass to the top. The latter is zero when $r<s d$. This realizes equality. For equal weights this is the #link(<cube-unshifted>)[uncharged rate] by symmetry and convexity.
 ]
 
-*The quadratic order.* Take $x=1$ in the row additions for #result("6.12"). The singleton coefficients become $1,-lambda,-1$ and the remaining pair coefficient is $1+lambda$. Rescaling by units gives the three singleton coefficients one and the pair coefficient $1+lambda$. After flipping the first bit this is multiplication in $cal(O)[u]\/(u(u-(1+lambda)))$, with output first. At $lambda=1$ the original cube is the addition tensor of the group of order two. Its dyadic precision curve is already in #citekey("YG"), Section 6.3.
+*The quadratic order.* Take $x=1$ in the row additions for #result("6.12"). The singleton coefficients become $1,-lambda,-1$ and the remaining pair coefficient is $1+lambda$. The entry at $000$ is still one. Subtract the second row at site 1 from its first row. This removes just that entry. Scale the second coordinates by $lambda,-1,-lambda$ and divide the tensor by $lambda$. Now the singletons have coefficient one and the remaining pair has coefficient $1+lambda$. Flipping the first bit gives multiplication in $O[u]\/(u(u-(1+lambda)))$, with output first. At $lambda=1$ the original cube is the addition tensor of the group of order two. Its dyadic precision curve is already in #citekey("YG"), Section 6.3.
 
 *What the separate matrices miss.* Every flattening has unit pivots. Its columns are unit multiples of the two coordinate vectors and one column $(a,lambda-1)^t$ with $a$ a unit. For fixed $v(lambda-1)$ the matrices therefore differ only by diagonal unit scalings of rows and columns, chosen separately for each cut. This preserves every labelled minor order on *every power*. For any positive prices the one-copy cost is twice the least price. Indeed either two summands have minimum order at most zero or one summand has rank two on reduction and the others vanish there. A pole requires two such summands.
 
@@ -1955,9 +1955,32 @@ On $QQ_2$ take $v(2)=1$, $lambda=3,7$ and equal weights. Both reductions and all
 
 *Sharp degree bound.* In residue characteristic two and for equal weights, whenever $s v(lambda+1)>=log(2)\/3$ the least degree is six. The product of three quadratic coefficients works, and #result("6.12") leaves only degree three to exclude.
 
-Suppose a cubic attains, and normalize it to have coefficient norm one. For any degree-three count on a binary cut the entropy is at most $h(1\/3)$. The expansion has a unit coefficient, by specializing the binary basis change to the identity. Hence the cubic must evaluate to a unit, and on reduction it vanishes on every rank-one flattening since no single-letter coefficient can be a unit. After the row additions in the proof of #result("6.12") the reduced tensor consists of its three singleton terms with unit coefficients. Indeed all $q_i=0$, the first pair disappears and the others vanish identically.
+Suppose a cubic attains, and normalize it to have coefficient norm one. For any degree-three count on a binary cut the entropy is at most $h(1\/3)$. The expansion has a unit coefficient, by specializing the binary basis change to the identity. Hence the cubic must evaluate to a unit, and on reduction it vanishes on every rank-one flattening since no single-letter coefficient can be a unit. In the integral bases just obtained, before flipping the first bit, the reduced tensor consists of the three singletons since $v(1+lambda)>0$.
 
 Index the variables $X_I$ by subsets of the three sites, with $X_0$ for the empty set. In the reduced cubic only the monomial $X_1 X_2 X_3$ can contribute there, since each site must occur. Denote its coefficient by $a$, those of $X_0 X_i X_(j k)$ by $b_i$ and that of $X_0^2 X_(123)$ by $c$. Equating the two slices at site $i$ in the part with one occurrence of each site gives $a+b_j+b_k=b_i+c=0$. This part vanishes on rank-one inputs separately by multihomogeneity of the rank condition. Thus $a=2c=0$ in the residue field, a contradiction.
+
+
+#theorem("6.14", [Recovery without uniqueness])[
+For each positive length triple of sum one and each scale choose any local functional on the tripod, independently. Its readings on one binary cube $T!=0$ determine the five orders of #result("6.12"), hence the entire largest value.
+
+In particular for equal weights over $QQ_2$ with $v(2)=1$ and $s=log(2)\/18$, any two local functionals on the tripod satisfy
+$ f_s (X_3)>=frac(17,18)log 2>g_s (X_7). $
+]
+#proof[
+The entry and rank bounds recover $alpha$ by taking the negative ratio of value to scale at infinity. Work now with $X$ primitive.
+
+For $q_i$ let the $i$th arm shrink to zero at fixed scale, keeping the other arms equal. Moving that leg to the junction changes a log value by at most $w_i log 2$ by a wire in either direction. On the resulting line all functionals coincide#if foundation [ by Theorem A of the full paper] else [ by #result("A")]. Thus the limiting values are precisely the boundary readings used in #result("6.12"), even though the choices can vary.
+
+For $d$ let $s$ tend to zero at fixed interior weights. If $d$ is infinite even the largest value stays bounded away from $log 2$. Otherwise over an extension we have
+$ X=(G_1 ⊗ G_2 ⊗ G_3)(e_(000)+e_(111)) $
+with each $G_i$ invertible. Indeed the pencil of slices has two distinct projective roots of its determinant. They give independent rank-one matrices with independent factors on both sides since the determinant polynomial is nonzero. By covariance of the discriminant $sum_i v(det G_i)=d$. The diagonal restriction estimate of #if foundation [Lemma 11.2 in the full paper] else [#result("11.2")] therefore gives
+$ log 2-s d\/2<=f_s (X)<=Pi_(w,s)(X)=log 2-s d\/2+o(s), $
+where the last equality is the recovery calculation in #result("6.12"). This determines $d$ uniformly in the choices.
+
+Finally $d=2$ on $X_3$ gives the lower bound. On $X_7$ the upper bound of #result("6.13") in bits is
+$ 1\/6+log_2 (1+1\/sqrt(2))<17\/18, $
+since $1+1\/sqrt(2)<12\/7$ and $12^9<2^7 dot 7^9$.
+]
 
 #if not foundation [
 = Which values are forced by the local rules? <uniqueness>
@@ -6071,10 +6094,11 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 ]
 ]
 
+#if foundation { pagebreak(weak: true) }
 #heading(numbering: none)[References]
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
-#set text(size: if foundation { 10.65pt } else { 10.15pt })
-#set par(justify: false, leading: if foundation { 0.545em } else { 0.49em })
+#set text(size: 10.15pt)
+#set par(justify: false, leading: 0.49em)
 #bib("AHK")[R. Aharoni, R. Holzman and M. Krivelevich. #link("https://doi.org/10.1007/BF01844843")[_On a theorem of Lovász on covers in $r$-partite hypergraphs._] Combinatorica *16* (1996), 149–174.]
 #bib("ALP")[J. Alman, B. Li and K. Pratt. _The edge of the asymptotic spectrum of tensors._ #arxiv("2604.01386"), Theorems 1.5–1.6.]
 #bib("Alp")[J. Alper. _Adequate moduli spaces and geometrically reductive group schemes._ #arxiv("1005.2398"), Theorems 5.3.1 and 9.1.4.]

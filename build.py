@@ -133,6 +133,7 @@ def main() -> None:
             ("Theorem 6.11", "trivially valued ℚ."),
             ("Theorem 6.12", "no finite attainment."),
             ("Corollary 6.13", "Proof."),
+            ("Theorem 6.14", "Proof."),
         ):
             if statement(short, label, end) != statement(pages, label, end):
                 raise ValueError(f"The statements of {label} differ")
