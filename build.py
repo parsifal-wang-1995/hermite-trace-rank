@@ -106,9 +106,21 @@ def main() -> None:
         guide = (ROOT / "README.md").read_text(encoding="utf-8")
         if f"{len(short)}-page foundation edition" not in guide:
             raise ValueError("Check the foundation page count in README.md")
-        title = "1.1 Three equivalent formulas"
-        if title not in short[0] or short[0].split(title)[-1] != pages[0].split(title)[-1]:
+        title = "1.1 The noncrossing criterion"
+        if any(title not in part[0] for part in (short, pages)) or (
+            short[0].split(title)[-1] != pages[0].split(title)[-1]
+        ):
             raise ValueError("The two editions disagree on the main theorem")
+
+        def criterion(part: list[str]) -> str:
+            start, end = "Theorem 3.6 (The noncrossing criterion)", "all other dimensions one."
+            statements = [page for page in part if start in page]
+            if len(statements) != 1 or end not in statements[0].split(start)[1]:
+                raise ValueError("Check Theorem 3.6 and its page break")
+            return statements[0].split(start)[1].split(end)[0]
+
+        if criterion(short) != criterion(pages):
+            raise ValueError("The statements of Theorem 3.6 differ")
     for stem, data in (("paper", paper), ("notes", notes)):
         path = ROOT / f"{stem}.pdf"
         if args.check:
