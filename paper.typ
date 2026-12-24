@@ -77,7 +77,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* A family of tensor flattenings defines two values. One interpolates norms on homogeneous polynomials. The other measures growth of decompositions with one charge per cut. We prove that they agree in every format exactly when the cuts are pairwise noncrossing. The same condition characterizes the tensor product law, closedness of sums of determinantal cones with prescribed ranks and integral lifting. On the resulting tree their common value is the largest local functional of arithmetic tensor geometry. For two cuts the rank value always equals the polynomial value per copy in the limit. Two binary wires detect strict loss under this limit.
+  *Abstract.* A family of tensor flattenings defines two values. One interpolates norms on homogeneous polynomials. The other measures growth of decompositions with one charge per cut. We prove that they agree in every format exactly when the cuts are pairwise noncrossing. The same condition characterizes the tensor product law, closedness of sums of determinantal cones with prescribed ranks and integral lifting. On the resulting tree their common value is the largest local functional of arithmetic tensor geometry. For two cuts the rank value always equals the polynomial value per copy in the limit. For two binary wires the value before the limit determines a truncated valuation of two.
 ]
 
 = Introduction <intro>
@@ -117,7 +117,7 @@ The minimum allows valued extensions. For total length different from one, norma
 
 *Why does a crossing obstruct equality?* On four sites take the cuts $12 "|" 34$ and $13 "|" 24$. Put binary identity matrices on $14$ and $23$, giving a tensor $W$. If the two cuts have equal weights, #result("3.7") and #result("3.8") give, in bits,
 $ frac(D_w (W),log 2)=sqrt(2)<1.5487<frac(S_w (W),log 2)<1.7925<2. $
-The last number is the sum of the two individual wire values. If $abs(2)=1$, the exact one-copy value in bits is $1.7260288 dots$. A sequence of products of flattening determinants and a sextic approaches it. No single form attains it (#result("3.8A")).
+The last number is the sum of the wire values. #result("3.8A") recovers $min(s v(2),log 3)$ from $S_w (W)$. The one-copy value decreases from $1.7260288 dots$ bits at the odd primes to $1.6225562 dots$ bits once $s v(2)>=log 3$. The limiting value per copy stays fixed.
 
 The first equality uses plane functionals#if foundation [ (Section 12 of the full paper)] else [ (#result("12.1A"))]. The upper bound alone suffices for the criterion. The #link(<pencil>)[same pencil] that decomposes $W$ gives a three-term tensor witnessing nonclosedness and failure of integral lifting. Extra cuts and arbitrary positive weights preserve the obstruction.
 
@@ -723,68 +723,187 @@ This proves nonclosedness over $k$. Over $L$ take any nonzero $t$ of positive or
 
 Keeping the assigned cuts is essential. Baily and Danelon #citekey("BDa"), Theorem 4.6, prove closedness for partition rank at most two in characteristic zero, allowing the choice of cuts to vary. Here $T_0$ has rank at most two on each singleton cut.
 
-== Exact interpolation on the two wires <bell-score>
+== What the one-copy value detects <bell-score>
 
-For a crossing pair we have computed the limiting value per copy. We next compute the one-copy value. This requires a different input from nonlinear algebra, the invariant theory of four qubits. We use the sextic of Luque and Thibon #citekey("LT"), equations (12)–(19), and the action on diagonal coordinates described by Chterental and Đoković #citekey("CD"), p. 18. We include the argument over the residue field since its characteristic can divide the order of the symmetry group.
+Every nonzero Smith pivot of the two-wire tensor $W$ is a unit on every cut. Its charged rate is independent of the valuation. The polynomial interpolation on the very same array of zeros and ones detects the order of the integer two. Even over $QQ$ we can vary the valuation and see the following transition.
 
-#theorem("3.8A", [The one-copy value])[
-Assume $abs(2)=1$. In #result("3.8") let $a=b>0$. For $0<=q<=1\/8$ put
-$ u(q)&=((1+7q)\/3,(1-5q)\/3,(1-5q)\/3,q), \
- v(q)&=(1\/2+q,1\/6-q\/3,1\/6-q\/3,1\/6-q\/3). $
-Then $S_w (W)=c log 2+(a+b) sigma$, where
-$ sigma=max_(0<=q<=1\/8) min(H(u(q)),H(v(q)))=(1.7260288 dots) log 2. $
-The unique maximizer lies in $(1\/26,1\/25)$ and is irrational. No homogeneous form of finite degree attains the value.
+#let crossing-graph = block(height: 134pt, above: 9pt, below: 9pt)[
+  #let h(x) = -x*calc.ln(x)
+  #let cap = 0.03913571715301127
+  #let tmax = (1 - 8*cap)/6
+  #let stop = calc.ln(3)
+  #let point(t) = {
+    if t == 0 {return (stop, 2*(h(.75)+h(.25))/calc.ln(2))}
+    let lo = cap
+    let hi = 1/16
+    for _ in range(44) {
+      let p = (lo+hi)/2
+      let a = .5+p - t
+      let b = .25 - p+t/2
+      if h(a+t)+2*h(b - t)+h(p+t) > h(a)+2*h(b)+h(p) {lo=p} else {hi=p}
+    }
+    let p = (lo+hi)/2
+    let a = .5+p - t
+    let b = .25 - p+t/2
+    let u = calc.ln(b*b/(a*p))
+    let v = calc.ln((b - t)*(b - t)/((a+t)*(p+t)))
+    let cost = (u*calc.ln((b - t)/(p+t)) - v*calc.ln(a/b))/(u - v)
+    (cost,(h(a)+2*h(b)+h(p) - cost*t)/calc.ln(2))
+  }
+  #let x(z) = 50pt + 275pt*z
+  #let y(z) = 99pt - (z - 1.62)*790pt
+  #let axis(a,b,c,d,dashed:false) = place(top+left, line(start:(a,b),end:(c,d),
+    stroke:(paint:rgb("#a3b9b8"), thickness: .5pt, dash: if dashed {"dashed"}else{"solid"})))
+  #let mark(a,b,body,width:60pt,col:ink) = place(top+left,dx:a - width/2,dy:b,box(width:width,align(center,text(size:9.6pt,fill:col,body))))
+  #let path=range(91).map(i=>point(tmax*(90 - i)/90))
+  #let (t1,y1)=path.first()
+  #let y0=y1+t1*tmax/calc.ln(2)
+  #let y2=path.last().at(1)
+  #for (v,label) in ((y0,[1.72603]),(1.67,[1.67]),(y2,[1.62256])) {
+     axis(x(0),y(v),x(1.39),y(v))
+     mark(22pt,y(v)-5.5pt,label)
+  }
+  #for (v,label) in ((0,[$0$]),(t1,[$tau_*$]),(stop,[$log 3$])) {
+     axis(x(v),y(y0),x(v),104pt,dashed:v!=0)
+     mark(x(v),107pt,label)
+  }
+  #axis(x(0),104pt,x(1.39),104pt)
+  #place(top+left,curve(curve.move((x(0),y(y0))),
+      ..path.map(((a,b))=>curve.line((x(a),y(b)))),curve.line((x(1.39),y(y2))),stroke:1.7pt+accent))
+  #for (a,b) in (path.first(),path.last()) {
+    place(top+left,dx:x(a)-2.65pt,dy:y(b)-2.65pt,circle(radius:2.65pt,fill:accent))
+  }
+  #mark(280pt,23pt,[$sigma(tau)\/log 2$ in bits],width:170pt,col:accent)
+  #mark(417pt,106pt,[$tau$],width:20pt)
+  #mark(226pt,121pt,[For the two cuts, $tau=s v(2)$. The rank limit stays at $sqrt(2)$ bits.],width:414pt,col:quiet)
 ]
+#crossing-graph
+
+#theorem("3.8A", [The arithmetic dependence of the crossing value])[
+In #result("3.8") suppose $a=b>0$. Write $r=a+b$ and let $e$ be the weight restricting to $14 "|" 23$. Put
+$ rho=s v(2), quad tau=frac(1-e,r)rho, $
+with both parameters infinite in characteristic two. For just $A,B$ we have $tau=rho$. On $p,t>=0$, $8p+6t<=1$, define
+$ u_- (p,t)&=(1\/2+p-t, 1\/4-p+t\/2, 1\/4-p+t\/2, p), \
+  u_+ (p,t)&=(1\/2+p, 1\/4-p-t\/2, 1\/4-p-t\/2, p+t). $
+Then $S_w (W)=c log 2+r sigma(tau)$ with
+$ sigma(tau)=max_(p,t) (min(H(u_- (p,t)),H(u_+ (p,t)) )-tau t), $ <dyadic-maximum>
+using only $t=0$ for infinite $tau$. The maximum has a unique optimizer.
+
+The function $sigma$ decreases strictly up to $log 3$. It is affine on $[0,tau_*]$ for $tau_* = 0.2122711 dots$, strictly convex on $(tau_*, log 3)$, and constant thereafter. It is continuously differentiable at all positive finite arguments, with
+$ frac(sigma(0),log 2)=1.7260288 dots, quad sigma(log 3)=2H(3\/4,1\/4)=(1.6225562 dots)log 2. $
+No form attains the supremum for $tau<=tau_*$. For $tau>=log 3$ an integral form of degree $32$ attains it.
+]
+
+For just $A,B$, one exact measurement recovers $min(s v(2),log 3)$. Varying $s$ recovers $v(2)$. On $QQ$ with $v(2)=1$ the first scale giving the constant value is $log 3$. At every odd prime we get the other endpoint. The transition measures the dyadic valuation. All odd places agree in this example.
 
 #proof[
-We work first with just $A,B$ at weights $1\/2,1\/2$.
+The proof has three steps. We construct the forms giving the lower bound, reduce the upper bound to invariant forms without losing their valuations, then evaluate the resulting entropy problem. The exponent of the sextic divided by the degree will be the parameter $t$.
 
-*Two coordinate systems.* Use the lexicographic matrix $X=M_A (T)$ and let $G=J ⊗ J$, where $J$ has rows $(0,1),(-1,0)$. Let $C$ have as columns the vectorizations of
-$ I_2, quad op("diag")(1,-1), quad mat(0,1;1,0), quad J. $
-On the linear space $X=C op("diag")(x) C^t \/2$ the $B$ matrix has the same expression in
-$ y=tau x, quad tau=frac(1,2) mat(1,1,1,1;1,1,-1,-1;1,-1,1,-1;1,-1,-1,1). $
-This follows by exchanging sites 2 and 3. At $W$ we have $x=y=(1,1,1,-1)$. As $C^t C=2 I_4$, the matrix costs on this space are $sum_i abs(x_i)^s$ and $sum_i abs(y_i)^s$.
+*Integral polynomials.* Let $X=M_A (T)$ in lexicographic order, $J=mat(0,1;-1,0)$ and $G=J ⊗ J$. Denote the first three elementary coefficients of $X G X^t G$ by $2F,e_2,e_3$, with the elementary symmetric signs. The trace is even as a polynomial since its terms pair off. Use the four-qubit invariants of Luque and Thibon #citekey("LT"), equations (12)–(19),
+$ L=det M_A, quad M=det M_B, quad U=L+M, quad P=L M, quad Delta=D_(x t). $
+To define the sextic $Delta$ contract legs 1 and 4 with two binary covectors, take the two-by-two determinant on legs 2 and 3 and form the three-by-three coefficient matrix in the bases $(x_0^2,x_0 x_1,x_1^2)$ and $(t_0^2,t_0 t_1,t_1^2)$. Its determinant is $Delta$. The identities we need are
+$ e_2=F^2+2L-4M, quad e_3=4 Delta+2F L. $ <triality>
 
-Write $L=det M_A$, $M=det M_B$. Let $h,u_2,r$ denote the first three elementary symmetric functions of $X G X^t G$, read from its characteristic polynomial. Put
-$ d=r-h L, quad p=16 L M, quad g=h^2-16(L+M), quad z=p+h d. $
-In the diagonal coordinates, $h,u_2,r$ are the elementary symmetric functions of degrees $1,2,3$ in $x_i^2$ since $G$ is diagonal in this basis. Also $L=product x_i$, $M=product y_i$. Direct expansion gives
-$ 16M=h^2-4u_2+8L, quad h(y)=h(x), quad r(y)-h M=r(x)-h L. $ <triality>
+For clarity, check them first over $CC$. Use the diagonal space $X=C op("diag")(x) C^t\/2$, where the columns of $C$ are the vectorizations of $I_2, op("diag")(1,-1), mat(0,1;1,0), J$. The matrix on cut $B$ uses the same expression with coordinates
+$ y=frac(1,2) mat(1,1,1,1;1,1,-1,-1;1,-1,1,-1;1,-1,-1,1)x. $
+See #citekey("CD"), p. 18. The elementary functions are now those of $x_i^2$, and $L=product x_i$, $M=product y_i$. Substitution gives the identities. All entries of the identities are invariant under $SL_2^4$. Translates of this space are dense. The two-leg infinitesimal actions give all skew operators for $G$ by injectivity on pairs of traceless matrices and dimension. In the diagonal basis each off-diagonal pair of positions has a two-by-two differential of determinant $plus.minus(x_i^2-x_j^2)$. Including diagonal directions gives surjectivity at a general point. The identities therefore hold over $ZZ$.
 
-These are integer polynomial identities on the full tensor space when the $y$ expressions are read on $B$. It suffices to check over $CC$. All functions on either side are invariant under $SL_2^4$, since the two-leg actions preserve $G$. Translates of the diagonal space are dense. Indeed the infinitesimal action on each side gives all skew operators for $G$, by injectivity of $(A,B) mapsto A ⊗ I+I ⊗ B$ on traceless pairs and equality of dimensions. In the diagonal basis, for each $i<j$ the two actions yield a pair of columns on the off-diagonal positions $i j,j i$ with determinant $plus.minus (x_i^2-x_j^2)$. Together with the diagonal directions this gives a surjective differential. In the notation of #citekey("LT"), $d=4D_(x t)$, as one can also check on this space by taking the determinant of the coefficient matrix of the biquadratic obtained by contracting sites 1 and 4 and taking the remaining two-by-two determinant.
+Exchange of legs 2 and 3 interchanges $L,M$ and fixes $F,Delta$. Set
+$ Z=U Delta^2+F P Delta+P^2. $ <integral-form>
+At $W$ the values of $F,L,M,Delta,P,Z$ are $2,-1,-1,2,1,-3$. The value of $Delta$ explains the term $-tau t$. On the initial interval $t$ measures its fixed proportion of the degree up to the factor six. The optimizer then reduces this proportion continuously to zero.
 
-*Attainable lower bounds.* Use $d^k p^l$ of degree $N=6k+8l$. At $W$ we have $d=8$ and $p=16$. Write four digits for a decreasing exponent vector. On $A$ the counts in a term of $d$ are majorized by $2220$ or $3111$. Indeed $r$ is a sum of products of two size-three minors by Cauchy–Binet, and $h L$ contains a determinant. By the #link(<triality>)[identities] the same holds on $B$. For $p$ the bound is $5111$ on either cut. Since sums of decreasing rearrangements majorize rearrangements of sums, the normalized lists are majorized by points of the segment from $u(l\/N)$ to $v(l\/N)$. Apply Schur concavity and concavity to the one-cut norm formula. These parameters are dense, giving the lower bound.
+*Counts on one cut.* In the #link(<section-norm>)[norm formula] substitute $X=sum_(i=1)^4 z_i a_i b_i^t$ with independent variables. Write $q_i$ for the product of determinants of the two columns $a_i,b_i$ reshaped as two-by-two matrices, and $B_(i j)=(a_i^t G a_j)(b_i^t G b_j)$. With $beta=sum_(j>1) B_(1j) z_j$, the highest powers of $z_1$ are
+$ F&=2q_1 z_1^2+beta z_1+O(1), \
+ M&=q_1^2 z_1^4+q_1 beta z_1^3+O(z_1^2), \
+ Delta&=-q_1 L z_1^2+O(z_1^2), $
+where $O(z_1^k)$ denotes degree at most $k$. The first line follows from the trace. For the second differentiate the determinant of the Kronecker product in the direction of each other term. The last follows from #link(<triality>)[the identities], since $L$ is linear in each letter and $e_3$ uses products of two size-three minors.
 
-*Reduction of an arbitrary form.* Take $P(W)!=0$ and restrict $P$ to the diagonal space. Divide by a coefficient of largest absolute value of this restriction. Its value at $W$ now has absolute value at most one. Reduce to a nonzero form $F$ in the residue field. For a nonzero form $Q$ of positive degree let $m(Q)=min_alpha H(alpha\/deg Q)$ over the exponent vectors of its nonzero monomials. The score of $P$ is at most
-$ (m(F)+m(F ∘ tau))\/2. $
-Indeed each surviving monomial has a unit coefficient. Use independent Gauss values with $abs(x_i)^s$ proportional to its exponents, taking a limit for zero exponents. The second bound uses $y$ in the same way, since $tau^2=I$ and both changes of basis are integral.
+Write four digits for a decreasing list of counts. The counts in $P$ are majorized by $5111$, and those in $Delta$ by $3111$ or $2220$. For $Z$ the bound is $8440$. Indeed the largest two counts sum to at most twelve. The powers ten and nine of $z_1$ cancel, as is seen by writing
+$ Z&= M(Delta+q_1 L z_1^2)^2+L Delta^2 \
+ &quad +M(F-2q_1 z_1^2)L Delta+M(M-q_1^2 z_1^4)L^2. $
+The last two terms have opposite coefficients in degree nine. The same bounds hold on $B$.
 
-Take the product of $F$ over all even sign changes and permutations and their compositions with $tau$. This is a nonzero invariant $Q$. The signed permutations in question are generated by reflections in $e_i plus.minus e_j$, and $tau$ permutes these roots up to sign, so it normalizes the group. Every monomial in the product comes from a sum of exponent vectors. Thus $m(Q)$ is at least the displayed average by concavity. No division by the group order occurs.
+For $P^i Delta^j Z^k$ of degree $N=8i+6j+16k$ take $p=i\/N$, $t=j\/N$. Each normalized count list is majorized by a point on the segment between $u_- (p,t)$ and $u_+ (p,t)$, since adding decreasing rearrangements majorizes rearranging the sum. Suppose $abs(3)=1$ or $k=0$. By Schur concavity and concavity each score on $A,B$ is at least $min(H(u_-),H(u_+))-rho t$.
 
-*Two leading terms.* Invariants of the even sign changes and permutations form the polynomial ring in $h,u_2,r,L$. Indeed all exponents in a monomial have the same parity, and the remaining polynomial in the squares is symmetric, with last elementary function $L^2$. By the #link(<triality>)[identities] we may use $h,L,M,d$ instead. The involution $tau$ interchanges $L,M$ and fixes $h,d$. Thus the full invariant ring is polynomial in $h,g,d,p$, or equally in $h,g,d,z$.
+On an induced trivial cut the norm is the ordinary coefficient norm. On each singleton the norm of any degree-$N$ invariant is this same norm times $exp(-N log(2)\/s)$. Indeed the two-by-two change on that site acts by its determinant to the power $N\/2$, so the one-cut expansion has equal counts and preserves coefficient norm, as seen by setting the change to the identity. Thus these cuts also lose at most $rho t$ from their direct scores.
 
-For a generic weight $t_1>t_2>t_3>t_4$ maximize the dot product with the exponent. Directly from $g=4u_2-24L$, $d=r-h L$ and $z=h r-4L u_2+8L^2$, the leading exponents are
+On $14 "|" 23$ the score is zero for the products used here. For the factors among $P,Z$ used here this follows from their unit values. We only use $Delta$ when $rho<=log 3$. On a product $Y_14 Y_23$ its restriction is $2(det Y_14 det Y_23)^3$, by the biquadratic formula. Thus every single-letter coefficient is divisible by two, and every other count list has entropy times degree at least $6 H(5\/6,1\/6)>log 3$. The norm of $Delta$ on this cut is exactly $abs(2)$.
+
+Together the scores give the lower bound $c log 2+r(min(H(u_-),H(u_+))-tau t)$. Rational parameters suffice by continuity. We will use $k=0$ at $rho=0$ and $P^2 Z$ when $tau>=log 3$, so the restrictions on the products cause no loss.
+
+*Reduction to invariants.* For the upper bound it suffices to treat homogeneous $SL_2^4$-invariants fixed by the exchange of legs 2 and 3. Averaging over a group would require care in residue characteristic two.
+
+Take a degree-$N$ form nonzero at $W$. Extend the field to an algebraically closed valued field with all real values. This preserves norms by the coefficient formula. Take the lattice $Lambda$ of forms of the same degree bounded on each cut by the corresponding norm of the given form. It is finite free, by choosing a basis of the finite list of weighted coefficient rows with maximal absolute determinant as in #result("6.7").
+
+The lattice is stable under the group scheme $SL_2^4$ over $O$. Integral points preserve these norms. In a lattice basis the matrix coefficients of the action are integral regular functions. Indeed the coordinate ring of the split group has an $O$-basis of monomials by the determinant relations. A nonintegral coefficient would, after scaling, give a nonzero reduction vanishing at every residue point, impossible since the residue field is infinite and residue points lift.
+
+Let $c_0$ generate the image of evaluation at $W$ on $Lambda$. Divide evaluation by $c_0$ and reduce. The resulting nonzero vector of the dual of the reduced lattice is fixed by the two paired groups on $14$ and $23$, acting by $g,g^(-t)$ on a wire. Indeed they fix $W$ and their residue points lift. We claim it is semistable. By Hilbert–Mumford #citekey("BHMR") it suffices to exclude a translate driven to zero by diagonal cocharacters $op("diag")(t^a,t^(-a))$, $a>=0$ on each site. Left multiplication of the translating element by upper triangular matrices preserves such a limit, since conjugation by the cocharacter has a limit there. Right multiplication by the paired groups fixes the vector. For each wire the right cosets are identified with the determinant-one matrices $g_i g_j^t$. By the two Bruhat cells, upper triangular changes on the two sites reduce such a matrix to $I$ or $J$. Simultaneous action of $J$ on all sites now fixes the translated vector and reverses the cocharacter. A nonzero vector with this symmetry cannot have only positive weights.
+
+Thus a homogeneous invariant of positive degree on the residue dual is nonzero there. Lift a power to $op("Sym") Lambda$ by power reductivity #citekey("FK"), Proposition 6 and Theorem 12, taking the homogeneous part of the required degree $m$. Multiplication of forms sends this lift to an invariant of degree $m N$. Its value at $W$ has magnitude $abs(c_0)^m$, and every norm is bounded by the $m$th power of its original bound. Now multiply by its image under the exchange. The exchange fixes $W$, interchanges $A,B$ of equal weight and preserves the other norms, since all singleton norms of an invariant agree. Submultiplicativity of norms shows that no score was lost.
+
+In characteristic zero the invariant ring is polynomial in $F,L,M,Delta$ by #citekey("LT"), equation (19), and flat field extension from $QQ$. Hence the exchange invariants are polynomial in $F,U,Delta,P$. In any characteristic it suffices to use this latter ring after taking powers. Indeed the four generators are algebraically independent modulo every prime by the leading powers below. Thus an integral exchange invariant expressed over $QQ$ in the generators has integral coefficients, by clearing denominators and reducing. In characteristic $p$ over the prime field lift a power of $1+R$ for a homogeneous exchange invariant $R$ of positive degree, by #citekey("FK"). Multiply by its exchanged lift. Then $(1+R)^n$ is in the reduced polynomial ring for some $n>0$. Its first positive homogeneous part is a nonzero scalar times $R^(p^j)$ for $j=op("ord")_p (n)$. In each degree take a common Frobenius power for a prime-field basis of the exchange invariants. Invariance is a linear condition commuting with field extension, so the conclusion follows over any field. Powers preserve scores.
+
+*Gauss tests.* Give the four letters orders, multiplied by $s$, of $0,l,l,m$, where $m>=l>=0$. In leading exponent arguments perturb to strictly increasing generic orders and then pass to the limit. All vector variables have order zero. For an invariant $R$ let $omega(R)$ be $s$ times its Gauss order after substitution. By the section norm bound on $A$ and symmetry, the score on each of $A,B$ for such an $R$ of degree $N$ is at most
+$ log(1+2exp(-l)+exp(-m))+frac(omega(R)-s v(R(W)),N). $ <dyadic-test>
+
+We detail the leading coefficients used below. For $P$ the power $5111$ has primitive coefficient by the expansions above. In $Delta$ the coefficient of $3111$ is primitive for the same reason. That of $2220$ is the product of the determinants of the two reshaped cofactor vectors of $[a_1,a_2,a_3]$ and $[b_1,b_2,b_3]$. Indeed the coefficient in $e_3$ pairs each size-three exterior vector with itself under the third exterior power of $G$, giving twice each determinant. These determinants are primitive, as the cofactor vectors can be chosen to reshape to identity matrices. When $z_4=0$, $Z=M Delta^2$, so $8440$ also has primitive coefficient. Finally $F^2-4U=e_2-6L$ has leading power $2200$ with primitive coefficient, by the product of the two size-two Gram determinants in $e_2$. For example use the first and last coordinate vectors on each side.
+
+If $rho>=log 3$, take $0<l<log 3$, $m=2l$, approaching from $m>2l$. The leading powers of $F,U,Delta,P$ are $1100,4000,2220,5111$. The columns are independent. In particular this proves independence in characteristic two. No cancellation between distinct monomials affects their least orders. For a monomial with value at $W$ at least that of $R$ in absolute value, the order differences in #link(<dyadic-test>)[the test] are bounded per generator by
+$ l-rho, quad -rho, quad 4l-rho, quad 4l $
+respectively, omitting generators vanishing at $W$. Each is at most $l\/2$ times the degree. Let $l$ increase to $log 3$. We get $2H(3\/4,1\/4)$, on each of $A,B$. Apply the direct bounds on the other cuts. This matches $P^2 Z$ at $(p,t)=(1\/16,0)$. The tangent plane to either entropy there also bounds the #link(<dyadic-maximum>)[maximum] by $2 H(3\/4,1\/4)$ for $tau>=log 3$.
+
+*Tests with $m>=l>rho$.* Here the field has characteristic different from two. Put
+$ h=F\/2, quad g=h^2-U, quad Q=P+h Delta, quad Q^2=Z+g Delta^2. $
+Use the following monomials, obtained by eliminating $h Delta$ and $Q^2$ repeatedly,
+$ h^i g^j Delta^k P^a Q^b Z^n, quad min(i,k)=0, quad b in {0,1}. $ <arithmetic-basis>
+Each substitution decreases the exponent of $h$ or keeps it and decreases the exponent of $Q$. The table lists leading powers after the generic perturbation.
+
 #align(center)[
-#table(columns: 6, align: center, inset: (x:8pt,y:4pt), stroke: (x: none, y: rule),
-  [Weight condition], $h$, $g$, $d$, $p$, $z$,
-  $t_1-t_2<t_3-t_4$, $2000$, $2200$, $2220$, $5111$, $4220$,
-  $t_1-t_2>t_3-t_4$, $2000$, $2200$, $3111$, $5111$, $4220$)
+#table(columns: 7, align: center, inset:(x:5pt,y:4pt), stroke:(x:none,y:rule),
+  [Condition],$h$,$g$,$Delta$,$P$,$Q$,$Z$,
+  $m>2l$, $2000$, $2200$, $2220$, $5111$, $4220$, $8440$,
+  $m<2l$, $2000$, $2200$, $3111$, $5111$, [$4220$ or $4211$], $8440$)
 ]
-In the first row the exponent vectors of $h,g,d,p$ are linearly independent, and in the second those of $h,g,d,z$ are. Hence distinct monomials in the respective generators cannot cancel their leading terms.
 
-The Newton polytope is the convex hull of the exponent vectors. We show that for $Q$ it contains that of a single product of the five generators. In the first presentation collect terms with the same $i,b,j$ into blocks
-$ h^i g^j d^b f(p\/(h d)), quad deg f<=min(i,b). $
-Fix a nonzero block. Replacing $p$ by $z-h d$ preserves blocks and replaces $f(t)$ by $f(t-1)$. Let $l,n$ be the orders of $f$ at $0,-1$ respectively. Then $l+n<=min(i,b)$. Consider
-$ Q_0=h^(i-l-n) g^j d^(b-l-n) p^l z^n. $
-In the first row $p$ has lower weight than $h d$, so the leading weight of the block equals that of $Q_0$. In the second row $z$ has lower weight than $h d$, giving the same conclusion. Independence prevents cancellation with other blocks. By permutation symmetry and continuity the support function of the Newton polytope of $Q$ dominates that for $Q_0$ in every direction.
+The table follows from the primitive coefficients and the two expressions for $Q$ and $Q^2$. In the first row $Q$ leads with $h Delta$ and $Z$ with $h^2 Delta^2$. The first four columns of exponents are independent, proving independence also in odd characteristic. The minimum of the resulting $h$ and $Delta$ exponents is $b+2n$, so all input exponents are recovered. In the second row $P$ leads with $-h Delta$. The exponent columns of $h,g,Delta,Z$ are independent. If $Q$ leads with $4220$ it contributes half the column of $Z$. Otherwise it contributes the column of $Delta$ plus half that of $g$. Thus parity recovers $b$, then the minimum of the $h$ and $Delta$ exponents recovers $a$. This proves absence of cancellation for the same basis in every test.
 
-*The entropy bound.* Each row of the table yields an exponent of $Q_0$ by adding the listed vectors with their multiplicities. Both points lie in the Newton polytope of $Q$, so their normalized entropies are at least $m(Q)$ by concavity. In each row replace $2000,2200,4220$ respectively by $1\/3,2\/3,4\/3$ times the exponent of $d$. These replacements preserve total degree and can only increase entropy by majorization. We obtain $u(l\/deg Q)$ and $v(l\/deg Q)$ after normalization. This proves the upper bound, with a rational parameter for each individual $P$.
+Choose once a term of #link(<arithmetic-basis>)[this expansion] of $R$ whose value at $W$ has magnitude at least $abs(R(W))$. Put $p=a\/N$, $t=k\/N$. The order differences for $h,g,Q,Z$ are at most $0,2(l-rho),4l,8l$, each at most $l\/2$ times its degree. Those for $P,Delta$ are $2l+m$ and $min(4l,2l+m)-rho$. For the extra cuts a coefficient estimate is important. In $F,U,Delta,P$ the least coefficient order of $R$ equals $nu(R)$, by independence after reduction. All rewritings into #link(<arithmetic-basis>)[the basis] have integral coefficients, since $F=2h$, $U=h^2-g$. Thus the coefficient of the chosen term has order at least $nu(R)$. Its value at $W$ pays at least $k rho$ in scaled order beyond the coefficient, as $h,g,Q,Z$ have integral values there. Hence every singleton and trivial cut loses at least $rho t$. Use the direct bound on $14 "|" 23$.
 
-Other cuts contribute at most $c log 2$. The lower forms attain this contribution since their two singleton counts are equal by the determinant character on each site, and their values at $W$ are units.
+Consequently, after subtracting $c log 2$ from the score and dividing by $r=a+b$, we get for all $m>=l>=rho$ by continuity the upper bound
+$ log(1+2exp(-l)+exp(-m))+min_(x in {u_- (p,t),u_+ (p,t)}) (2l x_2+m x_4)-tau t. $ <crossing-support>
 
-*Nonattainment.* The entropy of $v(q)$ decreases strictly. That of $u(q)$ increases up to at least $1\/25$, by concavity and its positive derivative there, using $20^10>27 dot 32^7$. Substitution gives $H(u)<H(v)$ at $1\/26$ and the reverse at $1\/25$. Hence the unique maximum of the minimum is at the intersection in that interval. For the decimal one may bisect to $0.03913571715<q<0.03913571716$. If $q=l\/(6k+8l)$ with coprime positive integers $k,l$, equality would require
-$ (2k+5l)^(2k+5l)(2k+l)^(4k+2l) l^l
-  =(3k+5l)^(3k+5l)(k+l)^(3k+3l). $
-Every prime of $k+l$ and of $l$ would divide three by comparison with the opposite side. Thus $3$ divides $k+l$ and $l=1$. Every prime of $2k+l$ would divide seven. This is impossible since $2k+l$ is then both $1$ and $-1$ modulo three.
+If $tau>=log 3$ use $l=log 3$, $m=2l$. The right side is then $2 H(3\/4,1\/4)+t(log 3-tau)$, proving the bound. Otherwise we evaluate the bound by two choices of $l,m$.
+
+*Locating the optimum.* On the boundary $p=(1-6t)\/8$ the entropies are those of
+$ ((1+7p)\/3,(1-5p)\/3,(1-5p)\/3,p), quad (1\/2+p,1\/6-p\/3,1\/6-p\/3,1\/6-p\/3). $
+The first increases up to at least $1\/25$ by concavity and the positive derivative there ($20^10>27 dot 32^7$). The second decreases. Direct substitution gives an intersection at a unique $p_*$ in $(1\/26,1\/25)$. Put $t_*=(1-8p_*)\/6$.
+
+Write $u_-=(a_0,b_0,b_0,p)$, $u_+=(a_0+t,b_0-t,b_0-t,p+t)$. For $0<=t<=t_*$ define $p(t)$ by
+$ Phi(p,t)=integral_0^1 log frac((b_0-r t)^2,(a_0+r t)(p+r t)) dif r =0. $
+For $t>0$ this is $(H(u_+)-H(u_-))\/t=0$. On the rectangle $p_*<=p<=1\/16$, $0<=t<=t_*$ we have
+$ Phi_p<0, quad Phi_p\/2<Phi_t<0. $
+Indeed in $Phi_t$ the integral of $(1-2r)\/(b_0-r t)$ is nonpositive by pairing $r$ with $1-r$. The integral of $(1-r)\/(a_0+r t)$ is smaller than that of $r\/(p+r t)$ by the same substitution. The lower bound follows from $1-2r>=-1$ and the weighted mean of $r$ with density proportional to $1\/(p+r t)$ being at most $1\/2$. Since $Phi(1\/16,0)=Phi(p_*,t_*)=0$, the root exists uniquely in the rectangle and varies analytically. Its slope lies in $(-1\/2,0)$, so $8p(t)+6t<=1$.
+
+Write $f(t)=H(u_-)=H(u_+)$ on this curve. At a fixed $t>0$ write the two vectors as $x^-,x^+$ and set
+$ l_±=log(x_1^±\/x_2^±), quad m_±=log(x_1^±\/x_4^±), quad A_±=m_±-2l_±. $
+The gradients of the two entropies in $(p,t)$ are $(A_-,l_-)$ and $(A_+,m_+-l_+)$. Strict concavity on the segment between $x^-$ and $x^+$ gives $A_->0>A_+$. At this point average the two gradients with positive weights canceling the first coordinate. The second coordinate of the average is $f'(t)$. The same average of the second derivatives along the curve cancels the terms with $p''(t)$, leaving a strictly negative sum of entropy Hessian forms. Hence $f''<0$ and
+$ f'(t)=l_-+A_- p'(t)<l_-<=l_+. $
+At zero $f'(0)=log 3$. At $t_*$ we have $m_+=l_+$ and
+$ tau_*:=f'(t_*)=frac(l_- l_+,A_-+l_+)>0. $ <first-threshold>
+
+*Matching upper bound.* For $tau_*<=tau<log 3$ choose $t_0$ by $f'(t_0)=tau$. Use the two tests $(l_-,m_-),(l_+,m_+)$ at $t_0$ in #link(<crossing-support>)[the score bound]. Both are allowed by the strict derivative inequality. For each test retain the corresponding vector in the minimum. By the Gibbs formula these affine bounds are precisely the two tangent planes to the entropies at $(p(t_0),t_0)$, minus $tau t$. Their weighted mean is the constant $f(t_0)-tau t_0$. This also bounds the #link(<dyadic-maximum>)[entropy maximum] and is attained there.
+
+For $0<=tau<tau_*$ use $t_0=t_*$. For $t<=t_*$ the same averaging gives
+$ f(t_*)-tau t_*+(tau_*-tau)(t-t_*)<=f(t_*)-tau t_*. $
+For $t>t_*$ use the first tangent alone with $p-p_*<=-3(t-t_*)\/4$. We have $l_-<3A_-\/4$ by the positive derivative on the boundary at $p_*$. This proves the bound in that case too. At $tau=0$ the optimizer has $8p_*+6t_*=1$, as needed in the lower bound.
+
+Both entropies are strictly concave on the triangle, hence so is their minimum, giving uniqueness. Differentiating the answer gives $sigma'(tau)=-t_0$ below $log 3$, proving the claimed regularity and strict decrease. The numerical values follow by bisection of the boundary equation, which gives $0.03913571715<p_*<0.03913571716$.
+
+*Attainment.* For $tau<log 3$ the optimizing test points have $l>tau$. If a form attains equality, both affine bounds in the average must be equalities, since both averaging weights are positive. In the range $tau<tau_*$ the preceding inequalities first force $t=t_*$. In either case each selected vector must minimize its Gibbs expression in the test parameters. At the first test $m_- > l_- > tau$, so differentiation in both parameters forces $u_- (p,t)=x^-$. Thus the optimizer has rational coordinates. Conversely any rational optimizer gives an attaining product by clearing denominators. This proves a criterion for finite attainment also on the curved interval.
+
+The parameter $p_*$ is irrational. Otherwise write $p_*=i\/(6j+8i)$ with coprime positive integers $i,j$. Equality of the boundary entropies gives
+$ (2j+5i)^(2j+5i)(2j+i)^(4j+2i) i^i=(3j+5i)^(3j+5i)(j+i)^(3j+3i). $
+All primes dividing $j+i$ or $i$ must divide three by comparison with the opposite side. Hence $i=1$ and $3$ divides $j+i$. Every prime dividing $2j+i$ must divide seven. This forces $2j+i$ to be both $1$ and $-1$ modulo three.
 ]
 
 == When the two summands may change cuts <allowed-pairs>
@@ -5541,6 +5660,7 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 #bib("BE")[S. Boucksom and D. Eriksson. _Spaces of norms, determinant of cohomology and Fekete points in non-Archimedean geometry._ #arxiv("1805.01016"), Definitions 5.2, 7.2 and 9.6, Theorem A.]
 #bib("BFG")[P. Bürgisser, C. Franks, A. Garg, R. Oliveira, M. Walter and A. Wigderson. _Efficient algorithms for tensor scaling, quantum marginals and moment polytopes._ #arxiv("1804.04739"), Theorem 2.4, Propositions 2.9, 2.11 and 2.15.]
 #bib("BGM")[S. Boucksom, W. Gubler and F. Martin. _Differentiability of relative volumes over an arbitrary non-Archimedean field._ #arxiv("2004.03847"), Theorem A.]
+#bib("BHMR")[M. Bate, S. Herpel, B. Martin and G. Röhrle. _Cocharacter-closure and the rational Hilbert–Mumford theorem._ #arxiv("1411.7849"), Section 1.]
 #bib("BL")[P. Breiding and A. Lerario. #link("https://pbrdng.github.io/rag.pdf#page=95")[_Random algebraic geometry._] Theorem 5.18.]
 #bib("Bun")[P. Buneman. _The recovery of trees from measures of dissimilarity._ Mathematics in the Archaeological and Historical Sciences, Edinburgh University Press (1971), 387–395.]
 #bib("CD")[O. Chterental and D. Ž. Đoković. _Normal forms and tensor ranks of pure states of four qubits._ #arxiv("quant-ph/0612184"), pp. 17–19.]
