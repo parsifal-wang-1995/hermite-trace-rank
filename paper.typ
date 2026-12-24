@@ -77,7 +77,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* A family of tensor flattenings defines two values. One interpolates norms on homogeneous polynomials. The other measures growth of decompositions with one charge per cut. We prove that they agree in every format exactly when the cuts are pairwise noncrossing. The same condition characterizes the tensor product law, closedness of sums of determinantal cones with prescribed ranks and integral lifting. On the resulting tree their common value is the largest local functional of arithmetic tensor geometry. For two cuts the rank value always equals the polynomial value per copy in the limit. For two binary wires the value before the limit determines a truncated valuation of two.
+  *Abstract.* A family of tensor flattenings defines two values. One interpolates norms on homogeneous polynomials. The other measures growth of decompositions with one charge per cut. We prove that they agree in every format exactly when the cuts are pairwise noncrossing. The same condition characterizes the tensor product law, closedness of sums of determinantal cones with prescribed ranks and integral lifting. On the resulting tree their common value is the largest local functional of arithmetic tensor geometry. For two cuts the rank value always equals the polynomial value per copy in the limit. For two binary wires the scales at which a polynomial attains the supremum determine the valuation of two.
 ]
 
 = Introduction <intro>
@@ -117,7 +117,7 @@ The minimum allows valued extensions. For total length different from one, norma
 
 *Why does a crossing obstruct equality?* On four sites take the cuts $12 "|" 34$ and $13 "|" 24$. Put binary identity matrices on $14$ and $23$, giving a tensor $W$. If the two cuts have equal weights, #result("3.7") and #result("3.8") give, in bits,
 $ frac(D_w (W),log 2)=sqrt(2)<1.5487<frac(S_w (W),log 2)<1.7925<2. $
-The last number is the sum of the wire values. #result("3.8A") recovers $min(s v(2),log 3)$ from $S_w (W)$. The one-copy value decreases from $1.7260288 dots$ bits at the odd primes to $1.6225562 dots$ bits once $s v(2)>=log 3$. The limiting value per copy stays fixed.
+The last number is the sum of the wire values. #result("3.8A") recovers $min(s v(2),log 3)$ from $S_w (W)$. The one-copy value decreases from $1.7260288 dots$ bits at the odd primes to $1.6225562 dots$ bits once $s v(2)>=log 3$. The limiting value per copy stays fixed. A single form attains the polynomial value exactly when $s v(2)>=log 3$.
 
 The first equality uses plane functionals#if foundation [ (Section 12 of the full paper)] else [ (#result("12.1A"))]. The upper bound alone suffices for the criterion. The #link(<pencil>)[same pencil] that decomposes $W$ gives a three-term tensor witnessing nonclosedness and failure of integral lifting. Extra cuts and arbitrary positive weights preserve the obstruction.
 
@@ -791,13 +791,15 @@ using only $t=0$ for infinite $tau$. The maximum has a unique optimizer.
 
 The function $sigma$ decreases strictly up to $log 3$. It is affine on $[0,tau_*]$ for $tau_* = 0.2122711 dots$, strictly convex on $(tau_*, log 3)$, and constant thereafter. It is continuously differentiable at all positive finite arguments, with
 $ frac(sigma(0),log 2)=1.7260288 dots, quad sigma(log 3)=2H(3\/4,1\/4)=(1.6225562 dots)log 2. $
-No form attains the supremum for $tau<=tau_*$. For $tau>=log 3$ an integral form of degree $32$ attains it.
+A single homogeneous form attains the supremum *if and only if* $tau>=log 3$. Throughout this range the same integral form of degree $32$ suffices.
 ]
 
-For just $A,B$, one exact measurement recovers $min(s v(2),log 3)$. Varying $s$ recovers $v(2)$. On $QQ$ with $v(2)=1$ the first scale giving the constant value is $log 3$. At every odd prime we get the other endpoint. The transition measures the dyadic valuation. All odd places agree in this example.
+For just $A,B$, one exact measurement recovers $min(s v(2),log 3)$. Even the yes-or-no question of attainment, asked at varying scales, determines the full order. If $s_0$ is the infimum of the scales giving finite attainment, then
+$ v(2)=frac(log 3,s_0), $
+using the extended conventions $s_0=+infinity$ for the empty set and $s_0=0$ in characteristic two. On $QQ$ at the dyadic place with $abs(2)=1\/2$, $s_0=log(3)\/log(2)$. All odd places agree in this example.
 
 #proof[
-The proof has three steps. We construct the forms giving the lower bound, reduce the upper bound to invariant forms without losing their valuations, then evaluate the resulting entropy problem. The exponent of the sextic divided by the degree will be the parameter $t$.
+The proof has three steps. We construct the forms giving the lower bound, reduce the upper bound to invariant forms without losing their valuations, then evaluate the resulting entropy problem. The parameter $t$ will be the exponent of a sextic divided by the total degree. The last step excludes rational optimization on the nonconstant part of the curve.
 
 *Integral polynomials.* Let $X=M_A (T)$ in lexicographic order, $J=mat(0,1;-1,0)$ and $G=J ⊗ J$. Denote the first three elementary coefficients of $X G X^t G$ by $2F,e_2,e_3$, with the elementary symmetric signs. The trace is even as a polynomial since its terms pair off. Use the four-qubit invariants of Luque and Thibon #citekey("LT"), equations (12)–(19),
 $ L=det M_A, quad M=det M_B, quad U=L+M, quad P=L M, quad Delta=D_(x t). $
@@ -899,11 +901,32 @@ For $t>t_*$ use the first tangent alone with $p-p_*<=-3(t-t_*)\/4$. We have $l_-
 
 Both entropies are strictly concave on the triangle, hence so is their minimum, giving uniqueness. Differentiating the answer gives $sigma'(tau)=-t_0$ below $log 3$, proving the claimed regularity and strict decrease. The numerical values follow by bisection of the boundary equation, which gives $0.03913571715<p_*<0.03913571716$.
 
-*Attainment.* For $tau<log 3$ the optimizing test points have $l>tau$. If a form attains equality, both affine bounds in the average must be equalities, since both averaging weights are positive. In the range $tau<tau_*$ the preceding inequalities first force $t=t_*$. In either case each selected vector must minimize its Gibbs expression in the test parameters. At the first test $m_- > l_- > tau$, so differentiation in both parameters forces $u_- (p,t)=x^-$. Thus the optimizer has rational coordinates. Conversely any rational optimizer gives an attaining product by clearing denominators. This proves a criterion for finite attainment also on the curved interval.
+*Attainment.* For $tau<log 3$ the optimizing test points have $l>tau$. If a form attains equality, use the rational pair from its chosen basis term. For $tau<tau_*$ the preceding inequalities first force $t=t_*$. Both affine bounds in the average must be equalities, since both averaging weights are positive. In either case each selected vector must minimize its Gibbs expression in the test parameters. At the first test $m_- > l_- > tau$, so differentiation in both parameters forces $u_- (p,t)=x^-$. Thus the optimizer has rational coordinates. It remains to exclude rationality for every $tau<log 3$.
 
-The parameter $p_*$ is irrational. Otherwise write $p_*=i\/(6j+8i)$ with coprime positive integers $i,j$. Equality of the boundary entropies gives
-$ (2j+5i)^(2j+5i)(2j+i)^(4j+2i) i^i=(3j+5i)^(3j+5i)(j+i)^(3j+3i). $
-All primes dividing $j+i$ or $i$ must divide three by comparison with the opposite side. Hence $i=1$ and $3$ divides $j+i$. Every prime dividing $2j+i$ must divide seven. This forces $2j+i$ to be both $1$ and $-1$ modulo three.
+*An arithmetic obstruction to attainment.* Suppose the optimizing $p,t$ are rational with $tau<log 3$. Scale $1\/4-p-t\/2,p,t$ to positive integers $b,c,k$ with $gcd(b,c,k)=1$. Then $b>=c+k$ and $k<3c$, since $p>=p_*>1\/26$ and $8p+6t<=1$. Put
+$ a=2b+3c, quad d=a+k, quad e=b+k, quad f=c+k. $
+The two lists after scaling are $(a,e,e,c)$ and $(d,b,b,f)$. Equality of their entropies requires
+$ a^a e^(2e) c^c=d^d b^(2b) f^f. $ <entropy-integers>
+
+Replace $k$ by a real $x$ and take the logarithm of the ratio of the two sides. It vanishes at $0,k$. Its derivative $log((b+x)^2\/((a+x)(c+x)))$ has the sign of $(b-3c)(b+c)-4c x$. Hence $3c<b<5c$, using $k<3c$, and $e^2<d f$.
+
+*Two independent prime orders.* Set
+$ X=(a e\/(b d))^2>1, quad Y=(a\/d)^3 c\/f<1, quad Z=e^2\/(d f)<1. $
+Then $X^b Y^c Z^k=1$. The rows of prime orders of $(X,Y,Z)$ have rank two. The relation gives rank at most two and $X>1$ excludes rank zero. If the rank were one, every nonzero row would be proportional to $(log X,log Y,log Z)$, since this vector is the sum of the rows weighted by log primes.
+
+Take a prime $q$ dividing $b$. If $q!=3$ and $q$ divides $k$, only $b,e$ are divisible by $q$, so the second coordinate of the row vanishes and the third does not. If $q!=3$ and $q$ does not divide $k$, the #link(<entropy-integers>)[integer identity] forces $q$ to divide $a$ or $c$, hence both. Then only $a,b,c$ are divisible and the third coordinate vanishes while the second is positive. Neither row can be proportional to the log vector. Thus $b=3^beta$ with $beta>=2$, and $3$ cannot divide $c$ by the same $a,b,c$ argument.
+
+Now $a$ has order one at three. If $3$ does not divide $k$, the first coordinate of the row at three is $2(1-beta)<0$ and the third is nonpositive, impossible. Otherwise let $delta$ be the order of $d$ at three. If $delta=1$ the second coordinate vanishes and the third is odd. If $delta>=2$ both $k,e$ have order one, so the first two coordinates $2(2-beta-delta)$ and $3(1-delta)$ are negative. This proves the rank claim.
+
+*Bounding the integers.* All six integers are at most $5b$. For $L=floor(log_2 (5b))$ the last two entries of any row have magnitudes at most $4L,2L$. The cross product of two independent rows is a nonzero integral multiple of $(b,c,k)$. Its first entry gives $b<=16L^2$. Thus $b<4096$ by monotonicity of $log^2 (5b)\/b$ above this point. Substituting twice gives $b<=16 dot 14^2=3136$ and then $b<=16 dot 13^2=2704$.
+
+No prime $q>=5$ can divide any of the six integers. To see this denote their orders at $q$ by $alpha,beta,gamma,delta,epsilon,phi$ in order. Each is at most five since $5b<5^6$. The only possible triples sharing $q$ are $a,b,c$ and, for $q=5$, $a,e,f$. Indeed if $q$ divides $k$ at most one pair among $(a,d),(b,e),(c,f)$ is divisible, by primitivity. Otherwise a triple uses one from each pair. For $i,j,l in {0,1}$ this requires $i-2j-3l equiv 0 (mod q)$ by $a=2b+3c$.
+
++ For $a,b,c$, the equality $a alpha+c gamma=2b beta$ forces $beta>alpha$, so $gamma=alpha$. Then $b(beta-alpha)=2c alpha$ is impossible at $q$ since $alpha<beta<=q$.
++ For $a,e,f$ at five, $a alpha+2e epsilon=f phi$ is impossible since the left side exceeds $4b$ and $f<=b<5^5$.
++ Otherwise exactly two entries share $q$, on opposite sides. Taking orders in the integer identity, and again in the equality of orders, shows the two positive orders coincide, since $n+op("ord")_q (n)$ increases strictly for $1<=n<=5$. Division now forces a common element of ${a,2e,c}$ and ${d,2b,f}$. These sets are disjoint by $k<3c$, $b>=c+k$.
+
+Thus every odd entry is a power of three. If $k$ is even, either $b,e$ or $a,d$ are odd by primitivity, and the larger is less than twice the smaller. Hence $k$ is odd. Different parities of $b,c$ make the two sides of the integer identity have different parities. If both are odd, $3<b\/c<5$ is impossible for powers of three. If both are even, $d,e$ are odd with $2<d\/e<3$, equally impossible. This excludes rational optimizers and completes the proof.
 ]
 
 == When the two summands may change cuts <allowed-pairs>
