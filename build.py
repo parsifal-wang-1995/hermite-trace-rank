@@ -149,6 +149,8 @@ def main() -> None:
             ("Theorem 6.14", "> 𝑔𝑠(𝑋7)."),
             ("Theorem 6.15", "is uniform."),
             ("Theorem 6.16", "of sum one."),
+            ("Proposition 6.16A", "over the laws."),
+            ("Theorem 6.16B", "Proof."),
             ("Theorem 6.17", "all pairing orders are zero."),
             ("Proposition 6.18", "of distinct residues."),
             ("Theorem 6.19", "both sides of Theorem 3.6."),

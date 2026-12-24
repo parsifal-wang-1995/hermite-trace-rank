@@ -2154,6 +2154,95 @@ Here $0<=b<=a<=1$ and $a+b>=1$ by $y_3+y_4>=t$. This point is a mixture of the t
 
 *Two failures of recovery.* Over $QQ_2$ with $v(2)=1$, parameters $5,9$ have the same domain, the same reduction and identical unfiltered values. Their heights differ since $h=2,3$ respectively. Parameters $3,7$ have the *same entire height function*, since $h=1$ in both cases. All filtered star measurements of #result("6.11B") agree. Yet the crossing values in #result("3.8D") and the tripod values after the fixed map in #result("6.13") can distinguish them. In both comparisons the additional order is $v(lambda+1)$.
 
+== Are heights at the ordinary vertices enough? <height-transport>
+
+A convex piecewise linear function can have a corner in the interior of an edge. We show that such corners really occur for tensors, and that they matter to the common value even if all the ordinary vertices and all individual Smith lists are given.
+
+#prop("6.16A", [A transportation formula])[
+Let $E$ be a set of index tuples on $k$ active legs. Use distinct basis vectors $h_I$ at one passive space. For nonzero scalars $a_I$ set
+$ A=sum_(I in E) a_I h_I ⊗ e_(I_1) ⊗ dots ⊗ e_(I_k). $
+Let $r$ run over probability laws on $E$, with marginal $r_i$ on leg $i$. Then
+$ c_A (q)=min_(r_i ≼ q_i " for all " i) sum_I r(I) v(a_I). $ <labelled-height>
+In particular full support gives the product of the ordered simplices. The unfiltered value is the maximum of $sum_i w_i H(r_i)-s sum_I r(I) v(a_I)$ over the laws.
+]
+#proof[
+In any surviving monomial in the tensor variables of $P(G X)$, the input counts on leg $i$ are majorized by the shape $lambda_i$ of the test. Indeed give a subset of $j$ input letters order zero and the others order one, leaving all other variables independent. The first-$h$ row wedge bound used for #result("6.11B") gives order at least $sum_(l>j) lambda_(i l)$. Thus at most $sum_(l<=j) lambda_(i l)$ slots use that subset. Apply this to every subset and specialize to $A$. Each contributing monomial gives a feasible law by frequencies. Mixing the tests preserves feasibility. This proves the lower bound.
+
+For rational data take $N r(I)$ slots of type $I$, increasing $N$ as necessary. On leg $i$ group the slots into blocks of $h$ distinct letters, with $N(q_(i h)-q_(i,h+1))$ blocks of size $h$. Indeed $r_i$ is a convex combination of permutations of $q_i$, by the majorization criterion or separation and the rearrangement inequality. Each such permutation is a sum of indicators of nested subsets of size $h$ multiplied by the successive differences of $q_i$. Take rational coefficients and clear denominators. This gives exactly the required inventory of letters on that leg, so the groupings can be chosen independently.
+
+On each slot select its passive coordinate $h_I$. Contract on each block of size $h$ by the determinant on the first $h$ rows. On equal tensor inputs this is a highest weight polynomial of shape $N q$. At $G A$ its evaluation is the product of the selected scalars and minors of the generic matrices with distinct columns. Each minor has coefficient order zero. The product realizes the proposed cost over every field. Rational approximation in the joint feasible polytope gives the general case by lower semicontinuity. The entropy statement follows by Schur concavity, choosing the decreasing rearrangement of each marginal.
+]
+
+
+#theorem("6.16B", [The same vertex heights and different values])[
+Use a passive space of dimension six at the center and two active legs of dimensions two and three. In #result("6.16A") take the powers of $t$ with $v(t)=1$ given by the two exponent tables
+$ M_A=mat(0,1,2;3,4,2), quad M_B=mat(0,1,2;4,2,3). $
+The tensors have the same reduction, the same Smith lists on all three legs, the same polytope and the same heights at all of its vertices. At equal arm lengths their common values in #result("3.6") satisfy $Pi_(w,s)(A)>Pi_(w,s)(B)$ for every $s>0$.
+]
+
+#proof[
+The rows in each one-site flattening have disjoint supports. The Smith orders are the row minima $0,2$, the column minima $0,1,2$ and the sorted table $0,1,2,2,3,4$. Only the first two entries of the top row survive reduction.
+
+Write $x$ for the smaller binary probability, $q$ for the ordered ternary list and $u_j$ for the uniform list on the first $j$ letters. In fact
+$ c_A (x,q)&=q_2+2 q_3+sum_i (x-q_i)_+, \
+ c_B (x,q)&=q_2+2 q_3+x+(x+q_1-1)_+. $
+To verify this, assign mass $x$ to row two. A larger mass cannot improve the minimum since each column is weakly cheaper in row one. Feasible column sums are precisely triples of total one with each entry in $[q_3,q_1]$.
+
+For $A$ let $y$ be the last column sum. Take the smallest possible middle sum $max(q_3,1-q_1-y)$, and use the last column first for the second row. This gives
+$ 2y+max(q_3,1-q_1-y)+3(x-y)_+. $
+It decreases up to $y=x$ and increases thereafter. Thus the closest point of the allowed interval to $x$ gives the first formula. For $B$ let $y$ be the first column sum, minimize the last and use the first column last for the second row. This gives
+$ 1-y+max(q_3,1-q_1-y)+x+3(x+y-1)_+. $
+Its minimum occurs at $min(q_1,1-x)$, giving the second formula. The vertex heights in the order $q=u_1,u_2,u_3$ are $0,1\/2,1$ at $x=0$ and $1,1,3\/2$ at $x=1\/2$ for both tensors.
+
+#block(breakable:false, height:138pt, above:11pt, below:3pt)[
+  #let copper=rgb("#964324")
+  #let mark(x,y,body,sz:10pt,w:40pt,c:ink)=place(top+left,dx:x - w/2,dy:y,box(width:w,align(center,text(fill:c,size:sz,body))))
+  #let path(x,y,u,v,c:quiet,w:.5pt,dash:"solid")=place(top+left,line(start:(x,y),end:(u,v),stroke:(paint:c,thickness:w,dash:dash)))
+  #let lo=40pt
+  #let hi=289pt
+  #let k=206pt
+  #for (x,t) in ((lo,[$0$]),(k,[$1\/3$]),(hi,[$1\/2$])) {
+    path(x,13pt,x,106pt,c:rgb("#c4cfd2"),dash:"dashed")
+    mark(x,111pt,t)
+  }
+  #for (y,t) in ((16pt,[$3\/2$]),(45pt,[$4\/3$]),(103pt,[$1$])){
+    path(lo,y,hi,y,c:rgb("#c4cfd2"))
+    mark(17pt,y - 6pt,t)
+  }
+  #path(lo,16pt,lo,103pt)
+  #path(lo,103pt,hi,16pt,c:copper,w:1.6pt)
+  #path(lo,103pt,k,103pt,c:accent,w:1.6pt)
+  #path(k,103pt,hi,16pt,c:accent,w:1.6pt)
+  #for (x,y,c) in ((lo,103pt,ink),(k,103pt,accent),(k,45pt,copper),(hi,16pt,ink)){
+    place(top+left,dx:x - 2.3pt,dy:y - 2.3pt,circle(radius:2.3pt,fill:c))
+  }
+  #mark(126pt,83pt,[$A$],c:accent,sz:11pt)
+  #mark(126pt,52pt,[$B$],c:copper,sz:11pt)
+  #mark(307pt,111pt,[$x$],w:15pt)
+  #place(top+left,dx:322pt,dy:14pt,block(width:118pt)[
+    #set text(size:10pt)
+    #set par(justify:false,leading:.45em)
+    *Height on one edge*\
+    $q=(1\/3,1\/3,1\/3)$
+
+    #text(fill:accent)[$c_A=max(1,3x)$] \
+    #text(fill:copper)[$c_B=1+x$]
+
+    At $x=1\/3$ the gap is $1\/3$.
+  ])
+]
+
+*Strictness at every scale.* Normalize the lengths to $1\/2,1\/2$. For $B$ the table is the sum of row costs $0,1$ and column costs $0,1,2$ plus three in position $(2,1)$. Put $r=exp(-2s)$. The separate Gibbs optimizers give
+$ x=frac(r,1+r), quad q=frac((1,r,r^2),1+r+r^2). $
+Since $x+q_1<1$ there is a coupling avoiding position $(2,1)$. Hence these lists realize the maximum for $B$, with cost $x+q_2+2q_3$.
+
+At these lists $q_2<x<q_2+q_3$. Substitution gives
+$ c_B-c_A=min(1-q_1-x,1-2x)>0. $
+Thus $A$ does strictly better at the maximizing lists of $B$. Apply #result("6.11A").
+]
+
+This example works over $QQ_2$ with $t=2$ and $v(2)=1$. The additional point on the lifted edge is necessary even though it is redundant in the ordinary polytope. Since the placement is a line, #if foundation [Theorem A of the full paper] else [#result("A")] gives the same strict inequality for every local functional.
+
 == When do local heights determine the result of contraction? <composition>
 
 The arithmetic height of a tensor has a composition rule. The network here is a graph of contractions. It need not be the metric tree on which a functional is evaluated.
