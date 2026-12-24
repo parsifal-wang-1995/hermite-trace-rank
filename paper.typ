@@ -113,7 +113,7 @@ The minimum allows valued extensions. For total length different from one, norma
 
 + #result("3.3") uses a finite list of invariant polynomials to eliminate the internal coordinates. #result("3.5") identifies the minimum with interpolation of the matrix metrics. This gives $S_w$.
 + #result("4.3") tests an optimum at each vertex. #result("5.1") proves the test survives tensor products even in bases mixing the factors. #result("6.1") gives maximality.
-+ #result("6.3") controls cancellation along the tree. #result("6.2") recovers the minimum from decompositions over the ground field. This gives $D_w$. For any cuts #result("6.7") proves the inequality $D_w<=S_w$ directly from polynomial coefficients.
++ #result("6.3") controls cancellation along the tree. #result("6.2") recovers the minimum from decompositions over the ground field. This gives $D_w$. For arbitrary cuts #result("6.7") gives $D_w<=S_w$. By #result("6.11") every tree cut needs only one probability list to bound all forms.
 
 *Why does a crossing obstruct equality?* On four sites take the cuts $12 "|" 34$ and $13 "|" 24$. Put binary identity matrices on $14$ and $23$, giving a tensor $W$. If the two cuts have equal weights, #result("3.7") and #result("3.8") give, in bits,
 $ frac(D_w (W),log 2)=sqrt(2)<1.5487<frac(S_w (W),log 2)<1.7925<2. $
@@ -1799,6 +1799,64 @@ where $E_22$ denotes the transformed bottom right block. This preserves the ball
 
 Here $k=1$ for both centers and $s nu(E)=16$. The estimates above give identical one-copy costs. Applying #result("3.8D") and #result("6.8") gives polynomial values $sigma(1)$ and $sigma(3\/2)$, with attainment only in the second case.
 ]
+
+== How many probability lists does a cut need? <supporting-lists>
+
+There is a variational explanation for the threshold in #result("3.8D"). Can a single choice of diagonal magnitudes on each cut bound all polynomials simultaneously?
+
+For each cut $e$ let $x$ range over the closed simplex of decreasing probability lists of length $d_e$, the smaller side dimension. Write $N_(e,x)(P)$ for the Gauss norm after the one-cut substitution with $abs(z_i)^s=x_i$. Set letters of zero probability to zero. For fixed $P$ this is continuous by the finite coefficient formula. It is multiplicative on forms and $norm(P)_e=max_x N_(e,x)(P)$.
+
+Give each cut a probability measure $mu_e$ on its simplex. Say these measures *support the value* at $T$ if every homogeneous form $P$ of positive degree $n$ with $P(T)!=0$ satisfies
+$ frac(s,n) (log abs(P(T))-sum_e w_e integral log N_(e,x)(P) dif mu_e (x))<=S_w (T). $ <measure-bound>
+A zero norm gives log value $-infinity$. The supremum of the left side over forms is always at least $S_w (T)$.
+
+#theorem("6.11", [A common test for all forms])[
++ Supporting measures exist for any cut family and any $T!=0$.
++ For noncrossing cuts they are unique. Each is concentrated on the optimal list $p_e$ of #result("3.3"), padded by zeros.
++ For $Y_lambda$ in #result("3.8D") they are also unique. Both cuts use the same measure. For $s v(1+lambda)<log 3$ it has precisely two atoms. For $s v(1+lambda)>=log 3$ it is concentrated on $(9,3,3,1)\/16$.
+
+Consequently a family is noncrossing exactly when a single list per cut suffices for every positive weight vector and every nonzero tensor in every format over trivially valued $QQ$.
+]
+
+#proof[
+*Existence.* For finitely many forms take the vector of left sides in the #link(<measure-bound>)[test] evaluated at tuples of single strictly positive lists. The closed convex hull of all vectors dominating one of these vectors contains the constant vector $S_w (T)$. Otherwise separation gives a probability-weighted mean of the coordinates uniformly greater than $S_w (T)$. Approximate these weights by the degree proportions in a product of the forms. The strict gap persists. Indeed all coordinates have a common lower bound, and one can keep every new weight at least $1-delta$ times the old one for arbitrarily small $delta>0$.
+
+By multiplicativity, the new mean is the expression for that one product. Its infimum over positive lists is the usual polynomial score, by continuity of the norms and independent maximization on the cuts. This contradicts the gap. Thus finite mixtures, by taking marginals, give simultaneous bounds with arbitrarily small errors. The left sides are lower semicontinuous for weak convergence, being integrals of lower semicontinuous functions bounded below. Compactness and the finite intersection property give simultaneous exact bounds for all forms.
+
+*Tree case.* In the coefficient argument at the end of #result("6.7") prescribe the probabilities $p_e$ instead of optimizing for an individual coefficient. This bounds
+$ abs(C_m (P))_G product_j p_(e j)^(m_(e j)\/s)<=N_(e,p_e)(P), $
+where unused letters contribute one. Indeed the two side maps are integral after giving the other edge variables and all vertex entries order zero. Pad the minimal pairing with zero entries if necessary. The Gibbs formula for $p_e$ turns the weighted product of these inequalities into the required estimate on each term at a minimizing network. This proves sufficiency.
+
+For uniqueness take a convex combination of the active generators in #result("3.3") giving the optimum. The counts in $f_l$ on cut $e$ are majorized by $d_l p_e^l$, since every exterior factor of height $h$ uses $h$ distinct letters. This applies to the one-cut expansion by choosing identity pairings elsewhere in #result("3.2"). The two side matrices can be arbitrary, using the full coordinate spaces. By decreasing order of $x$,
+$ frac(s,d_l) log N_(e,x)(f_l)<=sum_j p_(e j)^l log x_j. $
+Average the tests of these forms with the chosen coefficients. Their mean left side is at least
+$ S_w (T)+sum_e w_e integral D(p_e || x) dif mu_e (x), $
+where $D(p||x)=sum_(p_i>0)p_i log(p_i\/x_i)$ is relative entropy. Thus $x=p_e$ almost surely.
+
+*The crossing pair.* Write $u=s v(1+lambda)$. For $u<log 3$ let $x^-,x^+,theta$ be the lists and mixing weight in the proof of #result("3.8D"). Its #link(<pencil-geodesic>)[weighted estimate] gives the test with
+$ mu_A=mu_B=theta delta_(x^-)+(1-theta)delta_(x^+). $
+For $u>=log 3$ use just the single test in that proof. These estimates apply to arbitrary forms. In the invariant reduction use the individual bounds $N_(e,x)$ for this finite set of positive lists. These are again finite maxima of weighted coefficient rows defining norms, stable under integral local basis changes. The exchange of cuts preserves the weighted average.
+
+Conversely take the degree proportions of $L,M,Delta,Z$ in the lower bound at the optimizer of #result("3.8A"), omitting unused forms. The proportions may be real. For each cut separately the corresponding mean of the scores at a fixed $x$ is at least
+$ min_(y in {x^-,x^+}) (-sum_i y_i log x_i)-u t, $
+where $t$ is the optimizing sextic exponent per degree. For infinite $u$ take $u t=0$. Indeed the same count bounds used for the segment between the two lists apply against the decreasing weights $log x_i$. Here the two lists coincide on the constant part. Their entropies agree, so the displayed expression is at least $S_w (Y_lambda)$, with equality only on the indicated lists, by relative entropy. Thus every supporting measure is concentrated there and each used generator attains equality in the #link(<measure-bound>)[integrated test]. This proves uniqueness on the constant part.
+
+For $u<log 3$ compare first the two determinants. For a determinant the $s$th power of the test norm is $product_i x_i$ on its own cut and $x_1^4$ on the other. The latter follows by taking one letter with invertible reshaped factors. Thus the measures have equal expectations of
+$ J(x)=log(x_1^4\/(product_i x_i)). $
+We check below that $J(x^+)>J(x^-)$. Hence the two measures coincide. For $Delta$ and $P=L M$ the difference of the scores at each list is $(d_±-u)\/6$ by the leading coefficients in #result("3.8A"). Both have equality in the integrated test. Thus the mass at $x^-$ is $(d_+ -u)\/(d_+ -d_-)=theta$, strictly between zero and one.
+
+*Separating the lists.* Write $x^-=(a,b,b,p)$ and $x^+=(a+t,b-t,b-t,p+t)$. First $p>p_0=1\/16-t\/4$. In the integral defining $Phi(p_0,t)$ pair $r$ with $1-r$. The three entries of the midpoint, omitting the duplicate, are $A=9\/16-3t\/4$, $B=3\/16+t\/4$, $C=1\/16+t\/4$. Since $B^2-A C=t^2\/4$, for $z=(r-1\/2)t$ we have
+$ (B^2-z^2)^2>(A^2-z^2)(C^2-z^2). $
+So $Phi(p_0,t)>0$, and it decreases with $p$. Now
+$ J(x^+)-J(x^-)=log frac((a+t)^3 b^2 p,a^3 (b-t)^2 (p+t)). $
+At fixed $t$ the derivative in $p$ divided by $t$ is $-3\/(a(a+t))+2\/(b(b-t))+1\/(p(p+t))>0$ on this interval. At $p_0$ multiply each coordinate by sixteen. With $z=4t<1\/2$, the numerator minus the denominator of the ratio becomes
+$ 32z^2 (12z^4-137z^3+615z^2-1251z+729)>0. $
+This proves the strict comparison.
+
+*Converse for a family.* If two cuts cross, use $W=Y_1$ on four sites with trivial valuation over $QQ$. Let positive weights tend to half on each chosen cut and zero elsewhere. If single lists always sufficed, compactness would give limiting lists. The right side of the #link(<measure-bound>)[test] is Lipschitz in the weights, since differences between endpoint log norms divided by degree are bounded by the log matrix dimensions divided by $s$. Lower semicontinuity on the left gives the test for the pair alone. This contradicts the two-atom conclusion, since $v(2)=0$.
+]
+
+Thus on the dyadic example of #result("3.8A") the change in the number of necessary tests occurs at exactly the scale where a finite certificate first exists. Even above that scale #result("3.8") still gives a strict gap between $D_w$ and $S_w$.
 
 #if not foundation [
 = Which values are forced by the local rules? <uniqueness>
