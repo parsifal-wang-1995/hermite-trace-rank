@@ -106,6 +106,16 @@ def main() -> None:
         guide = (ROOT / "README.md").read_text(encoding="utf-8")
         if f"{len(short)}-page foundation edition" not in guide:
             raise ValueError("Check the foundation page count in README.md")
+        entries = re.findall(
+            r"\| (\d+)–(\d+) \| \[([^]]+)\]\(paper\.pdf#page=\d+\) \|", guide
+        )
+        if not entries:
+            raise ValueError("Missing foundation reading guide")
+        for first, last, label in entries:
+            if not 1 <= int(first) <= int(last) <= len(short):
+                raise ValueError(f"Check the foundation range for {label}")
+            if f"{label} (" not in short[int(first) - 1]:
+                raise ValueError(f"Check the foundation page for {label}")
         title = "1.1 The noncrossing criterion"
         if any(title not in part[0] for part in (short, pages)) or (
             short[0].split(title)[-1] != pages[0].split(title)[-1]

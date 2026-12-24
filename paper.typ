@@ -801,6 +801,9 @@ For just $A,B$, one exact measurement recovers $min(s v(2),log 3)$. Even the yes
 $ v(2)=frac(log 3,s_0), $
 using the extended conventions $s_0=+infinity$ for the empty set and $s_0=0$ in characteristic two. On $QQ$ at the dyadic place with $abs(2)=1\/2$, $s_0=log(3)\/log(2)$. All odd places agree in this example.
 
+#if foundation [
+*Proof in the full paper.* The crossing criterion uses only #result("3.8"). The proof of #result("3.8A") computes the integral four-qubit invariants of #citekey("LT") on the two flattenings, then matches two entropy bounds. The parameter $t$ is the exponent of a sextic divided by the total degree. That sextic evaluates to two, explaining the valuation term. See also the least-degree calculation following the proof.
+] else [
 #proof[
 The proof has three steps. We construct the forms giving the lower bound, reduce the upper bound to invariant forms without losing their valuations, then evaluate the resulting entropy problem. The parameter $t$ will be the exponent of a sextic divided by the total degree. The last step excludes rational optimization on the nonconstant part of the curve.
 
@@ -959,9 +962,6 @@ $ l_0-rho, quad 2l_0, quad 2l_0, quad 4l_0-rho, $
 omitting generators of zero value. Again this is at most $l_0\/2$ times the degree. Equality forces the norm on $A$ to be realized on the test. Take a fixed winning exponent on a subsequence of the perturbations. Its first two counts differ by a multiple of four, by the displayed list. It must equal $N lambda$, so $4$ divides $6 N\/16$. Thus $32$ divides $N$. The form $P^2 Z$ gives the converse.
 ]
 
-#if foundation [
-In the full paper we also determine the degrees with extra cuts. Invariance always requires degree divisible by $32$. Without that restriction, degree $16$ works exactly when at least one of the four singleton types is absent.
-] else [
 #block(above: 9pt, below: 9pt, breakable:false)[*The least degree with extra cuts.*
 In #result("3.8A") let $tau>=log 3$. If all four singleton types occur, the attaining degrees are exactly the positive multiples of $32$. If any one is absent, they are the positive multiples of $16$. For invariant forms they are always the positive multiples of $32$.
 ]
@@ -1068,6 +1068,9 @@ Whenever equality holds, a single form attains the value over $K$ if and only if
 ]
 For instance, with just two cuts of weights $1\/3,2\/3$ the residue value is about $1.659229$ bits and the threshold in $rho$ is about $1.008410$. Above it the value agrees with the reduction, but every finite degree falls short.
 
+#if foundation [
+The full paper proves this criterion by two determinant tests and a perturbation in the sextic direction. For the four-site tensor equality for all weights first holds at $rho=log 3$.
+] else [
 #proof[
 *Lower bound.* The function $L$ decreases from infinity to zero, giving existence and uniqueness. Use the generators of #result("3.8A"), writing $L_A,L_B$ for the two determinants. Take products of $L_A,L_B,Z$ with exponents divided by the total degree equal to
 $ x^2\/4, quad y^2\/4, quad x y\/8 $
@@ -1093,6 +1096,7 @@ On $A$ the new entropy bound is the smaller of the entropies of $(1-6t)lambda(x)
 ]
 
 *Uniformity in the weights.* For the fixed four-site example equality with the residue value holds for every choice of positive weights precisely when $rho>=log 3$. To see this, $2 eta\/(1-e)$ is at most the harmonic mean of $L(x),L(1-x)$ since $a+b<=1-e$. Even their geometric mean is at most $log 3$. Indeed put $f(t)=(1-t^2)op("arctanh") t$, extended continuously to $1$. Its third derivative is $-4\/(1-t^2)^2$. Hence $f(t)-f(1-t)$ is strictly convex on $(0,1\/2)$ with zero endpoint values. Consequently the logarithmic derivative $1\/f(t)-1\/f(1-t)$ of $L(t)L(1-t)$ is positive there. Symmetry gives the maximum at $1\/2$. The bound is sharp by concentrating total weight arbitrarily close to one equally on $A,B$.
+]
 
 == Two orders on the crossing pencil <opposite-orders>
 
@@ -1115,10 +1119,13 @@ More generally, in characteristic different from two choose $lambda=2x-1$ with $
 $ v(x)=frac(log 3,s_0)-v(2). $
 In characteristic two take $lambda=1+x$ to recover $v(x)$ directly. There the two signs coincide and the minor on $14 "|" 23$ also measures $v(x)$.
 
-*Scope of the distinction.* The quadratic $F$ of #result("3.8A") already gives $1+lambda$. The assertion identifies how this valuation enters an optimum over all degrees. For $lambda!=1$ a minor of the squared tensor on $14 "|" 23$ also gives $lambda^2-1$, by choosing the first and last rows and columns in the tensor square of the nonzero block. Thus the comparison of individual minors above is for one copy. The Smith lists still agree on every power since their orders add under tensor product.
+*Scope of the distinction.* The quadratic $F$#if foundation [ in the full proof of #result("3.8A")] else [ of #result("3.8A")] already gives $1+lambda$. The assertion identifies how this valuation enters an optimum over all degrees. For $lambda!=1$ a minor of the squared tensor on $14 "|" 23$ also gives $lambda^2-1$, by choosing the first and last rows and columns in the tensor square of the nonzero block. Thus the comparison of individual minors above is for one copy. The Smith lists still agree on every power since their orders add under tensor product.
 
 At $lambda=1$ the distinction is stronger if we vary the valuation. In the wire bases every flattening of every power has only $0,1,-1$ as minors. Indeed it is a permutation matrix with rows and columns repeated or padded by zeros. The rates for all charges are independent of the valuation#if foundation [ by Proposition 12.1A of the full paper] else [ by #result("12.1A")]. Yet $S_w (W)$ varies with $s v(2)$.
 
+#if foundation [
+*Proof in the full paper.* The two signs come from different polynomials. Subtracting the identity from the weighted swap leaves a pivot of order $v(lambda-1)$. The quadratic invariant evaluates to $1+lambda$. The proof gives a matching lower bound for the matrix cost and an upper bound over all polynomial degrees. Compare the same tensor on a star in #result("6.16").
+] else [
 #proof[
 *The minus sign.* On $A$ we have the swap matrix $S$ with its last nonzero entry $lambda$. Subtracting the identity, of rank one on $B$, leaves a unit Smith pivot from the $01,10$ block and one more entry $lambda-1$. Exchange sites 2 and 3 or take either direct choice. This proves the upper bound.
 
@@ -1172,6 +1179,7 @@ $ 4g=H^2-4Z\/Delta^2, quad 2Q=H Delta $
 have orders at least $B_0\/2,l_+$ respectively since $rho>=m_+-l_+$. Thus in both cases all basis terms meet their normalized bounds.
 
 The order of the substituted $R$ at each end is therefore at least $Omega_±(R)$ for its respective sign. By concavity the Gauss order at weight zero is at least the required weighted mean. Specializing $w=1$ can only increase the order. This proves the #link(<pencil-geodesic>)[inequality] and the theorem.
+]
 ]
 
 #if not foundation [
@@ -1765,6 +1773,9 @@ $ s log abs(P_j (T))<=N S_w (T)+s sum_e w_e log norm(P)_e-j delta. $
 Hence $S_w (T+E)<=S_w (T)$, and any degree-$N$ form with score greater than $S_w (T)-delta\/N$ keeps its score since all terms with $j>0$ are strictly smaller than its constant term. The hypothesis persists in reverse. This proves both assertions.
 ]
 
+#if foundation [
+The full paper applies this bound in Corollary 6.9 and Proposition 6.10. In particular, the separation with identical orders of all individual minors in #result("3.8D") persists on open sets where every minor is nonzero.
+] else [
 == Perturbations of the two-wire example <open-examples>
 
 Use the two cuts and weights of #result("3.8D"). For any $Y_lambda$ the sufficient bound in #result("6.8") is $s nu(E)>7 log 4$, since both matrices have unit determinants. Two distinct phenomena follow.
@@ -1802,6 +1813,7 @@ where $E_22$ denotes the transformed bottom right block. This preserves the ball
 
 Here $k=1$ for both centers and $s nu(E)=16$. The estimates above give identical one-copy costs. Applying #result("3.8D") and #result("6.8") gives polynomial values $sigma(1)$ and $sigma(3\/2)$, with attainment only in the second case.
 ]
+]
 
 == How many probability lists does a cut need? <supporting-lists>
 
@@ -1821,6 +1833,9 @@ A zero norm gives log value $-infinity$. The supremum of the left side over form
 Consequently a family is noncrossing exactly when a single list per cut suffices for every positive weight vector and every nonzero tensor in every format over trivially valued $QQ$.
 ]
 
+#if foundation [
+*Proof in the full paper.* Existence follows by separation and multiplication of forms. On a tree the active generators in #result("3.3") force uniqueness by relative entropy. For the crossing pair the two lists in #result("3.8A") merge at $log 3$ even though the rank limit is still strictly smaller.
+] else [
 #proof[
 *Existence.* For finitely many forms take the vector of left sides in the #link(<measure-bound>)[test] evaluated at tuples of single strictly positive lists. The closed convex hull of all vectors dominating one of these vectors contains the constant vector $S_w (T)$. Otherwise separation gives a probability-weighted mean of the coordinates uniformly greater than $S_w (T)$. Approximate these weights by the degree proportions in a product of the forms. The strict gap persists. Indeed all coordinates have a common lower bound, and one can keep every new weight at least $1-delta$ times the old one for arbitrarily small $delta>0$.
 
@@ -1860,6 +1875,7 @@ This proves the strict comparison.
 ]
 
 Thus on the dyadic example of #result("3.8A") the change in the number of necessary tests occurs at exactly the scale where a finite certificate first exists. Even above that scale #result("3.8") still gives a strict gap between $D_w$ and $S_w$.
+]
 
 == Arithmetic heights on entanglement polytopes <arithmetic-heights>
 
@@ -2193,7 +2209,7 @@ Enlarge passive spaces first so that every required incidence size is at least t
 $ U_z=sum_(pi in S_3) op("sgn")(pi) e_(pi(1)pi(2)pi(3)pi(3))+z e_(1111). $
 Take $z=0$ or $0<v(z)<infinity$. All other data are scalar units. At uniform external lists the proposed cost is zero, using uniform internal lists. We check this for $U_z$ on reduction.
 
-The tensor $U_0$ is semistable for $SL_3^4$ in every characteristic. Its stabilizer contains the simultaneous three-cycle and the diagonal actions $(D,D,E,D E^(-1))$ for arbitrary determinant-one diagonal matrices $D,E$. Over an algebraic closure each projection of this subgroup acts irreducibly since it contains the full diagonal torus and the three-cycle. Thus the stabilizer is in no proper parabolic. Apply Kempf #citekey("Kem"), Theorem 6, as in #result("3.8D"). A nonvanishing homogeneous invariant is a test of uniform shape at all four sites, so #result("6.11A") gives height zero.
+The tensor $U_0$ is semistable for $SL_3^4$ in every characteristic. Its stabilizer contains the simultaneous three-cycle and the diagonal actions $(D,D,E,D E^(-1))$ for arbitrary determinant-one diagonal matrices $D,E$. Over an algebraic closure each projection of this subgroup acts irreducibly since it contains the full diagonal torus and the three-cycle. Thus the stabilizer is in no proper parabolic. By Kempf #citekey("Kem"), Theorem 6, the stabilizer of an unstable nonzero vector is contained in its proper instability parabolic. This excludes instability here. A nonvanishing homogeneous invariant is a test of uniform shape at all four sites, so #result("6.11A") gives height zero.
 
 The rest of the cycle pairs the last two legs of $U_z$ by a matrix with diagonal entries $x_1,x_2,x_3$, all units for generic changes. Indeed the unit valuation of each follows by specializing all changes and pairings to identities. The output is the alternating matrix of #result("6.15") with $z x_1$ added to the first diagonal entry. It has determinant $z x_1^3$. By the determinant test and its uniqueness at uniform shape, the height is $v(z)\/3$, including infinity for $z=0$. This proves necessity, also for a loop or parallel edges.
 ]
@@ -2395,6 +2411,50 @@ If instead all finite candidate costs have a known upper bound, take $B$ above i
 $ V=64(log 2-3\/64-log(1+exp(-9\/64)))=1.341927 dots $
 by #result("6.13"). The #link(<height-bracket>)[upper endpoint] is below $1.796$. Only one half-integer fits, $3\/2$, recovering contact order three over $QQ_2$.
 
+#block(breakable: false, above: 13pt)[
+  *What joining the two sites changes.* Over $QQ_2$ with $v(2)=1$, use the tensors $B_lambda$ and $X_lambda$ in #result("6.16") and #result("6.13"). After restoring the original order of sites, one fixed integral map carries the four-site tensor to the three-site tensor. Write $x$ for a smaller binary probability. The vertical coordinate in both plots is the height.
+
+  #let chart(right) = block(height:182pt, above:7pt)[
+    #let copper = rgb("#964324")
+    #let pine = accent
+    #let navy = rgb("#344970")
+    #let mark(x,y,body,c:ink,w:36pt,size:9.6pt) = place(top+left,dx:x - w/2,dy:y,box(width:w,align(center,text(size:size,fill:c,body))))
+    #let lineat(x,y,u,v,c,width:.55pt,dash:"solid")=place(top+left,line(start:(x,y),end:(u,v),stroke:(paint:c,thickness:width,dash:dash)))
+    #let ox=24pt
+    #let ex=166pt
+    #let xx(t)=ox+(ex - ox)*t
+    #let yy(v)=153pt - 72pt*v
+    #let start=if right {2/3}else{0}
+    #mark(109pt,1pt,if right [*Three leaves*] else [*Four leaves*],w:150pt,size:10.8pt)
+    #mark(109pt,16pt,if right [$v(lambda+1) (3x-1)_+$] else [$v(lambda-1) x$],w:188pt)
+    #for j in range(4) {
+      lineat(ox,yy(j/2),ex,yy(j/2),rgb("#cbd5da"))
+      mark(9pt,yy(j/2)-5.3pt,([0],[0.5],[1],[1.5]).at(j),w:18pt,size:9pt,c:quiet)
+    }
+    #lineat(ox,yy(0),ox,yy(1.5),quiet)
+    #lineat(ox,yy(0),ex,yy(0),quiet)
+    #lineat(ex,yy(1.5),ex,yy(0),rgb("#b4c2c7"),dash:"dashed")
+    #if right {
+      lineat(xx(2/3),yy(1.5),xx(2/3),yy(0),rgb("#b4c2c7"),dash:"dashed")
+      lineat(ox,yy(0),xx(2/3),yy(0),ink,width:1.65pt)
+      mark(xx(2/3),158pt,[$1\/3$])
+    }
+    #for j in (3,2,1) {
+      let col=(navy,pine,copper).at(j - 1)
+      let lab=if right {([5, 9],[3],[7]).at(j - 1)} else {([3, 7],[5],[9]).at(j - 1)}
+      lineat(xx(start),yy(0),ex,yy(j/2),col,width:1.45pt)
+      place(top+left,dx:ex - 2pt,dy:yy(j/2)-2pt,circle(radius:2pt,fill:col))
+      mark(190pt,yy(j/2)-5.6pt,lab,w:36pt,c:col,size:10pt)
+    }
+    #mark(ox,158pt,[$0$])
+    #mark(ex,158pt,[$1\/2$])
+    #mark(201pt,158pt,[$x$])
+  ]
+  #grid(columns:(1fr,1fr),gutter:13pt,chart(false),chart(true))
+  #set text(size:10.4pt)
+  The labels at the right of each curve are the parameters $lambda$. On the ray $(x,0,x,0)$ of the four-site polytope the slope distinguishes $5$ and $9$. On the diagonal $(x,x,x)$ of the tripod the heights separate $3$ and $7$ once $x>1\/3$. The two coincidences in this figure hold on the entire respective polytopes.
+]
+
 #if not foundation [
 = Which values are forced by the local rules? <uniqueness>
 
@@ -2449,6 +2509,10 @@ If $e$ vanishes identically we are done. Otherwise let $E=max e$. Since $e$ vani
 #proof(of: [the path assertion of #result("A")])[
 The values at the two extreme sites alone are forced by Smith reduction. For any other site use #result("7.1") to eliminate one grouped interior leg. All tensors in the lower approximations have fewer sites. Induction determines the value. In particular for three sites $f(cal(K)_(m,k)(T))=L_(D,s)(cal(K)_(m,k)(T))$, so the computation involves only Smith orders of explicit matrices.#if not foundation [ For these three sites #result("8.11") improves the error to $O(log(m+1)\/m)$ and gives an alternative using generic slices.]
 ]
+]
+
+#if foundation [
+*Scope of the inverse.* The filters here use the largest functional $Pi$. For a fixed number of leaves, universal filtered recovery with arbitrary choices of local functionals would be equivalent to uniqueness on stars. Corollary 7.10A in the full paper gives the reduction. The unfiltered inverse of #result("6.14") uses the special structure of binary tripods.
 ]
 
 #if not foundation [
@@ -2872,6 +2936,29 @@ Sending $N$ to infinity and $epsilon$ to zero proves equality in the #link(<gaus
 Consequently uniqueness on all $k$-leaf stars over all valued fields of a given residue characteristic is equivalent to $Phi(T)=n$ in the equal-arm test for every spectral point over algebraically closed fields of that characteristic satisfying
 $ Phi(X)<= (product_i n_i (X))^(1\/k). $
 In characteristic zero it suffices to take $K=CC$. Use #result("7.5") on the equal-arm star, #result("2.4") for algebraic closure and #result("7.7") for passage to valued fields. The converse uses ordinary fields themselves.
+
+== Does every local functional recover the heights?
+
+The uniqueness question has a formulation using only the domain of the height function. Fix $k>=3$ and a residue characteristic, possibly zero. Use the generic filters of #result("6.11B") at total length one. Their values can be taken over a common Gauss extension with all real orders.
+
+#cor("7.10A", [Recovery and uniqueness])[
+The following assertions are equivalent over fields of the specified residue characteristic.
++ On every $k$-leaf star every local functional equals $Pi$.
++ In the #link(<height-inverse>)[limiting inverse] one may replace $Pi_(w,s)$ by arbitrary local functionals $f_s$ on the filtered tensors, chosen independently at each scale.
++ On the equal-arm star, for every semistable tensor $A in (K^n)^(⊗ k)$ over a trivially valued field, $n$ a power of two, and the uniform tuple $u$, one has
+$ liminf_(s arrow.r 0^+) frac(-f_s (Y_A (u;s)),s)<+infinity $
+for all such choices.
+]
+
+#proof[
+The first implication is #result("6.11B"). The uniform target is in the domain by semistability and has height zero, giving the second implication.
+
+For the converse take any ordinary functional $f$ on the equal-arm star. Extend it at every scale to the filter field by #result("2.4"). At uniform lists the generic basis changes are integral isomorphisms, and each filter is a scalar of order $(log n)\/(k s)$ times another integral isomorphism. Thus
+$ -f_s (Y_A (u;s))=log n-f(A). $
+This is nonnegative and independent of $s$. The last assertion forces equality. Use the equal-arm test of #result("7.10"), rescaling the ordinary log value by the total length for a change of length unit, and apply #result("7.7").
+]
+
+Hence even the assertion that no point of the domain is lost in these uniform tests would settle uniqueness. The recovery result for arbitrary choices in #result("6.14") concerns the five orders of binary cubes. It uses unfiltered values and makes no assumption of this strength.
 
 == Tests with permutation symmetry
 
