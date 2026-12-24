@@ -2,172 +2,168 @@
 # requires-python = ">=3.11"
 # dependencies = ["typst==0.15.2", "PyMuPDF==2.3"]
 # ///
-"""Build or verify the manuscripts, or export the foundation from the paper source."""
+"""Build both PDFs, check the shared article, or export the article separately."""
 
 import argparse
-import re
+from dataclasses import dataclass
 from pathlib import Path
+import re
 from urllib.parse import urlsplit
 
 import pymupdf
 import typst
 
 ROOT = Path(__file__).resolve().parent
-EPOCH = 1797897600  # 2026-12-22 00:00 UTC
+EPOCH = 1797897600  # Fixed timestamp for reproducible PDFs.
+COMPANION = "Proofs, extensions and applications"
+RESULT = r"(?:Theorem|Proposition|Corollary|Lemma|Definition) (?:\d+\.\d+[A-Z]?|[A-Z])"
 
 
-def render(stem: str) -> tuple[bytes, list[str]]:
-    foundation = stem == "foundation"
-    path = ROOT / ("paper.typ" if foundation else f"{stem}.typ")
+@dataclass
+class Edition:
+    data: bytes
+    pages: list[str]
+    toc: list
+    results: dict[str, int]
+
+    def page_of(self, label: str) -> int:
+        if label in self.results:
+            return self.results[label]
+        pages = [n for _, title, n in self.toc if title == label]
+        if len(pages) != 1:
+            raise ValueError(f"Missing or ambiguous destination: {label}")
+        return pages[0]
+
+
+def render(name: str, source: str) -> Edition:
     data, warnings = typst.compile_with_warnings(
-        str(path), root=str(ROOT), timestamp=EPOCH, ignore_system_fonts=True,
-        sys_inputs={"edition": "foundation"} if foundation else {},
+        source.encode("utf-8"), root=str(ROOT), timestamp=EPOCH, ignore_system_fonts=True,
+        sys_inputs={"edition": "foundation"} if name == "foundation" else {},
     )
     if warnings:
         raise ValueError("\n".join(w.diagnostic for w in warnings))
 
-    with pymupdf.open(stream=data, filetype="pdf") as doc:
-        toc = doc.get_toc()
-        if not toc or not all(1 <= dest <= len(doc) for _, _, dest in toc):
-            raise ValueError(f"{stem}: invalid bookmarks")
-        texts = []
-        count = 0
-        for page in doc:
-            where = f"{stem}, page {page.number + 1}"
+    with pymupdf.open(stream=data, filetype="pdf") as pdf:
+        toc = pdf.get_toc()
+        if not toc or not all(1 <= n <= len(pdf) for _, _, n in toc):
+            raise ValueError(f"{name}: invalid bookmarks")
+        pages, results = [], {}
+        links = 0
+        for n, page in enumerate(pdf, 1):
+            where = f"{name}, page {n}"
             body = " ".join(page.get_text().split())
             if len(body) < 300 or "\ufffd" in body:
                 raise ValueError(f"{where}: check typesetting")
-            texts.append(body)
-            for block in page.get_text("blocks"):
-                if block[0] < 40 or block[2] > page.rect.width - 40:
+            pages.append(body)
+            for label in re.findall(rf"\b({RESULT}) \(", body):
+                if label in results:
+                    raise ValueError(f"{where}: duplicate statement of {label}")
+                results[label] = n
+            for x0, _, x1, *_ in page.get_text("blocks"):
+                if x0 < 40 or x1 > page.rect.width - 40:
                     raise ValueError(f"{where}: check margins")
             for link in page.get_links():
-                count += 1
+                links += 1
                 if link["kind"] == pymupdf.LINK_URI:
                     url = urlsplit(link["uri"])
                     if url.scheme != "https" or not url.netloc:
                         raise ValueError(f"{where}: malformed URL")
-                elif not 0 <= link.get("page", -1) < len(doc):
+                elif not 0 <= link.get("page", -1) < len(pdf):
                     raise ValueError(f"{where}: broken link")
-        print(f"{stem}: {len(doc)} pages, {len(toc)} bookmarks, {count} links")
-    return data, texts
+    print(f"{name}: {len(pages)} pages, {len(toc)} bookmarks, {links} links")
+    return Edition(data, pages, toc, results)
 
 
-def check_references(texts: dict[str, list[str]]) -> None:
-    def check_target(stem: str, number: str, label: str) -> None:
-        pages = texts[stem]
-        if not 1 <= int(number) <= len(pages):
-            raise ValueError(f"{stem}: invalid page {number} for {label}")
-        if re.match(r"(Theorem|Proposition|Corollary|Lemma) ", label):
-            if f"{label} (" not in pages[int(number) - 1]:
-                raise ValueError(f"{label} is missing from {stem} page {number}")
+def check_results(source: str, paper: Edition) -> None:
+    kinds = {"theorem": "Theorem", "lemma": "Lemma", "prop": "Proposition", "cor": "Corollary"}
+    labels = [
+        f"{kinds[kind]} {number}"
+        for kind, number in re.findall(r'^#(theorem|lemma|prop|cor)\("([^"]+)"', source, re.M)
+    ]
+    labels += [f"{k} {n}" for k, n in re.findall(r'^#st\("([^"]+)",\s*"([^"]+)"', source, re.M)]
+    if len(set(labels)) != len(labels) or set(labels) != paper.results.keys():
+        raise ValueError(f"Check numbered statements: {set(labels) ^ paper.results.keys()}")
+    print(f"Found all {len(labels)} numbered statements in the paper.")
 
-    notes = (ROOT / "notes.typ").read_text(encoding="utf-8")
-    for label, number in re.findall(r'^\s*"([^"]+)": (\d+),$', notes, re.MULTILINE):
-        check_target("paper", number, label)
 
-    guide = (ROOT / "README.md").read_text(encoding="utf-8")
-    counts = re.findall(r"· (\d+) pages\]\((paper|notes)\.pdf\)", guide)
-    if {stem: int(n) for n, stem in counts} != {k: len(v) for k, v in texts.items()}:
-        raise ValueError("Check the page counts in README.md")
-    for label, stem, number in re.findall(
-        r"\[([^\]]+)\]\((paper|notes)\.pdf#page=(\d+)\)", guide
-    ):
-        check_target(stem, number, label)
+def check_article(paper: Edition, short: Edition) -> None:
+    # In the short edition the bibliography follows the article immediately.
+    end = short.page_of("References") - 1
+    if paper.page_of(COMPANION) != end + 1:
+        raise ValueError("The editions disagree on the length of the article")
+    if [t for t in paper.toc if t[2] <= end] != [t for t in short.toc if t[2] <= end]:
+        raise ValueError("The article bookmarks differ")
+    # Cross-references to the companion are printed as plain text in the short PDF.
+    # Compare the text and coordinates of every word, ignoring link color and targets.
+    with pymupdf.open(stream=paper.data, filetype="pdf") as a, \
+            pymupdf.open(stream=short.data, filetype="pdf") as b:
+        for i in range(end):
+            left, right = a[i].get_text("words"), b[i].get_text("words")
+            # A color change may split a PDF text run and round positions slightly.
+            if len(left) != len(right) or any(
+                x[4] != y[4] or any(abs(x[j] - y[j]) > 0.001 for j in range(4))
+                for x, y in zip(left, right)
+            ):
+                raise ValueError(f"The editions differ on article page {i + 1}")
+    print(f"Matching text and word positions on all {end} article pages.")
+
+
+def notes_source(source: str, paper: Edition) -> str:
+    # Keep the notes independently compilable with Typst.
+    prefix, tail = source.split("#let targets = (\n")
+    _, rest = tail.split("\n)\n", 1)
+    labels = sorted(set(re.findall(rf"\b{RESULT}\b", rest)), key=lambda k: (paper.page_of(k), k))
+    lines = [f'  "{label}": {paper.page_of(label)},' for label in labels]
+    return prefix + "#let targets = (\n" + "\n".join(lines) + "\n)\n" + rest
+
+
+def reading_guide(source: str, editions: dict[str, Edition]) -> str:
+    def destination(m: re.Match) -> str:
+        label, stem = m.groups()
+        page = editions[stem].page_of(label)
+        return f"[{label}]({stem}.pdf#page={page})"
+
+    for stem, doc in editions.items():
+        source = re.sub(
+            rf"· \d+ pages\]\({stem}\.pdf\)", f"· {len(doc.pages)} pages]({stem}.pdf)", source
+        )
+    return re.sub(r"\[([^\]]+)\]\((paper|notes)\.pdf#page=\d+\)", destination, source)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare without writing")
-    parser.add_argument(
-        "--foundation", metavar="PDF", type=Path,
-        help="export just the main theorem, proof and references to this path",
-    )
+    parser.add_argument("--foundation", metavar="PDF", type=Path, help="export only the article")
     args = parser.parse_args()
+    source = (ROOT / "paper.typ").read_text(encoding="utf-8")
     if args.foundation:
-        output = args.foundation.resolve()
-        if output.suffix.lower() != ".pdf" or output in (ROOT / "paper.pdf", ROOT / "notes.pdf"):
+        path = args.foundation.resolve()
+        if path.suffix.lower() != ".pdf" or path in (ROOT / "paper.pdf", ROOT / "notes.pdf"):
             parser.error("Choose a separate PDF for the foundation edition")
-        data, _ = render("foundation")
-        if args.check:
-            if not output.is_file() or output.read_bytes() != data:
-                raise SystemExit(f"Foundation edition differs from {output}")
-            print("Foundation PDF matches the source.")
-        else:
-            output.write_bytes(data)
-            print(f"Wrote {output}")
-        return
-
-    paper, pages = render("paper")
-    notes, examples = render("notes")
-    check_references({"paper": pages, "notes": examples})
-    if args.check:
-        _, short = render("foundation")
-        guide = (ROOT / "README.md").read_text(encoding="utf-8")
-        if f"{len(short)}-page foundation edition" not in guide:
-            raise ValueError("Check the foundation page count in README.md")
-        entries = re.findall(
-            r"\| (\d+)–(\d+) \| \[([^]]+)\]\(paper\.pdf#page=\d+\) \|", guide
+        outputs = {path: render("foundation", source).data}
+    else:
+        paper = render("paper", source)
+        check_results(source, paper)
+        check_article(paper, render("foundation", source))
+        notes_path, guide_path = ROOT / "notes.typ", ROOT / "README.md"
+        text = notes_source(notes_path.read_text(encoding="utf-8"), paper)
+        notes = render("notes", text)
+        guide = reading_guide(
+            guide_path.read_text(encoding="utf-8"), {"paper": paper, "notes": notes}
         )
-        if not entries:
-            raise ValueError("Missing foundation reading guide")
-        for first, last, label in entries:
-            if not 1 <= int(first) <= int(last) <= len(short):
-                raise ValueError(f"Check the foundation range for {label}")
-            if f"{label} (" not in short[int(first) - 1]:
-                raise ValueError(f"Check the foundation page for {label}")
-        title = "1.1 The noncrossing criterion"
-        if any(title not in part[0] for part in (short, pages)) or (
-            short[0].split(title)[-1] != pages[0].split(title)[-1]
-        ):
-            raise ValueError("The two editions disagree on the main theorem")
+        outputs = {
+            ROOT / "paper.pdf": paper.data, ROOT / "notes.pdf": notes.data,
+            notes_path: text.encode("utf-8"), guide_path: guide.encode("utf-8"),
+        }
 
-        def statement(part: list[str], label: str, end: str) -> str:
-            # Normalize line wrapping and discretionary hyphens in the PDF text.
-            start = label + " ("
-            found = [page.split(start, 1)[1] for page in part if start in page]
-            if len(found) == 1:
-                def normalize(text: str) -> str:
-                    return re.sub(r"[\s\xad]+", "", text)
-
-                body, marker, _ = normalize(found[0]).partition(normalize(end))
-                if marker and body:
-                    return body
-            raise ValueError(f"Check {label} and its page break")
-
-        for label, end in (
-            ("Theorem 3.6", "all other dimensions one."),
-            ("Theorem 3.8A", "positive multiples of 32."),
-            ("Theorem 3.8C", "occurs exactly when 𝑎 = 𝑏."),
-            ("Theorem 3.8D", "positive multiples of sixteen."),
-            ("Theorem 6.11", "trivially valued ℚ."),
-            ("Theorem 6.11A", "complete family of common values."),
-            ("Corollary 6.11B", "recover the whole height."),
-            ("Proposition 6.11C", "supremum is attained."),
-            ("Theorem 6.12", "no finite attainment."),
-            ("Corollary 6.13", "exp(𝑟∗/𝑤𝑖))−1 = 1."),
-            ("Theorem 6.14", "> 𝑔𝑠(𝑋7)."),
-            ("Theorem 6.15", "is uniform."),
-            ("Theorem 6.16", "of sum one."),
-            ("Proposition 6.16A", "over the laws."),
-            ("Theorem 6.16B", "Proof."),
-            ("Theorem 6.17", "all pairing orders are zero."),
-            ("Proposition 6.18", "of distinct residues."),
-            ("Theorem 6.19", "both sides of Theorem 3.6."),
-            ("Theorem 6.20", "recover the full height."),
-            ("Theorem 6.21", "height of an unknown tensor."),
-            ("Theorem 6.22", "includes the internal optimization."),
-        ):
-            if statement(short, label, end) != statement(pages, label, end):
-                raise ValueError(f"The statements of {label} differ")
-    for stem, data in (("paper", paper), ("notes", notes)):
-        path = ROOT / f"{stem}.pdf"
-        if args.check:
-            if not path.is_file() or path.read_bytes() != data:
-                raise SystemExit(f"Rebuild {path.name} with python build.py")
-        else:
-            path.write_bytes(data)
-    print("Both PDFs match the sources." if args.check else "Wrote paper.pdf and notes.pdf.")
+    changed = [p for p, data in outputs.items() if not p.is_file() or p.read_bytes() != data]
+    if args.check and changed:
+        raise SystemExit("Rebuild required for " + ", ".join(str(p) for p in changed))
+    for path in changed:
+        path.write_bytes(outputs[path])
+        print(f"Wrote {path}")
+    if not changed:
+        print("All requested files match the sources.")
 
 
 if __name__ == "__main__":

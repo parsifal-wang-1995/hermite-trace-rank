@@ -34,42 +34,44 @@
   labeltext[#number #h(6pt) / #h(6pt) #area]
 }
 #let targets = (
-  "Theorem A": 7,
-  "Theorem 11.17": 158,
-  "Corollary 11.18": 161,
-  "Theorem 11.15": 152,
-  "Theorem 11.14": 149,
-  "Theorem 11.13": 147,
-  "Lemma 7.6": 93,
-  "Theorem G": 190,
-  "Theorem F": 171,
-  "Corollary 12.4": 174,
-  "Theorem B": 126,
-  "Theorem E": 135,
-  "Lemma 2.2": 7,
-  "Lemma 2.3": 7,
-  "Proposition 3.3": 15,
-  "Proposition 4.3": 42,
-  "Corollary 13.6": 184,
-  "Theorem 13.9": 188,
-  "Theorem 13.8": 186,
-  "Theorem 13.7": 185,
-  "Theorem 13.1": 176,
-  "Theorem 12.2": 169,
-  "Theorem 7.2": 87,
-  "Corollary 3.4": 16,
-  "Theorem 7.4": 91,
-  "Theorem 6.2": 50,
-  "Theorem 7.3": 88,
-  "Theorem 10.3": 130,
-  "Proposition 10.4": 131,
-  "Theorem 11.6": 140,
-  "Theorem 11.5": 137,
-  "Proposition 11.1": 132,
-  "Proposition 11.4": 136,
-  "Proposition 11.3": 134,
+  "Lemma 2.2": 5,
+  "Lemma 2.3": 5,
+  "Theorem A": 5,
+  "Proposition 3.3": 10,
+  "Proposition 4.3": 19,
+  "Theorem 6.2": 26,
+  "Theorem 6.12": 36,
+  "Corollary 6.13": 38,
+  "Corollary 3.4": 60,
+  "Theorem 7.2": 90,
+  "Theorem 7.3": 91,
+  "Theorem 7.4": 94,
+  "Lemma 7.6": 96,
+  "Theorem B": 129,
+  "Theorem 10.3": 133,
+  "Proposition 10.4": 135,
+  "Proposition 11.1": 136,
+  "Proposition 11.3": 138,
+  "Theorem E": 139,
+  "Proposition 11.4": 140,
+  "Theorem 11.5": 141,
+  "Theorem 11.6": 143,
+  "Theorem 11.13": 151,
+  "Theorem 11.14": 152,
+  "Theorem 11.15": 156,
+  "Theorem 11.17": 162,
+  "Corollary 11.18": 164,
+  "Theorem 12.2": 173,
+  "Theorem F": 175,
+  "Corollary 12.4": 178,
+  "Theorem 13.1": 179,
+  "Corollary 13.6": 188,
+  "Theorem 13.7": 188,
+  "Theorem 13.8": 189,
+  "Theorem 13.9": 192,
+  "Theorem G": 193,
 )
-#show regex("(Theorem [A-G]|(Theorem|Corollary|Proposition|Lemma) [0-9]+[.][0-9]+)"): it => {
+#show regex("((Theorem|Corollary|Proposition|Lemma|Definition) ([0-9]+[.][0-9]+[A-Z]?|[A-Z]))"): it => {
   link(paper + "#page=" + str(targets.at(it.text)), it)
 }
 #let nav(dest) = context {
@@ -182,7 +184,7 @@
 #text(size: 14pt, fill: teal)[Applications of #link(paper)[_Arithmetic tensor geometry and nonlinear algebra_]]
 #v(8pt)
 
-A finite system can have the same number of solutions on two arcs and very different collisions. Keep the integral functions on the solutions as the parameter varies. Their action on the solutions supplies a single tensor for the calculations in these notes.
+Two families of polynomial equations can have the same number of solutions, yet their roots can meet at different rates. The action of integral functions on the solutions gives a tensor that records these rates. We start with two roots and finish with real critical points in a covariance model.
 
 #panel[
 Let $O$ be a discrete valuation ring with fraction field $K$. Suppose the admissible fiber is finite flat and its generic algebra splits into distinct points $E$. Evaluation embeds its order $B$ in $N=O^E$. In a basis of $B$, write $v_i$ for evaluation at $i$. The action $B times N arrow.r N$ is
@@ -195,32 +197,32 @@ The last two legs use the same point label. A projected order $B_S$ is the image
   fill: (x,y) => if calc.odd(y) {mist},
   table.header([*Part*],[*Question*],[*Page*]),
   [I],[#link(<two>)[What changes when the same three sites lie on a tripod or in the plane?]],[#nav(<two>) ],
-  [II],[#link(<actions>)[Which observations recover the order or only its colengths?]],[#nav(<actions>) ],
+  [II],[#link(<actions>)[Which measurements recover the order, and which give only colengths?]],[#nav(<actions>) ],
   [III],[#link(<stable>)[What changes under normalization?]],[#nav(<stable>) ],
   [IV],[#link(<limits>)[Which multiplicities survive a degeneration?]],[#nav(<limits>) ],
   [V],[#link(<real>)[What do real signs add to the tensor?]],[#nav(<real>) ],
-  [VI],[#link(<likelihood>)[Can a likelihood model have identical data and different indices?]],[#nav(<likelihood>) ],
+  [VI],[#link(<likelihood>)[Can two samples agree on all colengths and have different Morse counts?]],[#nav(<likelihood>) ],
   [VII],[#link(<outlook>)[Which inverse problems need additional data?]],[#nav(<outlook>) ],
 )
 
 == Conventions
-Theorem numbers refer to the paper. A reading is the log value $Pi$ or its stated exponential. Use the unique functional on a line and the largest functional on a metric tree. For a matrix $M$, $L_(a,s)(M)$ denotes the log value across length $a$ at scale $s$. We write $v$ for valuation, normalized to one on the uniformizer unless indicated. All logarithms are natural.
+Result numbers refer to the paper. We use the log value $Pi$ of Theorem A, or its stated exponential. This functional is unique on a line and maximal on a tree. For a matrix $M$, $L_(a,s)(M)$ denotes the log value across length $a$ at scale $s$. We write $v$ for valuation, normalized to one on the uniformizer unless indicated. All logarithms are natural.
 
-For rational equations clear denominators only on the admissible open set. If it is given by $h!=0$, one may use the equation $y h=1$. A computation on an entire affine closure can count inadmissible solutions. The real inequalities for a statistical model must also be checked.
+For rational equations, clear denominators on the admissible open set. Enforce $h!=0$ by adjoining $y h=1$. Otherwise the affine closure can add spurious solutions. In statistical models also check the real inequalities.
 
 #topic("I", "THE RUNNING EXAMPLE")
 = Two roots, three experiments <two>
 
 Take the equation $X(X-z)=0$ with $h=v(z)>0$. Its integral functions give the order
 $ B=O(1,1)+O(0,z) subset N=O^2. $
-The generic algebra is $K^2$, the special algebra is the dual numbers, and the length of $N\/B$ is $h$. Only the third number sees how fast the roots meet.
+The generic algebra is $K^2$ and the special algebra is the dual numbers for every $h>0$. The length of $N\/B$ is $h$, the contact order of the roots.
 
 #three-actions
 
 The colored node is the algebra input. The other two nodes are the module and its output. In the first and third pictures $w=a+c$.
 
 == Keep the action in the middle
-Place $B times B arrow.r B$ on a line with the second input in the middle. If the total length is $w$, the answer is $w log 2$ for every $s>0$. The stable lattice in Proposition 11.1 of the paper can be taken to be $B$ itself.
+Place $B times B arrow.r B$ on a line with the second input in the middle. If the total length is $w$, the log value is $w log 2$ for every $s>0$. The stable lattice in Proposition 11.1 of the paper can be taken to be $B$ itself.
 
 == Act on the separate points
 Put the algebra at one end, followed by the module and the output at successive distances $b,w$. The evaluation matrix has Smith orders $0,h$. Exchanging coordinates preserves $B$, so the unique optimal coordinate shifts agree modulo constants. Proposition 11.3 gives
@@ -243,7 +245,7 @@ Put the normalized action on an equilateral triangle of side one. Let $G_s$ be i
 #labeltext[I   /   A COMPLETE CALCULATION]
 = The change of optimal order <transition>
 
-For the same equation one can follow the regular action on the tripod at every scale. For positive lengths $(w_1,w_2,w_3)=(a,b,c)$ define
+Take $lambda=z-1$ in Corollary 6.13. Since $v(z)>0$, $lambda$ is a unit and $v(1+lambda)=h$. This identifies the regular action with the binary tripod of Theorem 6.12. For positive lengths $(w_1,w_2,w_3)=(a,b,c)$ define
 $ p_i (r)=frac(1,1+exp(-r\/w_i)), quad sum_(i=1)^3 p_i (r_*)=2. $
 The sum increases from $3\/2$ to $3$, so $r_*$ is uniquely determined.
 
@@ -266,7 +268,7 @@ If $sum_i p_i=2$, give the entry missing coordinate $i$ mass $1-p_i$. These mass
 #labeltext[I   /   WHAT THE AMBIENT GEOMETRY CHANGES]
 = The same three distances <angle>
 
-Take $X(X-2)=0$ over $ZZ_((2))$ with $v(2)=1$. Use the two modules of the running example. The regular module is the order $B$ itself and the normalization is $N=O^2$. All three pairwise distances are one. In both pictures $W=3\/2$.
+Take $X(X-2)=0$ over $ZZ_((2))$ with $v(2)=1$. Use the two modules of the #link(<two>)[running example]. The regular module is the order $B$ itself and the normalization is $N=O^2$. All three pairwise distances are one. In both pictures $W=3\/2$.
 
 #block(height:114pt,above:8pt,below:7pt)[
   #mark(106pt,2pt,[*Tripod*],width:114pt,color:teal)
@@ -460,7 +462,7 @@ Let $B=O[X]\/(X(X-z^h))$ with $h>0$ over a complete discrete valuation ring. The
 $ I=(x,y), quad J=(x,y-z^h), quad I inter J=(x), quad I J=(z^h x,x y). $
 The quotient $(I inter J)\/(I J)$ has length $h$. Projecting the two inputs as in Theorem 11.5 gives
 $ C_s (B ⊗ B)<=3+exp(-s h)<4. $
-The normalized first loss tends to $h\/2$ under powers. This agrees with the tripod on page 2.
+The normalized first loss tends to $h\/2$ under powers. This agrees with the tripod on page #nav(<two>).
 
 #pagebreak()
 #labeltext[III   /   A REVERSAL]
@@ -606,7 +608,7 @@ $ P=kerl(d\:A arrow.r Omega^1_(A\/O)). $
 Indeed a representative can be made stationary by subtracting a combination of the equations exactly when its relative differential vanishes in $A$. The conormal map $I\/I^2 arrow.r A^k$ is injective by generic invertibility and flatness. Thus the stationary lift is unique modulo $I^2$. A separate test is needed to see if the derivatives generate the whole ideal.
 
 == One signed test per pair
-After splitting as on page 15, impose zero on all nonreal sheets. For two real sheets $i,j$, seek a vector supported there with orders $h_i-1,h_j-1$ and both leading coefficients positive. It exists exactly when $j_i,j_j$ have opposite signs by $a_i\/j_i+a_j\/j_j=0$. The vector with just those two leading monomials is real. Given the orders from Part IV, $r-1$ such sign tests with a fixed reference sheet recover $abs(M(-1))$ for $r>=1$ real sheets. Changing the trace-dual generator can only reverse all signs together, since a unit has the same nonzero constant on all sheets.
+After splitting as on page #nav(<real>), impose zero on all nonreal sheets. For two real sheets $i,j$, seek a vector supported there with orders $h_i-1,h_j-1$ and both leading coefficients positive. It exists exactly when $j_i,j_j$ have opposite signs by $a_i\/j_i+a_j\/j_j=0$. The vector with just those two leading monomials is real. Given the orders from Part IV, $r-1$ such sign tests with a fixed reference sheet recover $abs(M(-1))$ for $r>=1$ real sheets. Changing the trace-dual generator can only reverse all signs together, since a unit has the same nonzero constant on all sheets.
 
 #topic("VI", "LINEAR COVARIANCE MODELS")
 = A collision at positive data <likelihood>
@@ -633,7 +635,7 @@ For a set $S$ of lines let $H_S (j)$ be the rank of degree-$j$ homogeneous evalu
 
 #pagebreak()
 #labeltext[VI   /   A LABELLED INVERSE]
-= Four sheets determine an index
+= Four sheets determine an index <sheet-index>
 
 Choose representatives with last sign positive. The directions form the affine bit cube of dimension $p-1$. Homogeneous degree $j$ restricts to degree at most $j$ in the bits. No three distinct vertices are collinear.
 
@@ -686,7 +688,7 @@ The two experiments still agree on all subsets. On at most three sheets both ord
 
 #pagebreak()
 #labeltext[VI   /   WHAT THE ACTION RETAINS]
-= The missing information is a relation
+= The missing information is a relation <relation>
 
 Take the two families on the previous page. Their orders sit inside the four coordinate series over $RR[[tau]]$. In each case the space of possible coefficients of $tau$ in an evaluation vector has dimension three. The coefficients of its unique relation are shown at the four points in each diagram, up to a common scaling and permutation.
 #relations
@@ -696,7 +698,7 @@ In the first family these coefficients are affine evaluations on the four vector
 == Why all planar evaluations agree
 Both orders contain $tau^2 O^4$ by the Smith list. Use $x=sigma_1\/M$, $y=sigma_2\/M$ for the symmetric collision and the two bit coordinates for the folds. Matching the constant and linear terms gives the order $O[tau x,tau y]$, since quadratics complete interpolation. No three points in either picture are collinear. By Corollary 13.6 both full normalized values are twice the same two-point value. The proper projected orders coincide, and centering shifts all sheets equally.
 
-Even the sets of valuation vectors agree by Proposition 11.4. Append $tau(1,1,0,0)$ with the first two labels adjacent in the square. By Theorem 7.4 only the square value stays fixed. The other order grows to $O bold(1)+tau O^4$, changing the squared line reading on page 18 from nine to ten.
+Even the sets of valuation vectors agree by Proposition 11.4. Append $tau(1,1,0,0)$ with the first two labels adjacent in the square. By Theorem 7.4 only the square value stays fixed. The other order grows to $O bold(1)+tau O^4$, changing the squared line reading on page #nav(<sheet-index>) from nine to ten.
 
 == How the signs enter
 Write the Hessian determinants as $J_i=j_i tau^2+O(tau^3)$. Subtract the common constant term from any evaluation vector. By the trace duality of Part IV its trace after division by $J$ has no coefficient of $tau^(-1)$. The vector $(1\/j_i)_i$ is therefore the relation just calculated, up to a common factor. The imbalance of its signs gives the absolute alternating count.
@@ -752,7 +754,7 @@ The profile Hessian determinants start with these numbers times $tau^2\/36$. The
 
 All triples of directions are affinely independent. The evaluations of $1,x,y,x^2$ have determinant with leading coefficient $-2t^2 (1+t)$ at order four. These functions give a basis, since modulo $tau$ the two leading quadrics leave precisely these four standard vectors in the associated graded algebra. In particular the Smith list is $0,1,1,2$ and the order contains $tau^2 O^4$. The order is thus specified by equal constants and one relation on the four linear coefficients, with normal vector
 $ (2t,2,-1-t,-1-t). $
-At the center over $CC$, the squares of $x plus.minus y\/sqrt(t)$ vanish and the two generators are independent. The argument on page 20 now applies. For each action separately, regular or normalized, the readings on every subset are constant across this family at all planar placements and scales.
+At the center over $CC$, the squares of $x plus.minus y\/sqrt(t)$ vanish and the two generators are independent. The argument on page #nav(<relation>) now applies. For each action separately, regular or normalized, the readings on every subset are constant across this family at all planar placements and scales.
 
 == Keeping the entire family of tests
 Append the evaluation row $tau(1,c,0,0)$ at a leaf. Theorem 7.4 gives unchanged value exactly for $c=-t$. Its equality set as $c$ varies determines $t$. For the two specified inputs $t=plus.minus 1\/3$ the single choice $c=1\/3$ suffices.
@@ -785,9 +787,9 @@ The normalized objective $log r-log B+S_w\/r$ has scale minimum at $r=S_w$. The 
 == Matching the moments
 For Dirichlet weights with parameters $1\/n$ let $X$ denote the weighted mean of the points. Then $B=bb(E)(1+X dot x)^(-1)$. Expand using the moments $product_i (1\/n)_(a_i) \/ j!$ of weight monomials of degree $j$, with rising factorials. We need strictly positive weights on the same points integrating the law of $X$ through degree $d$.
 
-First use a product grid in the unit cube with coordinates $y=(1+cos theta)\/2$ at $theta=(j+1\/2)pi\/m$, $0<=j<m$, $m>d$. The uniform grid and independent arcsine coordinates have the same moments through degree $d$, by summing cosines. By taking logarithms of $B$, its coefficients through degree $d$ use only those uniform grid moments. We can therefore use the Dirichlet mean for the continuous base instead. On pages 24–26 we prove positivity for $m>=C_k d$. This gives $n=m^k$ points.
+First use a product grid in the unit cube with coordinates $y=(1+cos theta)\/2$ at $theta=(j+1\/2)pi\/m$, $0<=j<m$, $m>d$. The uniform grid and independent arcsine coordinates have the same moments through degree $d$, by summing cosines. By taking logarithms of $B$, its coefficients through degree $d$ use only those uniform grid moments. We can therefore use the Dirichlet mean for the continuous base instead. On pages #nav(<arc-density>)–#nav(<jetproof>) we prove positivity for $m>=C_k d$. This gives $n=m^k$ points.
 
-One can find the grid without knowing $C_k$. Starting at $m=d+1$, test strict feasibility of the linear moment equations with the algebraic grid coordinates. After success, perturb to nearby rational points as on page 26.
+One can find the grid without knowing $C_k$. Starting at $m=d+1$, test strict feasibility of the linear moment equations with the algebraic grid coordinates. After success, perturb to nearby rational points as on page #nav(<jetproof>).
 
 #pagebreak()
 #labeltext[VI   /   THE CONTINUOUS MEAN]
@@ -799,7 +801,7 @@ $ delta=min_i min(x_i,1-x_i). $
 The constants depend on $k$. Even though the coordinate means are dependent, it is the nearest face that controls the density.
 ]
 
-Starting with one, take masses $P$ by repeatedly breaking off an independent uniform fraction of what remains. For independent points with independent arcsine coordinates in $[0,1]$, let $X$ be their mean with these masses. Its #link("https://www.pdmi.ras.ru/~natalia/papers/mk.pdf")[Markov–Krein transform] is the one on page 23 with the uniform average of $log(1+l_i)$ replaced by the corresponding integral. Indeed approximate the base by increasingly fine grids. In a finite Dirichlet vector, choose an index with probabilities equal to its masses. Removing this size-biased choice leaves an independent renormalized Dirichlet vector with the remaining parameters. The selected mass has beta parameters $1+1\/n,1-1\/n$ by weighting its density. Any fixed number of successive fractions thus tend to independent uniforms, the selected labels tend to independent draws and the expected remaining mass tends to $2^(-j)$ after $j$ draws. Thus the size-biased lists converge in distribution in $ell^1$. Choosing one mass by size and sorting the renormalized remainder passes to this limit. Indeed truncate the choice to the first $j$ masses and then let $j$ tend to infinity. The chosen mass is uniform, independent of the sorted remainder, which has the law of sorted $P$.
+Starting with one, take masses $P$ by repeatedly breaking off an independent uniform fraction of what remains. For independent points with independent arcsine coordinates in $[0,1]$, let $X$ be their mean with these masses. Its #link("https://www.pdmi.ras.ru/~natalia/papers/mk.pdf")[Markov–Krein transform] is the one on page #nav(<realization>) with the uniform average of $log(1+l_i)$ replaced by the corresponding integral. Indeed approximate the base by increasingly fine grids. In a finite Dirichlet vector, choose an index with probabilities equal to its masses. Removing this size-biased choice leaves an independent renormalized Dirichlet vector with the remaining parameters. The selected mass has beta parameters $1+1\/n,1-1\/n$ by weighting its density. Any fixed number of successive fractions thus tend to independent uniforms, the selected labels tend to independent draws and the expected remaining mass tends to $2^(-j)$ after $j$ draws. Thus the size-biased lists converge in distribution in $ell^1$. Choosing one mass by size and sorting the renormalized remainder passes to this limit. Indeed truncate the choice to the first $j$ masses and then let $j$ tend to infinity. The chosen mass is uniform, independent of the sorted remainder, which has the law of sorted $P$.
 
 For one coordinate $Y$ this gives
 $ bb(E)(t+Y)^(-1)=exp(-integral_0^pi log(t+(1+cos theta)\/2) frac(dif theta,pi))
@@ -846,7 +848,7 @@ Thus the error $integral (P-P_0) dif mu$ is a linear functional of the sampled v
 
 Small rational perturbations of the grid preserve positive solvability. The moment matrix has full row rank by interpolation, so correct a small discrepancy on a fixed basis of columns. Both the matrix and the new target moments vary continuously. At rational points the equations are rational, hence admit positive rational weights.
 
-Varying the weights at mass one gives all small jets of $F_w$ with zero constant term by the geometric series and invertibility of the logarithm on jets. Conversely $n>=binom(d+k,k)$ by dimension. For $k=1$ even $m=d+1$ suffices. Use weights $2 sin^2 theta_j\/m$ by the density on page 24 and cosine exactness through degree $2m-1>=d+2$.
+Varying the weights at mass one gives all small jets of $F_w$ with zero constant term by the geometric series and invertibility of the logarithm on jets. Conversely $n>=binom(d+k,k)$ by dimension. For $k=1$ even $m=d+1$ suffices. Use weights $2 sin^2 theta_j\/m$ by the density on page #nav(<arc-density>) and cosine exactness through degree $2m-1>=d+2$.
 
 == Central fiber
 Take $d=M+1$. Match the jet of $g=lambda(f(x,0)-f(0,0))$ for small $lambda>0$. With $J(g)$ the gradient ideal and $frak(m)$ the maximal ideal, length at most $M$ gives $frak(m)^M subset.eq J(g)$. The remainder $R=F_w-g$ belongs to $frak(m)^(M+2)$. Hence $R=b dot nabla g$ and $nabla R=C nabla g$, with $b$ vanishing to order two and $C$ to order one. Along $g+v R$, $0<=v<=1$, the analytic vector field $-(I+v C)^(-"T") b$ cancels the derivative in $v$. Its flow removes the remainder exactly.
@@ -861,7 +863,7 @@ where $c_i,b_(i j)$ depend on parameters alone. Use $v=(1-r)u$, $p'_j=sum_i u_i 
 = Matching all plane jets <design>
 
 #panel[
-For $k=2$ a fixed rational model of the form on page 23 can match every sufficiently small profile jet through any fixed degree $d>=1$ with zero constant term using exactly
+For $k=2$ a fixed rational model of the form on page #nav(<realization>) can match every sufficiently small profile jet through any fixed degree $d>=1$ with zero constant term using exactly
 $ N=binom(d+2,2) $
 diagonal variances. This number is minimal for matching all such jets in the fixed coordinates. The normalized data have only $N-1$ parameters, and the map to the jets is polynomial.
 ]
@@ -869,14 +871,14 @@ diagonal variances. This number is minimal for matching all such jets in the fix
 We need $N$ points giving invertible evaluation and strictly positive weights matching $B$ through degree $d$. Let $m$ be the least odd integer greater than $d$ and $l=floor(d\/2)+1$, so $m l=N$. Take the vertices of a regular $m$-gon at each of $l$ positive radii, with the same angular positions on each circle.
 
 == Choosing the radii
-Let the squared radii range over $0<=r_1<=dots<=r_l=1$. As on page 23 use the Dirichlet average $X$ of the vertices, allowing repeated points. Write $mu$ for the law of $norm(X)^2$. Its support is $[0,1]$ since the outer polygon contains the origin and the Dirichlet law has full support on the simplex.
+Let the squared radii range over $0<=r_1<=dots<=r_l=1$. As on page #nav(<realization>) use the Dirichlet average $X$ of the vertices, allowing repeated points. Write $mu$ for the law of $norm(X)^2$. Its support is $[0,1]$ since the outer polygon contains the origin and the Dirichlet law has full support on the simplex.
 
 Take the monic polynomial $P$ of degree $l-1$ orthogonal to lower degrees for $(1-u) dif mu(u)$. Its roots are simple and interior. Otherwise multiplying by the factors at interior sign changes contradicts orthogonality. The ordered roots followed by one define a continuous self-map of the closed simplex of squared radii. Indeed moments are continuous and the Gram matrix is positive definite. Take a Brouwer fixed point.
 
 These radii give Gauss–Radau quadrature. Interpolation at the $r_i$ integrates polynomials of degree at most $2 l-2$ exactly, by division by $(u-1)P(u)$. The weights are positive by applying exactness to squared cardinal polynomials. Spread each weight evenly on its circle. Writing $z=x+sqrt(-1)y$, both laws annihilate $z^a overline(z)^b$ for $a!=b$ and $a+b<=d$ by rotation. The remaining moments agree by quadrature.
 
 == Invertibility
-Group the same monomials by $a-b$ modulo $m$. Within a group all exponents $a+b$ are distinct by parity, since $m$ is odd and $d<m$. Residue zero gives $l$ powers. For $1<=j<m$, differences $j,j-m$ give $1+floor((d-j)\/2)$ and $1+floor((d-m+j)\/2)$ powers. Their sum is $l$ since $d=m-1$ or $m-2$. Angular Fourier inversion leaves a generalized Vandermonde matrix on the positive radii in each group, invertible by Descartes’ rule of signs. Small rational perturbations preserve invertibility and positivity of the unique moment solution, now rational by the expansion of $B$. The jet argument on page 26 finishes the construction.
+Group the same monomials by $a-b$ modulo $m$. Within a group all exponents $a+b$ are distinct by parity, since $m$ is odd and $d<m$. Residue zero gives $l$ powers. For $1<=j<m$, differences $j,j-m$ give $1+floor((d-j)\/2)$ and $1+floor((d-m+j)\/2)$ powers. Their sum is $l$ since $d=m-1$ or $m-2$. Angular Fourier inversion leaves a generalized Vandermonde matrix on the positive radii in each group, invertible by Descartes’ rule of signs. Small rational perturbations preserve invertibility and positivity of the unique moment solution, now rational by the expansion of $B$. The jet argument on page #nav(<jetproof>) finishes the construction.
 
 #pagebreak()
 #labeltext[VI   /   SHARPNESS IN ALL DEGREES]
@@ -902,7 +904,7 @@ The determinant of the scaled Jacobian is $h''(a_i) X^(n-1) G_i'(X)$, by differe
 #labeltext[VI   /   SHARPNESS IN ALL DEGREES]
 = Passing the example to a covariance model <lift>
 
-Use page 27 with $d=n+1$. In $S_w$ match the jet of $B+epsilon F$ through this degree for a small positive rational $epsilon$. Then the profile $log(S_w\/B)$ has total jet $epsilon F$ in $x,y,tau$ since $B(0)=1$ and $F$ is homogeneous. The inverse evaluation matrix, with the multinomial factors from the geometric series, gives weights polynomial in $c,tau$ over $QQ$. They stay positive for bounded $c$ and small $tau$ by positivity at $epsilon=0$.
+Use page #nav(<design>) with $d=n+1$. In $S_w$ match the jet of $B+epsilon F$ through this degree for a small positive rational $epsilon$. Then the profile $log(S_w\/B)$ has total jet $epsilon F$ in $x,y,tau$ since $B(0)=1$ and $F$ is homogeneous. The inverse evaluation matrix, with the multinomial factors from the geometric series, gives weights polynomial in $c,tau$ over $QQ$. They stay positive for bounded $c$ and small $tau$ by positivity at $epsilon=0$.
 
 Substitute $x=tau X,y=tau Y$ and divide the gradient by $epsilon tau^n$. We get the previous system up to terms of order at least one in $tau$. Thus the sheets lift analytically with the indicated signs. Their series coefficients are meromorphic near the whole closed parameter interval by successive implicit solution.
 
@@ -979,9 +981,9 @@ For $B_1$ mix in a small mass at $(1,1,3)$. The derivative of the entropy sum is
 = Choosing the observation <boundaries>
 
 == All tensor powers and the real signs
-For the orders on page 31, the tensor square gives projected colengths nine and eight on the labels $(i,5-i)$. Theorem 11.14 gives the general recovery result.
+For the orders on page #nav(<four>), the tensor square gives projected colengths nine and eight on the labels $(i,5-i)$. Theorem 11.14 gives the general recovery result.
 
-On page 22 take $t=plus.minus a$ with $0<a<1\/2$ transcendental. The absolute alternating counts are two and zero. Every projected colength in every power agrees, since each minor is polynomial in $tau$ with rational functions of $t$ as coefficients. In the common extension of Theorem 11.14 the residue field cannot be ordered. The ratio of the first two coefficients of the normal recovers a nonzero square on one path and a negative square on the other.
+On page #nav(<queries>) take $t=plus.minus a$ with $0<a<1\/2$ transcendental. The absolute alternating counts are two and zero. Every projected colength in every power agrees, since each minor is polynomial in $tau$ with rational functions of $t$ as coefficients. In the common extension of Theorem 11.14 the residue field cannot be ordered. The ratio of the first two coefficients of the normal recovers a nonzero square on one path and a negative square on the other.
 
 == Reading a threshold from signs
 Put $v=(1,-t,0,0)$, $w=(0,0,1,-1)$. The sign vector $(+, +, 0, 0)$ at order one occurs exactly for $t<0$ (Theorem 11.15). In the square take all orders at least one. The coefficients at order one are
