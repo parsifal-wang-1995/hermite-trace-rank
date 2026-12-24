@@ -77,7 +77,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* A family of tensor flattenings defines two values. One interpolates norms on homogeneous polynomials. The other measures growth of decompositions with one charge per cut. We prove that they agree in every format exactly when the cuts are pairwise noncrossing. The same condition characterizes the tensor product law, closedness of sums of determinantal cones with prescribed ranks and integral lifting. On the resulting tree their common value is the largest local functional of arithmetic tensor geometry. For two cuts the rank value always equals the polynomial value per copy in the limit. In a four-site family the one-copy decomposition cost and finite polynomial attainment measure the orders of $lambda-1$ and $lambda+1$ respectively.
+  *Abstract.* A family of tensor flattenings defines two values. One interpolates norms on homogeneous polynomials. The other measures growth of decompositions with one charge per cut. We prove that they agree in every format exactly when the cuts are pairwise noncrossing. The same condition characterizes the tensor product law, closedness of sums of determinantal cones with prescribed ranks and integral lifting. On the resulting tree their common value is the largest local functional of arithmetic tensor geometry. For two cuts the rank value always equals the polynomial value per copy in the limit. On binary tripods the common value detects the order of the hyperdeterminant even when every flattening minor order is fixed on every power.
 ]
 
 = Introduction <intro>
@@ -119,7 +119,9 @@ The minimum allows valued extensions. For total length different from one, norma
 $ frac(D_w (W),log 2)=sqrt(2)<1.5487<frac(S_w (W),log 2)<1.7925<2. $
 The last number is the sum of the wire values. #result("3.8A") recovers $min(s v(2),log 3)$ from $S_w (W)$. The one-copy value decreases from $1.7260288 dots$ bits at the odd primes to $1.6225562 dots$ bits once $s v(2)>=log 3$. The limit per copy stays fixed. At equal weights a single form attains the value precisely when $s v(2)>=log 3$. #result("3.8C") treats reduction. #result("3.8D") varies one coefficient while fixing every flattening minor order.
 
-The first equality uses plane functionals#if foundation [ (Section 12 of the full paper)] else [ (#result("12.1A"))]. The upper bound alone suffices for the criterion. The #link(<pencil>)[same pencil] that decomposes $W$ gives a three-term tensor witnessing nonclosedness and failure of integral lifting. #result("6.8") and #result("6.10") show stability even when all flattening minors are nonzero.
+The first equality uses plane functionals#if foundation [ (Section 12 of the full paper)] else [ (#result("12.1A"))]. The upper bound alone suffices for the criterion. The #link(<pencil>)[same pencil] witnesses nonclosedness and failure of lifting.
+
+*Does the order survive on a tree?* #result("6.12") identifies the common value on every binary tripod by five orders. Joining two sites of #result("3.8D") makes the order of $lambda+1$ visible in the asymptotic value itself (#result("6.13")).
 
 == Relation to previous results <prior-results>
 
@@ -1858,6 +1860,105 @@ This proves the strict comparison.
 
 Thus on the dyadic example of #result("3.8A") the change in the number of necessary tests occurs at exactly the scale where a finite certificate first exists. Even above that scale #result("3.8") still gives a strict gap between $D_w$ and $S_w$.
 
+== The valuation in the common value <binary-cubes>
+
+The crossing in #result("3.8A") detects a valuation before regularization. Does it survive in the common value of #result("3.6")? On a tripod with binary leaves the entire function of lengths and scale has a description by classical invariants.
+
+Let $T!=0$ be a two-by-two-by-two cube. Divide it by an entry of minimum order $alpha$ to obtain a primitive cube $X$. For each permutation $i,j,k$ of the three sites contract $X$ at $i$ by a binary covector and take the determinant on $j,k$. Write $Q_i$ for this binary quadratic and $D$ for their common discriminant, Cayley's hyperdeterminant. Put
+$ q_i=nu(Q_i), quad d=v(D)\/2, $
+using minimum coefficient order and infinity for zero. These are the slicings of Bhargava #citekey("Bha"), Section 2.1. For the ordinary three-qubit polytopes see Walter et al. #citekey("WDGC"), Figure 1 and Table S1. Here the orders give heights to their vertices.
+
+#theorem("6.12", [Binary cubes over a valued field])[
+Let $b^i$ be zero at $i$ and $1\/2$ at the other two sites, and $b=(1\/2,1\/2,1\/2)$. Use the convex hull
+$ cal(B)=conv{(0,0), (b^1,q_1\/2), (b^2,q_2\/2), (b^3,q_3\/2), (b,d\/2)}, $
+omitting points of infinite height. For all positive weights of sum one and all $s>0$,
+$ Pi_(w,s)(T)=S_w (T)=D_w (T)=-s alpha+max_((p,c) in cal(B)) (sum_i w_i h(p_i)-s c), $ <cube-value>
+where $h(z)=H(z,1-z)$. Conversely this function determines $alpha,q_1,q_2,q_3,d$.
+
+If the maximizing probabilities are rational with least common denominator $m$, every attaining degree is divisible by $m$, and degree $2m$ suffices. Otherwise there is no finite attainment.
+]
+
+#proof[
+*Polynomial lower bound.* Work with $X$. Use a unit entry, coefficients of $Q_i$ of least order, and $D$. In the one-cut expansion at $j,k$ each coefficient of $Q_i$ uses both letters once by determinant covariance. At $i$ we impose no condition. The discriminant uses each letter twice at every site. In a degree-$N$ product with proportions giving $(p,c)$ each count on site $i$ therefore lies between $N p_i$ and $N(1-p_i)$. The coefficients are integral and evaluation has order $N c$. This gives the lower bound by the section norm formula and rational approximation.
+
+*Coordinates.* Pass to an algebraically closed valued extension with all real orders. By integral invertible changes of basis arrange
+$ X=e_(000)+a_1 e_(011)+a_2 e_(101)+a_3 e_(110)+z e_(111), quad v(a_i)=q_i. $
+Indeed choose the first row at each site generically on reduction so that the entry and every nonzero quadratic divided by a least-order coefficient have nonvanishing leading value. Complete the bases and rescale by a unit. Subtracting multiples of the first rows from the second rows kills the singleton entries without changing the selected determinant orders. In these coordinates
+$ Q_i (u,v)=a_i u^2+z u v-a_j a_k v^2, quad D=z^2+4a_1 a_2 a_3. $
+Thus $q_i<=q_j+q_k$, $v(z)>=max_i q_i$ and $d>=max_i q_i$. If any $q_i$ is infinite, the tensor is a vector times a matrix, possibly of rank one. Its only possible finite quadratic order is the determinant order on that matrix. The #link(<cube-value>)[formula] follows by splitting the matrix orders in proportion to the two arm lengths in #result("A").
+
+*Dual variables.* Assume all $q_i$ finite. At a maximum all $p_i>0$ by mixing in a missing coordinate. Write
+$ k_i=frac(w_i,s) log frac(1-p_i,p_i)>=0, quad t=sum_i k_i p_i-c. $
+Differentiating towards the vertices shows that
+$ 0<=t, quad k_j+k_k<=q_i+2t, quad sum_i k_i<=d+2t, $ <cube-bounds>
+with equality for each vertex used. The objective is
+$ s t+sum_i w_i log(1+exp(-s k_i\/w_i)). $
+To realize this upper bound it suffices to find integral invertible basis changes such that the entry with ones at $I$ has order at least $sum_(i in I) k_i-t$. Then factor out the scalar of order $-t$ and use edge orders $0,k_i$ with an integral central tensor in #result("A").
+
+If $t=0$ the pair entries already satisfy the bounds. The triple does too, since $sum q_i>=2sum k_i$ and $v(D)>=2sum k_i$ imply $v(z)>=sum k_i$.
+
+*Positive $t$.* The origin has zero mass, so the coefficient of vertex $b^i$ is $1-2p_i$, positive exactly for $k_i>0$. At least one $k_i$ is positive since $t>0$. Just one would contradict equality in its pair constraint. If only $k_1,k_2$ were positive then $q_1+q_2=k_1+k_2-4t<q_3$, impossible. Thus all pair constraints are equalities. Put
+$ ell_i=k_i-t=(q_j+q_k-q_i)\/2>=0, quad L=sum_i ell_i. $
+We have $d>=L+t$. Remove a factor of order $ell_i$ from the second coordinate at each site, writing $A_i,Z$ for the resulting pair and triple entries. All $A_i$ are units, $Z$ is integral by the discriminant identity, and
+$ v(Z^2+4 A_1 A_2 A_3)>=2t. $
+
+Choose a root $x$ of $A_1 x^2+Z x-A_2 A_3=0$. It is a unit. Add to the second rows the first rows multiplied respectively by
+$ x, quad -A_3\/x, quad -A_2\/x. $
+The triple and the last two pairs vanish. The first pair is $(2 A_1 x+Z)\/x$, of order at least $t$ since the square of its numerator is the discriminant. This works unchanged in characteristic two. Restore the removed factors. The row additions on the original tensor are integral since $ell_i>=0$. Singletons now have orders at least $ell_i$, and the surviving pair has order at least $ell_2+ell_3+t$, as required.
+
+*Recovery.* The limit of $-Pi_(w,s)(T)\/s$ at infinity gives $alpha$. Remove this contribution. For interior weights the limit at zero is $log 2$ exactly when $d$ is finite, and then the right derivative is $-d\/2$. To recover $q_i$ let $w_i$ tend to zero first, leaving the other weights positive. Now the same tests give finiteness and the negative half of $q_i$. Indeed on the face $p_j=p_k=1\/2$ the least height is $q_i\/2$ since $d>=q_i$. Both derivatives follow by compactness, taking the least height among maximizers at zero.
+
+*Degree.* In the optimal network a term of maximum magnitude in the evaluation of an attaining form must realize equality in each Gibbs bound, as in #result("3.5"). Its counts are $N p_i$ and $N(1-p_i)$ on each edge. This proves necessity. For sufficiency write $u$ for the total mass off the origin. The masses at the pairs and top are $u-2p_i$ and $2(sum p_i-u)$. Thus
+$ 2 max_i p_i<=u<=min(1,sum_i p_i). $
+An absent vertex forces its mass to vanish, fixing an endpoint. Otherwise minimize height at an endpoint since it is affine in $u$. For $m p$ integral one can therefore take $m u$ integral. Degree $2m$ realizes these proportions by the forms in the lower bound.
+]
+
+*No charges.* Suppose all $q_i$ are finite. Even the unshifted rate for unit exponents has a simple inverse. Put $L=(q_1+q_2+q_3)\/2$ and $B=min(L,d)$. Then
+$ lim_(N arrow.r infinity) frac(log C(T_N;0),N)=-s alpha+max_(0<=x<=1\/2)
+ (h(x)-s B x-s (d-B)(3x-1)_+), $ <cube-unshifted>
+restricting to $x<=1\/3$ when $d$ is infinite, with last term zero.
+
+Indeed by #result("6.2") minimize the #link(<cube-value>)[cube formula] over the closed weight simplex by continuity. Compact convex minimax interchanges the minimum and maximum since the objective is affine in the weights and concave in $(p,c)$. Minimizing gives $h(x)$ with $x=min_i p_i$. With $ell_i=L-q_i>=0$ and top mass $z$,
+$ c=sum_i ell_i p_i+(d-L)z\/2, quad (3x-1)_+<=z\/2<=x, $
+omitting the last term when the top is absent. The inequalities follow from the mass formula in the degree argument. They give the stated lower bound on cost. For $d<=L$ mix the top and origin with $z=2x$. For $d>L$ take $p_i=x$ with $z=2(3x-1)_+$, using equal masses at the three pairs.
+
+Hence the rate for all scales recovers exactly $alpha,B,d$. The limiting slope at infinity gives $-alpha$ and the initial value and slope then recover $d$. For large $s$ the normalized rate is $h(1\/3)$ if $B=0<d$ and $log(1+exp(-s B))$ otherwise, determining $B$. If some $q_i$ is infinite the normalized rate is zero throughout.
+
+#if not foundation [
+For the primitive cube with finite $q_i$, the precision curve in #result("6.5") at zero shifts and unit exponents is therefore $h(x)$ for the largest $x in [0,1\/2]$ with
+$ B x+(d-B)(3x-1)_+<=b, $
+for budget $b>=0$ and the same convention at infinite $d$. Indeed this increasing concave curve, including its constant tail, has the #link(<cube-unshifted>)[computed intercepts] at all positive slopes. At $B=0,d=1$ this is $h(min((1+b)\/3,1\/2))$. For addition in the field of two elements, Yan and Gan #citekey("YG"), Section 6.3, give this curve directly with finite-size bounds.
+]
+
+
+
+#cor("6.13", [The same parameter after joining two sites])[
+For a unit $lambda$ put
+$ X_lambda=e_(000)+e_(011)+e_(101)+lambda e_(110)+(lambda-1)e_(111). $
+It is the image of $Y_lambda$ of #result("3.8D") under one fixed integral map joining sites 3 and 4, followed by a fixed change of basis. Its common tripod value is
+$ S_w (X_lambda)=D_w (X_lambda)=r+sum_i w_i log(1+exp(-r\/w_i)), $
+where $r=min(s v(lambda+1),r_*)$ and $sum_i (1+exp(r_* \/ w_i))^(-1)=1$.
+]
+
+#proof[
+Map $e_(j i)$ on the last two sites to $e_0,e_0+e_1,e_1,e_0+e_1$ in order of $i j=00,01,10,11$, then replace $e_0$ by $e_0-e_1$ on site 2. The three quadratic orders are zero and the discriminant is $(lambda-1)^2+4lambda=(lambda+1)^2$.
+
+Each vertex obeys $s c>=r(sum p_i-1)$. The Gibbs bound gives the displayed answer. At $p_i=(1+exp(r\/w_i))^(-1)$ the sum of the probabilities is at least one. Assign masses $1-2p_i$ to the pairs and the remaining mass to the top. The latter is zero when $r<s d$. This realizes equality. For equal weights this is the #link(<cube-unshifted>)[uncharged rate] by symmetry and convexity.
+]
+
+*The quadratic order.* Take $x=1$ in the row additions for #result("6.12"). The singleton coefficients become $1,-lambda,-1$ and the remaining pair coefficient is $1+lambda$. Rescaling by units gives the three singleton coefficients one and the pair coefficient $1+lambda$. After flipping the first bit this is multiplication in $cal(O)[u]\/(u(u-(1+lambda)))$, with output first. At $lambda=1$ the original cube is the addition tensor of the group of order two. Its dyadic precision curve is already in #citekey("YG"), Section 6.3.
+
+*What the separate matrices miss.* Every flattening has unit pivots. Its columns are unit multiples of the two coordinate vectors and one column $(a,lambda-1)^t$ with $a$ a unit. For fixed $v(lambda-1)$ the matrices therefore differ only by diagonal unit scalings of rows and columns, chosen separately for each cut. This preserves every labelled minor order on *every power*. For any positive prices the one-copy cost is twice the least price. Indeed either two summands have minimum order at most zero or one summand has rank two on reduction and the others vanish there. A pole requires two such summands.
+
+On $QQ_2$ take $v(2)=1$, $lambda=3,7$ and equal weights. Both reductions and all these matrix data agree. Yet the scale where the common value first reaches $h(1\/3)$ is $log(2)\/(3v(lambda+1))$. At $s=log(2)\/8$ the first tensor has optimal probabilities $1\/(1+2^(3\/4))$ and the second has $1\/3$. Only the second has a finite certificate. In bits the uncharged rates are $0.923198$ and $0.918296$ to six decimal places. Thus this order changes even the asymptotic value on a tree. At $lambda=1$ it is precisely $v(2)$.
+
+
+*Sharp degree bound.* In residue characteristic two and for equal weights, whenever $s v(lambda+1)>=log(2)\/3$ the least degree is six. The product of three quadratic coefficients works, and #result("6.12") leaves only degree three to exclude.
+
+Suppose a cubic attains, and normalize it to have coefficient norm one. For any degree-three count on a binary cut the entropy is at most $h(1\/3)$. The expansion has a unit coefficient, by specializing the binary basis change to the identity. Hence the cubic must evaluate to a unit, and on reduction it vanishes on every rank-one flattening since no single-letter coefficient can be a unit. After the row additions in the proof of #result("6.12") the reduced tensor consists of its three singleton terms with unit coefficients. Indeed all $q_i=0$, the first pair disappears and the others vanish identically.
+
+Index the variables $X_I$ by subsets of the three sites, with $X_0$ for the empty set. In the reduced cubic only the monomial $X_1 X_2 X_3$ can contribute there, since each site must occur. Denote its coefficient by $a$, those of $X_0 X_i X_(j k)$ by $b_i$ and that of $X_0^2 X_(123)$ by $c$. Equating the two slices at site $i$ in the part with one occurrence of each site gives $a+b_j+b_k=b_i+c=0$. This part vanishes on rank-one inputs separately by multihomogeneity of the rank condition. Thus $a=2c=0$ in the residue field, a contradiction.
+
 #if not foundation [
 = Which values are forced by the local rules? <uniqueness>
 
@@ -1917,7 +2018,7 @@ The values at the two extreme sites alone are forced by Smith reduction. For any
 #if foundation [
 == Scope of the criterion
 
-Tensor powers in #result("3.7") and specialization of decompositions in #result("3.8B") are different limits. With the rank bounds prescribed separately, #result("3.6") identifies exactly when the two formulas agree in every format and the rank loci are closed. Even fixing every flattening minor order can leave room for an arithmetic distinction, as in #result("6.10"). All local functionals agree on a line by Section 7 of the full paper. Uniqueness on a branching tree remains open.
+Tensor powers in #result("3.7") and specialization of decompositions in #result("3.8B") are different limits. With the rank bounds prescribed separately, #result("3.6") identifies exactly when the two formulas agree in every format and the rank loci are closed. The separation with fixed minor orders persists on open sets in #result("6.10"). On the tripod #result("6.13") even fixes those orders on every power while the common value changes. All local functionals agree on a line by Section 7 of the full paper. Uniqueness on a branching tree remains open.
 ] else [
 
 == Distance from an integral action
@@ -5972,8 +6073,8 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 
 #heading(numbering: none)[References]
 #let arxiv(id) = link("https://arxiv.org/abs/" + id, [arXiv:#id])
-#set text(size: 10.15pt)
-#set par(justify: false, leading: 0.49em)
+#set text(size: if foundation { 10.65pt } else { 10.15pt })
+#set par(justify: false, leading: if foundation { 0.545em } else { 0.49em })
 #bib("AHK")[R. Aharoni, R. Holzman and M. Krivelevich. #link("https://doi.org/10.1007/BF01844843")[_On a theorem of Lovász on covers in $r$-partite hypergraphs._] Combinatorica *16* (1996), 149–174.]
 #bib("ALP")[J. Alman, B. Li and K. Pratt. _The edge of the asymptotic spectrum of tensors._ #arxiv("2604.01386"), Theorems 1.5–1.6.]
 #bib("Alp")[J. Alper. _Adequate moduli spaces and geometrically reductive group schemes._ #arxiv("1005.2398"), Theorems 5.3.1 and 9.1.4.]
@@ -5988,6 +6089,7 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 #bib("BE")[S. Boucksom and D. Eriksson. _Spaces of norms, determinant of cohomology and Fekete points in non-Archimedean geometry._ #arxiv("1805.01016"), Definitions 5.2, 7.2 and 9.6, Theorem A.]
 #bib("BFG")[P. Bürgisser, C. Franks, A. Garg, R. Oliveira, M. Walter and A. Wigderson. _Efficient algorithms for tensor scaling, quantum marginals and moment polytopes._ #arxiv("1804.04739"), Theorem 2.4, Propositions 2.9, 2.11 and 2.15.]
 #bib("BGM")[S. Boucksom, W. Gubler and F. Martin. _Differentiability of relative volumes over an arbitrary non-Archimedean field._ #arxiv("2004.03847"), Theorem A.]
+#bib("Bha")[M. Bhargava. #link("https://annals.math.princeton.edu/wp-content/uploads/annals-v159-n1-p03.pdf#page=3")[_Higher composition laws I. A new view on Gauss composition, and quadratic generalizations._] Annals of Mathematics *159* (2004), 217–250, Section 2.1.]
 #bib("BHMR")[M. Bate, S. Herpel, B. Martin and G. Röhrle. _Cocharacter-closure and the rational Hilbert–Mumford theorem._ #arxiv("1411.7849"), Section 1.]
 #bib("BL")[P. Breiding and A. Lerario. #link("https://pbrdng.github.io/rag.pdf#page=95")[_Random algebraic geometry._] Theorem 5.18.]
 #bib("BLT")[E. Briand, J.-G. Luque and J.-Y. Thibon. _A complete set of covariants of the four qubit system._ #arxiv("quant-ph/0304026"), Sections 2 and 3.]
@@ -6053,8 +6155,9 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 #bib("TS")[T. Tao and W. Sawin. #link("https://terrytao.wordpress.com/2016/08/24/notes-on-the-slice-rank-of-tensors/")[_Notes on the “slice rank” of tensors._] 24 August 2016, Corollary 2 and Proposition 4.]
 #bib("Val")[The Stacks Project Authors. _Valuation rings._ #link("https://stacks.math.columbia.edu/tag/00IA")[Lemma 10.50.2, Tag 00IA].]
 #bib("VZ")[P. Vrana and J. Zuiddam. _The asymptotic spectrum of tensors is connected._ #arxiv("2611.34664"), Theorems 1.9 and 3.1, Corollary 6.12.]
+#bib("WDGC")[M. Walter, B. Doran, D. Gross and M. Christandl. _Entanglement polytopes. Multiparticle entanglement from single-particle information._ #arxiv("1208.0365"), Figure 1 and Table S1.]
 #bib("Win")[J. Winters. #link("https://hexagonmath.org/pdf/2612.05054v1")[_Contractibility of the asymptotic spectrum of tensors over arbitrary fields._] Hexagon 2612.05054v1, Theorem 1 and Lemmas 2–4.]
-#bib("YG")[R. Yan and T. Gan. _Approximate slice rank at finite and infinite places._ #arxiv("2612.27001"), Theorems 1.1, 1.2 and 5.1, Section 3, Lemma 4.1 and Section 4.2.]
+#bib("YG")[R. Yan and T. Gan. _Approximate slice rank at finite and infinite places._ #arxiv("2612.27001"), Theorems 1.1, 1.2 and 5.1, Section 3, Lemma 4.1 and Sections 4.2 and 6.3.]
 #bib("Zho")[H. Zhou. _Asymptotic spectral geometry and the complexity of tensors._ #arxiv("2611.38525"), Theorem 3.24 and Corollary 4.8.]
 #bib("YL")[K. Ye and L.-H. Lim. _Tensor network ranks._ #arxiv("1801.02662"), Theorems 8.3, 8.5 and 8.8.]
 #bib("Zui")[J. Zuiddam. #link("https://staff.fnwi.uva.nl/j.zuiddam/diss/diss_v2.pdf#page=40")[_Algebraic complexity, asymptotic spectra and entanglement polytopes._] PhD thesis, University of Amsterdam, 2020 revision, Theorem 2.13 and Corollaries 2.14, 2.18.]

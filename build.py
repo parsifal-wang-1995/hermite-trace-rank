@@ -112,15 +112,30 @@ def main() -> None:
         ):
             raise ValueError("The two editions disagree on the main theorem")
 
-        def criterion(part: list[str]) -> str:
-            start, end = "Theorem 3.6 (The noncrossing criterion)", "all other dimensions one."
-            statements = [page for page in part if start in page]
-            if len(statements) != 1 or end not in statements[0].split(start)[1]:
-                raise ValueError("Check Theorem 3.6 and its page break")
-            return statements[0].split(start)[1].split(end)[0]
+        def statement(part: list[str], label: str, end: str) -> str:
+            # Normalize line wrapping and discretionary hyphens in the PDF text.
+            start = label + " ("
+            found = [page.split(start, 1)[1] for page in part if start in page]
+            if len(found) == 1:
+                def normalize(text: str) -> str:
+                    return re.sub(r"[\s\xad]+", "", text)
 
-        if criterion(short) != criterion(pages):
-            raise ValueError("The statements of Theorem 3.6 differ")
+                body, marker, _ = normalize(found[0]).partition(normalize(end))
+                if marker and body:
+                    return body
+            raise ValueError(f"Check {label} and its page break")
+
+        for label, end in (
+            ("Theorem 3.6", "all other dimensions one."),
+            ("Theorem 3.8A", "positive multiples of 32."),
+            ("Theorem 3.8C", "occurs exactly when 𝑎 = 𝑏."),
+            ("Theorem 3.8D", "positive multiples of sixteen."),
+            ("Theorem 6.11", "trivially valued ℚ."),
+            ("Theorem 6.12", "no finite attainment."),
+            ("Corollary 6.13", "Proof."),
+        ):
+            if statement(short, label, end) != statement(pages, label, end):
+                raise ValueError(f"The statements of {label} differ")
     for stem, data in (("paper", paper), ("notes", notes)):
         path = ROOT / f"{stem}.pdf"
         if args.check:
