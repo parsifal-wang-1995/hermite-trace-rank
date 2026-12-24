@@ -119,7 +119,7 @@ The minimum allows valued extensions. For total length different from one, norma
 $ frac(D_w (W),log 2)=sqrt(2)<1.5487<frac(S_w (W),log 2)<1.7925<2. $
 The last number is the sum of the wire values. #result("3.8A") recovers $min(s v(2),log 3)$ from $S_w (W)$. The one-copy value decreases from $1.7260288 dots$ bits at the odd primes to $1.6225562 dots$ bits once $s v(2)>=log 3$. The limit per copy stays fixed. At equal weights a single form attains the value precisely when $s v(2)>=log 3$. #result("3.8C") treats reduction. #result("3.8D") varies one coefficient while fixing every flattening minor order.
 
-The first equality uses plane functionals#if foundation [ (Section 12 of the full paper)] else [ (#result("12.1A"))]. The upper bound alone suffices for the criterion. The #link(<pencil>)[same pencil] that decomposes $W$ gives a three-term tensor witnessing nonclosedness and failure of integral lifting. Extra cuts and arbitrary positive weights preserve the obstruction.
+The first equality uses plane functionals#if foundation [ (Section 12 of the full paper)] else [ (#result("12.1A"))]. The upper bound alone suffices for the criterion. The #link(<pencil>)[same pencil] that decomposes $W$ gives a three-term tensor witnessing nonclosedness and failure of integral lifting. #result("6.8") and #result("6.10") show stability even when all flattening minors are nonzero.
 
 == Relation to previous results <prior-results>
 
@@ -142,7 +142,7 @@ Two distinctions matter. Over $CC$ at trivial valuation, the regularized geometr
     table.header([*Sections*], [*Question and main result*], [*Page*]),
     [#link(<tree>)[2–3]], [Which cuts work? #result("3.6") gives the criterion. #result("3.7") and #result("3.8") treat the crossing case. #result("A") gives the minimum.], [#page-at(<tree>)],
     [#link(<optimum>)[4–5]], [Why does the minimum satisfy the local rules? #result("4.3") tests one vertex. #result("5.1") handles products.], [#page-at(<optimum>)],
-    [#link(<rigidity>)[6]], [Why is it largest? #result("6.1") descends the bound. #result("6.2") proves rank duality and completes the main theorem. #result("6.5") fixes the precision.], [#page-at(<rigidity>)],
+    [#link(<rigidity>)[6]], [Why is it largest? #result("6.1") descends the bound. #result("6.2") proves rank duality and completes the main theorem. #result("6.8") proves local constancy.], [#page-at(<rigidity>)],
     [#link(<uniqueness>)[7–8]], [What freedom remains? #result("7.10") tests uniqueness. #result("8.2") extends values. #result("8.9") compares stable rank.], [#page-at(<uniqueness>)],
     [#link(<inverse>)[9–11]], [What do evaluations recover? #result("B") through #result("E") treat actions and the discriminant. #result("11.20") characterizes first-order tests.], [#page-at(<inverse>)],
     [#link(<plane>)[12–14]], [How do positions and places affect the answer? #result("F") and #result("13.8") treat planar collisions. #result("G") compares heights.], [#page-at(<plane>)],
@@ -1112,6 +1112,10 @@ More generally, in characteristic different from two choose $lambda=2x-1$ with $
 $ v(x)=frac(log 3,s_0)-v(2). $
 In characteristic two take $lambda=1+x$ to recover $v(x)$ directly. There the two signs coincide and the minor on $14 "|" 23$ also measures $v(x)$.
 
+*Scope of the distinction.* The quadratic $F$ of #result("3.8A") already gives $1+lambda$. The assertion identifies how this valuation enters an optimum over all degrees. For $lambda!=1$ a minor of the squared tensor on $14 "|" 23$ also gives $lambda^2-1$, by choosing the first and last rows and columns in the tensor square of the nonzero block. Thus the comparison of individual minors above is for one copy. The Smith lists still agree on every power since their orders add under tensor product.
+
+At $lambda=1$ the distinction is stronger if we vary the valuation. In the wire bases every flattening of every power has only $0,1,-1$ as minors. Indeed it is a permutation matrix with rows and columns repeated or padded by zeros. The rates for all charges are independent of the valuation#if foundation [ by Proposition 12.1A of the full paper] else [ by #result("12.1A")]. Yet $S_w (W)$ varies with $s v(2)$.
+
 #proof[
 *The minus sign.* On $A$ we have the swap matrix $S$ with its last nonzero entry $lambda$. Subtracting the identity, of rank one on $B$, leaves a unit Smith pivot from the $01,10$ block and one more entry $lambda-1$. Exchange sites 2 and 3 or take either direct choice. This proves the upper bound.
 
@@ -1737,6 +1741,65 @@ Indeed give all vertex entries and all other edge variables order zero in the Ga
 This route uses coefficient lists of growing degree. The uniform description by one finite list over $ZZ$ and the degree bounds in #result("3.9") are stronger conclusions. The direct proof in #result("6.3") also measures cancellation at a single power.
 ]
 
+== Local constancy at full flattening rank <local-constancy>
+
+The distinction in #result("3.8D") persists when all flattening minors are nonzero. We first give a stability result for any cut family, including crossing cuts. Use the notation of #result("3.6"). Write $d_e$ for the smaller side dimension on cut $e$.
+
+#theorem("6.8", [Stability of the polynomial formula])[
+Suppose $M_e (T)$ has rank $d_e$ on each cut of the family. Put $d=sum_e d_e$ and $b=sum_e sigma_(d_e)(M_e (T))$. If
+$ s nu(E)>(d-1)S_w (T)+s b, $ <stability-radius>
+then $S_w (T+E)=S_w (T)$. A form of any degree attains $S_w$ at one tensor if and only if it attains $S_w$ at the other. One may replace $S_w$ by the explicit upper bound $U_w$ in the hypothesis.
+]
+#proof[
+Choose one maximal minor of minimum order on each cut and let $D$ be their product. For a form $P$ of degree $N$ write $P_j (X)=[z^j] P(X+z E)$. We claim
+$ norm(D^j P_j)_e<=exp(-j nu(E)) norm(P)_e. $ <minor-absorption>
+Assume $E!=0$ and $j>0$. Normalize the test tensor $X$ by $R_e (X)=1$, allowing scalar extension. Its entries are integral. If the cut matrix is deficient, $D(X)=0$. Otherwise let $alpha$ be its largest Smith order. Then $abs(D(X))<=exp(-alpha)$ since the selected minor on this cut uses all the pivots.
+
+Give $z$ the independent Gauss order $alpha-nu(E)$. In Smith coordinates the perturbation $z E$ is divisible row by row by the pivots, taking the smaller side as rows. Thus $M_e (X+z E)$ is obtained from $M_e (X)$ by an integral map on the column side. Its matrix cost is at most one. The Gauss estimate on the coefficient of $z^j$, multiplied by $abs(D(X))^j$, proves the claim.
+
+Normalize $T$ to have $nu(T)=0$, scaling $E$ with it. Both sides of the #link(<stability-radius>)[hypothesis] shift by the same amount. Now $S_w (T)>=0$ by a coordinate test. Thus $nu(E)>b>=0$ and the chosen minor orders remain minimal and unchanged at $T+E$. Set $delta=s nu(E)-(d-1)S_w (T)-s b$. Apply the polynomial formula at $T$ to $D^j P_j$ of degree $N+(d-1)j$. By the #link(<minor-absorption>)[claim],
+$ s log abs(P_j (T))<=N S_w (T)+s sum_e w_e log norm(P)_e-j delta. $
+Hence $S_w (T+E)<=S_w (T)$, and any degree-$N$ form with score greater than $S_w (T)-delta\/N$ keeps its score since all terms with $j>0$ are strictly smaller than its constant term. The hypothesis persists in reverse. This proves both assertions.
+]
+
+== Perturbations of the two-wire example <open-examples>
+
+Use the two cuts and weights of #result("3.8D"). For any $Y_lambda$ the sufficient bound in #result("6.8") is $s nu(E)>7 log 4$, since both matrices have unit determinants. Two distinct phenomena follow.
+
+#cor("6.9", [A strict gap on a valuation ball])[
+For $s nu(E)>7 log 4$,
+$ D_w (W+E)<S_w (W+E)=sigma(s v(2)). $
+]
+#proof[
+For two cuts $exp D_w$ is subadditive on sums. Indeed it is the limit of $J_w (X_m)^(1\/m)$ by #result("3.7"). Given $delta>0$, bound $J_w (X_i)$ by a constant times $(exp D_w (X)+delta)^i$ for every $i$, and do the same for $Y$. Expand $(X+Y)_m$ by subsets and use subadditivity and submultiplicativity of $J_w$. Take roots, then send $delta$ to zero. Hence by #result("3.8"),
+$ exp D_w (W+E)<=2^sqrt(2)+4exp(-s nu(E))<exp(2H(3\/4,1\/4)). $
+Apply #result("3.8A") and #result("6.8").
+]
+
+#prop("6.10", [Open sets with identical minor orders])[
+Over $QQ_2$ with $v(2)=1$ at scale $s=1\/2$, there are two nonempty open sets of four-site binary tensors with the following properties.
++ Every minor of every flattening is nonzero and its valuation is constant on the union.
++ The residue tensor and all the one-copy charged costs on $A,B$ are constant on the union.
++ The polynomial values on the two sets differ. Only on the second set is the value attained in finite degree.
+]
+#proof[
+*Stability of the costs.* Let $k=v(lambda-1)<infinity$. The #link(<minus-contact>)[one-copy formula] persists at $Y_lambda+E$ if
+$ s(nu(E)-k)>=log(3\/2). $
+In the lower bound of #result("3.8D") the same argument works if the pole order $h<nu(E)-k$, since $E$ has order greater than $h+k$. Otherwise the leading terms alone cost at least $3(p+q)\/2$.
+
+To attain the upper bound in the infimum, correct the identity used in that proof to $(I+H)⊗ I$ with $nu(H)>=nu(E)$. On the $A$ matrix change both row and column lists to $01,11,00,01+10$, writing words for the corresponding basis vectors. The unperturbed difference $S-I$ now has the single nonzero block $op("diag")(-1,lambda-1)$ at top left. The bottom right block of $H ⊗ I$ is
+$ Phi(H)=mat(a,b;c,a+d) quad "for" quad H=mat(a,b;c,d), $
+an integral isomorphism on entries.
+
+Write the new difference as $mat(U,V;Z,L)$ in blocks. The inverse of $U$ has entries of order at least $-k$, while $V,Z$ have orders at least $nu(E)$. To kill the Schur complement iterate
+$ H mapsto Phi^(-1)(E_22-Z U^(-1) V), $
+where $E_22$ denotes the transformed bottom right block. This preserves the ball and improves the order of a difference by at least $nu(E)-k$, by the identity for differences of inverses. The Schur complement tends to zero. Since both elimination maps are integral, the first two Smith orders remain $0,k$ and the rest tend to infinity. The corrected product has unit cost on the other cut. Exchange cuts for the second assignment. The iterates suffice even without completing the field.
+
+*The two sets.* Take $lambda=3,7$ respectively. In each case allow every error tensor with $v(E_j)=2^(j+5)$ in binary coordinate order $j=0,dots,15$. These are nonempty open conditions. In each minor expand in the error entries. Each coefficient is a signed complementary minor of the center, including the empty minor. Corresponding coefficients have the same orders, which when finite are zero or one. Distinct error monomials have distinct orders divisible by $32$, by uniqueness of binary expansions. Each term of the full error determinant has coefficient $plus.minus 1$. Thus each minor has a unique lowest term, of the same order on both sets.
+
+Here $k=1$ for both centers and $s nu(E)=16$. The estimates above give identical one-copy costs. Applying #result("3.8D") and #result("6.8") gives polynomial values $sigma(1)$ and $sigma(3\/2)$, with attainment only in the second case.
+]
+
 #if not foundation [
 = Which values are forced by the local rules? <uniqueness>
 
@@ -1796,9 +1859,7 @@ The values at the two extreme sites alone are forced by Smith reduction. For any
 #if foundation [
 == Scope of the criterion
 
-There are two limits in this question. Taking tensor powers of a fixed tensor leads to #result("3.7"). Specializing a family of decompositions leads to #result("3.8B"). With individual rank bounds fixed, #result("3.6") shows that the same combinatorial condition controls both. Allowing the terms to change cuts can restore closedness while the polynomial value still drops per copy.
-
-The common tree value is the largest admissible one. The full paper proves uniqueness on a line. Uniqueness on a branching tree remains open.
+Tensor powers in #result("3.7") and specialization of decompositions in #result("3.8B") are different limits. With the rank bounds prescribed separately, #result("3.6") identifies exactly when the two formulas agree in every format and the rank loci are closed. Even fixing every flattening minor order can leave room for an arithmetic distinction, as in #result("6.10"). All local functionals agree on a line by Section 7 of the full paper. Uniqueness on a branching tree remains open.
 ] else [
 
 == Distance from an integral action
