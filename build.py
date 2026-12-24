@@ -131,9 +131,14 @@ def main() -> None:
             ("Theorem 3.8C", "occurs exactly when 𝑎 = 𝑏."),
             ("Theorem 3.8D", "positive multiples of sixteen."),
             ("Theorem 6.11", "trivially valued ℚ."),
+            ("Theorem 6.11A", "complete family of common values."),
+            ("Corollary 6.11B", "recover the whole height."),
+            ("Proposition 6.11C", "supremum is attained."),
             ("Theorem 6.12", "no finite attainment."),
-            ("Corollary 6.13", "Proof."),
-            ("Theorem 6.14", "Proof."),
+            ("Corollary 6.13", "exp(𝑟∗/𝑤𝑖))−1 = 1."),
+            ("Theorem 6.14", "> 𝑔𝑠(𝑋7)."),
+            ("Theorem 6.15", "is uniform."),
+            ("Theorem 6.16", "of sum one."),
         ):
             if statement(short, label, end) != statement(pages, label, end):
                 raise ValueError(f"The statements of {label} differ")
