@@ -141,6 +141,8 @@ def main() -> None:
             ("Theorem 6.16", "of sum one."),
             ("Theorem 6.17", "all pairing orders are zero."),
             ("Proposition 6.18", "of distinct residues."),
+            ("Theorem 6.19", "both sides of Theorem 3.6."),
+            ("Theorem 6.20", "recover the full height."),
         ):
             if statement(short, label, end) != statement(pages, label, end):
                 raise ValueError(f"The statements of {label} differ")
