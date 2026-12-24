@@ -77,7 +77,7 @@
 ]
 #block(inset: (x: 16pt), above: 14pt, below: 11pt)[
   #set text(size: 10.35pt)
-  *Abstract.* A family of tensor flattenings defines two values. One interpolates norms on homogeneous polynomials. The other measures growth of decompositions with one charge per cut. We prove that they agree in every format exactly when the cuts are pairwise noncrossing. The same condition characterizes the tensor product law, closedness of sums of determinantal cones with prescribed ranks and integral lifting. On the resulting tree their common value is the largest local functional of arithmetic tensor geometry. For two cuts the rank value always equals the polynomial value per copy in the limit. On stars we express it by arithmetic heights on entanglement polytopes. We show how to recover the heights and when unfiltered values can lose them.
+  *Abstract.* A family of tensor flattenings defines two values. One interpolates norms on homogeneous polynomials. The other measures growth of decompositions with one charge per cut. We prove that they agree in every format exactly when the cuts are pairwise noncrossing. The same condition characterizes the tensor product law, closedness of sums of determinantal cones with prescribed ranks and integral lifting. On the resulting tree their common value is the largest local functional of arithmetic tensor geometry. For two cuts the rank value always equals the polynomial value per copy in the limit. On stars we express it by arithmetic heights on entanglement polytopes. We recover these heights by filtering. They compose by matching spectra across generic contractions exactly on forests.
 ]
 
 = Introduction <intro>
@@ -121,7 +121,7 @@ The last number is the sum of the wire values. #result("3.8A") recovers $min(s v
 
 The first equality uses plane functionals#if foundation [ (Section 12 of the full paper)] else [ (#result("12.1A"))]. The upper bound alone suffices for the criterion. The #link(<pencil>)[same pencil] witnesses nonclosedness and failure of lifting.
 
-*What does the common value measure?* #result("6.11A") places heights on the highest weights of a tensor. #result("6.11B") recovers them with filters. Five orders suffice for a binary tripod (#result("6.12")). #result("6.15") and #result("6.16") show what fails in higher dimensions.
+*What does the common value measure?* #result("6.11A") places heights on the highest weights of a tensor. #result("6.11B") recovers them with filters. Five orders suffice for a binary tripod (#result("6.12")). #result("6.17") characterizes composition of heights by matching spectra.
 
 == Relation to previous results <prior-results>
 
@@ -2135,6 +2135,85 @@ Here $0<=b<=a<=1$ and $a+b>=1$ by $y_3+y_4>=t$. This point is a mixture of the t
 
 *Two failures of recovery.* Over $QQ_2$ with $v(2)=1$, parameters $5,9$ have the same domain, the same reduction and identical unfiltered values. Their heights differ since $h=2,3$ respectively. Parameters $3,7$ have the *same entire height function*, since $h=1$ in both cases. All filtered star measurements of #result("6.11B") agree. Yet the crossing values in #result("3.8D") and the tripod values after the fixed map in #result("6.13") can distinguish them. In both comparisons the additional order is $v(lambda+1)$.
 
+== When do local heights determine the result of contraction? <composition>
+
+The arithmetic height of a tensor has a composition rule. The network here is a graph of contractions. It need not be the metric tree on which a functional is evaluated.
+
+At each vertex $x$ put a nonzero tensor $A_x$ with one leg per incident edge end and any number of external legs. Extra passive spaces are allowed. Use equal dimensions at the two ends of any one edge. The pairing on $e$ has increasing finite Smith orders $alpha_e$. Contract to a tensor $Y$ on the external legs, grouping all passive spaces. For a *generic pairing* use independent matrices of Gauss variables of order zero at the two ends and a diagonal of independent variables $z_(e j)$ of orders $alpha_(e j)$ between them. All variables on distinct incidences and edges are independent. Fixed pairings of those orders are specializations after valued extension.
+
+Give each external leg a decreasing probability list. Collect these as $p$, with $p_x$ at vertex $x$. Using a single decreasing probability list $q_e$ at both ends of each internal edge, put
+$ M(p)=min_q (sum_x c_(A_x)(p_x,q_(partial x))+sum_e q_e dot alpha_e). $ <matching-height>
+The local height treats all displayed legs as active. Give the zero tensor infinite height. If there are no active legs the height is just the minimum entry order.
+
+#theorem("6.17", [Composition of arithmetic heights])[
+For any finite graph and any pairings with the prescribed orders,
+$ c_Y (p)>=M(p). $
+For generic pairings equality holds in every format and for every choice of vertex tensors if and only if the graph is a forest. This criterion holds over each valued field. On a cycle over a nontrivially valued field the inequality can be strict with both sides finite, even when the output is an invertible matrix and all pairing orders are zero.
+]
+
+In particular the heights are sufficient to replace a tensor in any tree of generic contractions. Conversely equality of all filtered star values forces equality of heights by #result("6.11B"). Taking projections of the lower hull in the #link(<matching-height>)[rule] gives the corresponding gluing of ordinary polytopes at trivial valuation. For separations of marginal spectra for cycle networks over $CC$ see van den Berg et al. #citekey("BCLNWZ"), Theorem 1.6.
+
+#proof[
+*The lower bound on cost.* It suffices to prove the inequality for each highest weight test $P$ on the output, since $M$ is convex by mixing feasible lists. First use generic pairings and independent generic changes on all external legs. Specialization of just the internal variables cannot decrease the minimum coefficient order. Let $N$ be the degree of $P$, with external shapes $N p$. For the moment all edge lists $alpha_e$ are strictly increasing.
+
+Use $G_x$ for the tuple of matrices acting at $x$, including both internal and external legs. Write the polynomial evaluation as
+$ F(G,z)=sum_m z^m F_m (G), quad F_m (G)=R_m ((G_x A_x)_x). $
+Here $R_m$ is integral of degree $N$ separately in each tensor, by expanding the network. If $F!=0$, choose $m$ attaining the minimum
+$ nu(F_m)+sum_e m_e dot alpha_e. $
+Write $b=nu(F_m)$ and $H_m$ for the reduction of $F_m$ divided first by a scalar of order $b$.
+
+*The leading shapes match.* At either end of $e$ the row counts in $H_m$ are $m_e$. In fact $H_m$ obeys the #link(<highest-test>)[triangular rule] at every incidence. For the external legs this follows from the test. On an internal leg add a multiple of row $i$ to row $j$ for $i<j$. Moving this operation to the opposite end through the diagonal adds the reverse row multiple times $z_(e j)\/z_(e i)$, of strictly positive order for an independent multiplier of order zero. Thus the leading reduction of $F$ is unchanged. More explicitly, replace each $z_(e i)$ by a scalar of its order times a unit variable and divide $F$ by a scalar of its minimum order. The transferred operation is the identity on reduction in the Laurent polynomial ring. Comparing coefficients of the unit variables gives invariance of $H_m$ under the original row addition. Consequently $m_e$ is decreasing, and it is the same shape at the two ends.
+
+*Separating the vertex costs.* We justify this step even when the leading coefficient is a sum with cancellations. At $x$ apply Smith reduction to the map
+$ P' mapsto P'(G_x A_x) $
+from the integral monomial lattice of degree-$N$ forms to the coefficient space in $G_x$. Choose an integral basis of the domain in which the nonzero images have orders $gamma_(x l)$ and give linearly independent reductions $B_(x l)$ after division by scalars of those orders. One may clear a common denominator before Smith reduction.
+
+Expand $R_m$ in products of these bases. The coefficients are integral. Products of the normalized reductions are independent since variables at distinct vertices are disjoint. Thus every index tuple occurring in $H_m$ in the product basis has
+$ sum_x gamma_(x l_x)<=b. $
+Choose one maximizing this sum. Fixing the coefficient indices at all other vertices gives a nonzero slice at $x$. It satisfies the triangular rule since the operations on $G_x$ leave all other factors alone. Every label in this slice has order at most $gamma_(x l_x)$ by maximality. The slice thus belongs to the space $E_(gamma_(x l_x))$ of #result("6.11A"). Indeed multiply each corresponding basis form by an integral scalar to bring its evaluation to this common order, and lift the coefficients of the slice. By the #link(<leading-test>)[lifting argument],
+$ N c_(A_x)(p_x,m_(partial x)\/N)<=gamma_(x l_x). $ <local-leading-cost>
+For a vertex without active legs this estimate is just the entry bound in degree $N$. Adding proves the lower bound. If some orders coincide, pass to the limit from strictly increasing lists. For each fixed test the minimum over its finitely many terms is continuous, and the minimum on the right is either identically infinite or Lipschitz in the orders, since the lists have mass one.
+
+*Construction on a tree.* We prove the other inequality by constructing an output test. First take the incidence sizes of #result("3.2"), counting the external and passive indices as physical coordinates. Use rational mixtures of the local exterior tests in #result("6.11C"), matching the averaged shapes $q_e$ on both sides of every internal edge. Such mixtures are dense in the joint feasible set with free external lists, by rationality of the matching equations. The height is lower semicontinuous, so it suffices to realize their costs.
+
+Multiply the local tests to a common degree $N$ at each vertex. On the two exterior covectors of height $h$ on $e$ the resulting degrees coincide. Both are $N(q_(e h)-q_(e,h+1))$. The product of all local polynomials therefore comes from the coordinate ring in the vertex tensors, the external covectors and *rank-one* internal exterior pairings. Indeed in each monomial one can pair the individual variables at one end with the same number at the other. This coordinate ring is the image under substitution of a tensor product of two covectors into each formal pairing. The image polynomial is invariant under all incidence groups, including the groups on the external legs.
+
+By power reductivity #citekey("FK"), Proposition 6 and Theorem 12, a positive power, say the $r$th, lifts over $ZZ$ to an invariant on unrestricted formal pairings. Take the corresponding multihomogeneous component. Substitute the exterior powers of the actual pairings. By #result("3.2") the result is an integral polynomial in the contracted tensor and the external covectors. The external covectors are passive parameters in that elimination. Substituting standard first-row wedges on the external legs gives a highest weight test of degree $r N$ and shapes $r N p$. No polarization denominator is needed.
+
+On generic evaluation, the coefficient with internal counts $r N q_e$ is exactly the $r$th power of the product of local generic evaluations. Indeed every prefix sum of counts is maximal there, so each exterior factor of height $h$ must take precisely the first $h$ letters. This restricts each formal pairing to the rank-one value used in the lift. The coefficient is nonzero. Its order, with the diagonal orders included and divided by $r N$, is exactly the proposed cost, giving the reverse bound.
+
+*Dimensions.* Zero padding of passive spaces preserves heights by extension and restriction of tests. On an active leg it pads lists by zeros and keeps their heights. Indeed on generic evaluation the extra rows are integral linear combinations of the first rows, whose square block is invertible on reduction. Lower triangular elimination kills them. A surviving test has zero counts there, restricts to a test in the smaller space and conversely extends by ignoring the extra rows.
+
+Enlarge passive spaces first so that every required incidence size is at least the given one. Pad the incidences to those sizes. In the preceding construction every internal shape is padded with zeros. Hence the selected coefficient uses only the original rows and remains the same on setting all additional diagonal entries to zero and taking the original square blocks of the incidence changes. This gives the construction in the original sizes after restriction of the passive spaces. Components of a forest may be joined by edges of dimension one and order zero.
+
+*The cycle obstruction.* Use dimension three around one cycle and dimension one elsewhere. Place identity matrices at all but one vertex of the cycle. There put the following tensor on two external legs followed by the two cycle incidences,
+$ U_z=sum_(pi in S_3) op("sgn")(pi) e_(pi(1)pi(2)pi(3)pi(3))+z e_(1111). $
+Take $z=0$ or $0<v(z)<infinity$. All other data are scalar units. At uniform external lists the proposed cost is zero, using uniform internal lists. We check this for $U_z$ on reduction.
+
+The tensor $U_0$ is semistable for $SL_3^4$ in every characteristic. Its stabilizer contains the simultaneous three-cycle and the diagonal actions $(D,D,E,D E^(-1))$ for arbitrary determinant-one diagonal matrices $D,E$. Over an algebraic closure each projection of this subgroup acts irreducibly since it contains the full diagonal torus and the three-cycle. Thus the stabilizer is in no proper parabolic. Apply Kempf #citekey("Kem"), Theorem 6, as in #result("3.8D"). A nonvanishing homogeneous invariant is a test of uniform shape at all four sites, so #result("6.11A") gives height zero.
+
+The rest of the cycle pairs the last two legs of $U_z$ by a matrix with diagonal entries $x_1,x_2,x_3$, all units for generic changes. Indeed the unit valuation of each follows by specializing all changes and pairings to identities. The output is the alternating matrix of #result("6.15") with $z x_1$ added to the first diagonal entry. It has determinant $z x_1^3$. By the determinant test and its uniqueness at uniform shape, the height is $v(z)\/3$, including infinity for $z=0$. This proves necessity, also for a loop or parallel edges.
+]
+
+
+== Realizing the generic value over a field <generic-integral>
+
+Can one pairing realize the entire generic height over the ground field? The following bound involves only the output format.
+
+#prop("6.18", [One choice for all output spectra])[
+Choose a finite list as in #result("6.11A") for the output, adding coordinate tests if necessary. Write $b=1+sum_P deg P$. Suppose the prescribed pairing orders belong to the value group. If the residue field has more than $b$ elements, the generic height function is realized by a single choice of internal matrices over the valuation ring. For the entries of the basis changes one may use any fixed set of $b+1$ representatives of distinct residues.
+]
+
+#proof[
+First fix arbitrary nonzero diagonal entries of the prescribed orders. In the expansion of #result("6.17") distinct internal monomials have different row counts in the internal change matrices, so the minimum coefficient order is unchanged. Keep the external matrices as variables. For every surviving test pick one coefficient in the external variables whose polynomial in the internal matrices has the minimum order. Divide that polynomial by a coefficient of minimum order and reduce.
+
+Multiply these nonzero residue polynomials and the determinants of all internal changes. Each variable has degree at most $b$ in the product, since the contraction is linear separately in each change. By interpolation the product is nonzero at some point of the stated grid. Thus all the required coefficient orders survive simultaneously. Tests vanishing identically still vanish. Apply #result("6.11A"). The argument also works without external active legs, using coordinates on the passive space.
+]
+
+*An obstruction over the dyadic field.* On a single edge of dimension two take a vertex with matrix pencil
+$ op("diag")(u,v,u-v) $
+and the vector $e_1$ at the other vertex. Use zero edge orders. Generic pairing gives three unit Smith entries and hence zero height at uniform lists. Over $QQ_2$ every integral pair $u,v$ has $u v(u-v)$ divisible by two. Thus the height at the uniform lists is at least $v(2)\/3$, with equality at $u=1,v=-1$. The generic answer is attained over a residue extension with four elements, by choosing distinct nonzero residues. This loss occurs on a tree. It is independent of the cycle obstruction.
+
 #if not foundation [
 = Which values are forced by the local rules? <uniqueness>
 
@@ -2192,6 +2271,10 @@ The values at the two extreme sites alone are forced by Smith reduction. For any
 ]
 
 #if foundation [
+*The metric on the same tree.* Place the remaining physical indices of each $A_x$ at $x$ and make the incident edges its active legs. For generic internal pairings on a tree with positive edge lengths the result is
+$ Pi_(w,s)(Y)=max_q (sum_e w_e H(q_e)-s sum_e q_e dot alpha_e-s sum_x c_(A_x)(q_(partial x))). $
+This time every internal spectrum earns the entropy of its own edge. The proof in Theorem 16.1 of the full paper uses the two constructions in #result("6.17"). Fixed changes of basis can give a smaller value. Even for matrices, two diagonal factors of orders $0,1$ with a generic change between them give orders $0,2$, whereas a swap gives $1,1$.
+
 *Scope.* The noncrossing criterion concerns agreement in all formats. Recovery of the full height from unfiltered values is a further property. Uniqueness of local functionals on general branching trees remains open.
 ] else [
 
@@ -5269,12 +5352,26 @@ Indeed the last wedges initially have order zero and transform by inverse determ
 
 == Joining the local functions
 
-Use the incidence sizes $N_e$ of #result("3.2"). At each vertex $x$ prescribe a nonzero $A_x$. Apply independent matrices $G_(x e)$ of Gauss variables of order zero on every incidence. Contract using diagonal pairings of independent variables with finite increasing orders $alpha_(e j)$. Write $Y(alpha)$ for the resulting tensor. It is nonzero since an arbitrary coordinate of each vertex can be selected in the polynomial before evaluation.
+On a tree use arbitrary positive incidence sizes, equal at the two ends of each edge. At each vertex $x$ prescribe a nonzero $A_x$. Apply independent matrices $G_(x e)$ of Gauss variables of order zero on every incidence. Contract using diagonal pairings of independent variables with finite increasing orders $alpha_(e j)$. Write $Y(alpha)$ for the resulting tensor. It is nonzero since an arbitrary coordinate of each vertex can be selected in the polynomial before evaluation.
 
 #theorem("16.1", [Prescribed vertices])[
 For $w_e,s>0$ the largest value is
 $ Pi_(w,s)(Y(alpha))=max_q (sum_e w_e H(q_e)-s sum_e q_e dot alpha_e -s sum_x c_(A_x)(q_(partial x))). $
 Here $q_e$ is the *same* decreasing probability list at both ends of $e$, and $q_(partial x)$ collects the lists at $x$. The maximizing tuple is unique and is the tuple of #result("3.3").
+]
+
+#proof[
+This follows from the two constructions in #result("6.17"). We spell out the passage from heights to the metric, because the physical legs here are placed at different vertices.
+
+Take rational mixtures of local tests matching at $q_e$. The lift on rank-one exterior pairings in that proof gives a form $P$ in the physical tensor, of some degree $N$, with
+$ v(P(Y(alpha)))\/N<=sum_x c_x+sum_e q_e dot alpha_e, $
+where $c_x$ are the costs of the chosen mixtures. On any integral representation with Smith orders $beta_e$, the same evaluation has order at least $N sum_e q_e dot beta_e$ by the exterior multidegrees. Pad smaller minimal representations with zeros. The nonvanishing excludes missing directions required by $q_e$. The Gibbs inequality on the minimizing representation followed by rational approximation gives the lower bound.
+
+Conversely use a nonvanishing degree-$N$ generator $f_l$ of #result("3.3") at $Y(alpha)$. In the proof of #result("6.17") take this form in place of the output test, with all physical indices passive. Its evaluation gives a tuple $q_e=m_e\/N$ of decreasing lists satisfying the #link(<local-leading-cost>)[local bounds]. Thus
+$ sum_x c_(A_x)(q_(partial x))+sum_e q_e dot alpha_e<=v(f_l (Y(alpha)))\/N. $
+Every count tuple in that expansion is majorized by the prescribed lists of $f_l$ by its exterior degrees. At ties of the orders, choose a fixed leading tuple along a subsequence of strict perturbations. Mix these tuples with the maximizing proportions from #result("3.3"). Convexity bounds the costs and Schur concavity bounds the entropies in the required direction. Equality forces identical average lists by strict Schur concavity.
+
+For arbitrary incidence sizes use the zero padding from #result("6.17"), including the corresponding passive zero padding. The original value is unchanged under passive coordinate inclusions with integral left inverses. Equivalently, increase the orders of the unused diagonal variables to infinity. Both the polynomial formula and the displayed maximum converge by compactness, since terms of divergent cost can carry no mass in a limiting optimizer.
 ]
 
 The independence condition matters. With $D="diag"(1,t)$, $v(t)=1$, generic changes in $D G_1 G_2 D$ give Smith orders $0,2$. But for
@@ -5307,32 +5404,17 @@ The first identity is character orthogonality. In the second, weight $lambda$ ha
 Use the second integral identity on all active legs. Before integration a tuple of such polytabloids on the transformed tensor power gives a product of prefix determinants in the slots, with physical coordinates selected. The resulting polynomial is an integral invariant evaluated at the generic row wedges. Indeed replace each prefix determinant of height $h$ by evaluation of the corresponding exterior covector on the indicated slots. Its shape is $q$, so the least coefficient order is at least $N c_A (q)$. Multiplying by the matrices $U_N^*$ and integrating loses only $O(log(N+1))$ by the preceding estimates. These identities are used as rational coefficient identities before substitution in $K$. This proves the bound.
 ]
 
-== Matching the two bounds
+== Reading heights from Schur projections
 
-#proof(of: [#result("16.1")])[
-*Lower bound in characteristic zero.* Use rational mixtures of the local generators with matching averaged lists $q_e$ across each edge. Such mixtures are dense in the feasible set since the matching equations are rational. At each vertex multiply the corresponding invariant polynomials to common tensor degree $N$, using multiplicities $N theta_P\/d_P$ for local mixture weights $theta_P$ and degrees $d_P$. Take arbitrarily large common multiples to make these integers. The exterior degrees on both sides of an edge are then $N Delta q_(e h)$.
+#cor("16.2A", [An asymptotic order])[
+Assume characteristic zero, with arbitrary residue characteristic. Fix rational lists $q$. If $c_A (q)$ is finite, there is an integer $m>0$ such that on positive multiples $N$ of $m$,
+$ nu((limits(⨂)_i R_(N q_i)) A^(⊗ N))=N c_A (q)+O(log(N+1)). $
+If the height is infinite the projection vanishes in every degree with integral shapes.
+]
+#proof[
+The lower bound and vanishing are #result("16.2"). For the reverse bound choose a rational minimizing mixture from #result("6.11A"). Rationality follows by taking a vertex of the rational polytope of mixtures with mean $q$, even for real costs. Multiplication gives a highest weight test $P$ of degree $m$ and shape $m q$ with $nu(P(G A))=m c_A (q)$.
 
-Polarize in the exterior arguments separately. The denominators divide multinomial coefficients, since a monomial is replaced by the average over distinct assignments to the slots. The number of coordinates in each argument is fixed, so this loses only $O(log(N+1))$ in order. Pair the matching slots across each edge by inserting copies of the independent exterior pairing of #result("3.2"). The result is invariant under all incidence groups. After exterior substitution it is a polynomial in the contracted array alone by the argument of #result("3.2").
-
-In its evaluation at $Y(alpha)$ the coefficient of the edge monomial with counts $N q$ is the product of the local evaluations at the generic row wedges. Indeed each prefix sum is as large as possible. Thus every exterior pairing of height $h$ must use the first $h$ letters. Polarization on equal arguments recovers the original product. By the Gauss rule the order of the evaluation is at most
-$ N (sum_e q_e dot alpha_e +sum_x sum_P theta_(x P) c^(x P)), $
-where the second sum uses the local costs. In a minimizing representation with edge orders $beta_e$, pad with zero directions. The same evaluation has order at least
-$ N sum_e q_e dot beta_e-O(log(N+1)) $
-by integrality of the vertices and the order bounds on the minors. The nonzero evaluation excludes any required missing minor. Divide by $N$, pass to the limit and apply the Gibbs inequality to the lists $beta_e$. This gives the lower bound.
-
-*Upper bound in characteristic zero.* Consider a polynomial $f_i$ of #result("3.3") of degree $d_i$ which is nonzero at $Y(alpha)$. Take its $l$th power with $N=l d_i$. Polarize in the tensor entries to get a symmetric covector, again with at most logarithmic loss. Decompose against the joint projections of #result("15.1"). Every contributing tuple $lambda$ has normalized lists $q_e=lambda_e\/N$ dominated by $p_e^i$. In fact its coefficient in the network substitution is nonzero by the commutant argument there, and all counts in the power satisfy that dominance by the exterior degrees.
-
-On the power of the contracted tensor, the joint projection inserts $R_(lambda_e)$ at each end of every edge. To see this first use a permutation of the copies on each child subtree. Move simultaneous permutations of physical legs through the identical vertex copies, leaving the prescribed permutations on the edges as in Section 14. Equivalently, apply the subtree operators from the root outwards and move each across its child component. By linearity this inserts one projector per edge. Each can be inserted twice, since it is a symmetric idempotent intertwining the pairing powers.
-
-The incidence changes commute with these projections and are integral. Apply #result("16.2") to each vertex. On a pairing only words of counts dominated by $lambda_e$ can occur, so their orders are at least $N q_e dot alpha_e$. Thus for at least one contributing tuple
-$ frac(v(f_i (Y(alpha))),d_i)>= sum_x c_(A_x)(q_(partial x))+sum_e q_e dot alpha_e-O(log(N+1)\/N). $
-Pass to a convergent subsequence of tuples and use lower semicontinuity. This gives one tuple per surviving $f_i$. Mix them using an optimum in #result("3.3"). Convexity bounds the resulting costs by their averages. The old average probability lists dominate the new ones, so the entropy sum can only increase. This proves the upper bound, and equality forces identical average lists by strict Schur concavity.
-
-*Positive characteristic.* Both formulas depend on just the orders of finitely many integer polynomials in the vertex entries. Indeed #result("3.3") and the local invariant lists require only finitely many Gauss coefficient orders. The optimization on either side is over a fixed compact polytope of mixture weights, possibly with matching constraints. As finite orders converge and missing orders tend to infinity, the optimal values and unique probability tuples converge. Test the surviving mixtures for one direction. For the other take limits of optimizers, whose weights on missing coordinates must tend to zero and whose costs there are eventually nonnegative.
-
-We detail the approximation of these orders by characteristic-zero orders. Extend the given field in characteristic $p$ so that it has an element of order one. Lift to a field of characteristic zero with a valuation whose residue field contains the given field. For example extend the $p$-adic valuation by independent Gauss variables of order zero for a transcendence basis and pass to an algebraic closure. Extend the given valuation to that residue field. Compose the valuations, testing the residue order on units of the first ring. Lift all entries and the element of order one, denoting the latter lift by $t$. The prescribed order comparisons to rational multiples of $v(t)$ hold for the composite valuation, with a zero polynomial value downstairs satisfying every finite lower bound. Also $v(p)>M v(t)>0$ for all positive integers $M$.
-
-Each finite set of these comparisons is realized in an algebraic closure of $QQ_p$ by quantifier elimination #citekey("Mar") for algebraically closed valued fields of mixed characteristic $(0,p)$. Normalize by $v(t)=1$, and add independent Gauss variables for the fixed edge orders. This gives the required approximation with real valuations, concluding the proof.
+Polarize $P^(N\/m)$ in the tensor entries. In the symmetric covector so obtained, the denominators divide multinomial coefficients in a fixed number of variables. Their orders are $O(log(N+1))$ by the factorial digit formula. Polarization commutes with linear changes, so the covector is still a highest weight vector of shape $N q$. By Schur–Weyl duality it is unchanged by the indicated joint projector. This projector commutes with the integral generic changes $G$. Evaluating the covector after projection and these changes gives order $N c_A (q)$ and can lower the order of the projected tensor by at most the stated denominator bound.
 ]
 
 == The two-leg inverse
@@ -6245,6 +6327,7 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 #bib("BC")[J.-B. Bost and H. Chen. _Concerning the semistability of tensor products in Arakelov geometry._ #arxiv("1203.0216"), Proposition 4.2.]
 #bib("BCF")[A. Botero, M. Christandl, T. C. Fraser, I. Leigh and H. Nieuwboer. _On quantum functionals for higher-order tensors._ #arxiv("2604.18283"), Section 1 and Definition 2.15.]
 #bib("BCL")[J. Briët, M. Christandl, I. Leigh, A. Shpilka and J. Zuiddam. _Discreteness of asymptotic tensor ranks._ Discrete Analysis, 2025:15. #arxiv("2306.01718"), Problem 1.2 and Remark 6.11.]
+#bib("BCLNWZ")[M. van den Berg, M. Christandl, V. Lysikov, H. Nieuwboer, M. Walter and J. Zuiddam. _The moment polytope of matrix multiplication is not maximal._ #arxiv("2503.22633"), Theorem 1.6.]
 #bib("BDa")[B. Baily and A. Danelon. _Closedness of bounded strength and partition rank loci._ #arxiv("2610.28792"), Theorem 4.6.]
 #bib("BE")[S. Boucksom and D. Eriksson. _Spaces of norms, determinant of cohomology and Fekete points in non-Archimedean geometry._ #arxiv("1805.01016"), Definitions 5.2, 7.2 and 9.6, Theorem A.]
 #bib("BFG")[P. Bürgisser, C. Franks, A. Garg, R. Oliveira, M. Walter and A. Wigderson. _Efficient algorithms for tensor scaling, quantum marginals and moment polytopes._ #arxiv("1804.04739"), Theorem 2.4, Propositions 2.9, 2.11 and 2.15.]
