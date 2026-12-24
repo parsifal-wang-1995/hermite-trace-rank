@@ -117,7 +117,7 @@ The minimum allows valued extensions. For total length different from one, norma
 
 *Why does a crossing obstruct equality?* On four sites take the cuts $12 "|" 34$ and $13 "|" 24$. Put binary identity matrices on $14$ and $23$, giving a tensor $W$. If the two cuts have equal weights, #result("3.7") and #result("3.8") give, in bits,
 $ frac(D_w (W),log 2)=sqrt(2)<1.5487<frac(S_w (W),log 2)<1.7925<2. $
-The last number is the sum of the two individual wire values. If $abs(2)=1$, the exact one-copy value in bits is $1.7260288 dots$. A sequence of products of flattening determinants and a sextic approaches it. No single form attains it#if foundation [ (Theorem 3.8A in the full paper)] else [ (#result("3.8A"))].
+The last number is the sum of the two individual wire values. If $abs(2)=1$, the exact one-copy value in bits is $1.7260288 dots$. A sequence of products of flattening determinants and a sextic approaches it. No single form attains it (#result("3.8A")).
 
 The first equality uses plane functionals#if foundation [ (Section 12 of the full paper)] else [ (#result("12.1A"))]. The upper bound alone suffices for the criterion. The #link(<pencil>)[same pencil] that decomposes $W$ gives a three-term tensor witnessing nonclosedness and failure of integral lifting. Extra cuts and arbitrary positive weights preserve the obstruction.
 
@@ -125,7 +125,7 @@ The first equality uses plane functionals#if foundation [ (Section 12 of the ful
 
 For noncrossing cuts over trivially valued $CC$, Vrana and Zuiddam #citekey("VZ") identify the largest spectral point under the weighted rank bound with the upper quantum functional. Yan and Gan #citekey("YG") give the finite-place star formula. The integral crossing construction #citekey("EG") and the two-cut trade-off of Zhu, Ren and Liu #citekey("ZRL") give the rank input for $W$. The additional comparison here is with a polynomial envelope before and after tensor powers and with the geometry of sums at fixed rank bounds. The proof for two cuts uses the classical real interpolation method #citekey("PS").
 
-Two distinctions matter. Over $CC$ at trivial valuation, the regularized geometric cost for noncrossing cuts is already in #citekey("VZ"), Corollary 6.12. Here each summand in $D_w$ pays on just one cut. Also, the budgets in #result("3.6") are prescribed separately. The union over all assignments of two rank-one terms is closed in characteristic zero by #citekey("BDa"), Theorem 4.6.
+Two distinctions matter. Over $CC$ at trivial valuation, the regularized geometric cost for noncrossing cuts is already in #citekey("VZ"), Corollary 6.12. Here each summand in $D_w$ pays on just one cut. The budgets in #result("3.6") are prescribed separately. When two terms may change cuts, #result("3.8B") characterizes exactly which unions are closed and which admit integral lifting. This explains the unrestricted closedness theorem of #citekey("BDa").
 
 #if not foundation [
 #pagebreak(weak: true)
@@ -259,13 +259,13 @@ $ A_x in H_x ⊗ limits(⨂)_(x in e) U_(x e), quad
  D_e in U_(x e)^* ⊗ U_(y e)^* quad (e=x y), $
 whose contraction along all incidences is $T$. We require the $A_x$ to be integral and allow the pairings $D_e$ to be fractional. We call such a representation integral. Cutting $e$ gives a matrix by grouping the physical coordinates on its two sides. Its rank $n_e (T)$, the flattening rank, bounds both incidence dimensions from below. A representation is minimal when both equal $n_e (T)$ at every edge.
 
-#theorem("A", [Tree formula and path rigidity])[
+#theorem("A", [Tree formula#if not foundation [ and path rigidity]])[
 For each metric tree and each $s>0$ there is a pointwise largest local functional $Pi_s$. For $T!=0$ on a subtree with positive edge lengths $w_e$ its value is
 $ Pi_s (T)=min sum_e L_(w_e,s)(D_e), $ <tree-formula>
-over integral minimal representations after valued extension. It is invariant under any valued extension. In a fixed minimal representation the optimizing incidence lattices are unique up to rescalings whose orders sum to zero at each vertex. On a line every local functional is equal to $Pi_s$.
+over integral minimal representations after valued extension. It is invariant under any valued extension. In a fixed minimal representation the optimizing incidence lattices are unique up to rescalings whose orders sum to zero at each vertex. #if not foundation [On a line every local functional is equal to $Pi_s$.]
 ]
 
-Here and below a tree with no edge uses the one-site rule. Maximality compares with functionals over the original field, without any assumption about their behavior under extension. We prove the formula in Sections 3–6 and the path assertion after #result("7.1"). Its polynomial description is #result("3.3"). The equivalent decomposition problem in #result("6.2") uses matrices over the original field, one for each tree cut.
+Here and below a tree with no edge uses the one-site rule. Maximality compares with functionals over the original field, without any assumption about their behavior under extension. We prove the formula in Sections 3–6#if not foundation [ and the path assertion after #result("7.1")]. Its polynomial description is #result("3.3"). The equivalent decomposition problem in #result("6.2") uses matrices over the original field, one for each tree cut.
 
 == Two matrix facts
 
@@ -723,7 +723,6 @@ This proves nonclosedness over $k$. Over $L$ take any nonzero $t$ of positive or
 
 Keeping the assigned cuts is essential. Baily and Danelon #citekey("BDa"), Theorem 4.6, prove closedness for partition rank at most two in characteristic zero, allowing the choice of cuts to vary. Here $T_0$ has rank at most two on each singleton cut.
 
-#if not foundation [
 == Exact interpolation on the two wires <bell-score>
 
 For a crossing pair we have computed the limiting value per copy. We next compute the one-copy value. This requires a different input from nonlinear algebra, the invariant theory of four qubits. We use the sextic of Luque and Thibon #citekey("LT"), equations (12)–(19), and the action on diagonal coordinates described by Chterental and Đoković #citekey("CD"), p. 18. We include the argument over the residue field since its characteristic can divide the order of the symmetry group.
@@ -787,6 +786,57 @@ $ (2k+5l)^(2k+5l)(2k+l)^(4k+2l) l^l
   =(3k+5l)^(3k+5l)(k+l)^(3k+3l). $
 Every prime of $k+l$ and of $l$ would divide three by comparison with the opposite side. Thus $3$ divides $k+l$ and $l=1$. Every prime of $2k+l$ would divide seven. This is impossible since $2k+l$ is then both $1$ and $-1$ modulo three.
 ]
+
+== When the two summands may change cuts <allowed-pairs>
+
+There is a distinction between the last two tests of #result("3.6") once the assigned cuts may vary. Let $cal(A)$ be any collection of unordered pairs of cuts, allowing repetition. Write $X_e$ for the cone of tensors of rank at most one on $e$, and put
+$ Y(cal(A))=union_((e,f) in cal(A)) (X_e+X_f). $
+For a crossing pair label the four nonempty intersections, called cells, so that the cuts become $A=12 "|" 34$ and $B=13 "|" 24$. The cut $C_i$ isolates cell $i$.
+#block(inset: (x: 14pt), above: 7pt, below: 8pt)[
+  #grid(columns: (auto,1fr), gutter: 17pt, align: horizon,
+   [#table(columns: 3, align: center, inset:(x: 9pt, y:4pt), stroke: rule, fill:(x,y)=>if x==0 or y==0 {rgb("#edf4f3")},
+     [], $B_0$, $B_1$, $A_0$, [*1*], [*2*], $A_1$, [*3*], [*4*])],
+   [Rows are the sides of $A$, columns the sides of $B$. The *opposite pairs* $(C_1,C_4)$ and $(C_2,C_3)$ correspond to the two diagonals. Each uses one cell in each row and each column.])
+]
+
+
+#theorem("3.8B", [Closedness and lifting for allowed pairs])[
++ Over any fixed algebraically closed field, $Y(cal(A))$ is Zariski closed in all formats if and only if for every crossing pair in $cal(A)$ at least one of its opposite pairs belongs to $cal(A)$.
++ Over any fixed nontrivially valued field, every integral member of $Y(cal(A))$ in every format is a sum of two integral tensors on some allowed pair if and only if $cal(A)$ contains no crossing pair.
+]
+
+In particular, for all pairs drawn from a family $E$, the first condition is *uncrossability* of the family of all sides #citekey("GGW"). For any two sides either their intersection and union or both differences belong to the family. Taking all cuts gives the closedness result for partition rank two of #citekey("BDa"). The second condition is still pairwise noncrossing of $E$.
+
+For example $E={A,B,C_1,C_4}$ has just one crossing pair. Its locus of restricted partition rank at most two is closed in every format. The single sum $X_A+X_B$ can still fail to be closed. Even with all pairs in $E$ available, integral lifting can fail.
+
+#proof[
+*The boundary of one sum.* Repeated cuts give a determinantal cone of rank at most two. For two distinct noncrossing cuts apply #result("3.6"). These cases also give integral lifting, using Smith reduction in the repeated case. We now group the factors in each of four cells of a crossing pair. Over an algebraically closed field $K$ we claim
+$ overline(X_A+X_B)=(X_A+X_B) union union_p (T_p X_A+T_p X_B), $ <tangent-join>
+where $p=v_1 ⊗ v_2 ⊗ v_3 ⊗ v_4!=0$ and $T_p$ denotes the affine tangent space. Writing $v_(i j)=v_i ⊗ v_j$, the tangent sums are the values at $t=0$ of
+$ frac((v_12+t U_12)(v_34+t U_34)-(v_13-t U_13)(v_24-t U_24),t), $ <cell-pencil>
+with arbitrary $U_(i j)$ on the indicated pairs. Indeed the tangent to a nonzero rank-one matrix varies either factor, as seen in a chart with a nonzero entry. This proves inclusion in the closure.
+
+For the reverse inclusion let $H$ denote the tensor space. Take the reduced closure of
+$ (P-Q,[P:Q:1]), quad P in X_A, space Q in X_B $
+in $H times bb(P)(H ⊕ H ⊕ K)$. It is irreducible and its projection is proper with image $overline(X_A+X_B)$. At a point at infinity with coordinates $(T,[P:Q:b])$, $b=0$, work in its local ring with one nonzero coordinate normalized. The identity $P-Q=b T$ persists. The ring is a domain and $b$ is nonzero on the dense graph.
+
+Modulo $b$ the two tensors agree. They have a common unit entry since $P,Q$ cannot both vanish. Both sets of two-by-two minors vanish. This gives a product of four vectors even over the quotient ring. Indeed factor across $A$ by the row and column through the unit pivot. Each factor is a slice across $B$ with a unit pivot, so splits again. Lift the four vectors to a product $p$ in the local ring. On its assigned cut each of $P,Q$ factors by pivot slices. Normalize the first factor at the pivot on both the product and its lift. This makes the corresponding factors agree modulo $b$. Therefore $(P-p)\/b$ and $(Q-p)\/b$ specialize to tangent vectors at the same point. Subtraction gives the claim.
+
+At $t=0$ in the #link(<cell-pencil>)[pencil], the terms on $12,13$ share $v_4$ and the other two share $v_1$. Grouping instead by $v_2,v_3$ also works. Thus the extra set in the #link(<tangent-join>)[closure] lies in *both* opposite sums, proving sufficiency for closedness.
+
+*Why an opposite pair is necessary.* First use one site per cell with basis $e_0,e_1,e_2,e_3$. Call the last three coordinates active. In the pencil set $v_i=e_0$ and $U_(i j)=sum_(h=1)^3 e_h ⊗ e_h$ on each marked pair $12,34,13,24$. Write $Z_t$ for the resulting tensor. Projecting to the active coordinates at the ends of any one marked pair and to coordinate zero elsewhere gives an identity of size three. Hence two assigned cuts cannot both separate its ends. On four sites only $(A,B)$ and the two opposite pairs survive this test. Indeed $14 "|" 23$ separates all four marked pairs, each singleton separates the two incident ones and each of $A,B$ separates two disjoint ones.
+
+At zero the assignment $(A,B)$ is impossible. Preserve $e_0$ and map the active spaces to the line through $e_1$ by the respective rows
+$ (1,0,0), quad (1,0,0), quad (1,1,0), quad (0,1,0). $
+The result is precisely $T_0$ in the proof of #result("3.6"). Hence if both opposite pairs are absent, $Z_0$ witnesses failure of closedness.
+
+*Why changing the cuts cannot lift.* Take $t!=0$ of positive order. Neither opposite assignment works on $Z_t$. On projecting all four sites to the active coordinates we get
+$ t(U_12 U_34-U_13 U_24). $
+For an assignment to cells $1,4$ choose independent covectors $x,y$ killing the respective one-site vectors. This is possible since each annihilator has dimension at least two. Contracting leaves $t(x ⊗ y-y ⊗ x)$ on $2,3$ in the given bases, which is nonzero. Interchange the roles for the other assignment. Thus only $(A,B)$ is possible, but integral terms would reduce to a forbidden decomposition of $Z_0$.
+
+*Cells with several sites.* Place the example on one representative of each cell. Multiply by identity wires along a spanning tree inside each cell. These are local factors for $A,B$, so the original decompositions persist for $t!=0$. Order all the new wires. Choose dimensions from last to first, each greater than twice the dimension of the entire four-site tensor space times the product of both endpoint dimensions of all later wires.
+
+In any proposed decomposition process the wires from first to last. At one endpoint contract by a covector killing the factor on that side of every summand whose cut separates the endpoints. Each such factor gives at most the number of equations counted by the remaining dimensions, since the opposite endpoint is on the other side. The chosen dimension permits a common nonzero covector. At the other endpoint contract to make the wire equal to one. This argument is over the field. If any term was killed we would have at most one term left. Every remaining cut keeps all cells whole, and the four-site tensor has rank at least three on every nontrivial cut since the marked pairs form a connected graph. Consequently both cuts kept all cells whole. We may now remove the wires by integral coordinate contractions. Both four-site obstructions therefore apply in the original formats.
 ]
 
 #if not foundation [
@@ -1206,6 +1256,7 @@ Indeed every tuple gives a lower bound on the infimum in #result("6.2") by #resu
 
 For example, under trivial valuation suppose the optimizer has uniform marginals. Even at one copy #result("6.3") with zero error gives $sum_e r_e\/n_e (T)>=1$ for any cut decomposition. Hence partition rank for these cuts is exactly the least flattening rank. This applies to products of shared labels, since their values are the sum of the log ranks times their respective lengths, attaining the full entropy bound.
 
+#if not foundation [
 == Common targets for all representations
 
 The tree formula also answers a question about simultaneous marginal bounds. We extend the finite-place common targets and precision curves of Yan and Gan #citekey("YG"), Theorems 1.1–1.2, from singleton cuts to tree cuts. Here the input field and its valuation are arbitrary.
@@ -1238,7 +1289,9 @@ Divide out the prices at each vertex by diagonal changes, moving their sums onto
 ]
 
 On a star one may instead take the laws on the entries of $T$ itself after arbitrary integral invertible basis changes on the leaves. Pad the target lists with zeros. Indeed these representations, with identity leaf tensors, give the same upper bound by compression in #result("3.2"). Conversely in any integral minimal representation Smith reduction makes the leaf matrices coordinate inclusions, absorbing their integral factors into the pairings. No Smith prefix decreases. Diagonalize again, compensating the leaf changes on the physical spaces. Absorbing the pairings into the center yields the transformed tensor on its first coordinates. This gives the reverse bound, also for the entropy region by the same Gibbs argument. Over $QQ_l$ one may use just the algebraic closure in the supremum, by approximating the Smith thresholds from below as in #result("6.1").
+]
 
+#if not foundation [
 == Partition rank at prescribed precision
 
 Keep $xi,a$ as in #result("6.2"). Instead of charging for Smith orders, prescribe $b>=nu(T)$ and put
@@ -1282,6 +1335,7 @@ Each cut has Smith orders $0,1$ for both tensors. With $xi_e=1$, zero shifts and
 One can check this directly. Write $B_N (r)=sum_(j<=r) binom(N,j)$. For $X$ the cost is $B_N (N\/2)$. Keep the words of weight at most $N\/2$ for the upper bound. For the lower bound sum all middle coordinates to get a diagonal matrix. An error of order greater than $N\/2$ preserves the rank on the indicated words, since dividing each selected row by its diagonal entry gives identity on reduction. Each summand contributes at most its assigned rank after contraction.
 
 For $Y$ the cost is between $B_N (N\/4)$ and $2 B_N (N\/4)$. Contract the middle index by equality of the two words for the lower bound. For the upper bound charge each retained pair to a word of weight at most $N\/4$ on one of its two sides. The rates follow by Stirling's formula.
+]
 
 #if not foundation [
 == A second proof of the limiting rank formula
@@ -1314,7 +1368,7 @@ The normalized maximizers are bounded by the dimension bound, $J>=N nu(T)$ and t
 To recover the lower limit in #result("6.2"), truncate any decomposition at the maximizing $J$. Some retained rank is at least $b_e$ on its own cut. The lower log rate is therefore at least $min_e (a_e+H(p_e)\/xi_e)-s c$. Choose the lengths as in that proof. This argument proves the limit. The direct estimate in #result("6.3") also controls the error at finite powers.
 ]
 
-== Recovering polynomial interpolation from the charged ranks
+== Polynomial bounds for charged ranks
 
 There is a converse to the use of polynomials in our proof. In one direction a fixed finite family of invariants gives the lattice minimum. In the other, the asymptotic decomposition problem recovers the polynomial supremum without constructing those invariants.
 
@@ -1355,14 +1409,10 @@ Indeed give all vertex entries and all other edge variables order zero in the Ga
 This route uses coefficient lists of growing degree. The uniform description by one finite list over $ZZ$ and the degree bounds in #result("3.9") are stronger conclusions. The direct proof in #result("6.3") also measures cancellation at a single power.
 ]
 
-#if foundation [
-= Uniqueness on a line <uniqueness>
-] else [
+#if not foundation [
 = Which values are forced by the local rules? <uniqueness>
 
 The #link(<central-formulas>)[three formulas] identify the largest functional. We now study the other possible values. Every functional agrees with the maximum on a line. On any finite tree we reduce uniqueness to a test with a common edge dimension and semistable reductions at the vertices. On a star, bounds for asymptotic subrank give partial results on this test.
-
-]
 
 == Reconstruction along a segment
 
@@ -1413,11 +1463,14 @@ If $e$ vanishes identically we are done. Otherwise let $E=max e$. Since $e$ vani
 #proof(of: [the path assertion of #result("A")])[
 The values at the two extreme sites alone are forced by Smith reduction. For any other site use #result("7.1") to eliminate one grouped interior leg. All tensors in the lower approximations have fewer sites. Induction determines the value. In particular for three sites $f(cal(K)_(m,k)(T))=L_(D,s)(cal(K)_(m,k)(T))$, so the computation involves only Smith orders of explicit matrices.#if not foundation [ For these three sites #result("8.11") improves the error to $O(log(m+1)\/m)$ and gives an alternative using generic slices.]
 ]
+]
 
 #if foundation [
-== The remaining question
+== Scope of the criterion
 
-On a path, successive elimination of interior indices leaves a single matrix problem. At a junction with three branches there is no segment containing all three outer sites. The rank and polynomial arguments still identify a largest functional. Do the local rules force every functional to take that value? This is open even for three equal arms. The full edition continues with a reduction to semistability tests at the vertices.
+There are two limits in this question. Taking tensor powers of a fixed tensor leads to #result("3.7"). Specializing a family of decompositions leads to #result("3.8B"). With individual rank bounds fixed, #result("3.6") shows that the same combinatorial condition controls both. Allowing the terms to change cuts can restore closedness while the polynomial value still drops per copy.
+
+The common tree value is the largest admissible one. The full paper proves uniqueness on a line. Uniqueness on a branching tree remains open.
 ] else [
 
 == Distance from an integral action
@@ -5510,6 +5563,7 @@ Absorb the inverse eigenvalues at one site. The resulting tuples generate a fini
 #bib("EM2")[Y. Elmaazouz. _How to tropicalize a non-Archimedean lattice._ #arxiv("2512.12127"), Theorem 1.10.]
 #bib("FK")[V. Franjou and W. van der Kallen. _Power reductivity over an arbitrary base._ #arxiv("0806.0787"), Theorems 3 and 12 and Proposition 6.]
 #bib("GAL")[D. Goyeneche, D. Alsina, J. I. Latorre, A. Riera and K. Życzkowski. _Absolutely maximally entangled states, combinatorial designs and multi-unitary matrices._ #arxiv("1506.08857"), equation (11).]
+#bib("GGW")[H. N. Gabow, M. X. Goemans and D. P. Williamson. #link("https://math.mit.edu/~goemans/PAPERS/GabowGoemansWilliamson-1998-SNDP.pdf#page=6")[_An efficient approximation algorithm for the survivable network design problem._] Mathematical Programming *82* (1998), 13–40, p. 18.]
 #bib("Gill")[C. C. Gill. _Young module multiplicities and classifying the indecomposable Young permutation modules._ #arxiv("1203.6370"), Theorem 2(b).]
 #bib("GNW")[C. Greene, A. Nijenhuis and H. S. Wilf. #link("https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/greene.nijenhuis.wilf.pdf")[_A probabilistic proof of a formula for the number of Young tableaux of a given shape._] Advances in Mathematics *31* (1979), 104–109.]
 #bib("GoW")[G. Gour and N. R. Wallach. _Classification of multipartite entanglement in all dimensions._ #arxiv("1304.7259"), pp. 2–4 and 8.]
